@@ -36,6 +36,7 @@ pub fn add_ip_override_projects_keys(req: AddIpOverrideProjectsKeysRequest) -> (
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.AddIpOverrideProjectsKeys", method: "recaptchaenterprise/AddIpOverrideProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}:addIpOverride")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_ip_override_projects_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn annotate_projects_assessments(req: AnnotateProjectsAssessmentsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.AnnotateProjectsAssessments", method: "recaptchaenterprise/AnnotateProjectsAssessments", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}:annotate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_projects_assessments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn create_projects_assessments(req: CreateProjectsAssessmentsRequest) -> Goo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.CreateProjectsAssessments", method: "recaptchaenterprise/CreateProjectsAssessments", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+parent}/assessments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_assessments_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1Assessment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn create_projects_firewallpolicies(req: CreateProjectsFirewallpoliciesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.CreateProjectsFirewallpolicies", method: "recaptchaenterprise/CreateProjectsFirewallpolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+parent}/firewallpolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_firewallpolicies_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +233,7 @@ pub fn create_projects_keys(req: CreateProjectsKeysRequest) -> GoogleCloudRecapt
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.CreateProjectsKeys", method: "recaptchaenterprise/CreateProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+parent}/keys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["privateKey"], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +267,7 @@ pub fn delete_projects_firewallpolicies(req: DeleteProjectsFirewallpoliciesReque
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.DeleteProjectsFirewallpolicies", method: "recaptchaenterprise/DeleteProjectsFirewallpolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_firewallpolicies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +301,7 @@ pub fn delete_projects_keys(req: DeleteProjectsKeysRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.DeleteProjectsKeys", method: "recaptchaenterprise/DeleteProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +334,7 @@ pub fn get_legacy_secret_key_projects_keys(req: GetLegacySecretKeyProjectsKeysRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.GetLegacySecretKeyProjectsKeys", method: "recaptchaenterprise/GetLegacySecretKeyProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+key}:retrieveLegacySecretKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("key", distilled.to_value(req.key))], [], ["legacySecretKey"], []) }
     match move distilled.execute(op, to, call, { f => get_legacy_secret_key_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +363,7 @@ pub fn get_metrics_projects_keys(req: GetMetricsProjectsKeysRequest) -> GoogleCl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.GetMetricsProjectsKeys", method: "recaptchaenterprise/GetMetricsProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metrics_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1Metrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +392,7 @@ pub fn get_policy_projects_keys(req: GetPolicyProjectsKeysRequest) -> GoogleClou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.GetPolicyProjectsKeys", method: "recaptchaenterprise/GetPolicyProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +422,7 @@ pub fn get_projects_firewallpolicies(req: GetProjectsFirewallpoliciesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.GetProjectsFirewallpolicies", method: "recaptchaenterprise/GetProjectsFirewallpolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_firewallpolicies_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +452,7 @@ pub fn get_projects_keys(req: GetProjectsKeysRequest) -> GoogleCloudRecaptchaent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.GetProjectsKeys", method: "recaptchaenterprise/GetProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +488,7 @@ pub fn list_ip_overrides_projects_keys(req: ListIpOverridesProjectsKeysRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.ListIpOverridesProjectsKeys", method: "recaptchaenterprise/ListIpOverridesProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+parent}:listIpOverrides")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ip_overrides_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +541,7 @@ pub fn list_projects_firewallpolicies(req: ListProjectsFirewallpoliciesRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.ListProjectsFirewallpolicies", method: "recaptchaenterprise/ListProjectsFirewallpolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+parent}/firewallpolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_firewallpolicies_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +594,7 @@ pub fn list_projects_keys(req: ListProjectsKeysRequest) -> GoogleCloudRecaptchae
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.ListProjectsKeys", method: "recaptchaenterprise/ListProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+parent}/keys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1ListKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -631,6 +646,7 @@ pub fn list_projects_relatedaccountgroups(req: ListProjectsRelatedaccountgroupsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.ListProjectsRelatedaccountgroups", method: "recaptchaenterprise/ListProjectsRelatedaccountgroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+parent}/relatedaccountgroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_relatedaccountgroups_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +698,7 @@ pub fn list_projects_relatedaccountgroups_memberships(req: ListProjectsRelatedac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.ListProjectsRelatedaccountgroupsMemberships", method: "recaptchaenterprise/ListProjectsRelatedaccountgroupsMemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+parent}/memberships")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_relatedaccountgroups_memberships_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +755,7 @@ pub fn migrate_projects_keys(req: MigrateProjectsKeysRequest) -> GoogleCloudReca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.MigrateProjectsKeys", method: "recaptchaenterprise/MigrateProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}:migrate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => migrate_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +801,7 @@ pub fn patch_projects_firewallpolicies(req: PatchProjectsFirewallpoliciesRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.PatchProjectsFirewallpolicies", method: "recaptchaenterprise/PatchProjectsFirewallpolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_firewallpolicies_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1FirewallPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +853,7 @@ pub fn patch_projects_keys(req: PatchProjectsKeysRequest) -> GoogleCloudRecaptch
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.PatchProjectsKeys", method: "recaptchaenterprise/PatchProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["privateKey"], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -875,6 +895,7 @@ pub fn remove_ip_override_projects_keys(req: RemoveIpOverrideProjectsKeysRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.RemoveIpOverrideProjectsKeys", method: "recaptchaenterprise/RemoveIpOverrideProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}:removeIpOverride")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_ip_override_projects_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +936,7 @@ pub fn reorder_projects_firewallpolicies(req: ReorderProjectsFirewallpoliciesReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.ReorderProjectsFirewallpolicies", method: "recaptchaenterprise/ReorderProjectsFirewallpolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+parent}/firewallpolicies:reorder")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reorder_projects_firewallpolicies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +980,7 @@ pub fn search_projects_relatedaccountgroupmemberships(req: SearchProjectsRelated
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.SearchProjectsRelatedaccountgroupmemberships", method: "recaptchaenterprise/SearchProjectsRelatedaccountgroupmemberships", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+project}/relatedaccountgroupmemberships:search")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_relatedaccountgroupmemberships_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1023,7 @@ pub fn update_policy_projects_keys(req: UpdatePolicyProjectsKeysRequest) -> Goog
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recaptchaenterprise.UpdatePolicyProjectsKeys", method: "recaptchaenterprise/UpdatePolicyProjectsKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("recaptchaenterprise")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_policy_projects_keys_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecaptchaenterpriseV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

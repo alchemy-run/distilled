@@ -24,6 +24,7 @@ pub fn get_swarm_container_stats(req: GetSwarmContainerStatsRequest) -> std.json
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSwarmContainerStats", method: "Swarm/GetSwarmContainerStats", system: "dokploy-api", attributes: [("url.template", .Str("/swarm.getContainerStats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_swarm_container_stats_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -52,6 +53,7 @@ pub fn get_swarm_node_apps(req: GetSwarmNodeAppsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSwarmNodeApps", method: "Swarm/GetSwarmNodeApps", system: "dokploy-api", attributes: [("url.template", .Str("/swarm.getNodeApps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_swarm_node_apps_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +83,7 @@ pub fn get_swarm_node_info(req: GetSwarmNodeInfoRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSwarmNodeInfo", method: "Swarm/GetSwarmNodeInfo", system: "dokploy-api", attributes: [("url.template", .Str("/swarm.getNodeInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nodeId", distilled.to_value(req.node_id)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_swarm_node_info_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +112,7 @@ pub fn get_swarm_nodes(req: GetSwarmNodesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetSwarmNodes", method: "Swarm/GetSwarmNodes", system: "dokploy-api", attributes: [("url.template", .Str("/swarm.getNodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_swarm_nodes_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

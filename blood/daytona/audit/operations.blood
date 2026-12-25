@@ -17,6 +17,7 @@ pub fn get_audit_scenarios(req: GetAuditScenariosRequest) -> AuditScenarios
     let target: str = "/audit/scenarios"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetAuditScenarios", method: "Audit/GetAuditScenarios", system: "daytona-api", attributes: [("url.template", .Str("/audit/scenarios"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<AuditScenarios>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -80,6 +81,7 @@ pub fn get_organization_audit_logs(req: GetOrganizationAuditLogsRequest) -> Pagi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetOrganizationAuditLogs", method: "Audit/GetOrganizationAuditLogs", system: "daytona-api", attributes: [("url.template", .Str("/audit/organizations/{organizationId}")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("nextToken", distilled.told(req.next_token)), ("id", distilled.told(req.id)), ("actorId", distilled.told(req.actor_id)), ("actorEmail", distilled.told(req.actor_email)), ("actorApiKeyPrefix", distilled.told(req.actor_api_key_prefix)), ("actorApiKeySuffix", distilled.told(req.actor_api_key_suffix)), ("action", distilled.told(req.action)), ("targetType", distilled.told(req.target_type)), ("targetId", distilled.told(req.target_id)), ("statusCode", distilled.told(req.status_code)), ("createdAt", distilled.told(req.created_at)), ("actorPartner", distilled.told(req.actor_partner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<PaginatedAuditLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

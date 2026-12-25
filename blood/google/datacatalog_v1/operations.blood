@@ -41,6 +41,7 @@ pub fn create_projects_locations_taxonomies(req: CreateProjectsLocationsTaxonomi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.CreateProjectsLocationsTaxonomies", method: "datacatalog/CreateProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+parent}/taxonomies")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1Taxonomy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_projects_locations_taxonomies_policy_tags(req: CreateProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.CreateProjectsLocationsTaxonomiesPolicyTags", method: "datacatalog/CreateProjectsLocationsTaxonomiesPolicyTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+parent}/policyTags")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_taxonomies_policy_tags_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1PolicyTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn delete_projects_locations_taxonomies(req: DeleteProjectsLocationsTaxonomi
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datacatalog.DeleteProjectsLocationsTaxonomies", method: "datacatalog/DeleteProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_taxonomies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn delete_projects_locations_taxonomies_policy_tags(req: DeleteProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datacatalog.DeleteProjectsLocationsTaxonomiesPolicyTags", method: "datacatalog/DeleteProjectsLocationsTaxonomiesPolicyTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_taxonomies_policy_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +194,7 @@ pub fn export_projects_locations_taxonomies(req: ExportProjectsLocationsTaxonomi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.ExportProjectsLocationsTaxonomies", method: "datacatalog/ExportProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+parent}/taxonomies:export")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("taxonomies", distilled.told(req.taxonomies)), ("serializedTaxonomies", distilled.told(req.serialized_taxonomies))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1ExportTaxonomiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +226,7 @@ pub fn get_config_organizations_locations(req: GetConfigOrganizationsLocationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.GetConfigOrganizationsLocations", method: "datacatalog/GetConfigOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}:retrieveConfig")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_organizations_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1OrganizationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +259,7 @@ pub fn get_effective_config_organizations_locations(req: GetEffectiveConfigOrgan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.GetEffectiveConfigOrganizationsLocations", method: "datacatalog/GetEffectiveConfigOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}:retrieveEffectiveConfig")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_effective_config_organizations_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1MigrationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +292,7 @@ pub fn get_effective_config_projects_locations(req: GetEffectiveConfigProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.GetEffectiveConfigProjectsLocations", method: "datacatalog/GetEffectiveConfigProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}:retrieveEffectiveConfig")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_effective_config_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1MigrationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +330,7 @@ pub fn get_iam_policy_projects_locations_taxonomies(req: GetIamPolicyProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.GetIamPolicyProjectsLocationsTaxonomies", method: "datacatalog/GetIamPolicyProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +370,7 @@ pub fn get_iam_policy_projects_locations_taxonomies_policy_tags(req: GetIamPolic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.GetIamPolicyProjectsLocationsTaxonomiesPolicyTags", method: "datacatalog/GetIamPolicyProjectsLocationsTaxonomiesPolicyTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_taxonomies_policy_tags_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +401,7 @@ pub fn get_projects_locations_taxonomies(req: GetProjectsLocationsTaxonomiesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.GetProjectsLocationsTaxonomies", method: "datacatalog/GetProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1Taxonomy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +430,7 @@ pub fn get_projects_locations_taxonomies_policy_tags(req: GetProjectsLocationsTa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.GetProjectsLocationsTaxonomiesPolicyTags", method: "datacatalog/GetProjectsLocationsTaxonomiesPolicyTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_taxonomies_policy_tags_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1PolicyTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +472,7 @@ pub fn import_projects_locations_taxonomies(req: ImportProjectsLocationsTaxonomi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.ImportProjectsLocationsTaxonomies", method: "datacatalog/ImportProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+parent}/taxonomies:import")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1ImportTaxonomiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -500,6 +513,7 @@ pub fn list_projects_locations_taxonomies(req: ListProjectsLocationsTaxonomiesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.ListProjectsLocationsTaxonomies", method: "datacatalog/ListProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+parent}/taxonomies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1ListTaxonomiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -551,6 +565,7 @@ pub fn list_projects_locations_taxonomies_policy_tags(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.ListProjectsLocationsTaxonomiesPolicyTags", method: "datacatalog/ListProjectsLocationsTaxonomiesPolicyTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+parent}/policyTags")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_taxonomies_policy_tags_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1ListPolicyTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +626,7 @@ pub fn patch_projects_locations_taxonomies(req: PatchProjectsLocationsTaxonomies
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.PatchProjectsLocationsTaxonomies", method: "datacatalog/PatchProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1Taxonomy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +671,7 @@ pub fn patch_projects_locations_taxonomies_policy_tags(req: PatchProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.PatchProjectsLocationsTaxonomiesPolicyTags", method: "datacatalog/PatchProjectsLocationsTaxonomiesPolicyTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_taxonomies_policy_tags_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1PolicyTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +716,7 @@ pub fn replace_projects_locations_taxonomies(req: ReplaceProjectsLocationsTaxono
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.ReplaceProjectsLocationsTaxonomies", method: "datacatalog/ReplaceProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}:replace")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1Taxonomy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +758,7 @@ pub fn set_config_organizations_locations(req: SetConfigOrganizationsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.SetConfigOrganizationsLocations", method: "datacatalog/SetConfigOrganizationsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}:setConfig")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_config_organizations_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1MigrationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -781,6 +800,7 @@ pub fn set_config_projects_locations(req: SetConfigProjectsLocationsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.SetConfigProjectsLocations", method: "datacatalog/SetConfigProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+name}:setConfig")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_config_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudDatacatalogV1MigrationConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +840,7 @@ pub fn set_iam_policy_projects_locations_taxonomies(req: SetIamPolicyProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.SetIamPolicyProjectsLocationsTaxonomies", method: "datacatalog/SetIamPolicyProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +880,7 @@ pub fn set_iam_policy_projects_locations_taxonomies_policy_tags(req: SetIamPolic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.SetIamPolicyProjectsLocationsTaxonomiesPolicyTags", method: "datacatalog/SetIamPolicyProjectsLocationsTaxonomiesPolicyTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_taxonomies_policy_tags_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +920,7 @@ pub fn test_iam_permissions_projects_locations_taxonomies(req: TestIamPermission
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.TestIamPermissionsProjectsLocationsTaxonomies", method: "datacatalog/TestIamPermissionsProjectsLocationsTaxonomies", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_taxonomies_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -937,6 +960,7 @@ pub fn test_iam_permissions_projects_locations_taxonomies_policy_tags(req: TestI
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.TestIamPermissionsProjectsLocationsTaxonomiesPolicyTags", method: "datacatalog/TestIamPermissionsProjectsLocationsTaxonomiesPolicyTags", system: "gcp-api", attributes: [("gcp.client.service", .Str("datacatalog")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_taxonomies_policy_tags_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

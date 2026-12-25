@@ -35,6 +35,7 @@ pub fn accept_direct_connect_gateway_association_proposal(req: AcceptDirectConne
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AcceptDirectConnectGatewayAssociationProposal", method: "DirectConnect/AcceptDirectConnectGatewayAssociationProposal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_direct_connect_gateway_association_proposal_match(f) }, { res, mode => distilled.json_body<AcceptDirectConnectGatewayAssociationProposalResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn allocate_connection_on_interconnect(req: AllocateConnectionOnInterconnect
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AllocateConnectionOnInterconnect", method: "DirectConnect/AllocateConnectionOnInterconnect", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => allocate_connection_on_interconnect_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn allocate_hosted_connection(req: AllocateHostedConnectionRequest) -> Conne
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AllocateHostedConnection", method: "DirectConnect/AllocateHostedConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => allocate_hosted_connection_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn allocate_private_virtual_interface(req: AllocatePrivateVirtualInterfaceRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AllocatePrivateVirtualInterface", method: "DirectConnect/AllocatePrivateVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => allocate_private_virtual_interface_match(f) }, { res, mode => distilled.json_body<VirtualInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +216,7 @@ pub fn allocate_public_virtual_interface(req: AllocatePublicVirtualInterfaceRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AllocatePublicVirtualInterface", method: "DirectConnect/AllocatePublicVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => allocate_public_virtual_interface_match(f) }, { res, mode => distilled.json_body<VirtualInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +264,7 @@ pub fn allocate_transit_virtual_interface(req: AllocateTransitVirtualInterfaceRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AllocateTransitVirtualInterface", method: "DirectConnect/AllocateTransitVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => allocate_transit_virtual_interface_match(f) }, { res, mode => distilled.json_body<AllocateTransitVirtualInterfaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +306,7 @@ pub fn associate_connections_to_resiliency_group(req: AssociateConnectionsToResi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AssociateConnectionsToResiliencyGroup", method: "DirectConnect/AssociateConnectionsToResiliencyGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_connections_to_resiliency_group_match(f) }, { res, mode => distilled.json_body<AssociateConnectionsToResiliencyGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +354,7 @@ pub fn associate_connection_with_lag(req: AssociateConnectionWithLagRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AssociateConnectionWithLag", method: "DirectConnect/AssociateConnectionWithLag", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_connection_with_lag_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +394,7 @@ pub fn associate_hosted_connection(req: AssociateHostedConnectionRequest) -> Con
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AssociateHostedConnection", method: "DirectConnect/AssociateHostedConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_hosted_connection_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +436,7 @@ pub fn associate_mac_sec_key(req: AssociateMacSecKeyRequest) -> AssociateMacSecK
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AssociateMacSecKey", method: "DirectConnect/AssociateMacSecKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_mac_sec_key_match(f) }, { res, mode => distilled.json_body<AssociateMacSecKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +479,7 @@ pub fn associate_virtual_interface(req: AssociateVirtualInterfaceRequest) -> Vir
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.AssociateVirtualInterface", method: "DirectConnect/AssociateVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_virtual_interface_match(f) }, { res, mode => distilled.json_body<VirtualInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +515,7 @@ pub fn confirm_connection(req: ConfirmConnectionRequest) -> ConfirmConnectionRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.ConfirmConnection", method: "DirectConnect/ConfirmConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => confirm_connection_match(f) }, { res, mode => distilled.json_body<ConfirmConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -538,6 +550,7 @@ pub fn confirm_customer_agreement(req: ConfirmCustomerAgreementRequest) -> Confi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.ConfirmCustomerAgreement", method: "DirectConnect/ConfirmCustomerAgreement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => confirm_customer_agreement_match(f) }, { res, mode => distilled.json_body<ConfirmCustomerAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +589,7 @@ pub fn confirm_private_virtual_interface(req: ConfirmPrivateVirtualInterfaceRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.ConfirmPrivateVirtualInterface", method: "DirectConnect/ConfirmPrivateVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => confirm_private_virtual_interface_match(f) }, { res, mode => distilled.json_body<ConfirmPrivateVirtualInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +625,7 @@ pub fn confirm_public_virtual_interface(req: ConfirmPublicVirtualInterfaceReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.ConfirmPublicVirtualInterface", method: "DirectConnect/ConfirmPublicVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => confirm_public_virtual_interface_match(f) }, { res, mode => distilled.json_body<ConfirmPublicVirtualInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -647,6 +662,7 @@ pub fn confirm_transit_virtual_interface(req: ConfirmTransitVirtualInterfaceRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.ConfirmTransitVirtualInterface", method: "DirectConnect/ConfirmTransitVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => confirm_transit_virtual_interface_match(f) }, { res, mode => distilled.json_body<ConfirmTransitVirtualInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -694,6 +710,7 @@ pub fn create_bgp_peer(req: CreateBGPPeerRequest) -> CreateBGPPeerResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreateBGPPeer", method: "DirectConnect/CreateBGPPeer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bgp_peer_match(f) }, { res, mode => distilled.json_body<CreateBGPPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +761,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> Connection
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreateConnection", method: "DirectConnect/CreateConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connection_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +804,7 @@ pub fn create_direct_connect_gateway(req: CreateDirectConnectGatewayRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreateDirectConnectGateway", method: "DirectConnect/CreateDirectConnectGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_direct_connect_gateway_match(f) }, { res, mode => distilled.json_body<CreateDirectConnectGatewayResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +843,7 @@ pub fn create_direct_connect_gateway_association(req: CreateDirectConnectGateway
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreateDirectConnectGatewayAssociation", method: "DirectConnect/CreateDirectConnectGatewayAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_direct_connect_gateway_association_match(f) }, { res, mode => distilled.json_body<CreateDirectConnectGatewayAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -864,6 +884,7 @@ pub fn create_direct_connect_gateway_association_proposal(req: CreateDirectConne
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreateDirectConnectGatewayAssociationProposal", method: "DirectConnect/CreateDirectConnectGatewayAssociationProposal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_direct_connect_gateway_association_proposal_match(f) }, { res, mode => distilled.json_body<CreateDirectConnectGatewayAssociationProposalResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -919,6 +940,7 @@ pub fn create_interconnect(req: CreateInterconnectRequest) -> Interconnect
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreateInterconnect", method: "DirectConnect/CreateInterconnect", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_interconnect_match(f) }, { res, mode => distilled.json_body<Interconnect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1003,7 @@ pub fn create_lag(req: CreateLagRequest) -> Lag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreateLag", method: "DirectConnect/CreateLag", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lag_match(f) }, { res, mode => distilled.json_body<Lag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1053,7 @@ pub fn create_private_virtual_interface(req: CreatePrivateVirtualInterfaceReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreatePrivateVirtualInterface", method: "DirectConnect/CreatePrivateVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_private_virtual_interface_match(f) }, { res, mode => distilled.json_body<VirtualInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1075,6 +1099,7 @@ pub fn create_public_virtual_interface(req: CreatePublicVirtualInterfaceRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreatePublicVirtualInterface", method: "DirectConnect/CreatePublicVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_public_virtual_interface_match(f) }, { res, mode => distilled.json_body<VirtualInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1118,6 +1143,7 @@ pub fn create_resiliency_group(req: CreateResiliencyGroupRequest) -> CreateResil
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreateResiliencyGroup", method: "DirectConnect/CreateResiliencyGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resiliency_group_match(f) }, { res, mode => distilled.json_body<CreateResiliencyGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1197,7 @@ pub fn create_transit_virtual_interface(req: CreateTransitVirtualInterfaceReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.CreateTransitVirtualInterface", method: "DirectConnect/CreateTransitVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_transit_virtual_interface_match(f) }, { res, mode => distilled.json_body<CreateTransitVirtualInterfaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1239,7 @@ pub fn delete_bgp_peer(req: DeleteBGPPeerRequest) -> DeleteBGPPeerResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DeleteBGPPeer", method: "DirectConnect/DeleteBGPPeer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bgp_peer_match(f) }, { res, mode => distilled.json_body<DeleteBGPPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1275,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> Connection
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DeleteConnection", method: "DirectConnect/DeleteConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1311,7 @@ pub fn delete_direct_connect_gateway(req: DeleteDirectConnectGatewayRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DeleteDirectConnectGateway", method: "DirectConnect/DeleteDirectConnectGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_direct_connect_gateway_match(f) }, { res, mode => distilled.json_body<DeleteDirectConnectGatewayResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1351,7 @@ pub fn delete_direct_connect_gateway_association(req: DeleteDirectConnectGateway
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DeleteDirectConnectGatewayAssociation", method: "DirectConnect/DeleteDirectConnectGatewayAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_direct_connect_gateway_association_match(f) }, { res, mode => distilled.json_body<DeleteDirectConnectGatewayAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1355,6 +1386,7 @@ pub fn delete_direct_connect_gateway_association_proposal(req: DeleteDirectConne
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DeleteDirectConnectGatewayAssociationProposal", method: "DirectConnect/DeleteDirectConnectGatewayAssociationProposal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_direct_connect_gateway_association_proposal_match(f) }, { res, mode => distilled.json_body<DeleteDirectConnectGatewayAssociationProposalResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1389,6 +1421,7 @@ pub fn delete_interconnect(req: DeleteInterconnectRequest) -> DeleteInterconnect
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DeleteInterconnect", method: "DirectConnect/DeleteInterconnect", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_interconnect_match(f) }, { res, mode => distilled.json_body<DeleteInterconnectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1456,7 @@ pub fn delete_lag(req: DeleteLagRequest) -> Lag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DeleteLag", method: "DirectConnect/DeleteLag", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lag_match(f) }, { res, mode => distilled.json_body<Lag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1459,6 +1493,7 @@ pub fn delete_resiliency_group(req: DeleteResiliencyGroupRequest) -> DeleteResil
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DeleteResiliencyGroup", method: "DirectConnect/DeleteResiliencyGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resiliency_group_match(f) }, { res, mode => distilled.json_body<DeleteResiliencyGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1492,6 +1527,7 @@ pub fn delete_virtual_interface(req: DeleteVirtualInterfaceRequest) -> DeleteVir
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DeleteVirtualInterface", method: "DirectConnect/DeleteVirtualInterface", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_virtual_interface_match(f) }, { res, mode => distilled.json_body<DeleteVirtualInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1532,6 +1568,7 @@ pub fn describe_connection_loa(req: DescribeConnectionLoaRequest) -> DescribeCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeConnectionLoa", method: "DirectConnect/DescribeConnectionLoa", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connection_loa_match(f) }, { res, mode => distilled.json_body<DescribeConnectionLoaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1567,6 +1604,7 @@ pub fn describe_connections(req: DescribeConnectionsRequest) -> Connections
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeConnections", method: "DirectConnect/DescribeConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connections_match(f) }, { res, mode => distilled.json_body<Connections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1602,6 +1640,7 @@ pub fn describe_connections_on_interconnect(req: DescribeConnectionsOnInterconne
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeConnectionsOnInterconnect", method: "DirectConnect/DescribeConnectionsOnInterconnect", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connections_on_interconnect_match(f) }, { res, mode => distilled.json_body<Connections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1631,6 +1670,7 @@ pub fn describe_customer_metadata(req: DescribeCustomerMetadataRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeCustomerMetadata", method: "DirectConnect/DescribeCustomerMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_customer_metadata_match(f) }, { res, mode => distilled.json_body<DescribeCustomerMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1669,6 +1709,7 @@ pub fn describe_direct_connect_gateway_association_proposals(req: DescribeDirect
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeDirectConnectGatewayAssociationProposals", method: "DirectConnect/DescribeDirectConnectGatewayAssociationProposals", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_direct_connect_gateway_association_proposals_match(f) }, { res, mode => distilled.json_body<DescribeDirectConnectGatewayAssociationProposalsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1720,6 +1761,7 @@ pub fn describe_direct_connect_gateway_associations(req: DescribeDirectConnectGa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeDirectConnectGatewayAssociations", method: "DirectConnect/DescribeDirectConnectGatewayAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_direct_connect_gateway_associations_match(f) }, { res, mode => distilled.json_body<DescribeDirectConnectGatewayAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1761,6 +1803,7 @@ pub fn describe_direct_connect_gateway_attachments(req: DescribeDirectConnectGat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeDirectConnectGatewayAttachments", method: "DirectConnect/DescribeDirectConnectGatewayAttachments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_direct_connect_gateway_attachments_match(f) }, { res, mode => distilled.json_body<DescribeDirectConnectGatewayAttachmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1797,6 +1840,7 @@ pub fn describe_direct_connect_gateways(req: DescribeDirectConnectGatewaysReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeDirectConnectGateways", method: "DirectConnect/DescribeDirectConnectGateways", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_direct_connect_gateways_match(f) }, { res, mode => distilled.json_body<DescribeDirectConnectGatewaysResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1834,6 +1878,7 @@ pub fn describe_hosted_connections(req: DescribeHostedConnectionsRequest) -> Con
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeHostedConnections", method: "DirectConnect/DescribeHostedConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_hosted_connections_match(f) }, { res, mode => distilled.json_body<Connections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1874,6 +1919,7 @@ pub fn describe_interconnect_loa(req: DescribeInterconnectLoaRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeInterconnectLoa", method: "DirectConnect/DescribeInterconnectLoa", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_interconnect_loa_match(f) }, { res, mode => distilled.json_body<DescribeInterconnectLoaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1910,6 +1956,7 @@ pub fn describe_interconnects(req: DescribeInterconnectsRequest) -> Interconnect
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeInterconnects", method: "DirectConnect/DescribeInterconnects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_interconnects_match(f) }, { res, mode => distilled.json_body<Interconnects>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1945,6 +1992,7 @@ pub fn describe_lags(req: DescribeLagsRequest) -> Lags
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeLags", method: "DirectConnect/DescribeLags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_lags_match(f) }, { res, mode => distilled.json_body<Lags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1985,6 +2033,7 @@ pub fn describe_loa(req: DescribeLoaRequest) -> Loa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeLoa", method: "DirectConnect/DescribeLoa", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_loa_match(f) }, { res, mode => distilled.json_body<Loa>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2015,6 +2064,7 @@ pub fn describe_locations(req: DescribeLocationsRequest) -> Locations
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeLocations", method: "DirectConnect/DescribeLocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_locations_match(f) }, { res, mode => distilled.json_body<Locations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2099,7 @@ pub fn describe_router_configuration(req: DescribeRouterConfigurationRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeRouterConfiguration", method: "DirectConnect/DescribeRouterConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_router_configuration_match(f) }, { res, mode => distilled.json_body<DescribeRouterConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2133,7 @@ pub fn describe_tags(req: DescribeTagsRequest) -> DescribeTagsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeTags", method: "DirectConnect/DescribeTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tags_match(f) }, { res, mode => distilled.json_body<DescribeTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2166,7 @@ pub fn describe_virtual_gateways(req: DescribeVirtualGatewaysRequest) -> Virtual
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeVirtualGateways", method: "DirectConnect/DescribeVirtualGateways", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_virtual_gateways_match(f) }, { res, mode => distilled.json_body<VirtualGateways>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2159,6 +2212,7 @@ pub fn describe_virtual_interfaces(req: DescribeVirtualInterfacesRequest) -> Vir
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DescribeVirtualInterfaces", method: "DirectConnect/DescribeVirtualInterfaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_virtual_interfaces_match(f) }, { res, mode => distilled.json_body<VirtualInterfaces>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2201,6 +2255,7 @@ pub fn disassociate_connection_from_lag(req: DisassociateConnectionFromLagReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DisassociateConnectionFromLag", method: "DirectConnect/DisassociateConnectionFromLag", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_connection_from_lag_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2238,6 +2293,7 @@ pub fn disassociate_connections_from_resiliency_group(req: DisassociateConnectio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DisassociateConnectionsFromResiliencyGroup", method: "DirectConnect/DisassociateConnectionsFromResiliencyGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_connections_from_resiliency_group_match(f) }, { res, mode => distilled.json_body<DisassociateConnectionsFromResiliencyGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2273,6 +2329,7 @@ pub fn disassociate_mac_sec_key(req: DisassociateMacSecKeyRequest) -> Disassocia
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.DisassociateMacSecKey", method: "DirectConnect/DisassociateMacSecKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_mac_sec_key_match(f) }, { res, mode => distilled.json_body<DisassociateMacSecKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2306,6 +2363,7 @@ pub fn get_resiliency_group(req: GetResiliencyGroupRequest) -> GetResiliencyGrou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.GetResiliencyGroup", method: "DirectConnect/GetResiliencyGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resiliency_group_match(f) }, { res, mode => distilled.json_body<GetResiliencyGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2341,6 +2399,7 @@ pub fn list_resiliency_group_associations(req: ListResiliencyGroupAssociationsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.ListResiliencyGroupAssociations", method: "DirectConnect/ListResiliencyGroupAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resiliency_group_associations_match(f) }, { res, mode => distilled.json_body<ListResiliencyGroupAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2376,6 +2435,7 @@ pub fn list_resiliency_groups(req: ListResiliencyGroupsRequest) -> ListResilienc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.ListResiliencyGroups", method: "DirectConnect/ListResiliencyGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resiliency_groups_match(f) }, { res, mode => distilled.json_body<ListResiliencyGroupsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2416,6 +2476,7 @@ pub fn list_virtual_interface_routes(req: ListVirtualInterfaceRoutesRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.ListVirtualInterfaceRoutes", method: "DirectConnect/ListVirtualInterfaceRoutes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_interface_routes_match(f) }, { res, mode => distilled.json_body<ListVirtualInterfaceRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2454,6 +2515,7 @@ pub fn list_virtual_interface_test_history(req: ListVirtualInterfaceTestHistoryR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.ListVirtualInterfaceTestHistory", method: "DirectConnect/ListVirtualInterfaceTestHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_virtual_interface_test_history_match(f) }, { res, mode => distilled.json_body<ListVirtualInterfaceTestHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2496,6 +2558,7 @@ pub fn start_bgp_failover_test(req: StartBgpFailoverTestRequest) -> StartBgpFail
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.StartBgpFailoverTest", method: "DirectConnect/StartBgpFailoverTest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_bgp_failover_test_match(f) }, { res, mode => distilled.json_body<StartBgpFailoverTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2529,6 +2592,7 @@ pub fn stop_bgp_failover_test(req: StopBgpFailoverTestRequest) -> StopBgpFailove
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.StopBgpFailoverTest", method: "DirectConnect/StopBgpFailoverTest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_bgp_failover_test_match(f) }, { res, mode => distilled.json_body<StopBgpFailoverTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2567,6 +2631,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.TagResource", method: "DirectConnect/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2603,6 +2668,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.UntagResource", method: "DirectConnect/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2640,6 +2706,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> Connection
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.UpdateConnection", method: "DirectConnect/UpdateConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connection_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2675,6 +2742,7 @@ pub fn update_connections_billing_mode(req: UpdateConnectionsBillingModeRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.UpdateConnectionsBillingMode", method: "DirectConnect/UpdateConnectionsBillingMode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connections_billing_mode_match(f) }, { res, mode => distilled.json_body<UpdateConnectionsBillingModeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2709,6 +2777,7 @@ pub fn update_direct_connect_gateway(req: UpdateDirectConnectGatewayRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.UpdateDirectConnectGateway", method: "DirectConnect/UpdateDirectConnectGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_direct_connect_gateway_match(f) }, { res, mode => distilled.json_body<UpdateDirectConnectGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2745,6 +2814,7 @@ pub fn update_direct_connect_gateway_association(req: UpdateDirectConnectGateway
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.UpdateDirectConnectGatewayAssociation", method: "DirectConnect/UpdateDirectConnectGatewayAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_direct_connect_gateway_association_match(f) }, { res, mode => distilled.json_body<UpdateDirectConnectGatewayAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2788,6 +2858,7 @@ pub fn update_lag(req: UpdateLagRequest) -> Lag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.UpdateLag", method: "DirectConnect/UpdateLag", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lag_match(f) }, { res, mode => distilled.json_body<Lag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2823,6 +2894,7 @@ pub fn update_resiliency_group(req: UpdateResiliencyGroupRequest) -> UpdateResil
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.UpdateResiliencyGroup", method: "DirectConnect/UpdateResiliencyGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resiliency_group_match(f) }, { res, mode => distilled.json_body<UpdateResiliencyGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2868,6 +2940,7 @@ pub fn update_virtual_interface_attributes(req: UpdateVirtualInterfaceAttributes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DirectConnect.UpdateVirtualInterfaceAttributes", method: "DirectConnect/UpdateVirtualInterfaceAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_virtual_interface_attributes_match(f) }, { res, mode => distilled.json_body<VirtualInterface>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

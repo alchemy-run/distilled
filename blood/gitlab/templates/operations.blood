@@ -16,6 +16,7 @@ pub fn get_templates_dockerfile(req: GetTemplatesDockerfileRequest) -> APIEntiti
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTemplatesDockerfile", method: "GitLabTemplates/GetTemplatesDockerfile", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/templates/dockerfiles/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -40,6 +41,7 @@ priv fn get_templates_dockerfiles_linked(req: GetTemplatesDockerfilesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTemplatesDockerfiles", method: "GitLabTemplates/GetTemplatesDockerfiles", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/templates/dockerfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_templates_dockerfiles_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn get_templates_gitignore(req: GetTemplatesGitignoreRequest) -> APIEntities
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTemplatesGitignore", method: "GitLabTemplates/GetTemplatesGitignore", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/templates/gitignores/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -120,6 +123,7 @@ priv fn get_templates_gitignores_linked(req: GetTemplatesGitignoresRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTemplatesGitignores", method: "GitLabTemplates/GetTemplatesGitignores", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/templates/gitignores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_templates_gitignores_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -176,6 +180,7 @@ pub fn get_templates_gitlab_ci_yml(req: GetTemplatesGitlabCiYmlRequest) -> APIEn
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTemplatesGitlabCiYml", method: "GitLabTemplates/GetTemplatesGitlabCiYml", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/templates/gitlab_ci_ymls/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -200,6 +205,7 @@ priv fn get_templates_gitlab_ci_ymls_linked(req: GetTemplatesGitlabCiYmlsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTemplatesGitlabCiYmls", method: "GitLabTemplates/GetTemplatesGitlabCiYmls", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/templates/gitlab_ci_ymls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_templates_gitlab_ci_ymls_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -264,6 +270,7 @@ pub fn get_templates_license(req: GetTemplatesLicenseRequest) -> APIEntitiesLice
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTemplatesLicense", method: "GitLabTemplates/GetTemplatesLicense", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/templates/licenses/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("project", distilled.told(req.project)), ("fullname", distilled.told(req.fullname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesLicense>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -291,6 +298,7 @@ priv fn get_templates_licenses_linked(req: GetTemplatesLicensesRequest) -> (Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetTemplatesLicenses", method: "GitLabTemplates/GetTemplatesLicenses", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/templates/licenses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("popular", distilled.told(req.popular)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_templates_licenses_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

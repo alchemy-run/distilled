@@ -27,6 +27,7 @@ pub fn create_project_vulnerability(req: CreateProjectVulnerabilityRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectVulnerability", method: "GitLabVulnerabilities/CreateProjectVulnerability", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/vulnerabilities")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn create_security_group_vulnerability_export(req: CreateSecurityGroupVulner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateSecurityGroupVulnerabilityExport", method: "GitLabVulnerabilities/CreateSecurityGroupVulnerabilityExport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/security/groups/{id}/vulnerability_exports")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerabilityExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn create_security_project_vulnerability_archive_export(req: CreateSecurityP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateSecurityProjectVulnerabilityArchiveExport", method: "GitLabVulnerabilities/CreateSecurityProjectVulnerabilityArchiveExport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/security/projects/{id}/vulnerability_archive_exports")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerabilityArchiveExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn create_security_project_vulnerability_export(req: CreateSecurityProjectVu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateSecurityProjectVulnerabilityExport", method: "GitLabVulnerabilities/CreateSecurityProjectVulnerabilityExport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/security/projects/{id}/vulnerability_exports")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerabilityExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -134,6 +138,7 @@ pub fn create_security_vulnerability_export(req: CreateSecurityVulnerabilityExpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateSecurityVulnerabilityExport", method: "GitLabVulnerabilities/CreateSecurityVulnerabilityExport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/security/vulnerability_exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerabilityExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -158,6 +163,7 @@ pub fn create_vulnerability_confirm(req: CreateVulnerabilityConfirmRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateVulnerabilityConfirm", method: "GitLabVulnerabilities/CreateVulnerabilityConfirm", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vulnerabilities/{id}/confirm")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -176,6 +182,7 @@ pub fn create_vulnerability_dismiss(req: CreateVulnerabilityDismissRequest) -> A
     target.push("/dismiss")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateVulnerabilityDismiss", method: "GitLabVulnerabilities/CreateVulnerabilityDismiss", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vulnerabilities/{id}/dismiss")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -201,6 +208,7 @@ pub fn create_vulnerability_flags_ai_detection(req: CreateVulnerabilityFlagsAiDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateVulnerabilityFlagsAiDetection", method: "GitLabVulnerabilities/CreateVulnerabilityFlagsAiDetection", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vulnerabilities/{vulnerability_id}/flags/ai_detection")), ("gitlab.vulnerability_id", .Str(req.vulnerability_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vulnerability_id", distilled.to_value(req.vulnerability_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -227,6 +235,7 @@ pub fn create_vulnerability_issue_link(req: CreateVulnerabilityIssueLinkRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/vulnerabilities/{id}/issue_links"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateVulnerabilityIssueLink", method: "GitLabVulnerabilities/CreateVulnerabilityIssueLink", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerabilityIssueLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -251,6 +260,7 @@ pub fn create_vulnerability_resolve(req: CreateVulnerabilityResolveRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateVulnerabilityResolve", method: "GitLabVulnerabilities/CreateVulnerabilityResolve", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vulnerabilities/{id}/resolve")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -275,6 +285,7 @@ pub fn create_vulnerability_revert(req: CreateVulnerabilityRevertRequest) -> API
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateVulnerabilityRevert", method: "GitLabVulnerabilities/CreateVulnerabilityRevert", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vulnerabilities/{id}/revert")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -296,6 +307,7 @@ pub fn delete_vulnerability_issue_link(req: DeleteVulnerabilityIssueLinkRequest)
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.issue_link_id", .Int(req.issue_link_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteVulnerabilityIssueLink", method: "GitLabVulnerabilities/DeleteVulnerabilityIssueLink", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_link_id", distilled.to_value(req.issue_link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerabilityIssueLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -322,6 +334,7 @@ priv fn get_project_vulnerabilities_linked(req: GetProjectVulnerabilitiesRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectVulnerabilities", method: "GitLabVulnerabilities/GetProjectVulnerabilities", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/vulnerabilities")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_vulnerabilities_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -405,6 +418,7 @@ priv fn get_project_vulnerability_findings_linked(req: GetProjectVulnerabilityFi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectVulnerabilityFindings", method: "GitLabVulnerabilities/GetProjectVulnerabilityFindings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/vulnerability_findings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("report_type", distilled.told(req.report_type)), ("scope", distilled.told(req.r#scope)), ("severity", distilled.told(req.severity)), ("pipeline_id", distilled.told(req.pipeline_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_vulnerability_findings_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -471,6 +485,7 @@ pub fn get_security_vulnerability_archive_export(req: GetSecurityVulnerabilityAr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/security/vulnerability_archive_exports/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetSecurityVulnerabilityArchiveExport", method: "GitLabVulnerabilities/GetSecurityVulnerabilityArchiveExport", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerabilityArchiveExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -492,6 +507,7 @@ pub fn get_security_vulnerability_archive_export_download(req: GetSecurityVulner
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/security/vulnerability_archive_exports/{id}/download"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetSecurityVulnerabilityArchiveExportDownload", method: "GitLabVulnerabilities/GetSecurityVulnerabilityArchiveExportDownload", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -509,6 +525,7 @@ pub fn get_security_vulnerability_export(req: GetSecurityVulnerabilityExportRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/security/vulnerability_exports/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetSecurityVulnerabilityExport", method: "GitLabVulnerabilities/GetSecurityVulnerabilityExport", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerabilityExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -531,6 +548,7 @@ pub fn get_security_vulnerability_export_download(req: GetSecurityVulnerabilityE
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/security/vulnerability_exports/{id}/download"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetSecurityVulnerabilityExportDownload", method: "GitLabVulnerabilities/GetSecurityVulnerabilityExportDownload", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -546,6 +564,7 @@ pub fn get_vulnerability(req: GetVulnerabilityRequest) -> APIEntitiesVulnerabili
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetVulnerability", method: "GitLabVulnerabilities/GetVulnerability", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/vulnerabilities/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesVulnerability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -564,6 +583,7 @@ pub fn get_vulnerability_issue_links(req: GetVulnerabilityIssueLinksRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/vulnerabilities/{id}/issue_links"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetVulnerabilityIssueLinks", method: "GitLabVulnerabilities/GetVulnerabilityIssueLinks", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesVulnerabilityRelatedIssue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

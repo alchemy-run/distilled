@@ -34,6 +34,7 @@ pub fn create_org(req: CreateOrgRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.CreateOrg", method: "ForgejoOrganization/CreateOrg", system: "forgejo-api", attributes: [("url.template", .Str("/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_org_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn create_org_repo(req: CreateOrgRepoRequest) -> Repository
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.CreateOrgRepo", method: "ForgejoOrganization/CreateOrgRepo", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/repos")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_org_repo_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn create_org_variable(req: CreateOrgVariableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.CreateOrgVariable", method: "ForgejoOrganization/CreateOrgVariable", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables/{variablename}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.variablename", .Str(req.variablename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("variablename", distilled.to_value(req.variablename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_org_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +142,7 @@ pub fn delete_org(req: DeleteOrgRequest) -> ()
     distilled.push_label(mut target, "org", req.org)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.DeleteOrg", method: "ForgejoOrganization/DeleteOrg", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_org_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +170,7 @@ pub fn delete_org_runner(req: DeleteOrgRunnerRequest) -> ()
     distilled.push_label(mut target, "runner_id", req.runner_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.DeleteOrgRunner", method: "ForgejoOrganization/DeleteOrgRunner", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners/{runner_id}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_org_runner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +198,7 @@ pub fn delete_org_secret(req: DeleteOrgSecretRequest) -> ()
     distilled.push_label(mut target, "secretname", req.secretname)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.DeleteOrgSecret", method: "ForgejoOrganization/DeleteOrgSecret", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets/{secretname}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.secretname", .Str(req.secretname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secretname", distilled.to_value(req.secretname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_org_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +226,7 @@ pub fn delete_org_variable(req: DeleteOrgVariableRequest) -> ()
     distilled.push_label(mut target, "variablename", req.variablename)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.DeleteOrgVariable", method: "ForgejoOrganization/DeleteOrgVariable", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables/{variablename}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.variablename", .Str(req.variablename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("variablename", distilled.to_value(req.variablename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_org_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +264,7 @@ pub fn edit_org(req: EditOrgRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.EditOrg", method: "ForgejoOrganization/EditOrg", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_org_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +289,7 @@ pub fn get_org(req: GetOrgRequest) -> Organization
     distilled.push_label(mut target, "org", req.org)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetOrg", method: "ForgejoOrganization/GetOrg", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +316,7 @@ pub fn get_org_runner(req: GetOrgRunnerRequest) -> ActionRunner
     distilled.push_label(mut target, "runner_id", req.runner_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetOrgRunner", method: "ForgejoOrganization/GetOrgRunner", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners/{runner_id}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.runner_id", .Str(req.runner_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_runner_match(f) }, { res, mode => distilled.json_body<ActionRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +352,7 @@ pub fn get_org_runners(req: GetOrgRunnersRequest) -> Vec<ActionRunner>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetOrgRunners", method: "ForgejoOrganization/GetOrgRunners", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("visible", distilled.told(req.visible)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_runners_match(f) }, { res, mode => distilled.json_body<Vec<ActionRunner>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +380,7 @@ pub fn get_org_variable(req: GetOrgVariableRequest) -> ActionVariable
     distilled.push_label(mut target, "variablename", req.variablename)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetOrgVariable", method: "ForgejoOrganization/GetOrgVariable", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables/{variablename}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.variablename", .Str(req.variablename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("variablename", distilled.to_value(req.variablename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_variable_match(f) }, { res, mode => distilled.json_body<ActionVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +414,7 @@ pub fn get_org_variables_list(req: GetOrgVariablesListRequest) -> Vec<ActionVari
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetOrgVariablesList", method: "ForgejoOrganization/GetOrgVariablesList", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_variables_list_match(f) }, { res, mode => distilled.json_body<Vec<ActionVariable>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +444,7 @@ pub fn org_add_team_member(req: OrgAddTeamMemberRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}/members/{username}")), ("forgejo.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgAddTeamMember", method: "ForgejoOrganization/OrgAddTeamMember", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_add_team_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +475,7 @@ pub fn org_add_team_repository(req: OrgAddTeamRepositoryRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}/repos/{org}/{repo}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgAddTeamRepository", method: "ForgejoOrganization/OrgAddTeamRepository", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("org", distilled.to_value(req.org)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_add_team_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +503,7 @@ pub fn org_block_user(req: OrgBlockUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgBlockUser", method: "ForgejoOrganization/OrgBlockUser", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/block/{username}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_block_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +532,7 @@ pub fn org_check_quota(req: OrgCheckQuotaRequest) -> bool
     distilled.push_query(mut target, "subject", req.subject)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgCheckQuota", method: "ForgejoOrganization/OrgCheckQuota", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/quota/check")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("subject", distilled.to_value(req.subject))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_check_quota_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +561,7 @@ pub fn org_conceal_member(req: OrgConcealMemberRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgConcealMember", method: "ForgejoOrganization/OrgConcealMember", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/public_members/{username}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_conceal_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +598,7 @@ pub fn org_create_hook(req: OrgCreateHookRequest) -> Hook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.OrgCreateHook", method: "ForgejoOrganization/OrgCreateHook", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/hooks")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_create_hook_match(f) }, { res, mode => distilled.json_body<Hook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -615,6 +634,7 @@ pub fn org_create_label(req: OrgCreateLabelRequest) -> Label
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.OrgCreateLabel", method: "ForgejoOrganization/OrgCreateLabel", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/labels")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_create_label_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +673,7 @@ pub fn org_create_team(req: OrgCreateTeamRequest) -> Team
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.OrgCreateTeam", method: "ForgejoOrganization/OrgCreateTeam", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/teams")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_create_team_match(f) }, { res, mode => distilled.json_body<Team>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +699,7 @@ pub fn org_delete_avatar(req: OrgDeleteAvatarRequest) -> ()
     target.push("/avatar")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgDeleteAvatar", method: "ForgejoOrganization/OrgDeleteAvatar", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/avatar")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_delete_avatar_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -705,6 +727,7 @@ pub fn org_delete_hook(req: OrgDeleteHookRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{id}")), ("forgejo.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgDeleteHook", method: "ForgejoOrganization/OrgDeleteHook", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_delete_hook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -732,6 +755,7 @@ pub fn org_delete_label(req: OrgDeleteLabelRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/labels/{id}")), ("forgejo.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgDeleteLabel", method: "ForgejoOrganization/OrgDeleteLabel", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_delete_label_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +781,7 @@ pub fn org_delete_member(req: OrgDeleteMemberRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgDeleteMember", method: "ForgejoOrganization/OrgDeleteMember", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/members/{username}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_delete_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +807,7 @@ pub fn org_delete_team(req: OrgDeleteTeamRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgDeleteTeam", method: "ForgejoOrganization/OrgDeleteTeam", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_delete_team_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +845,7 @@ pub fn org_edit_hook(req: OrgEditHookRequest) -> Hook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{id}")), ("forgejo.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgEditHook", method: "ForgejoOrganization/OrgEditHook", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_edit_hook_match(f) }, { res, mode => distilled.json_body<Hook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +884,7 @@ pub fn org_edit_label(req: OrgEditLabelRequest) -> Label
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/labels/{id}")), ("forgejo.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgEditLabel", method: "ForgejoOrganization/OrgEditLabel", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_edit_label_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +923,7 @@ pub fn org_edit_team(req: OrgEditTeamRequest) -> Team
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgEditTeam", method: "ForgejoOrganization/OrgEditTeam", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_edit_team_match(f) }, { res, mode => distilled.json_body<Team>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +947,7 @@ pub fn org_get_all(req: OrgGetAllRequest) -> Vec<Organization>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgGetAll", method: "ForgejoOrganization/OrgGetAll", system: "forgejo-api", attributes: [("url.template", .Str("/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<Vec<Organization>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -942,6 +972,7 @@ pub fn org_get_hook(req: OrgGetHookRequest) -> Hook
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/hooks/{id}")), ("forgejo.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgGetHook", method: "ForgejoOrganization/OrgGetHook", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_get_hook_match(f) }, { res, mode => distilled.json_body<Hook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -969,6 +1000,7 @@ pub fn org_get_label(req: OrgGetLabelRequest) -> Label
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/labels/{id}")), ("forgejo.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgGetLabel", method: "ForgejoOrganization/OrgGetLabel", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_get_label_match(f) }, { res, mode => distilled.json_body<Label>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -994,6 +1026,7 @@ pub fn org_get_quota(req: OrgGetQuotaRequest) -> QuotaInfo
     target.push("/quota")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgGetQuota", method: "ForgejoOrganization/OrgGetQuota", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/quota")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_get_quota_match(f) }, { res, mode => distilled.json_body<QuotaInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1020,6 +1053,7 @@ pub fn org_get_team(req: OrgGetTeamRequest) -> Team
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgGetTeam", method: "ForgejoOrganization/OrgGetTeam", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_get_team_match(f) }, { res, mode => distilled.json_body<Team>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1081,7 @@ pub fn org_get_user_permissions(req: OrgGetUserPermissionsRequest) -> Organizati
     target.push("/permissions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgGetUserPermissions", method: "ForgejoOrganization/OrgGetUserPermissions", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/orgs/{org}/permissions")), ("forgejo.username", .Str(req.username.clone())), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_get_user_permissions_match(f) }, { res, mode => distilled.json_body<OrganizationPermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1108,7 @@ pub fn org_is_member(req: OrgIsMemberRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgIsMember", method: "ForgejoOrganization/OrgIsMember", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/members/{username}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_is_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1098,6 +1134,7 @@ pub fn org_is_public_member(req: OrgIsPublicMemberRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgIsPublicMember", method: "ForgejoOrganization/OrgIsPublicMember", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/public_members/{username}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_is_public_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1166,7 @@ pub fn org_list_actions_secrets(req: OrgListActionsSecretsRequest) -> Vec<Secret
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListActionsSecrets", method: "ForgejoOrganization/OrgListActionsSecrets", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_actions_secrets_match(f) }, { res, mode => distilled.json_body<Vec<Secret>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1201,7 @@ pub fn org_list_activity_feeds(req: OrgListActivityFeedsRequest) -> Vec<Activity
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListActivityFeeds", method: "ForgejoOrganization/OrgListActivityFeeds", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/activities/feeds")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("date", distilled.told(req.date)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_activity_feeds_match(f) }, { res, mode => distilled.json_body<Vec<Activity>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1188,6 +1227,7 @@ pub fn org_list_blocked_users(req: OrgListBlockedUsersRequest) -> Vec<BlockedUse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListBlockedUsers", method: "ForgejoOrganization/OrgListBlockedUsers", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/list_blocked")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<Vec<BlockedUser>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -1214,6 +1254,7 @@ pub fn org_list_current_user_orgs(req: OrgListCurrentUserOrgsRequest) -> Vec<Org
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListCurrentUserOrgs", method: "ForgejoOrganization/OrgListCurrentUserOrgs", system: "forgejo-api", attributes: [("url.template", .Str("/user/orgs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_current_user_orgs_match(f) }, { res, mode => distilled.json_body<Vec<Organization>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1286,7 @@ pub fn org_list_hooks(req: OrgListHooksRequest) -> Vec<Hook>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListHooks", method: "ForgejoOrganization/OrgListHooks", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/hooks")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_hooks_match(f) }, { res, mode => distilled.json_body<Vec<Hook>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1320,7 @@ pub fn org_list_labels(req: OrgListLabelsRequest) -> Vec<Label>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListLabels", method: "ForgejoOrganization/OrgListLabels", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/labels")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_labels_match(f) }, { res, mode => distilled.json_body<Vec<Label>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1351,7 @@ pub fn org_list_members(req: OrgListMembersRequest) -> Vec<User>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListMembers", method: "ForgejoOrganization/OrgListMembers", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/members")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_members_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1382,7 @@ pub fn org_list_public_members(req: OrgListPublicMembersRequest) -> Vec<User>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListPublicMembers", method: "ForgejoOrganization/OrgListPublicMembers", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/public_members")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_public_members_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1369,6 +1414,7 @@ pub fn org_list_quota_artifacts(req: OrgListQuotaArtifactsRequest) -> Vec<QuotaU
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListQuotaArtifacts", method: "ForgejoOrganization/OrgListQuotaArtifacts", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/quota/artifacts")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_quota_artifacts_match(f) }, { res, mode => distilled.json_body<Vec<QuotaUsedArtifact>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1447,7 @@ pub fn org_list_quota_attachments(req: OrgListQuotaAttachmentsRequest) -> Vec<Qu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListQuotaAttachments", method: "ForgejoOrganization/OrgListQuotaAttachments", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/quota/attachments")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_quota_attachments_match(f) }, { res, mode => distilled.json_body<Vec<QuotaUsedAttachment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1433,6 +1480,7 @@ pub fn org_list_quota_packages(req: OrgListQuotaPackagesRequest) -> Vec<QuotaUse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListQuotaPackages", method: "ForgejoOrganization/OrgListQuotaPackages", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/quota/packages")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_quota_packages_match(f) }, { res, mode => distilled.json_body<Vec<QuotaUsedPackage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1464,6 +1512,7 @@ pub fn org_list_repos(req: OrgListReposRequest) -> Vec<Repository>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListRepos", method: "ForgejoOrganization/OrgListRepos", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/repos")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_repos_match(f) }, { res, mode => distilled.json_body<Vec<Repository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1499,6 +1548,7 @@ pub fn org_list_team_activity_feeds(req: OrgListTeamActivityFeedsRequest) -> Vec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}/activities/feeds"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgListTeamActivityFeeds", method: "ForgejoOrganization/OrgListTeamActivityFeeds", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("date", distilled.told(req.date)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_team_activity_feeds_match(f) }, { res, mode => distilled.json_body<Vec<Activity>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1526,6 +1576,7 @@ pub fn org_list_team_member(req: OrgListTeamMemberRequest) -> User
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}/members/{username}")), ("forgejo.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgListTeamMember", method: "ForgejoOrganization/OrgListTeamMember", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_team_member_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1559,6 +1610,7 @@ pub fn org_list_team_members(req: OrgListTeamMembersRequest) -> Vec<User>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}/members"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgListTeamMembers", method: "ForgejoOrganization/OrgListTeamMembers", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_team_members_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1641,7 @@ pub fn org_list_team_repo(req: OrgListTeamRepoRequest) -> Repository
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}/repos/{org}/{repo}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgListTeamRepo", method: "ForgejoOrganization/OrgListTeamRepo", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("org", distilled.to_value(req.org)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_team_repo_match(f) }, { res, mode => distilled.json_body<Repository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1674,7 @@ pub fn org_list_team_repos(req: OrgListTeamReposRequest) -> Vec<Repository>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}/repos"))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgListTeamRepos", method: "ForgejoOrganization/OrgListTeamRepos", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_team_repos_match(f) }, { res, mode => distilled.json_body<Vec<Repository>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1652,6 +1706,7 @@ pub fn org_list_teams(req: OrgListTeamsRequest) -> Vec<Team>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListTeams", method: "ForgejoOrganization/OrgListTeams", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/teams")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_teams_match(f) }, { res, mode => distilled.json_body<Vec<Team>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1738,7 @@ pub fn org_list_user_orgs(req: OrgListUserOrgsRequest) -> Vec<Organization>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgListUserOrgs", method: "ForgejoOrganization/OrgListUserOrgs", system: "forgejo-api", attributes: [("url.template", .Str("/users/{username}/orgs")), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_list_user_orgs_match(f) }, { res, mode => distilled.json_body<Vec<Organization>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1765,7 @@ pub fn org_publicize_member(req: OrgPublicizeMemberRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgPublicizeMember", method: "ForgejoOrganization/OrgPublicizeMember", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/public_members/{username}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_publicize_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1737,6 +1794,7 @@ pub fn org_remove_team_member(req: OrgRemoveTeamMemberRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}/members/{username}")), ("forgejo.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgRemoveTeamMember", method: "ForgejoOrganization/OrgRemoveTeamMember", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_remove_team_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1768,6 +1826,7 @@ pub fn org_remove_team_repository(req: OrgRemoveTeamRepositoryRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/teams/{id}/repos/{org}/{repo}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "forgejo.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Forgejo.OrgRemoveTeamRepository", method: "ForgejoOrganization/OrgRemoveTeamRepository", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("org", distilled.to_value(req.org)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_remove_team_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1796,6 +1855,7 @@ pub fn org_search_run_jobs(req: OrgSearchRunJobsRequest) -> Vec<ActionRunJob>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgSearchRunJobs", method: "ForgejoOrganization/OrgSearchRunJobs", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners/jobs")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("labels", distilled.told(req.labels))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_search_run_jobs_match(f) }, { res, mode => distilled.json_body<Vec<ActionRunJob>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1822,6 +1882,7 @@ pub fn org_unblock_user(req: OrgUnblockUserRequest) -> ()
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Forgejo.OrgUnblockUser", method: "ForgejoOrganization/OrgUnblockUser", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/unblock/{username}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_unblock_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1853,6 +1914,7 @@ pub fn org_update_avatar(req: OrgUpdateAvatarRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.OrgUpdateAvatar", method: "ForgejoOrganization/OrgUpdateAvatar", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/avatar")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => org_update_avatar_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1886,6 +1948,7 @@ pub fn register_org_runner(req: RegisterOrgRunnerRequest) -> RegisterRunnerRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.RegisterOrgRunner", method: "ForgejoOrganization/RegisterOrgRunner", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => register_org_runner_match(f) }, { res, mode => distilled.json_body<RegisterRunnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1918,6 +1981,7 @@ pub fn rename_org(req: RenameOrgRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.RenameOrg", method: "ForgejoOrganization/RenameOrg", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/rename")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_org_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1955,6 +2019,7 @@ pub fn search_team(req: SearchTeamRequest) -> SearchTeamResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.SearchTeam", method: "ForgejoOrganization/SearchTeam", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/teams/search")), ("forgejo.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("q", distilled.told(req.q)), ("include_desc", distilled.told(req.include_desc)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_team_match(f) }, { res, mode => distilled.json_body<SearchTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1987,6 +2052,7 @@ pub fn update_org_secret(req: UpdateOrgSecretRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UpdateOrgSecret", method: "ForgejoOrganization/UpdateOrgSecret", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets/{secretname}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.secretname", .Str(req.secretname.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secretname", distilled.to_value(req.secretname))], ["data"], [], []) }
     match move distilled.execute(op, to, call, { f => update_org_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2021,6 +2087,7 @@ pub fn update_org_variable(req: UpdateOrgVariableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Forgejo.UpdateOrgVariable", method: "ForgejoOrganization/UpdateOrgVariable", system: "forgejo-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables/{variablename}")), ("forgejo.org", .Str(req.org.clone())), ("forgejo.variablename", .Str(req.variablename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("variablename", distilled.to_value(req.variablename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_org_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

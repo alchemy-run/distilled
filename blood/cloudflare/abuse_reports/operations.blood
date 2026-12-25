@@ -69,6 +69,7 @@ pub fn create_abuse_report(req: CreateAbuseReportRequest) -> Option<str>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAbuseReport", method: "AbuseReports/CreateAbuseReport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports/{report_param}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.report_param", .Str(req.report_param.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_param", distilled.to_value(req.report_param))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_abuse_report_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn get_abuse_report(req: GetAbuseReportRequest) -> GetAbuseReportResponse
     distilled.push_label(mut target, "report_param", req.report_param)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAbuseReport", method: "AbuseReports/GetAbuseReport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports/{report_param}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.report_param", .Str(req.report_param.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_param", distilled.to_value(req.report_param))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAbuseReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -108,6 +110,7 @@ pub fn get_abuse_report_submitted(req: GetAbuseReportSubmittedRequest) -> GetAbu
     distilled.push_label(mut target, "report_id", req.report_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAbuseReportSubmitted", method: "AbuseReports/GetAbuseReportSubmitted", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports/submitted/{report_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.report_id", .Str(req.report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_id", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAbuseReportSubmittedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -131,6 +134,7 @@ pub fn get_appeal_eligibility(req: GetAppealEligibilityRequest) -> GetAppealElig
     target.push("/appeals/eligibility")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAppealEligibility", method: "AbuseReports/GetAppealEligibility", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports/{report_id}/appeals/eligibility")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.report_id", .Str(req.report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_id", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAppealEligibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -189,6 +193,7 @@ priv fn list_abuse_reports_linked(req: ListAbuseReportsRequest) -> (ListAbuseRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAbuseReports", method: "AbuseReports/ListAbuseReports", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort)), ("search", distilled.told(req.search)), ("domain", distilled.told(req.domain)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type)), ("mitigation_status", distilled.told(req.mitigation_status)), ("pending_notice", distilled.told(req.pending_notice))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_abuse_reports_match(f) }, { res, mode => list_abuse_reports_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +265,7 @@ pub fn list_abuse_reports_submitted(req: ListAbuseReportsSubmittedRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAbuseReportsSubmitted", method: "AbuseReports/ListAbuseReportsSubmitted", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports/submitted")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort)), ("id", distilled.told(req.id)), ("domain", distilled.told(req.domain)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListAbuseReportsSubmittedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -286,6 +292,7 @@ pub fn list_emails(req: ListEmailsRequest) -> ListEmailsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEmails", method: "AbuseReports/ListEmails", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports/{report_id}/emails")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.report_id", .Str(req.report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_id", distilled.to_value(req.report_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListEmailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -311,6 +318,7 @@ pub fn list_emails_submitted(req: ListEmailsSubmittedRequest) -> ListEmailsSubmi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEmailsSubmitted", method: "AbuseReports/ListEmailsSubmitted", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports/submitted/{report_id}/emails")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.report_id", .Str(req.report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_id", distilled.to_value(req.report_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListEmailsSubmittedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -357,6 +365,7 @@ priv fn list_mitigations_linked(req: ListMitigationsRequest) -> (ListMitigations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMitigations", method: "AbuseReports/ListMitigations", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports/{report_id}/mitigations")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.report_id", .Str(req.report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_id", distilled.to_value(req.report_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort)), ("type", distilled.told(req.r#type)), ("effective_before", distilled.told(req.effective_before)), ("effective_after", distilled.told(req.effective_after)), ("status", distilled.told(req.status)), ("entity_type", distilled.told(req.entity_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_mitigations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -413,6 +422,7 @@ pub fn review_mitigation(req: ReviewMitigationRequest) -> Option<Vec<MitigationL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReviewMitigation", method: "AbuseReports/ReviewMitigation", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/abuse-reports/{report_id}/mitigations/appeal")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.report_id", .Str(req.report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("report_id", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<MitigationListItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

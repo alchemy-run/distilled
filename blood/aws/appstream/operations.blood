@@ -35,6 +35,7 @@ pub fn associate_app_block_builder_app_block(req: AssociateAppBlockBuilderAppBlo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.AssociateAppBlockBuilderAppBlock", method: "AppStream/AssociateAppBlockBuilderAppBlock", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_app_block_builder_app_block_match(f) }, { res, mode => distilled.json_body<AssociateAppBlockBuilderAppBlockResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn associate_application_fleet(req: AssociateApplicationFleetRequest) -> Ass
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.AssociateApplicationFleet", method: "AppStream/AssociateApplicationFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_application_fleet_match(f) }, { res, mode => distilled.json_body<AssociateApplicationFleetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn associate_application_to_entitlement(req: AssociateApplicationToEntitleme
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.AssociateApplicationToEntitlement", method: "AppStream/AssociateApplicationToEntitlement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_application_to_entitlement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn associate_fleet(req: AssociateFleetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.AssociateFleet", method: "AppStream/AssociateFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +201,7 @@ pub fn associate_software_to_image_builder(req: AssociateSoftwareToImageBuilderR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.AssociateSoftwareToImageBuilder", method: "AppStream/AssociateSoftwareToImageBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_software_to_image_builder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +239,7 @@ pub fn batch_associate_user_stack(req: BatchAssociateUserStackRequest) -> BatchA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.BatchAssociateUserStack", method: "AppStream/BatchAssociateUserStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["UserName"], ["UserName"], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_user_stack_match(f) }, { res, mode => distilled.json_body<BatchAssociateUserStackResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +273,7 @@ pub fn batch_disassociate_user_stack(req: BatchDisassociateUserStackRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.BatchDisassociateUserStack", method: "AppStream/BatchDisassociateUserStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["UserName"], ["UserName"], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_user_stack_match(f) }, { res, mode => distilled.json_body<BatchDisassociateUserStackResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +318,7 @@ pub fn copy_image(req: CopyImageRequest) -> CopyImageResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CopyImage", method: "AppStream/CopyImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_image_match(f) }, { res, mode => distilled.json_body<CopyImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +372,7 @@ pub fn create_app_block(req: CreateAppBlockRequest) -> CreateAppBlockResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateAppBlock", method: "AppStream/CreateAppBlock", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_block_match(f) }, { res, mode => distilled.json_body<CreateAppBlockResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +426,7 @@ pub fn create_app_block_builder(req: CreateAppBlockBuilderRequest) -> CreateAppB
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateAppBlockBuilder", method: "AppStream/CreateAppBlockBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_block_builder_match(f) }, { res, mode => distilled.json_body<CreateAppBlockBuilderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -459,6 +469,7 @@ pub fn create_app_block_builder_streaming_url(req: CreateAppBlockBuilderStreamin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateAppBlockBuilderStreamingURL", method: "AppStream/CreateAppBlockBuilderStreamingURL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["StreamingURL"], []) }
     match move distilled.execute(op, to, call, { f => create_app_block_builder_streaming_url_match(f) }, { res, mode => distilled.json_body<CreateAppBlockBuilderStreamingURLResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +521,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateApplication", method: "AppStream/CreateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +568,7 @@ pub fn create_directory_config(req: CreateDirectoryConfigRequest) -> CreateDirec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateDirectoryConfig", method: "AppStream/CreateDirectoryConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AccountName", "AccountPassword"], ["AccountName", "AccountPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_directory_config_match(f) }, { res, mode => distilled.json_body<CreateDirectoryConfigResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -604,6 +617,7 @@ pub fn create_entitlement(req: CreateEntitlementRequest) -> CreateEntitlementRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateEntitlement", method: "AppStream/CreateEntitlement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_entitlement_match(f) }, { res, mode => distilled.json_body<CreateEntitlementResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +666,7 @@ pub fn create_export_image_task(req: CreateExportImageTaskRequest) -> CreateExpo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateExportImageTask", method: "AppStream/CreateExportImageTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_export_image_task_match(f) }, { res, mode => distilled.json_body<CreateExportImageTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +740,7 @@ pub fn create_fleet(req: CreateFleetRequest) -> CreateFleetResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateFleet", method: "AppStream/CreateFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_fleet_match(f) }, { res, mode => distilled.json_body<CreateFleetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -795,6 +811,7 @@ pub fn create_image_builder(req: CreateImageBuilderRequest) -> CreateImageBuilde
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateImageBuilder", method: "AppStream/CreateImageBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_image_builder_match(f) }, { res, mode => distilled.json_body<CreateImageBuilderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +856,7 @@ pub fn create_image_builder_streaming_url(req: CreateImageBuilderStreamingURLReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateImageBuilderStreamingURL", method: "AppStream/CreateImageBuilderStreamingURL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["StreamingURL"], []) }
     match move distilled.execute(op, to, call, { f => create_image_builder_streaming_url_match(f) }, { res, mode => distilled.json_body<CreateImageBuilderStreamingURLResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +912,7 @@ pub fn create_imported_image(req: CreateImportedImageRequest) -> CreateImportedI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateImportedImage", method: "AppStream/CreateImportedImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AppCatalogConfig"], [], []) }
     match move distilled.execute(op, to, call, { f => create_imported_image_match(f) }, { res, mode => distilled.json_body<CreateImportedImageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +978,7 @@ pub fn create_stack(req: CreateStackRequest) -> CreateStackResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateStack", method: "AppStream/CreateStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stack_match(f) }, { res, mode => distilled.json_body<CreateStackResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1007,6 +1027,7 @@ pub fn create_streaming_url(req: CreateStreamingURLRequest) -> CreateStreamingUR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateStreamingURL", method: "AppStream/CreateStreamingURL", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["StreamingURL"], []) }
     match move distilled.execute(op, to, call, { f => create_streaming_url_match(f) }, { res, mode => distilled.json_body<CreateStreamingURLResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1052,6 +1073,7 @@ pub fn create_theme_for_stack(req: CreateThemeForStackRequest) -> CreateThemeFor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateThemeForStack", method: "AppStream/CreateThemeForStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_theme_for_stack_match(f) }, { res, mode => distilled.json_body<CreateThemeForStackResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1107,6 +1129,7 @@ pub fn create_updated_image(req: CreateUpdatedImageRequest) -> CreateUpdatedImag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateUpdatedImage", method: "AppStream/CreateUpdatedImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_updated_image_match(f) }, { res, mode => distilled.json_body<CreateUpdatedImageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1167,7 @@ pub fn create_usage_report_subscription(req: CreateUsageReportSubscriptionReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateUsageReportSubscription", method: "AppStream/CreateUsageReportSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_usage_report_subscription_match(f) }, { res, mode => distilled.json_body<CreateUsageReportSubscriptionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1209,7 @@ pub fn create_user(req: CreateUserRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.CreateUser", method: "AppStream/CreateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["FirstName", "LastName", "UserName"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1222,6 +1247,7 @@ pub fn delete_app_block(req: DeleteAppBlockRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteAppBlock", method: "AppStream/DeleteAppBlock", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_block_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1259,6 +1285,7 @@ pub fn delete_app_block_builder(req: DeleteAppBlockBuilderRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteAppBlockBuilder", method: "AppStream/DeleteAppBlockBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_block_builder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1323,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteApplication", method: "AppStream/DeleteApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1332,6 +1360,7 @@ pub fn delete_directory_config(req: DeleteDirectoryConfigRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteDirectoryConfig", method: "AppStream/DeleteDirectoryConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_directory_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1397,7 @@ pub fn delete_entitlement(req: DeleteEntitlementRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteEntitlement", method: "AppStream/DeleteEntitlement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_entitlement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1404,6 +1434,7 @@ pub fn delete_fleet(req: DeleteFleetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteFleet", method: "AppStream/DeleteFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1472,7 @@ pub fn delete_image(req: DeleteImageRequest) -> DeleteImageResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteImage", method: "AppStream/DeleteImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_match(f) }, { res, mode => distilled.json_body<DeleteImageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1477,6 +1509,7 @@ pub fn delete_image_builder(req: DeleteImageBuilderRequest) -> DeleteImageBuilde
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteImageBuilder", method: "AppStream/DeleteImageBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_builder_match(f) }, { res, mode => distilled.json_body<DeleteImageBuilderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1514,6 +1547,7 @@ pub fn delete_image_permissions(req: DeleteImagePermissionsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteImagePermissions", method: "AppStream/DeleteImagePermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1551,6 +1585,7 @@ pub fn delete_stack(req: DeleteStackRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteStack", method: "AppStream/DeleteStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stack_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1623,7 @@ pub fn delete_theme_for_stack(req: DeleteThemeForStackRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteThemeForStack", method: "AppStream/DeleteThemeForStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_theme_for_stack_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1617,6 +1653,7 @@ pub fn delete_usage_report_subscription(req: DeleteUsageReportSubscriptionReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteUsageReportSubscription", method: "AppStream/DeleteUsageReportSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_usage_report_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1650,6 +1687,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DeleteUser", method: "AppStream/DeleteUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["UserName"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1685,6 +1723,7 @@ pub fn describe_app_block_builder_app_block_associations(req: DescribeAppBlockBu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeAppBlockBuilderAppBlockAssociations", method: "AppStream/DescribeAppBlockBuilderAppBlockAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_app_block_builder_app_block_associations_match(f) }, { res, mode => distilled.json_body<DescribeAppBlockBuilderAppBlockAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1736,6 +1775,7 @@ pub fn describe_app_block_builders(req: DescribeAppBlockBuildersRequest) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeAppBlockBuilders", method: "AppStream/DescribeAppBlockBuilders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_app_block_builders_match(f) }, { res, mode => distilled.json_body<DescribeAppBlockBuildersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1787,6 +1827,7 @@ pub fn describe_app_blocks(req: DescribeAppBlocksRequest) -> DescribeAppBlocksRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeAppBlocks", method: "AppStream/DescribeAppBlocks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_app_blocks_match(f) }, { res, mode => distilled.json_body<DescribeAppBlocksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1824,6 +1865,7 @@ pub fn describe_application_fleet_associations(req: DescribeApplicationFleetAsso
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeApplicationFleetAssociations", method: "AppStream/DescribeApplicationFleetAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_application_fleet_associations_match(f) }, { res, mode => distilled.json_body<DescribeApplicationFleetAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1859,6 +1901,7 @@ pub fn describe_applications(req: DescribeApplicationsRequest) -> DescribeApplic
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeApplications", method: "AppStream/DescribeApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_applications_match(f) }, { res, mode => distilled.json_body<DescribeApplicationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1895,6 +1938,7 @@ pub fn describe_app_license_usage(req: DescribeAppLicenseUsageRequest) -> Descri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeAppLicenseUsage", method: "AppStream/DescribeAppLicenseUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_app_license_usage_match(f) }, { res, mode => distilled.json_body<DescribeAppLicenseUsageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1935,6 +1979,7 @@ pub fn describe_directory_configs(req: DescribeDirectoryConfigsRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeDirectoryConfigs", method: "AppStream/DescribeDirectoryConfigs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AccountName", "AccountPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_directory_configs_match(f) }, { res, mode => distilled.json_body<DescribeDirectoryConfigsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1971,6 +2016,7 @@ pub fn describe_entitlements(req: DescribeEntitlementsRequest) -> DescribeEntitl
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeEntitlements", method: "AppStream/DescribeEntitlements", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_entitlements_match(f) }, { res, mode => distilled.json_body<DescribeEntitlementsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2006,6 +2052,7 @@ pub fn describe_fleets(req: DescribeFleetsRequest) -> DescribeFleetsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeFleets", method: "AppStream/DescribeFleets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleets_match(f) }, { res, mode => distilled.json_body<DescribeFleetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2042,6 +2089,7 @@ pub fn describe_image_builders(req: DescribeImageBuildersRequest) -> DescribeIma
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeImageBuilders", method: "AppStream/DescribeImageBuilders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_image_builders_match(f) }, { res, mode => distilled.json_body<DescribeImageBuildersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2077,6 +2125,7 @@ pub fn describe_image_permissions(req: DescribeImagePermissionsRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeImagePermissions", method: "AppStream/DescribeImagePermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_image_permissions_match(f) }, { res, mode => distilled.json_body<DescribeImagePermissionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2130,6 +2179,7 @@ pub fn describe_images(req: DescribeImagesRequest) -> DescribeImagesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeImages", method: "AppStream/DescribeImages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_images_match(f) }, { res, mode => distilled.json_body<DescribeImagesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2187,6 +2237,7 @@ pub fn describe_sessions(req: DescribeSessionsRequest) -> DescribeSessionsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeSessions", method: "AppStream/DescribeSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_sessions_match(f) }, { res, mode => distilled.json_body<DescribeSessionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2221,6 +2272,7 @@ pub fn describe_software_associations(req: DescribeSoftwareAssociationsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeSoftwareAssociations", method: "AppStream/DescribeSoftwareAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_software_associations_match(f) }, { res, mode => distilled.json_body<DescribeSoftwareAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2255,6 +2307,7 @@ pub fn describe_stacks(req: DescribeStacksRequest) -> DescribeStacksResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeStacks", method: "AppStream/DescribeStacks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stacks_match(f) }, { res, mode => distilled.json_body<DescribeStacksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2288,6 +2341,7 @@ pub fn describe_theme_for_stack(req: DescribeThemeForStackRequest) -> DescribeTh
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeThemeForStack", method: "AppStream/DescribeThemeForStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_theme_for_stack_match(f) }, { res, mode => distilled.json_body<DescribeThemeForStackResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2322,6 +2376,7 @@ pub fn describe_usage_report_subscriptions(req: DescribeUsageReportSubscriptions
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeUsageReportSubscriptions", method: "AppStream/DescribeUsageReportSubscriptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_usage_report_subscriptions_match(f) }, { res, mode => distilled.json_body<DescribeUsageReportSubscriptionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2358,6 +2413,7 @@ pub fn describe_users(req: DescribeUsersRequest) -> DescribeUsersResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeUsers", method: "AppStream/DescribeUsers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["FirstName", "LastName", "UserName"], []) }
     match move distilled.execute(op, to, call, { f => describe_users_match(f) }, { res, mode => distilled.json_body<DescribeUsersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2399,6 +2455,7 @@ pub fn describe_user_stack_associations(req: DescribeUserStackAssociationsReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DescribeUserStackAssociations", method: "AppStream/DescribeUserStackAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["UserName"], ["UserName"], []) }
     match move distilled.execute(op, to, call, { f => describe_user_stack_associations_match(f) }, { res, mode => distilled.json_body<DescribeUserStackAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2433,6 +2490,7 @@ pub fn disable_user(req: DisableUserRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DisableUser", method: "AppStream/DisableUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["UserName"], [], []) }
     match move distilled.execute(op, to, call, { f => disable_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2468,6 +2526,7 @@ pub fn disassociate_app_block_builder_app_block(req: DisassociateAppBlockBuilder
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DisassociateAppBlockBuilderAppBlock", method: "AppStream/DisassociateAppBlockBuilderAppBlock", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_app_block_builder_app_block_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2505,6 +2564,7 @@ pub fn disassociate_application_fleet(req: DisassociateApplicationFleetRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DisassociateApplicationFleet", method: "AppStream/DisassociateApplicationFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_application_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2542,6 +2602,7 @@ pub fn disassociate_application_from_entitlement(req: DisassociateApplicationFro
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DisassociateApplicationFromEntitlement", method: "AppStream/DisassociateApplicationFromEntitlement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_application_from_entitlement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2579,6 +2640,7 @@ pub fn disassociate_fleet(req: DisassociateFleetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DisassociateFleet", method: "AppStream/DisassociateFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2617,6 +2679,7 @@ pub fn disassociate_software_from_image_builder(req: DisassociateSoftwareFromIma
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DisassociateSoftwareFromImageBuilder", method: "AppStream/DisassociateSoftwareFromImageBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_software_from_image_builder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2655,6 +2718,7 @@ pub fn drain_session_instance(req: DrainSessionInstanceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.DrainSessionInstance", method: "AppStream/DrainSessionInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => drain_session_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2691,6 +2755,7 @@ pub fn enable_user(req: EnableUserRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.EnableUser", method: "AppStream/EnableUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["UserName"], [], []) }
     match move distilled.execute(op, to, call, { f => enable_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2718,6 +2783,7 @@ pub fn expire_session(req: ExpireSessionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.ExpireSession", method: "AppStream/ExpireSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2748,6 +2814,7 @@ pub fn get_export_image_task(req: GetExportImageTaskRequest) -> GetExportImageTa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.GetExportImageTask", method: "AppStream/GetExportImageTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_image_task_match(f) }, { res, mode => distilled.json_body<GetExportImageTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2776,6 +2843,7 @@ pub fn list_associated_fleets(req: ListAssociatedFleetsRequest) -> ListAssociate
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.ListAssociatedFleets", method: "AppStream/ListAssociatedFleets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListAssociatedFleetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2800,6 +2868,7 @@ pub fn list_associated_stacks(req: ListAssociatedStacksRequest) -> ListAssociate
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.ListAssociatedStacks", method: "AppStream/ListAssociatedStacks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListAssociatedStacksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2833,6 +2902,7 @@ pub fn list_entitled_applications(req: ListEntitledApplicationsRequest) -> ListE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.ListEntitledApplications", method: "AppStream/ListEntitledApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entitled_applications_match(f) }, { res, mode => distilled.json_body<ListEntitledApplicationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2869,6 +2939,7 @@ pub fn list_export_image_tasks(req: ListExportImageTasksRequest) -> ListExportIm
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.ListExportImageTasks", method: "AppStream/ListExportImageTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_export_image_tasks_match(f) }, { res, mode => distilled.json_body<ListExportImageTasksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2904,6 +2975,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.ListTagsForResource", method: "AppStream/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2944,6 +3016,7 @@ pub fn start_app_block_builder(req: StartAppBlockBuilderRequest) -> StartAppBloc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.StartAppBlockBuilder", method: "AppStream/StartAppBlockBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_app_block_builder_match(f) }, { res, mode => distilled.json_body<StartAppBlockBuilderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2988,6 +3061,7 @@ pub fn start_fleet(req: StartFleetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.StartFleet", method: "AppStream/StartFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3034,6 +3108,7 @@ pub fn start_image_builder(req: StartImageBuilderRequest) -> StartImageBuilderRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.StartImageBuilder", method: "AppStream/StartImageBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_image_builder_match(f) }, { res, mode => distilled.json_body<StartImageBuilderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3075,6 +3150,7 @@ pub fn start_software_deployment_to_image_builder(req: StartSoftwareDeploymentTo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.StartSoftwareDeploymentToImageBuilder", method: "AppStream/StartSoftwareDeploymentToImageBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_software_deployment_to_image_builder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3111,6 +3187,7 @@ pub fn stop_app_block_builder(req: StopAppBlockBuilderRequest) -> StopAppBlockBu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.StopAppBlockBuilder", method: "AppStream/StopAppBlockBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_app_block_builder_match(f) }, { res, mode => distilled.json_body<StopAppBlockBuilderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3145,6 +3222,7 @@ pub fn stop_fleet(req: StopFleetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.StopFleet", method: "AppStream/StopFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3179,6 +3257,7 @@ pub fn stop_image_builder(req: StopImageBuilderRequest) -> StopImageBuilderResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.StopImageBuilder", method: "AppStream/StopImageBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_image_builder_match(f) }, { res, mode => distilled.json_body<StopImageBuilderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3222,6 +3301,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.TagResource", method: "AppStream/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3260,6 +3340,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UntagResource", method: "AppStream/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3314,6 +3395,7 @@ pub fn update_app_block_builder(req: UpdateAppBlockBuilderRequest) -> UpdateAppB
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UpdateAppBlockBuilder", method: "AppStream/UpdateAppBlockBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_block_builder_match(f) }, { res, mode => distilled.json_body<UpdateAppBlockBuilderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3364,6 +3446,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UpdateApplication", method: "AppStream/UpdateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<UpdateApplicationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3408,6 +3491,7 @@ pub fn update_directory_config(req: UpdateDirectoryConfigRequest) -> UpdateDirec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UpdateDirectoryConfig", method: "AppStream/UpdateDirectoryConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AccountName", "AccountPassword"], ["AccountName", "AccountPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_directory_config_match(f) }, { res, mode => distilled.json_body<UpdateDirectoryConfigResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3452,6 +3536,7 @@ pub fn update_entitlement(req: UpdateEntitlementRequest) -> UpdateEntitlementRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UpdateEntitlement", method: "AppStream/UpdateEntitlement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_entitlement_match(f) }, { res, mode => distilled.json_body<UpdateEntitlementResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3530,6 +3615,7 @@ pub fn update_fleet(req: UpdateFleetRequest) -> UpdateFleetResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UpdateFleet", method: "AppStream/UpdateFleet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_fleet_match(f) }, { res, mode => distilled.json_body<UpdateFleetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3582,6 +3668,7 @@ pub fn update_image_builder(req: UpdateImageBuilderRequest) -> UpdateImageBuilde
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UpdateImageBuilder", method: "AppStream/UpdateImageBuilder", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_image_builder_match(f) }, { res, mode => distilled.json_body<UpdateImageBuilderResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3623,6 +3710,7 @@ pub fn update_image_permissions(req: UpdateImagePermissionsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UpdateImagePermissions", method: "AppStream/UpdateImagePermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_image_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3681,6 +3769,7 @@ pub fn update_stack(req: UpdateStackRequest) -> UpdateStackResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UpdateStack", method: "AppStream/UpdateStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stack_match(f) }, { res, mode => distilled.json_body<UpdateStackResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3733,6 +3822,7 @@ pub fn update_theme_for_stack(req: UpdateThemeForStackRequest) -> UpdateThemeFor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppStream.UpdateThemeForStack", method: "AppStream/UpdateThemeForStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_theme_for_stack_match(f) }, { res, mode => distilled.json_body<UpdateThemeForStackResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

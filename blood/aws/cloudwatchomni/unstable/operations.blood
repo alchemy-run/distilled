@@ -41,6 +41,7 @@ pub fn list_anomalies(req: ListAnomaliesInput) -> ListAnomaliesOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListAnomalies", method: "CloudWatchOmni/ListAnomalies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "details", "evidenceSamples", "title"], []) }
     match move distilled.execute(op, to, call, { f => list_anomalies_match(f) }, { res, mode => distilled.json_body<ListAnomaliesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +117,7 @@ pub fn list_observations(req: ListObservationsInput) -> ListObservationsOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListObservations", method: "CloudWatchOmni/ListObservations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["affectedNodes", "anomalies", "reasoning", "relatedChanges", "summary", "title"], []) }
     match move distilled.execute(op, to, call, { f => list_observations_match(f) }, { res, mode => distilled.json_body<ListObservationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +192,7 @@ pub fn submit_feedback(req: SubmitFeedbackInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.SubmitFeedback", method: "CloudWatchOmni/SubmitFeedback", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["text"], [], []) }
     match move distilled.execute(op, to, call, { f => submit_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

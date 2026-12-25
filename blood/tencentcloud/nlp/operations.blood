@@ -27,6 +27,7 @@ pub fn analyze_sentiment(req: AnalyzeSentimentRequest) -> AnalyzeSentimentRespon
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.AnalyzeSentiment", method: "nlp/AnalyzeSentiment", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<AnalyzeSentimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn parse_words(req: ParseWordsRequest) -> ParseWordsResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ParseWords", method: "nlp/ParseWords", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ParseWordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn sentence_correction(req: SentenceCorrectionRequest) -> SentenceCorrection
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.SentenceCorrection", method: "nlp/SentenceCorrection", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<SentenceCorrectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)

@@ -30,6 +30,7 @@ pub fn check_member_groups(req: CheckMemberGroupsRequest) -> CheckMemberGroupsRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberGroups", method: "DirectoryRoleTemplates/CheckMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/{directoryRoleTemplateId}/checkMemberGroups")), ("microsoft_graph.directory_role_template_id", .Str(req.directory_role_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("directoryRoleTemplateId", distilled.to_value(req.directory_role_template_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -87,6 +88,7 @@ pub fn check_member_objects(req: CheckMemberObjectsRequest) -> CheckMemberObject
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberObjects", method: "DirectoryRoleTemplates/CheckMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/{directoryRoleTemplateId}/checkMemberObjects")), ("microsoft_graph.directory_role_template_id", .Str(req.directory_role_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("directoryRoleTemplateId", distilled.to_value(req.directory_role_template_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -145,6 +147,7 @@ pub fn create_directory_role_template(req: CreateDirectoryRoleTemplateRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDirectoryRoleTemplate", method: "DirectoryRoleTemplates/CreateDirectoryRoleTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDirectoryRoleTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -164,6 +167,7 @@ pub fn delete_directory_role_template(req: DeleteDirectoryRoleTemplateRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDirectoryRoleTemplate", method: "DirectoryRoleTemplates/DeleteDirectoryRoleTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/{directoryRoleTemplateId}")), ("microsoft_graph.directory_role_template_id", .Str(req.directory_role_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("directoryRoleTemplateId", distilled.to_value(req.directory_role_template_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -211,6 +215,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "DirectoryRoleTemplates/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/delta()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -268,6 +273,7 @@ pub fn get_available_extension_properties(req: GetAvailableExtensionPropertiesRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAvailableExtensionProperties", method: "DirectoryRoleTemplates/GetAvailableExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/getAvailableExtensionProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAvailableExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -325,6 +331,7 @@ pub fn get_by_ids(req: GetByIdsRequest) -> GetByIdsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByIds", method: "DirectoryRoleTemplates/GetByIds", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/getByIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -379,6 +386,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "DirectoryRoleTemplates/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -405,6 +413,7 @@ pub fn get_directory_role_template(req: GetDirectoryRoleTemplateRequest) -> GetD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDirectoryRoleTemplate", method: "DirectoryRoleTemplates/GetDirectoryRoleTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/{directoryRoleTemplateId}")), ("microsoft_graph.directory_role_template_id", .Str(req.directory_role_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("directoryRoleTemplateId", distilled.to_value(req.directory_role_template_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDirectoryRoleTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -433,6 +442,7 @@ pub fn get_member_groups(req: GetMemberGroupsRequest) -> GetMemberGroupsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberGroups", method: "DirectoryRoleTemplates/GetMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/{directoryRoleTemplateId}/getMemberGroups")), ("microsoft_graph.directory_role_template_id", .Str(req.directory_role_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("directoryRoleTemplateId", distilled.to_value(req.directory_role_template_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -493,6 +503,7 @@ pub fn get_member_objects(req: GetMemberObjectsRequest) -> GetMemberObjectsRespo
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberObjects", method: "DirectoryRoleTemplates/GetMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/{directoryRoleTemplateId}/getMemberObjects")), ("microsoft_graph.directory_role_template_id", .Str(req.directory_role_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("directoryRoleTemplateId", distilled.to_value(req.directory_role_template_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -572,6 +583,7 @@ pub fn list_directory_role_template(req: ListDirectoryRoleTemplateRequest) -> Li
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDirectoryRoleTemplate", method: "DirectoryRoleTemplates/ListDirectoryRoleTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDirectoryRoleTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -629,6 +641,7 @@ pub fn restore(req: RestoreRequest) -> Option<DirectoryObject>
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Restore", method: "DirectoryRoleTemplates/Restore", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/{directoryRoleTemplateId}/restore")), ("microsoft_graph.directory_role_template_id", .Str(req.directory_role_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("directoryRoleTemplateId", distilled.to_value(req.directory_role_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<DirectoryObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -654,6 +667,7 @@ pub fn update_directory_role_template(req: UpdateDirectoryRoleTemplateRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDirectoryRoleTemplate", method: "DirectoryRoleTemplates/UpdateDirectoryRoleTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/{directoryRoleTemplateId}")), ("microsoft_graph.directory_role_template_id", .Str(req.directory_role_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("directoryRoleTemplateId", distilled.to_value(req.directory_role_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDirectoryRoleTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -687,6 +701,7 @@ pub fn validate_properties(req: ValidatePropertiesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ValidateProperties", method: "DirectoryRoleTemplates/ValidateProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/directoryRoleTemplates/validateProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

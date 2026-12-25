@@ -28,6 +28,7 @@ pub fn get_stream_operation_media(req: GetStreamOperationMediaRequest) -> std.js
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CommunicationMessages.GetStreamOperationMedia", method: "CommunicationMessages/GetStreamOperationMedia", system: "azure-api", attributes: [("url.template", .Str("/messages/streams/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_operation_media_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn list_template_operation_templates(req: ListTemplateOperationTemplatesRequ
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-08-30")? }
     let op = described(distilled.Operation { name: "CommunicationMessages.ListTemplateOperationTemplates", method: "CommunicationMessages/ListTemplateOperationTemplates", system: "azure-api", attributes: [("url.template", .Str("/messages/channels/{channelId}/templates")), ("azure.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("channelId", distilled.to_value(req.channel_id)), ("maxpagesize", distilled.told(req.maxpagesize)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_template_operation_templates_match(f) }, { res, mode => distilled.json_body<PagedMessageTemplateItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +139,7 @@ pub fn send_notification_messages_operation(req: SendNotificationMessagesOperati
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationMessages.SendNotificationMessagesOperation", method: "CommunicationMessages/SendNotificationMessagesOperation", system: "azure-api", attributes: [("url.template", .Str("/messages/notifications:send"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_notification_messages_operation_match(f) }, { res, mode => distilled.json_body<SendMessageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -34,6 +34,7 @@ pub fn add_auth_token_projects_locations_clusters_token_auth_users(req: AddAuthT
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.AddAuthTokenProjectsLocationsClustersTokenAuthUsers", method: "redis/AddAuthTokenProjectsLocationsClustersTokenAuthUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+tokenAuthUser}:addAuthToken")), ("gcp.token_auth_user", .Str(req.token_auth_user.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tokenAuthUser", distilled.to_value(req.token_auth_user))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => add_auth_token_projects_locations_clusters_token_auth_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn add_token_auth_user_projects_locations_clusters(req: AddTokenAuthUserProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.AddTokenAuthUserProjectsLocationsClusters", method: "redis/AddTokenAuthUserProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+cluster}:addTokenAuthUser")), ("gcp.cluster", .Str(req.cluster.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("cluster", distilled.to_value(req.cluster))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_token_auth_user_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn backup_projects_locations_clusters(req: BackupProjectsLocationsClustersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.BackupProjectsLocationsClusters", method: "redis/BackupProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}:backup")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => backup_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Redis.CancelProjectsLocationsOperations", method: "redis/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn create_projects_locations_acl_policies(req: CreateProjectsLocationsAclPol
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.CreateProjectsLocationsAclPolicies", method: "redis/CreateProjectsLocationsAclPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/aclPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("aclPolicyId", distilled.told(req.acl_policy_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_acl_policies_match(f) }, { res, mode => distilled.json_body<AclPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +313,7 @@ pub fn create_projects_locations_clusters(req: CreateProjectsLocationsClustersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.CreateProjectsLocationsClusters", method: "redis/CreateProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("clusterId", distilled.told(req.cluster_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -393,6 +399,7 @@ pub fn create_projects_locations_instances(req: CreateProjectsLocationsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.CreateProjectsLocationsInstances", method: "redis/CreateProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("instanceId", distilled.told(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +439,7 @@ pub fn delete_projects_locations_acl_policies(req: DeleteProjectsLocationsAclPol
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redis.DeleteProjectsLocationsAclPolicies", method: "redis/DeleteProjectsLocationsAclPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_acl_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +475,7 @@ pub fn delete_projects_locations_backup_collections_backups(req: DeleteProjectsL
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redis.DeleteProjectsLocationsBackupCollectionsBackups", method: "redis/DeleteProjectsLocationsBackupCollectionsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_backup_collections_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +511,7 @@ pub fn delete_projects_locations_clusters(req: DeleteProjectsLocationsClustersRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redis.DeleteProjectsLocationsClusters", method: "redis/DeleteProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +550,7 @@ pub fn delete_projects_locations_clusters_token_auth_users(req: DeleteProjectsLo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redis.DeleteProjectsLocationsClustersTokenAuthUsers", method: "redis/DeleteProjectsLocationsClustersTokenAuthUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_token_auth_users_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +583,7 @@ pub fn delete_projects_locations_clusters_token_auth_users_auth_tokens(req: Dele
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redis.DeleteProjectsLocationsClustersTokenAuthUsersAuthTokens", method: "redis/DeleteProjectsLocationsClustersTokenAuthUsersAuthTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_token_auth_users_auth_tokens_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -604,6 +616,7 @@ pub fn delete_projects_locations_instances(req: DeleteProjectsLocationsInstances
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redis.DeleteProjectsLocationsInstances", method: "redis/DeleteProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +651,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redis.DeleteProjectsLocationsOperations", method: "redis/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +691,7 @@ pub fn export_projects_locations_backup_collections_backups(req: ExportProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.ExportProjectsLocationsBackupCollectionsBackups", method: "redis/ExportProjectsLocationsBackupCollectionsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}:export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_backup_collections_backups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +733,7 @@ pub fn export_projects_locations_instances(req: ExportProjectsLocationsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.ExportProjectsLocationsInstances", method: "redis/ExportProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}:export")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +774,7 @@ pub fn failover_projects_locations_instances(req: FailoverProjectsLocationsInsta
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.FailoverProjectsLocationsInstances", method: "redis/FailoverProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}:failover")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +807,7 @@ pub fn get_auth_string_projects_locations_instances(req: GetAuthStringProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetAuthStringProjectsLocationsInstances", method: "redis/GetAuthStringProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}/authString")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["authString"], []) }
     match move distilled.execute(op, to, call, { f => get_auth_string_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<InstanceAuthString>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +836,7 @@ pub fn get_certificate_authority_projects_locations_clusters(req: GetCertificate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetCertificateAuthorityProjectsLocationsClusters", method: "redis/GetCertificateAuthorityProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_authority_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<CertificateAuthority>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +865,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocations", method: "redis/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +894,7 @@ pub fn get_projects_locations_acl_policies(req: GetProjectsLocationsAclPoliciesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocationsAclPolicies", method: "redis/GetProjectsLocationsAclPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_acl_policies_match(f) }, { res, mode => distilled.json_body<AclPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +923,7 @@ pub fn get_projects_locations_acl_policies_revisions(req: GetProjectsLocationsAc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocationsAclPoliciesRevisions", method: "redis/GetProjectsLocationsAclPoliciesRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_acl_policies_revisions_match(f) }, { res, mode => distilled.json_body<AclPolicyRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +952,7 @@ pub fn get_projects_locations_backup_collections(req: GetProjectsLocationsBackup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocationsBackupCollections", method: "redis/GetProjectsLocationsBackupCollections", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_backup_collections_match(f) }, { res, mode => distilled.json_body<BackupCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +981,7 @@ pub fn get_projects_locations_backup_collections_backups(req: GetProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocationsBackupCollectionsBackups", method: "redis/GetProjectsLocationsBackupCollectionsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_backup_collections_backups_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1010,7 @@ pub fn get_projects_locations_clusters(req: GetProjectsLocationsClustersRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocationsClusters", method: "redis/GetProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1014,6 +1039,7 @@ pub fn get_projects_locations_clusters_token_auth_users(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocationsClustersTokenAuthUsers", method: "redis/GetProjectsLocationsClustersTokenAuthUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_token_auth_users_match(f) }, { res, mode => distilled.json_body<TokenAuthUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1042,6 +1068,7 @@ pub fn get_projects_locations_clusters_token_auth_users_auth_tokens(req: GetProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocationsClustersTokenAuthUsersAuthTokens", method: "redis/GetProjectsLocationsClustersTokenAuthUsersAuthTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_token_auth_users_auth_tokens_match(f) }, { res, mode => distilled.json_body<AuthToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1097,7 @@ pub fn get_projects_locations_instances(req: GetProjectsLocationsInstancesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocationsInstances", method: "redis/GetProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1099,6 +1127,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetProjectsLocationsOperations", method: "redis/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1127,6 +1156,7 @@ pub fn get_shared_regional_certificate_authority_projects_locations(req: GetShar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.GetSharedRegionalCertificateAuthorityProjectsLocations", method: "redis/GetSharedRegionalCertificateAuthorityProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_shared_regional_certificate_authority_projects_locations_match(f) }, { res, mode => distilled.json_body<SharedRegionalCertificateAuthority>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1167,6 +1197,7 @@ pub fn import_projects_locations_instances(req: ImportProjectsLocationsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.ImportProjectsLocationsInstances", method: "redis/ImportProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}:import")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1218,6 +1249,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocations", method: "redis/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("extraLocationTypes", distilled.told(req.extra_location_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1304,7 @@ pub fn list_projects_locations_acl_policies(req: ListProjectsLocationsAclPolicie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocationsAclPolicies", method: "redis/ListProjectsLocationsAclPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/aclPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_acl_policies_match(f) }, { res, mode => distilled.json_body<ListAclPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1323,6 +1356,7 @@ pub fn list_projects_locations_acl_policies_revisions(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocationsAclPoliciesRevisions", method: "redis/ListProjectsLocationsAclPoliciesRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/revisions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_acl_policies_revisions_match(f) }, { res, mode => distilled.json_body<ListAclPolicyRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1376,6 +1410,7 @@ pub fn list_projects_locations_backup_collections(req: ListProjectsLocationsBack
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocationsBackupCollections", method: "redis/ListProjectsLocationsBackupCollections", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/backupCollections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_backup_collections_match(f) }, { res, mode => distilled.json_body<ListBackupCollectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1462,7 @@ pub fn list_projects_locations_backup_collections_backups(req: ListProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocationsBackupCollectionsBackups", method: "redis/ListProjectsLocationsBackupCollectionsBackups", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/backups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_backup_collections_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1481,6 +1517,7 @@ pub fn list_projects_locations_clusters(req: ListProjectsLocationsClustersReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocationsClusters", method: "redis/ListProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1538,6 +1575,7 @@ pub fn list_projects_locations_clusters_token_auth_users(req: ListProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocationsClustersTokenAuthUsers", method: "redis/ListProjectsLocationsClustersTokenAuthUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/tokenAuthUsers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_token_auth_users_match(f) }, { res, mode => distilled.json_body<ListTokenAuthUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1633,7 @@ pub fn list_projects_locations_clusters_token_auth_users_auth_tokens(req: ListPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocationsClustersTokenAuthUsersAuthTokens", method: "redis/ListProjectsLocationsClustersTokenAuthUsersAuthTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/authTokens")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_token_auth_users_auth_tokens_match(f) }, { res, mode => distilled.json_body<ListAuthTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1649,6 +1688,7 @@ pub fn list_projects_locations_instances(req: ListProjectsLocationsInstancesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocationsInstances", method: "redis/ListProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1707,6 +1747,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redis.ListProjectsLocationsOperations", method: "redis/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1775,6 +1816,7 @@ pub fn patch_projects_locations_acl_policies(req: PatchProjectsLocationsAclPolic
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Redis.PatchProjectsLocationsAclPolicies", method: "redis/PatchProjectsLocationsAclPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_acl_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1866,6 +1908,7 @@ pub fn patch_projects_locations_clusters(req: PatchProjectsLocationsClustersRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Redis.PatchProjectsLocationsClusters", method: "redis/PatchProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1946,6 +1989,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Redis.PatchProjectsLocationsInstances", method: "redis/PatchProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1986,6 +2030,7 @@ pub fn reschedule_cluster_maintenance_projects_locations_clusters(req: Reschedul
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.RescheduleClusterMaintenanceProjectsLocationsClusters", method: "redis/RescheduleClusterMaintenanceProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}:rescheduleClusterMaintenance")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reschedule_cluster_maintenance_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2026,6 +2071,7 @@ pub fn reschedule_maintenance_projects_locations_instances(req: RescheduleMainte
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.RescheduleMaintenanceProjectsLocationsInstances", method: "redis/RescheduleMaintenanceProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}:rescheduleMaintenance")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reschedule_maintenance_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2065,6 +2111,7 @@ pub fn upgrade_projects_locations_instances(req: UpgradeProjectsLocationsInstanc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redis.UpgradeProjectsLocationsInstances", method: "redis/UpgradeProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("redis")), ("url.template", .Str("v1/{+name}:upgrade")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

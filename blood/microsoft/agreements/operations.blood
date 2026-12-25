@@ -37,6 +37,7 @@ pub fn create_acceptances(req: CreateAcceptancesRequest) -> CreateAcceptancesRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAcceptances", method: "Agreements/CreateAcceptances", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreement_id}/acceptances")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreement_id", distilled.to_value(req.agreement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAcceptancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn create_agreement(req: CreateAgreementRequest) -> CreateAgreementResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAgreement", method: "Agreements/CreateAgreement", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn create_files(req: CreateFilesRequest) -> CreateFilesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateFiles", method: "Agreements/CreateFiles", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn create_localizations(req: CreateLocalizationsRequest) -> CreateLocalizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateLocalizations", method: "Agreements/CreateLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateLocalizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -155,6 +159,7 @@ pub fn create_localizations_versions(req: CreateLocalizationsVersionsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateLocalizationsVersions", method: "Agreements/CreateLocalizationsVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/{agreementFileLocalizationId}/versions")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateLocalizationsVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -187,6 +192,7 @@ pub fn create_versions(req: CreateVersionsRequest) -> CreateVersionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateVersions", method: "Agreements/CreateVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/{agreementFileLocalizationId}/versions")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -208,6 +214,7 @@ pub fn delete_acceptances(req: DeleteAcceptancesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAcceptances", method: "Agreements/DeleteAcceptances", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/acceptances/{agreementAcceptanceId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_acceptance_id", .Str(req.agreement_acceptance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementAcceptanceId", distilled.to_value(req.agreement_acceptance_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -227,6 +234,7 @@ pub fn delete_agreement(req: DeleteAgreementRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAgreement", method: "Agreements/DeleteAgreement", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -247,6 +255,7 @@ pub fn delete_file(req: DeleteFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteFile", method: "Agreements/DeleteFile", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -268,6 +277,7 @@ pub fn delete_files(req: DeleteFilesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteFiles", method: "Agreements/DeleteFiles", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/{agreementFileLocalizationId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -289,6 +299,7 @@ pub fn delete_localizations(req: DeleteLocalizationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizations", method: "Agreements/DeleteLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/{agreementFileLocalizationId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -312,6 +323,7 @@ pub fn delete_localizations_versions(req: DeleteLocalizationsVersionsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizationsVersions", method: "Agreements/DeleteLocalizationsVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/{agreementFileLocalizationId}/versions/{agreementFileVersionId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone())), ("microsoft_graph.agreement_file_version_id", .Str(req.agreement_file_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("agreementFileVersionId", distilled.to_value(req.agreement_file_version_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -335,6 +347,7 @@ pub fn delete_versions(req: DeleteVersionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteVersions", method: "Agreements/DeleteVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/{agreementFileLocalizationId}/versions/{agreementFileVersionId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone())), ("microsoft_graph.agreement_file_version_id", .Str(req.agreement_file_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("agreementFileVersionId", distilled.to_value(req.agreement_file_version_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -362,6 +375,7 @@ pub fn get_acceptances(req: GetAcceptancesRequest) -> GetAcceptancesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAcceptances", method: "Agreements/GetAcceptances", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/acceptances/{agreementAcceptanceId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_acceptance_id", .Str(req.agreement_acceptance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementAcceptanceId", distilled.to_value(req.agreement_acceptance_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAcceptancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -384,6 +398,7 @@ pub fn get_acceptances_count(req: GetAcceptancesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAcceptancesCount", method: "Agreements/GetAcceptancesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/acceptances/$$count")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -404,6 +419,7 @@ pub fn get_agreement(req: GetAgreementRequest) -> GetAgreementResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAgreement", method: "Agreements/GetAgreement", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("$$select", distilled.told(req.select))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -426,6 +442,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Agreements/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/$$count")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -454,6 +471,7 @@ pub fn get_file(req: GetFileRequest) -> GetFileResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFile", method: "Agreements/GetFile", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -482,6 +500,7 @@ pub fn get_files(req: GetFilesRequest) -> GetFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFiles", method: "Agreements/GetFiles", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/{agreementFileLocalizationId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -510,6 +529,7 @@ pub fn get_localizations(req: GetLocalizationsRequest) -> GetLocalizationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizations", method: "Agreements/GetLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/{agreementFileLocalizationId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLocalizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -532,6 +552,7 @@ pub fn get_localizations_count(req: GetLocalizationsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsCount", method: "Agreements/GetLocalizationsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/$$count")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -562,6 +583,7 @@ pub fn get_localizations_versions(req: GetLocalizationsVersionsRequest) -> GetLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsVersions", method: "Agreements/GetLocalizationsVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/{agreementFileLocalizationId}/versions/{agreementFileVersionId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone())), ("microsoft_graph.agreement_file_version_id", .Str(req.agreement_file_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("agreementFileVersionId", distilled.to_value(req.agreement_file_version_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLocalizationsVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -586,6 +608,7 @@ pub fn get_localizations_versions_count(req: GetLocalizationsVersionsCountReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsVersionsCount", method: "Agreements/GetLocalizationsVersionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/{agreementFileLocalizationId}/versions/$$count")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -616,6 +639,7 @@ pub fn get_versions(req: GetVersionsRequest) -> GetVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetVersions", method: "Agreements/GetVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/{agreementFileLocalizationId}/versions/{agreementFileVersionId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone())), ("microsoft_graph.agreement_file_version_id", .Str(req.agreement_file_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("agreementFileVersionId", distilled.to_value(req.agreement_file_version_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -640,6 +664,7 @@ pub fn get_versions_count(req: GetVersionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetVersionsCount", method: "Agreements/GetVersionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/{agreementFileLocalizationId}/versions/$$count")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -687,6 +712,7 @@ pub fn list_acceptances(req: ListAcceptancesRequest) -> ListAcceptancesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAcceptances", method: "Agreements/ListAcceptances", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/acceptances")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAcceptancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -766,6 +792,7 @@ pub fn list_agreement(req: ListAgreementRequest) -> ListAgreementResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAgreement", method: "Agreements/ListAgreement", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -848,6 +875,7 @@ pub fn list_files(req: ListFilesRequest) -> ListFilesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListFiles", method: "Agreements/ListFiles", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -929,6 +957,7 @@ pub fn list_localizations(req: ListLocalizationsRequest) -> ListLocalizationsRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListLocalizations", method: "Agreements/ListLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListLocalizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1013,6 +1042,7 @@ pub fn list_localizations_versions(req: ListLocalizationsVersionsRequest) -> Lis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListLocalizationsVersions", method: "Agreements/ListLocalizationsVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/{agreementFileLocalizationId}/versions")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListLocalizationsVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1097,6 +1127,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListVersions", method: "Agreements/ListVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/{agreementFileLocalizationId}/versions")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1168,6 +1199,7 @@ pub fn update_acceptances(req: UpdateAcceptancesRequest) -> UpdateAcceptancesRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAcceptances", method: "Agreements/UpdateAcceptances", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreement_id}/acceptances/{agreementAcceptanceId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_acceptance_id", .Str(req.agreement_acceptance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreement_id", distilled.to_value(req.agreement_id)), ("agreementAcceptanceId", distilled.to_value(req.agreement_acceptance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAcceptancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1195,6 +1227,7 @@ pub fn update_agreement(req: UpdateAgreementRequest) -> UpdateAgreementResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAgreement", method: "Agreements/UpdateAgreement", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAgreementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1225,6 +1258,7 @@ pub fn update_file(req: UpdateFileRequest) -> UpdateFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateFile", method: "Agreements/UpdateFile", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1256,6 +1290,7 @@ pub fn update_files(req: UpdateFilesRequest) -> UpdateFilesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateFiles", method: "Agreements/UpdateFiles", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/{agreementFileLocalizationId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1287,6 +1322,7 @@ pub fn update_localizations(req: UpdateLocalizationsRequest) -> UpdateLocalizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizations", method: "Agreements/UpdateLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/{agreementFileLocalizationId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLocalizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1320,6 +1356,7 @@ pub fn update_localizations_versions(req: UpdateLocalizationsVersionsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizationsVersions", method: "Agreements/UpdateLocalizationsVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/file/localizations/{agreementFileLocalizationId}/versions/{agreementFileVersionId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone())), ("microsoft_graph.agreement_file_version_id", .Str(req.agreement_file_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("agreementFileVersionId", distilled.to_value(req.agreement_file_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLocalizationsVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1353,6 +1390,7 @@ pub fn update_versions(req: UpdateVersionsRequest) -> UpdateVersionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateVersions", method: "Agreements/UpdateVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/agreements/{agreementId}/files/{agreementFileLocalizationId}/versions/{agreementFileVersionId}")), ("microsoft_graph.agreement_id", .Str(req.agreement_id.clone())), ("microsoft_graph.agreement_file_localization_id", .Str(req.agreement_file_localization_id.clone())), ("microsoft_graph.agreement_file_version_id", .Str(req.agreement_file_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agreementId", distilled.to_value(req.agreement_id)), ("agreementFileLocalizationId", distilled.to_value(req.agreement_file_localization_id)), ("agreementFileVersionId", distilled.to_value(req.agreement_file_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

@@ -30,6 +30,7 @@ pub fn delete_private_zone(req: DeletePrivateZoneRequest) -> DeletePrivateZoneRe
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Privatedns.DeletePrivateZone", method: "Privatedns/DeletePrivateZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_zone_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn delete_record_set(req: DeleteRecordSetRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/{recordType}/{relativeRecordSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone())), ("azure.relative_record_set_name", .Str(req.relative_record_set_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Privatedns.DeleteRecordSet", method: "Privatedns/DeleteRecordSet", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("recordType", distilled.to_value(req.record_type)), ("relativeRecordSetName", distilled.to_value(req.relative_record_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn delete_virtual_network_link(req: DeleteVirtualNetworkLinkRequest) -> Dele
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Privatedns.DeleteVirtualNetworkLink", method: "Privatedns/DeleteVirtualNetworkLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/virtualNetworkLinks/{virtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone())), ("azure.virtual_network_link_name", .Str(req.virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("virtualNetworkLinkName", distilled.to_value(req.virtual_network_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_virtual_network_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn get_private_zone(req: GetPrivateZoneRequest) -> GetPrivateZoneResponse
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privatedns.GetPrivateZone", method: "Privatedns/GetPrivateZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -134,6 +138,7 @@ pub fn get_record_set(req: GetRecordSetRequest) -> GetRecordSetResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/{recordType}/{relativeRecordSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone())), ("azure.relative_record_set_name", .Str(req.relative_record_set_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Privatedns.GetRecordSet", method: "Privatedns/GetRecordSet", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("recordType", distilled.to_value(req.record_type)), ("relativeRecordSetName", distilled.to_value(req.relative_record_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRecordSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -156,6 +161,7 @@ pub fn get_virtual_network_link(req: GetVirtualNetworkLinkRequest) -> GetVirtual
     distilled.push_query(mut target, "api-version", "2024-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Privatedns.GetVirtualNetworkLink", method: "Privatedns/GetVirtualNetworkLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/virtualNetworkLinks/{virtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone())), ("azure.virtual_network_link_name", .Str(req.virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("virtualNetworkLinkName", distilled.to_value(req.virtual_network_link_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVirtualNetworkLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -179,6 +185,7 @@ pub fn list_private_zone_by_resource_group(req: ListPrivateZoneByResourceGroupRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Privatedns.ListPrivateZoneByResourceGroup", method: "Privatedns/ListPrivateZoneByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateZoneListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -234,6 +241,7 @@ pub fn list_private_zones(req: ListPrivateZonesRequest) -> PrivateZoneListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Privatedns.ListPrivateZones", method: "Privatedns/ListPrivateZones", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/privateDnsZones")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateZoneListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -299,6 +307,7 @@ pub fn list_record_set_by_type(req: ListRecordSetByTypeRequest) -> RecordSetList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/{recordType}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Privatedns.ListRecordSetByType", method: "Privatedns/ListRecordSetByType", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("recordType", distilled.to_value(req.record_type)), ("$$top", distilled.told(req.top)), ("$$recordsetnamesuffix", distilled.told(req.recordsetnamesuffix)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecordSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -361,6 +370,7 @@ pub fn list_record_sets(req: ListRecordSetsRequest) -> RecordSetListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Privatedns.ListRecordSets", method: "Privatedns/ListRecordSets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/aLL")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("$$top", distilled.told(req.top)), ("$$recordsetnamesuffix", distilled.told(req.recordsetnamesuffix)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecordSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -420,6 +430,7 @@ pub fn list_virtual_network_links(req: ListVirtualNetworkLinksRequest) -> Virtua
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-06-01")? }
     let op = described(distilled.Operation { name: "Privatedns.ListVirtualNetworkLinks", method: "Privatedns/ListVirtualNetworkLinks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/virtualNetworkLinks")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualNetworkLinkListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -492,6 +503,7 @@ pub fn private_zones_create_or_update(req: PrivateZonesCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Privatedns.PrivateZonesCreateOrUpdate", method: "Privatedns/PrivateZonesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => private_zones_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -525,6 +537,7 @@ pub fn record_sets_create_or_update(req: RecordSetsCreateOrUpdateRequest) -> Rec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/{recordType}/{relativeRecordSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone())), ("azure.relative_record_set_name", .Str(req.relative_record_set_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Privatedns.RecordSetsCreateOrUpdate", method: "Privatedns/RecordSetsCreateOrUpdate", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("recordType", distilled.to_value(req.record_type)), ("relativeRecordSetName", distilled.to_value(req.relative_record_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecordSetsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -563,6 +576,7 @@ pub fn update_private_zone(req: UpdatePrivateZoneRequest) -> UpdatePrivateZoneRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Privatedns.UpdatePrivateZone", method: "Privatedns/UpdatePrivateZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_private_zone_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -596,6 +610,7 @@ pub fn update_record_set(req: UpdateRecordSetRequest) -> UpdateRecordSetResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/{recordType}/{relativeRecordSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone())), ("azure.relative_record_set_name", .Str(req.relative_record_set_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Privatedns.UpdateRecordSet", method: "Privatedns/UpdateRecordSet", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("recordType", distilled.to_value(req.record_type)), ("relativeRecordSetName", distilled.to_value(req.relative_record_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateRecordSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -635,6 +650,7 @@ pub fn update_virtual_network_link(req: UpdateVirtualNetworkLinkRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Privatedns.UpdateVirtualNetworkLink", method: "Privatedns/UpdateVirtualNetworkLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/virtualNetworkLinks/{virtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone())), ("azure.virtual_network_link_name", .Str(req.virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("virtualNetworkLinkName", distilled.to_value(req.virtual_network_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_virtual_network_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -674,6 +690,7 @@ pub fn virtual_network_links_create_or_update(req: VirtualNetworkLinksCreateOrUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Privatedns.VirtualNetworkLinksCreateOrUpdate", method: "Privatedns/VirtualNetworkLinksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/privateDnsZones/{privateZoneName}/virtualNetworkLinks/{virtualNetworkLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_zone_name", .Str(req.private_zone_name.clone())), ("azure.virtual_network_link_name", .Str(req.virtual_network_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateZoneName", distilled.to_value(req.private_zone_name)), ("virtualNetworkLinkName", distilled.to_value(req.virtual_network_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => virtual_network_links_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

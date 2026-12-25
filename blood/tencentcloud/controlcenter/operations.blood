@@ -28,6 +28,7 @@ pub fn batch_apply_account_baselines(req: BatchApplyAccountBaselinesRequest) -> 
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.BatchApplyAccountBaselines", method: "controlcenter/BatchApplyAccountBaselines", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<BatchApplyAccountBaselinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn get_account_factory_baseline(req: GetAccountFactoryBaselineRequest) -> Ge
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.GetAccountFactoryBaseline", method: "controlcenter/GetAccountFactoryBaseline", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<GetAccountFactoryBaselineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn list_account_factory_baseline_items(req: ListAccountFactoryBaselineItemsR
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ListAccountFactoryBaselineItems", method: "controlcenter/ListAccountFactoryBaselineItems", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ListAccountFactoryBaselineItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn list_deploy_step_tasks(req: ListDeployStepTasksRequest) -> ListDeployStep
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ListDeployStepTasks", method: "controlcenter/ListDeployStepTasks", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ListDeployStepTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn update_account_factory_baseline(req: UpdateAccountFactoryBaselineRequest)
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.UpdateAccountFactoryBaseline", method: "controlcenter/UpdateAccountFactoryBaseline", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccountFactoryBaselineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)

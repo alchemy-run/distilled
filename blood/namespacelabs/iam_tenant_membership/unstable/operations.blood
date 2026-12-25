@@ -28,6 +28,7 @@ pub fn list_tenant_members(req: ListTenantMembersRequest) -> ListTenantMembersRe
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListTenantMembers", method: "TenantMembershipService/ListTenantMembers", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantMembershipService/ListTenantMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tenant_members_match(f) }, { res, mode => distilled.json_body<ListTenantMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn remove_tenant_member(req: RemoveTenantMemberRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.RemoveTenantMember", method: "TenantMembershipService/RemoveTenantMember", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.iam.v1beta.TenantMembershipService/RemoveTenantMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tenant_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

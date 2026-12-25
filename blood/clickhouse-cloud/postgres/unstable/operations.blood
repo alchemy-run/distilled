@@ -35,6 +35,7 @@ pub fn create_postgres_service(req: CreatePostgresServiceRequest) -> PostgresSer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreatePostgresService", method: "Postgres/CreatePostgresService", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn delete_postgres_data_api(req: DeletePostgresDataApiRequest) -> DeletePost
     target.push("/dataApi")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeletePostgresDataApi", method: "Postgres/DeletePostgresDataApi", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/dataApi")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePostgresDataApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn delete_postgres_jwt_provider(req: DeletePostgresJwtProviderRequest) -> De
     distilled.push_label(mut target, "jwtProviderId", req.jwt_provider_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeletePostgresJwtProvider", method: "Postgres/DeletePostgresJwtProvider", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders/{jwtProviderId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone())), ("clickhouse_cloud.jwt_provider_id", .Str(req.jwt_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id)), ("jwtProviderId", distilled.to_value(req.jwt_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePostgresJwtProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn delete_postgres_private_endpoint(req: DeletePostgresPrivateEndpointReques
     target.push("/privateEndpoint")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeletePostgresPrivateEndpoint", method: "Postgres/DeletePostgresPrivateEndpoint", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePostgresPrivateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn get_postgres_data_api(req: GetPostgresDataApiRequest) -> PostgresDataApi
     target.push("/dataApi")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetPostgresDataApi", method: "Postgres/GetPostgresDataApi", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/dataApi")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresDataApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn get_postgres_jwt_provider(req: GetPostgresJwtProviderRequest) -> Postgres
     distilled.push_label(mut target, "jwtProviderId", req.jwt_provider_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetPostgresJwtProvider", method: "Postgres/GetPostgresJwtProvider", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders/{jwtProviderId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone())), ("clickhouse_cloud.jwt_provider_id", .Str(req.jwt_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id)), ("jwtProviderId", distilled.to_value(req.jwt_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresJwtProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn get_postgres_private_endpoint(req: GetPostgresPrivateEndpointRequest) -> 
     target.push("/privateEndpoint")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetPostgresPrivateEndpoint", method: "Postgres/GetPostgresPrivateEndpoint", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresPrivateEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -193,6 +200,7 @@ pub fn patch_postgres_data_api(req: PatchPostgresDataApiRequest) -> PostgresData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.PatchPostgresDataApi", method: "Postgres/PatchPostgresDataApi", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/dataApi")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresDataApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -226,6 +234,7 @@ pub fn patch_postgres_jwt_provider(req: PatchPostgresJwtProviderRequest) -> Post
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.PatchPostgresJwtProvider", method: "Postgres/PatchPostgresJwtProvider", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders/{jwtProviderId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone())), ("clickhouse_cloud.jwt_provider_id", .Str(req.jwt_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id)), ("jwtProviderId", distilled.to_value(req.jwt_provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresJwtProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -257,6 +266,7 @@ pub fn patch_postgres_private_endpoint(req: PatchPostgresPrivateEndpointRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.PatchPostgresPrivateEndpoint", method: "Postgres/PatchPostgresPrivateEndpoint", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresPrivateEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -298,6 +308,7 @@ pub fn postgres_blocking_queries_get_list(req: PostgresBlockingQueriesGetListReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.PostgresBlockingQueriesGetList", method: "Postgres/PostgresBlockingQueriesGetList", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/blockingQueries")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id)), ("from_date", distilled.to_value(req.from_date)), ("to_date", distilled.to_value(req.to_date)), ("db_name", distilled.told(req.db_name)), ("db_user", distilled.told(req.db_user)), ("app", distilled.told(req.app)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<PostgresBlockingQuery>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -320,6 +331,7 @@ pub fn postgres_jwt_provider_get_list(req: PostgresJwtProviderGetListRequest) ->
     target.push("/jwtProviders")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.PostgresJwtProviderGetList", method: "Postgres/PostgresJwtProviderGetList", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<PostgresJwtProvider>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -355,6 +367,7 @@ pub fn post_postgres_data_api(req: PostPostgresDataApiRequest) -> PostgresDataAp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.PostPostgresDataApi", method: "Postgres/PostPostgresDataApi", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/dataApi")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresDataApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -389,6 +402,7 @@ pub fn post_postgres_jwt_provider(req: PostPostgresJwtProviderRequest) -> Postgr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.PostPostgresJwtProvider", method: "Postgres/PostPostgresJwtProvider", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/jwtProviders")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresJwtProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -419,6 +433,7 @@ pub fn post_postgres_private_endpoint(req: PostPostgresPrivateEndpointRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.PostPostgresPrivateEndpoint", method: "Postgres/PostPostgresPrivateEndpoint", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/postgres/{postgresId}/privateEndpoint")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.postgres_id", .Str(req.postgres_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("postgresId", distilled.to_value(req.postgres_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<PostgresPrivateEndpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

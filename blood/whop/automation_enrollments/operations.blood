@@ -29,6 +29,7 @@ pub fn cancel_automation_enrollment(req: CancelAutomationEnrollmentRequest) -> A
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.CancelAutomationEnrollment", method: "AutomationEnrollments/CancelAutomationEnrollment", system: "whop-api", attributes: [("url.template", .Str("/automation_enrollments/{id}/cancel")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_automation_enrollment_match(f) }, { res, mode => distilled.json_body<AutomationEnrollment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn get_automation_enrollment(req: GetAutomationEnrollmentRequest) -> Automat
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetAutomationEnrollment", method: "AutomationEnrollments/GetAutomationEnrollment", system: "whop-api", attributes: [("url.template", .Str("/automation_enrollments/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automation_enrollment_match(f) }, { res, mode => distilled.json_body<AutomationEnrollment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +113,7 @@ pub fn list_automation_enrollments(req: ListAutomationEnrollmentsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListAutomationEnrollments", method: "AutomationEnrollments/ListAutomationEnrollments", system: "whop-api", attributes: [("url.template", .Str("/automation_enrollments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("automation_id", distilled.told(req.automation_id)), ("member_id", distilled.told(req.member_id)), ("status", distilled.told(req.status)), ("version", distilled.told(req.version)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automation_enrollments_match(f) }, { res, mode => distilled.json_body<ListAutomationEnrollmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

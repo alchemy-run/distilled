@@ -51,6 +51,7 @@ pub fn create_environment_ec2(req: CreateEnvironmentEC2Request) -> CreateEnviron
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.CreateEnvironmentEC2", method: "Cloud9/CreateEnvironmentEC2", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_ec2_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentEC2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +101,7 @@ pub fn create_environment_membership(req: CreateEnvironmentMembershipRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.CreateEnvironmentMembership", method: "Cloud9/CreateEnvironmentMembership", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_membership_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentMembershipResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.DeleteEnvironment", method: "Cloud9/DeleteEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +198,7 @@ pub fn delete_environment_membership(req: DeleteEnvironmentMembershipRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.DeleteEnvironmentMembership", method: "Cloud9/DeleteEnvironmentMembership", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +250,7 @@ pub fn describe_environment_memberships(req: DescribeEnvironmentMembershipsReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.DescribeEnvironmentMemberships", method: "Cloud9/DescribeEnvironmentMemberships", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_environment_memberships_match(f) }, { res, mode => distilled.json_body<DescribeEnvironmentMembershipsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +314,7 @@ pub fn describe_environments(req: DescribeEnvironmentsRequest) -> DescribeEnviro
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.DescribeEnvironments", method: "Cloud9/DescribeEnvironments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => describe_environments_match(f) }, { res, mode => distilled.json_body<DescribeEnvironmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +362,7 @@ pub fn describe_environment_status(req: DescribeEnvironmentStatusRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.DescribeEnvironmentStatus", method: "Cloud9/DescribeEnvironmentStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_environment_status_match(f) }, { res, mode => distilled.json_body<DescribeEnvironmentStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +414,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> ListEnvironmentsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.ListEnvironments", method: "Cloud9/ListEnvironments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +474,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.ListTagsForResource", method: "Cloud9/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +517,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.TagResource", method: "Cloud9/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +560,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.UntagResource", method: "Cloud9/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +608,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.UpdateEnvironment", method: "Cloud9/UpdateEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +658,7 @@ pub fn update_environment_membership(req: UpdateEnvironmentMembershipRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Cloud9.UpdateEnvironmentMembership", method: "Cloud9/UpdateEnvironmentMembership", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_membership_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentMembershipResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

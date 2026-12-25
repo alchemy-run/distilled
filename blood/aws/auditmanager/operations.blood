@@ -37,6 +37,7 @@ pub fn associate_assessment_report_evidence_folder(req: AssociateAssessmentRepor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.AssociateAssessmentReportEvidenceFolder", method: "AuditManager/AssociateAssessmentReportEvidenceFolder", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/associateToAssessmentReport"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_assessment_report_evidence_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn batch_associate_assessment_report_evidence(req: BatchAssociateAssessmentR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.BatchAssociateAssessmentReportEvidence", method: "AuditManager/BatchAssociateAssessmentReportEvidence", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/batchAssociateToAssessmentReport"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_assessment_report_evidence_match(f) }, { res, mode => distilled.json_body<BatchAssociateAssessmentReportEvidenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn batch_create_delegation_by_assessment(req: BatchCreateDelegationByAssessm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.BatchCreateDelegationByAssessment", method: "AuditManager/BatchCreateDelegationByAssessment", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/delegations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], ["createDelegationRequests"], ["delegations", "errors"], []) }
     match move distilled.execute(op, to, call, { f => batch_create_delegation_by_assessment_match(f) }, { res, mode => distilled.json_body<BatchCreateDelegationByAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn batch_delete_delegation_by_assessment(req: BatchDeleteDelegationByAssessm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.BatchDeleteDelegationByAssessment", method: "AuditManager/BatchDeleteDelegationByAssessment", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/delegations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], [], ["errors"], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_delegation_by_assessment_match(f) }, { res, mode => distilled.json_body<BatchDeleteDelegationByAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn batch_disassociate_assessment_report_evidence(req: BatchDisassociateAsses
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.BatchDisassociateAssessmentReportEvidence", method: "AuditManager/BatchDisassociateAssessmentReportEvidence", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/batchDisassociateFromAssessmentReport"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_assessment_report_evidence_match(f) }, { res, mode => distilled.json_body<BatchDisassociateAssessmentReportEvidenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +267,7 @@ pub fn batch_import_evidence_to_assessment_control(req: BatchImportEvidenceToAss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.BatchImportEvidenceToAssessmentControl", method: "AuditManager/BatchImportEvidenceToAssessmentControl", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/controlSets/{controlSetId}/controls/{controlId}/evidence"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("controlSetId", distilled.to_value(req.control_set_id)), ("controlId", distilled.to_value(req.control_id))], ["evidenceFileName", "textResponse"], ["evidenceFileName", "textResponse"], []) }
     match move distilled.execute(op, to, call, { f => batch_import_evidence_to_assessment_control_match(f) }, { res, mode => distilled.json_body<BatchImportEvidenceToAssessmentControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +318,7 @@ pub fn create_assessment(req: CreateAssessmentRequest) -> CreateAssessmentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.CreateAssessment", method: "AuditManager/CreateAssessment", system: "aws-api", attributes: [("url.template", .Str("/assessments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["assessmentReportsDestination", "description", "name", "roles", "scope"], ["assessmentReportsDestination", "complianceType", "delegations", "description", "emailAddress", "framework", "name", "roles", "scope"], []) }
     match move distilled.execute(op, to, call, { f => create_assessment_match(f) }, { res, mode => distilled.json_body<CreateAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +366,7 @@ pub fn create_assessment_framework(req: CreateAssessmentFrameworkRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.CreateAssessmentFramework", method: "AuditManager/CreateAssessmentFramework", system: "aws-api", attributes: [("url.template", .Str("/assessmentFrameworks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["complianceType"], ["complianceType", "controlSets", "createdBy", "lastUpdatedBy"], []) }
     match move distilled.execute(op, to, call, { f => create_assessment_framework_match(f) }, { res, mode => distilled.json_body<CreateAssessmentFrameworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +411,7 @@ pub fn create_assessment_report(req: CreateAssessmentReportRequest) -> CreateAss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.CreateAssessmentReport", method: "AuditManager/CreateAssessmentReport", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], ["description"], ["assessmentName", "author", "description"], []) }
     match move distilled.execute(op, to, call, { f => create_assessment_report_match(f) }, { res, mode => distilled.json_body<CreateAssessmentReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +459,7 @@ pub fn create_control(req: CreateControlRequest) -> CreateControlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.CreateControl", method: "AuditManager/CreateControl", system: "aws-api", attributes: [("url.template", .Str("/controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["actionPlanInstructions", "actionPlanTitle", "description", "testingInformation", "troubleshootingText"], ["actionPlanInstructions", "actionPlanTitle", "createdBy", "description", "lastUpdatedBy", "testingInformation", "troubleshootingText"], []) }
     match move distilled.execute(op, to, call, { f => create_control_match(f) }, { res, mode => distilled.json_body<CreateControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +495,7 @@ pub fn delete_assessment(req: DeleteAssessmentRequest) -> ()
     distilled.push_label(mut target, "assessmentId", req.assessment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.DeleteAssessment", method: "AuditManager/DeleteAssessment", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assessment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +530,7 @@ pub fn delete_assessment_framework(req: DeleteAssessmentFrameworkRequest) -> ()
     distilled.push_label(mut target, "frameworkId", req.framework_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.DeleteAssessmentFramework", method: "AuditManager/DeleteAssessmentFramework", system: "aws-api", attributes: [("url.template", .Str("/assessmentFrameworks/{frameworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("frameworkId", distilled.to_value(req.framework_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assessment_framework_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +566,7 @@ pub fn delete_assessment_framework_share(req: DeleteAssessmentFrameworkShareRequ
     distilled.push_query(mut target, "requestType", req.request_type.to_str())
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.DeleteAssessmentFrameworkShare", method: "AuditManager/DeleteAssessmentFrameworkShare", system: "aws-api", attributes: [("url.template", .Str("/assessmentFrameworkShareRequests/{requestId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestId", distilled.to_value(req.request_id)), ("requestType", distilled.to_value(req.request_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assessment_framework_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +620,7 @@ pub fn delete_assessment_report(req: DeleteAssessmentReportRequest) -> ()
     distilled.push_label(mut target, "assessmentReportId", req.assessment_report_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.DeleteAssessmentReport", method: "AuditManager/DeleteAssessmentReport", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/reports/{assessmentReportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("assessmentReportId", distilled.to_value(req.assessment_report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assessment_report_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +659,7 @@ pub fn delete_control(req: DeleteControlRequest) -> ()
     distilled.push_label(mut target, "controlId", req.control_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.DeleteControl", method: "AuditManager/DeleteControl", system: "aws-api", attributes: [("url.template", .Str("/controls/{controlId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("controlId", distilled.to_value(req.control_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_control_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +701,7 @@ pub fn deregister_account(req: DeregisterAccountRequest) -> DeregisterAccountRes
     let target: str = "/account/deregisterAccount"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.DeregisterAccount", method: "AuditManager/DeregisterAccount", system: "aws-api", attributes: [("url.template", .Str("/account/deregisterAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_account_match(f) }, { res, mode => distilled.json_body<DeregisterAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -770,6 +786,7 @@ pub fn deregister_organization_admin_account(req: DeregisterOrganizationAdminAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.DeregisterOrganizationAdminAccount", method: "AuditManager/DeregisterOrganizationAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/account/deregisterOrganizationAdminAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_organization_admin_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +828,7 @@ pub fn disassociate_assessment_report_evidence_folder(req: DisassociateAssessmen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.DisassociateAssessmentReportEvidenceFolder", method: "AuditManager/DisassociateAssessmentReportEvidenceFolder", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/disassociateFromAssessmentReport"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_assessment_report_evidence_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -838,6 +856,7 @@ pub fn get_account_status(req: GetAccountStatusRequest) -> GetAccountStatusRespo
     let target: str = "/account/status"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetAccountStatus", method: "AuditManager/GetAccountStatus", system: "aws-api", attributes: [("url.template", .Str("/account/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_status_match(f) }, { res, mode => distilled.json_body<GetAccountStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +888,7 @@ pub fn get_assessment(req: GetAssessmentRequest) -> GetAssessmentResponse
     distilled.push_label(mut target, "assessmentId", req.assessment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetAssessment", method: "AuditManager/GetAssessment", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], [], ["assessmentReportsDestination", "complianceType", "delegations", "description", "emailAddress", "framework", "name", "roles", "scope"], []) }
     match move distilled.execute(op, to, call, { f => get_assessment_match(f) }, { res, mode => distilled.json_body<GetAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +923,7 @@ pub fn get_assessment_framework(req: GetAssessmentFrameworkRequest) -> GetAssess
     distilled.push_label(mut target, "frameworkId", req.framework_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetAssessmentFramework", method: "AuditManager/GetAssessmentFramework", system: "aws-api", attributes: [("url.template", .Str("/assessmentFrameworks/{frameworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("frameworkId", distilled.to_value(req.framework_id))], [], ["complianceType", "controlSets", "createdBy", "lastUpdatedBy"], []) }
     match move distilled.execute(op, to, call, { f => get_assessment_framework_match(f) }, { res, mode => distilled.json_body<GetAssessmentFrameworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +961,7 @@ pub fn get_assessment_report_url(req: GetAssessmentReportUrlRequest) -> GetAsses
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetAssessmentReportUrl", method: "AuditManager/GetAssessmentReportUrl", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/reports/{assessmentReportId}/url"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentReportId", distilled.to_value(req.assessment_report_id)), ("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_assessment_report_url_match(f) }, { res, mode => distilled.json_body<GetAssessmentReportUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1009,7 @@ pub fn get_change_logs(req: GetChangeLogsRequest) -> GetChangeLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetChangeLogs", method: "AuditManager/GetChangeLogs", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/changelogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("controlSetId", distilled.told(req.control_set_id)), ("controlId", distilled.told(req.control_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_change_logs_match(f) }, { res, mode => distilled.json_body<GetChangeLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1060,7 @@ pub fn get_control(req: GetControlRequest) -> GetControlResponse
     distilled.push_label(mut target, "controlId", req.control_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetControl", method: "AuditManager/GetControl", system: "aws-api", attributes: [("url.template", .Str("/controls/{controlId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("controlId", distilled.to_value(req.control_id))], [], ["actionPlanInstructions", "actionPlanTitle", "createdBy", "description", "lastUpdatedBy", "testingInformation", "troubleshootingText"], []) }
     match move distilled.execute(op, to, call, { f => get_control_match(f) }, { res, mode => distilled.json_body<GetControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1098,7 @@ pub fn get_delegations(req: GetDelegationsRequest) -> GetDelegationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetDelegations", method: "AuditManager/GetDelegations", system: "aws-api", attributes: [("url.template", .Str("/delegations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["assessmentName"], []) }
     match move distilled.execute(op, to, call, { f => get_delegations_match(f) }, { res, mode => distilled.json_body<GetDelegationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1154,7 @@ pub fn get_evidence(req: GetEvidenceRequest) -> GetEvidenceResponse
     distilled.push_label(mut target, "evidenceId", req.evidence_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetEvidence", method: "AuditManager/GetEvidence", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/controlSets/{controlSetId}/evidenceFolders/{evidenceFolderId}/evidence/{evidenceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("controlSetId", distilled.to_value(req.control_set_id)), ("evidenceFolderId", distilled.to_value(req.evidence_folder_id)), ("evidenceId", distilled.to_value(req.evidence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evidence_match(f) }, { res, mode => distilled.json_body<GetEvidenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1200,7 @@ pub fn get_evidence_by_evidence_folder(req: GetEvidenceByEvidenceFolderRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetEvidenceByEvidenceFolder", method: "AuditManager/GetEvidenceByEvidenceFolder", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/controlSets/{controlSetId}/evidenceFolders/{evidenceFolderId}/evidence"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("controlSetId", distilled.to_value(req.control_set_id)), ("evidenceFolderId", distilled.to_value(req.evidence_folder_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evidence_by_evidence_folder_match(f) }, { res, mode => distilled.json_body<GetEvidenceByEvidenceFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1235,6 +1262,7 @@ pub fn get_evidence_file_upload_url(req: GetEvidenceFileUploadUrlRequest) -> Get
     distilled.push_query(mut target, "fileName", "${req.file_name.expose()}")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetEvidenceFileUploadUrl", method: "AuditManager/GetEvidenceFileUploadUrl", system: "aws-api", attributes: [("url.template", .Str("/evidenceFileUploadUrl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileName", distilled.told_secret(true))], ["fileName"], [], []) }
     match move distilled.execute(op, to, call, { f => get_evidence_file_upload_url_match(f) }, { res, mode => distilled.json_body<GetEvidenceFileUploadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1273,6 +1301,7 @@ pub fn get_evidence_folder(req: GetEvidenceFolderRequest) -> GetEvidenceFolderRe
     distilled.push_label(mut target, "evidenceFolderId", req.evidence_folder_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetEvidenceFolder", method: "AuditManager/GetEvidenceFolder", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/controlSets/{controlSetId}/evidenceFolders/{evidenceFolderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("controlSetId", distilled.to_value(req.control_set_id)), ("evidenceFolderId", distilled.to_value(req.evidence_folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evidence_folder_match(f) }, { res, mode => distilled.json_body<GetEvidenceFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1314,6 +1343,7 @@ pub fn get_evidence_folders_by_assessment(req: GetEvidenceFoldersByAssessmentReq
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetEvidenceFoldersByAssessment", method: "AuditManager/GetEvidenceFoldersByAssessment", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/evidenceFolders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evidence_folders_by_assessment_match(f) }, { res, mode => distilled.json_body<GetEvidenceFoldersByAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1375,6 +1405,7 @@ pub fn get_evidence_folders_by_assessment_control(req: GetEvidenceFoldersByAsses
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetEvidenceFoldersByAssessmentControl", method: "AuditManager/GetEvidenceFoldersByAssessmentControl", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/evidenceFolders-by-assessment-control/{controlSetId}/{controlId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("controlSetId", distilled.to_value(req.control_set_id)), ("controlId", distilled.to_value(req.control_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_evidence_folders_by_assessment_control_match(f) }, { res, mode => distilled.json_body<GetEvidenceFoldersByAssessmentControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1451,7 @@ pub fn get_insights(req: GetInsightsRequest) -> GetInsightsResponse
     let target: str = "/insights"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetInsights", method: "AuditManager/GetInsights", system: "aws-api", attributes: [("url.template", .Str("/insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_match(f) }, { res, mode => distilled.json_body<GetInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1484,7 @@ pub fn get_insights_by_assessment(req: GetInsightsByAssessmentRequest) -> GetIns
     distilled.push_label(mut target, "assessmentId", req.assessment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetInsightsByAssessment", method: "AuditManager/GetInsightsByAssessment", system: "aws-api", attributes: [("url.template", .Str("/insights/assessments/{assessmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insights_by_assessment_match(f) }, { res, mode => distilled.json_body<GetInsightsByAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1519,7 @@ pub fn get_organization_admin_account(req: GetOrganizationAdminAccountRequest) -
     let target: str = "/account/organizationAdminAccount"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetOrganizationAdminAccount", method: "AuditManager/GetOrganizationAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/account/organizationAdminAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_admin_account_match(f) }, { res, mode => distilled.json_body<GetOrganizationAdminAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1525,6 +1559,7 @@ pub fn get_services_in_scope(req: GetServicesInScopeRequest) -> GetServicesInSco
     let target: str = "/services"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetServicesInScope", method: "AuditManager/GetServicesInScope", system: "aws-api", attributes: [("url.template", .Str("/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_services_in_scope_match(f) }, { res, mode => distilled.json_body<GetServicesInScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1589,7 @@ pub fn get_settings(req: GetSettingsRequest) -> GetSettingsResponse
     distilled.push_label(mut target, "attribute", req.attribute.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.GetSettings", method: "AuditManager/GetSettings", system: "aws-api", attributes: [("url.template", .Str("/settings/{attribute}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("attribute", distilled.to_value(req.attribute))], [], ["defaultAssessmentReportsDestination", "defaultProcessOwners", "snsTopic"], []) }
     match move distilled.execute(op, to, call, { f => get_settings_match(f) }, { res, mode => distilled.json_body<GetSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1597,6 +1633,7 @@ pub fn list_assessment_control_insights_by_control_domain(req: ListAssessmentCon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListAssessmentControlInsightsByControlDomain", method: "AuditManager/ListAssessmentControlInsightsByControlDomain", system: "aws-api", attributes: [("url.template", .Str("/insights/controls-by-assessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("controlDomainId", distilled.to_value(req.control_domain_id)), ("assessmentId", distilled.to_value(req.assessment_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assessment_control_insights_by_control_domain_match(f) }, { res, mode => distilled.json_body<ListAssessmentControlInsightsByControlDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1652,6 +1689,7 @@ pub fn list_assessment_frameworks(req: ListAssessmentFrameworksRequest) -> ListA
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListAssessmentFrameworks", method: "AuditManager/ListAssessmentFrameworks", system: "aws-api", attributes: [("url.template", .Str("/assessmentFrameworks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("frameworkType", distilled.to_value(req.framework_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["complianceType"], []) }
     match move distilled.execute(op, to, call, { f => list_assessment_frameworks_match(f) }, { res, mode => distilled.json_body<ListAssessmentFrameworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1706,6 +1744,7 @@ pub fn list_assessment_framework_share_requests(req: ListAssessmentFrameworkShar
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListAssessmentFrameworkShareRequests", method: "AuditManager/ListAssessmentFrameworkShareRequests", system: "aws-api", attributes: [("url.template", .Str("/assessmentFrameworkShareRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestType", distilled.to_value(req.request_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["complianceType"], []) }
     match move distilled.execute(op, to, call, { f => list_assessment_framework_share_requests_match(f) }, { res, mode => distilled.json_body<ListAssessmentFrameworkShareRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1758,6 +1797,7 @@ pub fn list_assessment_reports(req: ListAssessmentReportsRequest) -> ListAssessm
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListAssessmentReports", method: "AuditManager/ListAssessmentReports", system: "aws-api", attributes: [("url.template", .Str("/assessmentReports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["assessmentName", "author", "description"], []) }
     match move distilled.execute(op, to, call, { f => list_assessment_reports_match(f) }, { res, mode => distilled.json_body<ListAssessmentReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1813,6 +1853,7 @@ pub fn list_assessments(req: ListAssessmentsRequest) -> ListAssessmentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListAssessments", method: "AuditManager/ListAssessments", system: "aws-api", attributes: [("url.template", .Str("/assessments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["complianceType", "delegations", "name", "roles"], []) }
     match move distilled.execute(op, to, call, { f => list_assessments_match(f) }, { res, mode => distilled.json_body<ListAssessmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1874,6 +1915,7 @@ pub fn list_control_domain_insights(req: ListControlDomainInsightsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListControlDomainInsights", method: "AuditManager/ListControlDomainInsights", system: "aws-api", attributes: [("url.template", .Str("/insights/control-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_control_domain_insights_match(f) }, { res, mode => distilled.json_body<ListControlDomainInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1937,6 +1979,7 @@ pub fn list_control_domain_insights_by_assessment(req: ListControlDomainInsights
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListControlDomainInsightsByAssessment", method: "AuditManager/ListControlDomainInsightsByAssessment", system: "aws-api", attributes: [("url.template", .Str("/insights/control-domains-by-assessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_control_domain_insights_by_assessment_match(f) }, { res, mode => distilled.json_body<ListControlDomainInsightsByAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1997,6 +2040,7 @@ pub fn list_control_insights_by_control_domain(req: ListControlInsightsByControl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListControlInsightsByControlDomain", method: "AuditManager/ListControlInsightsByControlDomain", system: "aws-api", attributes: [("url.template", .Str("/insights/controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("controlDomainId", distilled.to_value(req.control_domain_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_control_insights_by_control_domain_match(f) }, { res, mode => distilled.json_body<ListControlInsightsByControlDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2054,6 +2098,7 @@ pub fn list_controls(req: ListControlsRequest) -> ListControlsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListControls", method: "AuditManager/ListControls", system: "aws-api", attributes: [("url.template", .Str("/controls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("controlType", distilled.to_value(req.control_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("controlCatalogId", distilled.told(req.control_catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_controls_match(f) }, { res, mode => distilled.json_body<ListControlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2107,6 +2152,7 @@ pub fn list_keywords_for_data_source(req: ListKeywordsForDataSourceRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListKeywordsForDataSource", method: "AuditManager/ListKeywordsForDataSource", system: "aws-api", attributes: [("url.template", .Str("/dataSourceKeywords"))] })
+    if distilled.Telemetry.verbose() { op.tell([("source", distilled.to_value(req.source)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_keywords_for_data_source_match(f) }, { res, mode => distilled.json_body<ListKeywordsForDataSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2159,6 +2205,7 @@ pub fn list_notifications(req: ListNotificationsRequest) -> ListNotificationsRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListNotifications", method: "AuditManager/ListNotifications", system: "aws-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["assessmentName"], []) }
     match move distilled.execute(op, to, call, { f => list_notifications_match(f) }, { res, mode => distilled.json_body<ListNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2206,6 +2253,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ListTagsForResource", method: "AuditManager/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2248,6 +2296,7 @@ pub fn register_account(req: RegisterAccountRequest) -> RegisterAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.RegisterAccount", method: "AuditManager/RegisterAccount", system: "aws-api", attributes: [("url.template", .Str("/account/registerAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_account_match(f) }, { res, mode => distilled.json_body<RegisterAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2292,6 +2341,7 @@ pub fn register_organization_admin_account(req: RegisterOrganizationAdminAccount
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.RegisterOrganizationAdminAccount", method: "AuditManager/RegisterOrganizationAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/account/registerOrganizationAdminAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_organization_admin_account_match(f) }, { res, mode => distilled.json_body<RegisterOrganizationAdminAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2358,6 +2408,7 @@ pub fn start_assessment_framework_share(req: StartAssessmentFrameworkShareReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.StartAssessmentFrameworkShare", method: "AuditManager/StartAssessmentFrameworkShare", system: "aws-api", attributes: [("url.template", .Str("/assessmentFrameworks/{frameworkId}/shareRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("frameworkId", distilled.to_value(req.framework_id))], [], ["complianceType"], []) }
     match move distilled.execute(op, to, call, { f => start_assessment_framework_share_match(f) }, { res, mode => distilled.json_body<StartAssessmentFrameworkShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2396,6 +2447,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.TagResource", method: "AuditManager/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2480,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.UntagResource", method: "AuditManager/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2475,6 +2528,7 @@ pub fn update_assessment(req: UpdateAssessmentRequest) -> UpdateAssessmentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.UpdateAssessment", method: "AuditManager/UpdateAssessment", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], ["assessmentDescription", "assessmentName", "assessmentReportsDestination", "roles", "scope"], ["assessmentReportsDestination", "complianceType", "delegations", "description", "emailAddress", "framework", "name", "roles", "scope"], []) }
     match move distilled.execute(op, to, call, { f => update_assessment_match(f) }, { res, mode => distilled.json_body<UpdateAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2522,6 +2576,7 @@ pub fn update_assessment_control(req: UpdateAssessmentControlRequest) -> UpdateA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.UpdateAssessmentControl", method: "AuditManager/UpdateAssessmentControl", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/controlSets/{controlSetId}/controls/{controlId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("controlSetId", distilled.to_value(req.control_set_id)), ("controlId", distilled.to_value(req.control_id))], ["commentBody"], ["authorName", "commentBody", "description"], []) }
     match move distilled.execute(op, to, call, { f => update_assessment_control_match(f) }, { res, mode => distilled.json_body<UpdateAssessmentControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2566,6 +2621,7 @@ pub fn update_assessment_control_set_status(req: UpdateAssessmentControlSetStatu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.UpdateAssessmentControlSetStatus", method: "AuditManager/UpdateAssessmentControlSetStatus", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/controlSets/{controlSetId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id)), ("controlSetId", distilled.to_value(req.control_set_id))], ["comment"], ["authorName", "commentBody", "delegations", "description", "roles"], []) }
     match move distilled.execute(op, to, call, { f => update_assessment_control_set_status_match(f) }, { res, mode => distilled.json_body<UpdateAssessmentControlSetStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2611,6 +2667,7 @@ pub fn update_assessment_framework(req: UpdateAssessmentFrameworkRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.UpdateAssessmentFramework", method: "AuditManager/UpdateAssessmentFramework", system: "aws-api", attributes: [("url.template", .Str("/assessmentFrameworks/{frameworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("frameworkId", distilled.to_value(req.framework_id))], ["complianceType"], ["complianceType", "controlSets", "createdBy", "lastUpdatedBy"], []) }
     match move distilled.execute(op, to, call, { f => update_assessment_framework_match(f) }, { res, mode => distilled.json_body<UpdateAssessmentFrameworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2655,6 +2712,7 @@ pub fn update_assessment_framework_share(req: UpdateAssessmentFrameworkShareRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.UpdateAssessmentFrameworkShare", method: "AuditManager/UpdateAssessmentFrameworkShare", system: "aws-api", attributes: [("url.template", .Str("/assessmentFrameworkShareRequests/{requestId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestId", distilled.to_value(req.request_id))], [], ["complianceType"], []) }
     match move distilled.execute(op, to, call, { f => update_assessment_framework_share_match(f) }, { res, mode => distilled.json_body<UpdateAssessmentFrameworkShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2699,6 +2757,7 @@ pub fn update_assessment_status(req: UpdateAssessmentStatusRequest) -> UpdateAss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.UpdateAssessmentStatus", method: "AuditManager/UpdateAssessmentStatus", system: "aws-api", attributes: [("url.template", .Str("/assessments/{assessmentId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assessmentId", distilled.to_value(req.assessment_id))], [], ["assessmentReportsDestination", "complianceType", "delegations", "description", "emailAddress", "framework", "name", "roles", "scope"], []) }
     match move distilled.execute(op, to, call, { f => update_assessment_status_match(f) }, { res, mode => distilled.json_body<UpdateAssessmentStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2745,6 +2804,7 @@ pub fn update_control(req: UpdateControlRequest) -> UpdateControlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.UpdateControl", method: "AuditManager/UpdateControl", system: "aws-api", attributes: [("url.template", .Str("/controls/{controlId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("controlId", distilled.to_value(req.control_id))], ["actionPlanInstructions", "actionPlanTitle", "description", "testingInformation", "troubleshootingText"], ["actionPlanInstructions", "actionPlanTitle", "createdBy", "description", "lastUpdatedBy", "testingInformation", "troubleshootingText"], []) }
     match move distilled.execute(op, to, call, { f => update_control_match(f) }, { res, mode => distilled.json_body<UpdateControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2788,6 +2848,7 @@ pub fn update_settings(req: UpdateSettingsRequest) -> UpdateSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.UpdateSettings", method: "AuditManager/UpdateSettings", system: "aws-api", attributes: [("url.template", .Str("/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["defaultAssessmentReportsDestination", "defaultProcessOwners"], ["defaultAssessmentReportsDestination", "defaultProcessOwners", "snsTopic"], []) }
     match move distilled.execute(op, to, call, { f => update_settings_match(f) }, { res, mode => distilled.json_body<UpdateSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2826,6 +2887,7 @@ pub fn validate_assessment_report_integrity(req: ValidateAssessmentReportIntegri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AuditManager.ValidateAssessmentReportIntegrity", method: "AuditManager/ValidateAssessmentReportIntegrity", system: "aws-api", attributes: [("url.template", .Str("/assessmentReports/integrity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_assessment_report_integrity_match(f) }, { res, mode => distilled.json_body<ValidateAssessmentReportIntegrityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

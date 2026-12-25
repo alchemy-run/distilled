@@ -28,6 +28,7 @@ pub fn create_dns_zone(req: CreateDnsZoneRequest) -> CreateDnsZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateDnsZone", method: "DnsZoneService/CreateDnsZone", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_dns_zone(req: DeleteDnsZoneRequest) -> DeleteDnsZoneResponse
     distilled.push_label(mut target, "dnsZoneId", req.dns_zone_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteDnsZone", method: "DnsZoneService/DeleteDnsZone", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn get_dns_zone(req: GetDnsZoneRequest) -> GetDnsZoneResponse
     distilled.push_label(mut target, "dnsZoneId", req.dns_zone_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDnsZone", method: "DnsZoneService/GetDnsZone", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn get_record_set(req: GetRecordSetRequest) -> GetRecordSetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRecordSet", method: "DnsZoneService/GetRecordSet", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}:getRecordSet")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id)), ("name", distilled.told(req.name)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRecordSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "DnsZoneService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -163,6 +168,7 @@ pub fn list_dns_zones(req: ListDnsZonesRequest) -> ListDnsZonesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDnsZones", method: "DnsZoneService/ListDnsZones", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDnsZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -222,6 +228,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "DnsZoneService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}/operations")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -281,6 +288,7 @@ pub fn list_record_sets(req: ListRecordSetsRequest) -> ListRecordSetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRecordSets", method: "DnsZoneService/ListRecordSets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}:listRecordSets")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRecordSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -337,6 +345,7 @@ pub fn move_dns_zone(req: MoveDnsZoneRequest) -> MoveDnsZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MoveDnsZone", method: "DnsZoneService/MoveDnsZone", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}:move")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MoveDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -359,6 +368,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "DnsZoneService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -381,6 +391,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "DnsZoneService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -408,6 +419,7 @@ pub fn update_dns_zone(req: UpdateDnsZoneRequest) -> UpdateDnsZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateDnsZone", method: "DnsZoneService/UpdateDnsZone", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -431,6 +443,7 @@ pub fn update_private_networks(req: UpdatePrivateNetworksRequest) -> UpdatePriva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdatePrivateNetworks", method: "DnsZoneService/UpdatePrivateNetworks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}:updatePrivateNetworks")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdatePrivateNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -458,6 +471,7 @@ pub fn update_record_sets(req: UpdateRecordSetsRequest) -> UpdateRecordSetsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateRecordSets", method: "DnsZoneService/UpdateRecordSets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}:updateRecordSets")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateRecordSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -484,6 +498,7 @@ pub fn upsert_record_sets(req: UpsertRecordSetsRequest) -> UpsertRecordSetsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpsertRecordSets", method: "DnsZoneService/UpsertRecordSets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/dns/v1/zones/{dnsZoneId}:upsertRecordSets")), ("yandex_cloud.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpsertRecordSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -21,6 +21,7 @@ pub fn get_audit_events(req: GetAuditEventsRequest) -> GetAuditEventsResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.GetAuditEvents", method: "OnepasswordEvents/GetAuditEvents", system: "onepassword-api", attributes: [("url.template", .Str("/api/v1/auditevents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<GetAuditEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn get_audit_events_v2(req: GetAuditEventsV2Request) -> GetAuditEventsV2Resp
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.GetAuditEventsV2", method: "OnepasswordEvents/GetAuditEventsV2", system: "onepassword-api", attributes: [("url.template", .Str("/api/v2/auditevents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<GetAuditEventsV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn get_auth_introspect_v2(req: GetAuthIntrospectV2Request) -> IntrospectionV
     let target: str = "/api/v2/auth/introspect"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetAuthIntrospectV2", method: "OnepasswordEvents/GetAuthIntrospectV2", system: "onepassword-api", attributes: [("url.template", .Str("/api/v2/auth/introspect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<IntrospectionV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -75,6 +78,7 @@ pub fn get_item_usages(req: GetItemUsagesRequest) -> GetItemUsagesResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.GetItemUsages", method: "OnepasswordEvents/GetItemUsages", system: "onepassword-api", attributes: [("url.template", .Str("/api/v1/itemusages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<GetItemUsagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -95,6 +99,7 @@ pub fn get_item_usages_v2(req: GetItemUsagesV2Request) -> GetItemUsagesV2Respons
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.GetItemUsagesV2", method: "OnepasswordEvents/GetItemUsagesV2", system: "onepassword-api", attributes: [("url.template", .Str("/api/v2/itemusages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<GetItemUsagesV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -115,6 +120,7 @@ pub fn get_sign_in_attempts(req: GetSignInAttemptsRequest) -> GetSignInAttemptsR
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.GetSignInAttempts", method: "OnepasswordEvents/GetSignInAttempts", system: "onepassword-api", attributes: [("url.template", .Str("/api/v1/signinattempts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<GetSignInAttemptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -135,6 +141,7 @@ pub fn get_sign_in_attempts_v2(req: GetSignInAttemptsV2Request) -> GetSignInAtte
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.GetSignInAttemptsV2", method: "OnepasswordEvents/GetSignInAttemptsV2", system: "onepassword-api", attributes: [("url.template", .Str("/api/v2/signinattempts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<GetSignInAttemptsV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)

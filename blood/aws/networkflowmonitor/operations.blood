@@ -49,6 +49,7 @@ pub fn create_monitor(req: CreateMonitorInput) -> CreateMonitorOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.CreateMonitor", method: "NetworkFlowMonitor/CreateMonitor", system: "aws-api", attributes: [("url.template", .Str("/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monitor_match(f) }, { res, mode => distilled.json_body<CreateMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn create_performance_monitor(req: CreatePerformanceMonitorInput) -> CreateP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.CreatePerformanceMonitor", method: "NetworkFlowMonitor/CreatePerformanceMonitor", system: "aws-api", attributes: [("url.template", .Str("/performance-monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_performance_monitor_match(f) }, { res, mode => distilled.json_body<CreatePerformanceMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +164,7 @@ pub fn create_scope(req: CreateScopeInput) -> CreateScopeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.CreateScope", method: "NetworkFlowMonitor/CreateScope", system: "aws-api", attributes: [("url.template", .Str("/scopes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scope_match(f) }, { res, mode => distilled.json_body<CreateScopeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +205,7 @@ pub fn delete_monitor(req: DeleteMonitorInput) -> ()
     distilled.push_label(mut target, "monitorName", req.monitor_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.DeleteMonitor", method: "NetworkFlowMonitor/DeleteMonitor", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +247,7 @@ pub fn delete_performance_monitor(req: DeletePerformanceMonitorInput) -> ()
     distilled.push_label(mut target, "monitorName", req.monitor_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.DeletePerformanceMonitor", method: "NetworkFlowMonitor/DeletePerformanceMonitor", system: "aws-api", attributes: [("url.template", .Str("/performance-monitors/{monitorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_performance_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn delete_scope(req: DeleteScopeInput) -> ()
     distilled.push_label(mut target, "scopeId", req.scope_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.DeleteScope", method: "NetworkFlowMonitor/DeleteScope", system: "aws-api", attributes: [("url.template", .Str("/scopes/{scopeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scope_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +332,7 @@ pub fn get_monitor(req: GetMonitorInput) -> GetMonitorOutput
     distilled.push_label(mut target, "monitorName", req.monitor_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetMonitor", method: "NetworkFlowMonitor/GetMonitor", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_match(f) }, { res, mode => distilled.json_body<GetMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +379,7 @@ pub fn get_monitor_scope_suggestions(req: GetMonitorScopeSuggestionsInput) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetMonitorScopeSuggestions", method: "NetworkFlowMonitor/GetMonitorScopeSuggestions", system: "aws-api", attributes: [("url.template", .Str("/monitor-scope-suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorArn", distilled.to_value(req.monitor_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_scope_suggestions_match(f) }, { res, mode => distilled.json_body<GetMonitorScopeSuggestionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +452,7 @@ pub fn get_performance_monitor(req: GetPerformanceMonitorInput) -> GetPerformanc
     distilled.push_label(mut target, "monitorName", req.monitor_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetPerformanceMonitor", method: "NetworkFlowMonitor/GetPerformanceMonitor", system: "aws-api", attributes: [("url.template", .Str("/performance-monitors/{monitorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_performance_monitor_match(f) }, { res, mode => distilled.json_body<GetPerformanceMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -500,6 +509,7 @@ pub fn get_query_results_monitor_top_contributors(req: GetQueryResultsMonitorTop
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetQueryResultsMonitorTopContributors", method: "NetworkFlowMonitor/GetQueryResultsMonitorTopContributors", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}/topContributorsQueries/{queryId}/results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name)), ("queryId", distilled.to_value(req.query_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_results_monitor_top_contributors_match(f) }, { res, mode => distilled.json_body<GetQueryResultsMonitorTopContributorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +598,7 @@ pub fn get_query_results_performance_monitor(req: GetQueryResultsPerformanceMoni
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetQueryResultsPerformanceMonitor", method: "NetworkFlowMonitor/GetQueryResultsPerformanceMonitor", system: "aws-api", attributes: [("url.template", .Str("/performance-monitors/{monitorName}/queries/{queryId}/results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name)), ("queryId", distilled.to_value(req.query_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_results_performance_monitor_match(f) }, { res, mode => distilled.json_body<GetQueryResultsPerformanceMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +693,7 @@ pub fn get_query_results_workload_insights_top_contributors(req: GetQueryResults
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetQueryResultsWorkloadInsightsTopContributors", method: "NetworkFlowMonitor/GetQueryResultsWorkloadInsightsTopContributors", system: "aws-api", attributes: [("url.template", .Str("/workloadInsights/{scopeId}/topContributorsQueries/{queryId}/results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id)), ("queryId", distilled.to_value(req.query_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_results_workload_insights_top_contributors_match(f) }, { res, mode => distilled.json_body<GetQueryResultsWorkloadInsightsTopContributorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -777,6 +789,7 @@ pub fn get_query_results_workload_insights_top_contributors_data(req: GetQueryRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetQueryResultsWorkloadInsightsTopContributorsData", method: "NetworkFlowMonitor/GetQueryResultsWorkloadInsightsTopContributorsData", system: "aws-api", attributes: [("url.template", .Str("/workloadInsights/{scopeId}/topContributorsDataQueries/{queryId}/results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id)), ("queryId", distilled.to_value(req.query_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_results_workload_insights_top_contributors_data_match(f) }, { res, mode => distilled.json_body<GetQueryResultsWorkloadInsightsTopContributorsDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +872,7 @@ pub fn get_query_status_monitor_top_contributors(req: GetQueryStatusMonitorTopCo
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetQueryStatusMonitorTopContributors", method: "NetworkFlowMonitor/GetQueryStatusMonitorTopContributors", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}/topContributorsQueries/{queryId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_status_monitor_top_contributors_match(f) }, { res, mode => distilled.json_body<GetQueryStatusMonitorTopContributorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +920,7 @@ pub fn get_query_status_performance_monitor(req: GetQueryStatusPerformanceMonito
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetQueryStatusPerformanceMonitor", method: "NetworkFlowMonitor/GetQueryStatusPerformanceMonitor", system: "aws-api", attributes: [("url.template", .Str("/performance-monitors/{monitorName}/queries/{queryId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_status_performance_monitor_match(f) }, { res, mode => distilled.json_body<GetQueryStatusPerformanceMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -955,6 +970,7 @@ pub fn get_query_status_workload_insights_top_contributors(req: GetQueryStatusWo
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetQueryStatusWorkloadInsightsTopContributors", method: "NetworkFlowMonitor/GetQueryStatusWorkloadInsightsTopContributors", system: "aws-api", attributes: [("url.template", .Str("/workloadInsights/{scopeId}/topContributorsQueries/{queryId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_status_workload_insights_top_contributors_match(f) }, { res, mode => distilled.json_body<GetQueryStatusWorkloadInsightsTopContributorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1021,7 @@ pub fn get_query_status_workload_insights_top_contributors_data(req: GetQuerySta
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetQueryStatusWorkloadInsightsTopContributorsData", method: "NetworkFlowMonitor/GetQueryStatusWorkloadInsightsTopContributorsData", system: "aws-api", attributes: [("url.template", .Str("/workloadInsights/{scopeId}/topContributorsDataQueries/{queryId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_status_workload_insights_top_contributors_data_match(f) }, { res, mode => distilled.json_body<GetQueryStatusWorkloadInsightsTopContributorsDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1045,6 +1062,7 @@ pub fn get_scope(req: GetScopeInput) -> GetScopeOutput
     distilled.push_label(mut target, "scopeId", req.scope_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.GetScope", method: "NetworkFlowMonitor/GetScope", system: "aws-api", attributes: [("url.template", .Str("/scopes/{scopeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scope_match(f) }, { res, mode => distilled.json_body<GetScopeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1090,6 +1108,7 @@ pub fn list_monitors(req: ListMonitorsInput) -> ListMonitorsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.ListMonitors", method: "NetworkFlowMonitor/ListMonitors", system: "aws-api", attributes: [("url.template", .Str("/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("monitorStatus", distilled.told(req.monitor_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monitors_match(f) }, { res, mode => distilled.json_body<ListMonitorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1171,6 +1190,7 @@ pub fn list_performance_monitors(req: ListPerformanceMonitorsInput) -> ListPerfo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.ListPerformanceMonitors", method: "NetworkFlowMonitor/ListPerformanceMonitors", system: "aws-api", attributes: [("url.template", .Str("/performance-monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("monitorStatus", distilled.told(req.monitor_status)), ("monitorType", distilled.told(req.monitor_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_performance_monitors_match(f) }, { res, mode => distilled.json_body<ListPerformanceMonitorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1246,6 +1266,7 @@ pub fn list_scopes(req: ListScopesInput) -> ListScopesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.ListScopes", method: "NetworkFlowMonitor/ListScopes", system: "aws-api", attributes: [("url.template", .Str("/scopes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scopes_match(f) }, { res, mode => distilled.json_body<ListScopesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1340,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.ListTagsForResource", method: "NetworkFlowMonitor/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1376,6 +1398,7 @@ pub fn start_query_monitor_top_contributors(req: StartQueryMonitorTopContributor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.StartQueryMonitorTopContributors", method: "NetworkFlowMonitor/StartQueryMonitorTopContributors", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}/topContributorsQueries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_query_monitor_top_contributors_match(f) }, { res, mode => distilled.json_body<StartQueryMonitorTopContributorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1434,6 +1457,7 @@ pub fn start_query_performance_monitor(req: StartQueryPerformanceMonitorInput) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.StartQueryPerformanceMonitor", method: "NetworkFlowMonitor/StartQueryPerformanceMonitor", system: "aws-api", attributes: [("url.template", .Str("/performance-monitors/{monitorName}/queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_query_performance_monitor_match(f) }, { res, mode => distilled.json_body<StartQueryPerformanceMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1515,7 @@ pub fn start_query_workload_insights_top_contributors(req: StartQueryWorkloadIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.StartQueryWorkloadInsightsTopContributors", method: "NetworkFlowMonitor/StartQueryWorkloadInsightsTopContributors", system: "aws-api", attributes: [("url.template", .Str("/workloadInsights/{scopeId}/topContributorsQueries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_query_workload_insights_top_contributors_match(f) }, { res, mode => distilled.json_body<StartQueryWorkloadInsightsTopContributorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1571,7 @@ pub fn start_query_workload_insights_top_contributors_data(req: StartQueryWorklo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.StartQueryWorkloadInsightsTopContributorsData", method: "NetworkFlowMonitor/StartQueryWorkloadInsightsTopContributorsData", system: "aws-api", attributes: [("url.template", .Str("/workloadInsights/{scopeId}/topContributorsDataQueries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_query_workload_insights_top_contributors_data_match(f) }, { res, mode => distilled.json_body<StartQueryWorkloadInsightsTopContributorsDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1615,7 @@ pub fn stop_query_monitor_top_contributors(req: StopQueryMonitorTopContributorsI
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.StopQueryMonitorTopContributors", method: "NetworkFlowMonitor/StopQueryMonitorTopContributors", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}/topContributorsQueries/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_query_monitor_top_contributors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1632,6 +1659,7 @@ pub fn stop_query_performance_monitor(req: StopQueryPerformanceMonitorInput) -> 
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.StopQueryPerformanceMonitor", method: "NetworkFlowMonitor/StopQueryPerformanceMonitor", system: "aws-api", attributes: [("url.template", .Str("/performance-monitors/{monitorName}/queries/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_query_performance_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1676,6 +1704,7 @@ pub fn stop_query_workload_insights_top_contributors(req: StopQueryWorkloadInsig
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.StopQueryWorkloadInsightsTopContributors", method: "NetworkFlowMonitor/StopQueryWorkloadInsightsTopContributors", system: "aws-api", attributes: [("url.template", .Str("/workloadInsights/{scopeId}/topContributorsQueries/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_query_workload_insights_top_contributors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1719,6 +1748,7 @@ pub fn stop_query_workload_insights_top_contributors_data(req: StopQueryWorkload
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.StopQueryWorkloadInsightsTopContributorsData", method: "NetworkFlowMonitor/StopQueryWorkloadInsightsTopContributorsData", system: "aws-api", attributes: [("url.template", .Str("/workloadInsights/{scopeId}/topContributorsDataQueries/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_query_workload_insights_top_contributors_data_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1764,6 +1794,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.TagResource", method: "NetworkFlowMonitor/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1805,6 +1836,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.UntagResource", method: "NetworkFlowMonitor/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1854,6 +1886,7 @@ pub fn update_monitor(req: UpdateMonitorInput) -> UpdateMonitorOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.UpdateMonitor", method: "NetworkFlowMonitor/UpdateMonitor", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitor_match(f) }, { res, mode => distilled.json_body<UpdateMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1905,6 +1938,7 @@ pub fn update_performance_monitor(req: UpdatePerformanceMonitorInput) -> UpdateP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.UpdatePerformanceMonitor", method: "NetworkFlowMonitor/UpdatePerformanceMonitor", system: "aws-api", attributes: [("url.template", .Str("/performance-monitors/{monitorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_performance_monitor_match(f) }, { res, mode => distilled.json_body<UpdatePerformanceMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1957,6 +1991,7 @@ pub fn update_scope(req: UpdateScopeInput) -> UpdateScopeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkFlowMonitor.UpdateScope", method: "NetworkFlowMonitor/UpdateScope", system: "aws-api", attributes: [("url.template", .Str("/scopes/{scopeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scopeId", distilled.to_value(req.scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_scope_match(f) }, { res, mode => distilled.json_body<UpdateScopeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

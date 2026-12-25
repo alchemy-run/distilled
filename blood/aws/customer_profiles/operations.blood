@@ -43,6 +43,7 @@ pub fn add_profile_key(req: AddProfileKeyRequest) -> AddProfileKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.AddProfileKey", method: "CustomerProfiles/AddProfileKey", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_profile_key_match(f) }, { res, mode => distilled.json_body<AddProfileKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn associate_stream_for_segments(req: AssociateStreamForSegmentsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.AssociateStreamForSegments", method: "CustomerProfiles/AssociateStreamForSegments", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_stream_for_segments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +139,7 @@ pub fn batch_get_calculated_attribute_for_profile(req: BatchGetCalculatedAttribu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.BatchGetCalculatedAttributeForProfile", method: "CustomerProfiles/BatchGetCalculatedAttributeForProfile", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}/batch-get-for-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculatedAttributeName", distilled.to_value(req.calculated_attribute_name)), ("DomainName", distilled.to_value(req.domain_name))], ["ConditionOverrides"], ["ConditionOverrides"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_calculated_attribute_for_profile_match(f) }, { res, mode => distilled.json_body<BatchGetCalculatedAttributeForProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn batch_get_intent_for_profile(req: BatchGetIntentForProfileRequest) -> Bat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.BatchGetIntentForProfile", method: "CustomerProfiles/BatchGetIntentForProfile", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/intents/{IntentDomain}/batch-get-for-profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IntentDomain", distilled.to_value(req.intent_domain))], ["KeyValues"], ["Summary", "Value"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_intent_for_profile_match(f) }, { res, mode => distilled.json_body<BatchGetIntentForProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn batch_get_profile(req: BatchGetProfileRequest) -> BatchGetProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.BatchGetProfile", method: "CustomerProfiles/BatchGetProfile", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/batch-get-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], ["AccountNumber", "AdditionalInformation", "Address", "Attributes", "BillingAddress", "BirthDate", "BusinessEmailAddress", "BusinessName", "BusinessPhoneNumber", "EmailAddress", "EngagementPreferences", "FirstName", "Gender", "GenderString", "HomePhoneNumber", "LastName", "MailingAddress", "MiddleName", "MobilePhoneNumber", "PartyType", "PartyTypeString", "PersonalEmailAddress", "PhoneNumber", "ProfileType", "ShippingAddress"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_profile_match(f) }, { res, mode => distilled.json_body<BatchGetProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +294,7 @@ pub fn batch_put_profile_object(req: BatchPutProfileObjectRequest) -> BatchPutPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.BatchPutProfileObject", method: "CustomerProfiles/BatchPutProfileObject", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/objects/batch-put-profile-object"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["Object"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_put_profile_object_match(f) }, { res, mode => distilled.json_body<BatchPutProfileObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +353,7 @@ pub fn create_calculated_attribute_definition(req: CreateCalculatedAttributeDefi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateCalculatedAttributeDefinition", method: "CustomerProfiles/CreateCalculatedAttributeDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("CalculatedAttributeName", distilled.to_value(req.calculated_attribute_name))], ["AttributeDetails", "Conditions", "Description", "Statistic"], ["AttributeDetails", "Conditions", "Description", "Statistic"], []) }
     match move distilled.execute(op, to, call, { f => create_calculated_attribute_definition_match(f) }, { res, mode => distilled.json_body<CreateCalculatedAttributeDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -413,6 +420,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateDomain", method: "CustomerProfiles/CreateDomain", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +472,7 @@ pub fn create_domain_layout(req: CreateDomainLayoutRequest) -> CreateDomainLayou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateDomainLayout", method: "CustomerProfiles/CreateDomainLayout", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/layouts/{LayoutDefinitionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("LayoutDefinitionName", distilled.to_value(req.layout_definition_name))], ["Description", "Layout"], ["Description", "Layout"], []) }
     match move distilled.execute(op, to, call, { f => create_domain_layout_match(f) }, { res, mode => distilled.json_body<CreateDomainLayoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +531,7 @@ pub fn create_domain_replica_definition(req: CreateDomainReplicaDefinitionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateDomainReplicaDefinition", method: "CustomerProfiles/CreateDomainReplicaDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/replica-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_replica_definition_match(f) }, { res, mode => distilled.json_body<CreateDomainReplicaDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +582,7 @@ pub fn create_event_stream(req: CreateEventStreamRequest) -> CreateEventStreamRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateEventStream", method: "CustomerProfiles/CreateEventStream", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/event-streams/{EventStreamName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("EventStreamName", distilled.to_value(req.event_stream_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_stream_match(f) }, { res, mode => distilled.json_body<CreateEventStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -625,6 +636,7 @@ pub fn create_event_trigger(req: CreateEventTriggerRequest) -> CreateEventTrigge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateEventTrigger", method: "CustomerProfiles/CreateEventTrigger", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/event-triggers/{EventTriggerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("EventTriggerName", distilled.to_value(req.event_trigger_name))], ["Description", "EventTriggerConditions"], ["Description", "EventTriggerConditions"], []) }
     match move distilled.execute(op, to, call, { f => create_event_trigger_match(f) }, { res, mode => distilled.json_body<CreateEventTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +687,7 @@ pub fn create_integration_workflow(req: CreateIntegrationWorkflowRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateIntegrationWorkflow", method: "CustomerProfiles/CreateIntegrationWorkflow", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/workflows/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["FlowDefinition"], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_workflow_match(f) }, { res, mode => distilled.json_body<CreateIntegrationWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -744,6 +757,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateProfile", method: "CustomerProfiles/CreateProfile", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["AccountNumber", "AdditionalInformation", "Address", "Attributes", "BillingAddress", "BirthDate", "BusinessEmailAddress", "BusinessName", "BusinessPhoneNumber", "EmailAddress", "EngagementPreferences", "FirstName", "Gender", "GenderString", "HomePhoneNumber", "LastName", "MailingAddress", "MiddleName", "MobilePhoneNumber", "PartyType", "PartyTypeString", "PersonalEmailAddress", "PhoneNumber", "ProfileType", "ShippingAddress"], [], []) }
     match move distilled.execute(op, to, call, { f => create_profile_match(f) }, { res, mode => distilled.json_body<CreateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +807,7 @@ pub fn create_recommender(req: CreateRecommenderRequest) -> CreateRecommenderRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateRecommender", method: "CustomerProfiles/CreateRecommender", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommenders/{RecommenderName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderName", distilled.to_value(req.recommender_name))], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_recommender_match(f) }, { res, mode => distilled.json_body<CreateRecommenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +857,7 @@ pub fn create_recommender_filter(req: CreateRecommenderFilterRequest) -> CreateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateRecommenderFilter", method: "CustomerProfiles/CreateRecommenderFilter", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommender-filters/{RecommenderFilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderFilterName", distilled.to_value(req.recommender_filter_name))], ["Description", "RecommenderFilterExpression"], [], []) }
     match move distilled.execute(op, to, call, { f => create_recommender_filter_match(f) }, { res, mode => distilled.json_body<CreateRecommenderFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -889,6 +905,7 @@ pub fn create_recommender_schema(req: CreateRecommenderSchemaRequest) -> CreateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateRecommenderSchema", method: "CustomerProfiles/CreateRecommenderSchema", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommender-schemas/{RecommenderSchemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderSchemaName", distilled.to_value(req.recommender_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recommender_schema_match(f) }, { res, mode => distilled.json_body<CreateRecommenderSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +956,7 @@ pub fn create_segment_definition(req: CreateSegmentDefinitionRequest) -> CreateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateSegmentDefinition", method: "CustomerProfiles/CreateSegmentDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name))], ["Description", "SegmentGroups", "SegmentSort", "SegmentSqlQuery"], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => create_segment_definition_match(f) }, { res, mode => distilled.json_body<CreateSegmentDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -991,6 +1009,7 @@ pub fn create_segment_estimate(req: CreateSegmentEstimateRequest) -> CreateSegme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateSegmentEstimate", method: "CustomerProfiles/CreateSegmentEstimate", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-estimates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["ConditionOverrides", "ProfileAttributes", "SegmentSqlQuery"], [], []) }
     match move distilled.execute(op, to, call, { f => create_segment_estimate_match(f) }, { res, mode => create_segment_estimate_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1059,7 @@ pub fn create_segment_snapshot(req: CreateSegmentSnapshotRequest) -> CreateSegme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateSegmentSnapshot", method: "CustomerProfiles/CreateSegmentSnapshot", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segments/{SegmentDefinitionName}/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_segment_snapshot_match(f) }, { res, mode => distilled.json_body<CreateSegmentSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1108,7 @@ pub fn create_upload_job(req: CreateUploadJobRequest) -> CreateUploadJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.CreateUploadJob", method: "CustomerProfiles/CreateUploadJob", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/upload-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["Fields"], [], []) }
     match move distilled.execute(op, to, call, { f => create_upload_job_match(f) }, { res, mode => distilled.json_body<CreateUploadJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1151,7 @@ pub fn delete_calculated_attribute_definition(req: DeleteCalculatedAttributeDefi
     distilled.push_label(mut target, "CalculatedAttributeName", req.calculated_attribute_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteCalculatedAttributeDefinition", method: "CustomerProfiles/DeleteCalculatedAttributeDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("CalculatedAttributeName", distilled.to_value(req.calculated_attribute_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_calculated_attribute_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1190,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteDomain", method: "CustomerProfiles/DeleteDomain", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1208,6 +1231,7 @@ pub fn delete_domain_layout(req: DeleteDomainLayoutRequest) -> DeleteDomainLayou
     distilled.push_label(mut target, "LayoutDefinitionName", req.layout_definition_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteDomainLayout", method: "CustomerProfiles/DeleteDomainLayout", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/layouts/{LayoutDefinitionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("LayoutDefinitionName", distilled.to_value(req.layout_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_layout_match(f) }, { res, mode => distilled.json_body<DeleteDomainLayoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1271,7 @@ pub fn delete_domain_object_type(req: DeleteDomainObjectTypeRequest) -> ()
     distilled.push_label(mut target, "ObjectTypeName", req.object_type_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteDomainObjectType", method: "CustomerProfiles/DeleteDomainObjectType", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/domain-object-types/{ObjectTypeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ObjectTypeName", distilled.to_value(req.object_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_object_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1286,6 +1311,7 @@ pub fn delete_event_stream(req: DeleteEventStreamRequest) -> ()
     distilled.push_label(mut target, "EventStreamName", req.event_stream_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteEventStream", method: "CustomerProfiles/DeleteEventStream", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/event-streams/{EventStreamName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("EventStreamName", distilled.to_value(req.event_stream_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1326,6 +1352,7 @@ pub fn delete_event_trigger(req: DeleteEventTriggerRequest) -> DeleteEventTrigge
     distilled.push_label(mut target, "EventTriggerName", req.event_trigger_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteEventTrigger", method: "CustomerProfiles/DeleteEventTrigger", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/event-triggers/{EventTriggerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("EventTriggerName", distilled.to_value(req.event_trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_trigger_match(f) }, { res, mode => distilled.json_body<DeleteEventTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1370,6 +1397,7 @@ pub fn delete_integration(req: DeleteIntegrationRequest) -> DeleteIntegrationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteIntegration", method: "CustomerProfiles/DeleteIntegration", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/integrations/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { res, mode => distilled.json_body<DeleteIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1437,7 @@ pub fn delete_intent_definition(req: DeleteIntentDefinitionRequest) -> ()
     distilled.push_label(mut target, "IntentDomain", req.intent_domain.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteIntentDefinition", method: "CustomerProfiles/DeleteIntentDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/intents/{IntentDomain}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IntentDomain", distilled.to_value(req.intent_domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_intent_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1453,6 +1482,7 @@ pub fn delete_profile(req: DeleteProfileRequest) -> DeleteProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteProfile", method: "CustomerProfiles/DeleteProfile", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_match(f) }, { res, mode => distilled.json_body<DeleteProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1499,6 +1529,7 @@ pub fn delete_profile_key(req: DeleteProfileKeyRequest) -> DeleteProfileKeyRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteProfileKey", method: "CustomerProfiles/DeleteProfileKey", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/keys/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_key_match(f) }, { res, mode => distilled.json_body<DeleteProfileKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1576,7 @@ pub fn delete_profile_object(req: DeleteProfileObjectRequest) -> DeleteProfileOb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteProfileObject", method: "CustomerProfiles/DeleteProfileObject", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/objects/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_object_match(f) }, { res, mode => distilled.json_body<DeleteProfileObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1587,6 +1619,7 @@ pub fn delete_profile_object_type(req: DeleteProfileObjectTypeRequest) -> Delete
     distilled.push_label(mut target, "ObjectTypeName", req.object_type_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteProfileObjectType", method: "CustomerProfiles/DeleteProfileObjectType", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/object-types/{ObjectTypeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ObjectTypeName", distilled.to_value(req.object_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_object_type_match(f) }, { res, mode => distilled.json_body<DeleteProfileObjectTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1626,6 +1659,7 @@ pub fn delete_recommender(req: DeleteRecommenderRequest) -> ()
     distilled.push_label(mut target, "RecommenderName", req.recommender_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteRecommender", method: "CustomerProfiles/DeleteRecommender", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommenders/{RecommenderName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderName", distilled.to_value(req.recommender_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recommender_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1665,6 +1699,7 @@ pub fn delete_recommender_filter(req: DeleteRecommenderFilterRequest) -> DeleteR
     distilled.push_label(mut target, "RecommenderFilterName", req.recommender_filter_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteRecommenderFilter", method: "CustomerProfiles/DeleteRecommenderFilter", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommender-filters/{RecommenderFilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderFilterName", distilled.to_value(req.recommender_filter_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recommender_filter_match(f) }, { res, mode => distilled.json_body<DeleteRecommenderFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1704,6 +1739,7 @@ pub fn delete_recommender_schema(req: DeleteRecommenderSchemaRequest) -> ()
     distilled.push_label(mut target, "RecommenderSchemaName", req.recommender_schema_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteRecommenderSchema", method: "CustomerProfiles/DeleteRecommenderSchema", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommender-schemas/{RecommenderSchemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderSchemaName", distilled.to_value(req.recommender_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recommender_schema_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1743,6 +1779,7 @@ pub fn delete_segment_definition(req: DeleteSegmentDefinitionRequest) -> DeleteS
     distilled.push_label(mut target, "SegmentDefinitionName", req.segment_definition_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteSegmentDefinition", method: "CustomerProfiles/DeleteSegmentDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_segment_definition_match(f) }, { res, mode => distilled.json_body<DeleteSegmentDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1784,6 +1821,7 @@ pub fn delete_segment_subscription(req: DeleteSegmentSubscriptionRequest) -> Del
     target.push("/subscriptions")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteSegmentSubscription", method: "CustomerProfiles/DeleteSegmentSubscription", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_segment_subscription_match(f) }, { res, mode => distilled.json_body<DeleteSegmentSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1824,6 +1862,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> ()
     distilled.push_label(mut target, "WorkflowId", req.workflow_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DeleteWorkflow", method: "CustomerProfiles/DeleteWorkflow", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/workflows/{WorkflowId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("WorkflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1868,6 +1907,7 @@ pub fn detect_profile_object_type(req: DetectProfileObjectTypeRequest) -> Detect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DetectProfileObjectType", method: "CustomerProfiles/DetectProfileObjectType", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/detect/object-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["Objects"], ["Fields", "Keys"], []) }
     match move distilled.execute(op, to, call, { f => detect_profile_object_type_match(f) }, { res, mode => distilled.json_body<DetectProfileObjectTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1907,6 +1947,7 @@ pub fn disassociate_stream_for_segments(req: DisassociateStreamForSegmentsReques
     target.push("/segment-streams")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.DisassociateStreamForSegments", method: "CustomerProfiles/DisassociateStreamForSegments", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_stream_for_segments_match(f) }, { res, mode => distilled.json_body<DisassociateStreamForSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1962,6 +2003,7 @@ pub fn get_auto_merging_preview(req: GetAutoMergingPreviewRequest) -> GetAutoMer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetAutoMergingPreview", method: "CustomerProfiles/GetAutoMergingPreview", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/identity-resolution-jobs/auto-merging-preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_auto_merging_preview_match(f) }, { res, mode => distilled.json_body<GetAutoMergingPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2001,6 +2043,7 @@ pub fn get_calculated_attribute_definition(req: GetCalculatedAttributeDefinition
     distilled.push_label(mut target, "CalculatedAttributeName", req.calculated_attribute_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetCalculatedAttributeDefinition", method: "CustomerProfiles/GetCalculatedAttributeDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("CalculatedAttributeName", distilled.to_value(req.calculated_attribute_name))], [], ["AttributeDetails", "Conditions", "Description", "Statistic"], []) }
     match move distilled.execute(op, to, call, { f => get_calculated_attribute_definition_match(f) }, { res, mode => distilled.json_body<GetCalculatedAttributeDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2042,6 +2085,7 @@ pub fn get_calculated_attribute_for_profile(req: GetCalculatedAttributeForProfil
     distilled.push_label(mut target, "CalculatedAttributeName", req.calculated_attribute_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetCalculatedAttributeForProfile", method: "CustomerProfiles/GetCalculatedAttributeForProfile", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profile/{ProfileId}/calculated-attributes/{CalculatedAttributeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ProfileId", distilled.to_value(req.profile_id)), ("CalculatedAttributeName", distilled.to_value(req.calculated_attribute_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_calculated_attribute_for_profile_match(f) }, { res, mode => distilled.json_body<GetCalculatedAttributeForProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2079,6 +2123,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     distilled.push_label(mut target, "DomainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetDomain", method: "CustomerProfiles/GetDomain", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2119,6 +2164,7 @@ pub fn get_domain_layout(req: GetDomainLayoutRequest) -> GetDomainLayoutResponse
     distilled.push_label(mut target, "LayoutDefinitionName", req.layout_definition_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetDomainLayout", method: "CustomerProfiles/GetDomainLayout", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/layouts/{LayoutDefinitionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("LayoutDefinitionName", distilled.to_value(req.layout_definition_name))], [], ["Description", "Layout"], []) }
     match move distilled.execute(op, to, call, { f => get_domain_layout_match(f) }, { res, mode => distilled.json_body<GetDomainLayoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2158,6 +2204,7 @@ pub fn get_domain_object_type(req: GetDomainObjectTypeRequest) -> GetDomainObjec
     distilled.push_label(mut target, "ObjectTypeName", req.object_type_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetDomainObjectType", method: "CustomerProfiles/GetDomainObjectType", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/domain-object-types/{ObjectTypeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ObjectTypeName", distilled.to_value(req.object_type_name))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => get_domain_object_type_match(f) }, { res, mode => distilled.json_body<GetDomainObjectTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2199,6 +2246,7 @@ pub fn get_domain_replica_definition(req: GetDomainReplicaDefinitionRequest) -> 
     distilled.push_label(mut target, "Region", req.r#region)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetDomainReplicaDefinition", method: "CustomerProfiles/GetDomainReplicaDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/replica-definitions/{Region}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("Region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_replica_definition_match(f) }, { res, mode => distilled.json_body<GetDomainReplicaDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2238,6 +2286,7 @@ pub fn get_event_stream(req: GetEventStreamRequest) -> GetEventStreamResponse
     distilled.push_label(mut target, "EventStreamName", req.event_stream_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetEventStream", method: "CustomerProfiles/GetEventStream", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/event-streams/{EventStreamName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("EventStreamName", distilled.to_value(req.event_stream_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_stream_match(f) }, { res, mode => distilled.json_body<GetEventStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2277,6 +2326,7 @@ pub fn get_event_trigger(req: GetEventTriggerRequest) -> GetEventTriggerResponse
     distilled.push_label(mut target, "EventTriggerName", req.event_trigger_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetEventTrigger", method: "CustomerProfiles/GetEventTrigger", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/event-triggers/{EventTriggerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("EventTriggerName", distilled.to_value(req.event_trigger_name))], [], ["Description", "EventTriggerConditions"], []) }
     match move distilled.execute(op, to, call, { f => get_event_trigger_match(f) }, { res, mode => distilled.json_body<GetEventTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2319,6 +2369,7 @@ pub fn get_identity_resolution_job(req: GetIdentityResolutionJobRequest) -> GetI
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetIdentityResolutionJob", method: "CustomerProfiles/GetIdentityResolutionJob", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/identity-resolution-jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_identity_resolution_job_match(f) }, { res, mode => distilled.json_body<GetIdentityResolutionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2363,6 +2414,7 @@ pub fn get_integration(req: GetIntegrationRequest) -> GetIntegrationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetIntegration", method: "CustomerProfiles/GetIntegration", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_match(f) }, { res, mode => distilled.json_body<GetIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2402,6 +2454,7 @@ pub fn get_intent_definition(req: GetIntentDefinitionRequest) -> GetIntentDefini
     distilled.push_label(mut target, "IntentDomain", req.intent_domain.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetIntentDefinition", method: "CustomerProfiles/GetIntentDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/intents/{IntentDomain}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IntentDomain", distilled.to_value(req.intent_domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_intent_definition_match(f) }, { res, mode => distilled.json_body<GetIntentDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2468,6 +2521,7 @@ pub fn get_matches(req: GetMatchesRequest) -> GetMatchesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetMatches", method: "CustomerProfiles/GetMatches", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/matches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_matches_match(f) }, { res, mode => distilled.json_body<GetMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2517,6 +2571,7 @@ pub fn get_object_type_attribute_statistics(req: GetObjectTypeAttributeStatistic
     target.push("/statistics")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetObjectTypeAttributeStatistics", method: "CustomerProfiles/GetObjectTypeAttributeStatistics", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/object-types/{ObjectTypeName}/attributes/{AttributeName}/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ObjectTypeName", distilled.to_value(req.object_type_name)), ("AttributeName", distilled.to_value(req.attribute_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_type_attribute_statistics_match(f) }, { res, mode => distilled.json_body<GetObjectTypeAttributeStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2558,6 +2613,7 @@ pub fn get_profile_history_record(req: GetProfileHistoryRecordRequest) -> GetPro
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetProfileHistoryRecord", method: "CustomerProfiles/GetProfileHistoryRecord", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/{ProfileId}/history-records/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ProfileId", distilled.to_value(req.profile_id)), ("Id", distilled.to_value(req.id))], [], ["Content"], []) }
     match move distilled.execute(op, to, call, { f => get_profile_history_record_match(f) }, { res, mode => distilled.json_body<GetProfileHistoryRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2597,6 +2653,7 @@ pub fn get_profile_object_type(req: GetProfileObjectTypeRequest) -> GetProfileOb
     distilled.push_label(mut target, "ObjectTypeName", req.object_type_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetProfileObjectType", method: "CustomerProfiles/GetProfileObjectType", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/object-types/{ObjectTypeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ObjectTypeName", distilled.to_value(req.object_type_name))], [], ["Description", "Fields", "Keys"], []) }
     match move distilled.execute(op, to, call, { f => get_profile_object_type_match(f) }, { res, mode => distilled.json_body<GetProfileObjectTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2637,6 +2694,7 @@ pub fn get_profile_object_type_template(req: GetProfileObjectTypeTemplateRequest
     distilled.push_label(mut target, "TemplateId", req.template_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetProfileObjectTypeTemplate", method: "CustomerProfiles/GetProfileObjectTypeTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates/{TemplateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateId", distilled.to_value(req.template_id))], [], ["Fields", "Keys"], []) }
     match move distilled.execute(op, to, call, { f => get_profile_object_type_template_match(f) }, { res, mode => distilled.json_body<GetProfileObjectTypeTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2691,6 +2749,7 @@ pub fn get_profile_recommendations(req: GetProfileRecommendationsRequest) -> Get
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetProfileRecommendations", method: "CustomerProfiles/GetProfileRecommendations", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/{ProfileId}/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ProfileId", distilled.to_value(req.profile_id))], ["Context", "Values"], ["Recommendations"], []) }
     match move distilled.execute(op, to, call, { f => get_profile_recommendations_match(f) }, { res, mode => distilled.json_body<GetProfileRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2733,6 +2792,7 @@ pub fn get_recommender(req: GetRecommenderRequest) -> GetRecommenderResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetRecommender", method: "CustomerProfiles/GetRecommender", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommenders/{RecommenderName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderName", distilled.to_value(req.recommender_name)), ("training-metrics-count", distilled.told(req.training_metrics_count))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => get_recommender_match(f) }, { res, mode => distilled.json_body<GetRecommenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2772,6 +2832,7 @@ pub fn get_recommender_filter(req: GetRecommenderFilterRequest) -> GetRecommende
     distilled.push_label(mut target, "RecommenderFilterName", req.recommender_filter_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetRecommenderFilter", method: "CustomerProfiles/GetRecommenderFilter", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommender-filters/{RecommenderFilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderFilterName", distilled.to_value(req.recommender_filter_name))], [], ["Description", "RecommenderFilterExpression"], []) }
     match move distilled.execute(op, to, call, { f => get_recommender_filter_match(f) }, { res, mode => distilled.json_body<GetRecommenderFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2811,6 +2872,7 @@ pub fn get_recommender_schema(req: GetRecommenderSchemaRequest) -> GetRecommende
     distilled.push_label(mut target, "RecommenderSchemaName", req.recommender_schema_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetRecommenderSchema", method: "CustomerProfiles/GetRecommenderSchema", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommender-schemas/{RecommenderSchemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderSchemaName", distilled.to_value(req.recommender_schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommender_schema_match(f) }, { res, mode => distilled.json_body<GetRecommenderSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2850,6 +2912,7 @@ pub fn get_segment_definition(req: GetSegmentDefinitionRequest) -> GetSegmentDef
     distilled.push_label(mut target, "SegmentDefinitionName", req.segment_definition_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetSegmentDefinition", method: "CustomerProfiles/GetSegmentDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name))], [], ["Description", "SegmentGroups", "SegmentSort", "SegmentSqlQuery"], []) }
     match move distilled.execute(op, to, call, { f => get_segment_definition_match(f) }, { res, mode => distilled.json_body<GetSegmentDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2896,6 +2959,7 @@ pub fn get_segment_estimate(req: GetSegmentEstimateRequest) -> GetSegmentEstimat
     distilled.push_label(mut target, "EstimateId", req.estimate_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetSegmentEstimate", method: "CustomerProfiles/GetSegmentEstimate", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-estimates/{EstimateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("EstimateId", distilled.to_value(req.estimate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_estimate_match(f) }, { res, mode => get_segment_estimate_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2942,6 +3006,7 @@ pub fn get_segment_membership(req: GetSegmentMembershipRequest) -> GetSegmentMem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetSegmentMembership", method: "CustomerProfiles/GetSegmentMembership", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segments/{SegmentDefinitionName}/membership"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name))], [], ["AccountNumber", "AdditionalInformation", "Address", "Attributes", "BillingAddress", "BirthDate", "BusinessEmailAddress", "BusinessName", "BusinessPhoneNumber", "EmailAddress", "EngagementPreferences", "FirstName", "Gender", "GenderString", "HomePhoneNumber", "LastName", "MailingAddress", "MiddleName", "MobilePhoneNumber", "PartyType", "PartyTypeString", "PersonalEmailAddress", "PhoneNumber", "ProfileType", "ShippingAddress"], []) }
     match move distilled.execute(op, to, call, { f => get_segment_membership_match(f) }, { res, mode => distilled.json_body<GetSegmentMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2983,6 +3048,7 @@ pub fn get_segment_snapshot(req: GetSegmentSnapshotRequest) -> GetSegmentSnapsho
     distilled.push_label(mut target, "SnapshotId", req.snapshot_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetSegmentSnapshot", method: "CustomerProfiles/GetSegmentSnapshot", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segments/{SegmentDefinitionName}/snapshots/{SnapshotId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name)), ("SnapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_snapshot_match(f) }, { res, mode => distilled.json_body<GetSegmentSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3024,6 +3090,7 @@ pub fn get_segment_subscription(req: GetSegmentSubscriptionRequest) -> GetSegmen
     target.push("/subscriptions")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetSegmentSubscription", method: "CustomerProfiles/GetSegmentSubscription", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_subscription_match(f) }, { res, mode => distilled.json_body<GetSegmentSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3079,6 +3146,7 @@ pub fn get_similar_profiles(req: GetSimilarProfilesRequest) -> GetSimilarProfile
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetSimilarProfiles", method: "CustomerProfiles/GetSimilarProfiles", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/matches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_similar_profiles_match(f) }, { res, mode => distilled.json_body<GetSimilarProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3152,6 +3220,7 @@ pub fn get_stream_for_segments(req: GetStreamForSegmentsRequest) -> GetStreamFor
     target.push("/segment-streams")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetStreamForSegments", method: "CustomerProfiles/GetStreamForSegments", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_for_segments_match(f) }, { res, mode => distilled.json_body<GetStreamForSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3191,6 +3260,7 @@ pub fn get_upload_job(req: GetUploadJobRequest) -> GetUploadJobResponse
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetUploadJob", method: "CustomerProfiles/GetUploadJob", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/upload-jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("JobId", distilled.to_value(req.job_id))], [], ["Fields"], []) }
     match move distilled.execute(op, to, call, { f => get_upload_job_match(f) }, { res, mode => distilled.json_body<GetUploadJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3232,6 +3302,7 @@ pub fn get_upload_job_path(req: GetUploadJobPathRequest) -> GetUploadJobPathResp
     target.push("/path")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetUploadJobPath", method: "CustomerProfiles/GetUploadJobPath", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/upload-jobs/{JobId}/path"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_upload_job_path_match(f) }, { res, mode => distilled.json_body<GetUploadJobPathResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3271,6 +3342,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     distilled.push_label(mut target, "WorkflowId", req.workflow_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetWorkflow", method: "CustomerProfiles/GetWorkflow", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/workflows/{WorkflowId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("WorkflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3317,6 +3389,7 @@ pub fn get_workflow_steps(req: GetWorkflowStepsRequest) -> GetWorkflowStepsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.GetWorkflowSteps", method: "CustomerProfiles/GetWorkflowSteps", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/workflows/{WorkflowId}/steps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("WorkflowId", distilled.to_value(req.workflow_id)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_steps_match(f) }, { res, mode => distilled.json_body<GetWorkflowStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3368,6 +3441,7 @@ pub fn list_account_integrations(req: ListAccountIntegrationsRequest) -> ListAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListAccountIntegrations", method: "CustomerProfiles/ListAccountIntegrations", system: "aws-api", attributes: [("url.template", .Str("/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("include-hidden", distilled.told(req.include_hidden))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_integrations_match(f) }, { res, mode => distilled.json_body<ListAccountIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3412,6 +3486,7 @@ pub fn list_calculated_attribute_definitions(req: ListCalculatedAttributeDefinit
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListCalculatedAttributeDefinitions", method: "CustomerProfiles/ListCalculatedAttributeDefinitions", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/calculated-attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["Items"], []) }
     match move distilled.execute(op, to, call, { f => list_calculated_attribute_definitions_match(f) }, { res, mode => distilled.json_body<ListCalculatedAttributeDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3458,6 +3533,7 @@ pub fn list_calculated_attributes_for_profile(req: ListCalculatedAttributesForPr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListCalculatedAttributesForProfile", method: "CustomerProfiles/ListCalculatedAttributesForProfile", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profile/{ProfileId}/calculated-attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("DomainName", distilled.to_value(req.domain_name)), ("ProfileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_calculated_attributes_for_profile_match(f) }, { res, mode => distilled.json_body<ListCalculatedAttributesForProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3503,6 +3579,7 @@ pub fn list_domain_layouts(req: ListDomainLayoutsRequest) -> ListDomainLayoutsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListDomainLayouts", method: "CustomerProfiles/ListDomainLayouts", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/layouts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => list_domain_layouts_match(f) }, { res, mode => distilled.json_body<ListDomainLayoutsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3581,6 +3658,7 @@ pub fn list_domain_object_types(req: ListDomainObjectTypesRequest) -> ListDomain
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListDomainObjectTypes", method: "CustomerProfiles/ListDomainObjectTypes", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/domain-object-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["Items"], []) }
     match move distilled.execute(op, to, call, { f => list_domain_object_types_match(f) }, { res, mode => distilled.json_body<ListDomainObjectTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3661,6 +3739,7 @@ pub fn list_domain_replica_definitions(req: ListDomainReplicaDefinitionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListDomainReplicaDefinitions", method: "CustomerProfiles/ListDomainReplicaDefinitions", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/replica-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_replica_definitions_match(f) }, { res, mode => distilled.json_body<ListDomainReplicaDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3737,6 +3816,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListDomains", method: "CustomerProfiles/ListDomains", system: "aws-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3781,6 +3861,7 @@ pub fn list_event_streams(req: ListEventStreamsRequest) -> ListEventStreamsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListEventStreams", method: "CustomerProfiles/ListEventStreams", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/event-streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_streams_match(f) }, { res, mode => distilled.json_body<ListEventStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3859,6 +3940,7 @@ pub fn list_event_triggers(req: ListEventTriggersRequest) -> ListEventTriggersRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListEventTriggers", method: "CustomerProfiles/ListEventTriggers", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/event-triggers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["Items"], []) }
     match move distilled.execute(op, to, call, { f => list_event_triggers_match(f) }, { res, mode => distilled.json_body<ListEventTriggersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3938,6 +4020,7 @@ pub fn list_identity_resolution_jobs(req: ListIdentityResolutionJobsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListIdentityResolutionJobs", method: "CustomerProfiles/ListIdentityResolutionJobs", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/identity-resolution-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identity_resolution_jobs_match(f) }, { res, mode => distilled.json_body<ListIdentityResolutionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3985,6 +4068,7 @@ pub fn list_integrations(req: ListIntegrationsRequest) -> ListIntegrationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListIntegrations", method: "CustomerProfiles/ListIntegrations", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("include-hidden", distilled.told(req.include_hidden))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integrations_match(f) }, { res, mode => distilled.json_body<ListIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4029,6 +4113,7 @@ pub fn list_intent_types(req: ListIntentTypesRequest) -> ListIntentTypesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListIntentTypes", method: "CustomerProfiles/ListIntentTypes", system: "aws-api", attributes: [("url.template", .Str("/intent-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("intent-domain", distilled.told(req.intent_domain)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_intent_types_match(f) }, { res, mode => distilled.json_body<ListIntentTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4108,6 +4193,7 @@ pub fn list_object_type_attributes(req: ListObjectTypeAttributesRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListObjectTypeAttributes", method: "CustomerProfiles/ListObjectTypeAttributes", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/object-types/{ObjectTypeName}/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("DomainName", distilled.to_value(req.domain_name)), ("ObjectTypeName", distilled.to_value(req.object_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_object_type_attributes_match(f) }, { res, mode => distilled.json_body<ListObjectTypeAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4194,6 +4280,7 @@ pub fn list_object_type_attribute_values(req: ListObjectTypeAttributeValuesReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListObjectTypeAttributeValues", method: "CustomerProfiles/ListObjectTypeAttributeValues", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/object-types/{ObjectTypeName}/attributes/{AttributeName}/values"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("DomainName", distilled.to_value(req.domain_name)), ("ObjectTypeName", distilled.to_value(req.object_type_name)), ("AttributeName", distilled.to_value(req.attribute_name))], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => list_object_type_attribute_values_match(f) }, { res, mode => distilled.json_body<ListObjectTypeAttributeValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4241,6 +4328,7 @@ pub fn list_profile_attribute_values(req: ProfileAttributeValuesRequest) -> Prof
     target.push("/values")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListProfileAttributeValues", method: "CustomerProfiles/ListProfileAttributeValues", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profile-attributes/{AttributeName}/values"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("AttributeName", distilled.to_value(req.attribute_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_attribute_values_match(f) }, { res, mode => list_profile_attribute_values_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4294,6 +4382,7 @@ pub fn list_profile_history_records(req: ListProfileHistoryRecordsRequest) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListProfileHistoryRecords", method: "CustomerProfiles/ListProfileHistoryRecords", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/history-records"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_history_records_match(f) }, { res, mode => distilled.json_body<ListProfileHistoryRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4346,6 +4435,7 @@ pub fn list_profile_objects(req: ListProfileObjectsRequest) -> ListProfileObject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListProfileObjects", method: "CustomerProfiles/ListProfileObjects", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/objects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("DomainName", distilled.to_value(req.domain_name))], [], ["Object"], []) }
     match move distilled.execute(op, to, call, { f => list_profile_objects_match(f) }, { res, mode => distilled.json_body<ListProfileObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4390,6 +4480,7 @@ pub fn list_profile_object_types(req: ListProfileObjectTypesRequest) -> ListProf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListProfileObjectTypes", method: "CustomerProfiles/ListProfileObjectTypes", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/object-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], ["Items"], []) }
     match move distilled.execute(op, to, call, { f => list_profile_object_types_match(f) }, { res, mode => distilled.json_body<ListProfileObjectTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4432,6 +4523,7 @@ pub fn list_profile_object_type_templates(req: ListProfileObjectTypeTemplatesReq
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListProfileObjectTypeTemplates", method: "CustomerProfiles/ListProfileObjectTypeTemplates", system: "aws-api", attributes: [("url.template", .Str("/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_object_type_templates_match(f) }, { res, mode => distilled.json_body<ListProfileObjectTypeTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4476,6 +4568,7 @@ pub fn list_recommender_filters(req: ListRecommenderFiltersRequest) -> ListRecom
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListRecommenderFilters", method: "CustomerProfiles/ListRecommenderFilters", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommender-filters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["Description", "RecommenderFilterExpression"], []) }
     match move distilled.execute(op, to, call, { f => list_recommender_filters_match(f) }, { res, mode => distilled.json_body<ListRecommenderFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4550,6 +4643,7 @@ pub fn list_recommender_recipes(req: ListRecommenderRecipesRequest) -> ListRecom
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListRecommenderRecipes", method: "CustomerProfiles/ListRecommenderRecipes", system: "aws-api", attributes: [("url.template", .Str("/recommender-recipes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommender_recipes_match(f) }, { res, mode => distilled.json_body<ListRecommenderRecipesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4627,6 +4721,7 @@ pub fn list_recommenders(req: ListRecommendersRequest) -> ListRecommendersRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListRecommenders", method: "CustomerProfiles/ListRecommenders", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommenders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => list_recommenders_match(f) }, { res, mode => distilled.json_body<ListRecommendersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4705,6 +4800,7 @@ pub fn list_recommender_schemas(req: ListRecommenderSchemasRequest) -> ListRecom
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListRecommenderSchemas", method: "CustomerProfiles/ListRecommenderSchemas", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommender-schemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommender_schemas_match(f) }, { res, mode => distilled.json_body<ListRecommenderSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4783,6 +4879,7 @@ pub fn list_rule_based_matches(req: ListRuleBasedMatchesRequest) -> ListRuleBase
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListRuleBasedMatches", method: "CustomerProfiles/ListRuleBasedMatches", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/ruleBasedMatches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rule_based_matches_match(f) }, { res, mode => distilled.json_body<ListRuleBasedMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4861,6 +4958,7 @@ pub fn list_segment_definitions(req: ListSegmentDefinitionsRequest) -> ListSegme
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListSegmentDefinitions", method: "CustomerProfiles/ListSegmentDefinitions", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => list_segment_definitions_match(f) }, { res, mode => distilled.json_body<ListSegmentDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4942,6 +5040,7 @@ pub fn list_segment_subscription_events(req: ListSegmentSubscriptionEventsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListSegmentSubscriptionEvents", method: "CustomerProfiles/ListSegmentSubscriptionEvents", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}/subscription-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_segment_subscription_events_match(f) }, { res, mode => distilled.json_body<ListSegmentSubscriptionEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5010,6 +5109,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListTagsForResource", method: "CustomerProfiles/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5052,6 +5152,7 @@ pub fn list_upload_jobs(req: ListUploadJobsRequest) -> ListUploadJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListUploadJobs", method: "CustomerProfiles/ListUploadJobs", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/upload-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_upload_jobs_match(f) }, { res, mode => distilled.json_body<ListUploadJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5139,6 +5240,7 @@ pub fn list_workflows(req: ListWorkflowsRequest) -> ListWorkflowsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.ListWorkflows", method: "CustomerProfiles/ListWorkflows", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/workflows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflows_match(f) }, { res, mode => distilled.json_body<ListWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5197,6 +5299,7 @@ pub fn merge_profiles(req: MergeProfilesRequest) -> MergeProfilesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.MergeProfiles", method: "CustomerProfiles/MergeProfiles", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/objects/merge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_profiles_match(f) }, { res, mode => distilled.json_body<MergeProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5245,6 +5348,7 @@ pub fn put_domain_object_type(req: PutDomainObjectTypeRequest) -> PutDomainObjec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.PutDomainObjectType", method: "CustomerProfiles/PutDomainObjectType", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/domain-object-types/{ObjectTypeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ObjectTypeName", distilled.to_value(req.object_type_name))], ["Description"], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => put_domain_object_type_match(f) }, { res, mode => distilled.json_body<PutDomainObjectTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5302,6 +5406,7 @@ pub fn put_integration(req: PutIntegrationRequest) -> PutIntegrationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.PutIntegration", method: "CustomerProfiles/PutIntegration", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["FlowDefinition"], [], []) }
     match move distilled.execute(op, to, call, { f => put_integration_match(f) }, { res, mode => distilled.json_body<PutIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5353,6 +5458,7 @@ pub fn put_intent_definition(req: PutIntentDefinitionRequest) -> PutIntentDefini
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.PutIntentDefinition", method: "CustomerProfiles/PutIntentDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/intents/{IntentDomain}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("IntentDomain", distilled.to_value(req.intent_domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_intent_definition_match(f) }, { res, mode => distilled.json_body<PutIntentDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5405,6 +5511,7 @@ pub fn put_profile_object(req: PutProfileObjectRequest) -> PutProfileObjectRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.PutProfileObject", method: "CustomerProfiles/PutProfileObject", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/objects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["Object"], [], []) }
     match move distilled.execute(op, to, call, { f => put_profile_object_match(f) }, { res, mode => distilled.json_body<PutProfileObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5463,6 +5570,7 @@ pub fn put_profile_object_type(req: PutProfileObjectTypeRequest) -> PutProfileOb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.PutProfileObjectType", method: "CustomerProfiles/PutProfileObjectType", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/object-types/{ObjectTypeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("ObjectTypeName", distilled.to_value(req.object_type_name))], ["Description", "Fields", "Keys"], ["Description", "Fields", "Keys"], []) }
     match move distilled.execute(op, to, call, { f => put_profile_object_type_match(f) }, { res, mode => distilled.json_body<PutProfileObjectTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5518,6 +5626,7 @@ pub fn put_segment_subscription(req: PutSegmentSubscriptionRequest) -> PutSegmen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.PutSegmentSubscription", method: "CustomerProfiles/PutSegmentSubscription", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/segment-definitions/{SegmentDefinitionName}/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("SegmentDefinitionName", distilled.to_value(req.segment_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_segment_subscription_match(f) }, { res, mode => distilled.json_body<PutSegmentSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5575,6 +5684,7 @@ pub fn search_profiles(req: SearchProfilesRequest) -> SearchProfilesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.SearchProfiles", method: "CustomerProfiles/SearchProfiles", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("next-token", distilled.told(req.next_token)), ("max-results", distilled.told(req.max_results)), ("DomainName", distilled.to_value(req.domain_name))], [], ["AccountNumber", "AdditionalInformation", "Address", "Attributes", "BillingAddress", "BirthDate", "BusinessEmailAddress", "BusinessName", "BusinessPhoneNumber", "EmailAddress", "EngagementPreferences", "FirstName", "Gender", "GenderString", "HomePhoneNumber", "LastName", "MailingAddress", "MiddleName", "MobilePhoneNumber", "PartyType", "PartyTypeString", "PersonalEmailAddress", "PhoneNumber", "ProfileType", "ShippingAddress"], []) }
     match move distilled.execute(op, to, call, { f => search_profiles_match(f) }, { res, mode => distilled.json_body<SearchProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5633,6 +5743,7 @@ pub fn search_recommendations(req: SearchRecommendationsRequest) -> SearchRecomm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.SearchRecommendations", method: "CustomerProfiles/SearchRecommendations", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["Context", "KeyValues", "Values"], ["Recommendations"], []) }
     match move distilled.execute(op, to, call, { f => search_recommendations_match(f) }, { res, mode => distilled.json_body<SearchRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5674,6 +5785,7 @@ pub fn start_recommender(req: StartRecommenderRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.StartRecommender", method: "CustomerProfiles/StartRecommender", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommenders/{RecommenderName}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderName", distilled.to_value(req.recommender_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_recommender_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5713,6 +5825,7 @@ pub fn start_upload_job(req: StartUploadJobRequest) -> ()
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.StartUploadJob", method: "CustomerProfiles/StartUploadJob", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/upload-jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_upload_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5754,6 +5867,7 @@ pub fn stop_recommender(req: StopRecommenderRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.StopRecommender", method: "CustomerProfiles/StopRecommender", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommenders/{RecommenderName}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderName", distilled.to_value(req.recommender_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_recommender_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5794,6 +5908,7 @@ pub fn stop_upload_job(req: StopUploadJobRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.StopUploadJob", method: "CustomerProfiles/StopUploadJob", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/upload-jobs/{JobId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_upload_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5842,6 +5957,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.TagResource", method: "CustomerProfiles/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5875,6 +5991,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.UntagResource", method: "CustomerProfiles/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5922,6 +6039,7 @@ pub fn update_calculated_attribute_definition(req: UpdateCalculatedAttributeDefi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.UpdateCalculatedAttributeDefinition", method: "CustomerProfiles/UpdateCalculatedAttributeDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("CalculatedAttributeName", distilled.to_value(req.calculated_attribute_name))], ["Conditions", "Description"], ["AttributeDetails", "Conditions", "Description", "Statistic"], []) }
     match move distilled.execute(op, to, call, { f => update_calculated_attribute_definition_match(f) }, { res, mode => distilled.json_body<UpdateCalculatedAttributeDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5983,6 +6101,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.UpdateDomain", method: "CustomerProfiles/UpdateDomain", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_match(f) }, { res, mode => distilled.json_body<UpdateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6033,6 +6152,7 @@ pub fn update_domain_layout(req: UpdateDomainLayoutRequest) -> UpdateDomainLayou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.UpdateDomainLayout", method: "CustomerProfiles/UpdateDomainLayout", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/layouts/{LayoutDefinitionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("LayoutDefinitionName", distilled.to_value(req.layout_definition_name))], ["Description", "Layout"], ["Description", "Layout"], []) }
     match move distilled.execute(op, to, call, { f => update_domain_layout_match(f) }, { res, mode => distilled.json_body<UpdateDomainLayoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6084,6 +6204,7 @@ pub fn update_domain_replica_definition(req: UpdateDomainReplicaDefinitionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.UpdateDomainReplicaDefinition", method: "CustomerProfiles/UpdateDomainReplicaDefinition", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/replica-definitions/{Region}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("Region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_replica_definition_match(f) }, { res, mode => distilled.json_body<UpdateDomainReplicaDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6134,6 +6255,7 @@ pub fn update_event_trigger(req: UpdateEventTriggerRequest) -> UpdateEventTrigge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.UpdateEventTrigger", method: "CustomerProfiles/UpdateEventTrigger", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/event-triggers/{EventTriggerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("EventTriggerName", distilled.to_value(req.event_trigger_name))], ["Description", "EventTriggerConditions"], ["Description", "EventTriggerConditions"], []) }
     match move distilled.execute(op, to, call, { f => update_event_trigger_match(f) }, { res, mode => distilled.json_body<UpdateEventTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6206,6 +6328,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> UpdateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.UpdateProfile", method: "CustomerProfiles/UpdateProfile", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name))], ["AccountNumber", "AdditionalInformation", "Address", "Attributes", "BillingAddress", "BirthDate", "BusinessEmailAddress", "BusinessName", "BusinessPhoneNumber", "EmailAddress", "EngagementPreferences", "FirstName", "Gender", "GenderString", "HomePhoneNumber", "LastName", "MailingAddress", "MiddleName", "MobilePhoneNumber", "PartyType", "PartyTypeString", "PersonalEmailAddress", "PhoneNumber", "ProfileType", "ShippingAddress"], [], []) }
     match move distilled.execute(op, to, call, { f => update_profile_match(f) }, { res, mode => distilled.json_body<UpdateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6254,6 +6377,7 @@ pub fn update_recommender(req: UpdateRecommenderRequest) -> UpdateRecommenderRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CustomerProfiles.UpdateRecommender", method: "CustomerProfiles/UpdateRecommender", system: "aws-api", attributes: [("url.template", .Str("/domains/{DomainName}/recommenders/{RecommenderName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DomainName", distilled.to_value(req.domain_name)), ("RecommenderName", distilled.to_value(req.recommender_name))], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_recommender_match(f) }, { res, mode => distilled.json_body<UpdateRecommenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

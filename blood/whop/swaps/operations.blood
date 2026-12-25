@@ -40,6 +40,7 @@ pub fn create_swap(req: CreateSwapRequest) -> CreateSwapResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateSwap", method: "Swaps/CreateSwap", system: "whop-api", attributes: [("url.template", .Str("/swaps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_swap_match(f) }, { res, mode => distilled.json_body<CreateSwapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn create_swap_quote(req: CreateSwapQuoteRequest) -> CreateSwapQuoteResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateSwapQuote", method: "Swaps/CreateSwapQuote", system: "whop-api", attributes: [("url.template", .Str("/swaps/quote"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_swap_quote_match(f) }, { res, mode => distilled.json_body<CreateSwapQuoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn get_swap(req: GetSwapRequest) -> GetSwapResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetSwap", method: "Swaps/GetSwap", system: "whop-api", attributes: [("url.template", .Str("/swaps/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_swap_match(f) }, { res, mode => distilled.json_body<GetSwapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +147,7 @@ pub fn list_swaps(req: ListSwapsRequest) -> ListSwapsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListSwaps", method: "Swaps/ListSwaps", system: "whop-api", attributes: [("url.template", .Str("/swaps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("user_id", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_swaps_match(f) }, { res, mode => distilled.json_body<ListSwapsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

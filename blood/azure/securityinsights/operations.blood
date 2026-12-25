@@ -32,6 +32,7 @@ pub fn actions_create_or_update(req: ActionsCreateOrUpdateRequest) -> ActionsCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.ActionsCreateOrUpdate", method: "Securityinsights/ActionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules/{ruleId}/actions/{actionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.rule_id", .Str(req.rule_id.clone())), ("azure.action_id", .Str(req.action_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("ruleId", distilled.to_value(req.rule_id)), ("actionId", distilled.to_value(req.action_id))], ["triggerUri"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn alert_rules_create_or_update(req: AlertRulesCreateOrUpdateRequest) -> Ale
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.AlertRulesCreateOrUpdate", method: "Securityinsights/AlertRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules/{ruleId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn automation_rules_create_or_update(req: AutomationRulesCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.AutomationRulesCreateOrUpdate", method: "Securityinsights/AutomationRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/automationRules/{automationRuleId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.automation_rule_id", .Str(req.automation_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("automationRuleId", distilled.to_value(req.automation_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AutomationRulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -115,6 +118,7 @@ pub fn bookmarks_create_or_update(req: BookmarksCreateOrUpdateRequest) -> Bookma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.BookmarksCreateOrUpdate", method: "Securityinsights/BookmarksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/bookmarks/{bookmarkId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.bookmark_id", .Str(req.bookmark_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("bookmarkId", distilled.to_value(req.bookmark_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BookmarksCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -144,6 +148,7 @@ pub fn create_metadata(req: CreateMetadataRequest) -> CreateMetadataResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.CreateMetadata", method: "Securityinsights/CreateMetadata", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/metadata/{metadataName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.metadata_name", .Str(req.metadata_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("metadataName", distilled.to_value(req.metadata_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn create_sentinel_onboarding_state(req: CreateSentinelOnboardingStateReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.CreateSentinelOnboardingState", method: "Securityinsights/CreateSentinelOnboardingState", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/onboardingStates/{sentinelOnboardingStateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.sentinel_onboarding_state_name", .Str(req.sentinel_onboarding_state_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("sentinelOnboardingStateName", distilled.to_value(req.sentinel_onboarding_state_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSentinelOnboardingStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -202,6 +208,7 @@ pub fn create_source_control(req: CreateSourceControlRequest) -> CreateSourceCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.CreateSourceControl", method: "Securityinsights/CreateSourceControl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/sourcecontrols/{sourceControlId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.source_control_id", .Str(req.source_control_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("sourceControlId", distilled.to_value(req.source_control_id))], ["code", "state", "token"], ["code", "state", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSourceControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -232,6 +239,7 @@ pub fn create_threat_intelligence_indicator(req: CreateThreatIntelligenceIndicat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.CreateThreatIntelligenceIndicator", method: "Securityinsights/CreateThreatIntelligenceIndicator", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreatIntelligenceIndicatorModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -261,6 +269,7 @@ pub fn create_threat_intelligence_indicator_indicator(req: CreateThreatIntellige
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.CreateThreatIntelligenceIndicatorIndicator", method: "Securityinsights/CreateThreatIntelligenceIndicatorIndicator", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/createIndicator")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreatIntelligenceIndicatorModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -286,6 +295,7 @@ pub fn data_connector_definitions_create_or_update(req: DataConnectorDefinitions
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.DataConnectorDefinitionsCreateOrUpdate", method: "Securityinsights/DataConnectorDefinitionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectorDefinitions/{dataConnectorDefinitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.data_connector_definition_name", .Str(req.data_connector_definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("dataConnectorDefinitionName", distilled.to_value(req.data_connector_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomizableConnectorDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -311,6 +321,7 @@ pub fn data_connectors_create_or_update(req: DataConnectorsCreateOrUpdateRequest
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.DataConnectorsCreateOrUpdate", method: "Securityinsights/DataConnectorsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectors/{dataConnectorId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.data_connector_id", .Str(req.data_connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("dataConnectorId", distilled.to_value(req.data_connector_id))], ["apiKey", "authorizationCode", "clientSecret", "password"], ["apiKey", "authorizationCode", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataConnector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -335,6 +346,7 @@ pub fn delete_action(req: DeleteActionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteAction", method: "Securityinsights/DeleteAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules/{ruleId}/actions/{actionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.rule_id", .Str(req.rule_id.clone())), ("azure.action_id", .Str(req.action_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("ruleId", distilled.to_value(req.rule_id)), ("actionId", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -357,6 +369,7 @@ pub fn delete_alert_rule(req: DeleteAlertRuleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteAlertRule", method: "Securityinsights/DeleteAlertRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules/{ruleId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -379,6 +392,7 @@ pub fn delete_automation_rule(req: DeleteAutomationRuleRequest) -> std.json.Valu
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteAutomationRule", method: "Securityinsights/DeleteAutomationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/automationRules/{automationRuleId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.automation_rule_id", .Str(req.automation_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("automationRuleId", distilled.to_value(req.automation_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -401,6 +415,7 @@ pub fn delete_bookmark(req: DeleteBookmarkRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteBookmark", method: "Securityinsights/DeleteBookmark", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/bookmarks/{bookmarkId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.bookmark_id", .Str(req.bookmark_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("bookmarkId", distilled.to_value(req.bookmark_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -423,6 +438,7 @@ pub fn delete_content_template(req: DeleteContentTemplateRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteContentTemplate", method: "Securityinsights/DeleteContentTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentTemplates/{templateId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("templateId", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -445,6 +461,7 @@ pub fn delete_data_connector(req: DeleteDataConnectorRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteDataConnector", method: "Securityinsights/DeleteDataConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectors/{dataConnectorId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.data_connector_id", .Str(req.data_connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("dataConnectorId", distilled.to_value(req.data_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -467,6 +484,7 @@ pub fn delete_data_connector_definition(req: DeleteDataConnectorDefinitionReques
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteDataConnectorDefinition", method: "Securityinsights/DeleteDataConnectorDefinition", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectorDefinitions/{dataConnectorDefinitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.data_connector_definition_name", .Str(req.data_connector_definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("dataConnectorDefinitionName", distilled.to_value(req.data_connector_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -489,6 +507,7 @@ pub fn delete_incident(req: DeleteIncidentRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteIncident", method: "Securityinsights/DeleteIncident", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -513,6 +532,7 @@ pub fn delete_incident_comment(req: DeleteIncidentCommentRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteIncidentComment", method: "Securityinsights/DeleteIncidentComment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/comments/{incidentCommentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone())), ("azure.incident_comment_id", .Str(req.incident_comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("incidentCommentId", distilled.to_value(req.incident_comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -537,6 +557,7 @@ pub fn delete_incident_relation(req: DeleteIncidentRelationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteIncidentRelation", method: "Securityinsights/DeleteIncidentRelation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/relations/{relationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone())), ("azure.relation_name", .Str(req.relation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("relationName", distilled.to_value(req.relation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -561,6 +582,7 @@ pub fn delete_incident_task(req: DeleteIncidentTaskRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteIncidentTask", method: "Securityinsights/DeleteIncidentTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/tasks/{incidentTaskId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone())), ("azure.incident_task_id", .Str(req.incident_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("incidentTaskId", distilled.to_value(req.incident_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -583,6 +605,7 @@ pub fn delete_metadata(req: DeleteMetadataRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteMetadata", method: "Securityinsights/DeleteMetadata", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/metadata/{metadataName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.metadata_name", .Str(req.metadata_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("metadataName", distilled.to_value(req.metadata_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -605,6 +628,7 @@ pub fn delete_security_ml_analytics_settings(req: DeleteSecurityMLAnalyticsSetti
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteSecurityMLAnalyticsSettings", method: "Securityinsights/DeleteSecurityMLAnalyticsSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/securityMLAnalyticsSettings/{settingsResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.settings_resource_name", .Str(req.settings_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("settingsResourceName", distilled.to_value(req.settings_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -627,6 +651,7 @@ pub fn delete_sentinel_onboarding_state(req: DeleteSentinelOnboardingStateReques
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteSentinelOnboardingState", method: "Securityinsights/DeleteSentinelOnboardingState", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/onboardingStates/{sentinelOnboardingStateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.sentinel_onboarding_state_name", .Str(req.sentinel_onboarding_state_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("sentinelOnboardingStateName", distilled.to_value(req.sentinel_onboarding_state_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -656,6 +681,7 @@ pub fn delete_source_control(req: DeleteSourceControlRequest) -> Warning
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteSourceControl", method: "Securityinsights/DeleteSourceControl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/sourcecontrols/{sourceControlId}/delete")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.source_control_id", .Str(req.source_control_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("sourceControlId", distilled.to_value(req.source_control_id))], ["code", "state", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Warning>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -678,6 +704,7 @@ pub fn delete_threat_intelligence_indicator(req: DeleteThreatIntelligenceIndicat
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteThreatIntelligenceIndicator", method: "Securityinsights/DeleteThreatIntelligenceIndicator", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -707,6 +734,7 @@ pub fn delete_watchlist(req: DeleteWatchlistRequest) -> DeleteWatchlistResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteWatchlist", method: "Securityinsights/DeleteWatchlist", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.watchlist_alias", .Str(req.watchlist_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("watchlistAlias", distilled.to_value(req.watchlist_alias))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_watchlist_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -731,6 +759,7 @@ pub fn delete_watchlist_item(req: DeleteWatchlistItemRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.DeleteWatchlistItem", method: "Securityinsights/DeleteWatchlistItem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}/watchlistItems/{watchlistItemId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.watchlist_alias", .Str(req.watchlist_alias.clone())), ("azure.watchlist_item_id", .Str(req.watchlist_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("watchlistAlias", distilled.to_value(req.watchlist_alias)), ("watchlistItemId", distilled.to_value(req.watchlist_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -755,6 +784,7 @@ pub fn get_action(req: GetActionRequest) -> GetActionResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetAction", method: "Securityinsights/GetAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules/{ruleId}/actions/{actionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.rule_id", .Str(req.rule_id.clone())), ("azure.action_id", .Str(req.action_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("ruleId", distilled.to_value(req.rule_id)), ("actionId", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -777,6 +807,7 @@ pub fn get_alert_rule(req: GetAlertRuleRequest) -> AlertRule
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetAlertRule", method: "Securityinsights/GetAlertRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules/{ruleId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -799,6 +830,7 @@ pub fn get_alert_rule_template(req: GetAlertRuleTemplateRequest) -> AlertRuleTem
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetAlertRuleTemplate", method: "Securityinsights/GetAlertRuleTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRuleTemplates/{alertRuleTemplateId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.alert_rule_template_id", .Str(req.alert_rule_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("alertRuleTemplateId", distilled.to_value(req.alert_rule_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertRuleTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -821,6 +853,7 @@ pub fn get_automation_rule(req: GetAutomationRuleRequest) -> GetAutomationRuleRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetAutomationRule", method: "Securityinsights/GetAutomationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/automationRules/{automationRuleId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.automation_rule_id", .Str(req.automation_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("automationRuleId", distilled.to_value(req.automation_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAutomationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -843,6 +876,7 @@ pub fn get_bookmark(req: GetBookmarkRequest) -> GetBookmarkResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetBookmark", method: "Securityinsights/GetBookmark", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/bookmarks/{bookmarkId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.bookmark_id", .Str(req.bookmark_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("bookmarkId", distilled.to_value(req.bookmark_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBookmarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -865,6 +899,7 @@ pub fn get_content_package(req: GetContentPackageRequest) -> GetContentPackageRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetContentPackage", method: "Securityinsights/GetContentPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentPackages/{packageId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("packageId", distilled.to_value(req.package_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetContentPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -888,6 +923,7 @@ pub fn get_content_template(req: GetContentTemplateRequest) -> GetContentTemplat
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetContentTemplate", method: "Securityinsights/GetContentTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentTemplates/{templateId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("templateId", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetContentTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -910,6 +946,7 @@ pub fn get_data_connector(req: GetDataConnectorRequest) -> DataConnector
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetDataConnector", method: "Securityinsights/GetDataConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectors/{dataConnectorId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.data_connector_id", .Str(req.data_connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("dataConnectorId", distilled.to_value(req.data_connector_id))], [], ["apiKey", "authorizationCode", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataConnector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -932,6 +969,7 @@ pub fn get_data_connector_definition(req: GetDataConnectorDefinitionRequest) -> 
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetDataConnectorDefinition", method: "Securityinsights/GetDataConnectorDefinition", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectorDefinitions/{dataConnectorDefinitionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.data_connector_definition_name", .Str(req.data_connector_definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("dataConnectorDefinitionName", distilled.to_value(req.data_connector_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomizableConnectorDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -954,6 +992,7 @@ pub fn get_incident(req: GetIncidentRequest) -> GetIncidentResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetIncident", method: "Securityinsights/GetIncident", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIncidentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -978,6 +1017,7 @@ pub fn get_incident_comment(req: GetIncidentCommentRequest) -> GetIncidentCommen
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetIncidentComment", method: "Securityinsights/GetIncidentComment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/comments/{incidentCommentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone())), ("azure.incident_comment_id", .Str(req.incident_comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("incidentCommentId", distilled.to_value(req.incident_comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIncidentCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1002,6 +1042,7 @@ pub fn get_incident_relation(req: GetIncidentRelationRequest) -> GetIncidentRela
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetIncidentRelation", method: "Securityinsights/GetIncidentRelation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/relations/{relationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone())), ("azure.relation_name", .Str(req.relation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("relationName", distilled.to_value(req.relation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIncidentRelationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1026,6 +1067,7 @@ pub fn get_incident_task(req: GetIncidentTaskRequest) -> GetIncidentTaskResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetIncidentTask", method: "Securityinsights/GetIncidentTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/tasks/{incidentTaskId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone())), ("azure.incident_task_id", .Str(req.incident_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("incidentTaskId", distilled.to_value(req.incident_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIncidentTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1048,6 +1090,7 @@ pub fn get_metadata(req: GetMetadataRequest) -> GetMetadataResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetMetadata", method: "Securityinsights/GetMetadata", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/metadata/{metadataName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.metadata_name", .Str(req.metadata_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("metadataName", distilled.to_value(req.metadata_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1070,6 +1113,7 @@ pub fn get_product_package(req: GetProductPackageRequest) -> GetProductPackageRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetProductPackage", method: "Securityinsights/GetProductPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentProductPackages/{packageId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("packageId", distilled.to_value(req.package_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProductPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1092,6 +1136,7 @@ pub fn get_product_template(req: GetProductTemplateRequest) -> GetProductTemplat
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetProductTemplate", method: "Securityinsights/GetProductTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentproducttemplates/{templateId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("templateId", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProductTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1114,6 +1159,7 @@ pub fn get_security_ml_analytics_settings(req: GetSecurityMLAnalyticsSettingsReq
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetSecurityMLAnalyticsSettings", method: "Securityinsights/GetSecurityMLAnalyticsSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/securityMLAnalyticsSettings/{settingsResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.settings_resource_name", .Str(req.settings_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("settingsResourceName", distilled.to_value(req.settings_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnomalySecurityMLAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1136,6 +1182,7 @@ pub fn get_sentinel_onboarding_state(req: GetSentinelOnboardingStateRequest) -> 
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetSentinelOnboardingState", method: "Securityinsights/GetSentinelOnboardingState", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/onboardingStates/{sentinelOnboardingStateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.sentinel_onboarding_state_name", .Str(req.sentinel_onboarding_state_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("sentinelOnboardingStateName", distilled.to_value(req.sentinel_onboarding_state_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSentinelOnboardingStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1158,6 +1205,7 @@ pub fn get_source_control(req: GetSourceControlRequest) -> GetSourceControlRespo
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetSourceControl", method: "Securityinsights/GetSourceControl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/sourcecontrols/{sourceControlId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.source_control_id", .Str(req.source_control_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("sourceControlId", distilled.to_value(req.source_control_id))], [], ["code", "state", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSourceControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1180,6 +1228,7 @@ pub fn get_threat_intelligence_indicator(req: GetThreatIntelligenceIndicatorRequ
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetThreatIntelligenceIndicator", method: "Securityinsights/GetThreatIntelligenceIndicator", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreatIntelligenceIndicatorModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1202,6 +1251,7 @@ pub fn get_watchlist(req: GetWatchlistRequest) -> GetWatchlistResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetWatchlist", method: "Securityinsights/GetWatchlist", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.watchlist_alias", .Str(req.watchlist_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("watchlistAlias", distilled.to_value(req.watchlist_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWatchlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1226,6 +1276,7 @@ pub fn get_watchlist_item(req: GetWatchlistItemRequest) -> GetWatchlistItemRespo
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.GetWatchlistItem", method: "Securityinsights/GetWatchlistItem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}/watchlistItems/{watchlistItemId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.watchlist_alias", .Str(req.watchlist_alias.clone())), ("azure.watchlist_item_id", .Str(req.watchlist_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("watchlistAlias", distilled.to_value(req.watchlist_alias)), ("watchlistItemId", distilled.to_value(req.watchlist_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWatchlistItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1257,6 +1308,7 @@ pub fn incident_comments_create_or_update(req: IncidentCommentsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.IncidentCommentsCreateOrUpdate", method: "Securityinsights/IncidentCommentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/comments/{incidentCommentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone())), ("azure.incident_comment_id", .Str(req.incident_comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("incidentCommentId", distilled.to_value(req.incident_comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentCommentsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1288,6 +1340,7 @@ pub fn incident_relations_create_or_update(req: IncidentRelationsCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.IncidentRelationsCreateOrUpdate", method: "Securityinsights/IncidentRelationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/relations/{relationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone())), ("azure.relation_name", .Str(req.relation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("relationName", distilled.to_value(req.relation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentRelationsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1317,6 +1370,7 @@ pub fn incidents_create_or_update(req: IncidentsCreateOrUpdateRequest) -> Incide
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.IncidentsCreateOrUpdate", method: "Securityinsights/IncidentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1348,6 +1402,7 @@ pub fn incident_tasks_create_or_update(req: IncidentTasksCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.IncidentTasksCreateOrUpdate", method: "Securityinsights/IncidentTasksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/tasks/{incidentTaskId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone())), ("azure.incident_task_id", .Str(req.incident_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("incidentTaskId", distilled.to_value(req.incident_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentTasksCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1377,6 +1432,7 @@ pub fn install_content_package(req: InstallContentPackageRequest) -> InstallCont
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.InstallContentPackage", method: "Securityinsights/InstallContentPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentPackages/{packageId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("packageId", distilled.to_value(req.package_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InstallContentPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1406,6 +1462,7 @@ pub fn install_content_template(req: InstallContentTemplateRequest) -> InstallCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.InstallContentTemplate", method: "Securityinsights/InstallContentTemplate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentTemplates/{templateId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("templateId", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InstallContentTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1430,6 +1487,7 @@ pub fn list_action_by_alert_rule(req: ListActionByAlertRuleRequest) -> ActionsLi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListActionByAlertRule", method: "Securityinsights/ListActionByAlertRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules/{ruleId}/actions")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("ruleId", distilled.to_value(req.rule_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActionsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1486,6 +1544,7 @@ pub fn list_alert_rules(req: ListAlertRulesRequest) -> AlertRulesList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListAlertRules", method: "Securityinsights/ListAlertRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRules")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertRulesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1542,6 +1601,7 @@ pub fn list_alert_rule_templates(req: ListAlertRuleTemplatesRequest) -> AlertRul
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListAlertRuleTemplates", method: "Securityinsights/ListAlertRuleTemplates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/alertRuleTemplates")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertRuleTemplatesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1598,6 +1658,7 @@ pub fn list_automation_rules(req: ListAutomationRulesRequest) -> AutomationRules
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListAutomationRules", method: "Securityinsights/ListAutomationRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/automationRules")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AutomationRulesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1654,6 +1715,7 @@ pub fn list_bookmarks(req: ListBookmarksRequest) -> BookmarkList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListBookmarks", method: "Securityinsights/ListBookmarks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/bookmarks")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BookmarkList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1731,6 +1793,7 @@ pub fn list_content_packages(req: ListContentPackagesRequest) -> PackageList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListContentPackages", method: "Securityinsights/ListContentPackages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentPackages")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("$$search", distilled.told(req.search)), ("$$count", distilled.told(req.count)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PackageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1812,6 +1875,7 @@ pub fn list_content_templates(req: ListContentTemplatesRequest) -> TemplateList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListContentTemplates", method: "Securityinsights/ListContentTemplates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentTemplates")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("$$search", distilled.told(req.search)), ("$$count", distilled.told(req.count)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TemplateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1868,6 +1932,7 @@ pub fn list_data_connector_definitions(req: ListDataConnectorDefinitionsRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListDataConnectorDefinitions", method: "Securityinsights/ListDataConnectorDefinitions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectorDefinitions")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataConnectorDefinitionArmCollectionWrapper>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1924,6 +1989,7 @@ pub fn list_data_connectors(req: ListDataConnectorsRequest) -> DataConnectorList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListDataConnectors", method: "Securityinsights/ListDataConnectors", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/dataConnectors")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], ["apiKey", "authorizationCode", "clientSecret", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataConnectorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1981,6 +2047,7 @@ pub fn list_incident_alerts(req: ListIncidentAlertsRequest) -> IncidentAlertList
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Securityinsights.ListIncidentAlerts", method: "Securityinsights/ListIncidentAlerts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/alerts")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentAlertList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2004,6 +2071,7 @@ pub fn list_incident_bookmarks(req: ListIncidentBookmarksRequest) -> IncidentBoo
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Securityinsights.ListIncidentBookmarks", method: "Securityinsights/ListIncidentBookmarks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/bookmarks")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentBookmarkList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2040,6 +2108,7 @@ pub fn list_incident_comments(req: ListIncidentCommentsRequest) -> IncidentComme
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListIncidentComments", method: "Securityinsights/ListIncidentComments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/comments")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("$$top", distilled.told(req.top)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentCommentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2097,6 +2166,7 @@ pub fn list_incident_entities(req: ListIncidentEntitiesRequest) -> IncidentEntit
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Securityinsights.ListIncidentEntities", method: "Securityinsights/ListIncidentEntities", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/entities")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2133,6 +2203,7 @@ pub fn list_incident_relations(req: ListIncidentRelationsRequest) -> RelationLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListIncidentRelations", method: "Securityinsights/ListIncidentRelations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/relations")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("$$top", distilled.told(req.top)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RelationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2201,6 +2272,7 @@ pub fn list_incidents(req: ListIncidentsRequest) -> IncidentList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListIncidents", method: "Securityinsights/ListIncidents", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("$$top", distilled.told(req.top)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2259,6 +2331,7 @@ pub fn list_incident_tasks(req: ListIncidentTasksRequest) -> IncidentTaskList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListIncidentTasks", method: "Securityinsights/ListIncidentTasks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentId}/tasks")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentId", distilled.to_value(req.incident_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IncidentTaskList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2327,6 +2400,7 @@ pub fn list_metadata(req: ListMetadataRequest) -> MetadataList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListMetadata", method: "Securityinsights/ListMetadata", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/metadata")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetadataList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2377,6 +2451,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationsList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListOperations", method: "Securityinsights/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SecurityInsights/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2449,6 +2524,7 @@ pub fn list_product_packages(req: ListProductPackagesRequest) -> ProductPackageL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListProductPackages", method: "Securityinsights/ListProductPackages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentProductPackages")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("$$top", distilled.told(req.top)), ("$$skipToken", distilled.told(req.skip_token)), ("$$search", distilled.told(req.search)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductPackageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2526,6 +2602,7 @@ pub fn list_product_templates(req: ListProductTemplatesRequest) -> ProductTempla
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListProductTemplates", method: "Securityinsights/ListProductTemplates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentProductTemplates")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("$$search", distilled.told(req.search)), ("$$count", distilled.told(req.count)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductTemplateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2582,6 +2659,7 @@ pub fn list_security_ml_analytics_settings(req: ListSecurityMLAnalyticsSettingsR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListSecurityMLAnalyticsSettings", method: "Securityinsights/ListSecurityMLAnalyticsSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/securityMLAnalyticsSettings")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SecurityMLAnalyticsSettingsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2637,6 +2715,7 @@ pub fn list_sentinel_onboarding_states(req: ListSentinelOnboardingStatesRequest)
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.ListSentinelOnboardingStates", method: "Securityinsights/ListSentinelOnboardingStates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/onboardingStates")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SentinelOnboardingStatesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2665,6 +2744,7 @@ pub fn list_source_control_repositories(req: ListSourceControlRepositoriesReques
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListSourceControlRepositories", method: "Securityinsights/ListSourceControlRepositories", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/listRepositories")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], ["code", "state", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RepoList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2721,6 +2801,7 @@ pub fn list_source_controls(req: ListSourceControlsRequest) -> SourceControlList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListSourceControls", method: "Securityinsights/ListSourceControls", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/sourcecontrols")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], ["code", "state", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SourceControlList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2776,6 +2857,7 @@ pub fn list_threat_intelligence_indicator_metrics(req: ListThreatIntelligenceInd
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securityinsights.ListThreatIntelligenceIndicatorMetrics", method: "Securityinsights/ListThreatIntelligenceIndicatorMetrics", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/metrics")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreatIntelligenceMetricsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2810,6 +2892,7 @@ pub fn list_threat_intelligence_indicators(req: ListThreatIntelligenceIndicators
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListThreatIntelligenceIndicators", method: "Securityinsights/ListThreatIntelligenceIndicators", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skipToken", distilled.told(req.skip_token)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreatIntelligenceInformationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2871,6 +2954,7 @@ pub fn list_watchlist_items(req: ListWatchlistItemsRequest) -> WatchlistItemList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListWatchlistItems", method: "Securityinsights/ListWatchlistItems", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}/watchlistItems")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.watchlist_alias", .Str(req.watchlist_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("watchlistAlias", distilled.to_value(req.watchlist_alias)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WatchlistItemList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2930,6 +3014,7 @@ pub fn list_watchlists(req: ListWatchlistsRequest) -> WatchlistList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ListWatchlists", method: "Securityinsights/ListWatchlists", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WatchlistList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2995,6 +3080,7 @@ pub fn replace_threat_intelligence_indicator_tags(req: ReplaceThreatIntelligence
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.ReplaceThreatIntelligenceIndicatorTags", method: "Securityinsights/ReplaceThreatIntelligenceIndicatorTags", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}/replaceTags")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreatIntelligenceIndicatorModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3026,6 +3112,7 @@ pub fn run_entity_playbook(req: RunEntityPlaybookRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.RunEntityPlaybook", method: "Securityinsights/RunEntityPlaybook", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/entities/{entityIdentifier}/runPlaybook")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.entity_identifier", .Str(req.entity_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("entityIdentifier", distilled.to_value(req.entity_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3056,6 +3143,7 @@ pub fn run_incident_playbook(req: RunIncidentPlaybookRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.RunIncidentPlaybook", method: "Securityinsights/RunIncidentPlaybook", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/incidents/{incidentIdentifier}/runPlaybook")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.incident_identifier", .Str(req.incident_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("incidentIdentifier", distilled.to_value(req.incident_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3081,6 +3169,7 @@ pub fn security_ml_analytics_settings_create_or_update(req: SecurityMLAnalyticsS
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.SecurityMLAnalyticsSettingsCreateOrUpdate", method: "Securityinsights/SecurityMLAnalyticsSettingsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/securityMLAnalyticsSettings/{settingsResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.settings_resource_name", .Str(req.settings_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("settingsResourceName", distilled.to_value(req.settings_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnomalySecurityMLAnalyticsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3110,6 +3199,7 @@ pub fn threat_intelligence_indicator_append_tags(req: ThreatIntelligenceIndicato
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.ThreatIntelligenceIndicatorAppendTags", method: "Securityinsights/ThreatIntelligenceIndicatorAppendTags", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/{name}/appendTags")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3150,6 +3240,7 @@ pub fn threat_intelligence_indicator_query_indicators(req: ThreatIntelligenceInd
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Securityinsights.ThreatIntelligenceIndicatorQueryIndicators", method: "Securityinsights/ThreatIntelligenceIndicatorQueryIndicators", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/threatIntelligence/main/queryIndicators")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ThreatIntelligenceInformationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3206,6 +3297,7 @@ pub fn uninstall_content_package(req: UninstallContentPackageRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securityinsights.UninstallContentPackage", method: "Securityinsights/UninstallContentPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/contentPackages/{packageId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.package_id", .Str(req.package_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("packageId", distilled.to_value(req.package_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3235,6 +3327,7 @@ pub fn update_metadata(req: UpdateMetadataRequest) -> UpdateMetadataResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.UpdateMetadata", method: "Securityinsights/UpdateMetadata", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/metadata/{metadataName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.metadata_name", .Str(req.metadata_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("metadataName", distilled.to_value(req.metadata_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3266,6 +3359,7 @@ pub fn watchlist_items_create_or_update(req: WatchlistItemsCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.WatchlistItemsCreateOrUpdate", method: "Securityinsights/WatchlistItemsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}/watchlistItems/{watchlistItemId}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.watchlist_alias", .Str(req.watchlist_alias.clone())), ("azure.watchlist_item_id", .Str(req.watchlist_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("watchlistAlias", distilled.to_value(req.watchlist_alias)), ("watchlistItemId", distilled.to_value(req.watchlist_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WatchlistItemsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3304,6 +3398,7 @@ pub fn watchlists_create_or_update(req: WatchlistsCreateOrUpdateRequest) -> Watc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Securityinsights.WatchlistsCreateOrUpdate", method: "Securityinsights/WatchlistsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.OperationalInsights/workspaces/{workspaceName}/providers/Microsoft.SecurityInsights/watchlists/{watchlistAlias}")), ("azure.resource_provider.namespace", .Str("Microsoft.SecurityInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.watchlist_alias", .Str(req.watchlist_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("watchlistAlias", distilled.to_value(req.watchlist_alias))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => watchlists_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

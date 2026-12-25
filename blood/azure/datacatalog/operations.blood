@@ -33,6 +33,7 @@ pub fn adc_catalogs_create_or_update(req: ADCCatalogsCreateOrUpdateRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.ADCCatalogsCreateOrUpdate", method: "Datacatalog/ADCCatalogsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataCatalog/catalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataCatalog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ADCCatalogsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn adc_catalogs_listt_by_resource_group(req: ADCCatalogsListtByResourceGroup
     distilled.push_query(mut target, "api-version", "2016-03-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.ADCCatalogsListtByResourceGroup", method: "Datacatalog/ADCCatalogsListtByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataCatalog/catalogs")), ("azure.resource_provider.namespace", .Str("Microsoft.DataCatalog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ADCCatalogsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn delete_adc_catalog(req: DeleteADCCatalogRequest) -> ()
     distilled.push_query(mut target, "api-version", "2016-03-30")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datacatalog.DeleteADCCatalog", method: "Datacatalog/DeleteADCCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataCatalog/catalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataCatalog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn get_adc_catalog(req: GetADCCatalogRequest) -> GetADCCatalogResponse
     distilled.push_query(mut target, "api-version", "2016-03-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.GetADCCatalog", method: "Datacatalog/GetADCCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataCatalog/catalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataCatalog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetADCCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn list_adc_operations(req: ListADCOperationsRequest) -> OperationEntityList
     distilled.push_query(mut target, "api-version", "2016-03-30")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datacatalog.ListADCOperations", method: "Datacatalog/ListADCOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataCatalog/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataCatalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationEntityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn update_adc_catalog(req: UpdateADCCatalogRequest) -> UpdateADCCatalogRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datacatalog.UpdateADCCatalog", method: "Datacatalog/UpdateADCCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataCatalog/catalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataCatalog")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateADCCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -27,6 +27,7 @@ pub fn check_web_pub_sub_name_availability(req: CheckWebPubSubNameAvailabilityRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.CheckWebPubSubNameAvailability", method: "Webpubsub/CheckWebPubSubNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SignalRService/locations/{location}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NameAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_web_pub_sub(req: DeleteWebPubSubRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Webpubsub.DeleteWebPubSub", method: "Webpubsub/DeleteWebPubSub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn delete_web_pub_sub_custom_certificate(req: DeleteWebPubSubCustomCertifica
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Webpubsub.DeleteWebPubSubCustomCertificate", method: "Webpubsub/DeleteWebPubSubCustomCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/customCertificates/{certificateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn delete_web_pub_sub_custom_domain(req: DeleteWebPubSubCustomDomainRequest)
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Webpubsub.DeleteWebPubSubCustomDomain", method: "Webpubsub/DeleteWebPubSubCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/customDomains/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn delete_web_pub_sub_hub(req: DeleteWebPubSubHubRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Webpubsub.DeleteWebPubSubHub", method: "Webpubsub/DeleteWebPubSubHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/hubs/{hubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.hub_name", .Str(req.hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("hubName", distilled.to_value(req.hub_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -135,6 +140,7 @@ pub fn delete_web_pub_sub_private_endpoint_connection(req: DeleteWebPubSubPrivat
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Webpubsub.DeleteWebPubSubPrivateEndpointConnection", method: "Webpubsub/DeleteWebPubSubPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -157,6 +163,7 @@ pub fn delete_web_pub_sub_replicas(req: DeleteWebPubSubReplicasRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Webpubsub.DeleteWebPubSubReplicas", method: "Webpubsub/DeleteWebPubSubReplicas", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas/{replicaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.replica_name", .Str(req.replica_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("replicaName", distilled.to_value(req.replica_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -179,6 +186,7 @@ pub fn delete_web_pub_sub_shared_private_link_resource(req: DeleteWebPubSubShare
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Webpubsub.DeleteWebPubSubSharedPrivateLinkResource", method: "Webpubsub/DeleteWebPubSubSharedPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.shared_private_link_resource_name", .Str(req.shared_private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("sharedPrivateLinkResourceName", distilled.to_value(req.shared_private_link_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -199,6 +207,7 @@ pub fn get_web_pub_sub(req: GetWebPubSubRequest) -> GetWebPubSubResponse
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.GetWebPubSub", method: "Webpubsub/GetWebPubSub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebPubSubResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -221,6 +230,7 @@ pub fn get_web_pub_sub_custom_certificate(req: GetWebPubSubCustomCertificateRequ
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.GetWebPubSubCustomCertificate", method: "Webpubsub/GetWebPubSubCustomCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/customCertificates/{certificateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebPubSubCustomCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -243,6 +253,7 @@ pub fn get_web_pub_sub_custom_domain(req: GetWebPubSubCustomDomainRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.GetWebPubSubCustomDomain", method: "Webpubsub/GetWebPubSubCustomDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/customDomains/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebPubSubCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -265,6 +276,7 @@ pub fn get_web_pub_sub_hub(req: GetWebPubSubHubRequest) -> GetWebPubSubHubRespon
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.GetWebPubSubHub", method: "Webpubsub/GetWebPubSubHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/hubs/{hubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.hub_name", .Str(req.hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("hubName", distilled.to_value(req.hub_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebPubSubHubResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -287,6 +299,7 @@ pub fn get_web_pub_sub_private_endpoint_connection(req: GetWebPubSubPrivateEndpo
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.GetWebPubSubPrivateEndpointConnection", method: "Webpubsub/GetWebPubSubPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebPubSubPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -309,6 +322,7 @@ pub fn get_web_pub_sub_replicas(req: GetWebPubSubReplicasRequest) -> GetWebPubSu
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.GetWebPubSubReplicas", method: "Webpubsub/GetWebPubSubReplicas", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas/{replicaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.replica_name", .Str(req.replica_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("replicaName", distilled.to_value(req.replica_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebPubSubReplicasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -333,6 +347,7 @@ pub fn get_web_pub_sub_replica_shared_private_link_resource(req: GetWebPubSubRep
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.GetWebPubSubReplicaSharedPrivateLinkResource", method: "Webpubsub/GetWebPubSubReplicaSharedPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas/{replicaName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.replica_name", .Str(req.replica_name.clone())), ("azure.shared_private_link_resource_name", .Str(req.shared_private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("replicaName", distilled.to_value(req.replica_name)), ("sharedPrivateLinkResourceName", distilled.to_value(req.shared_private_link_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebPubSubReplicaSharedPrivateLinkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -355,6 +370,7 @@ pub fn get_web_pub_sub_shared_private_link_resource(req: GetWebPubSubSharedPriva
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.GetWebPubSubSharedPrivateLinkResource", method: "Webpubsub/GetWebPubSubSharedPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.shared_private_link_resource_name", .Str(req.shared_private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("sharedPrivateLinkResourceName", distilled.to_value(req.shared_private_link_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebPubSubSharedPrivateLinkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -371,6 +387,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListOperations", method: "Webpubsub/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SignalRService/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -425,6 +442,7 @@ pub fn list_usages(req: ListUsagesRequest) -> SignalRServiceUsageList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListUsages", method: "Webpubsub/ListUsages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SignalRService/locations/{location}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SignalRServiceUsageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -479,6 +497,7 @@ pub fn list_web_pub_sub_by_resource_group(req: ListWebPubSubByResourceGroupReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubByResourceGroup", method: "Webpubsub/ListWebPubSubByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -531,6 +550,7 @@ pub fn list_web_pub_sub_by_subscription(req: ListWebPubSubBySubscriptionRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubBySubscription", method: "Webpubsub/ListWebPubSubBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SignalRService/webPubSub")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -587,6 +607,7 @@ pub fn list_web_pub_sub_custom_certificates(req: ListWebPubSubCustomCertificates
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubCustomCertificates", method: "Webpubsub/ListWebPubSubCustomCertificates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/customCertificates")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomCertificateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -643,6 +664,7 @@ pub fn list_web_pub_sub_custom_domains(req: ListWebPubSubCustomDomainsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubCustomDomains", method: "Webpubsub/ListWebPubSubCustomDomains", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/customDomains")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomDomainList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -699,6 +721,7 @@ pub fn list_web_pub_sub_hubs(req: ListWebPubSubHubsRequest) -> WebPubSubHubList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubHubs", method: "Webpubsub/ListWebPubSubHubs", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/hubs")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubHubList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -754,6 +777,7 @@ pub fn list_web_pub_sub_keys(req: ListWebPubSubKeysRequest) -> WebPubSubKeys
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubKeys", method: "Webpubsub/ListWebPubSubKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["primaryConnectionString", "primaryKey", "secondaryConnectionString", "secondaryKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -776,6 +800,7 @@ pub fn list_web_pub_sub_private_endpoint_connections(req: ListWebPubSubPrivateEn
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubPrivateEndpointConnections", method: "Webpubsub/ListWebPubSubPrivateEndpointConnections", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -832,6 +857,7 @@ pub fn list_web_pub_sub_private_link_resources(req: ListWebPubSubPrivateLinkReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubPrivateLinkResources", method: "Webpubsub/ListWebPubSubPrivateLinkResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -888,6 +914,7 @@ pub fn list_web_pub_sub_replicas(req: ListWebPubSubReplicasRequest) -> ReplicaLi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubReplicas", method: "Webpubsub/ListWebPubSubReplicas", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReplicaList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -946,6 +973,7 @@ pub fn list_web_pub_sub_replica_shared_private_link_resources(req: ListWebPubSub
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubReplicaSharedPrivateLinkResources", method: "Webpubsub/ListWebPubSubReplicaSharedPrivateLinkResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas/{replicaName}/sharedPrivateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.replica_name", .Str(req.replica_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("replicaName", distilled.to_value(req.replica_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SharedPrivateLinkResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1003,6 +1031,7 @@ pub fn list_web_pub_sub_replica_skus(req: ListWebPubSubReplicaSkusRequest) -> Sk
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubReplicaSkus", method: "Webpubsub/ListWebPubSubReplicaSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas/{replicaName}/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.replica_name", .Str(req.replica_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("replicaName", distilled.to_value(req.replica_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SkuList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1025,6 +1054,7 @@ pub fn list_web_pub_sub_shared_private_link_resources(req: ListWebPubSubSharedPr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-03-01")? }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubSharedPrivateLinkResources", method: "Webpubsub/ListWebPubSubSharedPrivateLinkResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/sharedPrivateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SharedPrivateLinkResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1080,6 +1110,7 @@ pub fn list_web_pub_sub_skus(req: ListWebPubSubSkusRequest) -> SkuList
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Webpubsub.ListWebPubSubSkus", method: "Webpubsub/ListWebPubSubSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SkuList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1115,6 +1146,7 @@ pub fn regenerate_web_pub_sub_key(req: RegenerateWebPubSubKeyRequest) -> Regener
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.RegenerateWebPubSubKey", method: "Webpubsub/RegenerateWebPubSubKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/regenerateKey")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["primaryConnectionString", "primaryKey", "secondaryConnectionString", "secondaryKey"], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => regenerate_web_pub_sub_key_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1142,6 +1174,7 @@ pub fn restart_web_pub_sub(req: RestartWebPubSubRequest) -> RestartWebPubSubResp
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Webpubsub.RestartWebPubSub", method: "Webpubsub/RestartWebPubSub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/restart")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restart_web_pub_sub_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1171,6 +1204,7 @@ pub fn restart_web_pub_sub_replicas(req: RestartWebPubSubReplicasRequest) -> Res
     distilled.push_query(mut target, "api-version", "2024-03-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Webpubsub.RestartWebPubSubReplicas", method: "Webpubsub/RestartWebPubSubReplicas", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas/{replicaName}/restart")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.replica_name", .Str(req.replica_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("replicaName", distilled.to_value(req.replica_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restart_web_pub_sub_replicas_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1209,6 +1243,7 @@ pub fn update_web_pub_sub(req: UpdateWebPubSubRequest) -> UpdateWebPubSubRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.UpdateWebPubSub", method: "Webpubsub/UpdateWebPubSub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_web_pub_sub_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1237,6 +1272,7 @@ pub fn update_web_pub_sub_private_endpoint_connection(req: UpdateWebPubSubPrivat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.UpdateWebPubSubPrivateEndpointConnection", method: "Webpubsub/UpdateWebPubSubPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateWebPubSubPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1275,6 +1311,7 @@ pub fn update_web_pub_sub_replicas(req: UpdateWebPubSubReplicasRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.UpdateWebPubSubReplicas", method: "Webpubsub/UpdateWebPubSubReplicas", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas/{replicaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.replica_name", .Str(req.replica_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("replicaName", distilled.to_value(req.replica_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_web_pub_sub_replicas_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1306,6 +1343,7 @@ pub fn web_pub_sub_create_or_update(req: WebPubSubCreateOrUpdateRequest) -> WebP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.WebPubSubCreateOrUpdate", method: "Webpubsub/WebPubSubCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1334,6 +1372,7 @@ pub fn web_pub_sub_custom_certificates_create_or_update(req: WebPubSubCustomCert
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.WebPubSubCustomCertificatesCreateOrUpdate", method: "Webpubsub/WebPubSubCustomCertificatesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/customCertificates/{certificateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.certificate_name", .Str(req.certificate_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("certificateName", distilled.to_value(req.certificate_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubCustomCertificatesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1362,6 +1401,7 @@ pub fn web_pub_sub_custom_domains_create_or_update(req: WebPubSubCustomDomainsCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.WebPubSubCustomDomainsCreateOrUpdate", method: "Webpubsub/WebPubSubCustomDomainsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/customDomains/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubCustomDomainsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1390,6 +1430,7 @@ pub fn web_pub_sub_hubs_create_or_update(req: WebPubSubHubsCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.WebPubSubHubsCreateOrUpdate", method: "Webpubsub/WebPubSubHubsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/hubs/{hubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.hub_name", .Str(req.hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("hubName", distilled.to_value(req.hub_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubHubsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1421,6 +1462,7 @@ pub fn web_pub_sub_replicas_create_or_update(req: WebPubSubReplicasCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.WebPubSubReplicasCreateOrUpdate", method: "Webpubsub/WebPubSubReplicasCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas/{replicaName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.replica_name", .Str(req.replica_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("replicaName", distilled.to_value(req.replica_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubReplicasCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1451,6 +1493,7 @@ pub fn web_pub_sub_replica_shared_private_link_resources_create_or_update(req: W
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.WebPubSubReplicaSharedPrivateLinkResourcesCreateOrUpdate", method: "Webpubsub/WebPubSubReplicaSharedPrivateLinkResourcesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/replicas/{replicaName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.replica_name", .Str(req.replica_name.clone())), ("azure.shared_private_link_resource_name", .Str(req.shared_private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("replicaName", distilled.to_value(req.replica_name)), ("sharedPrivateLinkResourceName", distilled.to_value(req.shared_private_link_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubReplicaSharedPrivateLinkResourcesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1479,6 +1522,7 @@ pub fn web_pub_sub_shared_private_link_resources_create_or_update(req: WebPubSub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Webpubsub.WebPubSubSharedPrivateLinkResourcesCreateOrUpdate", method: "Webpubsub/WebPubSubSharedPrivateLinkResourcesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SignalRService/webPubSub/{resourceName}/sharedPrivateLinkResources/{sharedPrivateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SignalRService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.shared_private_link_resource_name", .Str(req.shared_private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("sharedPrivateLinkResourceName", distilled.to_value(req.shared_private_link_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebPubSubSharedPrivateLinkResourcesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

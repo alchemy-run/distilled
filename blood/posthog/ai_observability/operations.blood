@@ -23,6 +23,7 @@ pub fn ai_observability_instrumentation_checklist_restore_create(req: AiObservab
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AiObservabilityInstrumentationChecklistRestoreCreate", method: "AiObservability/AiObservabilityInstrumentationChecklistRestoreCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/instrumentation_checklist/restore/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<InstrumentationChecklist>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn ai_observability_offline_experiments_items_destroy(req: AiObservabilityOf
     distilled.push_query(mut target, "revision", "${req.revision}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AiObservabilityOfflineExperimentsItemsDestroy", method: "AiObservability/AiObservabilityOfflineExperimentsItemsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/items/{item_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("item_id", distilled.to_value(req.item_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ai_observability_offline_experiments_items_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +87,7 @@ pub fn ai_observability_offline_experiments_items_payload_destroy(req: AiObserva
     distilled.push_query(mut target, "revision", "${req.revision}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AiObservabilityOfflineExperimentsItemsPayloadDestroy", method: "AiObservability/AiObservabilityOfflineExperimentsItemsPayloadDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/items/{item_id}/payload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("item_id", distilled.to_value(req.item_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ai_observability_offline_experiments_items_payload_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +122,7 @@ pub fn ai_observability_offline_experiments_results_destroy(req: AiObservability
     distilled.push_query(mut target, "revision", "${req.revision}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AiObservabilityOfflineExperimentsResultsDestroy", method: "AiObservability/AiObservabilityOfflineExperimentsResultsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("result_id", distilled.to_value(req.result_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ai_observability_offline_experiments_results_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +157,7 @@ pub fn ai_observability_offline_experiments_results_payload_destroy(req: AiObser
     distilled.push_query(mut target, "revision", "${req.revision}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.AiObservabilityOfflineExperimentsResultsPayloadDestroy", method: "AiObservability/AiObservabilityOfflineExperimentsResultsPayloadDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/payload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("result_id", distilled.to_value(req.result_id)), ("revision", distilled.to_value(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ai_observability_offline_experiments_results_payload_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +196,7 @@ pub fn ai_observability_offline_experiments_upload_create(req: AiObservabilityOf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AiObservabilityOfflineExperimentsUploadCreate", method: "AiObservability/AiObservabilityOfflineExperimentsUploadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/upload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ai_observability_offline_experiments_upload_create_match(f) }, { res, mode => distilled.json_body<UploadReceipt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +231,7 @@ pub fn ai_observability_traces_search_retrieve(req: AiObservabilityTracesSearchR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.AiObservabilityTracesSearchRetrieve", method: "AiObservability/AiObservabilityTracesSearchRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/search/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("q", distilled.to_value(req.q)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ai_observability_traces_search_retrieve_match(f) }, { res, mode => distilled.json_body<TraceSearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +254,7 @@ pub fn archive_dataset(req: ArchiveDatasetRequest) -> DatasetRead
     target.push("/archive/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ArchiveDataset", method: "AiObservability/ArchiveDataset", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/{id}/archive/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DatasetRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -276,6 +284,7 @@ pub fn archive_dataset_item(req: ArchiveDatasetItemRequest) -> DatasetItemRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ArchiveDatasetItem", method: "AiObservability/ArchiveDatasetItem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dataset_items/{dataset_item_id}/archive/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.dataset_item_id", .Str(req.dataset_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dataset_item_id", distilled.to_value(req.dataset_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_dataset_item_match(f) }, { res, mode => distilled.json_body<DatasetItemRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +329,7 @@ pub fn create_ai_observability_errors_first_seen(req: CreateAiObservabilityError
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityErrorsFirstSeen", method: "AiObservability/CreateAiObservabilityErrorsFirstSeen", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/errors/first_seen/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_errors_first_seen_match(f) }, { res, mode => distilled.json_body<ErrorFirstSeenList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +357,7 @@ pub fn create_ai_observability_instrumentation_checklist_dismiss(req: CreateAiOb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityInstrumentationChecklistDismiss", method: "AiObservability/CreateAiObservabilityInstrumentationChecklistDismiss", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/instrumentation_checklist/dismiss/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<InstrumentationChecklist>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -390,6 +401,7 @@ pub fn create_ai_observability_offline_experiment(req: CreateAiObservabilityOffl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityOfflineExperiment", method: "AiObservability/CreateAiObservabilityOfflineExperiment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_offline_experiment_match(f) }, { res, mode => distilled.json_body<ExperimentReceipt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +433,7 @@ pub fn create_ai_observability_offline_experiments_complete(req: CreateAiObserva
     target.push("/complete/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityOfflineExperimentsComplete", method: "AiObservability/CreateAiObservabilityOfflineExperimentsComplete", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/complete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_offline_experiments_complete_match(f) }, { res, mode => distilled.json_body<ExperimentReceipt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +465,7 @@ pub fn create_ai_observability_offline_experiments_fail(req: CreateAiObservabili
     target.push("/fail/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityOfflineExperimentsFail", method: "AiObservability/CreateAiObservabilityOfflineExperimentsFail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/fail/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_offline_experiments_fail_match(f) }, { res, mode => distilled.json_body<ExperimentReceipt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +505,7 @@ pub fn create_ai_observability_offline_experiments_score_preview(req: CreateAiOb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityOfflineExperimentsScorePreview", method: "AiObservability/CreateAiObservabilityOfflineExperimentsScorePreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/score_previews/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_offline_experiments_score_preview_match(f) }, { res, mode => distilled.json_body<ExperimentScorePreview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +542,7 @@ pub fn create_ai_observability_people_first_seen(req: CreateAiObservabilityPeopl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityPeopleFirstSeen", method: "AiObservability/CreateAiObservabilityPeopleFirstSeen", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/people/first_seen/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_people_first_seen_match(f) }, { res, mode => distilled.json_body<PersonFirstSeenList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +575,7 @@ pub fn create_ai_observability_sessions_person(req: CreateAiObservabilitySession
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilitySessionsPerson", method: "AiObservability/CreateAiObservabilitySessionsPerson", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/sessions/people/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_sessions_person_match(f) }, { res, mode => distilled.json_body<SessionPeopleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +607,7 @@ pub fn create_ai_observability_sessions_preview(req: CreateAiObservabilitySessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilitySessionsPreview", method: "AiObservability/CreateAiObservabilitySessionsPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/sessions/previews/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_sessions_preview_match(f) }, { res, mode => distilled.json_body<SessionPreviewList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +661,7 @@ pub fn create_ai_observability_tools_trace_call(req: CreateAiObservabilityToolsT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityToolsTraceCall", method: "AiObservability/CreateAiObservabilityToolsTraceCall", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/tools/trace_calls/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("properties", distilled.told(req.properties))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_tools_trace_call_match(f) }, { res, mode => distilled.json_body<ToolTraceCallList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -697,6 +716,7 @@ pub fn create_ai_observability_tools_trace_share(req: CreateAiObservabilityTools
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityToolsTraceShare", method: "AiObservability/CreateAiObservabilityToolsTraceShare", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/tools/trace_shares/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("properties", distilled.told(req.properties))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_tools_trace_share_match(f) }, { res, mode => distilled.json_body<ToolTraceShareList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +743,7 @@ pub fn create_ai_observability_traces_availability(req: CreateAiObservabilityTra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityTracesAvailability", method: "AiObservability/CreateAiObservabilityTracesAvailability", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/availability/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TraceAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -753,6 +774,7 @@ pub fn create_ai_observability_traces_export(req: CreateAiObservabilityTracesExp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityTracesExport", method: "AiObservability/CreateAiObservabilityTracesExport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/exports/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_traces_export_match(f) }, { res, mode => distilled.json_body<TraceExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +815,7 @@ pub fn create_ai_observability_traces_nodes_parser_test(req: CreateAiObservabili
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityTracesNodesParserTest", method: "AiObservability/CreateAiObservabilityTracesNodesParserTest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/nodes/{node_id}/parser_test/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("node_id", distilled.to_value(req.node_id)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_traces_nodes_parser_test_match(f) }, { res, mode => distilled.json_body<TraceNodeParserTest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +849,7 @@ pub fn create_ai_observability_traces_person(req: CreateAiObservabilityTracesPer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityTracesPerson", method: "AiObservability/CreateAiObservabilityTracesPerson", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/people/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_traces_person_match(f) }, { res, mode => distilled.json_body<TracePeopleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +881,7 @@ pub fn create_ai_observability_traces_preview(req: CreateAiObservabilityTracesPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityTracesPreview", method: "AiObservability/CreateAiObservabilityTracesPreview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/previews/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_traces_preview_match(f) }, { res, mode => distilled.json_body<TracePreviewList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -889,6 +914,7 @@ pub fn create_ai_observability_traces_sentiment(req: CreateAiObservabilityTraces
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityTracesSentiment", method: "AiObservability/CreateAiObservabilityTracesSentiment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/sentiment/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_traces_sentiment_match(f) }, { res, mode => distilled.json_body<TraceSentimentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +952,7 @@ pub fn create_ai_observability_traces_summary(req: CreateAiObservabilityTracesSu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityTracesSummary", method: "AiObservability/CreateAiObservabilityTracesSummary", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/summary/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_traces_summary_match(f) }, { res, mode => distilled.json_body<TraceSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -960,6 +987,7 @@ pub fn create_ai_observability_traces_turn(req: CreateAiObservabilityTracesTurnR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAiObservabilityTracesTurn", method: "AiObservability/CreateAiObservabilityTracesTurn", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/turns/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ai_observability_traces_turn_match(f) }, { res, mode => distilled.json_body<TraceTurnList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1024,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> DatasetRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataset", method: "AiObservability/CreateDataset", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<DatasetRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1041,6 +1070,7 @@ pub fn create_dataset_item(req: CreateDatasetItemRequest) -> DatasetItemRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDatasetItem", method: "AiObservability/CreateDatasetItem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dataset_items/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_item_match(f) }, { res, mode => distilled.json_body<DatasetItemRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1106,7 @@ pub fn create_datasets_export(req: CreateDatasetsExportRequest) -> DatasetExport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDatasetsExport", method: "AiObservability/CreateDatasetsExport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/{id}/exports/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_datasets_export_match(f) }, { res, mode => distilled.json_body<DatasetExportRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1135,7 @@ pub fn create_datasets_extend_retention(req: CreateDatasetsExtendRetentionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDatasetsExtendRetention", method: "AiObservability/CreateDatasetsExtendRetention", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/{id}/extend_retention/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DatasetRetentionEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1147,6 +1179,7 @@ pub fn create_llm_analytics_summarization(req: CreateLlmAnalyticsSummarizationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsSummarization", method: "AiObservability/CreateLlmAnalyticsSummarization", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/summarization/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_llm_analytics_summarization_match(f) }, { res, mode => distilled.json_body<SummarizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1218,7 @@ pub fn create_llm_analytics_summarization_batch_check(req: CreateLlmAnalyticsSum
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsSummarizationBatchCheck", method: "AiObservability/CreateLlmAnalyticsSummarizationBatchCheck", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/summarization/batch_check/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_llm_analytics_summarization_batch_check_match(f) }, { res, mode => distilled.json_body<BatchCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1237,6 +1271,7 @@ pub fn create_llm_analytics_text_repr(req: CreateLlmAnalyticsTextReprRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateLlmAnalyticsTextRepr", method: "AiObservability/CreateLlmAnalyticsTextRepr", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/llm_analytics/text_repr/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_llm_analytics_text_repr_match(f) }, { res, mode => distilled.json_body<TextReprResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1303,7 @@ pub fn get_ai_blob_v1_sha256(req: GetAiBlobV1Sha256Request) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiBlobV1Sha256", method: "AiObservability/GetAiBlobV1Sha256", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_blob/v1/sha256/{hash}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("hash", distilled.to_value(req.hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_blob_v1_sha256_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1294,6 +1330,7 @@ pub fn get_ai_observability_cluster_runs_latest(req: GetAiObservabilityClusterRu
     target.push("/ai_observability/cluster_runs/latest/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityClusterRunsLatest", method: "AiObservability/GetAiObservabilityClusterRunsLatest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/cluster_runs/latest/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_cluster_runs_latest_match(f) }, { res, mode => distilled.json_body<LatestClusterRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1313,6 +1350,7 @@ pub fn get_ai_observability_cluster_trend(req: GetAiObservabilityClusterTrendReq
     target.push("/ai_observability/cluster_trends/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityClusterTrend", method: "AiObservability/GetAiObservabilityClusterTrend", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/cluster_trends/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ClusterTrendHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1358,6 +1396,7 @@ pub fn get_ai_observability_error(req: GetAiObservabilityErrorRequest) -> ErrorG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityError", method: "AiObservability/GetAiObservabilityError", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/errors/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("properties", distilled.told(req.properties))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_error_match(f) }, { res, mode => distilled.json_body<ErrorGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1448,7 @@ pub fn get_ai_observability_errors_new_count(req: GetAiObservabilityErrorsNewCou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityErrorsNewCount", method: "AiObservability/GetAiObservabilityErrorsNewCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/errors/new_count/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("properties", distilled.told(req.properties)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_errors_new_count_match(f) }, { res, mode => distilled.json_body<ErrorNewCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1433,6 +1473,7 @@ pub fn get_ai_observability_instrumentation_checklist(req: GetAiObservabilityIns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityInstrumentationChecklist", method: "AiObservability/GetAiObservabilityInstrumentationChecklist", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/instrumentation_checklist/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<InstrumentationChecklist>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1457,6 +1498,7 @@ pub fn get_ai_observability_offline_experiment(req: GetAiObservabilityOfflineExp
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityOfflineExperiment", method: "AiObservability/GetAiObservabilityOfflineExperiment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_offline_experiment_match(f) }, { res, mode => distilled.json_body<OfflineExperimentRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1488,6 +1530,7 @@ pub fn get_ai_observability_offline_experiments_item(req: GetAiObservabilityOffl
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityOfflineExperimentsItem", method: "AiObservability/GetAiObservabilityOfflineExperimentsItem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/items/{item_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("item_id", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_offline_experiments_item_match(f) }, { res, mode => distilled.json_body<OfflineItemRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1562,7 @@ pub fn get_ai_observability_offline_experiments_items_payload(req: GetAiObservab
     target.push("/payload/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityOfflineExperimentsItemsPayload", method: "AiObservability/GetAiObservabilityOfflineExperimentsItemsPayload", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/items/{item_id}/payload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("item_id", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_offline_experiments_items_payload_match(f) }, { res, mode => distilled.json_body<OfflineItemPayloadRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1594,7 @@ pub fn get_ai_observability_offline_experiments_result_cell(req: GetAiObservabil
     distilled.push_query(mut target, "scorer_version_ids", req.scorer_version_ids)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityOfflineExperimentsResultCell", method: "AiObservability/GetAiObservabilityOfflineExperimentsResultCell", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/result_cells/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("item_ids", distilled.to_value(req.item_ids)), ("scorer_version_ids", distilled.to_value(req.scorer_version_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_offline_experiments_result_cell_match(f) }, { res, mode => distilled.json_body<OfflineResultCells>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1581,6 +1626,7 @@ pub fn get_ai_observability_offline_experiments_results_payload(req: GetAiObserv
     target.push("/payload/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityOfflineExperimentsResultsPayload", method: "AiObservability/GetAiObservabilityOfflineExperimentsResultsPayload", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/payload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("result_id", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_offline_experiments_results_payload_match(f) }, { res, mode => distilled.json_body<OfflineResultPayloadRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1669,7 @@ pub fn get_ai_observability_pattern_evaluation(req: GetAiObservabilityPatternEva
     distilled.push_query(mut target, "timestamp", req.timestamp)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityPatternEvaluation", method: "AiObservability/GetAiObservabilityPatternEvaluation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/pattern_evaluations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cluster_id", distilled.told(req.cluster_id)), ("daily", distilled.told(req.daily)), ("evaluation_id", distilled.told(req.evaluation_id)), ("event_uuid", distilled.to_value(req.event_uuid)), ("level", distilled.to_value(req.level)), ("run_id", distilled.to_value(req.run_id)), ("timestamp", distilled.to_value(req.timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_pattern_evaluation_match(f) }, { res, mode => distilled.json_body<PatternEvaluations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1651,6 +1698,7 @@ pub fn get_ai_observability_pattern_focus_snapshot(req: GetAiObservabilityPatter
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityPatternFocusSnapshot", method: "AiObservability/GetAiObservabilityPatternFocusSnapshot", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/pattern_focus_snapshots/{event_uuid}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.event_uuid", .Str(req.event_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("event_uuid", distilled.to_value(req.event_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_pattern_focus_snapshot_match(f) }, { res, mode => distilled.json_body<PatternRunFocus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1692,6 +1740,7 @@ pub fn get_ai_observability_pattern_overview(req: GetAiObservabilityPatternOverv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityPatternOverview", method: "AiObservability/GetAiObservabilityPatternOverview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/pattern_overview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("after", distilled.told(req.after)), ("configuration", distilled.told(req.configuration)), ("level", distilled.told(req.level)), ("options_only", distilled.told(req.options_only)), ("run_id", distilled.told(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_pattern_overview_match(f) }, { res, mode => distilled.json_body<PatternOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1747,6 +1796,7 @@ pub fn get_ai_observability_people_new_count(req: GetAiObservabilityPeopleNewCou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityPeopleNewCount", method: "AiObservability/GetAiObservabilityPeopleNewCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/people/new_count/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("include_anonymous", distilled.told(req.include_anonymous)), ("person_id", distilled.told(req.person_id)), ("person_search", distilled.told(req.person_search)), ("properties", distilled.told(req.properties))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_people_new_count_match(f) }, { res, mode => distilled.json_body<PeopleNewCount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1839,7 @@ pub fn get_ai_observability_person(req: GetAiObservabilityPersonRequest) -> Pers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityPerson", method: "AiObservability/GetAiObservabilityPerson", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/people/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("properties", distilled.told(req.properties))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_person_match(f) }, { res, mode => distilled.json_body<PersonListItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1822,6 +1873,7 @@ pub fn get_ai_observability_session(req: GetAiObservabilitySessionRequest) -> Se
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilitySession", method: "AiObservability/GetAiObservabilitySession", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/sessions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_session_match(f) }, { res, mode => distilled.json_body<SessionListItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1867,6 +1919,7 @@ pub fn get_ai_observability_sessions_turn(req: GetAiObservabilitySessionsTurnReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilitySessionsTurn", method: "AiObservability/GetAiObservabilitySessionsTurn", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/sessions/{id}/turns/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("around", distilled.told(req.around)), ("before_cursor", distilled.told(req.before_cursor)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_sessions_turn_match(f) }, { res, mode => distilled.json_body<SessionTurnPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1916,6 +1969,7 @@ pub fn get_ai_observability_tool(req: GetAiObservabilityToolRequest) -> ToolGrou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTool", method: "AiObservability/GetAiObservabilityTool", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/tools/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("properties", distilled.told(req.properties))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_tool_match(f) }, { res, mode => distilled.json_body<ToolGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1950,6 +2004,7 @@ pub fn get_ai_observability_trace(req: GetAiObservabilityTraceRequest) -> Trace
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTrace", method: "AiObservability/GetAiObservabilityTrace", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_trace_match(f) }, { res, mode => distilled.json_body<Trace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1979,6 +2034,7 @@ pub fn get_ai_observability_traces_cluster(req: GetAiObservabilityTracesClusterR
     distilled.push_query(mut target, "created_at", req.created_at)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesCluster", method: "AiObservability/GetAiObservabilityTracesCluster", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/clusters/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("created_at", distilled.to_value(req.created_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_cluster_match(f) }, { res, mode => distilled.json_body<TraceClusters>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2009,6 +2065,7 @@ pub fn get_ai_observability_traces_distributed_trace(req: GetAiObservabilityTrac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesDistributedTrace", method: "AiObservability/GetAiObservabilityTracesDistributedTrace", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/distributed_traces/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_distributed_trace_match(f) }, { res, mode => distilled.json_body<TraceDistributedTraces>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2037,6 +2094,7 @@ pub fn get_ai_observability_traces_evaluation(req: GetAiObservabilityTracesEvalu
     target.push("/evaluations/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesEvaluation", method: "AiObservability/GetAiObservabilityTracesEvaluation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/evaluations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_evaluation_match(f) }, { res, mode => distilled.json_body<TraceEvaluationResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2068,6 +2126,7 @@ pub fn get_ai_observability_traces_export(req: GetAiObservabilityTracesExportReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/exports/{export_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.export_id", .Int(req.export_id))
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesExport", method: "AiObservability/GetAiObservabilityTracesExport", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("export_id", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_export_match(f) }, { res, mode => distilled.json_body<TraceExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2104,6 +2163,7 @@ pub fn get_ai_observability_traces_exports_content(req: GetAiObservabilityTraces
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/exports/{export_id}/content/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "posthog.export_id", .Int(req.export_id))
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesExportsContent", method: "AiObservability/GetAiObservabilityTracesExportsContent", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("export_id", distilled.to_value(req.export_id)), ("purpose", distilled.told(req.purpose))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_exports_content_match(f) }, { res, mode => distilled.json_body<TraceExportFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2136,6 +2196,7 @@ pub fn get_ai_observability_traces_feedback(req: GetAiObservabilityTracesFeedbac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesFeedback", method: "AiObservability/GetAiObservabilityTracesFeedback", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/feedback/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_feedback_match(f) }, { res, mode => distilled.json_body<TraceFeedback>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2169,6 +2230,7 @@ pub fn get_ai_observability_traces_node(req: GetAiObservabilityTracesNodeRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesNode", method: "AiObservability/GetAiObservabilityTracesNode", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/nodes/{node_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("node_id", distilled.to_value(req.node_id)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_node_match(f) }, { res, mode => distilled.json_body<TraceNodeDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2201,6 +2263,7 @@ pub fn get_ai_observability_traces_nodes_dataset_item(req: GetAiObservabilityTra
     distilled.push_query(mut target, "timestamp_hint", req.timestamp_hint)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesNodesDatasetItem", method: "AiObservability/GetAiObservabilityTracesNodesDatasetItem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/nodes/{node_id}/dataset_item/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("node_id", distilled.to_value(req.node_id)), ("timestamp_hint", distilled.to_value(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_nodes_dataset_item_match(f) }, { res, mode => distilled.json_body<TraceNodeDatasetItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2235,6 +2298,7 @@ pub fn get_ai_observability_traces_nodes_raw(req: GetAiObservabilityTracesNodesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesNodesRaw", method: "AiObservability/GetAiObservabilityTracesNodesRaw", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/nodes/{node_id}/raw/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("node_id", distilled.to_value(req.node_id)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_nodes_raw_match(f) }, { res, mode => distilled.json_body<TraceNodeRaw>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2266,6 +2330,7 @@ pub fn get_ai_observability_traces_pull_request(req: GetAiObservabilityTracesPul
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesPullRequest", method: "AiObservability/GetAiObservabilityTracesPullRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/pull_request/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("timestamp_hint", distilled.told(req.timestamp_hint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_pull_request_match(f) }, { res, mode => distilled.json_body<TracePullRequestLookup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2294,6 +2359,7 @@ pub fn get_ai_observability_traces_review(req: GetAiObservabilityTracesReviewReq
     target.push("/review/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesReview", method: "AiObservability/GetAiObservabilityTracesReview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/review/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_review_match(f) }, { res, mode => distilled.json_body<TraceReviewStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2324,6 +2390,7 @@ pub fn get_ai_observability_traces_summary(req: GetAiObservabilityTracesSummaryR
     target.push("/summary/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAiObservabilityTracesSummary", method: "AiObservability/GetAiObservabilityTracesSummary", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/{id}/summary/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_observability_traces_summary_match(f) }, { res, mode => distilled.json_body<TraceSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2353,6 +2420,7 @@ pub fn get_dataset(req: GetDatasetRequest) -> DatasetRead
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDataset", method: "AiObservability/GetDataset", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dataset_match(f) }, { res, mode => distilled.json_body<DatasetRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2378,6 +2446,7 @@ pub fn get_dataset_item(req: GetDatasetItemRequest) -> DatasetItemRead
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDatasetItem", method: "AiObservability/GetDatasetItem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dataset_items/{dataset_item_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.dataset_item_id", .Str(req.dataset_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dataset_item_id", distilled.to_value(req.dataset_item_id)), ("revision", distilled.told(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DatasetItemRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2398,6 +2467,7 @@ pub fn get_datasets_export(req: GetDatasetsExportRequest) -> DatasetExportRead
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDatasetsExport", method: "AiObservability/GetDatasetsExport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/{id}/exports/{export_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.export_id", .Str(req.export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("export_id", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DatasetExportRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2423,6 +2493,7 @@ pub fn get_datasets_exports_content(req: GetDatasetsExportsContentRequest) -> ()
     target.push("/content/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDatasetsExportsContent", method: "AiObservability/GetDatasetsExportsContent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/{id}/exports/{export_id}/content/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.export_id", .Str(req.export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("export_id", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_datasets_exports_content_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2452,6 +2523,7 @@ pub fn get_datasets_retention(req: GetDatasetsRetentionRequest) -> DatasetRetent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDatasetsRetention", method: "AiObservability/GetDatasetsRetention", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/retention/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DatasetRetentionRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -2509,6 +2581,7 @@ pub fn list_ai_observability_errors(req: ListAiObservabilityErrorsRequest) -> Er
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityErrors", method: "AiObservability/ListAiObservabilityErrors", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/errors/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("properties", distilled.told(req.properties)), ("search", distilled.told(req.search)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_errors_match(f) }, { res, mode => distilled.json_body<ErrorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2669,7 @@ pub fn list_ai_observability_offline_experiments(req: ListAiObservabilityOffline
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityOfflineExperiments", method: "AiObservability/ListAiObservabilityOfflineExperiments", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("application_version", distilled.told(req.application_version)), ("created_by", distilled.told(req.created_by)), ("created_by_is_null", distilled.told(req.created_by_is_null)), ("cursor", distilled.told(req.cursor)), ("dataset_identifier", distilled.told(req.dataset_identifier)), ("dataset_revision_identifier", distilled.told(req.dataset_revision_identifier)), ("dataset_source", distilled.told(req.dataset_source)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("model_version", distilled.told(req.model_version)), ("prompt_version", distilled.told(req.prompt_version)), ("run_source", distilled.told(req.run_source)), ("scorer_definition_id", distilled.told(req.scorer_definition_id)), ("scorer_version_ids", distilled.told(req.scorer_version_ids)), ("search", distilled.told(req.search)), ("statuses", distilled.told(req.statuses)), ("suite_key", distilled.told(req.suite_key)), ("tag_match", distilled.told(req.tag_match)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_offline_experiments_match(f) }, { res, mode => distilled.json_body<OfflineExperimentPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2634,6 +2708,7 @@ pub fn list_ai_observability_offline_experiments_items(req: ListAiObservabilityO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityOfflineExperimentsItems", method: "AiObservability/ListAiObservabilityOfflineExperimentsItems", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/items/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("scorer_version_ids", distilled.told(req.scorer_version_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_offline_experiments_items_match(f) }, { res, mode => distilled.json_body<OfflineItemPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2677,6 +2752,7 @@ pub fn list_ai_observability_offline_experiments_items_results(req: ListAiObserv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityOfflineExperimentsItemsResults", method: "AiObservability/ListAiObservabilityOfflineExperimentsItemsResults", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/items/{item_id}/results/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("item_id", distilled.to_value(req.item_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("scorer_definition_id", distilled.told(req.scorer_definition_id)), ("scorer_version_ids", distilled.told(req.scorer_version_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_offline_experiments_items_results_match(f) }, { res, mode => distilled.json_body<OfflineResultPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2718,6 +2794,7 @@ pub fn list_ai_observability_offline_experiments_scorer_summaries(req: ListAiObs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityOfflineExperimentsScorerSummaries", method: "AiObservability/ListAiObservabilityOfflineExperimentsScorerSummaries", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/scorer_summaries/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("scorer_definition_id", distilled.told(req.scorer_definition_id)), ("scorer_version_ids", distilled.told(req.scorer_version_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_offline_experiments_scorer_summaries_match(f) }, { res, mode => distilled.json_body<OfflineSummaryPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2807,6 +2884,7 @@ pub fn list_ai_observability_offline_scorers_history(req: ListAiObservabilityOff
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityOfflineScorersHistory", method: "AiObservability/ListAiObservabilityOfflineScorersHistory", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_scorers/{id}/history/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("application_version", distilled.told(req.application_version)), ("breakdown", distilled.told(req.breakdown)), ("created_by", distilled.told(req.created_by)), ("created_by_is_null", distilled.told(req.created_by_is_null)), ("cursor", distilled.told(req.cursor)), ("dataset_identifier", distilled.told(req.dataset_identifier)), ("dataset_revision_identifier", distilled.told(req.dataset_revision_identifier)), ("dataset_source", distilled.told(req.dataset_source)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("model_version", distilled.told(req.model_version)), ("prompt_version", distilled.told(req.prompt_version)), ("run_source", distilled.told(req.run_source)), ("scorer_version_ids", distilled.told(req.scorer_version_ids)), ("search", distilled.told(req.search)), ("statuses", distilled.told(req.statuses)), ("suite_key", distilled.told(req.suite_key)), ("tag_match", distilled.told(req.tag_match)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_offline_scorers_history_match(f) }, { res, mode => distilled.json_body<OfflineHistoryPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2874,6 +2952,7 @@ pub fn list_ai_observability_people(req: ListAiObservabilityPeopleRequest) -> Pe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityPeople", method: "AiObservability/ListAiObservabilityPeople", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/people/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("include_anonymous", distilled.told(req.include_anonymous)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("person_id", distilled.told(req.person_id)), ("person_search", distilled.told(req.person_search)), ("properties", distilled.told(req.properties)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_people_match(f) }, { res, mode => distilled.json_body<PersonList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2932,6 +3011,7 @@ pub fn list_ai_observability_sessions(req: ListAiObservabilitySessionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilitySessions", method: "AiObservability/ListAiObservabilitySessions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/sessions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("limit", distilled.told(req.limit)), ("person_id", distilled.told(req.person_id)), ("properties", distilled.told(req.properties)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_sessions_match(f) }, { res, mode => distilled.json_body<SessionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2994,6 +3074,7 @@ pub fn list_ai_observability_tools(req: ListAiObservabilityToolsRequest) -> Tool
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityTools", method: "AiObservability/ListAiObservabilityTools", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/tools/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("properties", distilled.told(req.properties)), ("search", distilled.told(req.search)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_tools_match(f) }, { res, mode => distilled.json_body<ToolList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3064,6 +3145,7 @@ pub fn list_ai_observability_traces(req: ListAiObservabilityTracesRequest) -> Tr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityTraces", method: "AiObservability/ListAiObservabilityTraces", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("error", distilled.told(req.error)), ("failed_tool", distilled.told(req.failed_tool)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("group_key", distilled.told(req.group_key)), ("group_type_index", distilled.told(req.group_type_index)), ("limit", distilled.told(req.limit)), ("person_id", distilled.told(req.person_id)), ("properties", distilled.told(req.properties)), ("search", distilled.told(req.search)), ("tool", distilled.told(req.tool)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_traces_match(f) }, { res, mode => distilled.json_body<TraceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3101,6 +3183,7 @@ pub fn list_ai_observability_traces_metrics(req: ListAiObservabilityTracesMetric
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAiObservabilityTracesMetrics", method: "AiObservability/ListAiObservabilityTracesMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/traces/metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ai_observability_traces_metrics_match(f) }, { res, mode => distilled.json_body<TraceMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3141,6 +3224,7 @@ pub fn list_dataset_items(req: ListDatasetItemsRequest) -> PaginatedDatasetItemR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDatasetItems", method: "AiObservability/ListDatasetItems", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dataset_items/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("archived", distilled.told(req.archived)), ("dataset", distilled.to_value(req.dataset)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("revision", distilled.told(req.revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_items_match(f) }, { res, mode => distilled.json_body<PaginatedDatasetItemReadList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3170,6 +3254,7 @@ pub fn list_dataset_items_versions(req: ListDatasetItemsVersionsRequest) -> Pagi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDatasetItemsVersions", method: "AiObservability/ListDatasetItemsVersions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dataset_items/{dataset_item_id}/versions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.dataset_item_id", .Str(req.dataset_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dataset_item_id", distilled.to_value(req.dataset_item_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedDatasetItemReadList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -3219,6 +3304,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> PaginatedDatasetReadList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDatasets", method: "AiObservability/ListDatasets", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("archived", distilled.told(req.archived)), ("id__in", distilled.told(req.id_in)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("search", distilled.told(req.search)), ("tag_match", distilled.told(req.tag_match)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<PaginatedDatasetReadList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3248,6 +3334,7 @@ pub fn list_datasets_revisions(req: ListDatasetsRevisionsRequest) -> PaginatedDa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDatasetsRevisions", method: "AiObservability/ListDatasetsRevisions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/{id}/revisions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedDatasetRevisionReadList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -3293,6 +3380,7 @@ pub fn list_llm_analytics_personal_spend(req: ListLlmAnalyticsPersonalSpendReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListLlmAnalyticsPersonalSpend", method: "AiObservability/ListLlmAnalyticsPersonalSpend", system: "posthog-api", attributes: [("url.template", .Str("/api/llm_analytics/@me/spend/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bucket_minutes", distilled.told(req.bucket_minutes)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("product", distilled.to_value(req.product)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_llm_analytics_personal_spend_match(f) }, { res, mode => distilled.json_body<Vec<PersonalSpendAnalysisResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3316,6 +3404,7 @@ pub fn restore_dataset(req: RestoreDatasetRequest) -> DatasetRead
     target.push("/restore/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.RestoreDataset", method: "AiObservability/RestoreDataset", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/{id}/restore/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DatasetRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -3346,6 +3435,7 @@ pub fn restore_dataset_item(req: RestoreDatasetItemRequest) -> DatasetItemRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.RestoreDatasetItem", method: "AiObservability/RestoreDatasetItem", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dataset_items/{dataset_item_id}/restore/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.dataset_item_id", .Str(req.dataset_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dataset_item_id", distilled.to_value(req.dataset_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_dataset_item_match(f) }, { res, mode => distilled.json_body<DatasetItemRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3386,6 +3476,7 @@ pub fn update_ai_observability_offline_experiments_items_partial(req: UpdateAiOb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAiObservabilityOfflineExperimentsItemsPartial", method: "AiObservability/UpdateAiObservabilityOfflineExperimentsItemsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/items/{item_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("item_id", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_observability_offline_experiments_items_partial_match(f) }, { res, mode => distilled.json_body<OfflineRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3426,6 +3517,7 @@ pub fn update_ai_observability_offline_experiments_items_payload_partial(req: Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAiObservabilityOfflineExperimentsItemsPayloadPartial", method: "AiObservability/UpdateAiObservabilityOfflineExperimentsItemsPayloadPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/items/{item_id}/payload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("item_id", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_observability_offline_experiments_items_payload_partial_match(f) }, { res, mode => distilled.json_body<OfflineRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3463,6 +3555,7 @@ pub fn update_ai_observability_offline_experiments_partial(req: UpdateAiObservab
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAiObservabilityOfflineExperimentsPartial", method: "AiObservability/UpdateAiObservabilityOfflineExperimentsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_observability_offline_experiments_partial_match(f) }, { res, mode => distilled.json_body<OfflineExperimentRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3505,6 +3598,7 @@ pub fn update_ai_observability_offline_experiments_results_partial(req: UpdateAi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAiObservabilityOfflineExperimentsResultsPartial", method: "AiObservability/UpdateAiObservabilityOfflineExperimentsResultsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("result_id", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_observability_offline_experiments_results_partial_match(f) }, { res, mode => distilled.json_body<OfflineRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3545,6 +3639,7 @@ pub fn update_ai_observability_offline_experiments_results_payload_partial(req: 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateAiObservabilityOfflineExperimentsResultsPayloadPartial", method: "AiObservability/UpdateAiObservabilityOfflineExperimentsResultsPayloadPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ai_observability/offline_experiments/{id}/results/{result_id}/payload/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.result_id", .Str(req.result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("result_id", distilled.to_value(req.result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ai_observability_offline_experiments_results_payload_partial_match(f) }, { res, mode => distilled.json_body<OfflineRevision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3583,6 +3678,7 @@ pub fn update_dataset_items_partial(req: UpdateDatasetItemsPartialRequest) -> Da
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateDatasetItemsPartial", method: "AiObservability/UpdateDatasetItemsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dataset_items/{dataset_item_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.dataset_item_id", .Str(req.dataset_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dataset_item_id", distilled.to_value(req.dataset_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_items_partial_match(f) }, { res, mode => distilled.json_body<DatasetItemRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3621,6 +3717,7 @@ pub fn update_datasets_partial(req: UpdateDatasetsPartialRequest) -> DatasetRead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateDatasetsPartial", method: "AiObservability/UpdateDatasetsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/datasets/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_datasets_partial_match(f) }, { res, mode => distilled.json_body<DatasetRead>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -24,6 +24,7 @@ pub fn add_group(req: AddGroupRequest) -> AddGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AddGroup", method: "GroupLifecyclePolicies/AddGroup", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupLifecyclePolicies/{groupLifecyclePolicyId}/addGroup")), ("microsoft_graph.group_lifecycle_policy_id", .Str(req.group_lifecycle_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupLifecyclePolicyId", distilled.to_value(req.group_lifecycle_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AddGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_group_lifecycle_policy(req: CreateGroupLifecyclePolicyRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateGroupLifecyclePolicy", method: "GroupLifecyclePolicies/CreateGroupLifecyclePolicy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupLifecyclePolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateGroupLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn delete_group_lifecycle_policy(req: DeleteGroupLifecyclePolicyRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteGroupLifecyclePolicy", method: "GroupLifecyclePolicies/DeleteGroupLifecyclePolicy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupLifecyclePolicies/{groupLifecyclePolicyId}")), ("microsoft_graph.group_lifecycle_policy_id", .Str(req.group_lifecycle_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupLifecyclePolicyId", distilled.to_value(req.group_lifecycle_policy_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "GroupLifecyclePolicies/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupLifecyclePolicies/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn get_group_lifecycle_policy(req: GetGroupLifecyclePolicyRequest) -> GetGro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetGroupLifecyclePolicy", method: "GroupLifecyclePolicies/GetGroupLifecyclePolicy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupLifecyclePolicies/{groupLifecyclePolicyId}")), ("microsoft_graph.group_lifecycle_policy_id", .Str(req.group_lifecycle_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupLifecyclePolicyId", distilled.to_value(req.group_lifecycle_policy_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetGroupLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn list_group_lifecycle_policy(req: ListGroupLifecyclePolicyRequest) -> List
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListGroupLifecyclePolicy", method: "GroupLifecyclePolicies/ListGroupLifecyclePolicy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupLifecyclePolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListGroupLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -215,6 +221,7 @@ pub fn remove_group(req: RemoveGroupRequest) -> RemoveGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RemoveGroup", method: "GroupLifecyclePolicies/RemoveGroup", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupLifecyclePolicies/{groupLifecyclePolicyId}/removeGroup")), ("microsoft_graph.group_lifecycle_policy_id", .Str(req.group_lifecycle_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupLifecyclePolicyId", distilled.to_value(req.group_lifecycle_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<RemoveGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -241,6 +248,7 @@ pub fn update_group_lifecycle_policy(req: UpdateGroupLifecyclePolicyRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateGroupLifecyclePolicy", method: "GroupLifecyclePolicies/UpdateGroupLifecyclePolicy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupLifecyclePolicies/{groupLifecyclePolicyId}")), ("microsoft_graph.group_lifecycle_policy_id", .Str(req.group_lifecycle_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupLifecyclePolicyId", distilled.to_value(req.group_lifecycle_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateGroupLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

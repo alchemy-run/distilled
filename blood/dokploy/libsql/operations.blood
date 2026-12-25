@@ -27,6 +27,7 @@ pub fn change_libsql_status(req: ChangeLibsqlStatusRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangeLibsqlStatus", method: "Libsql/ChangeLibsqlStatus", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.changeStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_libsql_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn create_libsql(req: CreateLibsqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateLibsql", method: "Libsql/CreateLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn delete_libsql(req: DeleteLibsqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteLibsql", method: "Libsql/DeleteLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn deploy_libsql(req: DeployLibsqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployLibsql", method: "Libsql/DeployLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.deploy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +153,7 @@ pub fn get_libsql(req: GetLibsqlRequest) -> std.json.Value
     distilled.push_query(mut target, "libsqlId", req.libsql_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetLibsql", method: "Libsql/GetLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libsqlId", distilled.to_value(req.libsql_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +185,7 @@ pub fn move_libsql(req: MoveLibsqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.MoveLibsql", method: "Libsql/MoveLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.move"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +220,7 @@ pub fn read_libsql_logs(req: ReadLibsqlLogsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadLibsqlLogs", method: "Libsql/ReadLibsqlLogs", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.readLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("libsqlId", distilled.to_value(req.libsql_id)), ("tail", distilled.told(req.tail)), ("since", distilled.told(req.since)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_libsql_logs_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +251,7 @@ pub fn rebuild_libsql(req: RebuildLibsqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RebuildLibsql", method: "Libsql/RebuildLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.rebuild"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebuild_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +282,7 @@ pub fn reload_libsql(req: ReloadLibsqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ReloadLibsql", method: "Libsql/ReloadLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.reload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +313,7 @@ pub fn save_libsql_environment(req: SaveLibsqlEnvironmentRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveLibsqlEnvironment", method: "Libsql/SaveLibsqlEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.saveEnvironment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_libsql_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +346,7 @@ pub fn save_libsql_external_ports(req: SaveLibsqlExternalPortsRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveLibsqlExternalPorts", method: "Libsql/SaveLibsqlExternalPorts", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.saveExternalPorts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_libsql_external_ports_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +376,7 @@ pub fn start_libsql(req: StartLibsqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StartLibsql", method: "Libsql/StartLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -394,6 +406,7 @@ pub fn stop_libsql(req: StopLibsqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StopLibsql", method: "Libsql/StopLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -457,6 +470,7 @@ pub fn update_libsql(req: UpdateLibsqlRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateLibsql", method: "Libsql/UpdateLibsql", system: "dokploy-api", attributes: [("url.template", .Str("/libsql.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_libsql_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

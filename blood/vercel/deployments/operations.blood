@@ -34,6 +34,7 @@ pub fn cancel_deployment(req: CancelDeploymentRequest) -> CancelDeploymentRespon
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Vercel.CancelDeployment", method: "Deployments/CancelDeployment", system: "vercel-api", attributes: [("url.template", .Str("/v12/deployments/{id}/cancel")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_deployment_match(f) }, { res, mode => distilled.json_body<CancelDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> CreateDeploymentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateDeployment", method: "Deployments/CreateDeployment", system: "vercel-api", attributes: [("url.template", .Str("/v13/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("forceNew", distilled.told(req.force_new)), ("skipAutoDetectionConfirmation", distilled.told(req.skip_auto_detection_confirmation)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["gitAccessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<CreateDeploymentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +141,7 @@ pub fn delete_deployment(req: DeleteDeploymentRequest) -> DeleteDeploymentRespon
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteDeployment", method: "Deployments/DeleteDeployment", system: "vercel-api", attributes: [("url.template", .Str("/v13/deployments/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("url", distilled.told(req.url)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_match(f) }, { res, mode => distilled.json_body<DeleteDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> GetDeploymentResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDeployment", method: "Deployments/GetDeployment", system: "vercel-api", attributes: [("url.template", .Str("/v13/deployments/{idOrUrl}")), ("vercel.id_or_url", .Str(req.id_or_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrUrl", distilled.to_value(req.id_or_url)), ("withGitRepoInfo", distilled.told(req.with_git_repo_info)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +244,7 @@ pub fn get_deployment_events(req: GetDeploymentEventsRequest) -> Vec<GetDeployme
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDeploymentEvents", method: "Deployments/GetDeploymentEvents", system: "vercel-api", attributes: [("url.template", .Str("/v3/deployments/{idOrUrl}/events")), ("vercel.id_or_url", .Str(req.id_or_url.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrUrl", distilled.to_value(req.id_or_url)), ("direction", distilled.told(req.direction)), ("follow", distilled.told(req.follow)), ("limit", distilled.told(req.limit)), ("name", distilled.told(req.name)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("statusCode", distilled.told(req.status_code)), ("delimiter", distilled.told(req.delimiter)), ("builds", distilled.told(req.builds)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_events_match(f) }, { res, mode => distilled.json_body<Vec<GetDeploymentEventsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +285,7 @@ pub fn get_deployment_file_contents(req: GetDeploymentFileContentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDeploymentFileContents", method: "Deployments/GetDeploymentFileContents", system: "vercel-api", attributes: [("url.template", .Str("/v8/deployments/{id}/files/{fileId}")), ("vercel.id", .Str(req.id.clone())), ("vercel.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("fileId", distilled.to_value(req.file_id)), ("path", distilled.told(req.path)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_file_contents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +370,7 @@ pub fn get_deployments(req: GetDeploymentsRequest) -> GetDeploymentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDeployments", method: "Deployments/GetDeployments", system: "vercel-api", attributes: [("url.template", .Str("/v7/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app", distilled.told(req.app)), ("from", distilled.told(req.r#from)), ("limit", distilled.told(req.limit)), ("projectId", distilled.told(req.project_id)), ("projectIds", distilled.told(req.project_ids)), ("ids", distilled.told(req.ids)), ("target", distilled.told(req.target)), ("to", distilled.told(req.to)), ("users", distilled.told(req.users)), ("creators", distilled.told(req.creators)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("state", distilled.told(req.state)), ("rollbackCandidate", distilled.told(req.rollback_candidate)), ("branch", distilled.told(req.branch)), ("sha", distilled.told(req.sha)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployments_match(f) }, { res, mode => distilled.json_body<GetDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +408,7 @@ pub fn list_deployment_files(req: ListDeploymentFilesRequest) -> Vec<FileTree>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListDeploymentFiles", method: "Deployments/ListDeploymentFiles", system: "vercel-api", attributes: [("url.template", .Str("/v6/deployments/{id}/files")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployment_files_match(f) }, { res, mode => distilled.json_body<Vec<FileTree>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +452,7 @@ pub fn update_integration_deployment_action(req: UpdateIntegrationDeploymentActi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateIntegrationDeploymentAction", method: "Deployments/UpdateIntegrationDeploymentAction", system: "vercel-api", attributes: [("url.template", .Str("/v1/deployments/{deploymentId}/integrations/{integrationConfigurationId}/resources/{resourceId}/actions/{action}")), ("vercel.deployment_id", .Str(req.deployment_id.clone())), ("vercel.integration_configuration_id", .Str(req.integration_configuration_id.clone())), ("vercel.resource_id", .Str(req.resource_id.clone())), ("vercel.action", .Str(req.action.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id)), ("integrationConfigurationId", distilled.to_value(req.integration_configuration_id)), ("resourceId", distilled.to_value(req.resource_id)), ("action", distilled.to_value(req.action))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_deployment_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +502,7 @@ pub fn upload_file(req: UploadFileRequest) -> UploadFileResponseBody
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Vercel.UploadFile", method: "Deployments/UploadFile", system: "vercel-api", attributes: [("url.template", .Str("/v2/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug)), ("Content-Length", distilled.told(req.content_length)), ("x-vercel-digest", distilled.told(req.x_vercel_digest)), ("x-now-digest", distilled.told(req.x_now_digest)), ("x-now-size", distilled.told(req.x_now_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_file_match(f) }, { res, mode => distilled.json_body<UploadFileResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

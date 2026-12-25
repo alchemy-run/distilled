@@ -26,6 +26,7 @@ pub fn get_snapshot(req: GetSnapshotRequest) -> Snapshot
     distilled.push_label(mut target, "snapshotId", req.snapshot_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetSnapshot", method: "Snapshots/GetSnapshot", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/snapshots/{snapshotId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_match(f) }, { res, mode => distilled.json_body<Snapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -54,6 +55,7 @@ pub fn get_snapshot_configuration(req: GetSnapshotConfigurationRequest) -> Snaps
     target.push("/snapshotConfiguration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetSnapshotConfiguration", method: "Snapshots/GetSnapshotConfiguration", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/snapshotConfiguration")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_configuration_match(f) }, { res, mode => distilled.json_body<SnapshotConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> ListSnapshotsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListSnapshots", method: "Snapshots/ListSnapshots", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/snapshots")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_snapshots_match(f) }, { res, mode => distilled.json_body<ListSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn update_snapshot_configuration(req: UpdateSnapshotConfigurationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateSnapshotConfiguration", method: "Snapshots/UpdateSnapshotConfiguration", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/snapshotConfiguration")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_snapshot_configuration_match(f) }, { res, mode => distilled.json_body<SnapshotConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

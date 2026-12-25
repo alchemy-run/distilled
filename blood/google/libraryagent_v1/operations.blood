@@ -30,6 +30,7 @@ pub fn borrow_shelves_books(req: BorrowShelvesBooksRequest) -> GoogleExampleLibr
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Libraryagent.BorrowShelvesBooks", method: "libraryagent/BorrowShelvesBooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("libraryagent")), ("url.template", .Str("v1/{+name}:borrow")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => borrow_shelves_books_match(f) }, { res, mode => distilled.json_body<GoogleExampleLibraryagentV1Book>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn get_shelves(req: GetShelvesRequest) -> GoogleExampleLibraryagentV1Shelf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Libraryagent.GetShelves", method: "libraryagent/GetShelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("libraryagent")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_shelves_match(f) }, { res, mode => distilled.json_body<GoogleExampleLibraryagentV1Shelf>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn get_shelves_books(req: GetShelvesBooksRequest) -> GoogleExampleLibraryage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Libraryagent.GetShelvesBooks", method: "libraryagent/GetShelvesBooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("libraryagent")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_shelves_books_match(f) }, { res, mode => distilled.json_body<GoogleExampleLibraryagentV1Book>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +125,7 @@ pub fn list_shelves(req: ListShelvesRequest) -> GoogleExampleLibraryagentV1ListS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Libraryagent.ListShelves", method: "libraryagent/ListShelves", system: "gcp-api", attributes: [("gcp.client.service", .Str("libraryagent")), ("url.template", .Str("v1/shelves"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shelves_match(f) }, { res, mode => distilled.json_body<GoogleExampleLibraryagentV1ListShelvesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn list_shelves_books(req: ListShelvesBooksRequest) -> GoogleExampleLibrarya
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Libraryagent.ListShelvesBooks", method: "libraryagent/ListShelvesBooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("libraryagent")), ("url.template", .Str("v1/{+parent}/books")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_shelves_books_match(f) }, { res, mode => distilled.json_body<GoogleExampleLibraryagentV1ListBooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +227,7 @@ pub fn return_shelves_books(req: ReturnShelvesBooksRequest) -> GoogleExampleLibr
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Libraryagent.ReturnShelvesBooks", method: "libraryagent/ReturnShelvesBooks", system: "gcp-api", attributes: [("gcp.client.service", .Str("libraryagent")), ("url.template", .Str("v1/{+name}:return")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => return_shelves_books_match(f) }, { res, mode => distilled.json_body<GoogleExampleLibraryagentV1Book>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -21,6 +21,7 @@ pub fn approve_member_token(req: ApproveMemberTokenRequest) -> ()
     target.push("/approve")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.ApproveMemberToken", method: "Orgs/ApproveMemberToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/tokens/{tokenId}/approve")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn approve_o_auth_app(req: ApproveOAuthAppRequest) -> ()
     target.push("/approve")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.ApproveOAuthApp", method: "Orgs/ApproveOAuthApp", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/oauth-apps/{appId}/approve")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn change_account_type(req: ChangeAccountTypeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ChangeAccountType", method: "Orgs/ChangeAccountType", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/members/{username}/account-type")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn change_member_role(req: ChangeMemberRoleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ChangeMemberRole", method: "Orgs/ChangeMemberRole", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/members/{username}/role")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -115,6 +119,7 @@ pub fn credits_purchase_link(req: CreditsPurchaseLinkRequest) -> CreditsPurchase
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreditsPurchaseLink", method: "Orgs/CreditsPurchaseLink", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/billing/prepaid-credits/purchase-link")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreditsPurchaseLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -135,6 +140,7 @@ pub fn deny_member_token(req: DenyMemberTokenRequest) -> ()
     target.push("/deny")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.DenyMemberToken", method: "Orgs/DenyMemberToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/tokens/{tokenId}/deny")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -154,6 +160,7 @@ pub fn deny_o_auth_app(req: DenyOAuthAppRequest) -> ()
     target.push("/deny")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.DenyOAuthApp", method: "Orgs/DenyOAuthApp", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/oauth-apps/{appId}/deny")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -174,6 +181,7 @@ pub fn export_audit_log(req: ExportAuditLogRequest) -> Vec<ExportAuditLogRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ExportAuditLog", method: "Orgs/ExportAuditLog", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/audit-log/export")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ExportAuditLogResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -192,6 +200,7 @@ pub fn export_blog_analytics(req: ExportBlogAnalyticsRequest) -> str
     target.push("/settings/publisher/blog-analytics/export")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "HuggingFace.ExportBlogAnalytics", method: "Orgs/ExportBlogAnalytics", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/publisher/blog-analytics/export")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -212,6 +221,7 @@ pub fn export_repo_analytics(req: ExportRepoAnalyticsRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "HuggingFace.ExportRepoAnalytics", method: "Orgs/ExportRepoAnalytics", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/publisher/analytics/export")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("publicOnly", distilled.told(req.public_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -233,6 +243,7 @@ pub fn get_avatar(req: GetAvatarRequest) -> GetAvatarResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetAvatar", method: "Orgs/GetAvatar", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/avatar")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("redirect", distilled.told(req.redirect))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetAvatarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -249,6 +260,7 @@ pub fn get_network_security_settings(req: GetNetworkSecuritySettingsRequest) -> 
     target.push("/settings/network-security")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetNetworkSecuritySettings", method: "Orgs/GetNetworkSecuritySettings", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/network-security")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetNetworkSecuritySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -281,6 +293,7 @@ pub fn get_organization_members(req: GetOrganizationMembersRequest) -> Vec<GetOr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetOrganizationMembers", method: "Orgs/GetOrganizationMembers", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/members")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("search", distilled.told(req.search)), ("email", distilled.told(req.email)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("includeExternal", distilled.told(req.include_external))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<GetOrganizationMembersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -298,6 +311,7 @@ pub fn get_org_credits(req: GetOrgCreditsRequest) -> GetOrgCreditsResponse
     target.push("/billing/credits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetOrgCredits", method: "Orgs/GetOrgCredits", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/billing/credits")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetOrgCreditsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -316,6 +330,7 @@ pub fn get_org_usage_v2(req: GetOrgUsageV2Request) -> ()
     distilled.push_query(mut target, "endDate", "${req.end_date}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetOrgUsageV2", method: "Orgs/GetOrgUsageV2", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/billing/usage-v2")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -340,6 +355,7 @@ pub fn get_resource_group_usage(req: GetResourceGroupUsageRequest) -> GetResourc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetResourceGroupUsage", method: "Orgs/GetResourceGroupUsage", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/billing/usage-by-resource-group")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetResourceGroupUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -363,6 +379,7 @@ pub fn get_session_inference_usage(req: GetSessionInferenceUsageRequest) -> GetS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetSessionInferenceUsage", method: "Orgs/GetSessionInferenceUsage", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/billing/usage-by-inference-session")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetSessionInferenceUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -379,6 +396,7 @@ pub fn get_social_handles(req: GetSocialHandlesRequest) -> GetSocialHandlesRespo
     target.push("/socials")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetSocialHandles", method: "Orgs/GetSocialHandles", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/socials")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetSocialHandlesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -407,6 +425,7 @@ pub fn inference_usage(req: InferenceUsageRequest) -> Vec<InferenceUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.InferenceUsage", method: "Orgs/InferenceUsage", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/billing/usage/inference")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<InferenceUsageResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -433,6 +452,7 @@ pub fn list_member_access_tokens(req: ListMemberAccessTokensRequest) -> Vec<List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListMemberAccessTokens", method: "Orgs/ListMemberAccessTokens", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/tokens")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListMemberAccessTokensResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -464,6 +484,7 @@ pub fn list_organization_repositories(req: ListOrganizationRepositoriesRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListOrganizationRepositories", method: "Orgs/ListOrganizationRepositories", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/repositories")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("search", distilled.told(req.search)), ("type", distilled.told(req.r#type)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListOrganizationRepositoriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -486,6 +507,7 @@ pub fn o_auth_app_approvals(req: OAuthAppApprovalsRequest) -> Vec<OAuthAppApprov
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.OAuthAppApprovals", method: "Orgs/OAuthAppApprovals", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/oauth-apps")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<OAuthAppApprovalsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -512,6 +534,7 @@ pub fn o_auth_app_policy(req: OAuthAppPolicyRequest) -> OAuthAppPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.OAuthAppPolicy", method: "Orgs/OAuthAppPolicy", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/oauth-apps")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<OAuthAppPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -532,6 +555,7 @@ pub fn revoke_member_token(req: RevokeMemberTokenRequest) -> ()
     target.push("/revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "HuggingFace.RevokeMemberToken", method: "Orgs/RevokeMemberToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/tokens/{tokenId}/revoke")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -554,6 +578,7 @@ pub fn rotate_sso_credentials(req: RotateSsoCredentialsRequest) -> std.json.Valu
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.RotateSsoCredentials", method: "Orgs/RotateSsoCredentials", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/sso/credentials")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -570,6 +595,7 @@ pub fn stream_usage(req: StreamUsageRequest) -> ()
     target.push("/billing/usage/live")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.StreamUsage", method: "Orgs/StreamUsage", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/billing/usage/live")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -598,6 +624,7 @@ pub fn update_network_security(req: UpdateNetworkSecurityRequest) -> UpdateNetwo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateNetworkSecurity", method: "Orgs/UpdateNetworkSecurity", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/network-security")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworkSecurityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -630,6 +657,7 @@ pub fn update_token_policy(req: UpdateTokenPolicyRequest) -> UpdateTokenPolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateTokenPolicy", method: "Orgs/UpdateTokenPolicy", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/settings/tokens")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateTokenPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

@@ -54,6 +54,7 @@ pub fn upload_media(req: UploadMediaRequest) -> CreativeAssetMetadata
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://dfareporting.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Dfareporting.UploadMedia", method: "dfareporting/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("dfareporting")), ("url.template", .Str("userprofiles/{+profileId}/creativeAssets/{+advertiserId}/creativeAssets")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.profile_id", .Str(req.profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("profileId", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<CreativeAssetMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

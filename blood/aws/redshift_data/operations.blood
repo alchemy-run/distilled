@@ -81,6 +81,7 @@ pub fn batch_execute_statement(req: BatchExecuteStatementInput) -> BatchExecuteS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.BatchExecuteStatement", method: "RedshiftData/BatchExecuteStatement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_execute_statement_match(f) }, { res, mode => distilled.json_body<BatchExecuteStatementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +125,7 @@ pub fn cancel_statement(req: CancelStatementRequest) -> CancelStatementResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.CancelStatement", method: "RedshiftData/CancelStatement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_statement_match(f) }, { res, mode => distilled.json_body<CancelStatementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +170,7 @@ pub fn describe_statement(req: DescribeStatementRequest) -> DescribeStatementRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.DescribeStatement", method: "RedshiftData/DescribeStatement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_statement_match(f) }, { res, mode => distilled.json_body<DescribeStatementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +248,7 @@ pub fn describe_table(req: DescribeTableRequest) -> DescribeTableResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.DescribeTable", method: "RedshiftData/DescribeTable", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_table_match(f) }, { res, mode => distilled.json_body<DescribeTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +368,7 @@ pub fn execute_statement(req: ExecuteStatementInput) -> ExecuteStatementOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.ExecuteStatement", method: "RedshiftData/ExecuteStatement", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_statement_match(f) }, { res, mode => distilled.json_body<ExecuteStatementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +416,7 @@ pub fn get_statement_result(req: GetStatementResultRequest) -> GetStatementResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.GetStatementResult", method: "RedshiftData/GetStatementResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_statement_result_match(f) }, { res, mode => distilled.json_body<GetStatementResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +496,7 @@ pub fn get_statement_result_v2(req: GetStatementResultV2Request) -> GetStatement
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.GetStatementResultV2", method: "RedshiftData/GetStatementResultV2", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_statement_result_v2_match(f) }, { res, mode => distilled.json_body<GetStatementResultV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +605,7 @@ pub fn list_databases(req: ListDatabasesRequest) -> ListDatabasesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.ListDatabases", method: "RedshiftData/ListDatabases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_databases_match(f) }, { res, mode => distilled.json_body<ListDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +717,7 @@ pub fn list_schemas(req: ListSchemasRequest) -> ListSchemasResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.ListSchemas", method: "RedshiftData/ListSchemas", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schemas_match(f) }, { res, mode => distilled.json_body<ListSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +806,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.ListSessions", method: "RedshiftData/ListSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +892,7 @@ pub fn list_statements(req: ListStatementsRequest) -> ListStatementsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.ListStatements", method: "RedshiftData/ListStatements", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_statements_match(f) }, { res, mode => distilled.json_body<ListStatementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -993,6 +1004,7 @@ pub fn list_tables(req: ListTablesRequest) -> ListTablesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RedshiftData.ListTables", method: "RedshiftData/ListTables", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tables_match(f) }, { res, mode => distilled.json_body<ListTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

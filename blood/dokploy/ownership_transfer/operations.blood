@@ -20,6 +20,7 @@ pub fn accept_ownership_transfer(req: AcceptOwnershipTransferRequest) -> std.jso
     let target: str = "/ownershipTransfer.accept"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.AcceptOwnershipTransfer", method: "OwnershipTransfer/AcceptOwnershipTransfer", system: "dokploy-api", attributes: [("url.template", .Str("/ownershipTransfer.accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_ownership_transfer_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -43,6 +44,7 @@ pub fn cancel_ownership_transfer(req: CancelOwnershipTransferRequest) -> std.jso
     let target: str = "/ownershipTransfer.cancel"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.CancelOwnershipTransfer", method: "OwnershipTransfer/CancelOwnershipTransfer", system: "dokploy-api", attributes: [("url.template", .Str("/ownershipTransfer.cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_ownership_transfer_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +75,7 @@ pub fn create_ownership_transfer(req: CreateOwnershipTransferRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateOwnershipTransfer", method: "OwnershipTransfer/CreateOwnershipTransfer", system: "dokploy-api", attributes: [("url.template", .Str("/ownershipTransfer.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_ownership_transfer_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +99,7 @@ pub fn decline_ownership_transfer(req: DeclineOwnershipTransferRequest) -> std.j
     let target: str = "/ownershipTransfer.decline"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dokploy.DeclineOwnershipTransfer", method: "OwnershipTransfer/DeclineOwnershipTransfer", system: "dokploy-api", attributes: [("url.template", .Str("/ownershipTransfer.decline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => decline_ownership_transfer_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +124,7 @@ pub fn get_ownership_transfer_incoming(req: GetOwnershipTransferIncomingRequest)
     let target: str = "/ownershipTransfer.incoming"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetOwnershipTransferIncoming", method: "OwnershipTransfer/GetOwnershipTransferIncoming", system: "dokploy-api", attributes: [("url.template", .Str("/ownershipTransfer.incoming"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ownership_transfer_incoming_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +150,7 @@ pub fn get_ownership_transfer_recipients(req: GetOwnershipTransferRecipientsRequ
     let target: str = "/ownershipTransfer.recipients"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetOwnershipTransferRecipients", method: "OwnershipTransfer/GetOwnershipTransferRecipients", system: "dokploy-api", attributes: [("url.template", .Str("/ownershipTransfer.recipients"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ownership_transfer_recipients_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +176,7 @@ pub fn get_ownership_transfer_status(req: GetOwnershipTransferStatusRequest) -> 
     let target: str = "/ownershipTransfer.status"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetOwnershipTransferStatus", method: "OwnershipTransfer/GetOwnershipTransferStatus", system: "dokploy-api", attributes: [("url.template", .Str("/ownershipTransfer.status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ownership_transfer_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

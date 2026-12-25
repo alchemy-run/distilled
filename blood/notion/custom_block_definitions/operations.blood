@@ -16,6 +16,7 @@ pub fn get_custom_block_definition(req: GetCustomBlockDefinitionRequest) -> Cust
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetCustomBlockDefinition", method: "CustomBlockDefinitions/GetCustomBlockDefinition", system: "notion-api", attributes: [("url.template", .Str("/v1/custom_block_definitions/{id}")), ("notion.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<CustomBlockDefinitionObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn update_custom_block_definition(req: UpdateCustomBlockDefinitionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdateCustomBlockDefinition", method: "CustomBlockDefinitions/UpdateCustomBlockDefinition", system: "notion-api", attributes: [("url.template", .Str("/v1/custom_block_definitions/{id}")), ("notion.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UpdateCustomBlockDefinitionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

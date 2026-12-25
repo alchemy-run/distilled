@@ -36,6 +36,7 @@ pub fn create_queries(req: CreateQueriesRequest) -> Query
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doubleclickbidmanager.CreateQueries", method: "doubleclickbidmanager/CreateQueries", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclickbidmanager")), ("url.template", .Str("queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_queries_match(f) }, { res, mode => distilled.json_body<Query>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn delete_queries(req: DeleteQueriesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Doubleclickbidmanager.DeleteQueries", method: "doubleclickbidmanager/DeleteQueries", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclickbidmanager")), ("url.template", .Str("queries/{queryId}")), ("gcp.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queries_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn get_queries(req: GetQueriesRequest) -> Query
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doubleclickbidmanager.GetQueries", method: "doubleclickbidmanager/GetQueries", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclickbidmanager")), ("url.template", .Str("queries/{queryId}")), ("gcp.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queries_match(f) }, { res, mode => distilled.json_body<Query>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +137,7 @@ pub fn get_queries_reports(req: GetQueriesReportsRequest) -> Report
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doubleclickbidmanager.GetQueriesReports", method: "doubleclickbidmanager/GetQueriesReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclickbidmanager")), ("url.template", .Str("queries/{queryId}/reports/{reportId}")), ("gcp.report_id", .Str(req.report_id.clone())), ("gcp.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("reportId", distilled.to_value(req.report_id)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queries_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn list_queries(req: ListQueriesRequest) -> ListQueriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doubleclickbidmanager.ListQueries", method: "doubleclickbidmanager/ListQueries", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclickbidmanager")), ("url.template", .Str("queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queries_match(f) }, { res, mode => distilled.json_body<ListQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +233,7 @@ pub fn list_queries_reports(req: ListQueriesReportsRequest) -> ListReportsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doubleclickbidmanager.ListQueriesReports", method: "doubleclickbidmanager/ListQueriesReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclickbidmanager")), ("url.template", .Str("queries/{queryId}/reports")), ("gcp.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("queryId", distilled.to_value(req.query_id)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queries_reports_match(f) }, { res, mode => distilled.json_body<ListReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +292,7 @@ pub fn run_queries(req: RunQueriesRequest) -> Report
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doubleclickbidmanager.RunQueries", method: "doubleclickbidmanager/RunQueries", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclickbidmanager")), ("url.template", .Str("queries/{queryId}:run")), ("gcp.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("synchronous", distilled.told(req.synchronous)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_queries_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

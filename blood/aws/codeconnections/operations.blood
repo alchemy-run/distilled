@@ -40,6 +40,7 @@ pub fn create_connection(req: CreateConnectionInput) -> CreateConnectionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.CreateConnection", method: "CodeConnections/CreateConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connection_match(f) }, { res, mode => distilled.json_body<CreateConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_host(req: CreateHostInput) -> CreateHostOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.CreateHost", method: "CodeConnections/CreateHost", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_host_match(f) }, { res, mode => distilled.json_body<CreateHostOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn create_repository_link(req: CreateRepositoryLinkInput) -> CreateRepositor
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.CreateRepositoryLink", method: "CodeConnections/CreateRepositoryLink", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_repository_link_match(f) }, { res, mode => distilled.json_body<CreateRepositoryLinkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +184,7 @@ pub fn create_sync_configuration(req: CreateSyncConfigurationInput) -> CreateSyn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.CreateSyncConfiguration", method: "CodeConnections/CreateSyncConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sync_configuration_match(f) }, { res, mode => distilled.json_body<CreateSyncConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +223,7 @@ pub fn delete_connection(req: DeleteConnectionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.DeleteConnection", method: "CodeConnections/DeleteConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn delete_host(req: DeleteHostInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.DeleteHost", method: "CodeConnections/DeleteHost", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_host_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +298,7 @@ pub fn delete_repository_link(req: DeleteRepositoryLinkInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.DeleteRepositoryLink", method: "CodeConnections/DeleteRepositoryLink", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +343,7 @@ pub fn delete_sync_configuration(req: DeleteSyncConfigurationInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.DeleteSyncConfiguration", method: "CodeConnections/DeleteSyncConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sync_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +381,7 @@ pub fn get_connection(req: GetConnectionInput) -> GetConnectionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.GetConnection", method: "CodeConnections/GetConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connection_match(f) }, { res, mode => distilled.json_body<GetConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +416,7 @@ pub fn get_host(req: GetHostInput) -> GetHostOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.GetHost", method: "CodeConnections/GetHost", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_host_match(f) }, { res, mode => distilled.json_body<GetHostOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +455,7 @@ pub fn get_repository_link(req: GetRepositoryLinkInput) -> GetRepositoryLinkOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.GetRepositoryLink", method: "CodeConnections/GetRepositoryLink", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_link_match(f) }, { res, mode => distilled.json_body<GetRepositoryLinkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +499,7 @@ pub fn get_repository_sync_status(req: GetRepositorySyncStatusInput) -> GetRepos
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.GetRepositorySyncStatus", method: "CodeConnections/GetRepositorySyncStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_sync_status_match(f) }, { res, mode => distilled.json_body<GetRepositorySyncStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +541,7 @@ pub fn get_resource_sync_status(req: GetResourceSyncStatusInput) -> GetResourceS
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.GetResourceSyncStatus", method: "CodeConnections/GetResourceSyncStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_sync_status_match(f) }, { res, mode => distilled.json_body<GetResourceSyncStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +582,7 @@ pub fn get_sync_blocker_summary(req: GetSyncBlockerSummaryInput) -> GetSyncBlock
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.GetSyncBlockerSummary", method: "CodeConnections/GetSyncBlockerSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sync_blocker_summary_match(f) }, { res, mode => distilled.json_body<GetSyncBlockerSummaryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +625,7 @@ pub fn get_sync_configuration(req: GetSyncConfigurationInput) -> GetSyncConfigur
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.GetSyncConfiguration", method: "CodeConnections/GetSyncConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sync_configuration_match(f) }, { res, mode => distilled.json_body<GetSyncConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -649,6 +664,7 @@ pub fn list_connections(req: ListConnectionsInput) -> ListConnectionsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.ListConnections", method: "CodeConnections/ListConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connections_match(f) }, { res, mode => distilled.json_body<ListConnectionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +708,7 @@ pub fn list_hosts(req: ListHostsInput) -> ListHostsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.ListHosts", method: "CodeConnections/ListHosts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListHostsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -742,6 +759,7 @@ pub fn list_repository_links(req: ListRepositoryLinksInput) -> ListRepositoryLin
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.ListRepositoryLinks", method: "CodeConnections/ListRepositoryLinks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repository_links_match(f) }, { res, mode => distilled.json_body<ListRepositoryLinksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +817,7 @@ pub fn list_repository_sync_definitions(req: ListRepositorySyncDefinitionsInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.ListRepositorySyncDefinitions", method: "CodeConnections/ListRepositorySyncDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repository_sync_definitions_match(f) }, { res, mode => distilled.json_body<ListRepositorySyncDefinitionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -841,6 +860,7 @@ pub fn list_sync_configurations(req: ListSyncConfigurationsInput) -> ListSyncCon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.ListSyncConfigurations", method: "CodeConnections/ListSyncConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sync_configurations_match(f) }, { res, mode => distilled.json_body<ListSyncConfigurationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +912,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.ListTagsForResource", method: "CodeConnections/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +947,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.TagResource", method: "CodeConnections/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -959,6 +981,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.UntagResource", method: "CodeConnections/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1018,7 @@ pub fn update_host(req: UpdateHostInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.UpdateHost", method: "CodeConnections/UpdateHost", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_host_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1039,6 +1063,7 @@ pub fn update_repository_link(req: UpdateRepositoryLinkInput) -> UpdateRepositor
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.UpdateRepositoryLink", method: "CodeConnections/UpdateRepositoryLink", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_repository_link_match(f) }, { res, mode => distilled.json_body<UpdateRepositoryLinkOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1111,7 @@ pub fn update_sync_blocker(req: UpdateSyncBlockerInput) -> UpdateSyncBlockerOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.UpdateSyncBlocker", method: "CodeConnections/UpdateSyncBlocker", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sync_blocker_match(f) }, { res, mode => distilled.json_body<UpdateSyncBlockerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1164,7 @@ pub fn update_sync_configuration(req: UpdateSyncConfigurationInput) -> UpdateSyn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeConnections.UpdateSyncConfiguration", method: "CodeConnections/UpdateSyncConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sync_configuration_match(f) }, { res, mode => distilled.json_body<UpdateSyncConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

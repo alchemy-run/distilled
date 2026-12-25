@@ -28,6 +28,7 @@ pub fn create_cli_token(req: CreateCliTokenRequest) -> CreateCliTokenResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.CreateCliToken", method: "MWAA/CreateCliToken", system: "aws-api", attributes: [("url.template", .Str("/clitoken/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], ["CliToken"], []) }
     match move distilled.execute(op, to, call, { f => create_cli_token_match(f) }, { res, mode => distilled.json_body<CreateCliTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn create_environment(req: CreateEnvironmentInput) -> CreateEnvironmentOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.CreateEnvironment", method: "MWAA/CreateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], ["AirflowConfigurationOptions"], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn create_web_login_token(req: CreateWebLoginTokenRequest) -> CreateWebLogin
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.CreateWebLoginToken", method: "MWAA/CreateWebLoginToken", system: "aws-api", attributes: [("url.template", .Str("/webtoken/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], ["WebToken"], []) }
     match move distilled.execute(op, to, call, { f => create_web_login_token_match(f) }, { res, mode => distilled.json_body<CreateWebLoginTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn delete_environment(req: DeleteEnvironmentInput) -> ()
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.DeleteEnvironment", method: "MWAA/DeleteEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn get_environment(req: GetEnvironmentInput) -> GetEnvironmentOutput
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.GetEnvironment", method: "MWAA/GetEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], ["AirflowConfigurationOptions"], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<GetEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +252,7 @@ pub fn invoke_rest_api(req: InvokeRestApiRequest) -> InvokeRestApiResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.InvokeRestApi", method: "MWAA/InvokeRestApi", system: "aws-api", attributes: [("url.template", .Str("/restapi/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], ["Body"], ["RestApiResponse"], []) }
     match move distilled.execute(op, to, call, { f => invoke_rest_api_match(f) }, { res, mode => distilled.json_body<InvokeRestApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +292,7 @@ pub fn list_environments(req: ListEnvironmentsInput) -> ListEnvironmentsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.ListEnvironments", method: "MWAA/ListEnvironments", system: "aws-api", attributes: [("url.template", .Str("/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +360,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.ListTagsForResource", method: "MWAA/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +398,7 @@ pub fn publish_metrics(req: PublishMetricsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.PublishMetrics", method: "MWAA/PublishMetrics", system: "aws-api", attributes: [("url.template", .Str("/metrics/environments/{EnvironmentName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EnvironmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_metrics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +438,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.TagResource", method: "MWAA/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +474,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.UntagResource", method: "MWAA/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +539,7 @@ pub fn update_environment(req: UpdateEnvironmentInput) -> UpdateEnvironmentOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MWAA.UpdateEnvironment", method: "MWAA/UpdateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], ["AirflowConfigurationOptions"], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

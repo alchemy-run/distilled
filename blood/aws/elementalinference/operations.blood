@@ -55,6 +55,7 @@ pub fn associate_feed(req: AssociateFeedRequest) -> AssociateFeedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.AssociateFeed", method: "ElementalInference/AssociateFeed", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_feed_match(f) }, { res, mode => distilled.json_body<AssociateFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +108,7 @@ pub fn create_dictionary(req: CreateDictionaryRequest) -> CreateDictionaryRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.CreateDictionary", method: "ElementalInference/CreateDictionary", system: "aws-api", attributes: [("url.template", .Str("/v1/dictionary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dictionary_match(f) }, { res, mode => distilled.json_body<CreateDictionaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +161,7 @@ pub fn create_feed(req: CreateFeedRequest) -> CreateFeedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.CreateFeed", method: "ElementalInference/CreateFeed", system: "aws-api", attributes: [("url.template", .Str("/v1/feed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_feed_match(f) }, { res, mode => distilled.json_body<CreateFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +218,7 @@ pub fn create_function(req: CreateFunctionRequest) -> CreateFunctionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.CreateFunction", method: "ElementalInference/CreateFunction", system: "aws-api", attributes: [("url.template", .Str("/v1/function"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "requestExpression", "responseExpression"], ["description", "requestExpression", "responseExpression"], []) }
     match move distilled.execute(op, to, call, { f => create_function_match(f) }, { res, mode => distilled.json_body<CreateFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +282,7 @@ pub fn create_question_set(req: CreateQuestionSetRequest) -> CreateQuestionSetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.CreateQuestionSet", method: "ElementalInference/CreateQuestionSet", system: "aws-api", attributes: [("url.template", .Str("/v1/question-set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_question_set_match(f) }, { res, mode => distilled.json_body<CreateQuestionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +342,7 @@ pub fn create_question_set_version(req: CreateQuestionSetVersionRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.CreateQuestionSetVersion", method: "ElementalInference/CreateQuestionSetVersion", system: "aws-api", attributes: [("url.template", .Str("/v1/question-set/{id}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_question_set_version_match(f) }, { res, mode => distilled.json_body<CreateQuestionSetVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +397,7 @@ pub fn create_schedule_action(req: CreateScheduleActionRequest) -> CreateSchedul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.CreateScheduleAction", method: "ElementalInference/CreateScheduleAction", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}/schedule-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schedule_action_match(f) }, { res, mode => distilled.json_body<CreateScheduleActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +441,7 @@ pub fn delete_dictionary(req: DeleteDictionaryRequest) -> DeleteDictionaryRespon
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.DeleteDictionary", method: "ElementalInference/DeleteDictionary", system: "aws-api", attributes: [("url.template", .Str("/v1/dictionary/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dictionary_match(f) }, { res, mode => distilled.json_body<DeleteDictionaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +485,7 @@ pub fn delete_feed(req: DeleteFeedRequest) -> DeleteFeedResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.DeleteFeed", method: "ElementalInference/DeleteFeed", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_feed_match(f) }, { res, mode => distilled.json_body<DeleteFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +528,7 @@ pub fn delete_feed_policy(req: DeleteFeedPolicyRequest) -> ()
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.DeleteFeedPolicy", method: "ElementalInference/DeleteFeedPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_feed_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +573,7 @@ pub fn delete_function(req: DeleteFunctionRequest) -> DeleteFunctionResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.DeleteFunction", method: "ElementalInference/DeleteFunction", system: "aws-api", attributes: [("url.template", .Str("/v1/function/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_function_match(f) }, { res, mode => distilled.json_body<DeleteFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +617,7 @@ pub fn delete_question_set(req: DeleteQuestionSetRequest) -> DeleteQuestionSetRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.DeleteQuestionSet", method: "ElementalInference/DeleteQuestionSet", system: "aws-api", attributes: [("url.template", .Str("/v1/question-set/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_question_set_match(f) }, { res, mode => distilled.json_body<DeleteQuestionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +665,7 @@ pub fn delete_question_set_version(req: DeleteQuestionSetVersionRequest) -> ()
     distilled.push_label(mut target, "questionSetVersion", req.question_set_version)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.DeleteQuestionSetVersion", method: "ElementalInference/DeleteQuestionSetVersion", system: "aws-api", attributes: [("url.template", .Str("/v1/question-set/{id}/versions/{questionSetVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("questionSetVersion", distilled.to_value(req.question_set_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_question_set_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -698,6 +711,7 @@ pub fn delete_schedule_action(req: DeleteScheduleActionRequest) -> DeleteSchedul
     distilled.push_query(mut target, "actionName", req.action_name)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.DeleteScheduleAction", method: "ElementalInference/DeleteScheduleAction", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}/schedule-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schedule_action_match(f) }, { res, mode => distilled.json_body<DeleteScheduleActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +761,7 @@ pub fn disassociate_feed(req: DisassociateFeedRequest) -> DisassociateFeedRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.DisassociateFeed", method: "ElementalInference/DisassociateFeed", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_feed_match(f) }, { res, mode => distilled.json_body<DisassociateFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +801,7 @@ pub fn export_dictionary_entries(req: ExportDictionaryEntriesRequest) -> ExportD
     target.push("/entries/export")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.ExportDictionaryEntries", method: "ElementalInference/ExportDictionaryEntries", system: "aws-api", attributes: [("url.template", .Str("/v1/dictionary/{id}/entries/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_dictionary_entries_match(f) }, { res, mode => distilled.json_body<ExportDictionaryEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +839,7 @@ pub fn get_dictionary(req: GetDictionaryRequest) -> GetDictionaryResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.GetDictionary", method: "ElementalInference/GetDictionary", system: "aws-api", attributes: [("url.template", .Str("/v1/dictionary/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dictionary_match(f) }, { res, mode => distilled.json_body<GetDictionaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -858,6 +875,7 @@ pub fn get_feed(req: GetFeedRequest) -> GetFeedResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.GetFeed", method: "ElementalInference/GetFeed", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feed_match(f) }, { res, mode => distilled.json_body<GetFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +913,7 @@ pub fn get_feed_policy(req: GetFeedPolicyRequest) -> GetFeedPolicyResponse
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.GetFeedPolicy", method: "ElementalInference/GetFeedPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feed_policy_match(f) }, { res, mode => distilled.json_body<GetFeedPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -938,6 +957,7 @@ pub fn get_fixture(req: GetFixtureRequest) -> GetFixtureResponse
     distilled.push_label(mut target, "fixtureId", req.fixture_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.GetFixture", method: "ElementalInference/GetFixture", system: "aws-api", attributes: [("url.template", .Str("/v1/fixtures/{fixtureId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fixtureId", distilled.to_value(req.fixture_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fixture_match(f) }, { res, mode => distilled.json_body<GetFixtureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +999,7 @@ pub fn get_function(req: GetFunctionRequest) -> GetFunctionResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.GetFunction", method: "ElementalInference/GetFunction", system: "aws-api", attributes: [("url.template", .Str("/v1/function/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["description", "requestExpression", "responseExpression"], []) }
     match move distilled.execute(op, to, call, { f => get_function_match(f) }, { res, mode => distilled.json_body<GetFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1042,7 @@ pub fn get_question_set(req: GetQuestionSetRequest) -> GetQuestionSetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.GetQuestionSet", method: "ElementalInference/GetQuestionSet", system: "aws-api", attributes: [("url.template", .Str("/v1/question-set/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("questionSetVersion", distilled.told(req.question_set_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_question_set_match(f) }, { res, mode => distilled.json_body<GetQuestionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1061,6 +1083,7 @@ pub fn list_dictionaries(req: ListDictionariesRequest) -> ListDictionariesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.ListDictionaries", method: "ElementalInference/ListDictionaries", system: "aws-api", attributes: [("url.template", .Str("/v1/dictionaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dictionaries_match(f) }, { res, mode => distilled.json_body<ListDictionariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1136,6 +1159,7 @@ pub fn list_feeds(req: ListFeedsRequest) -> ListFeedsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.ListFeeds", method: "ElementalInference/ListFeeds", system: "aws-api", attributes: [("url.template", .Str("/v1/feeds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_feeds_match(f) }, { res, mode => distilled.json_body<ListFeedsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1211,6 +1235,7 @@ pub fn list_functions(req: ListFunctionsRequest) -> ListFunctionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.ListFunctions", method: "ElementalInference/ListFunctions", system: "aws-api", attributes: [("url.template", .Str("/v1/functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_functions_match(f) }, { res, mode => distilled.json_body<ListFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1285,6 +1310,7 @@ pub fn list_question_sets(req: ListQuestionSetsRequest) -> ListQuestionSetsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.ListQuestionSets", method: "ElementalInference/ListQuestionSets", system: "aws-api", attributes: [("url.template", .Str("/v1/question-sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_question_sets_match(f) }, { res, mode => distilled.json_body<ListQuestionSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1365,6 +1391,7 @@ pub fn list_question_set_versions(req: ListQuestionSetVersionsRequest) -> ListQu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.ListQuestionSetVersions", method: "ElementalInference/ListQuestionSetVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/question-set/{id}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_question_set_versions_match(f) }, { res, mode => distilled.json_body<ListQuestionSetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1446,6 +1473,7 @@ pub fn list_schedule_actions(req: ListScheduleActionsRequest) -> ListScheduleAct
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.ListScheduleActions", method: "ElementalInference/ListScheduleActions", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}/schedule-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schedule_actions_match(f) }, { res, mode => distilled.json_body<ListScheduleActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1517,6 +1545,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.ListTagsForResource", method: "ElementalInference/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1564,6 +1593,7 @@ pub fn put_feed_policy(req: PutFeedPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.PutFeedPolicy", method: "ElementalInference/PutFeedPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_feed_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1619,6 +1649,7 @@ pub fn search_fixtures(req: SearchFixturesRequest) -> SearchFixturesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.SearchFixtures", method: "ElementalInference/SearchFixtures", system: "aws-api", attributes: [("url.template", .Str("/v1/fixtures"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_fixtures_match(f) }, { res, mode => distilled.json_body<SearchFixturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1702,6 +1733,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.TagResource", method: "ElementalInference/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1743,6 +1775,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.UntagResource", method: "ElementalInference/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1791,6 +1824,7 @@ pub fn update_dictionary(req: UpdateDictionaryRequest) -> UpdateDictionaryRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.UpdateDictionary", method: "ElementalInference/UpdateDictionary", system: "aws-api", attributes: [("url.template", .Str("/v1/dictionary/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dictionary_match(f) }, { res, mode => distilled.json_body<UpdateDictionaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1845,6 +1879,7 @@ pub fn update_feed(req: UpdateFeedRequest) -> UpdateFeedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.UpdateFeed", method: "ElementalInference/UpdateFeed", system: "aws-api", attributes: [("url.template", .Str("/v1/feed/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_feed_match(f) }, { res, mode => distilled.json_body<UpdateFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1903,6 +1938,7 @@ pub fn update_function(req: UpdateFunctionRequest) -> UpdateFunctionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.UpdateFunction", method: "ElementalInference/UpdateFunction", system: "aws-api", attributes: [("url.template", .Str("/v1/function/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["description", "requestExpression", "responseExpression"], ["description", "requestExpression", "responseExpression"], []) }
     match move distilled.execute(op, to, call, { f => update_function_match(f) }, { res, mode => distilled.json_body<UpdateFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1961,6 +1997,7 @@ pub fn update_question_set(req: UpdateQuestionSetRequest) -> UpdateQuestionSetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElementalInference.UpdateQuestionSet", method: "ElementalInference/UpdateQuestionSet", system: "aws-api", attributes: [("url.template", .Str("/v1/question-set/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_question_set_match(f) }, { res, mode => distilled.json_body<UpdateQuestionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -66,6 +66,7 @@ pub fn approve_time_off(req: ApproveTimeOffRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectScheduling.ApproveTimeOff", method: "ConnectScheduling/ApproveTimeOff", system: "aws-api", attributes: [("url.template", .Str("/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs/{TimeOffId}/approve"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InstanceId", distilled.to_value(req.instance_id)), ("UserId", distilled.to_value(req.user_id)), ("TimeOffId", distilled.to_value(req.time_off_id))], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => approve_time_off_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +121,7 @@ pub fn cancel_time_off(req: CancelTimeOffRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectScheduling.CancelTimeOff", method: "ConnectScheduling/CancelTimeOff", system: "aws-api", attributes: [("url.template", .Str("/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs/{TimeOffId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InstanceId", distilled.to_value(req.instance_id)), ("UserId", distilled.to_value(req.user_id)), ("TimeOffId", distilled.to_value(req.time_off_id))], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_time_off_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +213,7 @@ pub fn create_time_off(req: CreateTimeOffRequest) -> CreateTimeOffResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectScheduling.CreateTimeOff", method: "ConnectScheduling/CreateTimeOff", system: "aws-api", attributes: [("url.template", .Str("/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InstanceId", distilled.to_value(req.instance_id)), ("UserId", distilled.to_value(req.user_id))], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_time_off_match(f) }, { res, mode => distilled.json_body<CreateTimeOffResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +257,7 @@ pub fn get_time_off(req: GetTimeOffRequest) -> GetTimeOffResponse
     distilled.push_label(mut target, "TimeOffId", req.time_off_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectScheduling.GetTimeOff", method: "ConnectScheduling/GetTimeOff", system: "aws-api", attributes: [("url.template", .Str("/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs/{TimeOffId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InstanceId", distilled.to_value(req.instance_id)), ("UserId", distilled.to_value(req.user_id)), ("TimeOffId", distilled.to_value(req.time_off_id))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => get_time_off_match(f) }, { res, mode => distilled.json_body<GetTimeOffResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +312,7 @@ pub fn put_time_off_balance(req: PutTimeOffBalanceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectScheduling.PutTimeOffBalance", method: "ConnectScheduling/PutTimeOffBalance", system: "aws-api", attributes: [("url.template", .Str("/scheduling/instances/{InstanceId}/users/{UserId}/timeoff-balances/{ShiftActivityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InstanceId", distilled.to_value(req.instance_id)), ("UserId", distilled.to_value(req.user_id)), ("ShiftActivityId", distilled.to_value(req.shift_activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_time_off_balance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +368,7 @@ pub fn reject_time_off(req: RejectTimeOffRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectScheduling.RejectTimeOff", method: "ConnectScheduling/RejectTimeOff", system: "aws-api", attributes: [("url.template", .Str("/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs/{TimeOffId}/reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("InstanceId", distilled.to_value(req.instance_id)), ("UserId", distilled.to_value(req.user_id)), ("TimeOffId", distilled.to_value(req.time_off_id))], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => reject_time_off_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

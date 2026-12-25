@@ -22,6 +22,7 @@ pub fn get_sku(req: GetSkuRequest) -> GetSkuResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSku", method: "SkuService/GetSku", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/skus/{id}")), ("yandex_cloud.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("currency", distilled.told(req.currency)), ("billingAccountId", distilled.told(req.billing_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSkuResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn list_skus(req: ListSkusRequest) -> ListSkusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSkus", method: "SkuService/ListSkus", system: "yandex-cloud-api", attributes: [("url.template", .Str("/billing/v1/skus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("currency", distilled.told(req.currency)), ("billingAccountId", distilled.told(req.billing_account_id)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -23,6 +23,7 @@ pub fn archive_organization(req: ArchiveOrganizationRequest) -> std.json.Value
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ArchiveOrganization", method: "SurrealdbCloud/ArchiveOrganization", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/archive")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_organization_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CloudCluster
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.CreateCluster", method: "SurrealdbCloud/CreateCluster", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CloudCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CloudInstance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.CreateInstance", method: "SurrealdbCloud/CreateInstance", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances"))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +149,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> CloudOrganization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.CreateOrganization", method: "SurrealdbCloud/CreateOrganization", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations"))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_match(f) }, { res, mode => distilled.json_body<CloudOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn create_organization_invitation(req: CreateOrganizationInvitationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.CreateOrganizationInvitation", method: "SurrealdbCloud/CreateOrganizationInvitation", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/invitations")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_invitation_match(f) }, { res, mode => distilled.json_body<CloudInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +220,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> CloudCluster
     distilled.push_label(mut target, "clusterID", req.cluster_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.DeleteCluster", method: "SurrealdbCloud/DeleteCluster", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => distilled.json_body<CloudCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +250,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> std.json.Value
     distilled.push_label(mut target, "instanceID", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.DeleteInstance", method: "SurrealdbCloud/DeleteInstance", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +279,7 @@ pub fn delete_organization_invitation(req: DeleteOrganizationInvitationRequest) 
     distilled.push_label(mut target, "invitationCode", req.invitation_code)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.DeleteOrganizationInvitation", method: "SurrealdbCloud/DeleteOrganizationInvitation", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/invitations/{invitationCode}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.invitation_code", .Str(req.invitation_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("invitationCode", distilled.to_value(req.invitation_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_invitation_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +308,7 @@ pub fn get_cluster(req: GetClusterRequest) -> CloudCluster
     distilled.push_label(mut target, "clusterID", req.cluster_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetCluster", method: "SurrealdbCloud/GetCluster", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_match(f) }, { res, mode => distilled.json_body<CloudCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +347,7 @@ pub fn get_cluster_auth(req: GetClusterAuthRequest) -> CloudClusterAuth
     target.push("/auth")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetClusterAuth", method: "SurrealdbCloud/GetClusterAuth", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}/auth")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_auth_match(f) }, { res, mode => distilled.json_body<CloudClusterAuth>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +382,7 @@ pub fn get_cluster_cloudflare(req: GetClusterCloudflareRequest) -> CloudClusterC
     target.push("/cloudflare")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetClusterCloudflare", method: "SurrealdbCloud/GetClusterCloudflare", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}/cloudflare")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_cloudflare_match(f) }, { res, mode => distilled.json_body<CloudClusterCloudflareSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +416,7 @@ pub fn get_cluster_ml(req: GetClusterMlRequest) -> CloudClusterMlConfig
     target.push("/ml")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetClusterMl", method: "SurrealdbCloud/GetClusterMl", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}/ml")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_ml_match(f) }, { res, mode => distilled.json_body<CloudClusterMlConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +450,7 @@ pub fn get_cluster_resource_usage(req: GetClusterResourceUsageRequest) -> CloudC
     target.push("/resources/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetClusterResourceUsage", method: "SurrealdbCloud/GetClusterResourceUsage", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}/resources/usage")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_resource_usage_match(f) }, { res, mode => distilled.json_body<CloudClusterResourceUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +479,7 @@ pub fn get_clusters_jwks(req: GetClustersJwksRequest) -> CloudClustersJwks
     let target: str = "/api/cloud/v0/clusters/.well-known/jwks.json"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetClustersJwks", method: "SurrealdbCloud/GetClustersJwks", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/clusters/.well-known/jwks.json"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_clusters_jwks_match(f) }, { res, mode => distilled.json_body<CloudClustersJwks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -500,6 +514,7 @@ pub fn get_cluster_usage(req: GetClusterUsageRequest) -> CloudClusterUsage
     target.push("/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetClusterUsage", method: "SurrealdbCloud/GetClusterUsage", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}/usage")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_usage_match(f) }, { res, mode => distilled.json_body<CloudClusterUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +544,7 @@ pub fn get_earth_subscription(req: GetEarthSubscriptionRequest) -> CloudEarthSub
     target.push("/earth/subscription")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetEarthSubscription", method: "SurrealdbCloud/GetEarthSubscription", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/earth/subscription")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_earth_subscription_match(f) }, { res, mode => distilled.json_body<CloudEarthSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -555,6 +571,7 @@ pub fn get_instance(req: GetInstanceRequest) -> CloudInstance
     distilled.push_label(mut target, "instanceID", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetInstance", method: "SurrealdbCloud/GetInstance", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +600,7 @@ pub fn get_instance_auth(req: GetInstanceAuthRequest) -> CloudInstanceAuth
     target.push("/auth")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetInstanceAuth", method: "SurrealdbCloud/GetInstanceAuth", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/auth")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_instance_auth_match(f) }, { res, mode => distilled.json_body<CloudInstanceAuth>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +630,7 @@ pub fn get_instance_backup_policy(req: GetInstanceBackupPolicyRequest) -> CloudI
     target.push("/backuppolicy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetInstanceBackupPolicy", method: "SurrealdbCloud/GetInstanceBackupPolicy", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/backuppolicy")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_backup_policy_match(f) }, { res, mode => distilled.json_body<CloudInstanceBackupPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +658,7 @@ pub fn get_instance_jwks(req: GetInstanceJwksRequest) -> CloudJwks
     target.push("/.well-known/jwks.json")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetInstanceJwks", method: "SurrealdbCloud/GetInstanceJwks", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/.well-known/jwks.json")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_jwks_match(f) }, { res, mode => distilled.json_body<CloudJwks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +695,7 @@ pub fn get_instance_logs(req: GetInstanceLogsRequest) -> CloudInstanceLogs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetInstanceLogs", method: "SurrealdbCloud/GetInstanceLogs", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/logs")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id)), ("from_time", distilled.told(req.from_time)), ("to_time", distilled.told(req.to_time)), ("category", distilled.told(req.category))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_logs_match(f) }, { res, mode => distilled.json_body<CloudInstanceLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +734,7 @@ pub fn get_instance_metrics(req: GetInstanceMetricsRequest) -> CloudInstanceMetr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetInstanceMetrics", method: "SurrealdbCloud/GetInstanceMetrics", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/metrics")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id)), ("metric", distilled.to_value(req.metric)), ("from_time", distilled.told(req.from_time)), ("to_time", distilled.told(req.to_time)), ("dummy_data", distilled.told(req.dummy_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_metrics_match(f) }, { res, mode => distilled.json_body<CloudInstanceMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +762,7 @@ pub fn get_instance_status(req: GetInstanceStatusRequest) -> CloudInstanceStatus
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetInstanceStatus", method: "SurrealdbCloud/GetInstanceStatus", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/status")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_status_match(f) }, { res, mode => distilled.json_body<CloudInstanceStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +789,7 @@ pub fn get_instance_usage(req: GetInstanceUsageRequest) -> Vec<CloudInstanceUsag
     target.push("/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetInstanceUsage", method: "SurrealdbCloud/GetInstanceUsage", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/usage")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_usage_match(f) }, { res, mode => distilled.json_body<Vec<CloudInstanceUsageMetric>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +816,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> CloudOrganization
     distilled.push_label(mut target, "orgID", req.org_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetOrganization", method: "SurrealdbCloud/GetOrganization", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_match(f) }, { res, mode => distilled.json_body<CloudOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +847,7 @@ pub fn get_organization_instance(req: GetOrganizationInstanceRequest) -> CloudIn
     distilled.push_label(mut target, "instanceID", req.instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetOrganizationInstance", method: "SurrealdbCloud/GetOrganizationInstance", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/instances/{instanceID}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_instance_match(f) }, { res, mode => distilled.json_body<CloudInstanceV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +873,7 @@ pub fn get_user_profile(req: GetUserProfileRequest) -> CloudUserProfile
     let target: str = "/api/cloud/v0/user/profile"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetUserProfile", method: "SurrealdbCloud/GetUserProfile", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/user/profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["user_hmac"], []) }
     match move distilled.execute(op, to, call, { f => get_user_profile_match(f) }, { res, mode => distilled.json_body<CloudUserProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +898,7 @@ pub fn get_version(req: GetVersionRequest) -> CloudVersion
     let target: str = "/api/cloud/v0/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.GetVersion", method: "SurrealdbCloud/GetVersion", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_version_match(f) }, { res, mode => distilled.json_body<CloudVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -908,6 +936,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ListClustersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListClusters", method: "SurrealdbCloud/ListClusters", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("product_id", distilled.told(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -969,6 +998,7 @@ pub fn list_instances(req: ListInstancesRequest) -> Vec<CloudInstance>
     target.push("/instances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListInstances", method: "SurrealdbCloud/ListInstances", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/instances")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<Vec<CloudInstance>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -993,6 +1023,7 @@ pub fn list_instance_types(req: ListInstanceTypesRequest) -> Vec<CloudInstanceTy
     let target: str = "/api/cloud/v0/instancetypes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListInstanceTypes", method: "SurrealdbCloud/ListInstanceTypes", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instancetypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_types_match(f) }, { res, mode => distilled.json_body<Vec<CloudInstanceType>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1048,7 @@ pub fn list_instance_versions(req: ListInstanceVersionsRequest) -> Vec<str>
     let target: str = "/api/cloud/v0/instanceversions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListInstanceVersions", method: "SurrealdbCloud/ListInstanceVersions", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instanceversions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_versions_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1044,6 +1076,7 @@ pub fn list_my_organization_permissions(req: ListMyOrganizationPermissionsReques
     target.push("/me/permissions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListMyOrganizationPermissions", method: "SurrealdbCloud/ListMyOrganizationPermissions", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/me/permissions")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_my_organization_permissions_match(f) }, { res, mode => distilled.json_body<Vec<CloudMyPermission>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1103,7 @@ pub fn list_organization_invitations(req: ListOrganizationInvitationsRequest) ->
     target.push("/invitations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListOrganizationInvitations", method: "SurrealdbCloud/ListOrganizationInvitations", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/invitations")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_invitations_match(f) }, { res, mode => distilled.json_body<Vec<CloudInvitation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1096,6 +1130,7 @@ pub fn list_organization_members(req: ListOrganizationMembersRequest) -> Vec<Clo
     target.push("/members")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListOrganizationMembers", method: "SurrealdbCloud/ListOrganizationMembers", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/members")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_members_match(f) }, { res, mode => distilled.json_body<Vec<CloudOrganizationMember>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1157,7 @@ pub fn list_organization_roles(req: ListOrganizationRolesRequest) -> Vec<CloudRo
     target.push("/roles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListOrganizationRoles", method: "SurrealdbCloud/ListOrganizationRoles", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/roles")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_roles_match(f) }, { res, mode => distilled.json_body<Vec<CloudRole>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1146,6 +1182,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> Vec<CloudOrganizatio
     let target: str = "/api/cloud/v0/organizations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListOrganizations", method: "SurrealdbCloud/ListOrganizations", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_match(f) }, { res, mode => distilled.json_body<Vec<CloudOrganization>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1181,6 +1218,7 @@ pub fn list_products(req: ListProductsRequest) -> CloudProductPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListProducts", method: "SurrealdbCloud/ListProducts", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/products")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_match(f) }, { res, mode => distilled.json_body<CloudProductPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1277,7 @@ pub fn list_regions(req: ListRegionsRequest) -> Vec<CloudRegionInfo>
     let target: str = "/api/cloud/v0/regions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListRegions", method: "SurrealdbCloud/ListRegions", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_regions_match(f) }, { res, mode => distilled.json_body<Vec<CloudRegionInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1302,7 @@ pub fn list_storage_instance_types(req: ListStorageInstanceTypesRequest) -> Vec<
     let target: str = "/api/cloud/v0/storageinstancetypes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ListStorageInstanceTypes", method: "SurrealdbCloud/ListStorageInstanceTypes", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/storageinstancetypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_storage_instance_types_match(f) }, { res, mode => distilled.json_body<Vec<CloudInstanceType>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1290,6 +1330,7 @@ pub fn pause_instance(req: PauseInstanceRequest) -> CloudInstance
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.PauseInstance", method: "SurrealdbCloud/PauseInstance", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/pause")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_instance_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1360,7 @@ pub fn refresh_session(req: RefreshSessionRequest) -> CloudRefreshTokenInfo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.RefreshSession", method: "SurrealdbCloud/RefreshSession", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/refresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["*"], ["refresh", "token"], []) }
     match move distilled.execute(op, to, call, { f => refresh_session_match(f) }, { res, mode => distilled.json_body<CloudRefreshTokenInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1389,7 @@ pub fn remove_organization_member(req: RemoveOrganizationMemberRequest) -> std.j
     distilled.push_label(mut target, "memberID", req.member_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.RemoveOrganizationMember", method: "SurrealdbCloud/RemoveOrganizationMember", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/members/{memberID}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("memberID", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_organization_member_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1384,6 +1427,7 @@ pub fn rename_cluster(req: RenameClusterRequest) -> CloudCluster
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.RenameCluster", method: "SurrealdbCloud/RenameCluster", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_cluster_match(f) }, { res, mode => distilled.json_body<CloudCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1431,6 +1475,7 @@ pub fn resize_cluster_resource(req: ResizeClusterResourceRequest) -> CloudCluste
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ResizeClusterResource", method: "SurrealdbCloud/ResizeClusterResource", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}/resources/{resourceID}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone())), ("surrealdb_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id)), ("resourceID", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resize_cluster_resource_match(f) }, { res, mode => distilled.json_body<CloudCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1506,7 @@ pub fn resume_instance(req: ResumeInstanceRequest) -> CloudInstance
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.ResumeInstance", method: "SurrealdbCloud/ResumeInstance", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/resume")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_instance_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1505,6 +1551,7 @@ pub fn sign_in(req: SignInRequest) -> CloudLoginInfo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.SignIn", method: "SurrealdbCloud/SignIn", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/signin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("referral", distilled.told(req.referral)), ("aws_token", distilled.told_secret(req.aws_token is .Some(_))), ("azure_token", distilled.told_secret(req.azure_token is .Some(_))), ("invitation", distilled.told(req.invitation)), ("attribution", distilled.told(req.attribution))], ["*"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => sign_in_match(f) }, { res, mode => distilled.json_body<CloudLoginInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1532,6 +1579,7 @@ pub fn trigger_on_demand_backup(req: TriggerOnDemandBackupRequest) -> std.json.V
     target.push("/backups")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "SurrealdbCloud.TriggerOnDemandBackup", method: "SurrealdbCloud/TriggerOnDemandBackup", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/backups")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_on_demand_backup_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1577,6 +1625,7 @@ pub fn update_cluster_access_type(req: UpdateClusterAccessTypeRequest) -> CloudC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateClusterAccessType", method: "SurrealdbCloud/UpdateClusterAccessType", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}/access_type")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_access_type_match(f) }, { res, mode => distilled.json_body<CloudCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1672,7 @@ pub fn update_cluster_cloudflare(req: UpdateClusterCloudflareRequest) -> CloudCl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateClusterCloudflare", method: "SurrealdbCloud/UpdateClusterCloudflare", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}/cloudflare")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_cloudflare_match(f) }, { res, mode => distilled.json_body<CloudClusterCloudflareSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1670,6 +1720,7 @@ pub fn update_cluster_ml(req: UpdateClusterMlRequest) -> CloudClusterMlConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateClusterMl", method: "SurrealdbCloud/UpdateClusterMl", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/clusters/{clusterID}/ml")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("clusterID", distilled.to_value(req.cluster_id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_ml_match(f) }, { res, mode => distilled.json_body<CloudClusterMlConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1708,6 +1759,7 @@ pub fn update_instance_access_type(req: UpdateInstanceAccessTypeRequest) -> Clou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateInstanceAccessType", method: "SurrealdbCloud/UpdateInstanceAccessType", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/access_type")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_access_type_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1802,7 @@ pub fn update_instance_backup_policy(req: UpdateInstanceBackupPolicyRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateInstanceBackupPolicy", method: "SurrealdbCloud/UpdateInstanceBackupPolicy", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/backuppolicy")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_backup_policy_match(f) }, { res, mode => distilled.json_body<CloudInstanceBackupPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1802,6 +1855,7 @@ pub fn update_instance_capabilities(req: UpdateInstanceCapabilitiesRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateInstanceCapabilities", method: "SurrealdbCloud/UpdateInstanceCapabilities", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/capabilities")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_capabilities_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1839,6 +1893,7 @@ pub fn update_instance_compute_units(req: UpdateInstanceComputeUnitsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateInstanceComputeUnits", method: "SurrealdbCloud/UpdateInstanceComputeUnits", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/computeunits")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_compute_units_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1880,6 +1935,7 @@ pub fn update_instance_distributed_storage_spec(req: UpdateInstanceDistributedSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateInstanceDistributedStorageSpec", method: "SurrealdbCloud/UpdateInstanceDistributedStorageSpec", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/distributed_storage_spec")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_distributed_storage_spec_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1917,6 +1973,7 @@ pub fn update_instance_storage_size(req: UpdateInstanceStorageSizeRequest) -> Cl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateInstanceStorageSize", method: "SurrealdbCloud/UpdateInstanceStorageSize", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/storagesize")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_storage_size_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1954,6 +2011,7 @@ pub fn update_instance_type(req: UpdateInstanceTypeRequest) -> CloudInstance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateInstanceType", method: "SurrealdbCloud/UpdateInstanceType", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/type")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_type_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1991,6 +2049,7 @@ pub fn update_instance_version(req: UpdateInstanceVersionRequest) -> CloudInstan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateInstanceVersion", method: "SurrealdbCloud/UpdateInstanceVersion", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/instances/{instanceID}/version")), ("surrealdb_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceID", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_version_match(f) }, { res, mode => distilled.json_body<CloudInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2026,6 +2085,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> CloudOrganization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateOrganization", method: "SurrealdbCloud/UpdateOrganization", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_match(f) }, { res, mode => distilled.json_body<CloudOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2065,6 +2125,7 @@ pub fn update_organization_member(req: UpdateOrganizationMemberRequest) -> Cloud
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "SurrealdbCloud.UpdateOrganizationMember", method: "SurrealdbCloud/UpdateOrganizationMember", system: "surrealdb-cloud-api", attributes: [("url.template", .Str("/api/cloud/v0/organizations/{orgID}/members/{memberID}")), ("surrealdb_cloud.org_id", .Str(req.org_id.clone())), ("surrealdb_cloud.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgID", distilled.to_value(req.org_id)), ("memberID", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_member_match(f) }, { res, mode => distilled.json_body<CloudOrganizationMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

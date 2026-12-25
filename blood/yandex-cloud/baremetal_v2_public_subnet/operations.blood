@@ -25,6 +25,7 @@ pub fn create_public_subnet(req: CreatePublicSubnetRequest) -> CreatePublicSubne
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreatePublicSubnet", method: "PublicSubnetService/CreatePublicSubnet", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/publicSubnets")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreatePublicSubnetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_public_subnet(req: DeletePublicSubnetRequest) -> DeletePublicSubne
     distilled.push_label(mut target, "publicSubnetId", req.public_subnet_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeletePublicSubnet", method: "PublicSubnetService/DeletePublicSubnet", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/publicSubnets/{publicSubnetId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.public_subnet_id", .Str(req.public_subnet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("publicSubnetId", distilled.to_value(req.public_subnet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePublicSubnetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn get_public_subnet(req: GetPublicSubnetRequest) -> GetPublicSubnetResponse
     distilled.push_label(mut target, "publicSubnetId", req.public_subnet_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPublicSubnet", method: "PublicSubnetService/GetPublicSubnet", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/publicSubnets/{publicSubnetId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.public_subnet_id", .Str(req.public_subnet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("publicSubnetId", distilled.to_value(req.public_subnet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPublicSubnetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn list_public_subnet_operations(req: ListPublicSubnetOperationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPublicSubnetOperations", method: "PublicSubnetService/ListPublicSubnetOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/publicSubnets/{publicSubnetId}/operations")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.public_subnet_id", .Str(req.public_subnet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("publicSubnetId", distilled.to_value(req.public_subnet_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPublicSubnetOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -157,6 +161,7 @@ pub fn list_public_subnets(req: ListPublicSubnetsRequest) -> ListPublicSubnetsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPublicSubnets", method: "PublicSubnetService/ListPublicSubnets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/publicSubnets")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPublicSubnetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

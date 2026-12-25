@@ -29,6 +29,7 @@ pub fn cancel_experiment(req: CancelExperimentRequest) -> CancelExperimentRespon
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Chaos.CancelExperiment", method: "Chaos/CancelExperiment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("experimentName", distilled.to_value(req.experiment_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_experiment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn cancel_scenario_run(req: CancelScenarioRunRequest) -> CancelScenarioRunRe
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Chaos.CancelScenarioRun", method: "Chaos/CancelScenarioRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/runs/{runId}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("runId", distilled.to_value(req.run_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_scenario_run_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -95,6 +97,7 @@ pub fn capabilities_create_or_update(req: CapabilitiesCreateOrUpdateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.CapabilitiesCreateOrUpdate", method: "Chaos/CapabilitiesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}/capabilities/{capabilityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.parent_provider_namespace", .Str(req.parent_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource_name", .Str(req.parent_resource_name.clone())), ("azure.target_name", .Str(req.target_name.clone())), ("azure.capability_name", .Str(req.capability_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("parentProviderNamespace", distilled.to_value(req.parent_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResourceName", distilled.to_value(req.parent_resource_name)), ("targetName", distilled.to_value(req.target_name)), ("capabilityName", distilled.to_value(req.capability_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CapabilitiesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn connections_create_or_update(req: ConnectionsCreateOrUpdateRequest) -> Co
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.ConnectionsCreateOrUpdate", method: "Chaos/ConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/connections/{connectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("connectionName", distilled.to_value(req.connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -151,6 +155,7 @@ pub fn delete_capability(req: DeleteCapabilityRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chaos.DeleteCapability", method: "Chaos/DeleteCapability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}/capabilities/{capabilityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.parent_provider_namespace", .Str(req.parent_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource_name", .Str(req.parent_resource_name.clone())), ("azure.target_name", .Str(req.target_name.clone())), ("azure.capability_name", .Str(req.capability_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("parentProviderNamespace", distilled.to_value(req.parent_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResourceName", distilled.to_value(req.parent_resource_name)), ("targetName", distilled.to_value(req.target_name)), ("capabilityName", distilled.to_value(req.capability_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -173,6 +178,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chaos.DeleteConnection", method: "Chaos/DeleteConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/connections/{connectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("connectionName", distilled.to_value(req.connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -200,6 +206,7 @@ pub fn delete_experiment(req: DeleteExperimentRequest) -> DeleteExperimentRespon
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chaos.DeleteExperiment", method: "Chaos/DeleteExperiment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("experimentName", distilled.to_value(req.experiment_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_experiment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -231,6 +238,7 @@ pub fn delete_scenario_configuration(req: DeleteScenarioConfigurationRequest) ->
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chaos.DeleteScenarioConfiguration", method: "Chaos/DeleteScenarioConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone())), ("azure.scenario_configuration_name", .Str(req.scenario_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("scenarioConfigurationName", distilled.to_value(req.scenario_configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_scenario_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -253,6 +261,7 @@ pub fn delete_scenarios(req: DeleteScenariosRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chaos.DeleteScenarios", method: "Chaos/DeleteScenarios", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -279,6 +288,7 @@ pub fn delete_target(req: DeleteTargetRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chaos.DeleteTarget", method: "Chaos/DeleteTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.parent_provider_namespace", .Str(req.parent_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource_name", .Str(req.parent_resource_name.clone())), ("azure.target_name", .Str(req.target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("parentProviderNamespace", distilled.to_value(req.parent_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResourceName", distilled.to_value(req.parent_resource_name)), ("targetName", distilled.to_value(req.target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -306,6 +316,7 @@ pub fn delete_workspace(req: DeleteWorkspaceRequest) -> DeleteWorkspaceResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chaos.DeleteWorkspace", method: "Chaos/DeleteWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_workspace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -338,6 +349,7 @@ pub fn execute_scenario_configuration(req: ExecuteScenarioConfigurationRequest) 
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Chaos.ExecuteScenarioConfiguration", method: "Chaos/ExecuteScenarioConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}/execute")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone())), ("azure.scenario_configuration_name", .Str(req.scenario_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("scenarioConfigurationName", distilled.to_value(req.scenario_configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => execute_scenario_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -375,6 +387,7 @@ pub fn experiments_create_or_update(req: ExperimentsCreateOrUpdateRequest) -> Ex
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.ExperimentsCreateOrUpdate", method: "Chaos/ExperimentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("experimentName", distilled.to_value(req.experiment_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => experiments_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -398,6 +411,7 @@ pub fn experiments_execution_details(req: ExperimentsExecutionDetailsRequest) ->
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Chaos.ExperimentsExecutionDetails", method: "Chaos/ExperimentsExecutionDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}/executions/{executionId}/getExecutionDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.experiment_name", .Str(req.experiment_name.clone())), ("azure.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("experimentName", distilled.to_value(req.experiment_name)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExperimentExecutionDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -418,6 +432,7 @@ pub fn get_action(req: GetActionRequest) -> GetActionResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetAction", method: "Chaos/GetAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/locations/{location}/actions/{actionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -440,6 +455,7 @@ pub fn get_action_version(req: GetActionVersionRequest) -> GetActionVersionRespo
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetActionVersion", method: "Chaos/GetActionVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/locations/{location}/actions/{actionName}/versions/{versionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.action_name", .Str(req.action_name.clone())), ("azure.version_name", .Str(req.version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("actionName", distilled.to_value(req.action_name)), ("versionName", distilled.to_value(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetActionVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -468,6 +484,7 @@ pub fn get_capability(req: GetCapabilityRequest) -> GetCapabilityResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetCapability", method: "Chaos/GetCapability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}/capabilities/{capabilityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.parent_provider_namespace", .Str(req.parent_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource_name", .Str(req.parent_resource_name.clone())), ("azure.target_name", .Str(req.target_name.clone())), ("azure.capability_name", .Str(req.capability_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("parentProviderNamespace", distilled.to_value(req.parent_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResourceName", distilled.to_value(req.parent_resource_name)), ("targetName", distilled.to_value(req.target_name)), ("capabilityName", distilled.to_value(req.capability_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCapabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -490,6 +507,7 @@ pub fn get_capability_type(req: GetCapabilityTypeRequest) -> GetCapabilityTypeRe
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetCapabilityType", method: "Chaos/GetCapabilityType", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/locations/{location}/targetTypes/{targetTypeName}/capabilityTypes/{capabilityTypeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.target_type_name", .Str(req.target_type_name.clone())), ("azure.capability_type_name", .Str(req.capability_type_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("targetTypeName", distilled.to_value(req.target_type_name)), ("capabilityTypeName", distilled.to_value(req.capability_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCapabilityTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -512,6 +530,7 @@ pub fn get_connection(req: GetConnectionRequest) -> GetConnectionResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetConnection", method: "Chaos/GetConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/connections/{connectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.connection_name", .Str(req.connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("connectionName", distilled.to_value(req.connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -534,6 +553,7 @@ pub fn get_discovered_resource(req: GetDiscoveredResourceRequest) -> GetDiscover
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetDiscoveredResource", method: "Chaos/GetDiscoveredResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/discoveredResources/{discoveredResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.discovered_resource_name", .Str(req.discovered_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("discoveredResourceName", distilled.to_value(req.discovered_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDiscoveredResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -554,6 +574,7 @@ pub fn get_experiment(req: GetExperimentRequest) -> GetExperimentResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetExperiment", method: "Chaos/GetExperiment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("experimentName", distilled.to_value(req.experiment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetExperimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -576,6 +597,7 @@ pub fn get_experiment_execution(req: GetExperimentExecutionRequest) -> GetExperi
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetExperimentExecution", method: "Chaos/GetExperimentExecution", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}/executions/{executionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.experiment_name", .Str(req.experiment_name.clone())), ("azure.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("experimentName", distilled.to_value(req.experiment_name)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetExperimentExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -596,6 +618,7 @@ pub fn get_operation_status(req: GetOperationStatusRequest) -> GetOperationStatu
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetOperationStatus", method: "Chaos/GetOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/locations/{location}/operationStatuses/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOperationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -620,6 +643,7 @@ pub fn get_scenario_configuration(req: GetScenarioConfigurationRequest) -> GetSc
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetScenarioConfiguration", method: "Chaos/GetScenarioConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone())), ("azure.scenario_configuration_name", .Str(req.scenario_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("scenarioConfigurationName", distilled.to_value(req.scenario_configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScenarioConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -655,6 +679,7 @@ pub fn get_scenario_run(req: GetScenarioRunRequest) -> GetScenarioRunResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetScenarioRun", method: "Chaos/GetScenarioRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/runs/{runId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("runId", distilled.to_value(req.run_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_scenario_run_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -677,6 +702,7 @@ pub fn get_scenarios(req: GetScenariosRequest) -> GetScenariosResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetScenarios", method: "Chaos/GetScenarios", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScenariosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -693,6 +719,7 @@ pub fn get_scenario_template(req: GetScenarioTemplateRequest) -> GetScenarioTemp
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetScenarioTemplate", method: "Chaos/GetScenarioTemplate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Chaos/scenarioTemplates/{scenarioTemplateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.scenario_template_name", .Str(req.scenario_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scenarioTemplateName", distilled.to_value(req.scenario_template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScenarioTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -711,6 +738,7 @@ pub fn get_scenario_template_version(req: GetScenarioTemplateVersionRequest) -> 
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetScenarioTemplateVersion", method: "Chaos/GetScenarioTemplateVersion", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Chaos/scenarioTemplates/{scenarioTemplateName}/versions/{version}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.scenario_template_name", .Str(req.scenario_template_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scenarioTemplateName", distilled.to_value(req.scenario_template_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScenarioTemplateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -737,6 +765,7 @@ pub fn get_target(req: GetTargetRequest) -> GetTargetResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetTarget", method: "Chaos/GetTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.parent_provider_namespace", .Str(req.parent_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource_name", .Str(req.parent_resource_name.clone())), ("azure.target_name", .Str(req.target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("parentProviderNamespace", distilled.to_value(req.parent_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResourceName", distilled.to_value(req.parent_resource_name)), ("targetName", distilled.to_value(req.target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -757,6 +786,7 @@ pub fn get_target_type(req: GetTargetTypeRequest) -> GetTargetTypeResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetTargetType", method: "Chaos/GetTargetType", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/locations/{location}/targetTypes/{targetTypeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.target_type_name", .Str(req.target_type_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("targetTypeName", distilled.to_value(req.target_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTargetTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -777,6 +807,7 @@ pub fn get_workspace(req: GetWorkspaceRequest) -> GetWorkspaceResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetWorkspace", method: "Chaos/GetWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -802,6 +833,7 @@ pub fn get_workspace_discovery(req: GetWorkspaceDiscoveryRequest) -> GetWorkspac
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetWorkspaceDiscovery", method: "Chaos/GetWorkspaceDiscovery", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/discoveries/{discoveryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.discovery_name", .Str(req.discovery_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("discoveryName", distilled.to_value(req.discovery_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkspaceDiscoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -827,6 +859,7 @@ pub fn get_workspace_evaluation(req: GetWorkspaceEvaluationRequest) -> GetWorksp
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chaos.GetWorkspaceEvaluation", method: "Chaos/GetWorkspaceEvaluation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/evaluations/{evaluationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.evaluation_name", .Str(req.evaluation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("evaluationName", distilled.to_value(req.evaluation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkspaceEvaluationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -850,6 +883,7 @@ pub fn list_actions(req: ListActionsRequest) -> ActionListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListActions", method: "Chaos/ListActions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/locations/{location}/actions")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -909,6 +943,7 @@ pub fn list_action_versions(req: ListActionVersionsRequest) -> ActionVersionList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListActionVersions", method: "Chaos/ListActionVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/locations/{location}/actions/{actionName}/versions")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("actionName", distilled.to_value(req.action_name)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActionVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -974,6 +1009,7 @@ pub fn list_capabilities(req: ListCapabilitiesRequest) -> CapabilityListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListCapabilities", method: "Chaos/ListCapabilities", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}/capabilities")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.parent_provider_namespace", .Str(req.parent_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource_name", .Str(req.parent_resource_name.clone())), ("azure.target_name", .Str(req.target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("parentProviderNamespace", distilled.to_value(req.parent_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResourceName", distilled.to_value(req.parent_resource_name)), ("targetName", distilled.to_value(req.target_name)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CapabilityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1033,6 +1069,7 @@ pub fn list_capability_types(req: ListCapabilityTypesRequest) -> CapabilityTypeL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListCapabilityTypes", method: "Chaos/ListCapabilityTypes", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/locations/{location}/targetTypes/{targetTypeName}/capabilityTypes")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.target_type_name", .Str(req.target_type_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("targetTypeName", distilled.to_value(req.target_type_name)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CapabilityTypeListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1089,6 +1126,7 @@ pub fn list_connection_all(req: ListConnectionAllRequest) -> ConnectionListResul
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListConnectionAll", method: "Chaos/ListConnectionAll", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/connections")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1145,6 +1183,7 @@ pub fn list_discovered_resource_by_workspace(req: ListDiscoveredResourceByWorksp
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListDiscoveredResourceByWorkspace", method: "Chaos/ListDiscoveredResourceByWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/discoveredResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiscoveredResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1203,6 +1242,7 @@ pub fn list_experiment_all(req: ListExperimentAllRequest) -> ExperimentListResul
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListExperimentAll", method: "Chaos/ListExperimentAll", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/experiments")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("running", distilled.told(req.running)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExperimentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1259,6 +1299,7 @@ pub fn list_experiment_all_executions(req: ListExperimentAllExecutionsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListExperimentAllExecutions", method: "Chaos/ListExperimentAllExecutions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}/executions")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("experimentName", distilled.to_value(req.experiment_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExperimentExecutionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1319,6 +1360,7 @@ pub fn list_experiments(req: ListExperimentsRequest) -> ExperimentListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListExperiments", method: "Chaos/ListExperiments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("running", distilled.told(req.running)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExperimentListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1369,6 +1411,7 @@ pub fn list_operation_all(req: ListOperationAllRequest) -> ListOperationAllRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListOperationAll", method: "Chaos/ListOperationAll", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Chaos/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1427,6 +1470,7 @@ pub fn list_scenario_configuration_all(req: ListScenarioConfigurationAllRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListScenarioConfigurationAll", method: "Chaos/ListScenarioConfigurationAll", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScenarioConfigurationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1485,6 +1529,7 @@ pub fn list_scenario_run_all(req: ListScenarioRunAllRequest) -> ScenarioRunListR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListScenarioRunAll", method: "Chaos/ListScenarioRunAll", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/runs")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScenarioRunListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1541,6 +1586,7 @@ pub fn list_scenarios_all(req: ListScenariosAllRequest) -> ScenarioListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListScenariosAll", method: "Chaos/ListScenariosAll", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScenarioListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1591,6 +1637,7 @@ pub fn list_scenario_templates(req: ListScenarioTemplatesRequest) -> ScenarioTem
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListScenarioTemplates", method: "Chaos/ListScenarioTemplates", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Chaos/scenarioTemplates")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScenarioTemplateListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1643,6 +1690,7 @@ pub fn list_scenario_template_versions(req: ListScenarioTemplateVersionsRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListScenarioTemplateVersions", method: "Chaos/ListScenarioTemplateVersions", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Chaos/scenarioTemplates/{scenarioTemplateName}/versions")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.scenario_template_name", .Str(req.scenario_template_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scenarioTemplateName", distilled.to_value(req.scenario_template_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScenarioTemplateVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1706,6 +1754,7 @@ pub fn list_targets(req: ListTargetsRequest) -> TargetListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListTargets", method: "Chaos/ListTargets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.parent_provider_namespace", .Str(req.parent_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource_name", .Str(req.parent_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("parentProviderNamespace", distilled.to_value(req.parent_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResourceName", distilled.to_value(req.parent_resource_name)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TargetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1763,6 +1812,7 @@ pub fn list_target_types(req: ListTargetTypesRequest) -> TargetTypeListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListTargetTypes", method: "Chaos/ListTargetTypes", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/locations/{location}/targetTypes")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TargetTypeListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1818,6 +1868,7 @@ pub fn list_workspace_all(req: ListWorkspaceAllRequest) -> WorkspaceListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListWorkspaceAll", method: "Chaos/ListWorkspaceAll", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Chaos/workspaces")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1879,6 +1930,7 @@ pub fn list_workspace_discoveries(req: ListWorkspaceDiscoveriesRequest) -> Works
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListWorkspaceDiscoveries", method: "Chaos/ListWorkspaceDiscoveries", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/discoveries")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceDiscoveryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1940,6 +1992,7 @@ pub fn list_workspace_evaluations(req: ListWorkspaceEvaluationsRequest) -> Works
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListWorkspaceEvaluations", method: "Chaos/ListWorkspaceEvaluations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/evaluations")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceEvaluationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1997,6 +2050,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> WorkspaceListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Chaos.ListWorkspaces", method: "Chaos/ListWorkspaces", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2069,6 +2123,7 @@ pub fn scenario_configurations_create_or_update(req: ScenarioConfigurationsCreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.ScenarioConfigurationsCreateOrUpdate", method: "Chaos/ScenarioConfigurationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone())), ("azure.scenario_configuration_name", .Str(req.scenario_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("scenarioConfigurationName", distilled.to_value(req.scenario_configuration_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => scenario_configurations_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2107,6 +2162,7 @@ pub fn scenario_configurations_fix_resource_permissions(req: ScenarioConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.ScenarioConfigurationsFixResourcePermissions", method: "Chaos/ScenarioConfigurationsFixResourcePermissions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}/fixResourcePermissions")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone())), ("azure.scenario_configuration_name", .Str(req.scenario_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("scenarioConfigurationName", distilled.to_value(req.scenario_configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => scenario_configurations_fix_resource_permissions_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2135,6 +2191,7 @@ pub fn scenarios_create_or_update(req: ScenariosCreateOrUpdateRequest) -> Scenar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.ScenariosCreateOrUpdate", method: "Chaos/ScenariosCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScenariosCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2163,6 +2220,7 @@ pub fn start_experiment(req: StartExperimentRequest) -> StartExperimentResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Chaos.StartExperiment", method: "Chaos/StartExperiment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("experimentName", distilled.to_value(req.experiment_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_experiment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2196,6 +2254,7 @@ pub fn targets_create_or_update(req: TargetsCreateOrUpdateRequest) -> TargetsCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.TargetsCreateOrUpdate", method: "Chaos/TargetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{parentProviderNamespace}/{parentResourceType}/{parentResourceName}/providers/Microsoft.Chaos/targets/{targetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.parent_provider_namespace", .Str(req.parent_provider_namespace.clone())), ("azure.parent_resource_type", .Str(req.parent_resource_type.clone())), ("azure.parent_resource_name", .Str(req.parent_resource_name.clone())), ("azure.target_name", .Str(req.target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("parentProviderNamespace", distilled.to_value(req.parent_provider_namespace)), ("parentResourceType", distilled.to_value(req.parent_resource_type)), ("parentResourceName", distilled.to_value(req.parent_resource_name)), ("targetName", distilled.to_value(req.target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TargetsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2231,6 +2290,7 @@ pub fn update_experiment(req: UpdateExperimentRequest) -> UpdateExperimentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.UpdateExperiment", method: "Chaos/UpdateExperiment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/experiments/{experimentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.experiment_name", .Str(req.experiment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("experimentName", distilled.to_value(req.experiment_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_experiment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2267,6 +2327,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.UpdateWorkspace", method: "Chaos/UpdateWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_workspace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2299,6 +2360,7 @@ pub fn validate_scenario_configuration(req: ValidateScenarioConfigurationRequest
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Chaos.ValidateScenarioConfiguration", method: "Chaos/ValidateScenarioConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/scenarios/{scenarioName}/configurations/{scenarioConfigurationName}/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.scenario_name", .Str(req.scenario_name.clone())), ("azure.scenario_configuration_name", .Str(req.scenario_configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("scenarioName", distilled.to_value(req.scenario_name)), ("scenarioConfigurationName", distilled.to_value(req.scenario_configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => validate_scenario_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2336,6 +2398,7 @@ pub fn workspaces_create_or_update(req: WorkspacesCreateOrUpdateRequest) -> Work
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chaos.WorkspacesCreateOrUpdate", method: "Chaos/WorkspacesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => workspaces_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2369,6 +2432,7 @@ pub fn workspaces_discover(req: WorkspacesDiscoverRequest) -> WorkspacesDiscover
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Chaos.WorkspacesDiscover", method: "Chaos/WorkspacesDiscover", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/discover")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => workspaces_discover_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2407,6 +2471,7 @@ pub fn workspaces_evaluate(req: WorkspacesEvaluateRequest) -> WorkspacesEvaluate
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Chaos.WorkspacesEvaluate", method: "Chaos/WorkspacesEvaluate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Chaos/workspaces/{workspaceName}/evaluate")), ("azure.resource_provider.namespace", .Str("Microsoft.Chaos")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => workspaces_evaluate_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

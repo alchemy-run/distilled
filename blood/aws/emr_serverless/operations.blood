@@ -33,6 +33,7 @@ pub fn cancel_job_run(req: CancelJobRunRequest) -> CancelJobRunResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.CancelJobRun", method: "EMRServerless/CancelJobRun", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/jobruns/{jobRunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("jobRunId", distilled.to_value(req.job_run_id)), ("shutdownGracePeriodInSeconds", distilled.told(req.shutdown_grace_period_in_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_job_run_match(f) }, { res, mode => distilled.json_body<CancelJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.CreateApplication", method: "EMRServerless/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["properties"], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "applicationId", req.application_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.DeleteApplication", method: "EMRServerless/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +157,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_label(mut target, "applicationId", req.application_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.GetApplication", method: "EMRServerless/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], ["properties"], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn get_dashboard_for_job_run(req: GetDashboardForJobRunRequest) -> GetDashbo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.GetDashboardForJobRun", method: "EMRServerless/GetDashboardForJobRun", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/jobruns/{jobRunId}/dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("jobRunId", distilled.to_value(req.job_run_id)), ("attempt", distilled.told(req.attempt)), ("accessSystemProfileLogs", distilled.told(req.access_system_profile_logs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dashboard_for_job_run_match(f) }, { res, mode => distilled.json_body<GetDashboardForJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn get_job_run(req: GetJobRunRequest) -> GetJobRunResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.GetJobRun", method: "EMRServerless/GetJobRun", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/jobruns/{jobRunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("jobRunId", distilled.to_value(req.job_run_id)), ("attempt", distilled.told(req.attempt))], [], ["entryPoint", "entryPointArguments", "initQueryFile", "parameters", "properties", "query", "sparkSubmitParameters"], []) }
     match move distilled.execute(op, to, call, { f => get_job_run_match(f) }, { res, mode => distilled.json_body<GetJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +283,7 @@ pub fn get_resource_dashboard(req: GetResourceDashboardRequest) -> GetResourceDa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.GetResourceDashboard", method: "EMRServerless/GetResourceDashboard", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("resourceId", distilled.to_value(req.resource_id)), ("resourceType", distilled.to_value(req.resource_type)), ("accessSystemProfileLogs", distilled.told(req.access_system_profile_logs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_dashboard_match(f) }, { res, mode => distilled.json_body<GetResourceDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +317,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.GetSession", method: "EMRServerless/GetSession", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/sessions/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("sessionId", distilled.to_value(req.session_id))], [], ["properties"], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +354,7 @@ pub fn get_session_endpoint(req: GetSessionEndpointRequest) -> GetSessionEndpoin
     target.push("/endpoint")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.GetSessionEndpoint", method: "EMRServerless/GetSessionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/sessions/{sessionId}/endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("sessionId", distilled.to_value(req.session_id))], [], ["authToken"], []) }
     match move distilled.execute(op, to, call, { f => get_session_endpoint_match(f) }, { res, mode => distilled.json_body<GetSessionEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +392,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.ListApplications", method: "EMRServerless/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("states", distilled.told(req.states))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +466,7 @@ pub fn list_job_run_attempts(req: ListJobRunAttemptsRequest) -> ListJobRunAttemp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.ListJobRunAttempts", method: "EMRServerless/ListJobRunAttempts", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/jobruns/{jobRunId}/attempts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("jobRunId", distilled.to_value(req.job_run_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_job_run_attempts_match(f) }, { res, mode => distilled.json_body<ListJobRunAttemptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -538,6 +549,7 @@ pub fn list_job_runs(req: ListJobRunsRequest) -> ListJobRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.ListJobRuns", method: "EMRServerless/ListJobRuns", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/jobruns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("createdAtAfter", distilled.told(req.created_at_after)), ("createdAtBefore", distilled.told(req.created_at_before)), ("states", distilled.told(req.states)), ("mode", distilled.told(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_job_runs_match(f) }, { res, mode => distilled.json_body<ListJobRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +631,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.ListSessions", method: "EMRServerless/ListSessions", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("states", distilled.told(req.states)), ("createdAtAfter", distilled.told(req.created_at_after)), ("createdAtBefore", distilled.told(req.created_at_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +697,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.ListTagsForResource", method: "EMRServerless/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +732,7 @@ pub fn start_application(req: StartApplicationRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.StartApplication", method: "EMRServerless/StartApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +784,7 @@ pub fn start_job_run(req: StartJobRunRequest) -> StartJobRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.StartJobRun", method: "EMRServerless/StartJobRun", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/jobruns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], ["entryPoint", "entryPointArguments", "initQueryFile", "parameters", "properties", "query", "sparkSubmitParameters"], [], []) }
     match move distilled.execute(op, to, call, { f => start_job_run_match(f) }, { res, mode => distilled.json_body<StartJobRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +835,7 @@ pub fn start_session(req: StartSessionRequest) -> StartSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.StartSession", method: "EMRServerless/StartSession", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], ["properties"], [], []) }
     match move distilled.execute(op, to, call, { f => start_session_match(f) }, { res, mode => distilled.json_body<StartSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +871,7 @@ pub fn stop_application(req: StopApplicationRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.StopApplication", method: "EMRServerless/StopApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +913,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.TagResource", method: "EMRServerless/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +950,7 @@ pub fn terminate_session(req: TerminateSessionRequest) -> TerminateSessionRespon
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.TerminateSession", method: "EMRServerless/TerminateSession", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/sessions/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_session_match(f) }, { res, mode => distilled.json_body<TerminateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +983,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.UntagResource", method: "EMRServerless/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1038,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EMRServerless.UpdateApplication", method: "EMRServerless/UpdateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], ["properties"], ["properties"], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<UpdateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

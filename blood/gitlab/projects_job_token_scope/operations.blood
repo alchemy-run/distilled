@@ -26,6 +26,7 @@ pub fn create_project_job_token_scope_allowlist(req: CreateProjectJobTokenScopeA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/job_token_scope/allowlist"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectJobTokenScopeAllowlist", method: "GitLabProjectsJobTokenScope/CreateProjectJobTokenScopeAllowlist", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectScopeLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn create_project_job_token_scope_groups_allowlist(req: CreateProjectJobToke
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/job_token_scope/groups_allowlist"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectJobTokenScopeGroupsAllowlist", method: "GitLabProjectsJobTokenScope/CreateProjectJobTokenScopeGroupsAllowlist", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupScopeLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn delete_project_job_token_scope_allowlist_target_project(req: DeleteProjec
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.target_project_id", .Int(req.target_project_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectJobTokenScopeAllowlistTargetProject", method: "GitLabProjectsJobTokenScope/DeleteProjectJobTokenScopeAllowlistTargetProject", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("target_project_id", distilled.to_value(req.target_project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn delete_project_job_token_scope_groups_allowlist_target_group(req: DeleteP
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.target_group_id", .Int(req.target_group_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectJobTokenScopeGroupsAllowlistTargetGroup", method: "GitLabProjectsJobTokenScope/DeleteProjectJobTokenScopeGroupsAllowlistTargetGroup", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("target_group_id", distilled.to_value(req.target_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn get_project_job_token_scope(req: GetProjectJobTokenScopeRequest) -> APIEn
     target.push("/job_token_scope")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectJobTokenScope", method: "GitLabProjectsJobTokenScope/GetProjectJobTokenScope", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/job_token_scope")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectJobTokenScope>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -136,6 +141,7 @@ priv fn get_project_job_token_scope_allowlist_linked(req: GetProjectJobTokenScop
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectJobTokenScopeAllowlist", method: "GitLabProjectsJobTokenScope/GetProjectJobTokenScopeAllowlist", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/job_token_scope/allowlist")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_job_token_scope_allowlist_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -204,6 +210,7 @@ priv fn get_project_job_token_scope_groups_allowlist_linked(req: GetProjectJobTo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectJobTokenScopeGroupsAllowlist", method: "GitLabProjectsJobTokenScope/GetProjectJobTokenScopeGroupsAllowlist", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/job_token_scope/groups_allowlist")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_job_token_scope_groups_allowlist_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -271,6 +278,7 @@ pub fn update_project_job_token_scope(req: UpdateProjectJobTokenScopeRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectJobTokenScope", method: "GitLabProjectsJobTokenScope/UpdateProjectJobTokenScope", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/job_token_scope")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

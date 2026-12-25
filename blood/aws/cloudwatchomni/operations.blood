@@ -41,6 +41,7 @@ pub fn batch_get_omni_slo_report(req: BatchGetOmniSloReportInput) -> BatchGetOmn
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.BatchGetOmniSloReport", method: "CloudWatchOmni/BatchGetOmniSloReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_omni_slo_report_match(f) }, { res, mode => distilled.json_body<BatchGetOmniSloReportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn complete_experiment_run(req: CompleteExperimentRunInput) -> CompleteExper
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CompleteExperimentRun", method: "CloudWatchOmni/CompleteExperimentRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "metadata", "requestTemplate", "statusDetail"], []) }
     match move distilled.execute(op, to, call, { f => complete_experiment_run_match(f) }, { res, mode => distilled.json_body<CompleteExperimentRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +142,7 @@ pub fn create_access_grant(req: CreateAccessGrantInput) -> CreateAccessGrantOutp
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateAccessGrant", method: "CloudWatchOmni/CreateAccessGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_grant_match(f) }, { res, mode => distilled.json_body<CreateAccessGrantOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn create_access_profile(req: CreateAccessProfileInput) -> CreateAccessProfi
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateAccessProfile", method: "CloudWatchOmni/CreateAccessProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_profile_match(f) }, { res, mode => distilled.json_body<CreateAccessProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +246,7 @@ pub fn create_alert(req: CreateAlertInput) -> CreateAlertOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateAlert", method: "CloudWatchOmni/CreateAlert", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alert_match(f) }, { res, mode => distilled.json_body<CreateAlertOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +295,7 @@ pub fn create_domain(req: CreateDomainInput) -> CreateDomainOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateDomain", method: "CloudWatchOmni/CreateDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +344,7 @@ pub fn create_domain_access_grant_for_organization(req: CreateDomainAccessGrantF
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateDomainAccessGrantForOrganization", method: "CloudWatchOmni/CreateDomainAccessGrantForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_access_grant_for_organization_match(f) }, { res, mode => distilled.json_body<CreateDomainAccessGrantForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +393,7 @@ pub fn create_domain_for_organization(req: CreateDomainForOrganizationInput) -> 
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateDomainForOrganization", method: "CloudWatchOmni/CreateDomainForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_for_organization_match(f) }, { res, mode => distilled.json_body<CreateDomainForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +445,7 @@ pub fn create_experiment(req: CreateExperimentInput) -> CreateExperimentOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateExperiment", method: "CloudWatchOmni/CreateExperiment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], ["description", "metadata"], []) }
     match move distilled.execute(op, to, call, { f => create_experiment_match(f) }, { res, mode => distilled.json_body<CreateExperimentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +496,7 @@ pub fn create_integration(req: CreateIntegrationInput) -> CreateIntegrationOutpu
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateIntegration", method: "CloudWatchOmni/CreateIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKeyCredential", "oauthClientCredential", "oauthCodeCredential"], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => distilled.json_body<CreateIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +547,7 @@ pub fn create_lookup(req: CreateLookupRequest) -> CreateLookupResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateLookup", method: "CloudWatchOmni/CreateLookup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["body"], [], []) }
     match move distilled.execute(op, to, call, { f => create_lookup_match(f) }, { res, mode => distilled.json_body<CreateLookupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +597,7 @@ pub fn create_omni_dashboard(req: CreateOmniDashboardInput) -> CreateOmniDashboa
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateOmniDashboard", method: "CloudWatchOmni/CreateOmniDashboard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_omni_dashboard_match(f) }, { res, mode => distilled.json_body<CreateOmniDashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +650,7 @@ pub fn create_omni_slo(req: CreateOmniSloInput) -> CreateOmniSloOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateOmniSlo", method: "CloudWatchOmni/CreateOmniSlo", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_omni_slo_match(f) }, { res, mode => distilled.json_body<CreateOmniSloOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +696,7 @@ pub fn create_one_time_deep_link_code(req: CreateOneTimeDeepLinkCodeInput) -> Cr
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateOneTimeDeepLinkCode", method: "CloudWatchOmni/CreateOneTimeDeepLinkCode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["code", "deepLinkUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_one_time_deep_link_code_match(f) }, { res, mode => distilled.json_body<CreateOneTimeDeepLinkCodeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +752,7 @@ pub fn create_provisioning_roles_for_organization(req: CreateProvisioningRolesFo
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateProvisioningRolesForOrganization", method: "CloudWatchOmni/CreateProvisioningRolesForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_provisioning_roles_for_organization_match(f) }, { res, mode => distilled.json_body<CreateProvisioningRolesForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +805,7 @@ pub fn create_space(req: CreateSpaceInput) -> CreateSpaceOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateSpace", method: "CloudWatchOmni/CreateSpace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_space_match(f) }, { res, mode => distilled.json_body<CreateSpaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -838,6 +854,7 @@ pub fn create_view(req: CreateViewRequest) -> CreateViewResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.CreateView", method: "CloudWatchOmni/CreateView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_view_match(f) }, { res, mode => distilled.json_body<CreateViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +895,7 @@ pub fn delete_access_grant(req: DeleteAccessGrantInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteAccessGrant", method: "CloudWatchOmni/DeleteAccessGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +936,7 @@ pub fn delete_access_profile(req: DeleteAccessProfileInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteAccessProfile", method: "CloudWatchOmni/DeleteAccessProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +977,7 @@ pub fn delete_alert(req: DeleteAlertInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteAlert", method: "CloudWatchOmni/DeleteAlert", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alert_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1017,7 @@ pub fn delete_domain(req: DeleteDomainInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteDomain", method: "CloudWatchOmni/DeleteDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1058,7 @@ pub fn delete_domain_access_grant_for_organization(req: DeleteDomainAccessGrantF
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteDomainAccessGrantForOrganization", method: "CloudWatchOmni/DeleteDomainAccessGrantForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_access_grant_for_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1099,7 @@ pub fn delete_domain_for_organization(req: DeleteDomainForOrganizationInput) -> 
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteDomainForOrganization", method: "CloudWatchOmni/DeleteDomainForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_for_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1144,7 @@ pub fn delete_experiment(req: DeleteExperimentInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteExperiment", method: "CloudWatchOmni/DeleteExperiment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_experiment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1170,6 +1194,7 @@ pub fn delete_experiment_run(req: DeleteExperimentRunInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteExperimentRun", method: "CloudWatchOmni/DeleteExperimentRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_experiment_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1234,7 @@ pub fn delete_integration(req: DeleteIntegrationInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteIntegration", method: "CloudWatchOmni/DeleteIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1248,6 +1274,7 @@ pub fn delete_lookup(req: DeleteLookupRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteLookup", method: "CloudWatchOmni/DeleteLookup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lookup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1315,7 @@ pub fn delete_omni_dashboard(req: DeleteOmniDashboardInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteOmniDashboard", method: "CloudWatchOmni/DeleteOmniDashboard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_omni_dashboard_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1334,6 +1362,7 @@ pub fn delete_omni_slo(req: DeleteOmniSloInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteOmniSlo", method: "CloudWatchOmni/DeleteOmniSlo", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_omni_slo_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1373,6 +1402,7 @@ pub fn delete_space(req: DeleteSpaceInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteSpace", method: "CloudWatchOmni/DeleteSpace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_space_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1413,6 +1443,7 @@ pub fn delete_view(req: DeleteViewRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.DeleteView", method: "CloudWatchOmni/DeleteView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_view_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1483,7 @@ pub fn get_access_grant(req: GetAccessGrantInput) -> GetAccessGrantOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetAccessGrant", method: "CloudWatchOmni/GetAccessGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_grant_match(f) }, { res, mode => distilled.json_body<GetAccessGrantOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1525,7 @@ pub fn get_access_profile(req: GetAccessProfileInput) -> GetAccessProfileOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetAccessProfile", method: "CloudWatchOmni/GetAccessProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_profile_match(f) }, { res, mode => distilled.json_body<GetAccessProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1533,6 +1566,7 @@ pub fn get_alert(req: GetAlertInput) -> GetAlertOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetAlert", method: "CloudWatchOmni/GetAlert", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alert_match(f) }, { res, mode => distilled.json_body<GetAlertOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1583,6 +1617,7 @@ pub fn get_context_graph(req: GetContextGraphInput) -> GetContextGraphOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetContextGraph", method: "CloudWatchOmni/GetContextGraph", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_graph_match(f) }, { res, mode => distilled.json_body<GetContextGraphOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1690,7 @@ pub fn get_domain(req: GetDomainInput) -> GetDomainOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetDomain", method: "CloudWatchOmni/GetDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1730,7 @@ pub fn get_domain_access_grant_for_organization(req: GetDomainAccessGrantForOrga
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetDomainAccessGrantForOrganization", method: "CloudWatchOmni/GetDomainAccessGrantForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_access_grant_for_organization_match(f) }, { res, mode => distilled.json_body<GetDomainAccessGrantForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1733,6 +1770,7 @@ pub fn get_domain_for_organization(req: GetDomainForOrganizationInput) -> GetDom
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetDomainForOrganization", method: "CloudWatchOmni/GetDomainForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_for_organization_match(f) }, { res, mode => distilled.json_body<GetDomainForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1774,6 +1812,7 @@ pub fn get_experiment(req: GetExperimentInput) -> GetExperimentOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetExperiment", method: "CloudWatchOmni/GetExperiment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "metadata"], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_match(f) }, { res, mode => distilled.json_body<GetExperimentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1816,6 +1855,7 @@ pub fn get_experiment_run(req: GetExperimentRunInput) -> GetExperimentRunOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetExperimentRun", method: "CloudWatchOmni/GetExperimentRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "metadata", "requestTemplate", "statusDetail"], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_run_match(f) }, { res, mode => distilled.json_body<GetExperimentRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1856,6 +1896,7 @@ pub fn get_integration(req: GetIntegrationInput) -> GetIntegrationOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetIntegration", method: "CloudWatchOmni/GetIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_match(f) }, { res, mode => distilled.json_body<GetIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1892,6 +1933,7 @@ pub fn get_intelligence_configuration(req: GetIntelligenceConfigurationInput) ->
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetIntelligenceConfiguration", method: "CloudWatchOmni/GetIntelligenceConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_intelligence_configuration_match(f) }, { res, mode => distilled.json_body<GetIntelligenceConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1930,6 +1972,7 @@ pub fn get_lookup(req: GetLookupRequest) -> GetLookupResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetLookup", method: "CloudWatchOmni/GetLookup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lookup_match(f) }, { res, mode => distilled.json_body<GetLookupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1969,6 +2012,7 @@ pub fn get_lookup_data(req: GetLookupDataRequest) -> GetLookupDataResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetLookupData", method: "CloudWatchOmni/GetLookupData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["rows"], []) }
     match move distilled.execute(op, to, call, { f => get_lookup_data_match(f) }, { res, mode => distilled.json_body<GetLookupDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2009,6 +2053,7 @@ pub fn get_omni_dashboard(req: GetOmniDashboardInput) -> GetOmniDashboardOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetOmniDashboard", method: "CloudWatchOmni/GetOmniDashboard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_omni_dashboard_match(f) }, { res, mode => distilled.json_body<GetOmniDashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2051,6 +2096,7 @@ pub fn get_omni_slo(req: GetOmniSloInput) -> GetOmniSloOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetOmniSlo", method: "CloudWatchOmni/GetOmniSlo", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_omni_slo_match(f) }, { res, mode => distilled.json_body<GetOmniSloOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2090,6 +2136,7 @@ pub fn get_space(req: GetSpaceInput) -> GetSpaceOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetSpace", method: "CloudWatchOmni/GetSpace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_space_match(f) }, { res, mode => distilled.json_body<GetSpaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2133,6 +2180,7 @@ pub fn get_space_credentials_for_organization(req: GetSpaceCredentialsForOrganiz
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetSpaceCredentialsForOrganization", method: "CloudWatchOmni/GetSpaceCredentialsForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["credentials"], []) }
     match move distilled.execute(op, to, call, { f => get_space_credentials_for_organization_match(f) }, { res, mode => distilled.json_body<GetSpaceCredentialsForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2179,6 +2227,7 @@ pub fn get_space_data_access(req: GetSpaceDataAccessInput) -> GetSpaceDataAccess
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetSpaceDataAccess", method: "CloudWatchOmni/GetSpaceDataAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["credentials"], []) }
     match move distilled.execute(op, to, call, { f => get_space_data_access_match(f) }, { res, mode => distilled.json_body<GetSpaceDataAccessOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2221,6 +2270,7 @@ pub fn get_telemetry_query_results(req: GetTelemetryQueryResultsRequest) -> GetT
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetTelemetryQueryResults", method: "CloudWatchOmni/GetTelemetryQueryResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_telemetry_query_results_match(f) }, { res, mode => distilled.json_body<GetTelemetryQueryResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2293,6 +2343,7 @@ pub fn get_view(req: GetViewRequest) -> GetViewResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.GetView", method: "CloudWatchOmni/GetView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_view_match(f) }, { res, mode => distilled.json_body<GetViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2339,6 +2390,7 @@ pub fn list_access_grants(req: ListAccessGrantsInput) -> ListAccessGrantsOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListAccessGrants", method: "CloudWatchOmni/ListAccessGrants", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_grants_match(f) }, { res, mode => distilled.json_body<ListAccessGrantsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2414,6 +2466,7 @@ pub fn list_access_profiles(req: ListAccessProfilesInput) -> ListAccessProfilesO
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListAccessProfiles", method: "CloudWatchOmni/ListAccessProfiles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_profiles_match(f) }, { res, mode => distilled.json_body<ListAccessProfilesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2493,6 +2546,7 @@ pub fn list_alerts(req: ListAlertsInput) -> ListAlertsOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListAlerts", method: "CloudWatchOmni/ListAlerts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alerts_match(f) }, { res, mode => distilled.json_body<ListAlertsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2573,6 +2627,7 @@ pub fn list_domain_access_grants_for_organization(req: ListDomainAccessGrantsFor
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListDomainAccessGrantsForOrganization", method: "CloudWatchOmni/ListDomainAccessGrantsForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_access_grants_for_organization_match(f) }, { res, mode => distilled.json_body<ListDomainAccessGrantsForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2647,6 +2702,7 @@ pub fn list_domains(req: ListDomainsInput) -> ListDomainsOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListDomains", method: "CloudWatchOmni/ListDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2722,6 +2778,7 @@ pub fn list_experiment_runs(req: ListExperimentRunsInput) -> ListExperimentRunsO
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListExperimentRuns", method: "CloudWatchOmni/ListExperimentRuns", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "metadata"], []) }
     match move distilled.execute(op, to, call, { f => list_experiment_runs_match(f) }, { res, mode => distilled.json_body<ListExperimentRunsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2803,6 +2860,7 @@ pub fn list_experiments(req: ListExperimentsInput) -> ListExperimentsOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListExperiments", method: "CloudWatchOmni/ListExperiments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "metadata"], []) }
     match move distilled.execute(op, to, call, { f => list_experiments_match(f) }, { res, mode => distilled.json_body<ListExperimentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2879,6 +2937,7 @@ pub fn list_integrations(req: ListIntegrationsInput) -> ListIntegrationsOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListIntegrations", method: "CloudWatchOmni/ListIntegrations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integrations_match(f) }, { res, mode => distilled.json_body<ListIntegrationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2951,6 +3010,7 @@ pub fn list_lookups(req: ListLookupsRequest) -> ListLookupsResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListLookups", method: "CloudWatchOmni/ListLookups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lookups_match(f) }, { res, mode => distilled.json_body<ListLookupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3025,6 +3085,7 @@ pub fn list_omni_dashboards(req: ListOmniDashboardsInput) -> ListOmniDashboardsO
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListOmniDashboards", method: "CloudWatchOmni/ListOmniDashboards", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_omni_dashboards_match(f) }, { res, mode => distilled.json_body<ListOmniDashboardsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3104,6 +3165,7 @@ pub fn list_omni_slos(req: ListOmniSlosInput) -> ListOmniSlosOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListOmniSlos", method: "CloudWatchOmni/ListOmniSlos", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_omni_slos_match(f) }, { res, mode => distilled.json_body<ListOmniSlosOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3179,6 +3241,7 @@ pub fn list_spaces(req: ListSpacesInput) -> ListSpacesOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListSpaces", method: "CloudWatchOmni/ListSpaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_match(f) }, { res, mode => distilled.json_body<ListSpacesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3253,6 +3316,7 @@ pub fn list_spaces_for_organization(req: ListSpacesForOrganizationInput) -> List
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListSpacesForOrganization", method: "CloudWatchOmni/ListSpacesForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_for_organization_match(f) }, { res, mode => distilled.json_body<ListSpacesForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3332,6 +3396,7 @@ pub fn list_telemetry_fields(req: ListTelemetryFieldsRequest) -> ListTelemetryFi
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListTelemetryFields", method: "CloudWatchOmni/ListTelemetryFields", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_telemetry_fields_match(f) }, { res, mode => distilled.json_body<ListTelemetryFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3403,6 +3468,7 @@ pub fn list_telemetry_query_sessions(req: ListTelemetryQuerySessionsRequest) -> 
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListTelemetryQuerySessions", method: "CloudWatchOmni/ListTelemetryQuerySessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_telemetry_query_sessions_match(f) }, { res, mode => distilled.json_body<ListTelemetryQuerySessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3475,6 +3541,7 @@ pub fn list_views(req: ListViewsRequest) -> ListViewsResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.ListViews", method: "CloudWatchOmni/ListViews", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_views_match(f) }, { res, mode => distilled.json_body<ListViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3561,6 +3628,7 @@ pub fn put_experiment_run_results(req: PutExperimentRunResultsInput) -> PutExper
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.PutExperimentRunResults", method: "CloudWatchOmni/PutExperimentRunResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "explanation", "input", "label", "metadata", "output", "requestTemplate"], [], []) }
     match move distilled.execute(op, to, call, { f => put_experiment_run_results_match(f) }, { res, mode => distilled.json_body<PutExperimentRunResultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3630,6 +3698,7 @@ pub fn put_intelligence_configuration(req: PutIntelligenceConfigurationInput) ->
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.PutIntelligenceConfiguration", method: "CloudWatchOmni/PutIntelligenceConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_intelligence_configuration_match(f) }, { res, mode => distilled.json_body<PutIntelligenceConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3674,6 +3743,7 @@ pub fn search_principals(req: SearchPrincipalsInput) -> SearchPrincipalsOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.SearchPrincipals", method: "CloudWatchOmni/SearchPrincipals", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_principals_match(f) }, { res, mode => distilled.json_body<SearchPrincipalsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3763,6 +3833,7 @@ pub fn start_experiment_run(req: StartExperimentRunInput) -> StartExperimentRunO
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.StartExperimentRun", method: "CloudWatchOmni/StartExperimentRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "metadata", "requestTemplate"], ["description", "metadata", "requestTemplate", "statusDetail"], []) }
     match move distilled.execute(op, to, call, { f => start_experiment_run_match(f) }, { res, mode => distilled.json_body<StartExperimentRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3805,6 +3876,7 @@ pub fn start_telemetry_query(req: StartTelemetryQueryRequest) -> StartTelemetryQ
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.StartTelemetryQuery", method: "CloudWatchOmni/StartTelemetryQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_telemetry_query_match(f) }, { res, mode => distilled.json_body<StartTelemetryQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3845,6 +3917,7 @@ pub fn start_telemetry_query_session(req: StartTelemetryQuerySessionRequest) -> 
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.StartTelemetryQuerySession", method: "CloudWatchOmni/StartTelemetryQuerySession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_telemetry_query_session_match(f) }, { res, mode => distilled.json_body<StartTelemetryQuerySessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3891,6 +3964,7 @@ pub fn stop_experiment_run(req: StopExperimentRunInput) -> StopExperimentRunOutp
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.StopExperimentRun", method: "CloudWatchOmni/StopExperimentRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["detail"], ["description", "metadata", "requestTemplate", "statusDetail"], []) }
     match move distilled.execute(op, to, call, { f => stop_experiment_run_match(f) }, { res, mode => distilled.json_body<StopExperimentRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3931,6 +4005,7 @@ pub fn stop_telemetry_query(req: StopTelemetryQueryRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.StopTelemetryQuery", method: "CloudWatchOmni/StopTelemetryQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_telemetry_query_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3970,6 +4045,7 @@ pub fn stop_telemetry_query_session(req: StopTelemetryQuerySessionRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.StopTelemetryQuerySession", method: "CloudWatchOmni/StopTelemetryQuerySession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_telemetry_query_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4014,6 +4090,7 @@ pub fn update_access_profile(req: UpdateAccessProfileInput) -> UpdateAccessProfi
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateAccessProfile", method: "CloudWatchOmni/UpdateAccessProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_profile_match(f) }, { res, mode => distilled.json_body<UpdateAccessProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4063,6 +4140,7 @@ pub fn update_alert(req: UpdateAlertInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateAlert", method: "CloudWatchOmni/UpdateAlert", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_alert_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4110,6 +4188,7 @@ pub fn update_domain(req: UpdateDomainInput) -> UpdateDomainOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateDomain", method: "CloudWatchOmni/UpdateDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_match(f) }, { res, mode => distilled.json_body<UpdateDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4157,6 +4236,7 @@ pub fn update_domain_for_organization(req: UpdateDomainForOrganizationInput) -> 
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateDomainForOrganization", method: "CloudWatchOmni/UpdateDomainForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_for_organization_match(f) }, { res, mode => distilled.json_body<UpdateDomainForOrganizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4206,6 +4286,7 @@ pub fn update_experiment(req: UpdateExperimentInput) -> UpdateExperimentOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateExperiment", method: "CloudWatchOmni/UpdateExperiment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], ["description", "metadata"], []) }
     match move distilled.execute(op, to, call, { f => update_experiment_match(f) }, { res, mode => distilled.json_body<UpdateExperimentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4250,6 +4331,7 @@ pub fn update_integration(req: UpdateIntegrationInput) -> UpdateIntegrationOutpu
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateIntegration", method: "CloudWatchOmni/UpdateIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKeyCredential", "oauthClientCredential", "oauthCodeCredential"], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_match(f) }, { res, mode => distilled.json_body<UpdateIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4295,6 +4377,7 @@ pub fn update_lookup(req: UpdateLookupRequest) -> UpdateLookupResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateLookup", method: "CloudWatchOmni/UpdateLookup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["body"], [], []) }
     match move distilled.execute(op, to, call, { f => update_lookup_match(f) }, { res, mode => distilled.json_body<UpdateLookupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4342,6 +4425,7 @@ pub fn update_omni_dashboard(req: UpdateOmniDashboardInput) -> UpdateOmniDashboa
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateOmniDashboard", method: "CloudWatchOmni/UpdateOmniDashboard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_omni_dashboard_match(f) }, { res, mode => distilled.json_body<UpdateOmniDashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4392,6 +4476,7 @@ pub fn update_omni_slo(req: UpdateOmniSloInput) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateOmniSlo", method: "CloudWatchOmni/UpdateOmniSlo", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_omni_slo_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4438,6 +4523,7 @@ pub fn update_space(req: UpdateSpaceInput) -> UpdateSpaceOutput
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateSpace", method: "CloudWatchOmni/UpdateSpace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_space_match(f) }, { res, mode => distilled.json_body<UpdateSpaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4483,6 +4569,7 @@ pub fn update_view(req: UpdateViewRequest) -> UpdateViewResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "CloudWatchOmni.UpdateView", method: "CloudWatchOmni/UpdateView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_view_match(f) }, { res, mode => distilled.json_body<UpdateViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

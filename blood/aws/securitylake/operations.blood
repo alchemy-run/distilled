@@ -46,6 +46,7 @@ pub fn create_aws_log_source(req: CreateAwsLogSourceRequest) -> CreateAwsLogSour
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.CreateAwsLogSource", method: "SecurityLake/CreateAwsLogSource", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/logsources/aws"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_aws_log_source_match(f) }, { res, mode => distilled.json_body<CreateAwsLogSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn create_custom_log_source(req: CreateCustomLogSourceRequest) -> CreateCust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.CreateCustomLogSource", method: "SecurityLake/CreateCustomLogSource", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/logsources/custom"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_log_source_match(f) }, { res, mode => distilled.json_body<CreateCustomLogSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +166,7 @@ pub fn create_data_lake(req: CreateDataLakeRequest) -> CreateDataLakeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.CreateDataLake", method: "SecurityLake/CreateDataLake", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_lake_match(f) }, { res, mode => distilled.json_body<CreateDataLakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +218,7 @@ pub fn create_data_lake_exception_subscription(req: CreateDataLakeExceptionSubsc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.CreateDataLakeExceptionSubscription", method: "SecurityLake/CreateDataLakeExceptionSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/exceptions/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_lake_exception_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +270,7 @@ pub fn create_data_lake_organization_configuration(req: CreateDataLakeOrganizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.CreateDataLakeOrganizationConfiguration", method: "SecurityLake/CreateDataLakeOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/organization/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_lake_organization_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +323,7 @@ pub fn create_subscriber(req: CreateSubscriberRequest) -> CreateSubscriberRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.CreateSubscriber", method: "SecurityLake/CreateSubscriber", system: "aws-api", attributes: [("url.template", .Str("/v1/subscribers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscriber_match(f) }, { res, mode => distilled.json_body<CreateSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +375,7 @@ pub fn create_subscriber_notification(req: CreateSubscriberNotificationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.CreateSubscriberNotification", method: "SecurityLake/CreateSubscriberNotification", system: "aws-api", attributes: [("url.template", .Str("/v1/subscribers/{subscriberId}/notification"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriberId", distilled.to_value(req.subscriber_id))], ["authorizationApiKeyValue"], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscriber_notification_match(f) }, { res, mode => distilled.json_body<CreateSubscriberNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -422,6 +429,7 @@ pub fn delete_aws_log_source(req: DeleteAwsLogSourceRequest) -> DeleteAwsLogSour
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.DeleteAwsLogSource", method: "SecurityLake/DeleteAwsLogSource", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/logsources/aws/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_aws_log_source_match(f) }, { res, mode => distilled.json_body<DeleteAwsLogSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +476,7 @@ pub fn delete_custom_log_source(req: DeleteCustomLogSourceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.DeleteCustomLogSource", method: "SecurityLake/DeleteCustomLogSource", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/logsources/custom/{sourceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sourceName", distilled.to_value(req.source_name)), ("sourceVersion", distilled.told(req.source_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_log_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +532,7 @@ pub fn delete_data_lake(req: DeleteDataLakeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.DeleteDataLake", method: "SecurityLake/DeleteDataLake", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_lake_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -565,6 +575,7 @@ pub fn delete_data_lake_exception_subscription(req: DeleteDataLakeExceptionSubsc
     let target: str = "/v1/datalake/exceptions/subscription"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.DeleteDataLakeExceptionSubscription", method: "SecurityLake/DeleteDataLakeExceptionSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/exceptions/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_lake_exception_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +625,7 @@ pub fn delete_data_lake_organization_configuration(req: DeleteDataLakeOrganizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.DeleteDataLakeOrganizationConfiguration", method: "SecurityLake/DeleteDataLakeOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/organization/configuration/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_lake_organization_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +671,7 @@ pub fn delete_subscriber(req: DeleteSubscriberRequest) -> ()
     distilled.push_label(mut target, "subscriberId", req.subscriber_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.DeleteSubscriber", method: "SecurityLake/DeleteSubscriber", system: "aws-api", attributes: [("url.template", .Str("/v1/subscribers/{subscriberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriberId", distilled.to_value(req.subscriber_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscriber_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +716,7 @@ pub fn delete_subscriber_notification(req: DeleteSubscriberNotificationRequest) 
     target.push("/notification")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.DeleteSubscriberNotification", method: "SecurityLake/DeleteSubscriberNotification", system: "aws-api", attributes: [("url.template", .Str("/v1/subscribers/{subscriberId}/notification"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriberId", distilled.to_value(req.subscriber_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscriber_notification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +759,7 @@ pub fn deregister_data_lake_delegated_administrator(req: DeregisterDataLakeDeleg
     let target: str = "/v1/datalake/delegate"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.DeregisterDataLakeDelegatedAdministrator", method: "SecurityLake/DeregisterDataLakeDelegatedAdministrator", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/delegate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_data_lake_delegated_administrator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +801,7 @@ pub fn get_data_lake_exception_subscription(req: GetDataLakeExceptionSubscriptio
     let target: str = "/v1/datalake/exceptions/subscription"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.GetDataLakeExceptionSubscription", method: "SecurityLake/GetDataLakeExceptionSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/exceptions/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_lake_exception_subscription_match(f) }, { res, mode => distilled.json_body<GetDataLakeExceptionSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +844,7 @@ pub fn get_data_lake_organization_configuration(req: GetDataLakeOrganizationConf
     let target: str = "/v1/datalake/organization/configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.GetDataLakeOrganizationConfiguration", method: "SecurityLake/GetDataLakeOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/organization/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_lake_organization_configuration_match(f) }, { res, mode => distilled.json_body<GetDataLakeOrganizationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -877,6 +894,7 @@ pub fn get_data_lake_sources(req: GetDataLakeSourcesRequest) -> GetDataLakeSourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.GetDataLakeSources", method: "SecurityLake/GetDataLakeSources", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_lake_sources_match(f) }, { res, mode => distilled.json_body<GetDataLakeSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +972,7 @@ pub fn get_subscriber(req: GetSubscriberRequest) -> GetSubscriberResponse
     distilled.push_label(mut target, "subscriberId", req.subscriber_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.GetSubscriber", method: "SecurityLake/GetSubscriber", system: "aws-api", attributes: [("url.template", .Str("/v1/subscribers/{subscriberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriberId", distilled.to_value(req.subscriber_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscriber_match(f) }, { res, mode => distilled.json_body<GetSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1023,7 @@ pub fn list_data_lake_exceptions(req: ListDataLakeExceptionsRequest) -> ListData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.ListDataLakeExceptions", method: "SecurityLake/ListDataLakeExceptions", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/exceptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_lake_exceptions_match(f) }, { res, mode => distilled.json_body<ListDataLakeExceptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1104,7 @@ pub fn list_data_lakes(req: ListDataLakesRequest) -> ListDataLakesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.ListDataLakes", method: "SecurityLake/ListDataLakes", system: "aws-api", attributes: [("url.template", .Str("/v1/datalakes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("regions", distilled.told(req.regions))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_lakes_match(f) }, { res, mode => distilled.json_body<ListDataLakesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1135,6 +1156,7 @@ pub fn list_log_sources(req: ListLogSourcesRequest) -> ListLogSourcesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.ListLogSources", method: "SecurityLake/ListLogSources", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/logsources/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_log_sources_match(f) }, { res, mode => distilled.json_body<ListLogSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1218,6 +1240,7 @@ pub fn list_subscribers(req: ListSubscribersRequest) -> ListSubscribersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.ListSubscribers", method: "SecurityLake/ListSubscribers", system: "aws-api", attributes: [("url.template", .Str("/v1/subscribers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscribers_match(f) }, { res, mode => distilled.json_body<ListSubscribersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1319,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.ListTagsForResource", method: "SecurityLake/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1344,6 +1368,7 @@ pub fn register_data_lake_delegated_administrator(req: RegisterDataLakeDelegated
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.RegisterDataLakeDelegatedAdministrator", method: "SecurityLake/RegisterDataLakeDelegatedAdministrator", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/delegate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_data_lake_delegated_administrator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1425,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.TagResource", method: "SecurityLake/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1445,6 +1471,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.UntagResource", method: "SecurityLake/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1514,6 +1541,7 @@ pub fn update_data_lake(req: UpdateDataLakeRequest) -> UpdateDataLakeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.UpdateDataLake", method: "SecurityLake/UpdateDataLake", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_lake_match(f) }, { res, mode => distilled.json_body<UpdateDataLakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1564,6 +1592,7 @@ pub fn update_data_lake_exception_subscription(req: UpdateDataLakeExceptionSubsc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.UpdateDataLakeExceptionSubscription", method: "SecurityLake/UpdateDataLakeExceptionSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/datalake/exceptions/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_lake_exception_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1645,7 @@ pub fn update_subscriber(req: UpdateSubscriberRequest) -> UpdateSubscriberRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.UpdateSubscriber", method: "SecurityLake/UpdateSubscriber", system: "aws-api", attributes: [("url.template", .Str("/v1/subscribers/{subscriberId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriberId", distilled.to_value(req.subscriber_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscriber_match(f) }, { res, mode => distilled.json_body<UpdateSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1696,7 @@ pub fn update_subscriber_notification(req: UpdateSubscriberNotificationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SecurityLake.UpdateSubscriberNotification", method: "SecurityLake/UpdateSubscriberNotification", system: "aws-api", attributes: [("url.template", .Str("/v1/subscribers/{subscriberId}/notification"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriberId", distilled.to_value(req.subscriber_id))], ["authorizationApiKeyValue"], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscriber_notification_match(f) }, { res, mode => distilled.json_body<UpdateSubscriberNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

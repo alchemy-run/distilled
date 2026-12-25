@@ -17,6 +17,7 @@ pub fn delete_feature(req: DeleteFeatureRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteFeature", method: "GitLabFeatures/DeleteFeature", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/features/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -32,6 +33,7 @@ pub fn get_features(req: GetFeaturesRequest) -> Vec<APIEntitiesFeature>
     let target: str = "/api/v4/features"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetFeatures", method: "GitLabFeatures/GetFeatures", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/features"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesFeature>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -46,6 +48,7 @@ pub fn get_features_definitions(req: GetFeaturesDefinitionsRequest) -> Vec<APIEn
     let target: str = "/api/v4/features/definitions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetFeaturesDefinitions", method: "GitLabFeatures/GetFeaturesDefinitions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/features/definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesFeatureDefinition>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn update_feature(req: UpdateFeatureRequest) -> APIEntitiesFeature
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateFeature", method: "GitLabFeatures/UpdateFeature", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/features/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesFeature>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

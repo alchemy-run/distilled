@@ -35,6 +35,7 @@ pub fn batch_create_notes_permissions(req: BatchCreateNotesPermissionsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Keep.BatchCreateNotesPermissions", method: "keep/BatchCreateNotesPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("keep")), ("url.template", .Str("v1/{+parent}/permissions:batchCreate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_notes_permissions_match(f) }, { res, mode => distilled.json_body<BatchCreatePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn batch_delete_notes_permissions(req: BatchDeleteNotesPermissionsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Keep.BatchDeleteNotesPermissions", method: "keep/BatchDeleteNotesPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("keep")), ("url.template", .Str("v1/{+parent}/permissions:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_notes_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn create_notes(req: CreateNotesRequest) -> Note
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Keep.CreateNotes", method: "keep/CreateNotes", system: "gcp-api", attributes: [("gcp.client.service", .Str("keep")), ("url.template", .Str("v1/notes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notes_match(f) }, { res, mode => distilled.json_body<Note>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +157,7 @@ pub fn delete_notes(req: DeleteNotesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Keep.DeleteNotes", method: "keep/DeleteNotes", system: "gcp-api", attributes: [("gcp.client.service", .Str("keep")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +193,7 @@ pub fn download_media(req: DownloadMediaRequest) -> Attachment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Keep.DownloadMedia", method: "keep/DownloadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("keep")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("mimeType", distilled.told(req.mime_type)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_media_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +222,7 @@ pub fn get_notes(req: GetNotesRequest) -> Note
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Keep.GetNotes", method: "keep/GetNotes", system: "gcp-api", attributes: [("gcp.client.service", .Str("keep")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notes_match(f) }, { res, mode => distilled.json_body<Note>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +265,7 @@ pub fn list_notes(req: ListNotesRequest) -> ListNotesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Keep.ListNotes", method: "keep/ListNotes", system: "gcp-api", attributes: [("gcp.client.service", .Str("keep")), ("url.template", .Str("v1/notes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notes_match(f) }, { res, mode => distilled.json_body<ListNotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

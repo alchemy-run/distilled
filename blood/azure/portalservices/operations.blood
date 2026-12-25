@@ -22,6 +22,7 @@ pub fn copilot_settings_create_or_update(req: CopilotSettingsCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Portalservices.CopilotSettingsCreateOrUpdate", method: "Portalservices/CopilotSettingsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PortalServices/copilotSettings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.PortalServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CopilotSettingsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_copilot_settings(req: DeleteCopilotSettingsRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Portalservices.DeleteCopilotSettings", method: "Portalservices/DeleteCopilotSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PortalServices/copilotSettings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.PortalServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_copilot_settings(req: GetCopilotSettingsRequest) -> GetCopilotSetting
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Portalservices.GetCopilotSettings", method: "Portalservices/GetCopilotSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PortalServices/copilotSettings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.PortalServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCopilotSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -68,6 +71,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Portalservices.ListOperations", method: "Portalservices/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PortalServices/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.PortalServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -125,6 +129,7 @@ pub fn portal_tenant_compilefile(req: PortalTenantCompilefileRequest) -> Map<str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Portalservices.PortalTenantCompilefile", method: "Portalservices/PortalTenantCompilefile", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PortalServices/compilefile")), ("azure.resource_provider.namespace", .Str("Microsoft.PortalServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -146,6 +151,7 @@ pub fn update_copilot_settings(req: UpdateCopilotSettingsRequest) -> UpdateCopil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Portalservices.UpdateCopilotSettings", method: "Portalservices/UpdateCopilotSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PortalServices/copilotSettings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.PortalServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateCopilotSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

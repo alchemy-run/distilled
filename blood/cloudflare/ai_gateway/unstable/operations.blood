@@ -29,6 +29,7 @@ pub fn commit_policy_draft(req: CommitPolicyDraftRequest) -> CommitPolicyDraftRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CommitPolicyDraft", method: "AiGateway/CommitPolicyDraft", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/commit")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CommitPolicyDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn create_dynamic_routing(req: CreateDynamicRoutingRequest) -> CreateDynamic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDynamicRouting", method: "AiGateway/CreateDynamicRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dynamic_routing_match(f) }, { res, mode => distilled.json_body<CreateDynamicRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn create_dynamic_routing_deployment(req: CreateDynamicRoutingDeploymentRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDynamicRoutingDeployment", method: "AiGateway/CreateDynamicRoutingDeployment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/deployments")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dynamic_routing_deployment_match(f) }, { res, mode => distilled.json_body<CreateDynamicRoutingDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn create_dynamic_routing_version(req: CreateDynamicRoutingVersionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDynamicRoutingVersion", method: "AiGateway/CreateDynamicRoutingVersion", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dynamic_routing_version_match(f) }, { res, mode => distilled.json_body<CreateDynamicRoutingVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +167,7 @@ pub fn create_model_alias(req: CreateModelAliasRequest) -> CreateModelAliasRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateModelAlias", method: "AiGateway/CreateModelAlias", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateModelAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -193,6 +198,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePolicy", method: "AiGateway/CreatePolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -223,6 +229,7 @@ pub fn create_policy_draft(req: CreatePolicyDraftRequest) -> CreatePolicyDraftRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePolicyDraft", method: "AiGateway/CreatePolicyDraft", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePolicyDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -248,6 +255,7 @@ pub fn delete_dynamic_routing(req: DeleteDynamicRoutingRequest) -> DeleteDynamic
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDynamicRouting", method: "AiGateway/DeleteDynamicRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dynamic_routing_match(f) }, { res, mode => distilled.json_body<DeleteDynamicRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +279,7 @@ pub fn delete_model_alias(req: DeleteModelAliasRequest) -> DeleteModelAliasRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteModelAlias", method: "AiGateway/DeleteModelAlias", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteModelAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -290,6 +299,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> DeletePolicyResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePolicy", method: "AiGateway/DeletePolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeletePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -309,6 +319,7 @@ pub fn delete_policy_draft(req: DeletePolicyDraftRequest) -> DeletePolicyDraftRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePolicyDraft", method: "AiGateway/DeletePolicyDraft", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeletePolicyDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -328,6 +339,7 @@ pub fn delete_policy_draft_all(req: DeletePolicyDraftAllRequest) -> DeletePolicy
     target.push("/policy_drafts")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePolicyDraftAll", method: "AiGateway/DeletePolicyDraftAll", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeletePolicyDraftAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -360,6 +372,7 @@ pub fn edit_policy(req: EditPolicyRequest) -> EditPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditPolicy", method: "AiGateway/EditPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -386,6 +399,7 @@ pub fn get_dynamic_routing(req: GetDynamicRoutingRequest) -> GetDynamicRoutingRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDynamicRouting", method: "AiGateway/GetDynamicRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dynamic_routing_match(f) }, { res, mode => distilled.json_body<GetDynamicRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +426,7 @@ pub fn get_dynamic_routing_version(req: GetDynamicRoutingVersionRequest) -> GetD
     distilled.push_label(mut target, "version_id", req.version_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDynamicRoutingVersion", method: "AiGateway/GetDynamicRoutingVersion", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions/{version_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone())), ("cloudflare.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id)), ("version_id", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDynamicRoutingVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -431,6 +446,7 @@ pub fn get_gateway_url(req: GetGatewayUrlRequest) -> Option<str>
     distilled.push_label(mut target, "provider", req.provider)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.GetGatewayUrl", method: "AiGateway/GetGatewayUrl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/url/{provider}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.provider", .Str(req.provider.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("provider", distilled.to_value(req.provider))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -450,6 +466,7 @@ pub fn get_model_alias(req: GetModelAliasRequest) -> GetModelAliasResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetModelAlias", method: "AiGateway/GetModelAlias", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetModelAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -469,6 +486,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPolicy", method: "AiGateway/GetPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -488,6 +506,7 @@ pub fn get_policy_draft(req: GetPolicyDraftRequest) -> GetPolicyDraftResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPolicyDraft", method: "AiGateway/GetPolicyDraft", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPolicyDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -519,6 +538,7 @@ pub fn get_policy_usage(req: GetPolicyUsageRequest) -> GetPolicyUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPolicyUsage", method: "AiGateway/GetPolicyUsage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/{id}/usage")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPolicyUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -548,6 +568,7 @@ pub fn list_dynamic_routing(req: ListDynamicRoutingRequest) -> ListDynamicRoutin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDynamicRouting", method: "AiGateway/ListDynamicRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dynamic_routing_match(f) }, { res, mode => distilled.json_body<ListDynamicRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +598,7 @@ pub fn list_dynamic_routing_deployments(req: ListDynamicRoutingDeploymentsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDynamicRoutingDeployments", method: "AiGateway/ListDynamicRoutingDeployments", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/deployments")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListDynamicRoutingDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -603,6 +625,7 @@ pub fn list_dynamic_routing_versions(req: ListDynamicRoutingVersionsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDynamicRoutingVersions", method: "AiGateway/ListDynamicRoutingVersions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}/versions")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListDynamicRoutingVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -631,6 +654,7 @@ priv fn list_model_aliases_linked(req: ListModelAliasesRequest) -> (Option<Vec<L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListModelAliases", method: "AiGateway/ListModelAliases", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_model_aliases_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -700,6 +724,7 @@ priv fn list_policies_linked(req: ListPoliciesRequest) -> (Option<Vec<ListPolici
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPolicies", method: "AiGateway/ListPolicies", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_policies_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -769,6 +794,7 @@ priv fn list_policy_drafts_linked(req: ListPolicyDraftsRequest) -> (Option<Vec<L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPolicyDrafts", method: "AiGateway/ListPolicyDrafts", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_policy_drafts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -841,6 +867,7 @@ pub fn simulate_policy(req: SimulatePolicyRequest) -> SimulatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.SimulatePolicy", method: "AiGateway/SimulatePolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policies/simulate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<SimulatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -874,6 +901,7 @@ pub fn update_dynamic_routing(req: UpdateDynamicRoutingRequest) -> UpdateDynamic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateDynamicRouting", method: "AiGateway/UpdateDynamicRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/routes/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dynamic_routing_match(f) }, { res, mode => distilled.json_body<UpdateDynamicRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +934,7 @@ pub fn update_model_alias(req: UpdateModelAliasRequest) -> UpdateModelAliasRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateModelAlias", method: "AiGateway/UpdateModelAlias", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/model_aliases/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateModelAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -937,6 +966,7 @@ pub fn update_policy_draft(req: UpdatePolicyDraftRequest) -> UpdatePolicyDraftRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePolicyDraft", method: "AiGateway/UpdatePolicyDraft", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/policy_drafts/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gateway_id", .Str(req.gateway_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gateway_id", distilled.to_value(req.gateway_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdatePolicyDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -33,6 +33,7 @@ pub fn advance_experiment_ramp(req: AdvanceExperimentRampRequest) -> AdvanceRamp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.AdvanceExperimentRamp", method: "Auth0/AdvanceExperimentRamp", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/experiments/{id}/advance-ramp")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => advance_experiment_ramp_match(f) }, { res, mode => distilled.json_body<AdvanceRampResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn create_action_module(req: CreateActionModuleRequest) -> CreateActionModul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateActionModule", method: "Auth0/CreateActionModule", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_action_module_match(f) }, { res, mode => distilled.json_body<CreateActionModuleResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn create_action_module_rollback(req: CreateActionModuleRollbackRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateActionModuleRollback", method: "Auth0/CreateActionModuleRollback", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules/{id}/rollback")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_action_module_rollback_match(f) }, { res, mode => distilled.json_body<RollbackActionModuleResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +147,7 @@ pub fn create_action_module_version(req: CreateActionModuleVersionRequest) -> Cr
     target.push("/versions")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Auth0.CreateActionModuleVersion", method: "Auth0/CreateActionModuleVersion", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules/{id}/versions")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_action_module_version_match(f) }, { res, mode => distilled.json_body<CreateActionModuleVersionResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn create_agent(req: CreateAgentRequest) -> AgentResponseContent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateAgent", method: "Auth0/CreateAgent", system: "auth0-api", attributes: [("url.template", .Str("/agents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_match(f) }, { res, mode => distilled.json_body<AgentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn create_client_profile(req: CreateClientProfileRequest) -> ClientProfile
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateClientProfile", method: "Auth0/CreateClientProfile", system: "auth0-api", attributes: [("url.template", .Str("/client-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_client_profile_match(f) }, { res, mode => distilled.json_body<ClientProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +267,7 @@ pub fn create_experiment(req: CreateExperimentRequest) -> CreateExperimentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateExperiment", method: "Auth0/CreateExperiment", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/experiments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experiment_match(f) }, { res, mode => distilled.json_body<CreateExperimentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +305,7 @@ pub fn create_feature_flag(req: CreateFeatureFlagRequest) -> CreateFeatureFlagRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateFeatureFlag", method: "Auth0/CreateFeatureFlag", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_feature_flag_match(f) }, { res, mode => distilled.json_body<CreateFeatureFlagResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +341,7 @@ pub fn create_keys_network_acls(req: CreateKeysNetworkAclsRequest) -> CreateKeys
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateKeysNetworkAcls", method: "Auth0/CreateKeysNetworkAcls", system: "auth0-api", attributes: [("url.template", .Str("/keys/network-acls"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_keys_network_acls_match(f) }, { res, mode => distilled.json_body<CreateKeysNetworkAclsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +374,7 @@ pub fn create_metric_stream(req: CreateMetricStreamRequest) -> CreateMetricStrea
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateMetricStream", method: "Auth0/CreateMetricStream", system: "auth0-api", attributes: [("url.template", .Str("/metric-streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_metric_stream_match(f) }, { res, mode => distilled.json_body<CreateMetricStreamResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +413,7 @@ pub fn create_organization_client(req: CreateOrganizationClientRequest) -> Vec<O
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateOrganizationClient", method: "Auth0/CreateOrganizationClient", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/clients")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_client_match(f) }, { res, mode => distilled.json_body<Vec<OrganizationClient>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +460,7 @@ pub fn create_organization_connection(req: CreateOrganizationConnectionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateOrganizationConnection", method: "Auth0/CreateOrganizationConnection", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/connections")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_connection_match(f) }, { res, mode => distilled.json_body<CreateOrganizationAllConnectionResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +506,7 @@ pub fn create_organization_template(req: CreateOrganizationTemplateRequest) -> O
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateOrganizationTemplate", method: "Auth0/CreateOrganizationTemplate", system: "auth0-api", attributes: [("url.template", .Str("/organization-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_template_match(f) }, { res, mode => distilled.json_body<OrganizationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +545,7 @@ pub fn create_portal(req: CreatePortalRequest) -> Portal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreatePortal", method: "Auth0/CreatePortal", system: "auth0-api", attributes: [("url.template", .Str("/portals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_portal_match(f) }, { res, mode => distilled.json_body<Portal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +583,7 @@ pub fn create_rate_limit_policy(req: CreateRateLimitPolicyRequest) -> CreateRate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateRateLimitPolicy", method: "Auth0/CreateRateLimitPolicy", system: "auth0-api", attributes: [("url.template", .Str("/rate-limit-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rate_limit_policy_match(f) }, { res, mode => distilled.json_body<CreateRateLimitPolicyResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +621,7 @@ pub fn create_segment(req: CreateSegmentRequest) -> CreateSegmentResponseContent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateSegment", method: "Auth0/CreateSegment", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_segment_match(f) }, { res, mode => distilled.json_body<CreateSegmentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +657,7 @@ pub fn create_user_attribute_profile(req: CreateUserAttributeProfileRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateUserAttributeProfile", method: "Auth0/CreateUserAttributeProfile", system: "auth0-api", attributes: [("url.template", .Str("/user-attribute-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_attribute_profile_match(f) }, { res, mode => distilled.json_body<CreateUserAttributeProfileResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +696,7 @@ pub fn create_variation(req: CreateVariationRequest) -> CreateVariationResponseC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateVariation", method: "Auth0/CreateVariation", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags/{id}/variations")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_variation_match(f) }, { res, mode => distilled.json_body<CreateVariationResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +735,7 @@ pub fn create_workload_identity_issuer(req: CreateWorkloadIdentityIssuerRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.CreateWorkloadIdentityIssuer", method: "Auth0/CreateWorkloadIdentityIssuer", system: "auth0-api", attributes: [("url.template", .Str("/workload-identity-issuers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workload_identity_issuer_match(f) }, { res, mode => distilled.json_body<WorkloadIdentityIssuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +767,7 @@ pub fn delete_action_module(req: DeleteActionModuleRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteActionModule", method: "Auth0/DeleteActionModule", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_action_module_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +796,7 @@ pub fn delete_agent(req: DeleteAgentRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteAgent", method: "Auth0/DeleteAgent", system: "auth0-api", attributes: [("url.template", .Str("/agents/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +824,7 @@ pub fn delete_client_profile(req: DeleteClientProfileRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteClientProfile", method: "Auth0/DeleteClientProfile", system: "auth0-api", attributes: [("url.template", .Str("/client-profiles/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_client_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +852,7 @@ pub fn delete_experiment(req: DeleteExperimentRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteExperiment", method: "Auth0/DeleteExperiment", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/experiments/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_experiment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +879,7 @@ pub fn delete_feature_flag(req: DeleteFeatureFlagRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteFeatureFlag", method: "Auth0/DeleteFeatureFlag", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_feature_flag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +907,7 @@ pub fn delete_keys_network_acls(req: DeleteKeysNetworkAclsRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteKeysNetworkAcls", method: "Auth0/DeleteKeysNetworkAcls", system: "auth0-api", attributes: [("url.template", .Str("/keys/network-acls/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_keys_network_acls_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +934,7 @@ pub fn delete_metric_stream(req: DeleteMetricStreamRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteMetricStream", method: "Auth0/DeleteMetricStream", system: "auth0-api", attributes: [("url.template", .Str("/metric-streams/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_metric_stream_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +970,7 @@ pub fn delete_organization_clients(req: DeleteOrganizationClientsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.DeleteOrganizationClients", method: "Auth0/DeleteOrganizationClients", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/clients")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_clients_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +999,7 @@ pub fn delete_organization_connection(req: DeleteOrganizationConnectionRequest) 
     distilled.push_label(mut target, "connection_id", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteOrganizationConnection", method: "Auth0/DeleteOrganizationConnection", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/connections/{connection_id}")), ("auth0.id", .Str(req.id.clone())), ("auth0.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1027,7 @@ pub fn delete_organization_organization_template(req: DeleteOrganizationOrganiza
     distilled.push_label(mut target, "template_id", req.template_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteOrganizationOrganizationTemplate", method: "Auth0/DeleteOrganizationOrganizationTemplate", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/organization-templates/{template_id}")), ("auth0.id", .Str(req.id.clone())), ("auth0.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("template_id", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_organization_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1057,7 @@ pub fn delete_organization_template(req: DeleteOrganizationTemplateRequest) -> (
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteOrganizationTemplate", method: "Auth0/DeleteOrganizationTemplate", system: "auth0-api", attributes: [("url.template", .Str("/organization-templates/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1055,6 +1085,7 @@ pub fn delete_portal(req: DeletePortalRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeletePortal", method: "Auth0/DeletePortal", system: "auth0-api", attributes: [("url.template", .Str("/portals/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_portal_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1082,6 +1113,7 @@ pub fn delete_rate_limit_policy(req: DeleteRateLimitPolicyRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteRateLimitPolicy", method: "Auth0/DeleteRateLimitPolicy", system: "auth0-api", attributes: [("url.template", .Str("/rate-limit-policies/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rate_limit_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1109,6 +1141,7 @@ pub fn delete_segment(req: DeleteSegmentRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteSegment", method: "Auth0/DeleteSegment", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/segments/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_segment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1166,7 @@ pub fn delete_user_attribute_profile(req: DeleteUserAttributeProfileRequest) -> 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteUserAttributeProfile", method: "Auth0/DeleteUserAttributeProfile", system: "auth0-api", attributes: [("url.template", .Str("/user-attribute-profiles/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_attribute_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1161,6 +1195,7 @@ pub fn delete_user_consent_signing_key(req: DeleteUserConsentSigningKeyRequest) 
     distilled.push_label(mut target, "kid", req.kid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteUserConsentSigningKey", method: "Auth0/DeleteUserConsentSigningKey", system: "auth0-api", attributes: [("url.template", .Str("/users/{id}/consent-signing-keys/{kid}")), ("auth0.id", .Str(req.id.clone())), ("auth0.kid", .Str(req.kid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("kid", distilled.to_value(req.kid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_consent_signing_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1191,6 +1226,7 @@ pub fn delete_variation(req: DeleteVariationRequest) -> ()
     distilled.push_label(mut target, "vid", req.vid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteVariation", method: "Auth0/DeleteVariation", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags/{id}/variations/{vid}")), ("auth0.id", .Str(req.id.clone())), ("auth0.vid", .Str(req.vid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("vid", distilled.to_value(req.vid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_variation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1220,6 +1256,7 @@ pub fn delete_workload_identity_issuer(req: DeleteWorkloadIdentityIssuerRequest)
     distilled.push_label(mut target, "issuer_id", req.issuer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Auth0.DeleteWorkloadIdentityIssuer", method: "Auth0/DeleteWorkloadIdentityIssuer", system: "auth0-api", attributes: [("url.template", .Str("/workload-identity-issuers/{issuer_id}")), ("auth0.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuer_id", distilled.to_value(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workload_identity_issuer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1250,6 +1287,7 @@ pub fn get_action_module(req: GetActionModuleRequest) -> GetActionModuleResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetActionModule", method: "Auth0/GetActionModule", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_module_match(f) }, { res, mode => distilled.json_body<GetActionModuleResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1326,7 @@ pub fn get_action_module_actions(req: GetActionModuleActionsRequest) -> GetActio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetActionModuleActions", method: "Auth0/GetActionModuleActions", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules/{id}/actions")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_module_actions_match(f) }, { res, mode => distilled.json_body<GetActionModuleActionsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1355,6 +1394,7 @@ pub fn get_action_modules(req: GetActionModulesRequest) -> GetActionModulesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetActionModules", method: "Auth0/GetActionModules", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_modules_match(f) }, { res, mode => distilled.json_body<GetActionModulesResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1460,7 @@ pub fn get_action_module_version(req: GetActionModuleVersionRequest) -> GetActio
     distilled.push_label(mut target, "versionId", req.version_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetActionModuleVersion", method: "Auth0/GetActionModuleVersion", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules/{id}/versions/{versionId}")), ("auth0.id", .Str(req.id.clone())), ("auth0.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("versionId", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_module_version_match(f) }, { res, mode => distilled.json_body<GetActionModuleVersionResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1457,6 +1498,7 @@ pub fn get_action_module_versions(req: GetActionModuleVersionsRequest) -> GetAct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetActionModuleVersions", method: "Auth0/GetActionModuleVersions", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules/{id}/versions")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_module_versions_match(f) }, { res, mode => distilled.json_body<GetActionModuleVersionsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1561,7 @@ pub fn get_agent(req: GetAgentRequest) -> AgentResponseContent
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetAgent", method: "Auth0/GetAgent", system: "auth0-api", attributes: [("url.template", .Str("/agents/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_match(f) }, { res, mode => distilled.json_body<AgentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1593,7 @@ pub fn get_agents(req: GetAgentsRequest) -> ListAgentsResponseContent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetAgents", method: "Auth0/GetAgents", system: "auth0-api", attributes: [("url.template", .Str("/agents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agents_match(f) }, { res, mode => distilled.json_body<ListAgentsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1610,6 +1654,7 @@ pub fn get_all_keys_network_acls(req: GetAllKeysNetworkAclsRequest) -> GetAllKey
     let target: str = "/keys/network-acls"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetAllKeysNetworkAcls", method: "Auth0/GetAllKeysNetworkAcls", system: "auth0-api", attributes: [("url.template", .Str("/keys/network-acls"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_keys_network_acls_match(f) }, { res, mode => distilled.json_body<GetAllKeysNetworkAclsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1661,6 +1706,7 @@ pub fn get_client_grants_search(req: GetClientGrantsSearchRequest) -> SearchClie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetClientGrantsSearch", method: "Auth0/GetClientGrantsSearch", system: "auth0-api", attributes: [("url.template", .Str("/client-grants/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("parser", distilled.told(req.parser)), ("fields", distilled.told(req.fields)), ("include_fields", distilled.told(req.include_fields)), ("take", distilled.told(req.take)), ("from", distilled.told(req.r#from)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_client_grants_search_match(f) }, { res, mode => distilled.json_body<SearchClientGrantsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1724,6 +1770,7 @@ pub fn get_client_profile(req: GetClientProfileRequest) -> ClientProfile
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetClientProfile", method: "Auth0/GetClientProfile", system: "auth0-api", attributes: [("url.template", .Str("/client-profiles/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_client_profile_match(f) }, { res, mode => distilled.json_body<ClientProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1758,6 +1805,7 @@ pub fn get_client_profiles(req: GetClientProfilesRequest) -> ListClientProfilesP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetClientProfiles", method: "Auth0/GetClientProfiles", system: "auth0-api", attributes: [("url.template", .Str("/client-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_client_profiles_match(f) }, { res, mode => distilled.json_body<ListClientProfilesPaginatedResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1845,6 +1893,7 @@ pub fn get_clients_search(req: GetClientsSearchRequest) -> SearchClientsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetClientsSearch", method: "Auth0/GetClientsSearch", system: "auth0-api", attributes: [("url.template", .Str("/clients/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("parser", distilled.told(req.parser)), ("fields", distilled.told(req.fields)), ("include_fields", distilled.told(req.include_fields)), ("take", distilled.told(req.take)), ("from", distilled.told(req.r#from)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_clients_search_match(f) }, { res, mode => distilled.json_body<SearchClientsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1905,6 +1954,7 @@ pub fn get_experiment(req: GetExperimentRequest) -> GetExperimentResponseContent
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetExperiment", method: "Auth0/GetExperiment", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/experiments/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_match(f) }, { res, mode => distilled.json_body<GetExperimentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1945,6 +1995,7 @@ pub fn get_experiments(req: GetExperimentsRequest) -> ListExperimentsResponseCon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetExperiments", method: "Auth0/GetExperiments", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/experiments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("take", distilled.told(req.take)), ("status", distilled.told(req.status)), ("authentication_flow", distilled.told(req.authentication_flow)), ("feature_flag_id", distilled.told(req.feature_flag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiments_match(f) }, { res, mode => distilled.json_body<ListExperimentsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2055,7 @@ pub fn get_feature_flag(req: GetFeatureFlagRequest) -> GetFeatureFlagResponseCon
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetFeatureFlag", method: "Auth0/GetFeatureFlag", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flag_match(f) }, { res, mode => distilled.json_body<GetFeatureFlagResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2040,6 +2092,7 @@ pub fn get_feature_flags(req: GetFeatureFlagsRequest) -> ListFeatureFlagsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetFeatureFlags", method: "Auth0/GetFeatureFlags", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("take", distilled.told(req.take)), ("type", distilled.told(req.r#type)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flags_match(f) }, { res, mode => distilled.json_body<ListFeatureFlagsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2101,6 +2154,7 @@ pub fn get_keys_network_acls(req: GetKeysNetworkAclsRequest) -> NetworkAclKey
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetKeysNetworkAcls", method: "Auth0/GetKeysNetworkAcls", system: "auth0-api", attributes: [("url.template", .Str("/keys/network-acls/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_keys_network_acls_match(f) }, { res, mode => distilled.json_body<NetworkAclKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2127,6 +2181,7 @@ pub fn get_metric_stream(req: GetMetricStreamRequest) -> GetMetricStreamResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetMetricStream", method: "Auth0/GetMetricStream", system: "auth0-api", attributes: [("url.template", .Str("/metric-streams/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metric_stream_match(f) }, { res, mode => distilled.json_body<GetMetricStreamResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2212,7 @@ pub fn get_metric_streams(req: GetMetricStreamsRequest) -> ListMetricStreamsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetMetricStreams", method: "Auth0/GetMetricStreams", system: "auth0-api", attributes: [("url.template", .Str("/metric-streams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metric_streams_match(f) }, { res, mode => distilled.json_body<ListMetricStreamsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2188,6 +2244,7 @@ pub fn get_organization_client(req: GetOrganizationClientRequest) -> GetOrganiza
     distilled.push_label(mut target, "client_id", req.client_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationClient", method: "Auth0/GetOrganizationClient", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/clients/{client_id}")), ("auth0.id", .Str(req.id.clone())), ("auth0.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("client_id", distilled.to_value(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_client_match(f) }, { res, mode => distilled.json_body<GetOrganizationClientResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2229,6 +2286,7 @@ pub fn get_organization_clients(req: GetOrganizationClientsRequest) -> ListOrgan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationClients", method: "Auth0/GetOrganizationClients", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/clients")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("from", distilled.told(req.r#from)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_clients_match(f) }, { res, mode => distilled.json_body<ListOrganizationClientsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2292,6 +2350,7 @@ pub fn get_organization_connection(req: GetOrganizationConnectionRequest) -> Get
     distilled.push_label(mut target, "connection_id", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationConnection", method: "Auth0/GetOrganizationConnection", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/connections/{connection_id}")), ("auth0.id", .Str(req.id.clone())), ("auth0.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_connection_match(f) }, { res, mode => distilled.json_body<GetOrganizationAllConnectionResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2330,6 +2389,7 @@ pub fn get_organization_connections(req: GetOrganizationConnectionsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationConnections", method: "Auth0/GetOrganizationConnections", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/connections")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("include_totals", distilled.told(req.include_totals)), ("is_enabled", distilled.told(req.is_enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_connections_match(f) }, { res, mode => distilled.json_body<ListOrganizationAllConnectionsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2392,6 +2452,7 @@ pub fn get_organization_organization_templates(req: GetOrganizationOrganizationT
     target.push("/organization-templates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationOrganizationTemplates", method: "Auth0/GetOrganizationOrganizationTemplates", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/organization-templates")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_organization_templates_match(f) }, { res, mode => distilled.json_body<OrganizationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2489,7 @@ pub fn get_organization_role_groups(req: GetOrganizationRoleGroupsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationRoleGroups", method: "Auth0/GetOrganizationRoleGroups", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{organization_id}/roles/{role_id}/groups")), ("auth0.organization_id", .Str(req.organization_id.clone())), ("auth0.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("role_id", distilled.to_value(req.role_id)), ("from", distilled.told(req.r#from)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_role_groups_match(f) }, { res, mode => distilled.json_body<ListOrganizationRoleGroupsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2508,6 +2570,7 @@ pub fn get_organization_role_members(req: GetOrganizationRoleMembersRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationRoleMembers", method: "Auth0/GetOrganizationRoleMembers", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/roles/{role_id}/members")), ("auth0.id", .Str(req.id.clone())), ("auth0.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("role_id", distilled.to_value(req.role_id)), ("from", distilled.told(req.r#from)), ("take", distilled.told(req.take)), ("fields", distilled.told(req.fields)), ("include_fields", distilled.told(req.include_fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_role_members_match(f) }, { res, mode => distilled.json_body<ListOrganizationRoleMembersResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2568,6 +2631,7 @@ pub fn get_organization_template(req: GetOrganizationTemplateRequest) -> Organiz
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationTemplate", method: "Auth0/GetOrganizationTemplate", system: "auth0-api", attributes: [("url.template", .Str("/organization-templates/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_template_match(f) }, { res, mode => distilled.json_body<OrganizationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2602,6 +2666,7 @@ pub fn get_organization_template_organizations(req: GetOrganizationTemplateOrgan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationTemplateOrganizations", method: "Auth0/GetOrganizationTemplateOrganizations", system: "auth0-api", attributes: [("url.template", .Str("/organization-templates/{id}/organizations")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("from", distilled.told(req.r#from)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_template_organizations_match(f) }, { res, mode => distilled.json_body<ListTemplateOrganizationsPaginatedResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2634,6 +2699,7 @@ pub fn get_organization_templates(req: GetOrganizationTemplatesRequest) -> ListO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetOrganizationTemplates", method: "Auth0/GetOrganizationTemplates", system: "auth0-api", attributes: [("url.template", .Str("/organization-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_templates_match(f) }, { res, mode => distilled.json_body<ListOrganizationTemplatesPaginatedResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2660,6 +2726,7 @@ pub fn get_portal(req: GetPortalRequest) -> Portal
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetPortal", method: "Auth0/GetPortal", system: "auth0-api", attributes: [("url.template", .Str("/portals/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_portal_match(f) }, { res, mode => distilled.json_body<Portal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2700,6 +2767,7 @@ pub fn get_rate_limit_policies(req: GetRateLimitPoliciesRequest) -> ListRateLimi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetRateLimitPolicies", method: "Auth0/GetRateLimitPolicies", system: "auth0-api", attributes: [("url.template", .Str("/rate-limit-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource", distilled.told(req.resource)), ("consumer", distilled.told(req.consumer)), ("consumer_selector", distilled.told(req.consumer_selector)), ("take", distilled.told(req.take)), ("from", distilled.told(req.r#from))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rate_limit_policies_match(f) }, { res, mode => distilled.json_body<ListRateLimitPoliciesPaginatedResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2760,6 +2828,7 @@ pub fn get_rate_limit_policy(req: GetRateLimitPolicyRequest) -> GetRateLimitPoli
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetRateLimitPolicy", method: "Auth0/GetRateLimitPolicy", system: "auth0-api", attributes: [("url.template", .Str("/rate-limit-policies/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rate_limit_policy_match(f) }, { res, mode => distilled.json_body<GetRateLimitPolicyResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2803,6 +2872,7 @@ pub fn get_refresh_tokens(req: GetRefreshTokensRequest) -> GetRefreshTokensPagin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetRefreshTokens", method: "Auth0/GetRefreshTokens", system: "auth0-api", attributes: [("url.template", .Str("/refresh-tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("client_id", distilled.told(req.client_id)), ("from", distilled.told(req.r#from)), ("take", distilled.told(req.take)), ("fields", distilled.told(req.fields)), ("include_fields", distilled.told(req.include_fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_refresh_tokens_match(f) }, { res, mode => distilled.json_body<GetRefreshTokensPaginatedResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2888,6 +2958,7 @@ pub fn get_resource_servers_search(req: GetResourceServersSearchRequest) -> Sear
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetResourceServersSearch", method: "Auth0/GetResourceServersSearch", system: "auth0-api", attributes: [("url.template", .Str("/resource-servers/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("parser", distilled.told(req.parser)), ("fields", distilled.told(req.fields)), ("include_fields", distilled.told(req.include_fields)), ("take", distilled.told(req.take)), ("from", distilled.told(req.r#from)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_servers_search_match(f) }, { res, mode => distilled.json_body<SearchResourceServersResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2970,6 +3041,7 @@ pub fn get_search(req: GetSearchRequest) -> SearchOrganizationsPaginatedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetSearch", method: "Auth0/GetSearch", system: "auth0-api", attributes: [("url.template", .Str("/organizations/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("parser", distilled.told(req.parser)), ("take", distilled.told(req.take)), ("from", distilled.told(req.r#from)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_search_match(f) }, { res, mode => distilled.json_body<SearchOrganizationsPaginatedResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3029,6 +3101,7 @@ pub fn get_segment(req: GetSegmentRequest) -> GetSegmentResponseContent
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetSegment", method: "Auth0/GetSegment", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/segments/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_match(f) }, { res, mode => distilled.json_body<GetSegmentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3065,6 +3138,7 @@ pub fn get_segments(req: GetSegmentsRequest) -> ListSegmentsResponseContent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetSegments", method: "Auth0/GetSegments", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("take", distilled.told(req.take)), ("type", distilled.told(req.r#type)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segments_match(f) }, { res, mode => distilled.json_body<ListSegmentsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3124,6 +3198,7 @@ pub fn get_supplemental_signals(req: GetSupplementalSignalsRequest) -> GetSupple
     let target: str = "/supplemental-signals"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetSupplementalSignals", method: "Auth0/GetSupplementalSignals", system: "auth0-api", attributes: [("url.template", .Str("/supplemental-signals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supplemental_signals_match(f) }, { res, mode => distilled.json_body<GetSupplementalSignalsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3151,6 +3226,7 @@ pub fn get_user_attribute_profile(req: GetUserAttributeProfileRequest) -> GetUse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetUserAttributeProfile", method: "Auth0/GetUserAttributeProfile", system: "auth0-api", attributes: [("url.template", .Str("/user-attribute-profiles/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_attribute_profile_match(f) }, { res, mode => distilled.json_body<GetUserAttributeProfileResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3183,6 +3259,7 @@ pub fn get_user_attribute_profiles(req: GetUserAttributeProfilesRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetUserAttributeProfiles", method: "Auth0/GetUserAttributeProfiles", system: "auth0-api", attributes: [("url.template", .Str("/user-attribute-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_attribute_profiles_match(f) }, { res, mode => distilled.json_body<ListUserAttributeProfilesPaginatedResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3242,6 +3319,7 @@ pub fn get_user_attribute_profile_template(req: GetUserAttributeProfileTemplateR
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetUserAttributeProfileTemplate", method: "Auth0/GetUserAttributeProfileTemplate", system: "auth0-api", attributes: [("url.template", .Str("/user-attribute-profiles/templates/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_attribute_profile_template_match(f) }, { res, mode => distilled.json_body<GetUserAttributeProfileTemplateResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3265,6 +3343,7 @@ pub fn get_user_attribute_profile_templates(req: GetUserAttributeProfileTemplate
     let target: str = "/user-attribute-profiles/templates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetUserAttributeProfileTemplates", method: "Auth0/GetUserAttributeProfileTemplates", system: "auth0-api", attributes: [("url.template", .Str("/user-attribute-profiles/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_attribute_profile_templates_match(f) }, { res, mode => distilled.json_body<ListUserAttributeProfileTemplateResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3294,6 +3373,7 @@ pub fn get_user_consent_signing_key(req: GetUserConsentSigningKeyRequest) -> Con
     distilled.push_label(mut target, "kid", req.kid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetUserConsentSigningKey", method: "Auth0/GetUserConsentSigningKey", system: "auth0-api", attributes: [("url.template", .Str("/users/{id}/consent-signing-keys/{kid}")), ("auth0.id", .Str(req.id.clone())), ("auth0.kid", .Str(req.kid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("kid", distilled.to_value(req.kid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_consent_signing_key_match(f) }, { res, mode => distilled.json_body<ConsentSigningKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3324,6 +3404,7 @@ pub fn get_user_consent_signing_keys(req: GetUserConsentSigningKeysRequest) -> L
     target.push("/consent-signing-keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetUserConsentSigningKeys", method: "Auth0/GetUserConsentSigningKeys", system: "auth0-api", attributes: [("url.template", .Str("/users/{id}/consent-signing-keys")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_consent_signing_keys_match(f) }, { res, mode => distilled.json_body<ListUserConsentSigningKeysResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3352,6 +3433,7 @@ pub fn get_variation(req: GetVariationRequest) -> GetVariationResponseContent
     distilled.push_label(mut target, "vid", req.vid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetVariation", method: "Auth0/GetVariation", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags/{id}/variations/{vid}")), ("auth0.id", .Str(req.id.clone())), ("auth0.vid", .Str(req.vid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("vid", distilled.to_value(req.vid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_variation_match(f) }, { res, mode => distilled.json_body<GetVariationResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3380,6 +3462,7 @@ pub fn get_variations(req: GetVariationsRequest) -> ListVariationsResponseConten
     target.push("/variations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetVariations", method: "Auth0/GetVariations", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags/{id}/variations")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_variations_match(f) }, { res, mode => distilled.json_body<ListVariationsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3408,6 +3491,7 @@ pub fn get_workload_identity_issuer(req: GetWorkloadIdentityIssuerRequest) -> Wo
     distilled.push_label(mut target, "issuer_id", req.issuer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetWorkloadIdentityIssuer", method: "Auth0/GetWorkloadIdentityIssuer", system: "auth0-api", attributes: [("url.template", .Str("/workload-identity-issuers/{issuer_id}")), ("auth0.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuer_id", distilled.to_value(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_identity_issuer_match(f) }, { res, mode => distilled.json_body<WorkloadIdentityIssuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3441,6 +3525,7 @@ pub fn get_workload_identity_issuers(req: GetWorkloadIdentityIssuersRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.GetWorkloadIdentityIssuers", method: "Auth0/GetWorkloadIdentityIssuers", system: "auth0-api", attributes: [("url.template", .Str("/workload-identity-issuers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.told(req.r#from)), ("take", distilled.told(req.take))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workload_identity_issuers_match(f) }, { res, mode => distilled.json_body<ListWorkloadIdentityIssuersPaginatedResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3499,6 +3584,7 @@ pub fn list_portals(req: ListPortalsRequest) -> ListPortalsResponseContent
     let target: str = "/portals"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Auth0.ListPortals", method: "Auth0/ListPortals", system: "auth0-api", attributes: [("url.template", .Str("/portals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_portals_match(f) }, { res, mode => distilled.json_body<ListPortalsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3527,6 +3613,7 @@ pub fn put_organization_organization_template(req: PutOrganizationOrganizationTe
     distilled.push_label(mut target, "template_id", req.template_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Auth0.PutOrganizationOrganizationTemplate", method: "Auth0/PutOrganizationOrganizationTemplate", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/organization-templates/{template_id}")), ("auth0.id", .Str(req.id.clone())), ("auth0.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("template_id", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_organization_organization_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3561,6 +3648,7 @@ pub fn revoke_refresh_tokens(req: RevokeRefreshTokensRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.RevokeRefreshTokens", method: "Auth0/RevokeRefreshTokens", system: "auth0-api", attributes: [("url.template", .Str("/refresh-tokens/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_refresh_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3599,6 +3687,7 @@ pub fn update_action_module(req: UpdateActionModuleRequest) -> UpdateActionModul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateActionModule", method: "Auth0/UpdateActionModule", system: "auth0-api", attributes: [("url.template", .Str("/actions/modules/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => update_action_module_match(f) }, { res, mode => distilled.json_body<UpdateActionModuleResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3635,6 +3724,7 @@ pub fn update_agent(req: UpdateAgentRequest) -> AgentResponseContent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateAgent", method: "Auth0/UpdateAgent", system: "auth0-api", attributes: [("url.template", .Str("/agents/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_agent_match(f) }, { res, mode => distilled.json_body<AgentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3674,6 +3764,7 @@ pub fn update_client_profile(req: UpdateClientProfileRequest) -> ClientProfile
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateClientProfile", method: "Auth0/UpdateClientProfile", system: "auth0-api", attributes: [("url.template", .Str("/client-profiles/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_client_profile_match(f) }, { res, mode => distilled.json_body<ClientProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3717,6 +3808,7 @@ pub fn update_experiment(req: UpdateExperimentRequest) -> UpdateExperimentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateExperiment", method: "Auth0/UpdateExperiment", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/experiments/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experiment_match(f) }, { res, mode => distilled.json_body<UpdateExperimentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3756,6 +3848,7 @@ pub fn update_feature_flag(req: UpdateFeatureFlagRequest) -> UpdateFeatureFlagRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateFeatureFlag", method: "Auth0/UpdateFeatureFlag", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_feature_flag_match(f) }, { res, mode => distilled.json_body<UpdateFeatureFlagResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3795,6 +3888,7 @@ pub fn update_metric_stream(req: UpdateMetricStreamRequest) -> UpdateMetricStrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateMetricStream", method: "Auth0/UpdateMetricStream", system: "auth0-api", attributes: [("url.template", .Str("/metric-streams/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => update_metric_stream_match(f) }, { res, mode => distilled.json_body<UpdateMetricStreamResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3834,6 +3928,7 @@ pub fn update_organization_client(req: UpdateOrganizationClientRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateOrganizationClient", method: "Auth0/UpdateOrganizationClient", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/clients/{client_id}")), ("auth0.id", .Str(req.id.clone())), ("auth0.client_id", .Str(req.client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("client_id", distilled.to_value(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_client_match(f) }, { res, mode => distilled.json_body<UpdateOrganizationClientResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3876,6 +3971,7 @@ pub fn update_organization_connection(req: UpdateOrganizationConnectionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateOrganizationConnection", method: "Auth0/UpdateOrganizationConnection", system: "auth0-api", attributes: [("url.template", .Str("/organizations/{id}/connections/{connection_id}")), ("auth0.id", .Str(req.id.clone())), ("auth0.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_connection_match(f) }, { res, mode => distilled.json_body<UpdateOrganizationAllConnectionResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3921,6 +4017,7 @@ pub fn update_organization_template(req: UpdateOrganizationTemplateRequest) -> O
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateOrganizationTemplate", method: "Auth0/UpdateOrganizationTemplate", system: "auth0-api", attributes: [("url.template", .Str("/organization-templates/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_template_match(f) }, { res, mode => distilled.json_body<OrganizationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3961,6 +4058,7 @@ pub fn update_portal(req: UpdatePortalRequest) -> Portal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdatePortal", method: "Auth0/UpdatePortal", system: "auth0-api", attributes: [("url.template", .Str("/portals/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_portal_match(f) }, { res, mode => distilled.json_body<Portal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3996,6 +4094,7 @@ pub fn update_rate_limit_policy(req: UpdateRateLimitPolicyRequest) -> UpdateRate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateRateLimitPolicy", method: "Auth0/UpdateRateLimitPolicy", system: "auth0-api", attributes: [("url.template", .Str("/rate-limit-policies/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rate_limit_policy_match(f) }, { res, mode => distilled.json_body<UpdateRateLimitPolicyResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4036,6 +4135,7 @@ pub fn update_segment(req: UpdateSegmentRequest) -> UpdateSegmentResponseContent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateSegment", method: "Auth0/UpdateSegment", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/segments/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_segment_match(f) }, { res, mode => distilled.json_body<UpdateSegmentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4070,6 +4170,7 @@ pub fn update_supplemental_signals(req: UpdateSupplementalSignalsRequest) -> Pat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateSupplementalSignals", method: "Auth0/UpdateSupplementalSignals", system: "auth0-api", attributes: [("url.template", .Str("/supplemental-signals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_supplemental_signals_match(f) }, { res, mode => distilled.json_body<PatchSupplementalSignalsResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4106,6 +4207,7 @@ pub fn update_user_attribute_profile(req: UpdateUserAttributeProfileRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateUserAttributeProfile", method: "Auth0/UpdateUserAttributeProfile", system: "auth0-api", attributes: [("url.template", .Str("/user-attribute-profiles/{id}")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_attribute_profile_match(f) }, { res, mode => distilled.json_body<UpdateUserAttributeProfileResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4145,6 +4247,7 @@ pub fn update_variation(req: UpdateVariationRequest) -> UpdateVariationResponseC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateVariation", method: "Auth0/UpdateVariation", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/feature-flags/{id}/variations/{vid}")), ("auth0.id", .Str(req.id.clone())), ("auth0.vid", .Str(req.vid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("vid", distilled.to_value(req.vid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_variation_match(f) }, { res, mode => distilled.json_body<UpdateVariationResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4185,6 +4288,7 @@ pub fn update_workload_identity_issuer(req: UpdateWorkloadIdentityIssuerRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Auth0.UpdateWorkloadIdentityIssuer", method: "Auth0/UpdateWorkloadIdentityIssuer", system: "auth0-api", attributes: [("url.template", .Str("/workload-identity-issuers/{issuer_id}")), ("auth0.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuer_id", distilled.to_value(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workload_identity_issuer_match(f) }, { res, mode => distilled.json_body<WorkloadIdentityIssuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4214,6 +4318,7 @@ pub fn validate_experiment(req: ValidateExperimentRequest) -> ValidateExperiment
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Auth0.ValidateExperiment", method: "Auth0/ValidateExperiment", system: "auth0-api", attributes: [("url.template", .Str("/experimentation/experiments/{id}/validate")), ("auth0.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_experiment_match(f) }, { res, mode => distilled.json_body<ValidateExperimentResponseContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

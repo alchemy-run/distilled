@@ -27,6 +27,7 @@ pub fn delete_package(req: DeletePackageRequest) -> ()
     distilled.push_label(mut target, "version", req.version)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Forgejo.DeletePackage", method: "ForgejoPackage/DeletePackage", system: "forgejo-api", attributes: [("url.template", .Str("/packages/{owner}/{type}/{name}/{version}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.type", .Str(req.r#type.clone())), ("forgejo.name", .Str(req.name.clone())), ("forgejo.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("type", distilled.to_value(req.r#type)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_package_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn get_package(req: GetPackageRequest) -> Package
     distilled.push_label(mut target, "version", req.version)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.GetPackage", method: "ForgejoPackage/GetPackage", system: "forgejo-api", attributes: [("url.template", .Str("/packages/{owner}/{type}/{name}/{version}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.type", .Str(req.r#type.clone())), ("forgejo.name", .Str(req.name.clone())), ("forgejo.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("type", distilled.to_value(req.r#type)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +87,7 @@ pub fn link_package(req: LinkPackageRequest) -> ()
     distilled.push_label(mut target, "repo_name", req.repo_name)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Forgejo.LinkPackage", method: "ForgejoPackage/LinkPackage", system: "forgejo-api", attributes: [("url.template", .Str("/packages/{owner}/{type}/{name}/-/link/{repo_name}")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.type", .Str(req.r#type.clone())), ("forgejo.name", .Str(req.name.clone())), ("forgejo.repo_name", .Str(req.repo_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("type", distilled.to_value(req.r#type)), ("name", distilled.to_value(req.name)), ("repo_name", distilled.to_value(req.repo_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_package_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +118,7 @@ pub fn list_package_files(req: ListPackageFilesRequest) -> Vec<PackageFile>
     target.push("/files")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.ListPackageFiles", method: "ForgejoPackage/ListPackageFiles", system: "forgejo-api", attributes: [("url.template", .Str("/packages/{owner}/{type}/{name}/{version}/files")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.type", .Str(req.r#type.clone())), ("forgejo.name", .Str(req.name.clone())), ("forgejo.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("type", distilled.to_value(req.r#type)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_package_files_match(f) }, { res, mode => distilled.json_body<Vec<PackageFile>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +154,7 @@ pub fn list_packages(req: ListPackagesRequest) -> Vec<Package>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.ListPackages", method: "ForgejoPackage/ListPackages", system: "forgejo-api", attributes: [("url.template", .Str("/packages/{owner}")), ("forgejo.owner", .Str(req.owner.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("type", distilled.told(req.r#type)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_packages_match(f) }, { res, mode => distilled.json_body<Vec<Package>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +183,7 @@ pub fn unlink_package(req: UnlinkPackageRequest) -> ()
     target.push("/-/unlink")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Forgejo.UnlinkPackage", method: "ForgejoPackage/UnlinkPackage", system: "forgejo-api", attributes: [("url.template", .Str("/packages/{owner}/{type}/{name}/-/unlink")), ("forgejo.owner", .Str(req.owner.clone())), ("forgejo.type", .Str(req.r#type.clone())), ("forgejo.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("type", distilled.to_value(req.r#type)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_package_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

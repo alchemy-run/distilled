@@ -24,6 +24,7 @@ pub fn create_secret_request(req: CreateSecretRequestRequest) -> CreatedSecretRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateSecretRequest", method: "SecretRequests/CreateSecretRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/secret_requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CreatedSecretRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn get_secret_request(req: GetSecretRequestRequest) -> SecretRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSecretRequest", method: "SecretRequests/GetSecretRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/secret_requests/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SecretRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn list_secret_requests_kinds(req: ListSecretRequestsKindsRequest) -> Vec<Se
     target.push("/secret_requests/kinds/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListSecretRequestsKinds", method: "SecretRequests/ListSecretRequestsKinds", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/secret_requests/kinds/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<SecretKind>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn secret_requests_submit_create(req: SecretRequestsSubmitCreateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.SecretRequestsSubmitCreate", method: "SecretRequests/SecretRequestsSubmitCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/secret_requests/{id}/submit/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => secret_requests_submit_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

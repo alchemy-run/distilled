@@ -38,6 +38,7 @@ pub fn create_import(req: CreateImportRequest) -> Import
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateImport", method: "Imports/CreateImport", system: "whop-api", attributes: [("url.template", .Str("/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_import_match(f) }, { res, mode => distilled.json_body<Import>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn get_import(req: GetImportRequest) -> Import
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetImport", method: "Imports/GetImport", system: "whop-api", attributes: [("url.template", .Str("/imports/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_import_match(f) }, { res, mode => distilled.json_body<Import>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +106,7 @@ pub fn import_confirm(req: ImportConfirmRequest) -> Import
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ImportConfirm", method: "Imports/ImportConfirm", system: "whop-api", attributes: [("url.template", .Str("/imports/{id}/confirm")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_confirm_match(f) }, { res, mode => distilled.json_body<Import>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn list_imports(req: ListImportsRequest) -> ListImportsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListImports", method: "Imports/ListImports", system: "whop-api", attributes: [("url.template", .Str("/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_imports_match(f) }, { res, mode => distilled.json_body<ListImportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

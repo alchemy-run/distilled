@@ -46,6 +46,7 @@ pub fn check_registration(req: CheckRegistrationRequest) -> CheckRegistrationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CheckRegistration", method: "Registrar/CheckRegistration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/domain-check")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CheckRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -105,6 +106,7 @@ pub fn create_registration(req: CreateRegistrationRequest) -> CreateRegistration
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRegistration", method: "Registrar/CreateRegistration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -127,6 +129,7 @@ pub fn get_domain(req: GetDomainRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "domain_name", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDomain", method: "Registrar/GetDomain", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/domains/{domain_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +153,7 @@ pub fn get_extension(req: GetExtensionRequest) -> GetExtensionResponse
     distilled.push_label(mut target, "extension", req.extension)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetExtension", method: "Registrar/GetExtension", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/extensions/{extension}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.extension", .Str(req.extension.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("extension", distilled.to_value(req.extension))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -170,6 +174,7 @@ pub fn get_registration(req: GetRegistrationRequest) -> GetRegistrationResponse
     distilled.push_label(mut target, "domain_name", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRegistration", method: "Registrar/GetRegistration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -204,6 +209,7 @@ pub fn get_registration_status(req: GetRegistrationStatusRequest) -> GetRegistra
     target.push("/registration-status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRegistrationStatus", method: "Registrar/GetRegistrationStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}/registration-status")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRegistrationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -240,6 +246,7 @@ pub fn get_registration_transfer_status(req: GetRegistrationTransferStatusReques
     target.push("/transfer-in-status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRegistrationTransferStatus", method: "Registrar/GetRegistrationTransferStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}/transfer-in-status")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRegistrationTransferStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -263,6 +270,7 @@ pub fn get_registration_update_status(req: GetRegistrationUpdateStatusRequest) -
     target.push("/update-status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRegistrationUpdateStatus", method: "Registrar/GetRegistrationUpdateStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}/update-status")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRegistrationUpdateStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -284,6 +292,7 @@ pub fn list_domains(req: ListDomainsRequest) -> Option<Vec<DomainsListResultItem
     target.push("/registrar/domains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDomains", method: "Registrar/ListDomains", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/domains")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<Option<Vec<DomainsListResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +331,7 @@ priv fn list_extensions_linked(req: ListExtensionsRequest) -> (Option<Vec<Extens
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListExtensions", method: "Registrar/ListExtensions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/extensions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("name", distilled.told(req.name)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction)), ("sort_by", distilled.told(req.sort_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_extensions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -402,6 +412,7 @@ priv fn list_registrations_linked(req: ListRegistrationsRequest) -> (Option<Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRegistrations", method: "Registrar/ListRegistrations", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction)), ("sort_by", distilled.told(req.sort_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_registrations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -479,6 +490,7 @@ pub fn put_domain(req: PutDomainRequest) -> Option<std.json.Value>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PutDomain", method: "Registrar/PutDomain", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/domains/{domain_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_domain_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +535,7 @@ pub fn search_registration(req: SearchRegistrationRequest) -> SearchRegistration
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.SearchRegistration", method: "Registrar/SearchRegistration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/domain-search")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("q", distilled.to_value(req.q)), ("extensions", distilled.told(req.extensions)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<SearchRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -558,6 +571,7 @@ pub fn transfer_registration_check(req: TransferRegistrationCheckRequest) -> Tra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.TransferRegistrationCheck", method: "Registrar/TransferRegistrationCheck", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/domain-transfer-check")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<TransferRegistrationCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -611,6 +625,7 @@ pub fn transfer_registration_in(req: TransferRegistrationInRequest) -> TransferR
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.TransferRegistrationIn", method: "Registrar/TransferRegistrationIn", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}/transfer-in")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<TransferRegistrationInResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -643,6 +658,7 @@ pub fn update_registration(req: UpdateRegistrationRequest) -> UpdateRegistration
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRegistration", method: "Registrar/UpdateRegistration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

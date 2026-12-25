@@ -28,6 +28,7 @@ pub fn add_cluster_storage_option(req: AddClusterStorageOptionRequest) -> AddClu
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.AddClusterStorageOption", method: "thpc/AddClusterStorageOption", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<AddClusterStorageOptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -74,6 +75,7 @@ pub fn add_nodes(req: AddNodesRequest) -> AddNodesResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.AddNodes", method: "thpc/AddNodes", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<AddNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -101,6 +103,7 @@ pub fn add_queue(req: AddQueueRequest) -> AddQueueResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.AddQueue", method: "thpc/AddQueue", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<AddQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -133,6 +136,7 @@ pub fn attach_nodes(req: AttachNodesRequest) -> AttachNodesResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.AttachNodes", method: "thpc/AttachNodes", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<AttachNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -161,6 +165,7 @@ pub fn bind_cluster_vpc(req: BindClusterVpcRequest) -> BindClusterVpcResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.BindClusterVpc", method: "thpc/BindClusterVpc", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<BindClusterVpcResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -208,6 +213,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.CreateCluster", method: "thpc/CreateCluster", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<CreateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -240,6 +246,7 @@ pub fn create_scheduled_action(req: CreateScheduledActionRequest) -> CreateSched
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.CreateScheduledAction", method: "thpc/CreateScheduledAction", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<CreateScheduledActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -287,6 +294,7 @@ pub fn create_workspaces(req: CreateWorkspacesRequest) -> CreateWorkspacesRespon
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.CreateWorkspaces", method: "thpc/CreateWorkspaces", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<CreateWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -313,6 +321,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DeleteCluster", method: "thpc/DeleteCluster", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DeleteClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -340,6 +349,7 @@ pub fn delete_cluster_storage_option(req: DeleteClusterStorageOptionRequest) -> 
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DeleteClusterStorageOption", method: "thpc/DeleteClusterStorageOption", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DeleteClusterStorageOptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -366,6 +376,7 @@ pub fn delete_job(req: DeleteJobRequest) -> DeleteJobResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DeleteJob", method: "thpc/DeleteJob", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DeleteJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -393,6 +404,7 @@ pub fn delete_nodes(req: DeleteNodesRequest) -> DeleteNodesResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DeleteNodes", method: "thpc/DeleteNodes", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DeleteNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -420,6 +432,7 @@ pub fn delete_queue(req: DeleteQueueRequest) -> DeleteQueueResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DeleteQueue", method: "thpc/DeleteQueue", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DeleteQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -446,6 +459,7 @@ pub fn delete_scheduled_action(req: DeleteScheduledActionRequest) -> DeleteSched
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DeleteScheduledAction", method: "thpc/DeleteScheduledAction", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DeleteScheduledActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -473,6 +487,7 @@ pub fn describe_auto_scaling_configuration(req: DescribeAutoScalingConfiguration
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeAutoScalingConfiguration", method: "thpc/DescribeAutoScalingConfiguration", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeAutoScalingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -502,6 +517,7 @@ pub fn describe_cluster_activities(req: DescribeClusterActivitiesRequest) -> Des
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeClusterActivities", method: "thpc/DescribeClusterActivities", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeClusterActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -528,6 +544,7 @@ pub fn describe_cluster_dedicated_proxy(req: DescribeClusterDedicatedProxyReques
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeClusterDedicatedProxy", method: "thpc/DescribeClusterDedicatedProxy", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeClusterDedicatedProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -554,6 +571,7 @@ pub fn describe_cluster_monitor_status(req: DescribeClusterMonitorStatusRequest)
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeClusterMonitorStatus", method: "thpc/DescribeClusterMonitorStatus", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeClusterMonitorStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -583,6 +601,7 @@ pub fn describe_clusters(req: DescribeClustersRequest) -> DescribeClustersRespon
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeClusters", method: "thpc/DescribeClusters", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -609,6 +628,7 @@ pub fn describe_cluster_storage_option(req: DescribeClusterStorageOptionRequest)
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeClusterStorageOption", method: "thpc/DescribeClusterStorageOption", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeClusterStorageOptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -635,6 +655,7 @@ pub fn describe_init_node_scripts(req: DescribeInitNodeScriptsRequest) -> Descri
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeInitNodeScripts", method: "thpc/DescribeInitNodeScripts", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeInitNodeScriptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -662,6 +683,7 @@ pub fn describe_instance_families(req: DescribeInstanceFamiliesRequest) -> Descr
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeInstanceFamilies", method: "thpc/DescribeInstanceFamilies", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeInstanceFamiliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -691,6 +713,7 @@ pub fn describe_jobs(req: DescribeJobsRequest) -> DescribeJobsResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeJobs", method: "thpc/DescribeJobs", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -717,6 +740,7 @@ pub fn describe_jobs_overview(req: DescribeJobsOverviewRequest) -> DescribeJobsO
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeJobsOverview", method: "thpc/DescribeJobsOverview", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeJobsOverviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -743,6 +767,7 @@ pub fn describe_job_submit_info(req: DescribeJobSubmitInfoRequest) -> DescribeJo
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeJobSubmitInfo", method: "thpc/DescribeJobSubmitInfo", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeJobSubmitInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -772,6 +797,7 @@ pub fn describe_nodes(req: DescribeNodesRequest) -> DescribeNodesResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeNodes", method: "thpc/DescribeNodes", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -799,6 +825,7 @@ pub fn describe_queue_auto_scaling(req: DescribeQueueAutoScalingRequest) -> Desc
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeQueueAutoScaling", method: "thpc/DescribeQueueAutoScaling", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeQueueAutoScalingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -826,6 +853,7 @@ pub fn describe_queue_auto_scaling_overview(req: DescribeQueueAutoScalingOvervie
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeQueueAutoScalingOverview", method: "thpc/DescribeQueueAutoScalingOverview", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeQueueAutoScalingOverviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -854,6 +882,7 @@ pub fn describe_queues(req: DescribeQueuesRequest) -> DescribeQueuesResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeQueues", method: "thpc/DescribeQueues", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeQueuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -883,6 +912,7 @@ pub fn describe_scheduled_actions(req: DescribeScheduledActionsRequest) -> Descr
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeScheduledActions", method: "thpc/DescribeScheduledActions", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeScheduledActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -912,6 +942,7 @@ pub fn describe_workspaces(req: DescribeWorkspacesRequest) -> DescribeWorkspaces
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DescribeWorkspaces", method: "thpc/DescribeWorkspaces", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DescribeWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -939,6 +970,7 @@ pub fn detach_nodes(req: DetachNodesRequest) -> DetachNodesResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DetachNodes", method: "thpc/DetachNodes", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DetachNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -965,6 +997,7 @@ pub fn disable_cluster_dedicated_proxy(req: DisableClusterDedicatedProxyRequest)
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DisableClusterDedicatedProxy", method: "thpc/DisableClusterDedicatedProxy", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DisableClusterDedicatedProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -991,6 +1024,7 @@ pub fn disable_cluster_monitor(req: DisableClusterMonitorRequest) -> DisableClus
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.DisableClusterMonitor", method: "thpc/DisableClusterMonitor", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<DisableClusterMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1019,6 +1053,7 @@ pub fn enable_cluster_dedicated_proxy(req: EnableClusterDedicatedProxyRequest) -
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.EnableClusterDedicatedProxy", method: "thpc/EnableClusterDedicatedProxy", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<EnableClusterDedicatedProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1046,6 +1081,7 @@ pub fn enable_cluster_monitor(req: EnableClusterMonitorRequest) -> EnableCluster
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.EnableClusterMonitor", method: "thpc/EnableClusterMonitor", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<EnableClusterMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1074,6 +1110,7 @@ pub fn generate_register_code(req: GenerateRegisterCodeRequest) -> GenerateRegis
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.GenerateRegisterCode", method: "thpc/GenerateRegisterCode", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<GenerateRegisterCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1105,6 +1142,7 @@ pub fn generate_register_command(req: GenerateRegisterCommandRequest) -> Generat
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.GenerateRegisterCommand", method: "thpc/GenerateRegisterCommand", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<GenerateRegisterCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1152,6 +1190,7 @@ pub fn inquire_price_create_workspaces(req: InquirePriceCreateWorkspacesRequest)
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.InquirePriceCreateWorkspaces", method: "thpc/InquirePriceCreateWorkspaces", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<InquirePriceCreateWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1181,6 +1220,7 @@ pub fn inquire_price_modify_workspaces_charge_type(req: InquirePriceModifyWorksp
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.InquirePriceModifyWorkspacesChargeType", method: "thpc/InquirePriceModifyWorkspacesChargeType", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<InquirePriceModifyWorkspacesChargeTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1208,6 +1248,7 @@ pub fn modify_cluster_deletion_protection(req: ModifyClusterDeletionProtectionRe
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ModifyClusterDeletionProtection", method: "thpc/ModifyClusterDeletionProtection", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ModifyClusterDeletionProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1235,6 +1276,7 @@ pub fn modify_init_node_scripts(req: ModifyInitNodeScriptsRequest) -> ModifyInit
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ModifyInitNodeScripts", method: "thpc/ModifyInitNodeScripts", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ModifyInitNodeScriptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1264,6 +1306,7 @@ pub fn modify_node_attribute(req: ModifyNodeAttributeRequest) -> ModifyNodeAttri
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ModifyNodeAttribute", method: "thpc/ModifyNodeAttribute", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ModifyNodeAttributeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1293,6 +1336,7 @@ pub fn modify_scheduled_action(req: ModifyScheduledActionRequest) -> ModifySched
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ModifyScheduledAction", method: "thpc/ModifyScheduledAction", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ModifyScheduledActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1320,6 +1364,7 @@ pub fn modify_workspaces_attribute(req: ModifyWorkspacesAttributeRequest) -> Mod
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ModifyWorkspacesAttribute", method: "thpc/ModifyWorkspacesAttribute", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ModifyWorkspacesAttributeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1349,6 +1394,7 @@ pub fn modify_workspaces_charge_type(req: ModifyWorkspacesChargeTypeRequest) -> 
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ModifyWorkspacesChargeType", method: "thpc/ModifyWorkspacesChargeType", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ModifyWorkspacesChargeTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1376,6 +1422,7 @@ pub fn modify_workspaces_renew_flag(req: ModifyWorkspacesRenewFlagRequest) -> Mo
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.ModifyWorkspacesRenewFlag", method: "thpc/ModifyWorkspacesRenewFlag", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<ModifyWorkspacesRenewFlagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1406,6 +1453,7 @@ pub fn set_auto_scaling_configuration(req: SetAutoScalingConfigurationRequest) -
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.SetAutoScalingConfiguration", method: "thpc/SetAutoScalingConfiguration", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<SetAutoScalingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1435,6 +1483,7 @@ pub fn set_queue_auto_scaling(req: SetQueueAutoScalingRequest) -> SetQueueAutoSc
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.SetQueueAutoScaling", method: "thpc/SetQueueAutoScaling", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<SetQueueAutoScalingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1463,6 +1512,7 @@ pub fn submit_job(req: SubmitJobRequest) -> SubmitJobResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.SubmitJob", method: "thpc/SubmitJob", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<SubmitJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1489,6 +1539,7 @@ pub fn terminate_job(req: TerminateJobRequest) -> TerminateJobResponse
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.TerminateJob", method: "thpc/TerminateJob", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<TerminateJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)
@@ -1516,6 +1567,7 @@ pub fn terminate_workspaces(req: TerminateWorkspacesRequest) -> TerminateWorkspa
     headers.push(("Content-Type", "application/json; charset=utf-8"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TencentCloud.TerminateWorkspaces", method: "thpc/TerminateWorkspaces", system: "tencentcloud-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([("X-TC-Region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tencentcloud.api_match(f) }, { res, mode => distilled.json_body<TerminateWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tencentcloud.api_error(found.id, failure)

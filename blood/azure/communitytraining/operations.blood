@@ -37,6 +37,7 @@ pub fn create_community_training(req: CreateCommunityTrainingRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Communitytraining.CreateCommunityTraining", method: "Communitytraining/CreateCommunityTraining", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Community/communityTrainings/{communityTrainingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Community")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_training_name", .Str(req.community_training_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityTrainingName", distilled.to_value(req.community_training_name))], ["b2cPasswordResetPolicy", "clientSecret"], ["b2cPasswordResetPolicy", "clientSecret"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_community_training_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn delete_community_training(req: DeleteCommunityTrainingRequest) -> DeleteC
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Communitytraining.DeleteCommunityTraining", method: "Communitytraining/DeleteCommunityTraining", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Community/communityTrainings/{communityTrainingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Community")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_training_name", .Str(req.community_training_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityTrainingName", distilled.to_value(req.community_training_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_community_training_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn get_community_training(req: GetCommunityTrainingRequest) -> GetCommunityT
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Communitytraining.GetCommunityTraining", method: "Communitytraining/GetCommunityTraining", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Community/communityTrainings/{communityTrainingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Community")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_training_name", .Str(req.community_training_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityTrainingName", distilled.to_value(req.community_training_name))], [], ["b2cPasswordResetPolicy", "clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCommunityTrainingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn list_community_training_by_resource_group(req: ListCommunityTrainingByRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-11-01")? }
     let op = described(distilled.Operation { name: "Communitytraining.ListCommunityTrainingByResourceGroup", method: "Communitytraining/ListCommunityTrainingByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Community/communityTrainings")), ("azure.resource_provider.namespace", .Str("Microsoft.Community")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["b2cPasswordResetPolicy", "clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunityTrainingListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -156,6 +160,7 @@ pub fn list_community_training_by_subscription(req: ListCommunityTrainingBySubsc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-11-01")? }
     let op = described(distilled.Operation { name: "Communitytraining.ListCommunityTrainingBySubscription", method: "Communitytraining/ListCommunityTrainingBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Community/communityTrainings")), ("azure.resource_provider.namespace", .Str("Microsoft.Community")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["b2cPasswordResetPolicy", "clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunityTrainingListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -206,6 +211,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-11-01")? }
     let op = described(distilled.Operation { name: "Communitytraining.ListOperations", method: "Communitytraining/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Community/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Community"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -276,6 +282,7 @@ pub fn update_community_training(req: UpdateCommunityTrainingRequest) -> UpdateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Communitytraining.UpdateCommunityTraining", method: "Communitytraining/UpdateCommunityTraining", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Community/communityTrainings/{communityTrainingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Community")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_training_name", .Str(req.community_training_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityTrainingName", distilled.to_value(req.community_training_name))], ["b2cPasswordResetPolicy", "clientSecret"], ["b2cPasswordResetPolicy", "clientSecret"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_community_training_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -17,6 +17,7 @@ pub fn delete_admin_knowledge_graph_namespace(req: DeleteAdminKnowledgeGraphName
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteAdminKnowledgeGraphNamespace", method: "GitLabKnowledgeGraph/DeleteAdminKnowledgeGraphNamespace", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/knowledge_graph/namespaces/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -32,6 +33,7 @@ pub fn get_admin_knowledge_graph_namespaces(req: GetAdminKnowledgeGraphNamespace
     let target: str = "/api/v4/admin/knowledge_graph/namespaces"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminKnowledgeGraphNamespaces", method: "GitLabKnowledgeGraph/GetAdminKnowledgeGraphNamespaces", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/knowledge_graph/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesAnalyticsKnowledgeGraphEnabledNamespace>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -48,6 +50,7 @@ pub fn put_admin_knowledge_graph_namespace(req: PutAdminKnowledgeGraphNamespaceR
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Gitlab.PutAdminKnowledgeGraphNamespace", method: "GitLabKnowledgeGraph/PutAdminKnowledgeGraphNamespace", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/knowledge_graph/namespaces/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAnalyticsKnowledgeGraphEnabledNamespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

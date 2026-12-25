@@ -30,6 +30,7 @@ pub fn create_batch(req: CreateBatchRequest) -> CreateBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateBatch", method: "ServerService/CreateBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers:batchCreate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["passwordLockboxSecret", "passwordPlainText"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_server(req: CreateServerRequest) -> CreateServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateServer", method: "ServerService/CreateServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["passwordLockboxSecret", "passwordPlainText"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn get_server(req: GetServerRequest) -> GetServerResponse
     distilled.push_label(mut target, "serverId", req.server_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetServer", method: "ServerService/GetServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "ServerService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}/operations")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -159,6 +163,7 @@ pub fn list_server(req: ListServerRequest) -> ListServerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListServer", method: "ServerService/ListServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -209,6 +214,7 @@ pub fn power_off(req: PowerOffRequest) -> PowerOffResponse
     target.push(":powerOff")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.PowerOff", method: "ServerService/PowerOff", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}:powerOff")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<PowerOffResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -225,6 +231,7 @@ pub fn power_on(req: PowerOnRequest) -> PowerOnResponse
     target.push(":powerOn")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.PowerOn", method: "ServerService/PowerOn", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}:powerOn")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<PowerOnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -248,6 +255,7 @@ pub fn prolongate_ended_rent(req: ProlongateEndedRentRequest) -> ProlongateEnded
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ProlongateEndedRent", method: "ServerService/ProlongateEndedRent", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}:prolongateEndedRent")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ProlongateEndedRentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -270,6 +278,7 @@ pub fn reboot_server(req: RebootServerRequest) -> RebootServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RebootServer", method: "ServerService/RebootServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}:reboot")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RebootServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -292,6 +301,7 @@ pub fn reinstall_server(req: ReinstallServerRequest) -> ReinstallServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ReinstallServer", method: "ServerService/ReinstallServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}:reinstall")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], ["passwordLockboxSecret", "passwordPlainText"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ReinstallServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -308,6 +318,7 @@ pub fn start_prolongation(req: StartProlongationRequest) -> StartProlongationRes
     target.push(":startProlongation")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StartProlongation", method: "ServerService/StartProlongation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}:startProlongation")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StartProlongationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -324,6 +335,7 @@ pub fn stop_prolongation(req: StopProlongationRequest) -> StopProlongationRespon
     target.push(":stopProlongation")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StopProlongation", method: "ServerService/StopProlongation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}:stopProlongation")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopProlongationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -349,6 +361,7 @@ pub fn update_server(req: UpdateServerRequest) -> UpdateServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateServer", method: "ServerService/UpdateServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/servers/{serverId}")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

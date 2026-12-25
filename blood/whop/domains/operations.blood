@@ -32,6 +32,7 @@ pub fn check_domain(req: CheckDomainRequest) -> Domain
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CheckDomain", method: "Domains/CheckDomain", system: "whop-api", attributes: [("url.template", .Str("/domains/{id}/check")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_domain_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn create_domain(req: CreateDomainRequest) -> Domain
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateDomain", method: "Domains/CreateDomain", system: "whop-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +114,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> Domain
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteDomain", method: "Domains/DeleteDomain", system: "whop-api", attributes: [("url.template", .Str("/domains/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn get_domain(req: GetDomainRequest) -> Domain
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetDomain", method: "Domains/GetDomain", system: "whop-api", attributes: [("url.template", .Str("/domains/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +233,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListDomains", method: "Domains/ListDomains", system: "whop-api", attributes: [("url.template", .Str("/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("app_id", distilled.told(req.app_id)), ("status", distilled.told(req.status)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("search", distilled.told(req.search)), ("tlds", distilled.told(req.tlds)), ("domain", distilled.told(req.domain)), ("verification", distilled.told(req.verification)), ("registration", distilled.told(req.registration)), ("platform", distilled.told(req.platform)), ("subdomain", distilled.told(req.subdomain)), ("website", distilled.told(req.website)), ("apple_pay", distilled.told(req.apple_pay)), ("pixel", distilled.told(req.pixel)), ("email", distilled.told(req.email)), ("transfer", distilled.told(req.transfer)), ("audit_type", distilled.told(req.audit_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> Domain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateDomain", method: "Domains/UpdateDomain", system: "whop-api", attributes: [("url.template", .Str("/domains/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -33,6 +33,7 @@ pub fn apps_create_or_update(req: AppsCreateOrUpdateRequest) -> AppsCreateOrUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Iotcentral.AppsCreateOrUpdate", method: "Iotcentral/AppsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTCentral/iotApps/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn check_app_name_availability(req: CheckAppNameAvailabilityRequest) -> AppA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iotcentral.CheckAppNameAvailability", method: "Iotcentral/CheckAppNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.IoTCentral/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppAvailabilityInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn check_app_subdomain_availability(req: CheckAppSubdomainAvailabilityReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Iotcentral.CheckAppSubdomainAvailability", method: "Iotcentral/CheckAppSubdomainAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.IoTCentral/checkSubdomainAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppAvailabilityInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn delete_app(req: DeleteAppRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Iotcentral.DeleteApp", method: "Iotcentral/DeleteApp", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTCentral/iotApps/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +125,7 @@ pub fn get_app(req: GetAppRequest) -> GetAppResponse
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Iotcentral.GetApp", method: "Iotcentral/GetApp", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTCentral/iotApps/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn list_app_by_resource_group(req: ListAppByResourceGroupRequest) -> AppList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Iotcentral.ListAppByResourceGroup", method: "Iotcentral/ListAppByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTCentral/iotApps")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -193,6 +199,7 @@ pub fn list_app_by_subscription(req: ListAppBySubscriptionRequest) -> AppListRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Iotcentral.ListAppBySubscription", method: "Iotcentral/ListAppBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.IoTCentral/iotApps")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +252,7 @@ pub fn list_app_templates(req: ListAppTemplatesRequest) -> AppTemplatesResult
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Iotcentral.ListAppTemplates", method: "Iotcentral/ListAppTemplates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.IoTCentral/appTemplates")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppTemplatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -295,6 +303,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Iotcentral.ListOperations", method: "Iotcentral/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.IoTCentral/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -358,6 +367,7 @@ pub fn update_app(req: UpdateAppRequest) -> UpdateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Iotcentral.UpdateApp", method: "Iotcentral/UpdateApp", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.IoTCentral/iotApps/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.IoTCentral")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

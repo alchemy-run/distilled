@@ -36,6 +36,7 @@ pub fn create_volume_automation(req: CreateVolumeAutomationRequest) -> VolumeAut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateVolumeAutomation", method: "Automation/CreateVolumeAutomation", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_volume_automation_match(f) }, { res, mode => distilled.json_body<VolumeAutomation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn create_volume_execution(req: CreateVolumeExecutionRequest) -> VolumeExecu
     target.push("/executions")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.CreateVolumeExecution", method: "Automation/CreateVolumeExecution", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations/{automationId}/executions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("automationId", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_volume_execution_match(f) }, { res, mode => distilled.json_body<VolumeExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn delete_volume_automation(req: DeleteVolumeAutomationRequest) -> ()
     distilled.push_label(mut target, "automationId", req.automation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteVolumeAutomation", method: "Automation/DeleteVolumeAutomation", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations/{automationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("automationId", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_automation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +133,7 @@ pub fn get_volume_automation(req: GetVolumeAutomationRequest) -> VolumeAutomatio
     distilled.push_label(mut target, "automationId", req.automation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetVolumeAutomation", method: "Automation/GetVolumeAutomation", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations/{automationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("automationId", distilled.to_value(req.automation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_automation_match(f) }, { res, mode => distilled.json_body<VolumeAutomation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +167,7 @@ pub fn get_volume_execution(req: GetVolumeExecutionRequest) -> VolumeExecutionRe
     distilled.push_label(mut target, "executionId", req.execution_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetVolumeExecution", method: "Automation/GetVolumeExecution", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations/{automationId}/executions/{executionId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.automation_id", .Str(req.automation_id.clone())), ("stackit.execution_id", .Str(req.execution_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("automationId", distilled.to_value(req.automation_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_execution_match(f) }, { res, mode => distilled.json_body<VolumeExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +199,7 @@ pub fn get_volume_template(req: GetVolumeTemplateRequest) -> GetVolumeTemplateRe
     distilled.push_label(mut target, "templateId", req.template_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetVolumeTemplate", method: "Automation/GetVolumeTemplate", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations/templates/{templateId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("templateId", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_template_match(f) }, { res, mode => distilled.json_body<GetVolumeTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +236,7 @@ pub fn list_volume_automations(req: ListVolumeAutomationsRequest) -> ListAutomat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListVolumeAutomations", method: "Automation/ListVolumeAutomations", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volume_automations_match(f) }, { res, mode => distilled.json_body<ListAutomationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +275,7 @@ pub fn list_volume_executions(req: ListVolumeExecutionsRequest) -> ListExecution
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListVolumeExecutions", method: "Automation/ListVolumeExecutions", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations/{automationId}/executions")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("automationId", distilled.to_value(req.automation_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volume_executions_match(f) }, { res, mode => distilled.json_body<ListExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +312,7 @@ pub fn list_volume_templates(req: ListVolumeTemplatesRequest) -> ListTemplatesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListVolumeTemplates", method: "Automation/ListVolumeTemplates", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations/templates")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volume_templates_match(f) }, { res, mode => distilled.json_body<ListTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +357,7 @@ pub fn partial_update_volume_automation(req: PartialUpdateVolumeAutomationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateVolumeAutomation", method: "Automation/PartialUpdateVolumeAutomation", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/services/volumes/automations/{automationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.automation_id", .Str(req.automation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("automationId", distilled.to_value(req.automation_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_volume_automation_match(f) }, { res, mode => distilled.json_body<VolumeAutomation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

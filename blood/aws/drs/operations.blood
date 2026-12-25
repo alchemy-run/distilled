@@ -41,6 +41,7 @@ pub fn associate_source_network_stack(req: AssociateSourceNetworkStackRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.AssociateSourceNetworkStack", method: "drs/AssociateSourceNetworkStack", system: "aws-api", attributes: [("url.template", .Str("/AssociateSourceNetworkStack"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["cfnStackName"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => associate_source_network_stack_match(f) }, { res, mode => distilled.json_body<AssociateSourceNetworkStackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn cancel_recovery_plan_execution(req: CancelRecoveryPlanExecutionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.CancelRecoveryPlanExecution", method: "drs/CancelRecoveryPlanExecution", system: "aws-api", attributes: [("url.template", .Str("/CancelRecoveryPlanExecution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => cancel_recovery_plan_execution_match(f) }, { res, mode => distilled.json_body<CancelRecoveryPlanExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn create_extended_source_server(req: CreateExtendedSourceServerRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.CreateExtendedSourceServer", method: "drs/CreateExtendedSourceServer", system: "aws-api", attributes: [("url.template", .Str("/CreateExtendedSourceServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_extended_source_server_match(f) }, { res, mode => distilled.json_body<CreateExtendedSourceServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +191,7 @@ pub fn create_launch_configuration_template(req: CreateLaunchConfigurationTempla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.CreateLaunchConfigurationTemplate", method: "drs/CreateLaunchConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/CreateLaunchConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_launch_configuration_template_match(f) }, { res, mode => distilled.json_body<CreateLaunchConfigurationTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn create_recovery_plan(req: CreateRecoveryPlanRequest) -> CreateRecoveryPla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.CreateRecoveryPlan", method: "drs/CreateRecoveryPlan", system: "aws-api", attributes: [("url.template", .Str("/CreateRecoveryPlan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_recovery_plan_match(f) }, { res, mode => distilled.json_body<CreateRecoveryPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +296,7 @@ pub fn create_recovery_plan_step(req: CreateRecoveryPlanStepRequest) -> CreateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.CreateRecoveryPlanStep", method: "drs/CreateRecoveryPlanStep", system: "aws-api", attributes: [("url.template", .Str("/CreateRecoveryPlanStep"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recovery_plan_step_match(f) }, { res, mode => distilled.json_body<CreateRecoveryPlanStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +357,7 @@ pub fn create_replication_configuration_template(req: CreateReplicationConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.CreateReplicationConfigurationTemplate", method: "drs/CreateReplicationConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/CreateReplicationConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["stagingAreaTags", "tags"], ["stagingAreaTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => create_replication_configuration_template_match(f) }, { res, mode => distilled.json_body<ReplicationConfigurationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +406,7 @@ pub fn create_source_network(req: CreateSourceNetworkRequest) -> CreateSourceNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.CreateSourceNetwork", method: "drs/CreateSourceNetwork", system: "aws-api", attributes: [("url.template", .Str("/CreateSourceNetwork"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_source_network_match(f) }, { res, mode => distilled.json_body<CreateSourceNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +451,7 @@ pub fn delete_job(req: DeleteJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteJob", method: "drs/DeleteJob", system: "aws-api", attributes: [("url.template", .Str("/DeleteJob"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +493,7 @@ pub fn delete_launch_action(req: DeleteLaunchActionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteLaunchAction", method: "drs/DeleteLaunchAction", system: "aws-api", attributes: [("url.template", .Str("/DeleteLaunchAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_launch_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +536,7 @@ pub fn delete_launch_configuration_template(req: DeleteLaunchConfigurationTempla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteLaunchConfigurationTemplate", method: "drs/DeleteLaunchConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/DeleteLaunchConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_launch_configuration_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +581,7 @@ pub fn delete_recovery_instance(req: DeleteRecoveryInstanceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteRecoveryInstance", method: "drs/DeleteRecoveryInstance", system: "aws-api", attributes: [("url.template", .Str("/DeleteRecoveryInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recovery_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -615,6 +627,7 @@ pub fn delete_recovery_plan(req: DeleteRecoveryPlanRequest) -> DeleteRecoveryPla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteRecoveryPlan", method: "drs/DeleteRecoveryPlan", system: "aws-api", attributes: [("url.template", .Str("/DeleteRecoveryPlan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recovery_plan_match(f) }, { res, mode => distilled.json_body<DeleteRecoveryPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -661,6 +674,7 @@ pub fn delete_recovery_plan_execution(req: DeleteRecoveryPlanExecutionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteRecoveryPlanExecution", method: "drs/DeleteRecoveryPlanExecution", system: "aws-api", attributes: [("url.template", .Str("/DeleteRecoveryPlanExecution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recovery_plan_execution_match(f) }, { res, mode => distilled.json_body<DeleteRecoveryPlanExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -707,6 +721,7 @@ pub fn delete_recovery_plan_step(req: DeleteRecoveryPlanStepRequest) -> DeleteRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteRecoveryPlanStep", method: "drs/DeleteRecoveryPlanStep", system: "aws-api", attributes: [("url.template", .Str("/DeleteRecoveryPlanStep"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recovery_plan_step_match(f) }, { res, mode => distilled.json_body<DeleteRecoveryPlanStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +766,7 @@ pub fn delete_replication_configuration_template(req: DeleteReplicationConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteReplicationConfigurationTemplate", method: "drs/DeleteReplicationConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/DeleteReplicationConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replication_configuration_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +809,7 @@ pub fn delete_source_network(req: DeleteSourceNetworkRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteSourceNetwork", method: "drs/DeleteSourceNetwork", system: "aws-api", attributes: [("url.template", .Str("/DeleteSourceNetwork"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_source_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -835,6 +852,7 @@ pub fn delete_source_server(req: DeleteSourceServerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DeleteSourceServer", method: "drs/DeleteSourceServer", system: "aws-api", attributes: [("url.template", .Str("/DeleteSourceServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_source_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -875,6 +893,7 @@ pub fn describe_job_log_items(req: DescribeJobLogItemsRequest) -> DescribeJobLog
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DescribeJobLogItems", method: "drs/DescribeJobLogItems", system: "aws-api", attributes: [("url.template", .Str("/DescribeJobLogItems"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_job_log_items_match(f) }, { res, mode => distilled.json_body<DescribeJobLogItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +971,7 @@ pub fn describe_jobs(req: DescribeJobsRequest) -> DescribeJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DescribeJobs", method: "drs/DescribeJobs", system: "aws-api", attributes: [("url.template", .Str("/DescribeJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_jobs_match(f) }, { res, mode => distilled.json_body<DescribeJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1047,7 @@ pub fn describe_launch_configuration_templates(req: DescribeLaunchConfigurationT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DescribeLaunchConfigurationTemplates", method: "drs/DescribeLaunchConfigurationTemplates", system: "aws-api", attributes: [("url.template", .Str("/DescribeLaunchConfigurationTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_launch_configuration_templates_match(f) }, { res, mode => distilled.json_body<DescribeLaunchConfigurationTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1103,6 +1124,7 @@ pub fn describe_recovery_instances(req: DescribeRecoveryInstancesRequest) -> Des
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DescribeRecoveryInstances", method: "drs/DescribeRecoveryInstances", system: "aws-api", attributes: [("url.template", .Str("/DescribeRecoveryInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_recovery_instances_match(f) }, { res, mode => distilled.json_body<DescribeRecoveryInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1202,7 @@ pub fn describe_recovery_snapshots(req: DescribeRecoverySnapshotsRequest) -> Des
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DescribeRecoverySnapshots", method: "drs/DescribeRecoverySnapshots", system: "aws-api", attributes: [("url.template", .Str("/DescribeRecoverySnapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_recovery_snapshots_match(f) }, { res, mode => distilled.json_body<DescribeRecoverySnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1279,7 @@ pub fn describe_replication_configuration_templates(req: DescribeReplicationConf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DescribeReplicationConfigurationTemplates", method: "drs/DescribeReplicationConfigurationTemplates", system: "aws-api", attributes: [("url.template", .Str("/DescribeReplicationConfigurationTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["stagingAreaTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_configuration_templates_match(f) }, { res, mode => distilled.json_body<DescribeReplicationConfigurationTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1354,7 @@ pub fn describe_source_networks(req: DescribeSourceNetworksRequest) -> DescribeS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DescribeSourceNetworks", method: "drs/DescribeSourceNetworks", system: "aws-api", attributes: [("url.template", .Str("/DescribeSourceNetworks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["cfnStackName", "replicationStatusDetails", "tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_source_networks_match(f) }, { res, mode => distilled.json_body<DescribeSourceNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1403,6 +1428,7 @@ pub fn describe_source_servers(req: DescribeSourceServersRequest) -> DescribeSou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DescribeSourceServers", method: "drs/DescribeSourceServers", system: "aws-api", attributes: [("url.template", .Str("/DescribeSourceServers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => describe_source_servers_match(f) }, { res, mode => distilled.json_body<DescribeSourceServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1488,6 +1514,7 @@ pub fn disconnect_recovery_instance(req: DisconnectRecoveryInstanceRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DisconnectRecoveryInstance", method: "drs/DisconnectRecoveryInstance", system: "aws-api", attributes: [("url.template", .Str("/DisconnectRecoveryInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_recovery_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1540,6 +1567,7 @@ pub fn disconnect_source_server(req: DisconnectSourceServerRequest) -> SourceSer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.DisconnectSourceServer", method: "drs/DisconnectSourceServer", system: "aws-api", attributes: [("url.template", .Str("/DisconnectSourceServer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => disconnect_source_server_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1582,6 +1610,7 @@ pub fn export_source_network_cfn_template(req: ExportSourceNetworkCfnTemplateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.ExportSourceNetworkCfnTemplate", method: "drs/ExportSourceNetworkCfnTemplate", system: "aws-api", attributes: [("url.template", .Str("/ExportSourceNetworkCfnTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_source_network_cfn_template_match(f) }, { res, mode => distilled.json_body<ExportSourceNetworkCfnTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1652,7 @@ pub fn get_failback_replication_configuration(req: GetFailbackReplicationConfigu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.GetFailbackReplicationConfiguration", method: "drs/GetFailbackReplicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetFailbackReplicationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_failback_replication_configuration_match(f) }, { res, mode => distilled.json_body<GetFailbackReplicationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1692,7 @@ pub fn get_launch_configuration(req: GetLaunchConfigurationRequest) -> LaunchCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.GetLaunchConfiguration", method: "drs/GetLaunchConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetLaunchConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_launch_configuration_match(f) }, { res, mode => distilled.json_body<LaunchConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1703,6 +1734,7 @@ pub fn get_recovery_plan(req: GetRecoveryPlanRequest) -> GetRecoveryPlanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.GetRecoveryPlan", method: "drs/GetRecoveryPlan", system: "aws-api", attributes: [("url.template", .Str("/GetRecoveryPlan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => get_recovery_plan_match(f) }, { res, mode => distilled.json_body<GetRecoveryPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1746,6 +1778,7 @@ pub fn get_recovery_plan_execution(req: GetRecoveryPlanExecutionRequest) -> GetR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.GetRecoveryPlanExecution", method: "drs/GetRecoveryPlanExecution", system: "aws-api", attributes: [("url.template", .Str("/GetRecoveryPlanExecution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => get_recovery_plan_execution_match(f) }, { res, mode => distilled.json_body<GetRecoveryPlanExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1822,7 @@ pub fn get_recovery_plan_execution_step(req: GetRecoveryPlanExecutionStepRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.GetRecoveryPlanExecutionStep", method: "drs/GetRecoveryPlanExecutionStep", system: "aws-api", attributes: [("url.template", .Str("/GetRecoveryPlanExecutionStep"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recovery_plan_execution_step_match(f) }, { res, mode => distilled.json_body<GetRecoveryPlanExecutionStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1866,7 @@ pub fn get_recovery_plan_step(req: GetRecoveryPlanStepRequest) -> GetRecoveryPla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.GetRecoveryPlanStep", method: "drs/GetRecoveryPlanStep", system: "aws-api", attributes: [("url.template", .Str("/GetRecoveryPlanStep"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recovery_plan_step_match(f) }, { res, mode => distilled.json_body<GetRecoveryPlanStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1875,6 +1910,7 @@ pub fn get_replication_configuration(req: GetReplicationConfigurationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.GetReplicationConfiguration", method: "drs/GetReplicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetReplicationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["stagingAreaTags"], []) }
     match move distilled.execute(op, to, call, { f => get_replication_configuration_match(f) }, { res, mode => distilled.json_body<ReplicationConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1909,6 +1945,7 @@ pub fn initialize_service(req: InitializeServiceRequest) -> ()
     let target: str = "/InitializeService"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "drs.InitializeService", method: "drs/InitializeService", system: "aws-api", attributes: [("url.template", .Str("/InitializeService"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => initialize_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1952,6 +1989,7 @@ pub fn list_extensible_source_servers(req: ListExtensibleSourceServersRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.ListExtensibleSourceServers", method: "drs/ListExtensibleSourceServers", system: "aws-api", attributes: [("url.template", .Str("/ListExtensibleSourceServers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_extensible_source_servers_match(f) }, { res, mode => distilled.json_body<ListExtensibleSourceServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2031,6 +2069,7 @@ pub fn list_launch_actions(req: ListLaunchActionsRequest) -> ListLaunchActionsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.ListLaunchActions", method: "drs/ListLaunchActions", system: "aws-api", attributes: [("url.template", .Str("/ListLaunchActions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_launch_actions_match(f) }, { res, mode => distilled.json_body<ListLaunchActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2147,7 @@ pub fn list_recovery_plan_executions(req: ListRecoveryPlanExecutionsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.ListRecoveryPlanExecutions", method: "drs/ListRecoveryPlanExecutions", system: "aws-api", attributes: [("url.template", .Str("/ListRecoveryPlanExecutions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recovery_plan_executions_match(f) }, { res, mode => distilled.json_body<ListRecoveryPlanExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2187,6 +2227,7 @@ pub fn list_recovery_plan_execution_steps(req: ListRecoveryPlanExecutionStepsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.ListRecoveryPlanExecutionSteps", method: "drs/ListRecoveryPlanExecutionSteps", system: "aws-api", attributes: [("url.template", .Str("/ListRecoveryPlanExecutionSteps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recovery_plan_execution_steps_match(f) }, { res, mode => distilled.json_body<ListRecoveryPlanExecutionStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2263,6 +2304,7 @@ pub fn list_recovery_plans(req: ListRecoveryPlansRequest) -> ListRecoveryPlansRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.ListRecoveryPlans", method: "drs/ListRecoveryPlans", system: "aws-api", attributes: [("url.template", .Str("/ListRecoveryPlans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recovery_plans_match(f) }, { res, mode => distilled.json_body<ListRecoveryPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2341,6 +2383,7 @@ pub fn list_recovery_plan_steps(req: ListRecoveryPlanStepsRequest) -> ListRecove
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.ListRecoveryPlanSteps", method: "drs/ListRecoveryPlanSteps", system: "aws-api", attributes: [("url.template", .Str("/ListRecoveryPlanSteps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recovery_plan_steps_match(f) }, { res, mode => distilled.json_body<ListRecoveryPlanStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2416,6 +2459,7 @@ pub fn list_staging_accounts(req: ListStagingAccountsRequest) -> ListStagingAcco
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "drs.ListStagingAccounts", method: "drs/ListStagingAccounts", system: "aws-api", attributes: [("url.template", .Str("/ListStagingAccounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_staging_accounts_match(f) }, { res, mode => distilled.json_body<ListStagingAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2487,6 +2531,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "drs.ListTagsForResource", method: "drs/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2539,6 +2584,7 @@ pub fn put_launch_action(req: PutLaunchActionRequest) -> PutLaunchActionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.PutLaunchAction", method: "drs/PutLaunchAction", system: "aws-api", attributes: [("url.template", .Str("/PutLaunchAction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_launch_action_match(f) }, { res, mode => distilled.json_body<PutLaunchActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2631,7 @@ pub fn reorder_recovery_plan_steps(req: ReorderRecoveryPlanStepsRequest) -> Reor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.ReorderRecoveryPlanSteps", method: "drs/ReorderRecoveryPlanSteps", system: "aws-api", attributes: [("url.template", .Str("/ReorderRecoveryPlanSteps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reorder_recovery_plan_steps_match(f) }, { res, mode => distilled.json_body<ReorderRecoveryPlanStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2630,6 +2677,7 @@ pub fn retry_data_replication(req: RetryDataReplicationRequest) -> SourceServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.RetryDataReplication", method: "drs/RetryDataReplication", system: "aws-api", attributes: [("url.template", .Str("/RetryDataReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => retry_data_replication_match(f) }, { res, mode => distilled.json_body<SourceServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2674,6 +2722,7 @@ pub fn retry_recovery_plan_execution_step(req: RetryRecoveryPlanExecutionStepReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.RetryRecoveryPlanExecutionStep", method: "drs/RetryRecoveryPlanExecutionStep", system: "aws-api", attributes: [("url.template", .Str("/RetryRecoveryPlanExecutionStep"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_recovery_plan_execution_step_match(f) }, { res, mode => distilled.json_body<RetryRecoveryPlanExecutionStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2723,6 +2772,7 @@ pub fn reverse_replication(req: ReverseReplicationRequest) -> ReverseReplication
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.ReverseReplication", method: "drs/ReverseReplication", system: "aws-api", attributes: [("url.template", .Str("/ReverseReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reverse_replication_match(f) }, { res, mode => distilled.json_body<ReverseReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2770,6 +2820,7 @@ pub fn start_failback_launch(req: StartFailbackLaunchRequest) -> StartFailbackLa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.StartFailbackLaunch", method: "drs/StartFailbackLaunch", system: "aws-api", attributes: [("url.template", .Str("/StartFailbackLaunch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_failback_launch_match(f) }, { res, mode => distilled.json_body<StartFailbackLaunchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2816,6 +2867,7 @@ pub fn start_recovery(req: StartRecoveryRequest) -> StartRecoveryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.StartRecovery", method: "drs/StartRecovery", system: "aws-api", attributes: [("url.template", .Str("/StartRecovery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_recovery_match(f) }, { res, mode => distilled.json_body<StartRecoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2868,6 +2920,7 @@ pub fn start_recovery_plan_execution(req: StartRecoveryPlanExecutionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.StartRecoveryPlanExecution", method: "drs/StartRecoveryPlanExecution", system: "aws-api", attributes: [("url.template", .Str("/StartRecoveryPlanExecution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_recovery_plan_execution_match(f) }, { res, mode => distilled.json_body<StartRecoveryPlanExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2914,6 +2967,7 @@ pub fn start_replication(req: StartReplicationRequest) -> StartReplicationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.StartReplication", method: "drs/StartReplication", system: "aws-api", attributes: [("url.template", .Str("/StartReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_replication_match(f) }, { res, mode => distilled.json_body<StartReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2959,6 +3013,7 @@ pub fn start_source_network_recovery(req: StartSourceNetworkRecoveryRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.StartSourceNetworkRecovery", method: "drs/StartSourceNetworkRecovery", system: "aws-api", attributes: [("url.template", .Str("/StartSourceNetworkRecovery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["cfnStackName", "tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => start_source_network_recovery_match(f) }, { res, mode => distilled.json_body<StartSourceNetworkRecoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3003,6 +3058,7 @@ pub fn start_source_network_replication(req: StartSourceNetworkReplicationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.StartSourceNetworkReplication", method: "drs/StartSourceNetworkReplication", system: "aws-api", attributes: [("url.template", .Str("/StartSourceNetworkReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["cfnStackName", "replicationStatusDetails", "tags"], []) }
     match move distilled.execute(op, to, call, { f => start_source_network_replication_match(f) }, { res, mode => distilled.json_body<StartSourceNetworkReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3044,6 +3100,7 @@ pub fn stop_failback(req: StopFailbackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.StopFailback", method: "drs/StopFailback", system: "aws-api", attributes: [("url.template", .Str("/StopFailback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_failback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3086,6 +3143,7 @@ pub fn stop_replication(req: StopReplicationRequest) -> StopReplicationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.StopReplication", method: "drs/StopReplication", system: "aws-api", attributes: [("url.template", .Str("/StopReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => stop_replication_match(f) }, { res, mode => distilled.json_body<StopReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3129,6 +3187,7 @@ pub fn stop_source_network_replication(req: StopSourceNetworkReplicationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.StopSourceNetworkReplication", method: "drs/StopSourceNetworkReplication", system: "aws-api", attributes: [("url.template", .Str("/StopSourceNetworkReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["cfnStackName", "replicationStatusDetails", "tags"], []) }
     match move distilled.execute(op, to, call, { f => stop_source_network_replication_match(f) }, { res, mode => distilled.json_body<StopSourceNetworkReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3176,6 +3235,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.TagResource", method: "drs/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3220,6 +3280,7 @@ pub fn terminate_recovery_instances(req: TerminateRecoveryInstancesRequest) -> T
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.TerminateRecoveryInstances", method: "drs/TerminateRecoveryInstances", system: "aws-api", attributes: [("url.template", .Str("/TerminateRecoveryInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => terminate_recovery_instances_match(f) }, { res, mode => distilled.json_body<TerminateRecoveryInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3259,6 +3320,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "drs.UntagResource", method: "drs/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.told_secret(true))], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3305,6 +3367,7 @@ pub fn update_failback_replication_configuration(req: UpdateFailbackReplicationC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.UpdateFailbackReplicationConfiguration", method: "drs/UpdateFailbackReplicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateFailbackReplicationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_failback_replication_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3356,6 +3419,7 @@ pub fn update_launch_configuration(req: UpdateLaunchConfigurationRequest) -> Lau
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.UpdateLaunchConfiguration", method: "drs/UpdateLaunchConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateLaunchConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_launch_configuration_match(f) }, { res, mode => distilled.json_body<LaunchConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3408,6 +3472,7 @@ pub fn update_launch_configuration_template(req: UpdateLaunchConfigurationTempla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.UpdateLaunchConfigurationTemplate", method: "drs/UpdateLaunchConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/UpdateLaunchConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_launch_configuration_template_match(f) }, { res, mode => distilled.json_body<UpdateLaunchConfigurationTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3455,6 +3520,7 @@ pub fn update_recovery_plan(req: UpdateRecoveryPlanRequest) -> UpdateRecoveryPla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.UpdateRecoveryPlan", method: "drs/UpdateRecoveryPlan", system: "aws-api", attributes: [("url.template", .Str("/UpdateRecoveryPlan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_recovery_plan_match(f) }, { res, mode => distilled.json_body<UpdateRecoveryPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3506,6 +3572,7 @@ pub fn update_recovery_plan_execution_step(req: UpdateRecoveryPlanExecutionStepR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.UpdateRecoveryPlanExecutionStep", method: "drs/UpdateRecoveryPlanExecutionStep", system: "aws-api", attributes: [("url.template", .Str("/UpdateRecoveryPlanExecutionStep"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recovery_plan_execution_step_match(f) }, { res, mode => distilled.json_body<UpdateRecoveryPlanExecutionStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3554,6 +3621,7 @@ pub fn update_recovery_plan_step(req: UpdateRecoveryPlanStepRequest) -> UpdateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.UpdateRecoveryPlanStep", method: "drs/UpdateRecoveryPlanStep", system: "aws-api", attributes: [("url.template", .Str("/UpdateRecoveryPlanStep"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recovery_plan_step_match(f) }, { res, mode => distilled.json_body<UpdateRecoveryPlanStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3617,6 +3685,7 @@ pub fn update_replication_configuration(req: UpdateReplicationConfigurationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.UpdateReplicationConfiguration", method: "drs/UpdateReplicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateReplicationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["stagingAreaTags"], ["stagingAreaTags"], []) }
     match move distilled.execute(op, to, call, { f => update_replication_configuration_match(f) }, { res, mode => distilled.json_body<ReplicationConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3677,6 +3746,7 @@ pub fn update_replication_configuration_template(req: UpdateReplicationConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "drs.UpdateReplicationConfigurationTemplate", method: "drs/UpdateReplicationConfigurationTemplate", system: "aws-api", attributes: [("url.template", .Str("/UpdateReplicationConfigurationTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["stagingAreaTags"], ["stagingAreaTags", "tags"], []) }
     match move distilled.execute(op, to, call, { f => update_replication_configuration_template_match(f) }, { res, mode => distilled.json_body<ReplicationConfigurationTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -39,6 +39,7 @@ pub fn create_ledger_entry(req: CreateLedgerEntryRequest) -> LedgerWriteResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.CreateLedgerEntry", method: "ConfidentialledgerData/CreateLedgerEntry", system: "azure-api", attributes: [("url.template", .Str("/app/transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("collectionId", distilled.told(req.collection_id)), ("tags", distilled.told(req.tags))], [], [], [("x-ms-ccf-transaction-id", "x-ms-ccf-transaction-id")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_ledger_entry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn create_or_update_ledger_user(req: CreateOrUpdateLedgerUserRequest) -> Led
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.CreateOrUpdateLedgerUser", method: "ConfidentialledgerData/CreateOrUpdateLedgerUser", system: "azure-api", attributes: [("url.template", .Str("/app/ledgerUsers/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LedgerUserMultipleRoles>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -91,6 +93,7 @@ pub fn create_or_update_user(req: CreateOrUpdateUserRequest) -> LedgerUser
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.CreateOrUpdateUser", method: "ConfidentialledgerData/CreateOrUpdateUser", system: "azure-api", attributes: [("url.template", .Str("/app/users/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LedgerUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -115,6 +118,7 @@ pub fn create_user_defined_endpoint(req: CreateUserDefinedEndpointRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.CreateUserDefinedEndpoint", method: "ConfidentialledgerData/CreateUserDefinedEndpoint", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn create_user_defined_function(req: CreateUserDefinedFunctionRequest) -> Us
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.CreateUserDefinedFunction", method: "ConfidentialledgerData/CreateUserDefinedFunction", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedFunctions/{functionId}")), ("azure.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserDefinedFunction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -163,6 +168,7 @@ pub fn create_user_defined_role(req: CreateUserDefinedRoleRequest) -> UserDefine
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.CreateUserDefinedRole", method: "ConfidentialledgerData/CreateUserDefinedRole", system: "azure-api", attributes: [("url.template", .Str("/app/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserDefinedRoles>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -182,6 +188,7 @@ pub fn delete_ledger_user(req: DeleteLedgerUserRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.DeleteLedgerUser", method: "ConfidentialledgerData/DeleteLedgerUser", system: "azure-api", attributes: [("url.template", .Str("/app/ledgerUsers/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -200,6 +207,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.DeleteUser", method: "ConfidentialledgerData/DeleteUser", system: "azure-api", attributes: [("url.template", .Str("/app/users/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -219,6 +227,7 @@ pub fn delete_user_defined_function(req: DeleteUserDefinedFunctionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.DeleteUserDefinedFunction", method: "ConfidentialledgerData/DeleteUserDefinedFunction", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedFunctions/{functionId}")), ("azure.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -238,6 +247,7 @@ pub fn delete_user_defined_role(req: DeleteUserDefinedRoleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.DeleteUserDefinedRole", method: "ConfidentialledgerData/DeleteUserDefinedRole", system: "azure-api", attributes: [("url.template", .Str("/app/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("roleName", distilled.to_value(req.role_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -265,6 +275,7 @@ pub fn execute_user_defined_function(req: ExecuteUserDefinedFunctionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.ExecuteUserDefinedFunction", method: "ConfidentialledgerData/ExecuteUserDefinedFunction", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedFunctions/{functionId}:execute")), ("azure.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserDefinedFunctionExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -283,6 +294,7 @@ pub fn get_constitution(req: GetConstitutionRequest) -> Constitution
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetConstitution", method: "ConfidentialledgerData/GetConstitution", system: "azure-api", attributes: [("url.template", .Str("/app/governance/constitution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Constitution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -303,6 +315,7 @@ pub fn get_current_ledger_entry(req: GetCurrentLedgerEntryRequest) -> LedgerEntr
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetCurrentLedgerEntry", method: "ConfidentialledgerData/GetCurrentLedgerEntry", system: "azure-api", attributes: [("url.template", .Str("/app/transactions/current"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("collectionId", distilled.told(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LedgerEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -321,6 +334,7 @@ pub fn get_enclave_quotes(req: GetEnclaveQuotesRequest) -> ConfidentialLedgerEnc
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetEnclaveQuotes", method: "ConfidentialledgerData/GetEnclaveQuotes", system: "azure-api", attributes: [("url.template", .Str("/app/enclaveQuotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfidentialLedgerEnclaves>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -346,6 +360,7 @@ pub fn get_ledger_entry(req: GetLedgerEntryRequest) -> LedgerQueryResult
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetLedgerEntry", method: "ConfidentialledgerData/GetLedgerEntry", system: "azure-api", attributes: [("url.template", .Str("/app/transactions/{transactionId}")), ("azure.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("transactionId", distilled.to_value(req.transaction_id)), ("collectionId", distilled.told(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LedgerQueryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -364,6 +379,7 @@ pub fn get_ledger_user(req: GetLedgerUserRequest) -> LedgerUserMultipleRoles
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetLedgerUser", method: "ConfidentialledgerData/GetLedgerUser", system: "azure-api", attributes: [("url.template", .Str("/app/ledgerUsers/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LedgerUserMultipleRoles>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -384,6 +400,7 @@ pub fn get_receipt(req: GetReceiptRequest) -> TransactionReceipt
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetReceipt", method: "ConfidentialledgerData/GetReceipt", system: "azure-api", attributes: [("url.template", .Str("/app/transactions/{transactionId}/receipt")), ("azure.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("transactionId", distilled.to_value(req.transaction_id))], [], ["secretKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TransactionReceipt>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -401,6 +418,7 @@ pub fn get_runtime_options(req: GetRuntimeOptionsRequest) -> JsRuntimeOptions
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetRuntimeOptions", method: "ConfidentialledgerData/GetRuntimeOptions", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedEndpoints/runtimeOptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JsRuntimeOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -421,6 +439,7 @@ pub fn get_transaction_status(req: GetTransactionStatusRequest) -> TransactionSt
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetTransactionStatus", method: "ConfidentialledgerData/GetTransactionStatus", system: "azure-api", attributes: [("url.template", .Str("/app/transactions/{transactionId}/status")), ("azure.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("transactionId", distilled.to_value(req.transaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TransactionStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -439,6 +458,7 @@ pub fn get_user(req: GetUserRequest) -> LedgerUser
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetUser", method: "ConfidentialledgerData/GetUser", system: "azure-api", attributes: [("url.template", .Str("/app/users/{userId}")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LedgerUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -456,6 +476,7 @@ pub fn get_user_defined_endpoint(req: GetUserDefinedEndpointRequest) -> Bundle
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetUserDefinedEndpoint", method: "ConfidentialledgerData/GetUserDefinedEndpoint", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Bundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -474,6 +495,7 @@ pub fn get_user_defined_endpoints_module(req: GetUserDefinedEndpointsModuleReque
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetUserDefinedEndpointsModule", method: "ConfidentialledgerData/GetUserDefinedEndpointsModule", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedEndpoints/modules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("module_name", distilled.to_value(req.module_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ModuleDef>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -492,6 +514,7 @@ pub fn get_user_defined_function(req: GetUserDefinedFunctionRequest) -> UserDefi
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetUserDefinedFunction", method: "ConfidentialledgerData/GetUserDefinedFunction", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedFunctions/{functionId}")), ("azure.function_id", .Str(req.function_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("functionId", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserDefinedFunction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -511,6 +534,7 @@ pub fn get_user_defined_role(req: GetUserDefinedRoleRequest) -> UserDefinedRole
     distilled.push_query(mut target, "api-version", "2026-02-23")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.GetUserDefinedRole", method: "ConfidentialledgerData/GetUserDefinedRole", system: "azure-api", attributes: [("url.template", .Str("/app/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("roleName", distilled.to_value(req.role_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserDefinedRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -530,6 +554,7 @@ pub fn list_collections(req: ListCollectionsRequest) -> PagedCollections
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-02-23")? }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.ListCollections", method: "ConfidentialledgerData/ListCollections", system: "azure-api", attributes: [("url.template", .Str("/app/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedCollections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -582,6 +607,7 @@ pub fn list_consortium_members(req: ListConsortiumMembersRequest) -> Consortium
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-02-23")? }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.ListConsortiumMembers", method: "ConfidentialledgerData/ListConsortiumMembers", system: "azure-api", attributes: [("url.template", .Str("/app/governance/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Consortium>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -647,6 +673,7 @@ pub fn list_ledger_entries(req: ListLedgerEntriesRequest) -> PagedLedgerEntries
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-02-23")? }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.ListLedgerEntries", method: "ConfidentialledgerData/ListLedgerEntries", system: "azure-api", attributes: [("url.template", .Str("/app/transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("collectionId", distilled.told(req.collection_id)), ("fromTransactionId", distilled.told(req.from_transaction_id)), ("toTransactionId", distilled.told(req.to_transaction_id)), ("tag", distilled.told(req.tag)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedLedgerEntries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -699,6 +726,7 @@ pub fn list_ledger_users(req: ListLedgerUsersRequest) -> PagedLedgerUsers
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-02-23")? }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.ListLedgerUsers", method: "ConfidentialledgerData/ListLedgerUsers", system: "azure-api", attributes: [("url.template", .Str("/app/ledgerUsers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedLedgerUsers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -754,6 +782,7 @@ pub fn list_tags(req: ListTagsRequest) -> PagedTags
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-02-23")? }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.ListTags", method: "ConfidentialledgerData/ListTags", system: "azure-api", attributes: [("url.template", .Str("/app/collections/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("collectionId", distilled.told(req.collection_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedTags>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -807,6 +836,7 @@ pub fn list_user_defined_functions(req: ListUserDefinedFunctionsRequest) -> Page
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-02-23")? }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.ListUserDefinedFunctions", method: "ConfidentialledgerData/ListUserDefinedFunctions", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedFunctions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedUserDefinedFunctions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -860,6 +890,7 @@ pub fn list_users(req: ListUsersRequest) -> PagedUsers
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-02-23")? }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.ListUsers", method: "ConfidentialledgerData/ListUsers", system: "azure-api", attributes: [("url.template", .Str("/app/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedUsers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -924,6 +955,7 @@ pub fn update_runtime_options(req: UpdateRuntimeOptionsRequest) -> JsRuntimeOpti
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.UpdateRuntimeOptions", method: "ConfidentialledgerData/UpdateRuntimeOptions", system: "azure-api", attributes: [("url.template", .Str("/app/userDefinedEndpoints/runtimeOptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<JsRuntimeOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -951,6 +983,7 @@ pub fn update_user_defined_role(req: UpdateUserDefinedRoleRequest) -> UserDefine
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "ConfidentialledgerData.UpdateUserDefinedRole", method: "ConfidentialledgerData/UpdateUserDefinedRole", system: "azure-api", attributes: [("url.template", .Str("/app/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerEndpoint", distilled.to_value(req.ledger_endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserDefinedRoles>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

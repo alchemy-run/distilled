@@ -27,6 +27,7 @@ pub fn add_reserved_lease(req: AddReservedLeaseRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.AddReservedLease", method: "Service/AddReservedLease", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/scopes/addReservedLease"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn convert_to_dynamic_lease(req: ConvertToDynamicLeaseRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ConvertToDynamicLease", method: "Service/ConvertToDynamicLease", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/leases/convertToDynamic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn convert_to_reserved_lease(req: ConvertToReservedLeaseRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ConvertToReservedLease", method: "Service/ConvertToReservedLease", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/leases/convertToReserved"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn delete_dhcp_scope(req: DeleteDhcpScopeRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteDhcpScope", method: "Service/DeleteDhcpScope", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/scopes/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn disable_dhcp_scope(req: DisableDhcpScopeRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DisableDhcpScope", method: "Service/DisableDhcpScope", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/scopes/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn enable_dhcp_scope(req: EnableDhcpScopeRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.EnableDhcpScope", method: "Service/EnableDhcpScope", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/scopes/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn get_dhcp_scope(req: GetDhcpScopeRequest) -> GetDhcpScopeResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetDhcpScope", method: "Service/GetDhcpScope", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/scopes/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetDhcpScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -177,6 +184,7 @@ pub fn list_dhcp_leases(req: ListDhcpLeasesRequest) -> ListDhcpLeasesResponse
     let target: str = "/api/dhcp/leases/list"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.ListDhcpLeases", method: "Service/ListDhcpLeases", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/leases/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListDhcpLeasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -191,6 +199,7 @@ pub fn list_dhcp_scopes(req: ListDhcpScopesRequest) -> ListDhcpScopesResponse
     let target: str = "/api/dhcp/scopes/list"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.ListDhcpScopes", method: "Service/ListDhcpScopes", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/scopes/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListDhcpScopesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -215,6 +224,7 @@ pub fn remove_dhcp_lease(req: RemoveDhcpLeaseRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.RemoveDhcpLease", method: "Service/RemoveDhcpLease", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/leases/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -238,6 +248,7 @@ pub fn remove_reserved_lease(req: RemoveReservedLeaseRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.RemoveReservedLease", method: "Service/RemoveReservedLease", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/scopes/removeReservedLease"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -295,6 +306,7 @@ pub fn set_dhcp_scope(req: SetDhcpScopeRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetDhcpScope", method: "Service/SetDhcpScope", system: "technitium-api", attributes: [("url.template", .Str("/api/dhcp/scopes/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)

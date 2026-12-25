@@ -46,6 +46,7 @@ pub fn associate_library_item_review(req: AssociateLibraryItemReviewInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.AssociateLibraryItemReview", method: "QApps/AssociateLibraryItemReview", system: "aws-api", attributes: [("url.template", .Str("/catalog.associateItemRating"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_library_item_review_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +101,7 @@ pub fn associate_q_app_with_user(req: AssociateQAppWithUserInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.AssociateQAppWithUser", method: "QApps/AssociateQAppWithUser", system: "aws-api", attributes: [("url.template", .Str("/apps.install"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_q_app_with_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +155,7 @@ pub fn batch_create_category(req: BatchCreateCategoryInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.BatchCreateCategory", method: "QApps/BatchCreateCategory", system: "aws-api", attributes: [("url.template", .Str("/catalog.createCategories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_category_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +209,7 @@ pub fn batch_delete_category(req: BatchDeleteCategoryInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.BatchDeleteCategory", method: "QApps/BatchDeleteCategory", system: "aws-api", attributes: [("url.template", .Str("/catalog.deleteCategories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_category_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +263,7 @@ pub fn batch_update_category(req: BatchUpdateCategoryInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.BatchUpdateCategory", method: "QApps/BatchUpdateCategory", system: "aws-api", attributes: [("url.template", .Str("/catalog.updateCategories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_category_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +317,7 @@ pub fn create_library_item(req: CreateLibraryItemInput) -> CreateLibraryItemOutp
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.CreateLibraryItem", method: "QApps/CreateLibraryItem", system: "aws-api", attributes: [("url.template", .Str("/catalog.createItem"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_library_item_match(f) }, { res, mode => distilled.json_body<CreateLibraryItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +376,7 @@ pub fn create_presigned_url(req: CreatePresignedUrlInput) -> CreatePresignedUrlO
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.CreatePresignedUrl", method: "QApps/CreatePresignedUrl", system: "aws-api", attributes: [("url.template", .Str("/apps.createPresignedUrl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_presigned_url_match(f) }, { res, mode => distilled.json_body<CreatePresignedUrlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +432,7 @@ pub fn create_q_app(req: CreateQAppInput) -> CreateQAppOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.CreateQApp", method: "QApps/CreateQApp", system: "aws-api", attributes: [("url.template", .Str("/apps.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_q_app_match(f) }, { res, mode => distilled.json_body<CreateQAppOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +485,7 @@ pub fn delete_library_item(req: DeleteLibraryItemInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.DeleteLibraryItem", method: "QApps/DeleteLibraryItem", system: "aws-api", attributes: [("url.template", .Str("/catalog.deleteItem"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_library_item_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +535,7 @@ pub fn delete_q_app(req: DeleteQAppInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.DeleteQApp", method: "QApps/DeleteQApp", system: "aws-api", attributes: [("url.template", .Str("/apps.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_q_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +579,7 @@ pub fn describe_q_app_permissions(req: DescribeQAppPermissionsInput) -> Describe
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "QApps.DescribeQAppPermissions", method: "QApps/DescribeQAppPermissions", system: "aws-api", attributes: [("url.template", .Str("/apps.describeQAppPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id)), ("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_q_app_permissions_match(f) }, { res, mode => distilled.json_body<DescribeQAppPermissionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -620,6 +631,7 @@ pub fn disassociate_library_item_review(req: DisassociateLibraryItemReviewInput)
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.DisassociateLibraryItemReview", method: "QApps/DisassociateLibraryItemReview", system: "aws-api", attributes: [("url.template", .Str("/catalog.disassociateItemRating"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_library_item_review_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +681,7 @@ pub fn disassociate_q_app_from_user(req: DisassociateQAppFromUserInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.DisassociateQAppFromUser", method: "QApps/DisassociateQAppFromUser", system: "aws-api", attributes: [("url.template", .Str("/apps.uninstall"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_q_app_from_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -720,6 +733,7 @@ pub fn export_q_app_session_data(req: ExportQAppSessionDataInput) -> ExportQAppS
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.ExportQAppSessionData", method: "QApps/ExportQAppSessionData", system: "aws-api", attributes: [("url.template", .Str("/runtime.exportQAppSessionData"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_q_app_session_data_match(f) }, { res, mode => distilled.json_body<ExportQAppSessionDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +782,7 @@ pub fn get_library_item(req: GetLibraryItemInput) -> GetLibraryItemOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "QApps.GetLibraryItem", method: "QApps/GetLibraryItem", system: "aws-api", attributes: [("url.template", .Str("/catalog.getItem"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id)), ("libraryItemId", distilled.to_value(req.library_item_id)), ("appId", distilled.told(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_library_item_match(f) }, { res, mode => distilled.json_body<GetLibraryItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +829,7 @@ pub fn get_q_app(req: GetQAppInput) -> GetQAppOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "QApps.GetQApp", method: "QApps/GetQApp", system: "aws-api", attributes: [("url.template", .Str("/apps.get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id)), ("appId", distilled.to_value(req.app_id)), ("appVersion", distilled.told(req.app_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_q_app_match(f) }, { res, mode => distilled.json_body<GetQAppOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -858,6 +874,7 @@ pub fn get_q_app_session(req: GetQAppSessionInput) -> GetQAppSessionOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "QApps.GetQAppSession", method: "QApps/GetQAppSession", system: "aws-api", attributes: [("url.template", .Str("/runtime.getQAppSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_q_app_session_match(f) }, { res, mode => distilled.json_body<GetQAppSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +920,7 @@ pub fn get_q_app_session_metadata(req: GetQAppSessionMetadataInput) -> GetQAppSe
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "QApps.GetQAppSessionMetadata", method: "QApps/GetQAppSessionMetadata", system: "aws-api", attributes: [("url.template", .Str("/runtime.getQAppSessionMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_q_app_session_metadata_match(f) }, { res, mode => distilled.json_body<GetQAppSessionMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +981,7 @@ pub fn import_document(req: ImportDocumentInput) -> ImportDocumentOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.ImportDocument", method: "QApps/ImportDocument", system: "aws-api", attributes: [("url.template", .Str("/apps.importDocument"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_document_match(f) }, { res, mode => distilled.json_body<ImportDocumentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1009,6 +1028,7 @@ pub fn list_categories(req: ListCategoriesInput) -> ListCategoriesOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "QApps.ListCategories", method: "QApps/ListCategories", system: "aws-api", attributes: [("url.template", .Str("/catalog.listCategories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_categories_match(f) }, { res, mode => distilled.json_body<ListCategoriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1080,7 @@ pub fn list_library_items(req: ListLibraryItemsInput) -> ListLibraryItemsOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "QApps.ListLibraryItems", method: "QApps/ListLibraryItems", system: "aws-api", attributes: [("url.template", .Str("/catalog.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id)), ("limit", distilled.told(req.limit)), ("nextToken", distilled.told(req.next_token)), ("categoryId", distilled.told(req.category_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_library_items_match(f) }, { res, mode => distilled.json_body<ListLibraryItemsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1141,6 +1162,7 @@ pub fn list_q_apps(req: ListQAppsInput) -> ListQAppsOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "QApps.ListQApps", method: "QApps/ListQApps", system: "aws-api", attributes: [("url.template", .Str("/apps.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id)), ("limit", distilled.told(req.limit)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_q_apps_match(f) }, { res, mode => distilled.json_body<ListQAppsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1218,6 +1240,7 @@ pub fn list_q_app_session_data(req: ListQAppSessionDataInput) -> ListQAppSession
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "QApps.ListQAppSessionData", method: "QApps/ListQAppSessionData", system: "aws-api", attributes: [("url.template", .Str("/runtime.listQAppSessionData"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_q_app_session_data_match(f) }, { res, mode => distilled.json_body<ListQAppSessionDataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1257,6 +1280,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceARN", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "QApps.ListTagsForResource", method: "QApps/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1303,6 +1327,7 @@ pub fn predict_q_app(req: PredictQAppInput) -> PredictQAppOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.PredictQApp", method: "QApps/PredictQApp", system: "aws-api", attributes: [("url.template", .Str("/apps.predictQApp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => predict_q_app_match(f) }, { res, mode => distilled.json_body<PredictQAppOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1357,6 +1382,7 @@ pub fn start_q_app_session(req: StartQAppSessionInput) -> StartQAppSessionOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.StartQAppSession", method: "QApps/StartQAppSession", system: "aws-api", attributes: [("url.template", .Str("/runtime.startQAppSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_q_app_session_match(f) }, { res, mode => distilled.json_body<StartQAppSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1435,7 @@ pub fn stop_q_app_session(req: StopQAppSessionInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.StopQAppSession", method: "QApps/StopQAppSession", system: "aws-api", attributes: [("url.template", .Str("/runtime.deleteMiniAppRun"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_q_app_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1456,6 +1483,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.TagResource", method: "QApps/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1495,6 +1523,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "QApps.UntagResource", method: "QApps/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1574,7 @@ pub fn update_library_item(req: UpdateLibraryItemInput) -> UpdateLibraryItemOutp
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.UpdateLibraryItem", method: "QApps/UpdateLibraryItem", system: "aws-api", attributes: [("url.template", .Str("/catalog.updateItem"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_library_item_match(f) }, { res, mode => distilled.json_body<UpdateLibraryItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1596,6 +1626,7 @@ pub fn update_library_item_metadata(req: UpdateLibraryItemMetadataInput) -> ()
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.UpdateLibraryItemMetadata", method: "QApps/UpdateLibraryItemMetadata", system: "aws-api", attributes: [("url.template", .Str("/catalog.updateItemMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_library_item_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1650,6 +1681,7 @@ pub fn update_q_app(req: UpdateQAppInput) -> UpdateQAppOutput
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.UpdateQApp", method: "QApps/UpdateQApp", system: "aws-api", attributes: [("url.template", .Str("/apps.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_q_app_match(f) }, { res, mode => distilled.json_body<UpdateQAppOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1701,6 +1733,7 @@ pub fn update_q_app_permissions(req: UpdateQAppPermissionsInput) -> UpdateQAppPe
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.UpdateQAppPermissions", method: "QApps/UpdateQAppPermissions", system: "aws-api", attributes: [("url.template", .Str("/apps.updateQAppPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_q_app_permissions_match(f) }, { res, mode => distilled.json_body<UpdateQAppPermissionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1755,6 +1788,7 @@ pub fn update_q_app_session(req: UpdateQAppSessionInput) -> UpdateQAppSessionOut
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.UpdateQAppSession", method: "QApps/UpdateQAppSession", system: "aws-api", attributes: [("url.template", .Str("/runtime.updateQAppSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_q_app_session_match(f) }, { res, mode => distilled.json_body<UpdateQAppSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1807,6 +1841,7 @@ pub fn update_q_app_session_metadata(req: UpdateQAppSessionMetadataInput) -> Upd
     headers.push(("instance-id", req.instance_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "QApps.UpdateQAppSessionMetadata", method: "QApps/UpdateQAppSessionMetadata", system: "aws-api", attributes: [("url.template", .Str("/runtime.updateQAppSessionMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instance-id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_q_app_session_metadata_match(f) }, { res, mode => distilled.json_body<UpdateQAppSessionMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

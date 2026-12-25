@@ -31,6 +31,7 @@ pub fn add_project_members(req: AddProjectMembersRequest) -> ProjectMemberList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.AddProjectMembers", method: "Projects/AddProjectMembers", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/members")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_project_members_match(f) }, { res, mode => distilled.json_body<ProjectMemberList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn add_project_service_account(req: AddProjectServiceAccountRequest) -> Proj
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.AddProjectServiceAccount", method: "Projects/AddProjectServiceAccount", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/service-accounts")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_project_service_account_match(f) }, { res, mode => distilled.json_body<ProjectServiceAccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn create_project(req: CreateProjectRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateProject", method: "Projects/CreateProject", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/projects")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +135,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_label(mut target, "project_id", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteProject", method: "Projects/DeleteProject", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +167,7 @@ pub fn delete_project_budget(req: DeleteProjectBudgetRequest) -> ()
     target.push("/budget")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteProjectBudget", method: "Projects/DeleteProjectBudget", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/budget")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_budget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +197,7 @@ pub fn get_project(req: GetProjectRequest) -> Project
     distilled.push_label(mut target, "project_id", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetProject", method: "Projects/GetProject", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +228,7 @@ pub fn get_project_budget(req: GetProjectBudgetRequest) -> ProjectBudget
     target.push("/budget")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetProjectBudget", method: "Projects/GetProjectBudget", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/budget")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_budget_match(f) }, { res, mode => distilled.json_body<ProjectBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +263,7 @@ pub fn get_project_data_policy(req: GetProjectDataPolicyRequest) -> ProjectDataP
     target.push("/data-policy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetProjectDataPolicy", method: "Projects/GetProjectDataPolicy", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/data-policy")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_data_policy_match(f) }, { res, mode => distilled.json_body<ProjectDataPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +295,7 @@ pub fn get_project_lifecycle_policy(req: GetProjectLifecyclePolicyRequest) -> Pr
     target.push("/lifecycle-policy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetProjectLifecyclePolicy", method: "Projects/GetProjectLifecyclePolicy", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/lifecycle-policy")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<ProjectLifecyclePolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +327,7 @@ pub fn get_project_limits(req: GetProjectLimitsRequest) -> ProjectLimits
     target.push("/limits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetProjectLimits", method: "Projects/GetProjectLimits", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/limits")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_limits_match(f) }, { res, mode => distilled.json_body<ProjectLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +364,7 @@ pub fn list_project_members(req: ListProjectMembersRequest) -> ProjectMemberPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListProjectMembers", method: "Projects/ListProjectMembers", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/members")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_members_match(f) }, { res, mode => distilled.json_body<ProjectMemberPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +435,7 @@ pub fn list_project_service_accounts(req: ListProjectServiceAccountsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListProjectServiceAccounts", method: "Projects/ListProjectServiceAccounts", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/service-accounts")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_service_accounts_match(f) }, { res, mode => distilled.json_body<ProjectServiceAccountPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +502,7 @@ pub fn remove_project_member(req: RemoveProjectMemberRequest) -> ()
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.RemoveProjectMember", method: "Projects/RemoveProjectMember", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/members/{user_id}")), ("daytona_v2.project_id", .Str(req.project_id.clone())), ("daytona_v2.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_project_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +535,7 @@ pub fn remove_project_service_account(req: RemoveProjectServiceAccountRequest) -
     distilled.push_label(mut target, "service_account_id", req.service_account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.RemoveProjectServiceAccount", method: "Projects/RemoveProjectServiceAccount", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/service-accounts/{service_account_id}")), ("daytona_v2.project_id", .Str(req.project_id.clone())), ("daytona_v2.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("service_account_id", distilled.to_value(req.service_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_project_service_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +606,7 @@ pub fn search_projects(req: SearchProjectsRequest) -> ProjectSearchPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.SearchProjects", method: "Projects/SearchProjects", system: "daytona-v2-api", attributes: [("url.template", .Str("/orgs/{org_id}/projects/search")), ("daytona_v2.org_id", .Str(req.org_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org_id", distilled.to_value(req.org_id)), ("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("name_prefix", distilled.told(req.name_prefix)), ("ids", distilled.told(req.ids)), ("created_start_at", distilled.told(req.created_start_at)), ("created_end_at", distilled.told(req.created_end_at)), ("updated_start_at", distilled.told(req.updated_start_at)), ("updated_end_at", distilled.told(req.updated_end_at)), ("sort", distilled.told(req.sort)), ("order", distilled.told(req.order)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_match(f) }, { res, mode => distilled.json_body<ProjectSearchPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +683,7 @@ pub fn set_project_budget(req: SetProjectBudgetRequest) -> ProjectBudget
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SetProjectBudget", method: "Projects/SetProjectBudget", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/budget")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_project_budget_match(f) }, { res, mode => distilled.json_body<ProjectBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -711,6 +727,7 @@ pub fn set_project_data_policy(req: SetProjectDataPolicyRequest) -> ProjectDataP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SetProjectDataPolicy", method: "Projects/SetProjectDataPolicy", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/data-policy")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_project_data_policy_match(f) }, { res, mode => distilled.json_body<ProjectDataPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +767,7 @@ pub fn update_project(req: UpdateProjectRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UpdateProject", method: "Projects/UpdateProject", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +806,7 @@ pub fn update_project_lifecycle_policy(req: UpdateProjectLifecyclePolicyRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UpdateProjectLifecyclePolicy", method: "Projects/UpdateProjectLifecyclePolicy", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/lifecycle-policy")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<ProjectLifecyclePolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +850,7 @@ pub fn update_project_limits(req: UpdateProjectLimitsRequest) -> ProjectLimits
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UpdateProjectLimits", method: "Projects/UpdateProjectLimits", system: "daytona-v2-api", attributes: [("url.template", .Str("/projects/{project_id}/limits")), ("daytona_v2.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_limits_match(f) }, { res, mode => distilled.json_body<ProjectLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

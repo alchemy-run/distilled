@@ -30,6 +30,7 @@ pub fn activate_sns(req: ActivateSnsRequest) -> SnsInfo
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ActivateSns", method: "MnqSnsV1beta1/ActivateSns", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SnsInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn create_sns_credentials(req: CreateSnsCredentialsRequest) -> SnsCredential
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateSnsCredentials", method: "MnqSnsV1beta1/CreateSnsCredentials", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], ["secret_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SnsCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn deactivate_sns(req: DeactivateSnsRequest) -> SnsInfo
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeactivateSns", method: "MnqSnsV1beta1/DeactivateSns", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SnsInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -114,6 +117,7 @@ pub fn delete_sns_credentials(req: DeleteSnsCredentialsRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteSnsCredentials", method: "MnqSnsV1beta1/DeleteSnsCredentials", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("sns_credentials_id", distilled.to_value(req.sns_credentials_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn get_sns_credentials(req: GetSnsCredentialsRequest) -> SnsCredentials
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetSnsCredentials", method: "MnqSnsV1beta1/GetSnsCredentials", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("sns_credentials_id", distilled.to_value(req.sns_credentials_id))], [], ["secret_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SnsCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -161,6 +166,7 @@ pub fn get_sns_info(req: GetSnsInfoRequest) -> SnsInfo
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetSnsInfo", method: "MnqSnsV1beta1/GetSnsInfo", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SnsInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn list_sns_credentials(req: ListSnsCredentialsRequest) -> ListSnsCredential
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListSnsCredentials", method: "MnqSnsV1beta1/ListSnsCredentials", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("project_id", distilled.told(req.project_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], ["secret_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSnsCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -260,6 +267,7 @@ pub fn update_sns_credentials(req: UpdateSnsCredentialsRequest) -> SnsCredential
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateSnsCredentials", method: "MnqSnsV1beta1/UpdateSnsCredentials", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("sns_credentials_id", distilled.to_value(req.sns_credentials_id))], [], ["secret_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SnsCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

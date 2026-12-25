@@ -19,6 +19,7 @@ pub fn get_experimental_me(req: GetExperimentalMeRequest) -> MeOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetExperimentalMe", method: "Experimental/GetExperimentalMe", system: "entire-api", attributes: [("url.template", .Str("/api/v1/experimental/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MeOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn get_experimental_my_activity(req: GetExperimentalMyActivityRequest) -> Ac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetExperimentalMyActivity", method: "Experimental/GetExperimentalMyActivity", system: "entire-api", attributes: [("url.template", .Str("/api/v1/experimental/me/activity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeframe", distilled.told(req.timeframe)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("repo_ids", distilled.told(req.repo_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ActivityOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn get_experimental_my_recap(req: GetExperimentalMyRecapRequest) -> RecapOut
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetExperimentalMyRecap", method: "Experimental/GetExperimentalMyRecap", system: "entire-api", attributes: [("url.template", .Str("/api/v1/experimental/me/recap"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeframe", distilled.told(req.timeframe)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("repo", distilled.told(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RecapOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn list_experimental_my_checkpoints(req: ListExperimentalMyCheckpointsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListExperimentalMyCheckpoints", method: "Experimental/ListExperimentalMyCheckpoints", system: "entire-api", attributes: [("url.template", .Str("/api/v1/experimental/me/checkpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeframe", distilled.told(req.timeframe)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CheckpointsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn list_experimental_my_commits(req: ListExperimentalMyCommitsRequest) -> Co
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListExperimentalMyCommits", method: "Experimental/ListExperimentalMyCommits", system: "entire-api", attributes: [("url.template", .Str("/api/v1/experimental/me/commits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeframe", distilled.told(req.timeframe)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CommitsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

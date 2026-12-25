@@ -46,6 +46,7 @@ pub fn create_change_review_comments(req: CreateChangeReviewCommentsRequest) -> 
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateChangeReviewComments", method: "TrailReviews/CreateChangeReviewComments", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/reviews/{review_id}/comments")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewCommentsAtomicResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -80,6 +81,7 @@ pub fn create_review_comments_by_slug(req: CreateReviewCommentsBySlugRequest) ->
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateReviewCommentsBySlug", method: "TrailReviews/CreateReviewCommentsBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/reviews/{review_id}/comments")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewCommentsBatchResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -120,6 +122,7 @@ pub fn get_change_review(req: GetChangeReviewRequest) -> ReviewSnapshotResponseB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeReview", method: "TrailReviews/GetChangeReview", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/reviews/{review_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("include_dismissed", distilled.told(req.include_dismissed)), ("stale", distilled.told(req.stale)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewSnapshotResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -175,6 +178,7 @@ pub fn get_change_review_comment(req: GetChangeReviewCommentRequest) -> ReviewCo
     distilled.push_label(mut target, "comment_id", req.comment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeReviewComment", method: "TrailReviews/GetChangeReviewComment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/reviews/{review_id}/comments/{comment_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone())), ("entire.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewCommentJSON>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -199,6 +203,7 @@ pub fn get_change_review_diff(req: GetChangeReviewDiffRequest) -> ReviewDiffResp
     target.push("/diff")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeReviewDiff", method: "TrailReviews/GetChangeReviewDiff", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/reviews/{review_id}/diff")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewDiffResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -238,6 +243,7 @@ pub fn get_review_by_slug(req: GetReviewBySlugRequest) -> ReviewSnapshotResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetReviewBySlug", method: "TrailReviews/GetReviewBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/reviews/{review_id}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("include_dismissed", distilled.told(req.include_dismissed)), ("stale", distilled.told(req.stale)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewSnapshotResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -331,6 +337,7 @@ pub fn list_change_review_comments(req: ListChangeReviewCommentsRequest) -> Revi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListChangeReviewComments", method: "TrailReviews/ListChangeReviewComments", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/reviews/comments")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("status", distilled.told(req.status)), ("status[eq]", distilled.told(req.status_eq_)), ("status[ne]", distilled.told(req.status_ne_)), ("severity", distilled.told(req.severity)), ("severity[eq]", distilled.told(req.severity_eq_)), ("severity[ne]", distilled.told(req.severity_ne_)), ("stale", distilled.told(req.stale)), ("include_dismissed", distilled.told(req.include_dismissed)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewCommentsPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -416,6 +423,7 @@ pub fn list_change_review_comments_for_review(req: ListChangeReviewCommentsForRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListChangeReviewCommentsForReview", method: "TrailReviews/ListChangeReviewCommentsForReview", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/reviews/{review_id}/comments")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("status", distilled.told(req.status)), ("status[eq]", distilled.told(req.status_eq_)), ("status[ne]", distilled.told(req.status_ne_)), ("severity", distilled.told(req.severity)), ("severity[eq]", distilled.told(req.severity_eq_)), ("severity[ne]", distilled.told(req.severity_ne_)), ("stale", distilled.told(req.stale)), ("include_dismissed", distilled.told(req.include_dismissed)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewCommentsPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -476,6 +484,7 @@ pub fn list_change_review_files(req: ListChangeReviewFilesRequest) -> ReviewFile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListChangeReviewFiles", method: "TrailReviews/ListChangeReviewFiles", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/reviews/{review_id}/files")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("paths", distilled.told(req.paths))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewFilesResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -532,6 +541,7 @@ pub fn list_review_comments_by_slug(req: ListReviewCommentsBySlugRequest) -> Rev
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListReviewCommentsBySlug", method: "TrailReviews/ListReviewCommentsBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/reviews/{review_id}/comments")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("status", distilled.told(req.status)), ("status[eq]", distilled.told(req.status_eq_)), ("status[ne]", distilled.told(req.status_ne_)), ("severity", distilled.told(req.severity)), ("severity[eq]", distilled.told(req.severity_eq_)), ("severity[ne]", distilled.told(req.severity_ne_)), ("stale", distilled.told(req.stale)), ("include_dismissed", distilled.told(req.include_dismissed)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewCommentsPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -618,6 +628,7 @@ pub fn list_trail_review_comments_by_slug(req: ListTrailReviewCommentsBySlugRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListTrailReviewCommentsBySlug", method: "TrailReviews/ListTrailReviewCommentsBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/reviews/comments")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("status", distilled.told(req.status)), ("status[eq]", distilled.told(req.status_eq_)), ("status[ne]", distilled.told(req.status_ne_)), ("severity", distilled.told(req.severity)), ("severity[eq]", distilled.told(req.severity_eq_)), ("severity[ne]", distilled.told(req.severity_ne_)), ("stale", distilled.told(req.stale)), ("include_dismissed", distilled.told(req.include_dismissed)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewCommentsPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -678,6 +689,7 @@ pub fn retry_change_review(req: RetryChangeReviewRequest) -> ReviewRerunBody
     target.push("/review-rerun")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.RetryChangeReview", method: "TrailReviews/RetryChangeReview", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/review-rerun")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewRerunBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -719,6 +731,7 @@ pub fn start_change_review(req: StartChangeReviewRequest) -> StartReviewResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.StartChangeReview", method: "TrailReviews/StartChangeReview", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/reviews")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<StartReviewResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -753,6 +766,7 @@ pub fn start_review_by_slug(req: StartReviewBySlugRequest) -> StartReviewRespons
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.StartReviewBySlug", method: "TrailReviews/StartReviewBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/reviews")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<StartReviewResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -792,6 +806,7 @@ pub fn update_change_review_comment(req: UpdateChangeReviewCommentRequest) -> Re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateChangeReviewComment", method: "TrailReviews/UpdateChangeReviewComment", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/reviews/{review_id}/comments/{comment_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone())), ("entire.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewCommentJSON>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -827,6 +842,7 @@ pub fn update_review_comment_by_slug(req: UpdateReviewCommentBySlugRequest) -> R
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateReviewCommentBySlug", method: "TrailReviews/UpdateReviewCommentBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/reviews/{review_id}/comments/{comment_id}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone())), ("entire.review_id", .Str(req.review_id.clone())), ("entire.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("review_id", distilled.to_value(req.review_id)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReviewCommentJSON>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

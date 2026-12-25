@@ -30,6 +30,7 @@ pub fn create_project_log_feedback(req: CreateProjectLogFeedbackRequest) -> Feed
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateProjectLogFeedback", method: "Logs/CreateProjectLogFeedback", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_logs/{project_id}/feedback")), ("braintrust.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_log_feedback_match(f) }, { res, mode => distilled.json_body<FeedbackResponseSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn create_project_log_fetch(req: CreateProjectLogFetchRequest) -> FetchProje
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateProjectLogFetch", method: "Logs/CreateProjectLogFetch", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_logs/{project_id}/fetch")), ("braintrust.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_log_fetch_match(f) }, { res, mode => distilled.json_body<FetchProjectLogsEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn create_project_log_insert(req: CreateProjectLogInsertRequest) -> InsertEv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateProjectLogInsert", method: "Logs/CreateProjectLogInsert", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_logs/{project_id}/insert")), ("braintrust.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_log_insert_match(f) }, { res, mode => distilled.json_body<InsertEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn export_otel_traces(req: ExportOtelTracesRequest) -> ExportOtelTracesRespo
     headers.push(("x-bt-parent", req.parent.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Braintrust.ExportOtelTraces", method: "Logs/ExportOtelTraces", system: "braintrust-api", attributes: [("url.template", .Str("/otel/v1/traces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-bt-parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_otel_traces_match(f) }, { res, mode => distilled.json_body<ExportOtelTracesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +216,7 @@ pub fn get_project_log_fetch(req: GetProjectLogFetchRequest) -> FetchProjectLogs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetProjectLogFetch", method: "Logs/GetProjectLogFetch", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_logs/{project_id}/fetch")), ("braintrust.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("max_xact_id", distilled.told(req.max_xact_id)), ("max_root_span_id", distilled.told(req.max_root_span_id)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_log_fetch_match(f) }, { res, mode => distilled.json_body<FetchProjectLogsEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

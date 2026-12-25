@@ -39,6 +39,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> Dashboard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateDashboard", method: "GrafanaDashboardV2beta1/CreateDashboard", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -76,6 +77,7 @@ pub fn create_dashboard_preferences(req: CreateDashboardPreferencesRequest) -> D
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateDashboardPreferences", method: "GrafanaDashboardV2beta1/CreateDashboardPreferences", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboardpreferences")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<DashboardPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -113,6 +115,7 @@ pub fn create_notebook(req: CreateNotebookRequest) -> Notebook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateNotebook", method: "GrafanaDashboardV2beta1/CreateNotebook", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/notebooks")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Notebook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -150,6 +153,7 @@ pub fn create_variable(req: CreateVariableRequest) -> Variable
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateVariable", method: "GrafanaDashboardV2beta1/CreateVariable", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/variables")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -211,6 +215,7 @@ pub fn deletecollection_notebook(req: DeletecollectionNotebookRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeletecollectionNotebook", method: "GrafanaDashboardV2beta1/DeletecollectionNotebook", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/notebooks")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -272,6 +277,7 @@ pub fn deletecollection_variable(req: DeletecollectionVariableRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeletecollectionVariable", method: "GrafanaDashboardV2beta1/DeletecollectionVariable", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/variables")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -307,6 +313,7 @@ pub fn delete_dashboard(req: DeleteDashboardRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteDashboard", method: "GrafanaDashboardV2beta1/DeleteDashboard", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -342,6 +349,7 @@ pub fn delete_dashboard_preferences(req: DeleteDashboardPreferencesRequest) -> S
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteDashboardPreferences", method: "GrafanaDashboardV2beta1/DeleteDashboardPreferences", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboardpreferences/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -377,6 +385,7 @@ pub fn delete_notebook(req: DeleteNotebookRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteNotebook", method: "GrafanaDashboardV2beta1/DeleteNotebook", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/notebooks/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -412,6 +421,7 @@ pub fn delete_variable(req: DeleteVariableRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteVariable", method: "GrafanaDashboardV2beta1/DeleteVariable", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/variables/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -426,6 +436,7 @@ pub fn get_api_resources(req: GetAPIResourcesRequest) -> APIResourceList
     let target: str = "/apis/dashboard.grafana.app/v2beta1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetAPIResources", method: "GrafanaDashboardV2beta1/GetAPIResources", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -446,6 +457,7 @@ pub fn get_dashboard(req: GetDashboardRequest) -> Dashboard
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetDashboard", method: "GrafanaDashboardV2beta1/GetDashboard", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -464,6 +476,7 @@ pub fn get_dashboard_dto(req: GetDashboardDtoRequest) -> DashboardWithAccessInfo
     target.push("/dto")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetDashboardDto", method: "GrafanaDashboardV2beta1/GetDashboardDto", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards/{name}/dto")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<DashboardWithAccessInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -484,6 +497,7 @@ pub fn get_dashboard_preferences(req: GetDashboardPreferencesRequest) -> Dashboa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetDashboardPreferences", method: "GrafanaDashboardV2beta1/GetDashboardPreferences", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboardpreferences/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<DashboardPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -507,6 +521,7 @@ pub fn get_merged_dashboard_preferences(req: GetMergedDashboardPreferencesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetMergedDashboardPreferences", method: "GrafanaDashboardV2beta1/GetMergedDashboardPreferences", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboardpreferences/merged")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("folder", distilled.told(req.folder)), ("includeUser", distilled.told(req.include_user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<DashboardPreferencesMerged>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -527,6 +542,7 @@ pub fn get_notebook(req: GetNotebookRequest) -> Notebook
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetNotebook", method: "GrafanaDashboardV2beta1/GetNotebook", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/notebooks/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Notebook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -547,6 +563,7 @@ pub fn get_variable(req: GetVariableRequest) -> Variable
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetVariable", method: "GrafanaDashboardV2beta1/GetVariable", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/variables/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -587,6 +604,7 @@ pub fn list_dashboard(req: ListDashboardRequest) -> DashboardList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListDashboard", method: "GrafanaDashboardV2beta1/ListDashboard", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<DashboardList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -653,6 +671,7 @@ pub fn list_dashboard_hybrid_search_v2beta1(req: ListDashboardHybridSearchV2beta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListDashboardHybridSearchV2beta1", method: "GrafanaDashboardV2beta1/ListDashboardHybridSearchV2beta1", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards/search/hybrid")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<HybridSearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -693,6 +712,7 @@ pub fn list_dashboard_preferences(req: ListDashboardPreferencesRequest) -> Dashb
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListDashboardPreferences", method: "GrafanaDashboardV2beta1/ListDashboardPreferences", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboardpreferences")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<DashboardPreferencesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -724,6 +744,7 @@ pub fn list_dashboard_search_v2beta1(req: ListDashboardSearchV2beta1Request) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListDashboardSearchV2beta1", method: "GrafanaDashboardV2beta1/ListDashboardSearchV2beta1", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -786,6 +807,7 @@ pub fn list_dashboard_trash_v2beta1(req: ListDashboardTrashV2beta1Request) -> Tr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListDashboardTrashV2beta1", method: "GrafanaDashboardV2beta1/ListDashboardTrashV2beta1", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards/trash")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<TrashResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -860,6 +882,7 @@ pub fn list_notebook(req: ListNotebookRequest) -> NotebookList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListNotebook", method: "GrafanaDashboardV2beta1/ListNotebook", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/notebooks")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<NotebookList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -891,6 +914,7 @@ pub fn list_notebook_search_v2beta1(req: ListNotebookSearchV2beta1Request) -> Se
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListNotebookSearchV2beta1", method: "GrafanaDashboardV2beta1/ListNotebookSearchV2beta1", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/notebooks/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -931,6 +955,7 @@ pub fn list_variable(req: ListVariableRequest) -> VariableList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListVariable", method: "GrafanaDashboardV2beta1/ListVariable", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/variables")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<VariableList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -996,6 +1021,7 @@ pub fn list_variable_search_v2beta1(req: ListVariableSearchV2beta1Request) -> Se
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListVariableSearchV2beta1", method: "GrafanaDashboardV2beta1/ListVariableSearchV2beta1", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/variables/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1069,6 +1095,7 @@ pub fn replace_dashboard(req: ReplaceDashboardRequest) -> Dashboard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceDashboard", method: "GrafanaDashboardV2beta1/ReplaceDashboard", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1107,6 +1134,7 @@ pub fn replace_dashboard_preferences(req: ReplaceDashboardPreferencesRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceDashboardPreferences", method: "GrafanaDashboardV2beta1/ReplaceDashboardPreferences", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboardpreferences/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<DashboardPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1145,6 +1173,7 @@ pub fn replace_notebook(req: ReplaceNotebookRequest) -> Notebook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceNotebook", method: "GrafanaDashboardV2beta1/ReplaceNotebook", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/notebooks/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Notebook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1183,6 +1212,7 @@ pub fn replace_variable(req: ReplaceVariableRequest) -> Variable
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceVariable", method: "GrafanaDashboardV2beta1/ReplaceVariable", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/variables/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1230,6 +1260,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> Dashboard
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateDashboard", method: "GrafanaDashboardV2beta1/UpdateDashboard", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboards/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1262,6 +1293,7 @@ pub fn update_dashboard_preferences(req: UpdateDashboardPreferencesRequest) -> D
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Grafana.UpdateDashboardPreferences", method: "GrafanaDashboardV2beta1/UpdateDashboardPreferences", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/dashboardpreferences/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<DashboardPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1294,6 +1326,7 @@ pub fn update_notebook(req: UpdateNotebookRequest) -> Notebook
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Grafana.UpdateNotebook", method: "GrafanaDashboardV2beta1/UpdateNotebook", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/notebooks/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Notebook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -1340,6 +1373,7 @@ pub fn update_variable(req: UpdateVariableRequest) -> Variable
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateVariable", method: "GrafanaDashboardV2beta1/UpdateVariable", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v2beta1/namespaces/{namespace}/variables/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Variable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)

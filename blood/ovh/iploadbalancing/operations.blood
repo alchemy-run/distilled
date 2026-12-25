@@ -19,6 +19,7 @@ pub fn cancel_ip_loadbalancing_zone_termination(req: CancelIpLoadbalancingZoneTe
     target.push("/cancelTermination")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CancelIpLoadbalancingZoneTermination", method: "Iploadbalancing/CancelIpLoadbalancingZoneTermination", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/zone/{name}/cancelTermination")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn confirm_ip_loadbalancing_termination(req: ConfirmIpLoadbalancingTerminati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmIpLoadbalancingTermination", method: "Iploadbalancing/ConfirmIpLoadbalancingTermination", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn create_ip_loadbalancing_change_contact(req: CreateIpLoadbalancingChangeCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingChangeContact", method: "Iploadbalancing/CreateIpLoadbalancingChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn create_ip_loadbalancing_free_certificate(req: CreateIpLoadbalancingFreeCe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingFreeCertificate", method: "Iploadbalancing/CreateIpLoadbalancingFreeCertificate", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/freeCertificate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn create_ip_loadbalancing_http_farm(req: CreateIpLoadbalancingHttpFarmReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingHttpFarm", method: "Iploadbalancing/CreateIpLoadbalancingHttpFarm", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/farm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendHttpBackendHttp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -155,6 +160,7 @@ pub fn create_ip_loadbalancing_http_farm_server(req: CreateIpLoadbalancingHttpFa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/farm/{farmId}/server")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingHttpFarmServer", method: "Iploadbalancing/CreateIpLoadbalancingHttpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendHttpCustomerServerBackendHTTPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -185,6 +191,7 @@ pub fn create_ip_loadbalancing_http_farm_server_transparent(req: CreateIpLoadbal
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingHttpFarmServerTransparent", method: "Iploadbalancing/CreateIpLoadbalancingHttpFarmServerTransparent", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingVrackTransparentIpVrackTransparentIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -219,6 +226,7 @@ pub fn create_ip_loadbalancing_http_frontend(req: CreateIpLoadbalancingHttpFront
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingHttpFrontend", method: "Iploadbalancing/CreateIpLoadbalancingHttpFrontend", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/frontend")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingFrontendHttpFrontendHttp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -247,6 +255,7 @@ pub fn create_ip_loadbalancing_http_frontend_private(req: CreateIpLoadbalancingH
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/frontend/{frontendId}/private")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingHttpFrontendPrivate", method: "Iploadbalancing/CreateIpLoadbalancingHttpFrontendPrivate", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingFrontendFrontend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -272,6 +281,7 @@ pub fn create_ip_loadbalancing_http_route(req: CreateIpLoadbalancingHttpRouteReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingHttpRoute", method: "Iploadbalancing/CreateIpLoadbalancingHttpRoute", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/route")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingRouteHttpRouteHttp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -303,6 +313,7 @@ pub fn create_ip_loadbalancing_http_route_rule(req: CreateIpLoadbalancingHttpRou
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/route/{routeId}/rule")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingHttpRouteRule", method: "Iploadbalancing/CreateIpLoadbalancingHttpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingRouteRuleRouteRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -326,6 +337,7 @@ pub fn create_ip_loadbalancing_log_subscription(req: CreateIpLoadbalancingLogSub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingLogSubscription", method: "Iploadbalancing/CreateIpLoadbalancingLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/log/subscription")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingLogSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -348,6 +360,7 @@ pub fn create_ip_loadbalancing_log_url(req: CreateIpLoadbalancingLogUrlRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingLogUrl", method: "Iploadbalancing/CreateIpLoadbalancingLogUrl", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/log/url")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingLogUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -373,6 +386,7 @@ pub fn create_ip_loadbalancing_ssl(req: CreateIpLoadbalancingSslRequest) -> IpLo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingSsl", method: "Iploadbalancing/CreateIpLoadbalancingSsl", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/ssl")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingSslSsl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -401,6 +415,7 @@ pub fn create_ip_loadbalancing_tcp_farm(req: CreateIpLoadbalancingTcpFarmRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingTcpFarm", method: "Iploadbalancing/CreateIpLoadbalancingTcpFarm", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/farm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendTcpBackendTcp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -437,6 +452,7 @@ pub fn create_ip_loadbalancing_tcp_farm_server(req: CreateIpLoadbalancingTcpFarm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/farm/{farmId}/server")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingTcpFarmServer", method: "Iploadbalancing/CreateIpLoadbalancingTcpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendTcpCustomerServerBackendTCPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -467,6 +483,7 @@ pub fn create_ip_loadbalancing_tcp_farm_server_transparent(req: CreateIpLoadbala
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingTcpFarmServerTransparent", method: "Iploadbalancing/CreateIpLoadbalancingTcpFarmServerTransparent", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingVrackTransparentIpVrackTransparentIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -498,6 +515,7 @@ pub fn create_ip_loadbalancing_tcp_frontend(req: CreateIpLoadbalancingTcpFronten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingTcpFrontend", method: "Iploadbalancing/CreateIpLoadbalancingTcpFrontend", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/frontend")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingFrontendTcpFrontendTcp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -526,6 +544,7 @@ pub fn create_ip_loadbalancing_tcp_frontend_private(req: CreateIpLoadbalancingTc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/frontend/{frontendId}/private")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingTcpFrontendPrivate", method: "Iploadbalancing/CreateIpLoadbalancingTcpFrontendPrivate", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingFrontendFrontend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -551,6 +570,7 @@ pub fn create_ip_loadbalancing_tcp_route(req: CreateIpLoadbalancingTcpRouteReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingTcpRoute", method: "Iploadbalancing/CreateIpLoadbalancingTcpRoute", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/route")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingRouteTcpRouteTcp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -582,6 +602,7 @@ pub fn create_ip_loadbalancing_tcp_route_rule(req: CreateIpLoadbalancingTcpRoute
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/route/{routeId}/rule")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingTcpRouteRule", method: "Iploadbalancing/CreateIpLoadbalancingTcpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingRouteRuleRouteRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -607,6 +628,7 @@ pub fn create_ip_loadbalancing_udp_farm(req: CreateIpLoadbalancingUdpFarmRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingUdpFarm", method: "Iploadbalancing/CreateIpLoadbalancingUdpFarm", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/farm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendUdpBackendUdp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -636,6 +658,7 @@ pub fn create_ip_loadbalancing_udp_farm_server(req: CreateIpLoadbalancingUdpFarm
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/farm/{farmId}/server")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingUdpFarmServer", method: "Iploadbalancing/CreateIpLoadbalancingUdpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendUdpCustomerServerBackendUDPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -663,6 +686,7 @@ pub fn create_ip_loadbalancing_udp_frontend(req: CreateIpLoadbalancingUdpFronten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingUdpFrontend", method: "Iploadbalancing/CreateIpLoadbalancingUdpFrontend", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/frontend")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingFrontendUdpFrontendUdp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -689,6 +713,7 @@ pub fn create_ip_loadbalancing_vrack_network(req: CreateIpLoadbalancingVrackNetw
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateIpLoadbalancingVrackNetwork", method: "Iploadbalancing/CreateIpLoadbalancingVrackNetwork", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/vrack/network")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingVrackNetworkVrackNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -708,6 +733,7 @@ pub fn delete_ip_loadbalancing_http_farm(req: DeleteIpLoadbalancingHttpFarmReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/farm/{farmId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingHttpFarm", method: "Iploadbalancing/DeleteIpLoadbalancingHttpFarm", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -730,6 +756,7 @@ pub fn delete_ip_loadbalancing_http_farm_server(req: DeleteIpLoadbalancingHttpFa
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingHttpFarmServer", method: "Iploadbalancing/DeleteIpLoadbalancingHttpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -755,6 +782,7 @@ pub fn delete_ip_loadbalancing_http_farm_server_transparent(req: DeleteIpLoadbal
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     distilled.set_fact(mut facts, "ovh.transparent_id", .Int(req.transparent_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingHttpFarmServerTransparent", method: "Iploadbalancing/DeleteIpLoadbalancingHttpFarmServerTransparent", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id)), ("transparentId", distilled.to_value(req.transparent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -774,6 +802,7 @@ pub fn delete_ip_loadbalancing_http_frontend(req: DeleteIpLoadbalancingHttpFront
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/frontend/{frontendId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingHttpFrontend", method: "Iploadbalancing/DeleteIpLoadbalancingHttpFrontend", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -793,6 +822,7 @@ pub fn delete_ip_loadbalancing_http_route(req: DeleteIpLoadbalancingHttpRouteReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/route/{routeId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingHttpRoute", method: "Iploadbalancing/DeleteIpLoadbalancingHttpRoute", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -815,6 +845,7 @@ pub fn delete_ip_loadbalancing_http_route_rule(req: DeleteIpLoadbalancingHttpRou
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     distilled.set_fact(mut facts, "ovh.rule_id", .Int(req.rule_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingHttpRouteRule", method: "Iploadbalancing/DeleteIpLoadbalancingHttpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -832,6 +863,7 @@ pub fn delete_ip_loadbalancing_log_subscription(req: DeleteIpLoadbalancingLogSub
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingLogSubscription", method: "Iploadbalancing/DeleteIpLoadbalancingLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/log/subscription/{subscriptionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingLogSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -851,6 +883,7 @@ pub fn delete_ip_loadbalancing_ssl(req: DeleteIpLoadbalancingSslRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/ssl/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingSsl", method: "Iploadbalancing/DeleteIpLoadbalancingSsl", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -870,6 +903,7 @@ pub fn delete_ip_loadbalancing_tcp_farm(req: DeleteIpLoadbalancingTcpFarmRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/farm/{farmId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingTcpFarm", method: "Iploadbalancing/DeleteIpLoadbalancingTcpFarm", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -892,6 +926,7 @@ pub fn delete_ip_loadbalancing_tcp_farm_server(req: DeleteIpLoadbalancingTcpFarm
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingTcpFarmServer", method: "Iploadbalancing/DeleteIpLoadbalancingTcpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -917,6 +952,7 @@ pub fn delete_ip_loadbalancing_tcp_farm_server_transparent(req: DeleteIpLoadbala
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     distilled.set_fact(mut facts, "ovh.transparent_id", .Int(req.transparent_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingTcpFarmServerTransparent", method: "Iploadbalancing/DeleteIpLoadbalancingTcpFarmServerTransparent", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id)), ("transparentId", distilled.to_value(req.transparent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -936,6 +972,7 @@ pub fn delete_ip_loadbalancing_tcp_frontend(req: DeleteIpLoadbalancingTcpFronten
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/frontend/{frontendId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingTcpFrontend", method: "Iploadbalancing/DeleteIpLoadbalancingTcpFrontend", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -955,6 +992,7 @@ pub fn delete_ip_loadbalancing_tcp_route(req: DeleteIpLoadbalancingTcpRouteReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/route/{routeId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingTcpRoute", method: "Iploadbalancing/DeleteIpLoadbalancingTcpRoute", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -977,6 +1015,7 @@ pub fn delete_ip_loadbalancing_tcp_route_rule(req: DeleteIpLoadbalancingTcpRoute
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     distilled.set_fact(mut facts, "ovh.rule_id", .Int(req.rule_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingTcpRouteRule", method: "Iploadbalancing/DeleteIpLoadbalancingTcpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -996,6 +1035,7 @@ pub fn delete_ip_loadbalancing_udp_farm(req: DeleteIpLoadbalancingUdpFarmRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/farm/{farmId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingUdpFarm", method: "Iploadbalancing/DeleteIpLoadbalancingUdpFarm", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1018,6 +1058,7 @@ pub fn delete_ip_loadbalancing_udp_farm_server(req: DeleteIpLoadbalancingUdpFarm
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingUdpFarmServer", method: "Iploadbalancing/DeleteIpLoadbalancingUdpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1037,6 +1078,7 @@ pub fn delete_ip_loadbalancing_udp_frontend(req: DeleteIpLoadbalancingUdpFronten
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/frontend/{frontendId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingUdpFrontend", method: "Iploadbalancing/DeleteIpLoadbalancingUdpFrontend", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1057,6 +1099,7 @@ pub fn delete_ip_loadbalancing_vrack_network(req: DeleteIpLoadbalancingVrackNetw
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/vrack/network/{vrackNetworkId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.vrack_network_id", .Int(req.vrack_network_id))
     let op = described(distilled.Operation { name: "OVH.DeleteIpLoadbalancingVrackNetwork", method: "Iploadbalancing/DeleteIpLoadbalancingVrackNetwork", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackNetworkId", distilled.to_value(req.vrack_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1072,6 +1115,7 @@ pub fn get_ip_loadbalancing(req: GetIpLoadbalancingRequest) -> IpLoadbalancingIp
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancing", method: "Iploadbalancing/GetIpLoadbalancing", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["metricsToken"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingIpWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1091,6 +1135,7 @@ pub fn get_ip_loadbalancing_http_farm(req: GetIpLoadbalancingHttpFarmRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/farm/{farmId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingHttpFarm", method: "Iploadbalancing/GetIpLoadbalancingHttpFarm", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendHttpBackendHttp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1113,6 +1158,7 @@ pub fn get_ip_loadbalancing_http_farm_server(req: GetIpLoadbalancingHttpFarmServ
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingHttpFarmServer", method: "Iploadbalancing/GetIpLoadbalancingHttpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendHttpCustomerServerBackendHTTPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1138,6 +1184,7 @@ pub fn get_ip_loadbalancing_http_farm_server_transparent(req: GetIpLoadbalancing
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     distilled.set_fact(mut facts, "ovh.transparent_id", .Int(req.transparent_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingHttpFarmServerTransparent", method: "Iploadbalancing/GetIpLoadbalancingHttpFarmServerTransparent", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id)), ("transparentId", distilled.to_value(req.transparent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingVrackTransparentIpVrackTransparentIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1157,6 +1204,7 @@ pub fn get_ip_loadbalancing_http_frontend(req: GetIpLoadbalancingHttpFrontendReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/frontend/{frontendId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingHttpFrontend", method: "Iploadbalancing/GetIpLoadbalancingHttpFrontend", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingFrontendHttpFrontendHttp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1176,6 +1224,7 @@ pub fn get_ip_loadbalancing_http_route(req: GetIpLoadbalancingHttpRouteRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/route/{routeId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingHttpRoute", method: "Iploadbalancing/GetIpLoadbalancingHttpRoute", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingRouteHttpRouteHttp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1198,6 +1247,7 @@ pub fn get_ip_loadbalancing_http_route_rule(req: GetIpLoadbalancingHttpRouteRule
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     distilled.set_fact(mut facts, "ovh.rule_id", .Int(req.rule_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingHttpRouteRule", method: "Iploadbalancing/GetIpLoadbalancingHttpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingRouteRuleRouteRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1215,6 +1265,7 @@ pub fn get_ip_loadbalancing_log_kind(req: GetIpLoadbalancingLogKindRequest) -> I
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingLogKind", method: "Iploadbalancing/GetIpLoadbalancingLogKind", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/log/kind/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingLdpKindLdpKind>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1232,6 +1283,7 @@ pub fn get_ip_loadbalancing_log_subscription(req: GetIpLoadbalancingLogSubscript
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingLogSubscription", method: "Iploadbalancing/GetIpLoadbalancingLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/log/subscription/{subscriptionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingLdpSubscriptionLdpSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1248,6 +1300,7 @@ pub fn get_ip_loadbalancing_metrics_token(req: GetIpLoadbalancingMetricsTokenReq
     target.push("/metricsToken")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingMetricsToken", method: "Iploadbalancing/GetIpLoadbalancingMetricsToken", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/metricsToken")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingMetricsToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1265,6 +1318,7 @@ pub fn get_ip_loadbalancing_quota(req: GetIpLoadbalancingQuotaRequest) -> IpLoad
     distilled.push_label(mut target, "zone", req.zone)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingQuota", method: "Iploadbalancing/GetIpLoadbalancingQuota", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/quota/{zone}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.zone", .Str(req.zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("zone", distilled.to_value(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingQuotaQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1284,6 +1338,7 @@ pub fn get_ip_loadbalancing_quota_history(req: GetIpLoadbalancingQuotaHistoryReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/quotaHistory/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingQuotaHistory", method: "Iploadbalancing/GetIpLoadbalancingQuotaHistory", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingQuotaHistoryQuotaHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1300,6 +1355,7 @@ pub fn get_ip_loadbalancing_service_infos(req: GetIpLoadbalancingServiceInfosReq
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingServiceInfos", method: "Iploadbalancing/GetIpLoadbalancingServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1319,6 +1375,7 @@ pub fn get_ip_loadbalancing_ssl(req: GetIpLoadbalancingSslRequest) -> IpLoadbala
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/ssl/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingSsl", method: "Iploadbalancing/GetIpLoadbalancingSsl", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingSslSsl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1335,6 +1392,7 @@ pub fn get_ip_loadbalancing_status(req: GetIpLoadbalancingStatusRequest) -> IpLo
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingStatus", method: "Iploadbalancing/GetIpLoadbalancingStatus", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/status")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1354,6 +1412,7 @@ pub fn get_ip_loadbalancing_task(req: GetIpLoadbalancingTaskRequest) -> IpLoadba
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/task/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingTask", method: "Iploadbalancing/GetIpLoadbalancingTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1373,6 +1432,7 @@ pub fn get_ip_loadbalancing_tcp_farm(req: GetIpLoadbalancingTcpFarmRequest) -> I
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/farm/{farmId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingTcpFarm", method: "Iploadbalancing/GetIpLoadbalancingTcpFarm", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendTcpBackendTcp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1395,6 +1455,7 @@ pub fn get_ip_loadbalancing_tcp_farm_server(req: GetIpLoadbalancingTcpFarmServer
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingTcpFarmServer", method: "Iploadbalancing/GetIpLoadbalancingTcpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendTcpCustomerServerBackendTCPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1420,6 +1481,7 @@ pub fn get_ip_loadbalancing_tcp_farm_server_transparent(req: GetIpLoadbalancingT
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     distilled.set_fact(mut facts, "ovh.transparent_id", .Int(req.transparent_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingTcpFarmServerTransparent", method: "Iploadbalancing/GetIpLoadbalancingTcpFarmServerTransparent", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id)), ("transparentId", distilled.to_value(req.transparent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingVrackTransparentIpVrackTransparentIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1439,6 +1501,7 @@ pub fn get_ip_loadbalancing_tcp_frontend(req: GetIpLoadbalancingTcpFrontendReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/frontend/{frontendId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingTcpFrontend", method: "Iploadbalancing/GetIpLoadbalancingTcpFrontend", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingFrontendTcpFrontendTcp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1458,6 +1521,7 @@ pub fn get_ip_loadbalancing_tcp_route(req: GetIpLoadbalancingTcpRouteRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/route/{routeId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingTcpRoute", method: "Iploadbalancing/GetIpLoadbalancingTcpRoute", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingRouteTcpRouteTcp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1480,6 +1544,7 @@ pub fn get_ip_loadbalancing_tcp_route_rule(req: GetIpLoadbalancingTcpRouteRuleRe
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     distilled.set_fact(mut facts, "ovh.rule_id", .Int(req.rule_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingTcpRouteRule", method: "Iploadbalancing/GetIpLoadbalancingTcpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingRouteRuleRouteRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1499,6 +1564,7 @@ pub fn get_ip_loadbalancing_udp_farm(req: GetIpLoadbalancingUdpFarmRequest) -> I
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/farm/{farmId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingUdpFarm", method: "Iploadbalancing/GetIpLoadbalancingUdpFarm", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendUdpBackendUdp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1521,6 +1587,7 @@ pub fn get_ip_loadbalancing_udp_farm_server(req: GetIpLoadbalancingUdpFarmServer
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingUdpFarmServer", method: "Iploadbalancing/GetIpLoadbalancingUdpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingBackendUdpCustomerServerBackendUDPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1540,6 +1607,7 @@ pub fn get_ip_loadbalancing_udp_frontend(req: GetIpLoadbalancingUdpFrontendReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/frontend/{frontendId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingUdpFrontend", method: "Iploadbalancing/GetIpLoadbalancingUdpFrontend", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingFrontendUdpFrontendUdp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1559,6 +1627,7 @@ pub fn get_ip_loadbalancing_vrack_network(req: GetIpLoadbalancingVrackNetworkReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/vrack/network/{vrackNetworkId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.vrack_network_id", .Int(req.vrack_network_id))
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingVrackNetwork", method: "Iploadbalancing/GetIpLoadbalancingVrackNetwork", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackNetworkId", distilled.to_value(req.vrack_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingVrackNetworkVrackNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1575,6 +1644,7 @@ pub fn get_ip_loadbalancing_vrack_network_creation_rules(req: GetIpLoadbalancing
     target.push("/vrack/networkCreationRules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingVrackNetworkCreationRules", method: "Iploadbalancing/GetIpLoadbalancingVrackNetworkCreationRules", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/vrack/networkCreationRules")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingVrackNetworkCreationRules>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1592,6 +1662,7 @@ pub fn get_ip_loadbalancing_zone(req: GetIpLoadbalancingZoneRequest) -> IpLoadba
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetIpLoadbalancingZone", method: "Iploadbalancing/GetIpLoadbalancingZone", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/zone/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingZoneZone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1609,6 +1680,7 @@ pub fn list_ip_loadbalancing(req: ListIpLoadbalancingRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancing", method: "Iploadbalancing/ListIpLoadbalancing", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1625,6 +1697,7 @@ pub fn list_ip_loadbalancing_available_farm_probes(req: ListIpLoadbalancingAvail
     target.push("/availableFarmProbes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingAvailableFarmProbes", method: "Iploadbalancing/ListIpLoadbalancingAvailableFarmProbes", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/availableFarmProbes")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpLoadbalancingFarmAvailableProbe>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1641,6 +1714,7 @@ pub fn list_ip_loadbalancing_available_farm_type(req: ListIpLoadbalancingAvailab
     target.push("/availableFarmType")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingAvailableFarmType", method: "Iploadbalancing/ListIpLoadbalancingAvailableFarmType", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/availableFarmType")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1657,6 +1731,7 @@ pub fn list_ip_loadbalancing_available_frontend_type(req: ListIpLoadbalancingAva
     target.push("/availableFrontendType")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingAvailableFrontendType", method: "Iploadbalancing/ListIpLoadbalancingAvailableFrontendType", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/availableFrontendType")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1673,6 +1748,7 @@ pub fn list_ip_loadbalancing_available_route_actions(req: ListIpLoadbalancingAva
     target.push("/availableRouteActions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingAvailableRouteActions", method: "Iploadbalancing/ListIpLoadbalancingAvailableRouteActions", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/availableRouteActions")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpLoadbalancingRouteAvailableAction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1689,6 +1765,7 @@ pub fn list_ip_loadbalancing_available_route_rules(req: ListIpLoadbalancingAvail
     target.push("/availableRouteRules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingAvailableRouteRules", method: "Iploadbalancing/ListIpLoadbalancingAvailableRouteRules", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/availableRouteRules")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpLoadbalancingRouteAvailableRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1708,6 +1785,7 @@ pub fn list_ip_loadbalancing_defined_farms(req: ListIpLoadbalancingDefinedFarmsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingDefinedFarms", method: "Iploadbalancing/ListIpLoadbalancingDefinedFarms", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/definedFarms")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackNetworkId", distilled.told(req.vrack_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpLoadbalancingDefinedFarm>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1724,6 +1802,7 @@ pub fn list_ip_loadbalancing_defined_frontends(req: ListIpLoadbalancingDefinedFr
     target.push("/definedFrontends")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingDefinedFrontends", method: "Iploadbalancing/ListIpLoadbalancingDefinedFrontends", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/definedFrontends")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpLoadbalancingDefinedFrontend>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1740,6 +1819,7 @@ pub fn list_ip_loadbalancing_defined_routes(req: ListIpLoadbalancingDefinedRoute
     target.push("/definedRoutes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingDefinedRoutes", method: "Iploadbalancing/ListIpLoadbalancingDefinedRoutes", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/definedRoutes")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpLoadbalancingDefinedRoute>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1756,6 +1836,7 @@ pub fn list_ip_loadbalancing_failover(req: ListIpLoadbalancingFailoverRequest) -
     target.push("/failover")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingFailover", method: "Iploadbalancing/ListIpLoadbalancingFailover", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/failover")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1778,6 +1859,7 @@ pub fn list_ip_loadbalancing_http_farm(req: ListIpLoadbalancingHttpFarmRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingHttpFarm", method: "Iploadbalancing/ListIpLoadbalancingHttpFarm", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/farm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackNetworkId", distilled.told(req.vrack_network_id)), ("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1807,6 +1889,7 @@ pub fn list_ip_loadbalancing_http_farm_server(req: ListIpLoadbalancingHttpFarmSe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/farm/{farmId}/server")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingHttpFarmServer", method: "Iploadbalancing/ListIpLoadbalancingHttpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("address", distilled.told(req.address)), ("cookie", distilled.told(req.cookie)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1833,6 +1916,7 @@ pub fn list_ip_loadbalancing_http_farm_server_transparent(req: ListIpLoadbalanci
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingHttpFarmServerTransparent", method: "Iploadbalancing/ListIpLoadbalancingHttpFarmServerTransparent", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id)), ("slotId", distilled.told(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1861,6 +1945,7 @@ pub fn list_ip_loadbalancing_http_frontend(req: ListIpLoadbalancingHttpFrontendR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingHttpFrontend", method: "Iploadbalancing/ListIpLoadbalancingHttpFrontend", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/frontend")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("defaultFarmId", distilled.told(req.default_farm_id)), ("defaultSslId", distilled.told(req.default_ssl_id)), ("port", distilled.told(req.port)), ("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1880,6 +1965,7 @@ pub fn list_ip_loadbalancing_http_route(req: ListIpLoadbalancingHttpRouteRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingHttpRoute", method: "Iploadbalancing/ListIpLoadbalancingHttpRoute", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/route")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.told(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1900,6 +1986,7 @@ pub fn list_ip_loadbalancing_http_route_rule(req: ListIpLoadbalancingHttpRouteRu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/route/{routeId}/rule")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingHttpRouteRule", method: "Iploadbalancing/ListIpLoadbalancingHttpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1916,6 +2003,7 @@ pub fn list_ip_loadbalancing_log_kind(req: ListIpLoadbalancingLogKindRequest) ->
     target.push("/log/kind")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingLogKind", method: "Iploadbalancing/ListIpLoadbalancingLogKind", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/log/kind")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1935,6 +2023,7 @@ pub fn list_ip_loadbalancing_log_subscription(req: ListIpLoadbalancingLogSubscri
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingLogSubscription", method: "Iploadbalancing/ListIpLoadbalancingLogSubscription", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/log/subscription")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1953,6 +2042,7 @@ pub fn list_ip_loadbalancing_nat_ip(req: ListIpLoadbalancingNatIpRequest) -> Vec
     target.push("/natIp")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingNatIp", method: "Iploadbalancing/ListIpLoadbalancingNatIp", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/natIp")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpLoadbalancingNatIps>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1969,6 +2059,7 @@ pub fn list_ip_loadbalancing_pending_changes(req: ListIpLoadbalancingPendingChan
     target.push("/pendingChanges")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingPendingChanges", method: "Iploadbalancing/ListIpLoadbalancingPendingChanges", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/pendingChanges")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpLoadbalancingPendingChanges>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1985,6 +2076,7 @@ pub fn list_ip_loadbalancing_quota(req: ListIpLoadbalancingQuotaRequest) -> Vec<
     target.push("/quota")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingQuota", method: "Iploadbalancing/ListIpLoadbalancingQuota", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/quota")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2010,6 +2102,7 @@ pub fn list_ip_loadbalancing_quota_history(req: ListIpLoadbalancingQuotaHistoryR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingQuotaHistory", method: "Iploadbalancing/ListIpLoadbalancingQuotaHistory", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/quotaHistory")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("historizedDate.from", distilled.told(req.historized_date_from)), ("historizedDate.to", distilled.told(req.historized_date_to)), ("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2038,6 +2131,7 @@ pub fn list_ip_loadbalancing_ssl(req: ListIpLoadbalancingSslRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingSsl", method: "Iploadbalancing/ListIpLoadbalancingSsl", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/ssl")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("expireDate", distilled.told(req.expire_date)), ("fingerprint", distilled.told(req.fingerprint)), ("serial", distilled.told(req.serial)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2072,6 +2166,7 @@ pub fn list_ip_loadbalancing_task(req: ListIpLoadbalancingTaskRequest) -> Vec<i6
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingTask", method: "Iploadbalancing/ListIpLoadbalancingTask", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/task")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("action", distilled.told(req.action)), ("creationDate.from", distilled.told(req.creation_date_from)), ("creationDate.to", distilled.told(req.creation_date_to)), ("doneDate.from", distilled.told(req.done_date_from)), ("doneDate.to", distilled.told(req.done_date_to)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2094,6 +2189,7 @@ pub fn list_ip_loadbalancing_tcp_farm(req: ListIpLoadbalancingTcpFarmRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingTcpFarm", method: "Iploadbalancing/ListIpLoadbalancingTcpFarm", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/farm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackNetworkId", distilled.told(req.vrack_network_id)), ("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2120,6 +2216,7 @@ pub fn list_ip_loadbalancing_tcp_farm_server(req: ListIpLoadbalancingTcpFarmServ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/farm/{farmId}/server")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingTcpFarmServer", method: "Iploadbalancing/ListIpLoadbalancingTcpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("address", distilled.told(req.address)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2146,6 +2243,7 @@ pub fn list_ip_loadbalancing_tcp_farm_server_transparent(req: ListIpLoadbalancin
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingTcpFarmServerTransparent", method: "Iploadbalancing/ListIpLoadbalancingTcpFarmServerTransparent", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id)), ("slotId", distilled.told(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2174,6 +2272,7 @@ pub fn list_ip_loadbalancing_tcp_frontend(req: ListIpLoadbalancingTcpFrontendReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingTcpFrontend", method: "Iploadbalancing/ListIpLoadbalancingTcpFrontend", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/frontend")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("defaultFarmId", distilled.told(req.default_farm_id)), ("defaultSslId", distilled.told(req.default_ssl_id)), ("port", distilled.told(req.port)), ("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2193,6 +2292,7 @@ pub fn list_ip_loadbalancing_tcp_route(req: ListIpLoadbalancingTcpRouteRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingTcpRoute", method: "Iploadbalancing/ListIpLoadbalancingTcpRoute", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/route")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.told(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2213,6 +2313,7 @@ pub fn list_ip_loadbalancing_tcp_route_rule(req: ListIpLoadbalancingTcpRouteRule
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/route/{routeId}/rule")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingTcpRouteRule", method: "Iploadbalancing/ListIpLoadbalancingTcpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2235,6 +2336,7 @@ pub fn list_ip_loadbalancing_udp_farm(req: ListIpLoadbalancingUdpFarmRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingUdpFarm", method: "Iploadbalancing/ListIpLoadbalancingUdpFarm", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/farm")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackNetworkId", distilled.told(req.vrack_network_id)), ("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2261,6 +2363,7 @@ pub fn list_ip_loadbalancing_udp_farm_server(req: ListIpLoadbalancingUdpFarmServ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/farm/{farmId}/server")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingUdpFarmServer", method: "Iploadbalancing/ListIpLoadbalancingUdpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("address", distilled.told(req.address)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2286,6 +2389,7 @@ pub fn list_ip_loadbalancing_udp_frontend(req: ListIpLoadbalancingUdpFrontendReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingUdpFrontend", method: "Iploadbalancing/ListIpLoadbalancingUdpFrontend", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/frontend")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("defaultFarmId", distilled.told(req.default_farm_id)), ("port", distilled.told(req.port)), ("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2308,6 +2412,7 @@ pub fn list_ip_loadbalancing_vrack_network(req: ListIpLoadbalancingVrackNetworkR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingVrackNetwork", method: "Iploadbalancing/ListIpLoadbalancingVrackNetwork", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/vrack/network")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("subnet", distilled.told(req.subnet)), ("vlan", distilled.told(req.vlan))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2324,6 +2429,7 @@ pub fn list_ip_loadbalancing_vrack_status(req: ListIpLoadbalancingVrackStatusReq
     target.push("/vrack/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingVrackStatus", method: "Iploadbalancing/ListIpLoadbalancingVrackStatus", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/vrack/status")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingVrackInformation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2340,6 +2446,7 @@ pub fn list_ip_loadbalancing_vrack_transparent_gateways(req: ListIpLoadbalancing
     target.push("/vrack/transparent/gateways")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingVrackTransparentGateways", method: "Iploadbalancing/ListIpLoadbalancingVrackTransparentGateways", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/vrack/transparent/gateways")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<IpLoadbalancingVrackTransparentGateways>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2356,6 +2463,7 @@ pub fn list_ip_loadbalancing_zone(req: ListIpLoadbalancingZoneRequest) -> Vec<st
     target.push("/zone")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListIpLoadbalancingZone", method: "Iploadbalancing/ListIpLoadbalancingZone", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/zone")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2378,6 +2486,7 @@ pub fn put_ip_loadbalancing(req: PutIpLoadbalancingRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancing", method: "Iploadbalancing/PutIpLoadbalancing", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2408,6 +2517,7 @@ pub fn put_ip_loadbalancing_http_farm(req: PutIpLoadbalancingHttpFarmRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/farm/{farmId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingHttpFarm", method: "Iploadbalancing/PutIpLoadbalancingHttpFarm", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2446,6 +2556,7 @@ pub fn put_ip_loadbalancing_http_farm_server(req: PutIpLoadbalancingHttpFarmServ
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingHttpFarmServer", method: "Iploadbalancing/PutIpLoadbalancingHttpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2483,6 +2594,7 @@ pub fn put_ip_loadbalancing_http_frontend(req: PutIpLoadbalancingHttpFrontendReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/frontend/{frontendId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingHttpFrontend", method: "Iploadbalancing/PutIpLoadbalancingHttpFrontend", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2511,6 +2623,7 @@ pub fn put_ip_loadbalancing_http_route(req: PutIpLoadbalancingHttpRouteRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/http/route/{routeId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingHttpRoute", method: "Iploadbalancing/PutIpLoadbalancingHttpRoute", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2544,6 +2657,7 @@ pub fn put_ip_loadbalancing_http_route_rule(req: PutIpLoadbalancingHttpRouteRule
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     distilled.set_fact(mut facts, "ovh.rule_id", .Int(req.rule_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingHttpRouteRule", method: "Iploadbalancing/PutIpLoadbalancingHttpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2567,6 +2681,7 @@ pub fn put_ip_loadbalancing_quota(req: PutIpLoadbalancingQuotaRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingQuota", method: "Iploadbalancing/PutIpLoadbalancingQuota", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/quota/{zone}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.zone", .Str(req.zone.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("zone", distilled.to_value(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2589,6 +2704,7 @@ pub fn put_ip_loadbalancing_service_infos(req: PutIpLoadbalancingServiceInfosReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingServiceInfos", method: "Iploadbalancing/PutIpLoadbalancingServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2614,6 +2730,7 @@ pub fn put_ip_loadbalancing_ssl(req: PutIpLoadbalancingSslRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/ssl/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingSsl", method: "Iploadbalancing/PutIpLoadbalancingSsl", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2644,6 +2761,7 @@ pub fn put_ip_loadbalancing_tcp_farm(req: PutIpLoadbalancingTcpFarmRequest) -> (
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/farm/{farmId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingTcpFarm", method: "Iploadbalancing/PutIpLoadbalancingTcpFarm", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2681,6 +2799,7 @@ pub fn put_ip_loadbalancing_tcp_farm_server(req: PutIpLoadbalancingTcpFarmServer
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingTcpFarmServer", method: "Iploadbalancing/PutIpLoadbalancingTcpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2715,6 +2834,7 @@ pub fn put_ip_loadbalancing_tcp_frontend(req: PutIpLoadbalancingTcpFrontendReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/frontend/{frontendId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingTcpFrontend", method: "Iploadbalancing/PutIpLoadbalancingTcpFrontend", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2743,6 +2863,7 @@ pub fn put_ip_loadbalancing_tcp_route(req: PutIpLoadbalancingTcpRouteRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/tcp/route/{routeId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingTcpRoute", method: "Iploadbalancing/PutIpLoadbalancingTcpRoute", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2776,6 +2897,7 @@ pub fn put_ip_loadbalancing_tcp_route_rule(req: PutIpLoadbalancingTcpRouteRuleRe
     distilled.set_fact(mut facts, "ovh.route_id", .Int(req.route_id))
     distilled.set_fact(mut facts, "ovh.rule_id", .Int(req.rule_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingTcpRouteRule", method: "Iploadbalancing/PutIpLoadbalancingTcpRouteRule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("routeId", distilled.to_value(req.route_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2803,6 +2925,7 @@ pub fn put_ip_loadbalancing_udp_farm(req: PutIpLoadbalancingUdpFarmRequest) -> (
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/farm/{farmId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingUdpFarm", method: "Iploadbalancing/PutIpLoadbalancingUdpFarm", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2833,6 +2956,7 @@ pub fn put_ip_loadbalancing_udp_farm_server(req: PutIpLoadbalancingUdpFarmServer
     distilled.set_fact(mut facts, "ovh.farm_id", .Int(req.farm_id))
     distilled.set_fact(mut facts, "ovh.server_id", .Int(req.server_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingUdpFarmServer", method: "Iploadbalancing/PutIpLoadbalancingUdpFarmServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("farmId", distilled.to_value(req.farm_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2863,6 +2987,7 @@ pub fn put_ip_loadbalancing_udp_frontend(req: PutIpLoadbalancingUdpFrontendReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/udp/frontend/{frontendId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.frontend_id", .Int(req.frontend_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingUdpFrontend", method: "Iploadbalancing/PutIpLoadbalancingUdpFrontend", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("frontendId", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2890,6 +3015,7 @@ pub fn put_ip_loadbalancing_vrack_network(req: PutIpLoadbalancingVrackNetworkReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/vrack/network/{vrackNetworkId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.vrack_network_id", .Int(req.vrack_network_id))
     let op = described(distilled.Operation { name: "OVH.PutIpLoadbalancingVrackNetwork", method: "Iploadbalancing/PutIpLoadbalancingVrackNetwork", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackNetworkId", distilled.to_value(req.vrack_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2912,6 +3038,7 @@ pub fn refresh_ip_loadbalancing(req: RefreshIpLoadbalancingRequest) -> IpLoadbal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RefreshIpLoadbalancing", method: "Iploadbalancing/RefreshIpLoadbalancing", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/refresh")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingTaskTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2930,6 +3057,7 @@ pub fn terminate_ip_loadbalancing(req: TerminateIpLoadbalancingRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateIpLoadbalancing", method: "Iploadbalancing/TerminateIpLoadbalancing", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2948,6 +3076,7 @@ pub fn terminate_ip_loadbalancing_zone(req: TerminateIpLoadbalancingZoneRequest)
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.TerminateIpLoadbalancingZone", method: "Iploadbalancing/TerminateIpLoadbalancingZone", system: "ovh-api", attributes: [("url.template", .Str("/ipLoadbalancing/{serviceName}/zone/{name}/terminate")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2974,6 +3103,7 @@ pub fn update_ip_loadbalancing_vrack_network_farm_id(req: UpdateIpLoadbalancingV
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ipLoadbalancing/{serviceName}/vrack/network/{vrackNetworkId}/updateFarmId")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.vrack_network_id", .Int(req.vrack_network_id))
     let op = described(distilled.Operation { name: "OVH.UpdateIpLoadbalancingVrackNetworkFarmId", method: "Iploadbalancing/UpdateIpLoadbalancingVrackNetworkFarmId", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("vrackNetworkId", distilled.to_value(req.vrack_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<IpLoadbalancingVrackNetworkVrackNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

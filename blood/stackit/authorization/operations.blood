@@ -30,6 +30,7 @@ pub fn add_members(req: AddMembersRequest) -> MembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.AddMembers", method: "Authorization/AddMembers", system: "stackit-api", attributes: [("url.template", .Str("/v2/{resourceId}/members")), ("stackit.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_members_match(f) }, { res, mode => distilled.json_body<MembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn add_role(req: AddRoleRequest) -> AddCustomRoleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.AddRole", method: "Authorization/AddRole", system: "stackit-api", attributes: [("url.template", .Str("/v2/{resourceType}/{resourceId}/roles")), ("stackit.resource_type", .Str(req.resource_type.clone())), ("stackit.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.to_value(req.resource_type)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_role_match(f) }, { res, mode => distilled.json_body<AddCustomRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn delete_role(req: DeleteRoleRequest) -> DeleteRoleResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteRole", method: "Authorization/DeleteRole", system: "stackit-api", attributes: [("url.template", .Str("/v2/{resourceType}/{resourceId}/roles/{roleId}")), ("stackit.resource_type", .Str(req.resource_type.clone())), ("stackit.resource_id", .Str(req.resource_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.to_value(req.resource_type)), ("resourceId", distilled.to_value(req.resource_id)), ("roleId", distilled.to_value(req.role_id)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_match(f) }, { res, mode => distilled.json_body<DeleteRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +131,7 @@ pub fn get_role(req: GetRoleRequest) -> GetRoleResponse
     distilled.push_label(mut target, "roleId", req.role_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetRole", method: "Authorization/GetRole", system: "stackit-api", attributes: [("url.template", .Str("/v2/{resourceType}/{resourceId}/roles/{roleId}")), ("stackit.resource_type", .Str(req.resource_type.clone())), ("stackit.resource_id", .Str(req.resource_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.to_value(req.resource_type)), ("resourceId", distilled.to_value(req.resource_id)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_match(f) }, { res, mode => distilled.json_body<GetRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +163,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListMembers", method: "Authorization/ListMembers", system: "stackit-api", attributes: [("url.template", .Str("/v2/{resourceType}/{resourceId}/members")), ("stackit.resource_type", .Str(req.resource_type.clone())), ("stackit.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.to_value(req.resource_type)), ("resourceId", distilled.to_value(req.resource_id)), ("subject", distilled.told(req.subject))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_members_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +191,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPermissions", method: "Authorization/ListPermissions", system: "stackit-api", attributes: [("url.template", .Str("/v2/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.told(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<ListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +220,7 @@ pub fn list_roles(req: ListRolesRequest) -> RolesResponse
     target.push("/roles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRoles", method: "Authorization/ListRoles", system: "stackit-api", attributes: [("url.template", .Str("/v2/{resourceType}/{resourceId}/roles")), ("stackit.resource_type", .Str(req.resource_type.clone())), ("stackit.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.to_value(req.resource_type)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_roles_match(f) }, { res, mode => distilled.json_body<RolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +260,7 @@ pub fn list_user_memberships(req: ListUserMembershipsRequest) -> ListUserMembers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListUserMemberships", method: "Authorization/ListUserMemberships", system: "stackit-api", attributes: [("url.template", .Str("/v2/users/{email}/memberships")), ("stackit.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("resourceType", distilled.told(req.resource_type)), ("resourceId", distilled.told(req.resource_id)), ("parentResourceId", distilled.told(req.parent_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_memberships_match(f) }, { res, mode => distilled.json_body<ListUserMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +299,7 @@ pub fn list_user_permissions(req: ListUserPermissionsRequest) -> ListUserPermiss
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListUserPermissions", method: "Authorization/ListUserPermissions", system: "stackit-api", attributes: [("url.template", .Str("/v2/users/{email}/permissions")), ("stackit.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("resource", distilled.told(req.resource)), ("resourceType", distilled.told(req.resource_type)), ("permissions", distilled.told(req.permissions))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_permissions_match(f) }, { res, mode => distilled.json_body<ListUserPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +334,7 @@ pub fn remove_members(req: RemoveMembersRequest) -> MembersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.RemoveMembers", method: "Authorization/RemoveMembers", system: "stackit-api", attributes: [("url.template", .Str("/v2/{resourceId}/members/remove")), ("stackit.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_members_match(f) }, { res, mode => distilled.json_body<MembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +373,7 @@ pub fn update_role(req: UpdateRoleRequest) -> UpdateRoleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateRole", method: "Authorization/UpdateRole", system: "stackit-api", attributes: [("url.template", .Str("/v2/{resourceType}/{resourceId}/roles/{roleId}")), ("stackit.resource_type", .Str(req.resource_type.clone())), ("stackit.resource_id", .Str(req.resource_id.clone())), ("stackit.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.to_value(req.resource_type)), ("resourceId", distilled.to_value(req.resource_id)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_role_match(f) }, { res, mode => distilled.json_body<UpdateRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

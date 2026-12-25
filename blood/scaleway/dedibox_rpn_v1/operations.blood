@@ -25,6 +25,7 @@ pub fn get_rpn_status(req: GetRpnStatusRequest) -> GetRpnStatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetRpnStatus", method: "DediboxRpnV1/GetRpnStatus", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/rpn/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id)), ("rpnv1_group_id", distilled.told(req.rpnv1_group_id)), ("rpnv2_group_id", distilled.told(req.rpnv2_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GetRpnStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn list_rpn_server_capabilities(req: ListRpnServerCapabilitiesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListRpnServerCapabilities", method: "DediboxRpnV1/ListRpnServerCapabilities", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/rpn/server-capabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRpnServerCapabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

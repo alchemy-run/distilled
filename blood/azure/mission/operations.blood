@@ -33,6 +33,7 @@ pub fn approval_create_or_update(req: ApprovalCreateOrUpdateRequest) -> Approval
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mission.ApprovalCreateOrUpdate", method: "Mission/ApprovalCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Mission/approvals/{approvalName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.approval_name", .Str(req.approval_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("approvalName", distilled.to_value(req.approval_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => approval_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn check_community_address_space_availability(req: CheckCommunityAddressSpac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.CheckCommunityAddressSpaceAvailability", method: "Mission/CheckCommunityAddressSpaceAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/checkAddressSpaceAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckAddressSpaceAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -98,6 +100,7 @@ pub fn community_create_or_update(req: CommunityCreateOrUpdateRequest) -> Commun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mission.CommunityCreateOrUpdate", method: "Mission/CommunityCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => community_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -136,6 +139,7 @@ pub fn community_endpoints_create_or_update(req: CommunityEndpointsCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mission.CommunityEndpointsCreateOrUpdate", method: "Mission/CommunityEndpointsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/communityEndpoints/{communityEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.community_endpoint_name", .Str(req.community_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("communityEndpointName", distilled.to_value(req.community_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => community_endpoints_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -175,6 +179,7 @@ pub fn community_endpoints_handle_approval_creation(req: CommunityEndpointsHandl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.CommunityEndpointsHandleApprovalCreation", method: "Mission/CommunityEndpointsHandleApprovalCreation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/communityEndpoints/{communityEndpointName}/handleApprovalCreation")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.community_endpoint_name", .Str(req.community_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("communityEndpointName", distilled.to_value(req.community_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => community_endpoints_handle_approval_creation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -212,6 +217,7 @@ pub fn community_endpoints_handle_approval_deletion(req: CommunityEndpointsHandl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.CommunityEndpointsHandleApprovalDeletion", method: "Mission/CommunityEndpointsHandleApprovalDeletion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/communityEndpoints/{communityEndpointName}/handleApprovalDeletion")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.community_endpoint_name", .Str(req.community_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("communityEndpointName", distilled.to_value(req.community_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => community_endpoints_handle_approval_deletion_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -250,6 +256,7 @@ pub fn dedicated_hub_create_or_update(req: DedicatedHubCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mission.DedicatedHubCreateOrUpdate", method: "Mission/DedicatedHubCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/dedicatedHubs/{dedicatedHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.dedicated_hub_name", .Str(req.dedicated_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("dedicatedHubName", distilled.to_value(req.dedicated_hub_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => dedicated_hub_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -275,6 +282,7 @@ pub fn delete_approval(req: DeleteApprovalRequest) -> DeleteApprovalResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mission.DeleteApproval", method: "Mission/DeleteApproval", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Mission/approvals/{approvalName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.approval_name", .Str(req.approval_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("approvalName", distilled.to_value(req.approval_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_approval_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -302,6 +310,7 @@ pub fn delete_community(req: DeleteCommunityRequest) -> DeleteCommunityResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mission.DeleteCommunity", method: "Mission/DeleteCommunity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_community_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -331,6 +340,7 @@ pub fn delete_community_endpoint(req: DeleteCommunityEndpointRequest) -> DeleteC
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mission.DeleteCommunityEndpoint", method: "Mission/DeleteCommunityEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/communityEndpoints/{communityEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.community_endpoint_name", .Str(req.community_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("communityEndpointName", distilled.to_value(req.community_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_community_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -360,6 +370,7 @@ pub fn delete_dedicated_hub(req: DeleteDedicatedHubRequest) -> DeleteDedicatedHu
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mission.DeleteDedicatedHub", method: "Mission/DeleteDedicatedHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/dedicatedHubs/{dedicatedHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.dedicated_hub_name", .Str(req.dedicated_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("dedicatedHubName", distilled.to_value(req.dedicated_hub_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_dedicated_hub_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -387,6 +398,7 @@ pub fn delete_enclave_connection(req: DeleteEnclaveConnectionRequest) -> DeleteE
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mission.DeleteEnclaveConnection", method: "Mission/DeleteEnclaveConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/enclaveConnections/{enclaveConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.enclave_connection_name", .Str(req.enclave_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("enclaveConnectionName", distilled.to_value(req.enclave_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_enclave_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -416,6 +428,7 @@ pub fn delete_enclave_endpoint(req: DeleteEnclaveEndpointRequest) -> DeleteEncla
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mission.DeleteEnclaveEndpoint", method: "Mission/DeleteEnclaveEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/enclaveEndpoints/{enclaveEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.enclave_endpoint_name", .Str(req.enclave_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("enclaveEndpointName", distilled.to_value(req.enclave_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_enclave_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -445,6 +458,7 @@ pub fn delete_transit_hub(req: DeleteTransitHubRequest) -> DeleteTransitHubRespo
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mission.DeleteTransitHub", method: "Mission/DeleteTransitHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/transitHubs/{transitHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.transit_hub_name", .Str(req.transit_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("transitHubName", distilled.to_value(req.transit_hub_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_transit_hub_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -472,6 +486,7 @@ pub fn delete_virtual_enclave(req: DeleteVirtualEnclaveRequest) -> DeleteVirtual
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mission.DeleteVirtualEnclave", method: "Mission/DeleteVirtualEnclave", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_virtual_enclave_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -501,6 +516,7 @@ pub fn delete_workload(req: DeleteWorkloadRequest) -> DeleteWorkloadResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mission.DeleteWorkload", method: "Mission/DeleteWorkload", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/workloads/{workloadName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.workload_name", .Str(req.workload_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("workloadName", distilled.to_value(req.workload_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_workload_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -537,6 +553,7 @@ pub fn enclave_connection_create_or_update(req: EnclaveConnectionCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mission.EnclaveConnectionCreateOrUpdate", method: "Mission/EnclaveConnectionCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/enclaveConnections/{enclaveConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.enclave_connection_name", .Str(req.enclave_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("enclaveConnectionName", distilled.to_value(req.enclave_connection_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enclave_connection_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -574,6 +591,7 @@ pub fn enclave_connection_handle_approval_creation(req: EnclaveConnectionHandleA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.EnclaveConnectionHandleApprovalCreation", method: "Mission/EnclaveConnectionHandleApprovalCreation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/enclaveConnections/{enclaveConnectionName}/handleApprovalCreation")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.enclave_connection_name", .Str(req.enclave_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("enclaveConnectionName", distilled.to_value(req.enclave_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enclave_connection_handle_approval_creation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -609,6 +627,7 @@ pub fn enclave_connection_handle_approval_deletion(req: EnclaveConnectionHandleA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.EnclaveConnectionHandleApprovalDeletion", method: "Mission/EnclaveConnectionHandleApprovalDeletion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/enclaveConnections/{enclaveConnectionName}/handleApprovalDeletion")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.enclave_connection_name", .Str(req.enclave_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("enclaveConnectionName", distilled.to_value(req.enclave_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enclave_connection_handle_approval_deletion_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -647,6 +666,7 @@ pub fn enclave_endpoints_create_or_update(req: EnclaveEndpointsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mission.EnclaveEndpointsCreateOrUpdate", method: "Mission/EnclaveEndpointsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/enclaveEndpoints/{enclaveEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.enclave_endpoint_name", .Str(req.enclave_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("enclaveEndpointName", distilled.to_value(req.enclave_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enclave_endpoints_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -686,6 +706,7 @@ pub fn enclave_endpoints_handle_approval_creation(req: EnclaveEndpointsHandleApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.EnclaveEndpointsHandleApprovalCreation", method: "Mission/EnclaveEndpointsHandleApprovalCreation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/enclaveEndpoints/{enclaveEndpointName}/handleApprovalCreation")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.enclave_endpoint_name", .Str(req.enclave_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("enclaveEndpointName", distilled.to_value(req.enclave_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enclave_endpoints_handle_approval_creation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -723,6 +744,7 @@ pub fn enclave_endpoints_handle_approval_deletion(req: EnclaveEndpointsHandleApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.EnclaveEndpointsHandleApprovalDeletion", method: "Mission/EnclaveEndpointsHandleApprovalDeletion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/enclaveEndpoints/{enclaveEndpointName}/handleApprovalDeletion")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.enclave_endpoint_name", .Str(req.enclave_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("enclaveEndpointName", distilled.to_value(req.enclave_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enclave_endpoints_handle_approval_deletion_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -741,6 +763,7 @@ pub fn get_approval(req: GetApprovalRequest) -> GetApprovalResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mission.GetApproval", method: "Mission/GetApproval", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Mission/approvals/{approvalName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.approval_name", .Str(req.approval_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("approvalName", distilled.to_value(req.approval_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApprovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -761,6 +784,7 @@ pub fn get_community(req: GetCommunityRequest) -> GetCommunityResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mission.GetCommunity", method: "Mission/GetCommunity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCommunityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -783,6 +807,7 @@ pub fn get_community_endpoint(req: GetCommunityEndpointRequest) -> GetCommunityE
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mission.GetCommunityEndpoint", method: "Mission/GetCommunityEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/communityEndpoints/{communityEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.community_endpoint_name", .Str(req.community_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("communityEndpointName", distilled.to_value(req.community_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCommunityEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -805,6 +830,7 @@ pub fn get_dedicated_hub(req: GetDedicatedHubRequest) -> GetDedicatedHubResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mission.GetDedicatedHub", method: "Mission/GetDedicatedHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/dedicatedHubs/{dedicatedHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.dedicated_hub_name", .Str(req.dedicated_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("dedicatedHubName", distilled.to_value(req.dedicated_hub_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDedicatedHubResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -825,6 +851,7 @@ pub fn get_enclave_connection(req: GetEnclaveConnectionRequest) -> GetEnclaveCon
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mission.GetEnclaveConnection", method: "Mission/GetEnclaveConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/enclaveConnections/{enclaveConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.enclave_connection_name", .Str(req.enclave_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("enclaveConnectionName", distilled.to_value(req.enclave_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEnclaveConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -847,6 +874,7 @@ pub fn get_enclave_endpoint(req: GetEnclaveEndpointRequest) -> GetEnclaveEndpoin
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mission.GetEnclaveEndpoint", method: "Mission/GetEnclaveEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/enclaveEndpoints/{enclaveEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.enclave_endpoint_name", .Str(req.enclave_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("enclaveEndpointName", distilled.to_value(req.enclave_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEnclaveEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -869,6 +897,7 @@ pub fn get_transit_hub(req: GetTransitHubRequest) -> GetTransitHubResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mission.GetTransitHub", method: "Mission/GetTransitHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/transitHubs/{transitHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.transit_hub_name", .Str(req.transit_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("transitHubName", distilled.to_value(req.transit_hub_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTransitHubResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -889,6 +918,7 @@ pub fn get_virtual_enclave(req: GetVirtualEnclaveRequest) -> GetVirtualEnclaveRe
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mission.GetVirtualEnclave", method: "Mission/GetVirtualEnclave", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVirtualEnclaveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -911,6 +941,7 @@ pub fn get_workload(req: GetWorkloadRequest) -> GetWorkloadResponse
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mission.GetWorkload", method: "Mission/GetWorkload", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/workloads/{workloadName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.workload_name", .Str(req.workload_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("workloadName", distilled.to_value(req.workload_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -929,6 +960,7 @@ pub fn list_approval_by_parent(req: ListApprovalByParentRequest) -> ApprovalReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListApprovalByParent", method: "Mission/ListApprovalByParent", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Mission/approvals")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApprovalResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -983,6 +1015,7 @@ pub fn list_community_by_resource_group(req: ListCommunityByResourceGroupRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListCommunityByResourceGroup", method: "Mission/ListCommunityByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunityResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1035,6 +1068,7 @@ pub fn list_community_by_subscription(req: ListCommunityBySubscriptionRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListCommunityBySubscription", method: "Mission/ListCommunityBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Mission/communities")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunityResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1091,6 +1125,7 @@ pub fn list_community_endpoint_by_community_resource(req: ListCommunityEndpointB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListCommunityEndpointByCommunityResource", method: "Mission/ListCommunityEndpointByCommunityResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/communityEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunityEndpointResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1145,6 +1180,7 @@ pub fn list_community_endpoint_by_subscription(req: ListCommunityEndpointBySubsc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListCommunityEndpointBySubscription", method: "Mission/ListCommunityEndpointBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Mission/communities/{communityName}/communityEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("communityName", distilled.to_value(req.community_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunityEndpointResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1201,6 +1237,7 @@ pub fn list_dedicated_hub_by_community_resource(req: ListDedicatedHubByCommunity
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListDedicatedHubByCommunityResource", method: "Mission/ListDedicatedHubByCommunityResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/dedicatedHubs")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DedicatedHubResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1255,6 +1292,7 @@ pub fn list_dedicated_hub_by_subscription(req: ListDedicatedHubBySubscriptionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListDedicatedHubBySubscription", method: "Mission/ListDedicatedHubBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Mission/communities/{communityName}/dedicatedHubs")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("communityName", distilled.to_value(req.community_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DedicatedHubResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1309,6 +1347,7 @@ pub fn list_enclave_connection_by_resource_group(req: ListEnclaveConnectionByRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListEnclaveConnectionByResourceGroup", method: "Mission/ListEnclaveConnectionByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/enclaveConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnclaveConnectionResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1361,6 +1400,7 @@ pub fn list_enclave_connection_by_subscription(req: ListEnclaveConnectionBySubsc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListEnclaveConnectionBySubscription", method: "Mission/ListEnclaveConnectionBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Mission/enclaveConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnclaveConnectionResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1417,6 +1457,7 @@ pub fn list_enclave_endpoint_by_enclave_resource(req: ListEnclaveEndpointByEncla
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListEnclaveEndpointByEnclaveResource", method: "Mission/ListEnclaveEndpointByEnclaveResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/enclaveEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnclaveEndpointResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1471,6 +1512,7 @@ pub fn list_enclave_endpoint_by_subscription(req: ListEnclaveEndpointBySubscript
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListEnclaveEndpointBySubscription", method: "Mission/ListEnclaveEndpointBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/enclaveEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnclaveEndpointResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1521,6 +1563,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListOperations", method: "Mission/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Mission/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1577,6 +1620,7 @@ pub fn list_transit_hub_by_community_resource(req: ListTransitHubByCommunityReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListTransitHubByCommunityResource", method: "Mission/ListTransitHubByCommunityResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/transitHubs")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TransitHubResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1631,6 +1675,7 @@ pub fn list_transit_hub_by_subscription(req: ListTransitHubBySubscriptionRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListTransitHubBySubscription", method: "Mission/ListTransitHubBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Mission/communities/{communityName}/transitHubs")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("communityName", distilled.to_value(req.community_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TransitHubResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1685,6 +1730,7 @@ pub fn list_virtual_enclave_by_resource_group(req: ListVirtualEnclaveByResourceG
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListVirtualEnclaveByResourceGroup", method: "Mission/ListVirtualEnclaveByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnclaveResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1737,6 +1783,7 @@ pub fn list_virtual_enclave_by_subscription(req: ListVirtualEnclaveBySubscriptio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListVirtualEnclaveBySubscription", method: "Mission/ListVirtualEnclaveBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Mission/virtualEnclaves")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnclaveResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1793,6 +1840,7 @@ pub fn list_workload_by_enclave_resource(req: ListWorkloadByEnclaveResourceReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListWorkloadByEnclaveResource", method: "Mission/ListWorkloadByEnclaveResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/workloads")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1847,6 +1895,7 @@ pub fn list_workload_by_subscription(req: ListWorkloadBySubscriptionRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Mission.ListWorkloadBySubscription", method: "Mission/ListWorkloadBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/workloads")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1915,6 +1964,7 @@ pub fn notify_approval_initiator(req: NotifyApprovalInitiatorRequest) -> Approva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.NotifyApprovalInitiator", method: "Mission/NotifyApprovalInitiator", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Mission/approvals/{approvalName}/notifyInitiator")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.approval_name", .Str(req.approval_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("approvalName", distilled.to_value(req.approval_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => notify_approval_initiator_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1953,6 +2003,7 @@ pub fn transit_hub_create_or_update(req: TransitHubCreateOrUpdateRequest) -> Tra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mission.TransitHubCreateOrUpdate", method: "Mission/TransitHubCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/transitHubs/{transitHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.transit_hub_name", .Str(req.transit_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("transitHubName", distilled.to_value(req.transit_hub_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => transit_hub_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1985,6 +2036,7 @@ pub fn update_approval(req: UpdateApprovalRequest) -> UpdateApprovalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mission.UpdateApproval", method: "Mission/UpdateApproval", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.Mission/approvals/{approvalName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.approval_name", .Str(req.approval_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("approvalName", distilled.to_value(req.approval_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_approval_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2021,6 +2073,7 @@ pub fn update_community(req: UpdateCommunityRequest) -> UpdateCommunityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mission.UpdateCommunity", method: "Mission/UpdateCommunity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_community_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2058,6 +2111,7 @@ pub fn update_community_endpoint(req: UpdateCommunityEndpointRequest) -> UpdateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mission.UpdateCommunityEndpoint", method: "Mission/UpdateCommunityEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/communityEndpoints/{communityEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.community_endpoint_name", .Str(req.community_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("communityEndpointName", distilled.to_value(req.community_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_community_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2095,6 +2149,7 @@ pub fn update_dedicated_hub(req: UpdateDedicatedHubRequest) -> UpdateDedicatedHu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mission.UpdateDedicatedHub", method: "Mission/UpdateDedicatedHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/dedicatedHubs/{dedicatedHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.dedicated_hub_name", .Str(req.dedicated_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("dedicatedHubName", distilled.to_value(req.dedicated_hub_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_dedicated_hub_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2130,6 +2185,7 @@ pub fn update_enclave_connection(req: UpdateEnclaveConnectionRequest) -> UpdateE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mission.UpdateEnclaveConnection", method: "Mission/UpdateEnclaveConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/enclaveConnections/{enclaveConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.enclave_connection_name", .Str(req.enclave_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("enclaveConnectionName", distilled.to_value(req.enclave_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_enclave_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2167,6 +2223,7 @@ pub fn update_enclave_endpoint(req: UpdateEnclaveEndpointRequest) -> UpdateEncla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mission.UpdateEnclaveEndpoint", method: "Mission/UpdateEnclaveEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/enclaveEndpoints/{enclaveEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.enclave_endpoint_name", .Str(req.enclave_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("enclaveEndpointName", distilled.to_value(req.enclave_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_enclave_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2204,6 +2261,7 @@ pub fn update_transit_hub(req: UpdateTransitHubRequest) -> UpdateTransitHubRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mission.UpdateTransitHub", method: "Mission/UpdateTransitHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/communities/{communityName}/transitHubs/{transitHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.community_name", .Str(req.community_name.clone())), ("azure.transit_hub_name", .Str(req.transit_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communityName", distilled.to_value(req.community_name)), ("transitHubName", distilled.to_value(req.transit_hub_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_transit_hub_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2240,6 +2298,7 @@ pub fn update_virtual_enclave(req: UpdateVirtualEnclaveRequest) -> UpdateVirtual
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mission.UpdateVirtualEnclave", method: "Mission/UpdateVirtualEnclave", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_virtual_enclave_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2277,6 +2336,7 @@ pub fn update_workload(req: UpdateWorkloadRequest) -> UpdateWorkloadResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mission.UpdateWorkload", method: "Mission/UpdateWorkload", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/workloads/{workloadName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.workload_name", .Str(req.workload_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("workloadName", distilled.to_value(req.workload_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_workload_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2314,6 +2374,7 @@ pub fn virtual_enclave_create_or_update(req: VirtualEnclaveCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mission.VirtualEnclaveCreateOrUpdate", method: "Mission/VirtualEnclaveCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => virtual_enclave_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2351,6 +2412,7 @@ pub fn virtual_enclave_handle_approval_creation(req: VirtualEnclaveHandleApprova
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.VirtualEnclaveHandleApprovalCreation", method: "Mission/VirtualEnclaveHandleApprovalCreation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/handleApprovalCreation")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => virtual_enclave_handle_approval_creation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2386,6 +2448,7 @@ pub fn virtual_enclave_handle_approval_deletion(req: VirtualEnclaveHandleApprova
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mission.VirtualEnclaveHandleApprovalDeletion", method: "Mission/VirtualEnclaveHandleApprovalDeletion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/handleApprovalDeletion")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => virtual_enclave_handle_approval_deletion_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2424,6 +2487,7 @@ pub fn workload_create_or_update(req: WorkloadCreateOrUpdateRequest) -> Workload
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mission.WorkloadCreateOrUpdate", method: "Mission/WorkloadCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Mission/virtualEnclaves/{virtualEnclaveName}/workloads/{workloadName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Mission")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_enclave_name", .Str(req.virtual_enclave_name.clone())), ("azure.workload_name", .Str(req.workload_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualEnclaveName", distilled.to_value(req.virtual_enclave_name)), ("workloadName", distilled.to_value(req.workload_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => workload_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

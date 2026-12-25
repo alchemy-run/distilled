@@ -41,6 +41,7 @@ pub fn clone_load_test_administration_test(req: CloneLoadTestAdministrationTestR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.CloneLoadTestAdministrationTest", method: "LoadtestingData/CloneLoadTestAdministrationTest", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}:clone")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => clone_load_test_administration_test_match(f) }, { res, mode => clone_load_test_administration_test_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn delete_load_test_administration_test(req: DeleteLoadTestAdministrationTes
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LoadtestingData.DeleteLoadTestAdministrationTest", method: "LoadtestingData/DeleteLoadTestAdministrationTest", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_test_administration_test_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn delete_load_test_administration_test_file(req: DeleteLoadTestAdministrati
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LoadtestingData.DeleteLoadTestAdministrationTestFile", method: "LoadtestingData/DeleteLoadTestAdministrationTestFile", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}/files/{fileName}")), ("azure.test_id", .Str(req.test_id.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_test_administration_test_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn delete_load_test_run_test_run(req: DeleteLoadTestRunTestRunRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LoadtestingData.DeleteLoadTestRunTestRun", method: "LoadtestingData/DeleteLoadTestRunTestRun", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_test_run_test_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +168,7 @@ pub fn delete_notification_rule_administration_notification_rule(req: DeleteNoti
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LoadtestingData.DeleteNotificationRuleAdministrationNotificationRule", method: "LoadtestingData/DeleteNotificationRuleAdministrationNotificationRule", system: "azure-api", attributes: [("url.template", .Str("/notification-rules/{notificationRuleId}")), ("azure.notification_rule_id", .Str(req.notification_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("notificationRuleId", distilled.to_value(req.notification_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_rule_administration_notification_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +208,7 @@ pub fn generate_load_test_administration_test_plan_recommendations(req: Generate
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.GenerateLoadTestAdministrationTestPlanRecommendations", method: "LoadtestingData/GenerateLoadTestAdministrationTestPlanRecommendations", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}:generateTestPlanRecommendations")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => generate_load_test_administration_test_plan_recommendations_match(f) }, { res, mode => generate_load_test_administration_test_plan_recommendations_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +247,7 @@ pub fn generate_load_test_run_insights(req: GenerateLoadTestRunInsightsRequest) 
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.GenerateLoadTestRunInsights", method: "LoadtestingData/GenerateLoadTestRunInsights", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/insights:generate")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => generate_load_test_run_insights_match(f) }, { res, mode => generate_load_test_run_insights_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +280,7 @@ pub fn get_load_test_administration_app_components(req: GetLoadTestAdministratio
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetLoadTestAdministrationAppComponents", method: "LoadtestingData/GetLoadTestAdministrationAppComponents", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}/app-components")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_test_administration_app_components_match(f) }, { res, mode => distilled.json_body<TestAppComponents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +313,7 @@ pub fn get_load_test_administration_server_metrics_config(req: GetLoadTestAdmini
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetLoadTestAdministrationServerMetricsConfig", method: "LoadtestingData/GetLoadTestAdministrationServerMetricsConfig", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}/server-metrics-config")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_test_administration_server_metrics_config_match(f) }, { res, mode => distilled.json_body<TestServerMetricsConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +344,7 @@ pub fn get_load_test_administration_test(req: GetLoadTestAdministrationTestReque
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetLoadTestAdministrationTest", method: "LoadtestingData/GetLoadTestAdministrationTest", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_load_test_administration_test_match(f) }, { res, mode => distilled.json_body<Test>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +378,7 @@ pub fn get_load_test_administration_test_file(req: GetLoadTestAdministrationTest
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetLoadTestAdministrationTestFile", method: "LoadtestingData/GetLoadTestAdministrationTestFile", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}/files/{fileName}")), ("azure.test_id", .Str(req.test_id.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_test_administration_test_file_match(f) }, { res, mode => distilled.json_body<TestFileInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +411,7 @@ pub fn get_load_test_run_app_components(req: GetLoadTestRunAppComponentsRequest)
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetLoadTestRunAppComponents", method: "LoadtestingData/GetLoadTestRunAppComponents", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/app-components")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_test_run_app_components_match(f) }, { res, mode => distilled.json_body<TestRunAppComponents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +443,7 @@ pub fn get_load_test_run_latest_insights(req: GetLoadTestRunLatestInsightsReques
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetLoadTestRunLatestInsights", method: "LoadtestingData/GetLoadTestRunLatestInsights", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/insights/latest")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_test_run_latest_insights_match(f) }, { res, mode => distilled.json_body<TestRunInsights>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +476,7 @@ pub fn get_load_test_run_server_metrics_config(req: GetLoadTestRunServerMetricsC
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetLoadTestRunServerMetricsConfig", method: "LoadtestingData/GetLoadTestRunServerMetricsConfig", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/server-metrics-config")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_test_run_server_metrics_config_match(f) }, { res, mode => distilled.json_body<TestRunServerMetricsConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +507,7 @@ pub fn get_load_test_run_test_run(req: GetLoadTestRunTestRunRequest) -> TestRun
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetLoadTestRunTestRun", method: "LoadtestingData/GetLoadTestRunTestRun", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_load_test_run_test_run_match(f) }, { res, mode => distilled.json_body<TestRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +540,7 @@ pub fn get_load_test_run_test_run_file(req: GetLoadTestRunTestRunFileRequest) ->
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetLoadTestRunTestRunFile", method: "LoadtestingData/GetLoadTestRunTestRunFile", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/files/{fileName}")), ("azure.test_run_id", .Str(req.test_run_id.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id)), ("fileName", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_test_run_test_run_file_match(f) }, { res, mode => distilled.json_body<TestRunFileInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +572,7 @@ pub fn get_notification_rule_administration_notification_rule(req: GetNotificati
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetNotificationRuleAdministrationNotificationRule", method: "LoadtestingData/GetNotificationRuleAdministrationNotificationRule", system: "azure-api", attributes: [("url.template", .Str("/notification-rules/{notificationRuleId}")), ("azure.notification_rule_id", .Str(req.notification_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("notificationRuleId", distilled.to_value(req.notification_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_rule_administration_notification_rule_match(f) }, { res, mode => distilled.json_body<TestsNotificationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +603,7 @@ pub fn get_operation_status(req: GetOperationStatusRequest) -> OperationStatus
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.GetOperationStatus", method: "LoadtestingData/GetOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operation_status_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +636,7 @@ pub fn list_load_test_administration_test_files(req: ListLoadTestAdministrationT
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "LoadtestingData.ListLoadTestAdministrationTestFiles", method: "LoadtestingData/ListLoadTestAdministrationTestFiles", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}/files")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_load_test_administration_test_files_match(f) }, { res, mode => distilled.json_body<PagedTestFileInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +719,7 @@ pub fn list_load_test_administration_tests(req: ListLoadTestAdministrationTestsR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "LoadtestingData.ListLoadTestAdministrationTests", method: "LoadtestingData/ListLoadTestAdministrationTests", system: "azure-api", attributes: [("url.template", .Str("/tests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("orderby", distilled.told(req.orderby)), ("search", distilled.told(req.search)), ("lastModifiedStartTime", distilled.told(req.last_modified_start_time)), ("lastModifiedEndTime", distilled.told(req.last_modified_end_time)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => list_load_test_administration_tests_match(f) }, { res, mode => distilled.json_body<PagedTest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -767,6 +787,7 @@ pub fn list_load_test_run_metric_definitions(req: ListLoadTestRunMetricDefinitio
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.ListLoadTestRunMetricDefinitions", method: "LoadtestingData/ListLoadTestRunMetricDefinitions", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/metric-definitions")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id)), ("metricNamespace", distilled.to_value(req.metric_namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_load_test_run_metric_definitions_match(f) }, { res, mode => distilled.json_body<MetricDefinitionCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +829,7 @@ pub fn list_load_test_run_metric_dimension_values(req: ListLoadTestRunMetricDime
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "LoadtestingData.ListLoadTestRunMetricDimensionValues", method: "LoadtestingData/ListLoadTestRunMetricDimensionValues", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/metric-dimensions/{name}/values")), ("azure.test_run_id", .Str(req.test_run_id.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id)), ("name", distilled.to_value(req.name)), ("metricname", distilled.to_value(req.metricname)), ("interval", distilled.told(req.interval)), ("metricNamespace", distilled.to_value(req.metric_namespace)), ("timespan", distilled.to_value(req.timespan)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_load_test_run_metric_dimension_values_match(f) }, { res, mode => distilled.json_body<DimensionValueList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +895,7 @@ pub fn list_load_test_run_metric_namespaces(req: ListLoadTestRunMetricNamespaces
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.ListLoadTestRunMetricNamespaces", method: "LoadtestingData/ListLoadTestRunMetricNamespaces", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/metric-namespaces")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_load_test_run_metric_namespaces_match(f) }, { res, mode => distilled.json_body<MetricNamespaceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -920,6 +943,7 @@ pub fn list_load_test_run_metrics(req: ListLoadTestRunMetricsRequest) -> Metrics
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "LoadtestingData.ListLoadTestRunMetrics", method: "LoadtestingData/ListLoadTestRunMetrics", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/metrics")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id)), ("aggregation", distilled.told(req.aggregation)), ("metricname", distilled.to_value(req.metricname)), ("interval", distilled.told(req.interval)), ("metricNamespace", distilled.to_value(req.metric_namespace)), ("timespan", distilled.to_value(req.timespan)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_load_test_run_metrics_match(f) }, { res, mode => distilled.json_body<Metrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1039,7 @@ pub fn list_load_test_run_test_runs(req: ListLoadTestRunTestRunsRequest) -> Page
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "LoadtestingData.ListLoadTestRunTestRuns", method: "LoadtestingData/ListLoadTestRunTestRuns", system: "azure-api", attributes: [("url.template", .Str("/test-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("orderby", distilled.told(req.orderby)), ("search", distilled.told(req.search)), ("testId", distilled.told(req.test_id)), ("executionFrom", distilled.told(req.execution_from)), ("executionTo", distilled.told(req.execution_to)), ("status", distilled.told(req.status)), ("maxpagesize", distilled.told(req.maxpagesize)), ("createdByTypes", distilled.told(req.created_by_types)), ("testIds", distilled.told(req.test_ids)), ("nextLink", distilled.told(req.next_link))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => list_load_test_run_test_runs_match(f) }, { res, mode => distilled.json_body<PagedTestRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1095,6 +1120,7 @@ pub fn list_notification_rule_administration_notification_rules(req: ListNotific
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "LoadtestingData.ListNotificationRuleAdministrationNotificationRules", method: "LoadtestingData/ListNotificationRuleAdministrationNotificationRules", system: "azure-api", attributes: [("url.template", .Str("/notification-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testIds", distilled.told(req.test_ids)), ("scopes", distilled.told(req.scopes)), ("lastModifiedStartTime", distilled.told(req.last_modified_start_time)), ("lastModifiedEndTime", distilled.told(req.last_modified_end_time)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_rule_administration_notification_rules_match(f) }, { res, mode => distilled.json_body<PagedNotificationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1200,7 @@ pub fn list_trigger_administration_triggers(req: ListTriggerAdministrationTrigge
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "LoadtestingData.ListTriggerAdministrationTriggers", method: "LoadtestingData/ListTriggerAdministrationTriggers", system: "azure-api", attributes: [("url.template", .Str("/triggers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testIds", distilled.told(req.test_ids)), ("states", distilled.told(req.states)), ("lastModifiedStartTime", distilled.told(req.last_modified_start_time)), ("lastModifiedEndTime", distilled.told(req.last_modified_end_time)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trigger_administration_triggers_match(f) }, { res, mode => distilled.json_body<PagedTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1248,6 +1275,7 @@ pub fn load_test_administration_create_or_update_app_components(req: LoadTestAdm
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.LoadTestAdministrationCreateOrUpdateAppComponents", method: "LoadtestingData/LoadTestAdministrationCreateOrUpdateAppComponents", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}/app-components")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_test_administration_create_or_update_app_components_match(f) }, { res, mode => distilled.json_body<TestAppComponents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1287,6 +1315,7 @@ pub fn load_test_administration_create_or_update_server_metrics_config(req: Load
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.LoadTestAdministrationCreateOrUpdateServerMetricsConfig", method: "LoadtestingData/LoadTestAdministrationCreateOrUpdateServerMetricsConfig", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}/server-metrics-config")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_test_administration_create_or_update_server_metrics_config_match(f) }, { res, mode => distilled.json_body<TestServerMetricsConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1344,6 +1373,7 @@ pub fn load_test_administration_create_or_update_test(req: LoadTestAdministratio
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.LoadTestAdministrationCreateOrUpdateTest", method: "LoadtestingData/LoadTestAdministrationCreateOrUpdateTest", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}")), ("azure.test_id", .Str(req.test_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => load_test_administration_create_or_update_test_match(f) }, { res, mode => distilled.json_body<Test>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1384,6 +1414,7 @@ pub fn load_test_run_create_or_update_app_components(req: LoadTestRunCreateOrUpd
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.LoadTestRunCreateOrUpdateAppComponents", method: "LoadtestingData/LoadTestRunCreateOrUpdateAppComponents", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/app-components")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_test_run_create_or_update_app_components_match(f) }, { res, mode => distilled.json_body<TestRunAppComponents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1454,7 @@ pub fn load_test_run_create_or_update_server_metrics_config(req: LoadTestRunCrea
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.LoadTestRunCreateOrUpdateServerMetricsConfig", method: "LoadtestingData/LoadTestRunCreateOrUpdateServerMetricsConfig", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/server-metrics-config")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => load_test_run_create_or_update_server_metrics_config_match(f) }, { res, mode => distilled.json_body<TestRunServerMetricsConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1507,7 @@ pub fn load_test_run_create_or_update_test_run(req: LoadTestRunCreateOrUpdateTes
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.LoadTestRunCreateOrUpdateTestRun", method: "LoadtestingData/LoadTestRunCreateOrUpdateTestRun", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id)), ("oldTestRunId", distilled.told(req.old_test_run_id))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => load_test_run_create_or_update_test_run_match(f) }, { res, mode => distilled.json_body<TestRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1511,6 +1544,7 @@ pub fn notification_rule_administration_create_or_update_notification_rule(req: 
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.NotificationRuleAdministrationCreateOrUpdateNotificationRule", method: "LoadtestingData/NotificationRuleAdministrationCreateOrUpdateNotificationRule", system: "azure-api", attributes: [("url.template", .Str("/notification-rules/{notificationRuleId}")), ("azure.notification_rule_id", .Str(req.notification_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("notificationRuleId", distilled.to_value(req.notification_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notification_rule_administration_create_or_update_notification_rule_match(f) }, { res, mode => distilled.json_body<TestsNotificationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1543,6 +1577,7 @@ pub fn stop_load_test_run_test_run(req: StopLoadTestRunTestRunRequest) -> TestRu
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.StopLoadTestRunTestRun", method: "LoadtestingData/StopLoadTestRunTestRun", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}:stop")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => stop_load_test_run_test_run_match(f) }, { res, mode => distilled.json_body<TestRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1579,6 +1614,7 @@ pub fn trigger_administration_create_or_update_trigger(req: TriggerAdministratio
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.TriggerAdministrationCreateOrUpdateTrigger", method: "LoadtestingData/TriggerAdministrationCreateOrUpdateTrigger", system: "azure-api", attributes: [("url.template", .Str("/triggers/{triggerId}")), ("azure.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_administration_create_or_update_trigger_match(f) }, { res, mode => distilled.json_body<ScheduleTestsTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1609,6 +1645,7 @@ pub fn trigger_administration_delete_trigger(req: TriggerAdministrationDeleteTri
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "LoadtestingData.TriggerAdministrationDeleteTrigger", method: "LoadtestingData/TriggerAdministrationDeleteTrigger", system: "azure-api", attributes: [("url.template", .Str("/triggers/{triggerId}")), ("azure.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_administration_delete_trigger_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1639,6 +1676,7 @@ pub fn trigger_administration_get_trigger(req: TriggerAdministrationGetTriggerRe
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "LoadtestingData.TriggerAdministrationGetTrigger", method: "LoadtestingData/TriggerAdministrationGetTrigger", system: "azure-api", attributes: [("url.template", .Str("/triggers/{triggerId}")), ("azure.trigger_id", .Str(req.trigger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("triggerId", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_administration_get_trigger_match(f) }, { res, mode => distilled.json_body<ScheduleTestsTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1678,6 +1716,7 @@ pub fn update_load_test_run_latest_insights(req: UpdateLoadTestRunLatestInsights
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.UpdateLoadTestRunLatestInsights", method: "LoadtestingData/UpdateLoadTestRunLatestInsights", system: "azure-api", attributes: [("url.template", .Str("/test-runs/{testRunId}/insights/latest")), ("azure.test_run_id", .Str(req.test_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testRunId", distilled.to_value(req.test_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_load_test_run_latest_insights_match(f) }, { res, mode => distilled.json_body<TestRunInsights>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1722,6 +1761,7 @@ pub fn upload_load_test_administration_test_file(req: UploadLoadTestAdministrati
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingData.UploadLoadTestAdministrationTestFile", method: "LoadtestingData/UploadLoadTestAdministrationTestFile", system: "azure-api", attributes: [("url.template", .Str("/tests/{testId}/files/{fileName}")), ("azure.test_id", .Str(req.test_id.clone())), ("azure.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("testId", distilled.to_value(req.test_id)), ("fileName", distilled.to_value(req.file_name)), ("fileType", distilled.told(req.file_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_load_test_administration_test_file_match(f) }, { res, mode => distilled.json_body<TestFileInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

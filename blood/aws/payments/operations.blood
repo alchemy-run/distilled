@@ -40,6 +40,7 @@ pub fn batch_get_financial_record(req: BatchGetFinancialRecordRequest) -> BatchG
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Payments.BatchGetFinancialRecord", method: "Payments/BatchGetFinancialRecord", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_financial_record_match(f) }, { res, mode => distilled.json_body<BatchGetFinancialRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn get_account_balance(req: GetAccountBalanceRequest) -> GetAccountBalanceRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Payments.GetAccountBalance", method: "Payments/GetAccountBalance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_balance_match(f) }, { res, mode => distilled.json_body<GetAccountBalanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +169,7 @@ pub fn get_financial_record(req: GetFinancialRecordRequest) -> GetFinancialRecor
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Payments.GetFinancialRecord", method: "Payments/GetFinancialRecord", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_financial_record_match(f) }, { res, mode => distilled.json_body<GetFinancialRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +214,7 @@ pub fn get_payment_instrument(req: GetPaymentInstrumentRequest) -> GetPaymentIns
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Payments.GetPaymentInstrument", method: "Payments/GetPaymentInstrument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["accountHolderName", "accountNumberTail", "expirationMonth", "expirationYear", "last4"], []) }
     match move distilled.execute(op, to, call, { f => get_payment_instrument_match(f) }, { res, mode => distilled.json_body<GetPaymentInstrumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +267,7 @@ pub fn list_financial_records(req: ListFinancialRecordsRequest) -> ListFinancial
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Payments.ListFinancialRecords", method: "Payments/ListFinancialRecords", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_financial_records_match(f) }, { res, mode => distilled.json_body<ListFinancialRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +344,7 @@ pub fn list_payment_instruments(req: ListPaymentInstrumentsRequest) -> ListPayme
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Payments.ListPaymentInstruments", method: "Payments/ListPaymentInstruments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payment_instruments_match(f) }, { res, mode => distilled.json_body<ListPaymentInstrumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

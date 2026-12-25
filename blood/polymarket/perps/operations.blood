@@ -22,6 +22,7 @@ pub fn apply_referral(req: ApplyReferralRequest) -> GenericAccepted
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.ApplyReferral", method: "Perps/ApplyReferral", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/referral"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<GenericAccepted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn approve_builder(req: ApproveBuilderRequest) -> BuilderApproval
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.ApproveBuilder", method: "Perps/ApproveBuilder", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/builder-approvals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<BuilderApproval>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn cancel_all_orders(req: CancelAllOrdersRequest) -> GenericAccepted
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CancelAllOrders", method: "Perps/CancelAllOrders", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/orders/all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<GenericAccepted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn cancel_orders(req: CancelOrdersRequest) -> Vec<CancelResponse>
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CancelOrders", method: "Perps/CancelOrders", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<CancelResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn cancel_orders_by_coid(req: CancelOrdersByCoidRequest) -> Vec<CancelRespon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CancelOrdersByCoid", method: "Perps/CancelOrdersByCoid", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/orders-coid"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<CancelResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -151,6 +156,7 @@ pub fn cancel_set_auto(req: CancelSetAutoRequest) -> AutoCancelResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CancelSetAuto", method: "Perps/CancelSetAuto", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/auto-cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AutoCancelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -170,6 +176,7 @@ pub fn check_invite_code(req: CheckInviteCodeRequest) -> InviteCheckResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.CheckInviteCode", method: "Perps/CheckInviteCode", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/invite"))] })
+    if distilled.Telemetry.verbose() { op.tell([("code", distilled.to_value(req.code)), ("address", distilled.told(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<InviteCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -185,6 +192,7 @@ pub fn create_account_invite(req: CreateAccountInviteRequest) -> CreateInviteRes
     let target: str = "/v1/account/invite"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Polymarket.CreateAccountInvite", method: "Perps/CreateAccountInvite", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/invite"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<CreateInviteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -220,6 +228,7 @@ pub fn create_blp_enroll(req: CreateBlpEnrollRequest) -> GenericAccepted
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CreateBlpEnroll", method: "Perps/CreateBlpEnroll", system: "polymarket-api", attributes: [("url.template", .Str("/v1/blp/enroll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<GenericAccepted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -245,6 +254,7 @@ pub fn create_orders(req: CreateOrdersRequest) -> Vec<OrderResponse>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CreateOrders", method: "Perps/CreateOrders", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<OrderResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -271,6 +281,7 @@ pub fn create_proxy(req: CreateProxyRequest) -> ProxyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.CreateProxy", method: "Perps/CreateProxy", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<ProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -295,6 +306,7 @@ pub fn delete_proxy(req: DeleteProxyRequest) -> GenericAccepted
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.DeleteProxy", method: "Perps/DeleteProxy", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<GenericAccepted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -320,6 +332,7 @@ pub fn get_account_backstops(req: GetAccountBackstopsRequest) -> AccountBackstop
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetAccountBackstops", method: "Perps/GetAccountBackstops", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/backstops"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AccountBackstops>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -344,6 +357,7 @@ pub fn get_account_funding(req: GetAccountFundingRequest) -> AccountFundingHisto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetAccountFunding", method: "Perps/GetAccountFunding", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/funding"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.told(req.instrument_id)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AccountFundingHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -362,6 +376,7 @@ pub fn get_account_limits(req: GetAccountLimitsRequest) -> AccountLimits
     let target: str = "/v1/account/limits"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetAccountLimits", method: "Perps/GetAccountLimits", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AccountLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -393,6 +408,7 @@ pub fn get_account_notifications(req: GetAccountNotificationsRequest) -> Notific
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetAccountNotifications", method: "Perps/GetAccountNotifications", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("since_seq", distilled.told(req.since_seq)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<NotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -408,6 +424,7 @@ pub fn get_account_referral(req: GetAccountReferralRequest) -> AccountReferral
     let target: str = "/v1/account/referral"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetAccountReferral", method: "Perps/GetAccountReferral", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/referral"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AccountReferral>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -437,6 +454,7 @@ pub fn get_account_rewards(req: GetAccountRewardsRequest) -> AccountRewards
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetAccountRewards", method: "Perps/GetAccountRewards", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/rewards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.told(req.date)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AccountRewards>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -453,6 +471,7 @@ pub fn get_account_stats(req: GetAccountStatsRequest) -> AccountStats
     let target: str = "/v1/account/stats"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetAccountStats", method: "Perps/GetAccountStats", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/stats"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AccountStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -467,6 +486,7 @@ pub fn get_assets(req: GetAssetsRequest) -> Vec<Asset>
     let target: str = "/v1/info/assets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetAssets", method: "Perps/GetAssets", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<Asset>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -482,6 +502,7 @@ pub fn get_auto_cancel(req: GetAutoCancelRequest) -> AutoCancelStatus
     let target: str = "/v1/account/auto-cancel"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetAutoCancel", method: "Perps/GetAutoCancel", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/auto-cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AutoCancelStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -496,6 +517,7 @@ pub fn get_balances(req: GetBalancesRequest) -> Vec<Balance>
     let target: str = "/v1/account/balances"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBalances", method: "Perps/GetBalances", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/balances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<Balance>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -513,6 +535,7 @@ pub fn get_bbo(req: GetBBORequest) -> Vec<BBO>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBBO", method: "Perps/GetBBO", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/bbo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.told(req.instrument_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<BBO>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -534,6 +557,7 @@ pub fn get_blp_enrollment(req: GetBlpEnrollmentRequest) -> BlpEnrollment
     let target: str = "/v1/blp/enrollment"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBlpEnrollment", method: "Perps/GetBlpEnrollment", system: "polymarket-api", attributes: [("url.template", .Str("/v1/blp/enrollment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<BlpEnrollment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -568,6 +592,7 @@ pub fn get_blp_liquidations(req: GetBlpLiquidationsRequest) -> BlpLiquidations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBlpLiquidations", method: "Perps/GetBlpLiquidations", system: "polymarket-api", attributes: [("url.template", .Str("/v1/blp/liquidations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<BlpLiquidations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -586,6 +611,7 @@ pub fn get_book(req: GetBookRequest) -> Book
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBook", method: "Perps/GetBook", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/book"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.to_value(req.instrument_id)), ("depth", distilled.told(req.depth))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Book>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -621,6 +647,7 @@ pub fn get_book_depth(req: GetBookDepthRequest) -> BookDepthResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBookDepth", method: "Perps/GetBookDepth", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/book-depth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.to_value(req.instrument_id)), ("interval", distilled.to_value(req.interval)), ("start_timestamp", distilled.to_value(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<BookDepthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -663,6 +690,7 @@ pub fn get_book_history(req: GetBookHistoryRequest) -> BookHistoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBookHistory", method: "Perps/GetBookHistory", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/book-history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.to_value(req.instrument_id)), ("start_timestamp", distilled.to_value(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("depth", distilled.told(req.depth)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<BookHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -680,6 +708,7 @@ pub fn get_builder(req: GetBuilderRequest) -> GetBuilderResponse
     distilled.push_query(mut target, "address", req.address)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBuilder", method: "Perps/GetBuilder", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/builder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<GetBuilderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -697,6 +726,7 @@ pub fn get_builder_approvals(req: GetBuilderApprovalsRequest) -> BuilderApproval
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBuilderApprovals", method: "Perps/GetBuilderApprovals", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/builder-approvals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("builder", distilled.told(req.builder))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<BuilderApprovals>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -731,6 +761,7 @@ pub fn get_builder_earnings(req: GetBuilderEarningsRequest) -> BuilderEarnings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBuilderEarnings", method: "Perps/GetBuilderEarnings", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/builder-earnings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("as_of_sequence", distilled.told(req.as_of_sequence)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<BuilderEarnings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -761,6 +792,7 @@ pub fn get_builder_earnings_summary(req: GetBuilderEarningsSummaryRequest) -> Bu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetBuilderEarningsSummary", method: "Perps/GetBuilderEarningsSummary", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/builder-earnings-summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("as_of_sequence", distilled.told(req.as_of_sequence))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<BuilderEarningsSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -781,6 +813,7 @@ pub fn get_competition(req: GetCompetitionRequest) -> CompetitionDetail
     distilled.push_query(mut target, "competition_id", "${req.competition_id}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetCompetition", method: "Perps/GetCompetition", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/competition"))] })
+    if distilled.Telemetry.verbose() { op.tell([("competition_id", distilled.to_value(req.competition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<CompetitionDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -800,6 +833,7 @@ pub fn get_competition_account(req: GetCompetitionAccountRequest) -> Competition
     distilled.push_query(mut target, "address", req.address)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetCompetitionAccount", method: "Perps/GetCompetitionAccount", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/competition/account"))] })
+    if distilled.Telemetry.verbose() { op.tell([("competition_id", distilled.to_value(req.competition_id)), ("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<CompetitionAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -832,6 +866,7 @@ pub fn get_competition_leaderboard(req: GetCompetitionLeaderboardRequest) -> Com
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetCompetitionLeaderboard", method: "Perps/GetCompetitionLeaderboard", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/competition/leaderboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("competition_id", distilled.to_value(req.competition_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("include_unqualified", distilled.told(req.include_unqualified))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<CompetitionLeaderboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -853,6 +888,7 @@ pub fn get_competitions(req: GetCompetitionsRequest) -> CompetitionList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetCompetitions", method: "Perps/GetCompetitions", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/competitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.told(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<CompetitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -873,6 +909,7 @@ pub fn get_competition_widget(req: GetCompetitionWidgetRequest) -> CompetitionWi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetCompetitionWidget", method: "Perps/GetCompetitionWidget", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/competition/widget"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.told(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<CompetitionWidget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -895,6 +932,7 @@ pub fn get_config(req: GetConfigRequest) -> Vec<AccountConfig>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetConfig", method: "Perps/GetConfig", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.told(req.instrument_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<AccountConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -909,6 +947,7 @@ pub fn get_credentials(req: GetCredentialsRequest) -> CredentialsShape
     let target: str = "/v1/account/credentials"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetCredentials", method: "Perps/GetCredentials", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<CredentialsShape>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -936,6 +975,7 @@ pub fn get_deposits(req: GetDepositsRequest) -> Deposits
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetDeposits", method: "Perps/GetDeposits", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/deposits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deposit_status", distilled.told(req.deposit_status)), ("hash", distilled.told(req.hash)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Deposits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -962,6 +1002,7 @@ pub fn get_equity_history(req: GetEquityHistoryRequest) -> EquityHistory
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetEquityHistory", method: "Perps/GetEquityHistory", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/equity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("interval", distilled.to_value(req.interval)), ("start_timestamp", distilled.to_value(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<EquityHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -976,6 +1017,7 @@ pub fn get_exchange(req: GetExchangeRequest) -> Exchange
     let target: str = "/v1/info/exchange"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetExchange", method: "Perps/GetExchange", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/exchange"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Exchange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -997,6 +1039,7 @@ pub fn get_exchange_statistics(req: GetExchangeStatisticsRequest) -> ExchangeSta
     distilled.push_query(mut target, "end_timestamp", "${req.end_timestamp}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetExchangeStatistics", method: "Perps/GetExchangeStatistics", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/exchange-stats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_timestamp", distilled.to_value(req.start_timestamp)), ("end_timestamp", distilled.to_value(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<ExchangeStatistics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1032,6 +1075,7 @@ pub fn get_fills(req: GetFillsRequest) -> AccountTrades
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetFills", method: "Perps/GetFills", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/fills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.told(req.instrument_id)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AccountTrades>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1054,6 +1098,7 @@ pub fn get_funding_history(req: GetFundingHistoryRequest) -> FundingHistory
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetFundingHistory", method: "Perps/GetFundingHistory", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/funding"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.to_value(req.instrument_id)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<FundingHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1069,6 +1114,7 @@ pub fn get_index(req: GetIndexRequest) -> Index
     distilled.push_query(mut target, "asset", req.asset)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetIndex", method: "Perps/GetIndex", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/index"))] })
+    if distilled.Telemetry.verbose() { op.tell([("asset", distilled.to_value(req.asset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Index>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1083,6 +1129,7 @@ pub fn get_info_fees(req: GetInfoFeesRequest) -> FeesInfo
     let target: str = "/v1/info/fees"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetInfoFees", method: "Perps/GetInfoFees", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/fees"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<FeesInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1108,6 +1155,7 @@ pub fn get_instruments(req: GetInstrumentsRequest) -> Vec<Instrument>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetInstruments", method: "Perps/GetInstruments", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/instruments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.told(req.instrument_id)), ("instrument_type", distilled.told(req.instrument_type)), ("category", distilled.told(req.category))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<Instrument>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1133,6 +1181,7 @@ pub fn get_internal_transfers(req: GetInternalTransfersRequest) -> InternalTrans
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetInternalTransfers", method: "Perps/GetInternalTransfers", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/internal-transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("direction", distilled.told(req.direction)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<InternalTransfers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1154,6 +1203,7 @@ pub fn get_klines(req: GetKlinesRequest) -> KlinesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetKlines", method: "Perps/GetKlines", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/klines"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.to_value(req.instrument_id)), ("interval", distilled.to_value(req.interval)), ("start_timestamp", distilled.to_value(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<KlinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1210,6 +1260,7 @@ pub fn get_leaderboard(req: GetLeaderboardRequest) -> Leaderboard
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetLeaderboard", method: "Perps/GetLeaderboard", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/leaderboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("window", distilled.told(req.window)), ("sort_by", distilled.told(req.sort_by)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("address", distilled.told(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Leaderboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1225,6 +1276,7 @@ pub fn get_limit_tiers(req: GetLimitTiersRequest) -> Vec<LimitTier>
     let target: str = "/v1/info/limit-tiers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetLimitTiers", method: "Perps/GetLimitTiers", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/limit-tiers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<LimitTier>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1249,6 +1301,7 @@ pub fn get_mark_history(req: GetMarkHistoryRequest) -> MarkHistoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetMarkHistory", method: "Perps/GetMarkHistory", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/mark-history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.to_value(req.instrument_id)), ("interval", distilled.to_value(req.interval)), ("start_timestamp", distilled.to_value(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<MarkHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1266,6 +1319,7 @@ pub fn get_open_orders(req: GetOpenOrdersRequest) -> Vec<OrderData>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetOpenOrders", method: "Perps/GetOpenOrders", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/open-orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.told(req.instrument_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<OrderData>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1298,6 +1352,7 @@ pub fn get_orders(req: GetOrdersRequest) -> Vec<OrderData>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetOrders", method: "Perps/GetOrders", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_id", distilled.told(req.order_id)), ("client_order_id", distilled.told(req.client_order_id)), ("instrument_id", distilled.told(req.instrument_id)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<OrderData>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1312,6 +1367,7 @@ pub fn get_ping(req: GetPingRequest) -> GetPingResponse
     let target: str = "/v1/info/ping"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetPing", method: "Perps/GetPing", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<GetPingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1339,6 +1395,7 @@ pub fn get_pnl_history(req: GetPnlHistoryRequest) -> PnlHistory
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetPnlHistory", method: "Perps/GetPnlHistory", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/pnl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("interval", distilled.to_value(req.interval)), ("start_timestamp", distilled.to_value(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<PnlHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1354,6 +1411,7 @@ pub fn get_portfolio(req: GetPortfolioRequest) -> Portfolio
     let target: str = "/v1/account/portfolio"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetPortfolio", method: "Perps/GetPortfolio", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/portfolio"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Portfolio>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1395,6 +1453,7 @@ pub fn get_public_fills(req: GetPublicFillsRequest) -> AccountTrades
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetPublicFills", method: "Perps/GetPublicFills", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/fills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address)), ("start_timestamp", distilled.told(req.start_timestamp)), ("instrument_id", distilled.told(req.instrument_id)), ("end_timestamp", distilled.told(req.end_timestamp)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AccountTrades>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1410,6 +1469,7 @@ pub fn get_public_portfolio(req: GetPublicPortfolioRequest) -> PublicPortfolio
     distilled.push_query(mut target, "address", req.address)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetPublicPortfolio", method: "Perps/GetPublicPortfolio", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/portfolio"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<PublicPortfolio>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1444,6 +1504,7 @@ pub fn get_public_position_fills(req: GetPublicPositionFillsRequest) -> AccountT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetPublicPositionFills", method: "Perps/GetPublicPositionFills", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/position-fills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address)), ("instrument_id", distilled.to_value(req.instrument_id)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<AccountTrades>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1488,6 +1549,7 @@ pub fn get_public_position_snapshots(req: GetPublicPositionSnapshotsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.GetPublicPositionSnapshots", method: "Perps/GetPublicPositionSnapshots", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/position-snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<PositionSnapshots>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1504,6 +1566,7 @@ pub fn get_registered(req: GetRegisteredRequest) -> RegisteredResponse
     distilled.push_query(mut target, "address", req.address)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetRegistered", method: "Perps/GetRegistered", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/registered"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<RegisteredResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1521,6 +1584,7 @@ pub fn get_statistics(req: GetStatisticsRequest) -> Vec<Statistic>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetStatistics", method: "Perps/GetStatistics", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.told(req.instrument_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<Statistic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1538,6 +1602,7 @@ pub fn get_tickers(req: GetTickersRequest) -> Vec<Ticker>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetTickers", method: "Perps/GetTickers", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/tickers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.told(req.instrument_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<Ticker>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1552,6 +1617,7 @@ pub fn get_time(req: GetTimeRequest) -> Time
     let target: str = "/v1/info/time"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetTime", method: "Perps/GetTime", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/time"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Time>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1574,6 +1640,7 @@ pub fn get_trades(req: GetTradesRequest) -> Trades
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetTrades", method: "Perps/GetTrades", system: "polymarket-api", attributes: [("url.template", .Str("/v1/info/trades"))] })
+    if distilled.Telemetry.verbose() { op.tell([("instrument_id", distilled.to_value(req.instrument_id)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Trades>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1601,6 +1668,7 @@ pub fn get_withdrawals(req: GetWithdrawalsRequest) -> Withdrawals
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetWithdrawals", method: "Perps/GetWithdrawals", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/withdrawals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("withdrawal_status", distilled.told(req.withdrawal_status)), ("hash", distilled.told(req.hash)), ("start_timestamp", distilled.told(req.start_timestamp)), ("end_timestamp", distilled.told(req.end_timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Withdrawals>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1626,6 +1694,7 @@ pub fn modify_orders(req: ModifyOrdersRequest) -> Vec<ModifyResponse>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.ModifyOrders", method: "Perps/ModifyOrders", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<ModifyResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1651,6 +1720,7 @@ pub fn modify_orders_by_coid(req: ModifyOrdersByCoidRequest) -> Vec<ModifyRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.ModifyOrdersByCoid", method: "Perps/ModifyOrdersByCoid", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/orders-coid"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<ModifyResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1670,6 +1740,7 @@ pub fn read_mark_account_notification(req: ReadMarkAccountNotificationRequest) -
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.ReadMarkAccountNotification", method: "Perps/ReadMarkAccountNotification", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/notifications/read"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<GenericAccepted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1703,6 +1774,7 @@ pub fn transfer_internal(req: TransferInternalRequest) -> InternalTransferAccept
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.TransferInternal", method: "Perps/TransferInternal", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/internal-transfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<InternalTransferAccepted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1732,6 +1804,7 @@ pub fn update_builder(req: UpdateBuilderRequest) -> UpdateBuilderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.UpdateBuilder", method: "Perps/UpdateBuilder", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/builder"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<UpdateBuilderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1772,6 +1845,7 @@ pub fn update_leverage(req: UpdateLeverageRequest) -> LeverageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.UpdateLeverage", method: "Perps/UpdateLeverage", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/leverage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<LeverageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1817,6 +1891,7 @@ pub fn update_leverages(req: UpdateLeveragesRequest) -> Vec<LeverageBatchRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.UpdateLeverages", method: "Perps/UpdateLeverages", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/leverage/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<LeverageBatchResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1851,6 +1926,7 @@ pub fn update_margin(req: UpdateMarginRequest) -> GenericResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.UpdateMargin", method: "Perps/UpdateMargin", system: "polymarket-api", attributes: [("url.template", .Str("/v1/trade/margin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<GenericResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -1879,6 +1955,7 @@ pub fn withdraw(req: WithdrawRequest) -> WithdrawAccepted
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.Withdraw", method: "Perps/Withdraw", system: "polymarket-api", attributes: [("url.template", .Str("/v1/account/withdraw"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<WithdrawAccepted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)

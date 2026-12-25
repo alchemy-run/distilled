@@ -18,6 +18,7 @@ pub fn get_audit_event(req: GetAuditEventRequest) -> APIEntitiesAuditEvent
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/audit_events/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetAuditEvent", method: "GitLabAuditEvents/GetAuditEvent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAuditEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -54,6 +55,7 @@ priv fn get_audit_events_linked(req: GetAuditEventsRequest) -> (Vec<APIEntitiesA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAuditEvents", method: "GitLabAuditEvents/GetAuditEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/audit_events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("entity_type", distilled.told(req.entity_type)), ("entity_id", distilled.told(req.entity_id)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_audit_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -130,6 +132,7 @@ priv fn get_group_audit_events_linked(req: GetGroupAuditEventsRequest) -> (Vec<A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupAuditEvents", method: "GitLabAuditEvents/GetGroupAuditEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/audit_events")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_audit_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

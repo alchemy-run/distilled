@@ -77,6 +77,7 @@ pub fn accept_handshake(req: AcceptHandshakeRequest) -> AcceptHandshakeResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.AcceptHandshake", method: "Organizations/AcceptHandshake", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["OneTimePasscode"], ["Id", "Value"], []) }
     match move distilled.execute(op, to, call, { f => accept_handshake_match(f) }, { res, mode => distilled.json_body<AcceptHandshakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +167,7 @@ pub fn attach_policy(req: AttachPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.AttachPolicy", method: "Organizations/AttachPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +222,7 @@ pub fn cancel_handshake(req: CancelHandshakeRequest) -> CancelHandshakeResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.CancelHandshake", method: "Organizations/CancelHandshake", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Id", "Value"], []) }
     match move distilled.execute(op, to, call, { f => cancel_handshake_match(f) }, { res, mode => distilled.json_body<CancelHandshakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +311,7 @@ pub fn close_account(req: CloseAccountRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.CloseAccount", method: "Organizations/CloseAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +421,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.CreateAccount", method: "Organizations/CreateAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AccountName", "Email"], ["AccountName"], []) }
     match move distilled.execute(op, to, call, { f => create_account_match(f) }, { res, mode => distilled.json_body<CreateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +562,7 @@ pub fn create_gov_cloud_account(req: CreateGovCloudAccountRequest) -> CreateGovC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.CreateGovCloudAccount", method: "Organizations/CreateGovCloudAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AccountName", "Email"], ["AccountName"], []) }
     match move distilled.execute(op, to, call, { f => create_gov_cloud_account_match(f) }, { res, mode => distilled.json_body<CreateGovCloudAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -617,6 +623,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> CreateOrganization
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.CreateOrganization", method: "Organizations/CreateOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterAccountEmail"], []) }
     match move distilled.execute(op, to, call, { f => create_organization_match(f) }, { res, mode => distilled.json_body<CreateOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +680,7 @@ pub fn create_organizational_unit(req: CreateOrganizationalUnitRequest) -> Creat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.CreateOrganizationalUnit", method: "Organizations/CreateOrganizationalUnit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizational_unit_match(f) }, { res, mode => distilled.json_body<CreateOrganizationalUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -732,6 +740,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.CreatePolicy", method: "Organizations/CreatePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_policy_match(f) }, { res, mode => distilled.json_body<CreatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +792,7 @@ pub fn decline_handshake(req: DeclineHandshakeRequest) -> DeclineHandshakeRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DeclineHandshake", method: "Organizations/DeclineHandshake", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Id", "Value"], []) }
     match move distilled.execute(op, to, call, { f => decline_handshake_match(f) }, { res, mode => distilled.json_body<DeclineHandshakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +838,7 @@ pub fn delete_organization(req: DeleteOrganizationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DeleteOrganization", method: "Organizations/DeleteOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -875,6 +886,7 @@ pub fn delete_organizational_unit(req: DeleteOrganizationalUnitRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DeleteOrganizationalUnit", method: "Organizations/DeleteOrganizationalUnit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizational_unit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -924,6 +936,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DeletePolicy", method: "Organizations/DeletePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +979,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DeleteResourcePolicy", method: "Organizations/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1038,7 @@ pub fn deregister_delegated_administrator(req: DeregisterDelegatedAdministratorR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DeregisterDelegatedAdministrator", method: "Organizations/DeregisterDelegatedAdministrator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_delegated_administrator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1086,7 @@ pub fn describe_account(req: DescribeAccountRequest) -> DescribeAccountResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DescribeAccount", method: "Organizations/DescribeAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Email", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_account_match(f) }, { res, mode => distilled.json_body<DescribeAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1131,7 @@ pub fn describe_create_account_status(req: DescribeCreateAccountStatusRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DescribeCreateAccountStatus", method: "Organizations/DescribeCreateAccountStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AccountName"], []) }
     match move distilled.execute(op, to, call, { f => describe_create_account_status_match(f) }, { res, mode => distilled.json_body<DescribeCreateAccountStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1186,7 @@ pub fn describe_effective_policy(req: DescribeEffectivePolicyRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DescribeEffectivePolicy", method: "Organizations/DescribeEffectivePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_effective_policy_match(f) }, { res, mode => distilled.json_body<DescribeEffectivePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1217,6 +1235,7 @@ pub fn describe_handshake(req: DescribeHandshakeRequest) -> DescribeHandshakeRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DescribeHandshake", method: "Organizations/DescribeHandshake", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Id", "Value"], []) }
     match move distilled.execute(op, to, call, { f => describe_handshake_match(f) }, { res, mode => distilled.json_body<DescribeHandshakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1275,7 @@ pub fn describe_organization(req: DescribeOrganizationRequest) -> DescribeOrgani
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DescribeOrganization", method: "Organizations/DescribeOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterAccountEmail"], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1317,7 @@ pub fn describe_organizational_unit(req: DescribeOrganizationalUnitRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DescribeOrganizationalUnit", method: "Organizations/DescribeOrganizationalUnit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organizational_unit_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationalUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1340,6 +1361,7 @@ pub fn describe_policy(req: DescribePolicyRequest) -> DescribePolicyResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DescribePolicy", method: "Organizations/DescribePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_policy_match(f) }, { res, mode => distilled.json_body<DescribePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1379,6 +1401,7 @@ pub fn describe_resource_policy(req: DescribeResourcePolicyRequest) -> DescribeR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DescribeResourcePolicy", method: "Organizations/DescribeResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_policy_match(f) }, { res, mode => distilled.json_body<DescribeResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1424,6 +1447,7 @@ pub fn describe_responsibility_transfer(req: DescribeResponsibilityTransferReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DescribeResponsibilityTransfer", method: "Organizations/DescribeResponsibilityTransfer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ManagementAccountEmail", "Name"], []) }
     match move distilled.execute(op, to, call, { f => describe_responsibility_transfer_match(f) }, { res, mode => distilled.json_body<DescribeResponsibilityTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1487,6 +1511,7 @@ pub fn detach_policy(req: DetachPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DetachPolicy", method: "Organizations/DetachPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1574,6 +1599,7 @@ pub fn disable_aws_service_access(req: DisableAWSServiceAccessRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DisableAWSServiceAccess", method: "Organizations/DisableAWSServiceAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_aws_service_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1635,6 +1661,7 @@ pub fn disable_policy_type(req: DisablePolicyTypeRequest) -> DisablePolicyTypeRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.DisablePolicyType", method: "Organizations/DisablePolicyType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_policy_type_match(f) }, { res, mode => distilled.json_body<DisablePolicyTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1698,6 +1725,7 @@ pub fn enable_all_features(req: EnableAllFeaturesRequest) -> EnableAllFeaturesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.EnableAllFeatures", method: "Organizations/EnableAllFeatures", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Id", "Value"], []) }
     match move distilled.execute(op, to, call, { f => enable_all_features_match(f) }, { res, mode => distilled.json_body<EnableAllFeaturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1759,6 +1787,7 @@ pub fn enable_aws_service_access(req: EnableAWSServiceAccessRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.EnableAWSServiceAccess", method: "Organizations/EnableAWSServiceAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_aws_service_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1817,6 +1846,7 @@ pub fn enable_policy_type(req: EnablePolicyTypeRequest) -> EnablePolicyTypeRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.EnablePolicyType", method: "Organizations/EnablePolicyType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_policy_type_match(f) }, { res, mode => distilled.json_body<EnablePolicyTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1880,6 +1910,7 @@ pub fn invite_account_to_organization(req: InviteAccountToOrganizationRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.InviteAccountToOrganization", method: "Organizations/InviteAccountToOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Id", "Notes"], ["Id", "Value"], []) }
     match move distilled.execute(op, to, call, { f => invite_account_to_organization_match(f) }, { res, mode => distilled.json_body<InviteAccountToOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1938,6 +1969,7 @@ pub fn invite_organization_to_transfer_responsibility(req: InviteOrganizationToT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.InviteOrganizationToTransferResponsibility", method: "Organizations/InviteOrganizationToTransferResponsibility", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Id", "Notes", "SourceName"], ["Id", "Value"], []) }
     match move distilled.execute(op, to, call, { f => invite_organization_to_transfer_responsibility_match(f) }, { res, mode => distilled.json_body<InviteOrganizationToTransferResponsibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2014,6 +2046,7 @@ pub fn leave_organization(req: LeaveOrganizationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.LeaveOrganization", method: "Organizations/LeaveOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => leave_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2065,6 +2098,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> ListAccountsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListAccounts", method: "Organizations/ListAccounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Email", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_match(f) }, { res, mode => distilled.json_body<ListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2133,6 +2167,7 @@ pub fn list_accounts_for_parent(req: ListAccountsForParentRequest) -> ListAccoun
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListAccountsForParent", method: "Organizations/ListAccountsForParent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Email", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_for_parent_match(f) }, { res, mode => distilled.json_body<ListAccountsForParentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2199,6 +2234,7 @@ pub fn list_accounts_with_invalid_effective_policy(req: ListAccountsWithInvalidE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListAccountsWithInvalidEffectivePolicy", method: "Organizations/ListAccountsWithInvalidEffectivePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Email", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_with_invalid_effective_policy_match(f) }, { res, mode => distilled.json_body<ListAccountsWithInvalidEffectivePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2286,6 +2322,7 @@ pub fn list_aws_service_access_for_organization(req: ListAWSServiceAccessForOrga
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListAWSServiceAccessForOrganization", method: "Organizations/ListAWSServiceAccessForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aws_service_access_for_organization_match(f) }, { res, mode => distilled.json_body<ListAWSServiceAccessForOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2355,6 +2392,7 @@ pub fn list_children(req: ListChildrenRequest) -> ListChildrenResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListChildren", method: "Organizations/ListChildren", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_children_match(f) }, { res, mode => distilled.json_body<ListChildrenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2421,6 +2459,7 @@ pub fn list_create_account_status(req: ListCreateAccountStatusRequest) -> ListCr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListCreateAccountStatus", method: "Organizations/ListCreateAccountStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AccountName"], []) }
     match move distilled.execute(op, to, call, { f => list_create_account_status_match(f) }, { res, mode => distilled.json_body<ListCreateAccountStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2483,6 +2522,7 @@ pub fn list_delegated_administrators(req: ListDelegatedAdministratorsRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListDelegatedAdministrators", method: "Organizations/ListDelegatedAdministrators", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Email", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_delegated_administrators_match(f) }, { res, mode => distilled.json_body<ListDelegatedAdministratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2566,6 +2606,7 @@ pub fn list_delegated_services_for_account(req: ListDelegatedServicesForAccountR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListDelegatedServicesForAccount", method: "Organizations/ListDelegatedServicesForAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_delegated_services_for_account_match(f) }, { res, mode => distilled.json_body<ListDelegatedServicesForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2653,6 +2694,7 @@ pub fn list_effective_policy_validation_errors(req: ListEffectivePolicyValidatio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListEffectivePolicyValidationErrors", method: "Organizations/ListEffectivePolicyValidationErrors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_effective_policy_validation_errors_match(f) }, { res, mode => distilled.json_body<ListEffectivePolicyValidationErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2740,6 +2782,7 @@ pub fn list_handshakes_for_account(req: ListHandshakesForAccountRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListHandshakesForAccount", method: "Organizations/ListHandshakesForAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Id", "Value"], []) }
     match move distilled.execute(op, to, call, { f => list_handshakes_for_account_match(f) }, { res, mode => distilled.json_body<ListHandshakesForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2806,6 +2849,7 @@ pub fn list_handshakes_for_organization(req: ListHandshakesForOrganizationReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListHandshakesForOrganization", method: "Organizations/ListHandshakesForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Id", "Value"], []) }
     match move distilled.execute(op, to, call, { f => list_handshakes_for_organization_match(f) }, { res, mode => distilled.json_body<ListHandshakesForOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2874,6 +2918,7 @@ pub fn list_inbound_responsibility_transfers(req: ListInboundResponsibilityTrans
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListInboundResponsibilityTransfers", method: "Organizations/ListInboundResponsibilityTransfers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ManagementAccountEmail", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_inbound_responsibility_transfers_match(f) }, { res, mode => distilled.json_body<ListInboundResponsibilityTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2925,6 +2970,7 @@ pub fn list_organizational_units_for_parent(req: ListOrganizationalUnitsForParen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListOrganizationalUnitsForParent", method: "Organizations/ListOrganizationalUnitsForParent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizational_units_for_parent_match(f) }, { res, mode => distilled.json_body<ListOrganizationalUnitsForParentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2991,6 +3037,7 @@ pub fn list_outbound_responsibility_transfers(req: ListOutboundResponsibilityTra
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListOutboundResponsibilityTransfers", method: "Organizations/ListOutboundResponsibilityTransfers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ManagementAccountEmail", "Name"], []) }
     match move distilled.execute(op, to, call, { f => list_outbound_responsibility_transfers_match(f) }, { res, mode => distilled.json_body<ListOutboundResponsibilityTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3044,6 +3091,7 @@ pub fn list_parents(req: ListParentsRequest) -> ListParentsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListParents", method: "Organizations/ListParents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_parents_match(f) }, { res, mode => distilled.json_body<ListParentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3109,6 +3157,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> ListPoliciesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListPolicies", method: "Organizations/ListPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => distilled.json_body<ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3177,6 +3226,7 @@ pub fn list_policies_for_target(req: ListPoliciesForTargetRequest) -> ListPolici
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListPoliciesForTarget", method: "Organizations/ListPoliciesForTarget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_for_target_match(f) }, { res, mode => distilled.json_body<ListPoliciesForTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3245,6 +3295,7 @@ pub fn list_roots(req: ListRootsRequest) -> ListRootsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListRoots", method: "Organizations/ListRoots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_roots_match(f) }, { res, mode => distilled.json_body<ListRootsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3306,6 +3357,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListTagsForResource", method: "Organizations/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3391,6 +3443,7 @@ pub fn list_targets_for_policy(req: ListTargetsForPolicyRequest) -> ListTargetsF
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ListTargetsForPolicy", method: "Organizations/ListTargetsForPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_targets_for_policy_match(f) }, { res, mode => distilled.json_body<ListTargetsForPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3457,6 +3510,7 @@ pub fn move_account(req: MoveAccountRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.MoveAccount", method: "Organizations/MoveAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3506,6 +3560,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.PutResourcePolicy", method: "Organizations/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3562,6 +3617,7 @@ pub fn register_delegated_administrator(req: RegisterDelegatedAdministratorReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.RegisterDelegatedAdministrator", method: "Organizations/RegisterDelegatedAdministrator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_delegated_administrator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3631,6 +3687,7 @@ pub fn remove_account_from_organization(req: RemoveAccountFromOrganizationReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.RemoveAccountFromOrganization", method: "Organizations/RemoveAccountFromOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_account_from_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3684,6 +3741,7 @@ pub fn resend_one_time_passcode(req: ResendOneTimePasscodeRequest) -> ResendOneT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.ResendOneTimePasscode", method: "Organizations/ResendOneTimePasscode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_one_time_passcode_match(f) }, { res, mode => distilled.json_body<ResendOneTimePasscodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3735,6 +3793,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.TagResource", method: "Organizations/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3790,6 +3849,7 @@ pub fn terminate_responsibility_transfer(req: TerminateResponsibilityTransferReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.TerminateResponsibilityTransfer", method: "Organizations/TerminateResponsibilityTransfer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ManagementAccountEmail", "Name"], []) }
     match move distilled.execute(op, to, call, { f => terminate_responsibility_transfer_match(f) }, { res, mode => distilled.json_body<TerminateResponsibilityTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3843,6 +3903,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.UntagResource", method: "Organizations/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3891,6 +3952,7 @@ pub fn update_organizational_unit(req: UpdateOrganizationalUnitRequest) -> Updat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.UpdateOrganizationalUnit", method: "Organizations/UpdateOrganizationalUnit", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organizational_unit_match(f) }, { res, mode => distilled.json_body<UpdateOrganizationalUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3946,6 +4008,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> UpdatePolicyResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.UpdatePolicy", method: "Organizations/UpdatePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_policy_match(f) }, { res, mode => distilled.json_body<UpdatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3998,6 +4061,7 @@ pub fn update_responsibility_transfer(req: UpdateResponsibilityTransferRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Organizations.UpdateResponsibilityTransfer", method: "Organizations/UpdateResponsibilityTransfer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Name"], ["ManagementAccountEmail", "Name"], []) }
     match move distilled.execute(op, to, call, { f => update_responsibility_transfer_match(f) }, { res, mode => distilled.json_body<UpdateResponsibilityTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

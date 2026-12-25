@@ -45,6 +45,7 @@ pub fn batch_create_campaign_asset(req: BatchCreateCampaignAssetRequest) -> Batc
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.BatchCreateCampaignAsset", method: "PartnerCentralMarketing/BatchCreateCampaignAsset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_campaign_asset_match(f) }, { res, mode => distilled.json_body<BatchCreateCampaignAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +107,7 @@ pub fn create_campaign(req: CreateCampaignRequest) -> CreateCampaignResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.CreateCampaign", method: "PartnerCentralMarketing/CreateCampaign", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PartnerAddress", "SenderEmail"], [], []) }
     match move distilled.execute(op, to, call, { f => create_campaign_match(f) }, { res, mode => distilled.json_body<CreateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +154,7 @@ pub fn create_social_connection_authorization_url(req: CreateSocialConnectionAut
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.CreateSocialConnectionAuthorizationUrl", method: "PartnerCentralMarketing/CreateSocialConnectionAuthorizationUrl", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AuthorizationUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_social_connection_authorization_url_match(f) }, { res, mode => distilled.json_body<CreateSocialConnectionAuthorizationUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +213,7 @@ pub fn deactivate_campaign_asset(req: DeactivateCampaignAssetRequest) -> Deactiv
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.DeactivateCampaignAsset", method: "PartnerCentralMarketing/DeactivateCampaignAsset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_campaign_asset_match(f) }, { res, mode => distilled.json_body<DeactivateCampaignAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +263,7 @@ pub fn delete_campaign(req: DeleteCampaignRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.DeleteCampaign", method: "PartnerCentralMarketing/DeleteCampaign", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_campaign_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +307,7 @@ pub fn delete_campaign_asset(req: DeleteCampaignAssetRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.DeleteCampaignAsset", method: "PartnerCentralMarketing/DeleteCampaignAsset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_campaign_asset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +352,7 @@ pub fn delete_social_connection(req: DeleteSocialConnectionRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.DeleteSocialConnection", method: "PartnerCentralMarketing/DeleteSocialConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_social_connection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +392,7 @@ pub fn get_campaign(req: GetCampaignRequest) -> GetCampaignResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.GetCampaign", method: "PartnerCentralMarketing/GetCampaign", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PartnerAddress", "SenderEmail"], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_match(f) }, { res, mode => distilled.json_body<GetCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +434,7 @@ pub fn get_campaign_asset(req: GetCampaignAssetRequest) -> GetCampaignAssetRespo
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.GetCampaignAsset", method: "PartnerCentralMarketing/GetCampaignAsset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Placeholder", "Text"], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_asset_match(f) }, { res, mode => distilled.json_body<GetCampaignAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +481,7 @@ pub fn get_campaign_asset_activation_task(req: GetCampaignAssetActivationTaskReq
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.GetCampaignAssetActivationTask", method: "PartnerCentralMarketing/GetCampaignAssetActivationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_asset_activation_task_match(f) }, { res, mode => distilled.json_body<GetCampaignAssetActivationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -517,6 +527,7 @@ pub fn get_campaign_asset_export_task(req: GetCampaignAssetExportTaskRequest) ->
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.GetCampaignAssetExportTask", method: "PartnerCentralMarketing/GetCampaignAssetExportTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_asset_export_task_match(f) }, { res, mode => distilled.json_body<GetCampaignAssetExportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +569,7 @@ pub fn get_campaign_template(req: GetCampaignTemplateRequest) -> GetCampaignTemp
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.GetCampaignTemplate", method: "PartnerCentralMarketing/GetCampaignTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Placeholder"], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_template_match(f) }, { res, mode => distilled.json_body<GetCampaignTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +612,7 @@ pub fn list_campaign_assets(req: ListCampaignAssetsRequest) -> ListCampaignAsset
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.ListCampaignAssets", method: "PartnerCentralMarketing/ListCampaignAssets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_campaign_assets_match(f) }, { res, mode => distilled.json_body<ListCampaignAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +691,7 @@ pub fn list_campaigns(req: ListCampaignsRequest) -> ListCampaignsResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.ListCampaigns", method: "PartnerCentralMarketing/ListCampaigns", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_campaigns_match(f) }, { res, mode => distilled.json_body<ListCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +766,7 @@ pub fn list_social_connections(req: ListSocialConnectionsRequest) -> ListSocialC
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.ListSocialConnections", method: "PartnerCentralMarketing/ListSocialConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AccountName"], []) }
     match move distilled.execute(op, to, call, { f => list_social_connections_match(f) }, { res, mode => distilled.json_body<ListSocialConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +839,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.ListTagsForResource", method: "PartnerCentralMarketing/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +890,7 @@ pub fn search_campaign_templates(req: SearchCampaignTemplatesRequest) -> SearchC
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.SearchCampaignTemplates", method: "PartnerCentralMarketing/SearchCampaignTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_campaign_templates_match(f) }, { res, mode => distilled.json_body<SearchCampaignTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -975,6 +992,7 @@ pub fn start_campaign_asset_activation_task(req: StartCampaignAssetActivationTas
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.StartCampaignAssetActivationTask", method: "PartnerCentralMarketing/StartCampaignAssetActivationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_campaign_asset_activation_task_match(f) }, { res, mode => distilled.json_body<StartCampaignAssetActivationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1042,7 @@ pub fn start_campaign_asset_export_task(req: StartCampaignAssetExportTaskRequest
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.StartCampaignAssetExportTask", method: "PartnerCentralMarketing/StartCampaignAssetExportTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_campaign_asset_export_task_match(f) }, { res, mode => distilled.json_body<StartCampaignAssetExportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1068,6 +1087,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.TagResource", method: "PartnerCentralMarketing/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1132,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.UntagResource", method: "PartnerCentralMarketing/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1176,6 +1197,7 @@ pub fn update_campaign(req: UpdateCampaignRequest) -> UpdateCampaignResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.UpdateCampaign", method: "PartnerCentralMarketing/UpdateCampaign", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PartnerAddress", "SenderEmail"], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_match(f) }, { res, mode => distilled.json_body<UpdateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1227,6 +1249,7 @@ pub fn update_campaign_asset(req: UpdateCampaignAssetRequest) -> UpdateCampaignA
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "PartnerCentralMarketing.UpdateCampaignAsset", method: "PartnerCentralMarketing/UpdateCampaignAsset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Text"], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_asset_match(f) }, { res, mode => distilled.json_body<UpdateCampaignAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

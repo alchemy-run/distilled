@@ -33,6 +33,7 @@ pub fn create_schema_extension(req: CreateSchemaExtensionRequest) -> CreateSchem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateSchemaExtension", method: "SchemaExtensions/CreateSchemaExtension", system: "microsoft-graph-api", attributes: [("url.template", .Str("/schemaExtensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateSchemaExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn delete_schema_extension(req: DeleteSchemaExtensionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSchemaExtension", method: "SchemaExtensions/DeleteSchemaExtension", system: "microsoft-graph-api", attributes: [("url.template", .Str("/schemaExtensions/{schemaExtensionId}")), ("microsoft_graph.schema_extension_id", .Str(req.schema_extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaExtensionId", distilled.to_value(req.schema_extension_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "SchemaExtensions/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/schemaExtensions/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn get_schema_extension(req: GetSchemaExtensionRequest) -> GetSchemaExtensio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSchemaExtension", method: "SchemaExtensions/GetSchemaExtension", system: "microsoft-graph-api", attributes: [("url.template", .Str("/schemaExtensions/{schemaExtensionId}")), ("microsoft_graph.schema_extension_id", .Str(req.schema_extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaExtensionId", distilled.to_value(req.schema_extension_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSchemaExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -146,6 +150,7 @@ pub fn list_schema_extension(req: ListSchemaExtensionRequest) -> ListSchemaExten
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListSchemaExtension", method: "SchemaExtensions/ListSchemaExtension", system: "microsoft-graph-api", attributes: [("url.template", .Str("/schemaExtensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListSchemaExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -218,6 +223,7 @@ pub fn update_schema_extension(req: UpdateSchemaExtensionRequest) -> UpdateSchem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSchemaExtension", method: "SchemaExtensions/UpdateSchemaExtension", system: "microsoft-graph-api", attributes: [("url.template", .Str("/schemaExtensions/{schemaExtensionId}")), ("microsoft_graph.schema_extension_id", .Str(req.schema_extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaExtensionId", distilled.to_value(req.schema_extension_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSchemaExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

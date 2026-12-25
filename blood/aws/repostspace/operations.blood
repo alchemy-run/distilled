@@ -42,6 +42,7 @@ pub fn batch_add_channel_role_to_accessors(req: BatchAddChannelRoleToAccessorsIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.BatchAddChannelRoleToAccessors", method: "repostspace/BatchAddChannelRoleToAccessors", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/channels/{channelId}/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_add_channel_role_to_accessors_match(f) }, { res, mode => distilled.json_body<BatchAddChannelRoleToAccessorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn batch_add_role(req: BatchAddRoleInput) -> BatchAddRoleOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.BatchAddRole", method: "repostspace/BatchAddRole", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_add_role_match(f) }, { res, mode => distilled.json_body<BatchAddRoleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn batch_remove_channel_role_from_accessors(req: BatchRemoveChannelRoleFromA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.BatchRemoveChannelRoleFromAccessors", method: "repostspace/BatchRemoveChannelRoleFromAccessors", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/channels/{channelId}/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_remove_channel_role_from_accessors_match(f) }, { res, mode => distilled.json_body<BatchRemoveChannelRoleFromAccessorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn batch_remove_role(req: BatchRemoveRoleInput) -> BatchRemoveRoleOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.BatchRemoveRole", method: "repostspace/BatchRemoveRole", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_remove_role_match(f) }, { res, mode => distilled.json_body<BatchRemoveRoleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn create_channel(req: CreateChannelInput) -> CreateChannelOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.CreateChannel", method: "repostspace/CreateChannel", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id))], ["channelDescription", "channelName"], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_match(f) }, { res, mode => distilled.json_body<CreateChannelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +288,7 @@ pub fn create_space(req: CreateSpaceInput) -> CreateSpaceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.CreateSpace", method: "repostspace/CreateSpace", system: "aws-api", attributes: [("url.template", .Str("/spaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["allowedDomains", "description", "name", "tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_space_match(f) }, { res, mode => distilled.json_body<CreateSpaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +328,7 @@ pub fn delete_space(req: DeleteSpaceInput) -> ()
     distilled.push_label(mut target, "spaceId", req.space_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.DeleteSpace", method: "repostspace/DeleteSpace", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_space_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +368,7 @@ pub fn deregister_admin(req: DeregisterAdminInput) -> ()
     distilled.push_label(mut target, "adminId", req.admin_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.DeregisterAdmin", method: "repostspace/DeregisterAdmin", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/admins/{adminId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id)), ("adminId", distilled.to_value(req.admin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_admin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +408,7 @@ pub fn get_channel(req: GetChannelInput) -> GetChannelOutput
     distilled.push_label(mut target, "channelId", req.channel_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.GetChannel", method: "repostspace/GetChannel", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/channels/{channelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id)), ("channelId", distilled.to_value(req.channel_id))], [], ["channelDescription", "channelName"], []) }
     match move distilled.execute(op, to, call, { f => get_channel_match(f) }, { res, mode => distilled.json_body<GetChannelOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +446,7 @@ pub fn get_space(req: GetSpaceInput) -> GetSpaceOutput
     distilled.push_label(mut target, "spaceId", req.space_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.GetSpace", method: "repostspace/GetSpace", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id))], [], ["allowedDomains", "description", "name"], []) }
     match move distilled.execute(op, to, call, { f => get_space_match(f) }, { res, mode => distilled.json_body<GetSpaceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +492,7 @@ pub fn list_channels(req: ListChannelsInput) -> ListChannelsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.ListChannels", method: "repostspace/ListChannels", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["channelDescription", "channelName"], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +568,7 @@ pub fn list_spaces(req: ListSpacesInput) -> ListSpacesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.ListSpaces", method: "repostspace/ListSpaces", system: "aws-api", attributes: [("url.template", .Str("/spaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["allowedDomains", "description", "name"], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_match(f) }, { res, mode => distilled.json_body<ListSpacesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +640,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.ListTagsForResource", method: "repostspace/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +680,7 @@ pub fn register_admin(req: RegisterAdminInput) -> ()
     distilled.push_label(mut target, "adminId", req.admin_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.RegisterAdmin", method: "repostspace/RegisterAdmin", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/admins/{adminId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id)), ("adminId", distilled.to_value(req.admin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_admin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +727,7 @@ pub fn send_invites(req: SendInvitesInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.SendInvites", method: "repostspace/SendInvites", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/invite"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id))], ["body", "title"], [], []) }
     match move distilled.execute(op, to, call, { f => send_invites_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +775,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.TagResource", method: "repostspace/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +814,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.UntagResource", method: "repostspace/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +863,7 @@ pub fn update_channel(req: UpdateChannelInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.UpdateChannel", method: "repostspace/UpdateChannel", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}/channels/{channelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id)), ("channelId", distilled.to_value(req.channel_id))], ["channelDescription", "channelName"], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +913,7 @@ pub fn update_space(req: UpdateSpaceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "repostspace.UpdateSpace", method: "repostspace/UpdateSpace", system: "aws-api", attributes: [("url.template", .Str("/spaces/{spaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("spaceId", distilled.to_value(req.space_id))], ["allowedDomains", "description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_space_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

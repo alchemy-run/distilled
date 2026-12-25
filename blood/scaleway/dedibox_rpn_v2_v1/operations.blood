@@ -26,6 +26,7 @@ pub fn add_rpn_v2_members(req: AddRpnV2MembersRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}/members"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.AddRpnV2Members", method: "DediboxRpnV2V1/AddRpnV2Members", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_rpn_v2_group(req: CreateRpnV2GroupRequest) -> RpnV2Group
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateRpnV2Group", method: "DediboxRpnV2V1/CreateRpnV2Group", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/rpnv2/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RpnV2Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn delete_rpn_v2_group(req: DeleteRpnV2GroupRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.DeleteRpnV2Group", method: "DediboxRpnV2V1/DeleteRpnV2Group", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn delete_rpn_v2_members(req: DeleteRpnV2MembersRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}/members"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.DeleteRpnV2Members", method: "DediboxRpnV2V1/DeleteRpnV2Members", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -112,6 +116,7 @@ pub fn disable_rpn_v2_group_compatibility(req: DisableRpnV2GroupCompatibilityReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}/disable-compatibility"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.DisableRpnV2GroupCompatibility", method: "DediboxRpnV2V1/DisableRpnV2GroupCompatibility", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn enable_rpn_v2_group_compatibility(req: EnableRpnV2GroupCompatibilityReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}/enable-compatibility"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.EnableRpnV2GroupCompatibility", method: "DediboxRpnV2V1/EnableRpnV2GroupCompatibility", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -155,6 +161,7 @@ pub fn get_rpn_v2_group(req: GetRpnV2GroupRequest) -> RpnV2Group
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.GetRpnV2Group", method: "DediboxRpnV2V1/GetRpnV2Group", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RpnV2Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -182,6 +189,7 @@ pub fn list_rpn_v2_capable_resources(req: ListRpnV2CapableResourcesRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListRpnV2CapableResources", method: "DediboxRpnV2V1/ListRpnV2CapableResources", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/rpnv2/groups/capable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRpnV2CapableResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -244,6 +252,7 @@ pub fn list_rpn_v2_group_logs(req: ListRpnV2GroupLogsRequest) -> ListRpnV2GroupL
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}/logs"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.ListRpnV2GroupLogs", method: "DediboxRpnV2V1/ListRpnV2GroupLogs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRpnV2GroupLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -305,6 +314,7 @@ pub fn list_rpn_v2_groups(req: ListRpnV2GroupsRequest) -> ListRpnV2GroupsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListRpnV2Groups", method: "DediboxRpnV2V1/ListRpnV2Groups", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/rpnv2/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRpnV2GroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -370,6 +380,7 @@ pub fn list_rpn_v2_members(req: ListRpnV2MembersRequest) -> ListRpnV2MembersResp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}/members"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.ListRpnV2Members", method: "DediboxRpnV2V1/ListRpnV2Members", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRpnV2MembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -428,6 +439,7 @@ pub fn update_rpn_v2_group_name(req: UpdateRpnV2GroupNameRequest) -> RpnV2Group
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.UpdateRpnV2GroupName", method: "DediboxRpnV2V1/UpdateRpnV2GroupName", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RpnV2Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -454,6 +466,7 @@ pub fn update_rpn_v2_vlan_for_members(req: UpdateRpnV2VlanForMembersRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/rpnv2/groups/{group_id}/vlan"))]
     distilled.push_fact(mut facts, "scaleway.group_id", distilled.to_value(req.group_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.UpdateRpnV2VlanForMembers", method: "DediboxRpnV2V1/UpdateRpnV2VlanForMembers", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

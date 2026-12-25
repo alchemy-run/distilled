@@ -320,6 +320,7 @@ pub fn create_project(req: CreateProjectRequest) -> APIEntitiesProject
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProject", method: "GitLabProjects/CreateProject", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -344,6 +345,7 @@ pub fn create_project_ai_agent_audit_event(req: CreateProjectAiAgentAuditEventRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAiAgentAuditEvent", method: "GitLabProjects/CreateProjectAiAgentAuditEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ai_agent/audit_events")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -369,6 +371,7 @@ pub fn create_project_ai_agent_identity(req: CreateProjectAiAgentIdentityRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAiAgentIdentity", method: "GitLabProjects/CreateProjectAiAgentIdentity", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ai_agent/identities")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiExternalAgentsIdentity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -402,6 +405,7 @@ pub fn create_project_ai_agent_session(req: CreateProjectAiAgentSessionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAiAgentSession", method: "GitLabProjects/CreateProjectAiAgentSession", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ai_agent/sessions")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiExternalAgentsSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -419,6 +423,7 @@ pub fn create_project_archive(req: CreateProjectArchiveRequest) -> APIEntitiesPr
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectArchive", method: "GitLabProjects/CreateProjectArchive", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/archive")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -436,6 +441,7 @@ pub fn create_project_create_ci_config(req: CreateProjectCreateCiConfigRequest) 
     target.push("/create_ci_config")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectCreateCiConfig", method: "GitLabProjects/CreateProjectCreateCiConfig", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/create_ci_config")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -468,6 +474,7 @@ pub fn create_project_fork(req: CreateProjectForkRequest) -> APIEntitiesProject
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectFork", method: "GitLabProjects/CreateProjectFork", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/fork")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -490,6 +497,7 @@ pub fn create_project_housekeeping(req: CreateProjectHousekeepingRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectHousekeeping", method: "GitLabProjects/CreateProjectHousekeeping", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/housekeeping")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -534,6 +542,7 @@ pub fn create_project_issue(req: CreateProjectIssueRequest) -> APIEntitiesIssueD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssue", method: "GitLabProjects/CreateProjectIssue", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssueDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -568,6 +577,7 @@ pub fn create_project_issue_clone(req: CreateProjectIssueCloneRequest) -> APIEnt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/clone")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueClone", method: "GitLabProjects/CreateProjectIssueClone", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -602,6 +612,7 @@ pub fn create_project_issue_move(req: CreateProjectIssueMoveRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/move")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueMove", method: "GitLabProjects/CreateProjectIssueMove", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -627,6 +638,7 @@ pub fn create_project_packages_protection_rule(req: CreateProjectPackagesProtect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesProtectionRule", method: "GitLabProjects/CreateProjectPackagesProtectionRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/protection/rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsPackagesProtectionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -653,6 +665,7 @@ pub fn create_project_registry_protection_repository_rule(req: CreateProjectRegi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRegistryProtectionRepositoryRule", method: "GitLabProjects/CreateProjectRegistryProtectionRepositoryRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/registry/protection/repository/rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsContainerRegistryProtectionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -679,6 +692,7 @@ pub fn create_project_registry_protection_tag_rule(req: CreateProjectRegistryPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRegistryProtectionTagRule", method: "GitLabProjects/CreateProjectRegistryProtectionTagRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/registry/protection/tag/rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsContainerRegistryProtectionTagRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -696,6 +710,7 @@ pub fn create_project_repository_size(req: CreateProjectRepositorySizeRequest) -
     target.push("/repository_size")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRepositorySize", method: "GitLabProjects/CreateProjectRepositorySize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/repository_size")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -712,6 +727,7 @@ pub fn create_project_restore(req: CreateProjectRestoreRequest) -> APIEntitiesPr
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRestore", method: "GitLabProjects/CreateProjectRestore", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/restore")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -737,6 +753,7 @@ pub fn create_project_share(req: CreateProjectShareRequest) -> APIEntitiesProjec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectShare", method: "GitLabProjects/CreateProjectShare", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/share")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectGroupLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -753,6 +770,7 @@ pub fn create_project_star(req: CreateProjectStarRequest) -> APIEntitiesProject
     target.push("/star")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectStar", method: "GitLabProjects/CreateProjectStar", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/star")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -778,6 +796,7 @@ pub fn create_project_terraform_state_protection_rule(req: CreateProjectTerrafor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectTerraformStateProtectionRule", method: "GitLabProjects/CreateProjectTerraformStateProtectionRule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/terraform/state_protection_rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTerraformStateProtectionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -796,6 +815,7 @@ pub fn create_project_unarchive(req: CreateProjectUnarchiveRequest) -> APIEntiti
     target.push("/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectUnarchive", method: "GitLabProjects/CreateProjectUnarchive", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/unarchive")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -812,6 +832,7 @@ pub fn create_project_unstar(req: CreateProjectUnstarRequest) -> APIEntitiesProj
     target.push("/unstar")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectUnstar", method: "GitLabProjects/CreateProjectUnstar", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/unstar")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -837,6 +858,7 @@ pub fn create_project_upload(req: CreateProjectUploadRequest) -> APIEntitiesProj
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectUpload", method: "GitLabProjects/CreateProjectUpload", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/uploads")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectUpload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -853,6 +875,7 @@ pub fn create_project_uploads_authorize(req: CreateProjectUploadsAuthorizeReques
     target.push("/uploads/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectUploadsAuthorize", method: "GitLabProjects/CreateProjectUploadsAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/uploads/authorize")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -870,6 +893,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProject", method: "GitLabProjects/DeleteProject", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -887,6 +911,7 @@ pub fn delete_project_fork(req: DeleteProjectForkRequest) -> ()
     target.push("/fork")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectFork", method: "GitLabProjects/DeleteProjectFork", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/fork")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -907,6 +932,7 @@ pub fn delete_project_issue(req: DeleteProjectIssueRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectIssue", method: "GitLabProjects/DeleteProjectIssue", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -926,6 +952,7 @@ pub fn delete_project_packages_protection_rule(req: DeleteProjectPackagesProtect
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/protection/rules/{package_protection_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.package_protection_rule_id", .Int(req.package_protection_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectPackagesProtectionRule", method: "GitLabProjects/DeleteProjectPackagesProtectionRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_protection_rule_id", distilled.to_value(req.package_protection_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -946,6 +973,7 @@ pub fn delete_project_registry_protection_repository_rule(req: DeleteProjectRegi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/registry/protection/repository/rules/{protection_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.protection_rule_id", .Int(req.protection_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectRegistryProtectionRepositoryRule", method: "GitLabProjects/DeleteProjectRegistryProtectionRepositoryRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("protection_rule_id", distilled.to_value(req.protection_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -966,6 +994,7 @@ pub fn delete_project_registry_protection_tag_rule(req: DeleteProjectRegistryPro
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/registry/protection/tag/rules/{protection_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.protection_rule_id", .Int(req.protection_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectRegistryProtectionTagRule", method: "GitLabProjects/DeleteProjectRegistryProtectionTagRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("protection_rule_id", distilled.to_value(req.protection_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -985,6 +1014,7 @@ pub fn delete_project_share(req: DeleteProjectShareRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/share/{group_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.group_id", .Int(req.group_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectShare", method: "GitLabProjects/DeleteProjectShare", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1004,6 +1034,7 @@ pub fn delete_project_terraform_state_protection_rule(req: DeleteProjectTerrafor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/terraform/state_protection_rules/{terraform_state_protection_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.terraform_state_protection_rule_id", .Int(req.terraform_state_protection_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectTerraformStateProtectionRule", method: "GitLabProjects/DeleteProjectTerraformStateProtectionRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("terraform_state_protection_rule_id", distilled.to_value(req.terraform_state_protection_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1024,6 +1055,7 @@ pub fn delete_project_upload(req: DeleteProjectUploadRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/uploads/{upload_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.upload_id", .Int(req.upload_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectUpload", method: "GitLabProjects/DeleteProjectUpload", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("upload_id", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1045,6 +1077,7 @@ pub fn delete_project_upload_by_filename(req: DeleteProjectUploadByFilenameReque
     distilled.push_label(mut target, "filename", req.filename)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectUploadByFilename", method: "GitLabProjects/DeleteProjectUploadByFilename", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/uploads/{secret}/{filename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.secret", .Str(req.secret.clone())), ("gitlab.filename", .Str(req.filename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("secret", distilled.to_value(req.secret)), ("filename", distilled.to_value(req.filename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1068,6 +1101,7 @@ pub fn get_api_v4_projects_id_issues_issue_iid_closed_by(req: GetApiV4ProjectsId
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/closed_by")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdIssuesIssueIidClosedBy", method: "GitLabProjects/GetApiV4ProjectsIdIssuesIssueIidClosedBy", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMergeRequestBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1096,6 +1130,7 @@ pub fn get_project(req: GetProjectRequest) -> APIEntitiesProjectsWithAccessAndCa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProject", method: "GitLabProjects/GetProject", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("statistics", distilled.told(req.statistics)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes)), ("license", distilled.told(req.license))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsWithAccessAndCatalogSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1134,6 +1169,7 @@ priv fn get_project_ai_agent_sessions_linked(req: GetProjectAiAgentSessionsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAiAgentSessions", method: "GitLabProjects/GetProjectAiAgentSessions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ai_agent/sessions")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("agent_type", distilled.told(req.agent_type)), ("status", distilled.told(req.status)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_ai_agent_sessions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1196,6 +1232,7 @@ pub fn get_project_audit_event(req: GetProjectAuditEventRequest) -> APIEntitiesA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/audit_events/{audit_event_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.audit_event_id", .Int(req.audit_event_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAuditEvent", method: "GitLabProjects/GetProjectAuditEvent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("audit_event_id", distilled.to_value(req.audit_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAuditEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1228,6 +1265,7 @@ priv fn get_project_audit_events_linked(req: GetProjectAuditEventsRequest) -> (V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAuditEvents", method: "GitLabProjects/GetProjectAuditEvents", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/audit_events")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_audit_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1400,6 +1438,7 @@ priv fn get_project_forks_linked(req: GetProjectForksRequest) -> (Vec<APIEntitie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectForks", method: "GitLabProjects/GetProjectForks", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/forks")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("archived", distilled.told(req.archived)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("search_namespaces", distilled.told(req.search_namespaces)), ("owned", distilled.told(req.owned)), ("starred", distilled.told(req.starred)), ("imported", distilled.told(req.imported)), ("membership", distilled.told(req.membership)), ("with_issues_enabled", distilled.told(req.with_issues_enabled)), ("with_merge_requests_enabled", distilled.told(req.with_merge_requests_enabled)), ("with_programming_language", distilled.told(req.with_programming_language)), ("min_access_level", distilled.told(req.min_access_level)), ("id_after", distilled.told(req.id_after)), ("id_before", distilled.told(req.id_before)), ("last_activity_after", distilled.told(req.last_activity_after)), ("last_activity_before", distilled.told(req.last_activity_before)), ("repository_storage", distilled.told(req.repository_storage)), ("topic", distilled.told(req.topic)), ("topic_id", distilled.told(req.topic_id)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("include_pending_delete", distilled.told(req.include_pending_delete)), ("marked_for_deletion_on", distilled.told(req.marked_for_deletion_on)), ("active", distilled.told(req.active)), ("wiki_checksum_failed", distilled.told(req.wiki_checksum_failed)), ("repository_checksum_failed", distilled.told(req.repository_checksum_failed)), ("include_hidden", distilled.told(req.include_hidden)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("simple", distilled.told(req.simple)), ("statistics", distilled.told(req.statistics)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_forks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1485,6 +1524,7 @@ priv fn get_project_groups_linked(req: GetProjectGroupsRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectGroups", method: "GitLabProjects/GetProjectGroups", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/groups")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.told(req.search)), ("skip_groups", distilled.told(req.skip_groups)), ("with_shared", distilled.told(req.with_shared)), ("shared_visible_only", distilled.told(req.shared_visible_only)), ("shared_min_access_level", distilled.told(req.shared_min_access_level)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_groups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1569,6 +1609,7 @@ priv fn get_project_invited_groups_linked(req: GetProjectInvitedGroupsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectInvitedGroups", method: "GitLabProjects/GetProjectInvitedGroups", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/invited_groups")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("relation", distilled.told(req.relation)), ("search", distilled.told(req.search)), ("min_access_level", distilled.told(req.min_access_level)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_invited_groups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1634,6 +1675,7 @@ pub fn get_project_issue(req: GetProjectIssueRequest) -> APIEntitiesIssueDetails
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssue", method: "GitLabProjects/GetProjectIssue", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssueDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1794,6 +1836,7 @@ priv fn get_project_issues_linked(req: GetProjectIssuesRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssues", method: "GitLabProjects/GetProjectIssues", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("with_labels_details", distilled.told(req.with_labels_details)), ("state", distilled.told(req.state)), ("closed_by_id", distilled.told(req.closed_by_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("due_date", distilled.told(req.due_date)), ("issue_type", distilled.told(req.issue_type)), ("labels", distilled.told(req.labels)), ("milestone", distilled.told(req.milestone)), ("milestone_id", distilled.told(req.milestone_id)), ("iids", distilled.told(req.iids)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("author_id", distilled.told(req.author_id)), ("author_username", distilled.told(req.author_username)), ("assignee_id", distilled.told(req.assignee_id)), ("assignee_username", distilled.told(req.assignee_username)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("updated_before", distilled.told(req.updated_before)), ("not", distilled.told(req.not)), ("not[labels]", distilled.told(req.not_labels_)), ("not[milestone]", distilled.told(req.not_milestone_)), ("not[milestone_id]", distilled.told(req.not_milestone_id_)), ("not[iids]", distilled.told(req.not_iids_)), ("not[author_id]", distilled.told(req.not_author_id_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("not[assignee_id]", distilled.told(req.not_assignee_id_)), ("not[assignee_username]", distilled.told(req.not_assignee_username_)), ("not[weight]", distilled.told(req.not_weight_)), ("not[iteration_id]", distilled.told(req.not_iteration_id_)), ("not[iteration_title]", distilled.told(req.not_iteration_title_)), ("scope", distilled.told(req.r#scope)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("confidential", distilled.told(req.confidential)), ("weight", distilled.told(req.weight)), ("epic_id", distilled.told(req.epic_id)), ("health_status", distilled.told(req.health_status)), ("iteration_id", distilled.told(req.iteration_id)), ("iteration_title", distilled.told(req.iteration_title)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_issues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1967,6 +2010,7 @@ pub fn get_project_issues_statistics(req: GetProjectIssuesStatisticsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssuesStatistics", method: "GitLabProjects/GetProjectIssuesStatistics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/issues_statistics")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("labels", distilled.told(req.labels)), ("milestone", distilled.told(req.milestone)), ("milestone_id", distilled.told(req.milestone_id)), ("iids", distilled.told(req.iids)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("author_id", distilled.told(req.author_id)), ("author_username", distilled.told(req.author_username)), ("assignee_id", distilled.told(req.assignee_id)), ("assignee_username", distilled.told(req.assignee_username)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("updated_before", distilled.told(req.updated_before)), ("not", distilled.told(req.not)), ("not[labels]", distilled.told(req.not_labels_)), ("not[milestone]", distilled.told(req.not_milestone_)), ("not[milestone_id]", distilled.told(req.not_milestone_id_)), ("not[iids]", distilled.told(req.not_iids_)), ("not[author_id]", distilled.told(req.not_author_id_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("not[assignee_id]", distilled.told(req.not_assignee_id_)), ("not[assignee_username]", distilled.told(req.not_assignee_username_)), ("not[weight]", distilled.told(req.not_weight_)), ("not[iteration_id]", distilled.told(req.not_iteration_id_)), ("not[iteration_title]", distilled.told(req.not_iteration_title_)), ("scope", distilled.told(req.r#scope)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("confidential", distilled.told(req.confidential)), ("weight", distilled.told(req.weight)), ("epic_id", distilled.told(req.epic_id)), ("health_status", distilled.told(req.health_status)), ("iteration_id", distilled.told(req.iteration_id)), ("iteration_title", distilled.told(req.iteration_title))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1984,6 +2028,7 @@ pub fn get_project_languages(req: GetProjectLanguagesRequest) -> ()
     target.push("/languages")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectLanguages", method: "GitLabProjects/GetProjectLanguages", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/languages")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2000,6 +2045,7 @@ pub fn get_project_packages_protection_rules(req: GetProjectPackagesProtectionRu
     target.push("/packages/protection/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesProtectionRules", method: "GitLabProjects/GetProjectPackagesProtectionRules", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/protection/rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesProjectsPackagesProtectionRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2017,6 +2063,7 @@ pub fn get_project_pages_access(req: GetProjectPagesAccessRequest) -> ()
     target.push("/pages_access")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPagesAccess", method: "GitLabProjects/GetProjectPagesAccess", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/pages_access")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2034,6 +2081,7 @@ pub fn get_project_registry_protection_repository_rules(req: GetProjectRegistryP
     target.push("/registry/protection/repository/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRegistryProtectionRepositoryRules", method: "GitLabProjects/GetProjectRegistryProtectionRepositoryRules", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/registry/protection/repository/rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesProjectsContainerRegistryProtectionRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2051,6 +2099,7 @@ pub fn get_project_registry_protection_tag_rules(req: GetProjectRegistryProtecti
     target.push("/registry/protection/tag/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRegistryProtectionTagRules", method: "GitLabProjects/GetProjectRegistryProtectionTagRules", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/registry/protection/tag/rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesProjectsContainerRegistryProtectionTagRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2176,6 +2225,7 @@ priv fn get_projects_linked(req: GetProjectsRequest) -> (Vec<APIEntitiesProjectW
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjects", method: "GitLabProjects/GetProjects", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("archived", distilled.told(req.archived)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("search_namespaces", distilled.told(req.search_namespaces)), ("owned", distilled.told(req.owned)), ("starred", distilled.told(req.starred)), ("imported", distilled.told(req.imported)), ("membership", distilled.told(req.membership)), ("with_issues_enabled", distilled.told(req.with_issues_enabled)), ("with_merge_requests_enabled", distilled.told(req.with_merge_requests_enabled)), ("with_programming_language", distilled.told(req.with_programming_language)), ("min_access_level", distilled.told(req.min_access_level)), ("id_after", distilled.told(req.id_after)), ("id_before", distilled.told(req.id_before)), ("last_activity_after", distilled.told(req.last_activity_after)), ("last_activity_before", distilled.told(req.last_activity_before)), ("repository_storage", distilled.told(req.repository_storage)), ("topic", distilled.told(req.topic)), ("topic_id", distilled.told(req.topic_id)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("include_pending_delete", distilled.told(req.include_pending_delete)), ("marked_for_deletion_on", distilled.told(req.marked_for_deletion_on)), ("active", distilled.told(req.active)), ("wiki_checksum_failed", distilled.told(req.wiki_checksum_failed)), ("repository_checksum_failed", distilled.told(req.repository_checksum_failed)), ("include_hidden", distilled.told(req.include_hidden)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("simple", distilled.told(req.simple)), ("statistics", distilled.told(req.statistics)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_projects_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2238,6 +2288,7 @@ pub fn get_project_security_settings(req: GetProjectSecuritySettingsRequest) -> 
     target.push("/security_settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectSecuritySettings", method: "GitLabProjects/GetProjectSecuritySettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/security_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2260,6 +2311,7 @@ pub fn get_project_share_locations(req: GetProjectShareLocationsRequest) -> Vec<
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/share_locations"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectShareLocations", method: "GitLabProjects/GetProjectShareLocations", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesPublicGroupDetails>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2289,6 +2341,7 @@ priv fn get_project_starrers_linked(req: GetProjectStarrersRequest) -> (Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectStarrers", method: "GitLabProjects/GetProjectStarrers", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/starrers")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.told(req.search)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_starrers_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2348,6 +2401,7 @@ pub fn get_project_statistics(req: GetProjectStatisticsRequest) -> APIEntitiesPr
     target.push("/statistics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectStatistics", method: "GitLabProjects/GetProjectStatistics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/statistics")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectDailyStatistics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2366,6 +2420,7 @@ pub fn get_project_storage(req: GetProjectStorageRequest) -> APIEntitiesProjectR
     target.push("/storage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectStorage", method: "GitLabProjects/GetProjectStorage", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/storage")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectRepositoryStorage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2383,6 +2438,7 @@ pub fn get_project_terraform_state_protection_rules(req: GetProjectTerraformStat
     target.push("/terraform/state_protection_rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectTerraformStateProtectionRules", method: "GitLabProjects/GetProjectTerraformStateProtectionRules", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/terraform/state_protection_rules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesTerraformStateProtectionRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2412,6 +2468,7 @@ priv fn get_project_transfer_locations_linked(req: GetProjectTransferLocationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectTransferLocations", method: "GitLabProjects/GetProjectTransferLocations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/transfer_locations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.told(req.search)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_transfer_locations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2475,6 +2532,7 @@ pub fn get_project_upload(req: GetProjectUploadRequest, f: ([u8]) -> () fails E)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/uploads/{upload_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.upload_id", .Int(req.upload_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectUpload", method: "GitLabProjects/GetProjectUpload", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("upload_id", distilled.to_value(req.upload_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2504,6 +2562,7 @@ pub fn get_project_upload_by_filename(req: GetProjectUploadByFilenameRequest, f:
     distilled.push_label(mut target, "filename", req.filename)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectUploadByFilename", method: "GitLabProjects/GetProjectUploadByFilename", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/uploads/{secret}/{filename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.secret", .Str(req.secret.clone())), ("gitlab.filename", .Str(req.filename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("secret", distilled.to_value(req.secret)), ("filename", distilled.to_value(req.filename))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2530,6 +2589,7 @@ priv fn get_project_uploads_linked(req: GetProjectUploadsRequest) -> (Vec<APIEnt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectUploads", method: "GitLabProjects/GetProjectUploads", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/uploads")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_uploads_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2607,6 +2667,7 @@ priv fn get_project_users_linked(req: GetProjectUsersRequest) -> (Vec<APIEntitie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectUsers", method: "GitLabProjects/GetProjectUsers", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/users")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.told(req.search)), ("skip_users", distilled.told(req.skip_users)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_users_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2683,6 +2744,7 @@ priv fn get_user_contributed_projects_linked(req: GetUserContributedProjectsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUserContributedProjects", method: "GitLabProjects/GetUserContributedProjects", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/users/{user_id}/contributed_projects")), ("gitlab.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("simple", distilled.told(req.simple))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_user_contributed_projects_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2852,6 +2914,7 @@ priv fn get_user_projects_linked(req: GetUserProjectsRequest) -> (Vec<APIEntitie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUserProjects", method: "GitLabProjects/GetUserProjects", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/users/{user_id}/projects")), ("gitlab.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("archived", distilled.told(req.archived)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("search_namespaces", distilled.told(req.search_namespaces)), ("owned", distilled.told(req.owned)), ("starred", distilled.told(req.starred)), ("imported", distilled.told(req.imported)), ("membership", distilled.told(req.membership)), ("with_issues_enabled", distilled.told(req.with_issues_enabled)), ("with_merge_requests_enabled", distilled.told(req.with_merge_requests_enabled)), ("with_programming_language", distilled.told(req.with_programming_language)), ("min_access_level", distilled.told(req.min_access_level)), ("id_after", distilled.told(req.id_after)), ("id_before", distilled.told(req.id_before)), ("last_activity_after", distilled.told(req.last_activity_after)), ("last_activity_before", distilled.told(req.last_activity_before)), ("repository_storage", distilled.told(req.repository_storage)), ("topic", distilled.told(req.topic)), ("topic_id", distilled.told(req.topic_id)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("include_pending_delete", distilled.told(req.include_pending_delete)), ("marked_for_deletion_on", distilled.told(req.marked_for_deletion_on)), ("active", distilled.told(req.active)), ("wiki_checksum_failed", distilled.told(req.wiki_checksum_failed)), ("repository_checksum_failed", distilled.told(req.repository_checksum_failed)), ("include_hidden", distilled.told(req.include_hidden)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("simple", distilled.told(req.simple)), ("statistics", distilled.told(req.statistics)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_user_projects_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3023,6 +3086,7 @@ priv fn get_user_starred_projects_linked(req: GetUserStarredProjectsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUserStarredProjects", method: "GitLabProjects/GetUserStarredProjects", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/users/{user_id}/starred_projects")), ("gitlab.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("archived", distilled.told(req.archived)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("search_namespaces", distilled.told(req.search_namespaces)), ("owned", distilled.told(req.owned)), ("starred", distilled.told(req.starred)), ("imported", distilled.told(req.imported)), ("membership", distilled.told(req.membership)), ("with_issues_enabled", distilled.told(req.with_issues_enabled)), ("with_merge_requests_enabled", distilled.told(req.with_merge_requests_enabled)), ("with_programming_language", distilled.told(req.with_programming_language)), ("min_access_level", distilled.told(req.min_access_level)), ("id_after", distilled.told(req.id_after)), ("id_before", distilled.told(req.id_before)), ("last_activity_after", distilled.told(req.last_activity_after)), ("last_activity_before", distilled.told(req.last_activity_before)), ("repository_storage", distilled.told(req.repository_storage)), ("topic", distilled.told(req.topic)), ("topic_id", distilled.told(req.topic_id)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("include_pending_delete", distilled.told(req.include_pending_delete)), ("marked_for_deletion_on", distilled.told(req.marked_for_deletion_on)), ("active", distilled.told(req.active)), ("wiki_checksum_failed", distilled.told(req.wiki_checksum_failed)), ("repository_checksum_failed", distilled.told(req.repository_checksum_failed)), ("include_hidden", distilled.told(req.include_hidden)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("simple", distilled.told(req.simple)), ("statistics", distilled.told(req.statistics)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_user_starred_projects_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3467,6 +3531,7 @@ pub fn put_project(req: PutProjectRequest) -> APIEntitiesProjectsWithCatalogSett
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProject", method: "GitLabProjects/PutProject", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsWithCatalogSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3524,6 +3589,7 @@ pub fn put_project_issue(req: PutProjectIssueRequest) -> APIEntitiesIssueDetails
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIssue", method: "GitLabProjects/PutProjectIssue", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssueDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3552,6 +3618,7 @@ pub fn put_project_issue_reorder(req: PutProjectIssueReorderRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/reorder")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectIssueReorder", method: "GitLabProjects/PutProjectIssueReorder", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3577,6 +3644,7 @@ pub fn put_project_security_settings(req: PutProjectSecuritySettingsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectSecuritySettings", method: "GitLabProjects/PutProjectSecuritySettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/security_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3602,6 +3670,7 @@ pub fn put_project_transfer(req: PutProjectTransferRequest) -> APIEntitiesProjec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectTransfer", method: "GitLabProjects/PutProjectTransfer", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/transfer")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3629,6 +3698,7 @@ pub fn update_project_ai_agent_session(req: UpdateProjectAiAgentSessionRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/ai_agent/sessions/{session_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.session_id", .Int(req.session_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectAiAgentSession", method: "GitLabProjects/UpdateProjectAiAgentSession", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiExternalAgentsSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3647,6 +3717,7 @@ pub fn update_project_fork(req: UpdateProjectForkRequest) -> APIEntitiesProject
     distilled.push_label(mut target, "forked_from_id", req.forked_from_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectFork", method: "GitLabProjects/UpdateProjectFork", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/fork/{forked_from_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.forked_from_id", .Str(req.forked_from_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("forked_from_id", distilled.to_value(req.forked_from_id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3671,6 +3742,7 @@ pub fn update_project_import_project_members_project(req: UpdateProjectImportPro
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/import_project_members/{project_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectImportProjectMembersProject", method: "GitLabProjects/UpdateProjectImportProjectMembersProject", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3699,6 +3771,7 @@ pub fn update_project_packages_protection_rule(req: UpdateProjectPackagesProtect
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/protection/rules/{package_protection_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.package_protection_rule_id", .Int(req.package_protection_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectPackagesProtectionRule", method: "GitLabProjects/UpdateProjectPackagesProtectionRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_protection_rule_id", distilled.to_value(req.package_protection_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsPackagesProtectionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3727,6 +3800,7 @@ pub fn update_project_registry_protection_repository_rule(req: UpdateProjectRegi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/registry/protection/repository/rules/{protection_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.protection_rule_id", .Int(req.protection_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectRegistryProtectionRepositoryRule", method: "GitLabProjects/UpdateProjectRegistryProtectionRepositoryRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("protection_rule_id", distilled.to_value(req.protection_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsContainerRegistryProtectionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -3755,6 +3829,7 @@ pub fn update_project_registry_protection_tag_rule(req: UpdateProjectRegistryPro
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/registry/protection/tag/rules/{protection_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.protection_rule_id", .Int(req.protection_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectRegistryProtectionTagRule", method: "GitLabProjects/UpdateProjectRegistryProtectionTagRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("protection_rule_id", distilled.to_value(req.protection_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectsContainerRegistryProtectionTagRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4074,6 +4149,7 @@ pub fn update_projects_user(req: UpdateProjectsUserRequest) -> APIEntitiesProjec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/user/{user_id}"))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectsUser", method: "GitLabProjects/UpdateProjectsUser", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -4102,6 +4178,7 @@ pub fn update_project_terraform_state_protection_rule(req: UpdateProjectTerrafor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/terraform/state_protection_rules/{terraform_state_protection_rule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.terraform_state_protection_rule_id", .Int(req.terraform_state_protection_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateProjectTerraformStateProtectionRule", method: "GitLabProjects/UpdateProjectTerraformStateProtectionRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("terraform_state_protection_rule_id", distilled.to_value(req.terraform_state_protection_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTerraformStateProtectionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

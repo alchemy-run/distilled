@@ -34,6 +34,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Parallelstore.CancelProjectsLocationsOperations", method: "parallelstore/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_projects_locations_instances(req: CreateProjectsLocationsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Parallelstore.CreateProjectsLocationsInstances", method: "parallelstore/CreateProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instanceId", distilled.told(req.instance_id)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn delete_projects_locations_instances(req: DeleteProjectsLocationsInstances
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Parallelstore.DeleteProjectsLocationsInstances", method: "parallelstore/DeleteProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Parallelstore.DeleteProjectsLocationsOperations", method: "parallelstore/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn export_data_projects_locations_instances(req: ExportDataProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Parallelstore.ExportDataProjectsLocationsInstances", method: "parallelstore/ExportDataProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}:exportData")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_data_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Parallelstore.GetProjectsLocations", method: "parallelstore/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +269,7 @@ pub fn get_projects_locations_instances(req: GetProjectsLocationsInstancesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Parallelstore.GetProjectsLocationsInstances", method: "parallelstore/GetProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +299,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Parallelstore.GetProjectsLocationsOperations", method: "parallelstore/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +341,7 @@ pub fn import_data_projects_locations_instances(req: ImportDataProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Parallelstore.ImportDataProjectsLocationsInstances", method: "parallelstore/ImportDataProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}:importData")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_data_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +385,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Parallelstore.ListProjectsLocations", method: "parallelstore/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +443,7 @@ pub fn list_projects_locations_instances(req: ListProjectsLocationsInstancesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Parallelstore.ListProjectsLocationsInstances", method: "parallelstore/ListProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +502,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Parallelstore.ListProjectsLocationsOperations", method: "parallelstore/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +574,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Parallelstore.PatchProjectsLocationsInstances", method: "parallelstore/PatchProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("parallelstore")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

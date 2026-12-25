@@ -37,6 +37,7 @@ pub fn create_dive_embed_session(req: CreateDiveEmbedSessionRequest) -> CreateDi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.CreateDiveEmbedSession", method: "MotherDuck/CreateDiveEmbedSession", system: "motherduck-api", attributes: [("url.template", .Str("/v1/dives/{dive_id}/embed-session")), ("motherduck.dive_id", .Str(req.dive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dive_id", distilled.to_value(req.dive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dive_embed_session_match(f) }, { res, mode => distilled.json_body<CreateDiveEmbedSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> CreateService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.CreateServiceAccount", method: "MotherDuck/CreateServiceAccount", system: "motherduck-api", attributes: [("url.template", .Str("/v1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_account_match(f) }, { res, mode => distilled.json_body<CreateServiceAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn create_short_lived_token(req: CreateShortLivedTokenRequest) -> CreateShor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.CreateShortLivedToken", method: "MotherDuck/CreateShortLivedToken", system: "motherduck-api", attributes: [("url.template", .Str("/v1/tokens/short-lived"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_short_lived_token_match(f) }, { res, mode => distilled.json_body<CreateShortLivedTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +150,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.CreateToken", method: "MotherDuck/CreateToken", system: "motherduck-api", attributes: [("url.template", .Str("/v1/users/{username}/tokens")), ("motherduck.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_token_match(f) }, { res, mode => distilled.json_body<CreateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +181,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> std.json.Value
     distilled.push_label(mut target, "token_id", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Motherduck.DeleteToken", method: "MotherDuck/DeleteToken", system: "motherduck-api", attributes: [("url.template", .Str("/v1/users/{username}/tokens/{token_id}")), ("motherduck.username", .Str(req.username.clone())), ("motherduck.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_token_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +209,7 @@ pub fn delete_user(req: DeleteUserRequest) -> DeleteUserResponse
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Motherduck.DeleteUser", method: "MotherDuck/DeleteUser", system: "motherduck-api", attributes: [("url.template", .Str("/v1/users/{username}")), ("motherduck.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { res, mode => distilled.json_body<DeleteUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +239,7 @@ pub fn get_duckling_config(req: GetDucklingConfigRequest) -> GetDucklingConfigRe
     target.push("/instances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Motherduck.GetDucklingConfig", method: "MotherDuck/GetDucklingConfig", system: "motherduck-api", attributes: [("url.template", .Str("/v1/users/{username}/instances")), ("motherduck.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_duckling_config_match(f) }, { res, mode => distilled.json_body<GetDucklingConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +267,7 @@ pub fn list_active_accounts(req: ListActiveAccountsRequest) -> ListActiveAccount
     let target: str = "/v1/active_accounts"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Motherduck.ListActiveAccounts", method: "MotherDuck/ListActiveAccounts", system: "motherduck-api", attributes: [("url.template", .Str("/v1/active_accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_active_accounts_match(f) }, { res, mode => distilled.json_body<ListActiveAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +296,7 @@ pub fn list_tokens(req: ListTokensRequest) -> ListTokensResponse
     target.push("/tokens")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Motherduck.ListTokens", method: "MotherDuck/ListTokens", system: "motherduck-api", attributes: [("url.template", .Str("/v1/users/{username}/tokens")), ("motherduck.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tokens_match(f) }, { res, mode => distilled.json_body<ListTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +341,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Motherduck.ListUsers", method: "MotherDuck/ListUsers", system: "motherduck-api", attributes: [("url.template", .Str("/v1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("page_token", distilled.told(req.page_token)), ("is_service_account", distilled.told(req.is_service_account)), ("is_deprovisioned", distilled.told(req.is_deprovisioned))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +411,7 @@ pub fn set_duckling_config(req: SetDucklingConfigRequest) -> SetDucklingConfigRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Motherduck.SetDucklingConfig", method: "MotherDuck/SetDucklingConfig", system: "motherduck-api", attributes: [("url.template", .Str("/v1/users/{username}/instances")), ("motherduck.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_duckling_config_match(f) }, { res, mode => distilled.json_body<SetDucklingConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

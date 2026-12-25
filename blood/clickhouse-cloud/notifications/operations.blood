@@ -43,6 +43,7 @@ pub fn list_member_notification_settings(req: ListMemberNotificationSettingsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListMemberNotificationSettings", method: "Notifications/ListMemberNotificationSettings", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/members/{userId}/notificationSettings")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("userId", distilled.to_value(req.user_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("type", distilled.told(req.r#type)), ("resource_id", distilled.told(req.resource_id)), ("resource_type", distilled.told(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ListMemberNotificationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -125,6 +126,7 @@ pub fn list_notifications(req: ListNotificationsRequest) -> ListNotificationsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListNotifications", method: "Notifications/ListNotifications", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/notifications")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("severity", distilled.told(req.severity)), ("type", distilled.told(req.r#type)), ("resource_id", distilled.told(req.resource_id)), ("resource_type", distilled.told(req.resource_type)), ("from_date", distilled.told(req.from_date)), ("to_date", distilled.told(req.to_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ListNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -180,6 +182,7 @@ pub fn list_notification_types(req: ListNotificationTypesRequest) -> Vec<Notific
     target.push("/notificationTypes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListNotificationTypes", method: "Notifications/ListNotificationTypes", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/notificationTypes")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<NotificationType>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -213,6 +216,7 @@ pub fn update_member_notification_settings(req: UpdateMemberNotificationSettings
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateMemberNotificationSettings", method: "Notifications/UpdateMemberNotificationSettings", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/members/{userId}/notificationSettings")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<MemberNotificationSettingsPatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

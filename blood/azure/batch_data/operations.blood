@@ -70,6 +70,7 @@ pub fn create_job_job(req: CreateJobJobRequest) -> CreateJobJobResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.CreateJobJob", method: "BatchData/CreateJobJob", system: "azure-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], ["accountKey", "password", "sasKey", "sshPrivateKey"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_job_job_match(f) }, { res, mode => create_job_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +127,7 @@ pub fn create_job_schedule_job_schedule(req: CreateJobScheduleJobScheduleRequest
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.CreateJobScheduleJobSchedule", method: "BatchData/CreateJobScheduleJobSchedule", system: "azure-api", attributes: [("url.template", .Str("/jobschedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], ["accountKey", "password", "sasKey", "sshPrivateKey"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_job_schedule_job_schedule_match(f) }, { res, mode => create_job_schedule_job_schedule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +190,7 @@ pub fn create_node_node_user(req: CreateNodeNodeUserRequest) -> CreateNodeNodeUs
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.CreateNodeNodeUser", method: "BatchData/CreateNodeNodeUser", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/users")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], ["password"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_node_node_user_match(f) }, { res, mode => create_node_node_user_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +264,7 @@ pub fn create_pool_pool(req: CreatePoolPoolRequest) -> CreatePoolPoolResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.CreatePoolPool", method: "BatchData/CreatePoolPool", system: "azure-api", attributes: [("url.template", .Str("/pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], ["accountKey", "password", "sasKey", "sshPrivateKey"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_pool_pool_match(f) }, { res, mode => create_pool_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +335,7 @@ pub fn create_task_task(req: CreateTaskTaskRequest) -> CreateTaskTaskResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.CreateTaskTask", method: "BatchData/CreateTaskTask", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], ["password"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_task_task_match(f) }, { res, mode => create_task_task_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +403,7 @@ pub fn create_task_task_collection(req: CreateTaskTaskCollectionRequest) -> Batc
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.CreateTaskTaskCollection", method: "BatchData/CreateTaskTaskCollection", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/addtaskcollection")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], ["password"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_task_task_collection_match(f) }, { res, mode => create_task_task_collection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +466,7 @@ pub fn delete_job_job(req: DeleteJobJobRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "BatchData.DeleteJobJob", method: "BatchData/DeleteJobJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("force", distilled.told(req.force)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +527,7 @@ pub fn delete_job_schedule_job_schedule(req: DeleteJobScheduleJobScheduleRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "BatchData.DeleteJobScheduleJobSchedule", method: "BatchData/DeleteJobScheduleJobSchedule", system: "azure-api", attributes: [("url.template", .Str("/jobschedules/{jobScheduleId}")), ("azure.job_schedule_id", .Str(req.job_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobScheduleId", distilled.to_value(req.job_schedule_id)), ("timeOut", distilled.told(req.time_out)), ("force", distilled.told(req.force)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_job_schedule_job_schedule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +576,7 @@ pub fn delete_node_node_file(req: DeleteNodeNodeFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "BatchData.DeleteNodeNodeFile", method: "BatchData/DeleteNodeNodeFile", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/files/{filePath}")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone())), ("azure.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("filePath", distilled.to_value(req.file_path)), ("timeOut", distilled.told(req.time_out)), ("recursive", distilled.told(req.recursive)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_node_node_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +623,7 @@ pub fn delete_node_node_user(req: DeleteNodeNodeUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "BatchData.DeleteNodeNodeUser", method: "BatchData/DeleteNodeNodeUser", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/users/{userName}")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone())), ("azure.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("userName", distilled.to_value(req.user_name)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_node_node_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +685,7 @@ pub fn delete_pool_pool(req: DeletePoolPoolRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "BatchData.DeletePoolPool", method: "BatchData/DeletePoolPool", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pool_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +745,7 @@ pub fn delete_task_task(req: DeleteTaskTaskRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "BatchData.DeleteTaskTask", method: "BatchData/DeleteTaskTask", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_task_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +797,7 @@ pub fn delete_task_task_file(req: DeleteTaskTaskFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "BatchData.DeleteTaskTaskFile", method: "BatchData/DeleteTaskTaskFile", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}/files/{filePath}")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone())), ("azure.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("filePath", distilled.to_value(req.file_path)), ("timeOut", distilled.told(req.time_out)), ("recursive", distilled.told(req.recursive)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_task_task_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +872,7 @@ pub fn disable_job_job(req: DisableJobJobRequest) -> DisableJobJobResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.DisableJobJob", method: "BatchData/DisableJobJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/disable")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => disable_job_job_match(f) }, { res, mode => disable_job_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -920,6 +934,7 @@ pub fn disable_job_schedule_job_schedule(req: DisableJobScheduleJobScheduleReque
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.DisableJobScheduleJobSchedule", method: "BatchData/DisableJobScheduleJobSchedule", system: "azure-api", attributes: [("url.template", .Str("/jobschedules/{jobScheduleId}/disable")), ("azure.job_schedule_id", .Str(req.job_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobScheduleId", distilled.to_value(req.job_schedule_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => disable_job_schedule_job_schedule_match(f) }, { res, mode => disable_job_schedule_job_schedule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +992,7 @@ pub fn disable_node_node_scheduling(req: DisableNodeNodeSchedulingRequest) -> Di
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.DisableNodeNodeScheduling", method: "BatchData/DisableNodeNodeScheduling", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/disablescheduling")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => disable_node_node_scheduling_match(f) }, { res, mode => disable_node_node_scheduling_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1025,6 +1041,7 @@ pub fn disable_pool_pool_auto_scale(req: DisablePoolPoolAutoScaleRequest) -> Dis
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.DisablePoolPoolAutoScale", method: "BatchData/DisablePoolPoolAutoScale", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/disableautoscale")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => disable_pool_pool_auto_scale_match(f) }, { res, mode => disable_pool_pool_auto_scale_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1090,6 +1107,7 @@ pub fn enable_job_job(req: EnableJobJobRequest) -> EnableJobJobResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.EnableJobJob", method: "BatchData/EnableJobJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/enable")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => enable_job_job_match(f) }, { res, mode => enable_job_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1151,6 +1169,7 @@ pub fn enable_job_schedule_job_schedule(req: EnableJobScheduleJobScheduleRequest
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.EnableJobScheduleJobSchedule", method: "BatchData/EnableJobScheduleJobSchedule", system: "azure-api", attributes: [("url.template", .Str("/jobschedules/{jobScheduleId}/enable")), ("azure.job_schedule_id", .Str(req.job_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobScheduleId", distilled.to_value(req.job_schedule_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => enable_job_schedule_job_schedule_match(f) }, { res, mode => enable_job_schedule_job_schedule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1221,7 @@ pub fn enable_node_node_scheduling(req: EnableNodeNodeSchedulingRequest) -> Enab
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.EnableNodeNodeScheduling", method: "BatchData/EnableNodeNodeScheduling", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/enablescheduling")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => enable_node_node_scheduling_match(f) }, { res, mode => enable_node_node_scheduling_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1273,6 +1293,7 @@ pub fn enable_pool_pool_auto_scale(req: EnablePoolPoolAutoScaleRequest) -> Enabl
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.EnablePoolPoolAutoScale", method: "BatchData/EnablePoolPoolAutoScale", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/enableautoscale")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => enable_pool_pool_auto_scale_match(f) }, { res, mode => enable_pool_pool_auto_scale_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1323,6 +1344,7 @@ pub fn get_application_application(req: GetApplicationApplicationRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetApplicationApplication", method: "BatchData/GetApplicationApplication", system: "azure-api", attributes: [("url.template", .Str("/applications/{applicationId}")), ("azure.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("applicationId", distilled.to_value(req.application_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_application_application_match(f) }, { res, mode => get_application_application_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1392,6 +1414,7 @@ pub fn get_job_job(req: GetJobJobRequest) -> GetJobJobResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetJobJob", method: "BatchData/GetJobJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], ["accountKey", "password", "sasKey", "sshPrivateKey"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_job_job_match(f) }, { res, mode => get_job_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1467,7 @@ pub fn get_job_job_task_counts(req: GetJobJobTaskCountsRequest) -> BatchTaskCoun
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetJobJobTaskCounts", method: "BatchData/GetJobJobTaskCounts", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/taskcounts")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_job_job_task_counts_match(f) }, { res, mode => get_job_job_task_counts_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1514,6 +1538,7 @@ pub fn get_job_schedule_job_schedule(req: GetJobScheduleJobScheduleRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetJobScheduleJobSchedule", method: "BatchData/GetJobScheduleJobSchedule", system: "azure-api", attributes: [("url.template", .Str("/jobschedules/{jobScheduleId}")), ("azure.job_schedule_id", .Str(req.job_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobScheduleId", distilled.to_value(req.job_schedule_id)), ("timeOut", distilled.told(req.time_out)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], ["accountKey", "password", "sasKey", "sshPrivateKey"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_job_schedule_job_schedule_match(f) }, { res, mode => get_job_schedule_job_schedule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1594,7 @@ pub fn get_node_node(req: GetNodeNodeRequest) -> GetNodeNodeResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetNodeNode", method: "BatchData/GetNodeNode", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("$$select", distilled.told(req.select)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], ["password"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_node_node_match(f) }, { res, mode => get_node_node_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1625,6 +1651,7 @@ pub fn get_node_node_extension(req: GetNodeNodeExtensionRequest) -> GetNodeNodeE
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetNodeNodeExtension", method: "BatchData/GetNodeNodeExtension", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/extensions/{extensionName}")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone())), ("azure.extension_name", .Str(req.extension_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("extensionName", distilled.to_value(req.extension_name)), ("timeOut", distilled.told(req.time_out)), ("$$select", distilled.told(req.select)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_node_node_extension_match(f) }, { res, mode => get_node_node_extension_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1677,6 +1704,7 @@ pub fn get_node_node_file(req: GetNodeNodeFileRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetNodeNodeFile", method: "BatchData/GetNodeNodeFile", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/files/{filePath}")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone())), ("azure.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("filePath", distilled.to_value(req.file_path)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("ocp-range", distilled.told(req.ocp_range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_node_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1726,6 +1754,7 @@ pub fn get_node_node_file_properties(req: GetNodeNodeFilePropertiesRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetNodeNodeFileProperties", method: "BatchData/GetNodeNodeFileProperties", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/files/{filePath}")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone())), ("azure.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("filePath", distilled.to_value(req.file_path)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_node_file_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1807,7 @@ pub fn get_node_node_remote_login_settings(req: GetNodeNodeRemoteLoginSettingsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetNodeNodeRemoteLoginSettings", method: "BatchData/GetNodeNodeRemoteLoginSettings", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/remoteloginsettings")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_node_node_remote_login_settings_match(f) }, { res, mode => get_node_node_remote_login_settings_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1847,6 +1877,7 @@ pub fn get_pool_pool(req: GetPoolPoolRequest) -> GetPoolPoolResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetPoolPool", method: "BatchData/GetPoolPool", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], ["accountKey", "password", "sasKey", "sshPrivateKey"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_pool_pool_match(f) }, { res, mode => get_pool_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1922,6 +1953,7 @@ pub fn get_task_task(req: GetTaskTaskRequest) -> GetTaskTaskResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetTaskTask", method: "BatchData/GetTaskTask", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("timeOut", distilled.told(req.time_out)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], ["password"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_task_task_match(f) }, { res, mode => get_task_task_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2010,7 @@ pub fn get_task_task_file(req: GetTaskTaskFileRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetTaskTaskFile", method: "BatchData/GetTaskTaskFile", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}/files/{filePath}")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone())), ("azure.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("filePath", distilled.to_value(req.file_path)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("ocp-range", distilled.told(req.ocp_range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_task_task_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2031,6 +2064,7 @@ pub fn get_task_task_file_properties(req: GetTaskTaskFilePropertiesRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "BatchData.GetTaskTaskFileProperties", method: "BatchData/GetTaskTaskFileProperties", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}/files/{filePath}")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone())), ("azure.file_path", .Str(req.file_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("filePath", distilled.to_value(req.file_path)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_task_task_file_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2084,6 +2118,7 @@ pub fn job_schedules_job_schedule_exists(req: JobSchedulesJobScheduleExistsReque
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "BatchData.JobSchedulesJobScheduleExists", method: "BatchData/JobSchedulesJobScheduleExists", system: "azure-api", attributes: [("url.template", .Str("/jobschedules/{jobScheduleId}")), ("azure.job_schedule_id", .Str(req.job_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobScheduleId", distilled.to_value(req.job_schedule_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => job_schedules_job_schedule_exists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2149,6 +2184,7 @@ pub fn jobs_list_job_preparation_and_release_task_status(req: JobsListJobPrepara
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.JobsListJobPreparationAndReleaseTaskStatus", method: "BatchData/JobsListJobPreparationAndReleaseTaskStatus", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/jobpreparationandreleasetaskstatus")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => jobs_list_job_preparation_and_release_task_status_match(f) }, { res, mode => jobs_list_job_preparation_and_release_task_status_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2236,6 +2272,7 @@ pub fn list_application_applications(req: ListApplicationApplicationsRequest) ->
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListApplicationApplications", method: "BatchData/ListApplicationApplications", system: "azure-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_application_applications_match(f) }, { res, mode => list_application_applications_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2332,6 +2369,7 @@ pub fn list_job_jobs(req: ListJobJobsRequest) -> BatchJobListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListJobJobs", method: "BatchData/ListJobJobs", system: "azure-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "password", "sasKey", "sshPrivateKey"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_job_jobs_match(f) }, { res, mode => list_job_jobs_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2432,6 +2470,7 @@ pub fn list_job_jobs_from_schedule(req: ListJobJobsFromScheduleRequest) -> Batch
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListJobJobsFromSchedule", method: "BatchData/ListJobJobsFromSchedule", system: "azure-api", attributes: [("url.template", .Str("/jobschedules/{jobScheduleId}/jobs")), ("azure.job_schedule_id", .Str(req.job_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobScheduleId", distilled.to_value(req.job_schedule_id)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "password", "sasKey", "sshPrivateKey"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_job_jobs_from_schedule_match(f) }, { res, mode => list_job_jobs_from_schedule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2530,6 +2569,7 @@ pub fn list_job_schedule_job_schedules(req: ListJobScheduleJobSchedulesRequest) 
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListJobScheduleJobSchedules", method: "BatchData/ListJobScheduleJobSchedules", system: "azure-api", attributes: [("url.template", .Str("/jobschedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "password", "sasKey", "sshPrivateKey"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_job_schedule_job_schedules_match(f) }, { res, mode => list_job_schedule_job_schedules_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2623,6 +2663,7 @@ pub fn list_node_node_extensions(req: ListNodeNodeExtensionsRequest) -> BatchNod
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListNodeNodeExtensions", method: "BatchData/ListNodeNodeExtensions", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/extensions")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$select", distilled.told(req.select)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_node_node_extensions_match(f) }, { res, mode => list_node_node_extensions_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2717,6 +2758,7 @@ pub fn list_node_node_files(req: ListNodeNodeFilesRequest) -> BatchNodeFileListR
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListNodeNodeFiles", method: "BatchData/ListNodeNodeFiles", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/files")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("recursive", distilled.told(req.recursive)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_node_node_files_match(f) }, { res, mode => list_node_node_files_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2811,6 +2853,7 @@ pub fn list_node_nodes(req: ListNodeNodesRequest) -> BatchNodeListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListNodeNodes", method: "BatchData/ListNodeNodes", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], ["password"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_node_nodes_match(f) }, { res, mode => list_node_nodes_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2899,6 +2942,7 @@ pub fn list_pool_pool_node_counts(req: ListPoolPoolNodeCountsRequest) -> BatchPo
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListPoolPoolNodeCounts", method: "BatchData/ListPoolPoolNodeCounts", system: "azure-api", attributes: [("url.template", .Str("/nodecounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_pool_pool_node_counts_match(f) }, { res, mode => list_pool_pool_node_counts_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2996,6 +3040,7 @@ pub fn list_pool_pools(req: ListPoolPoolsRequest) -> BatchPoolListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListPoolPools", method: "BatchData/ListPoolPools", system: "azure-api", attributes: [("url.template", .Str("/pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "password", "sasKey", "sshPrivateKey"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_pool_pools_match(f) }, { res, mode => list_pool_pools_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3083,6 +3128,7 @@ pub fn list_pool_supported_images(req: ListPoolSupportedImagesRequest) -> BatchA
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListPoolSupportedImages", method: "BatchData/ListPoolSupportedImages", system: "azure-api", attributes: [("url.template", .Str("/supportedimages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_pool_supported_images_match(f) }, { res, mode => list_pool_supported_images_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3175,6 +3221,7 @@ pub fn list_task_sub_tasks(req: ListTaskSubTasksRequest) -> BatchTaskListSubtask
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListTaskSubTasks", method: "BatchData/ListTaskSubTasks", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}/subtasksinfo")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("timeOut", distilled.told(req.time_out)), ("$$select", distilled.told(req.select)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_task_sub_tasks_match(f) }, { res, mode => list_task_sub_tasks_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3273,6 +3320,7 @@ pub fn list_task_task_files(req: ListTaskTaskFilesRequest) -> BatchNodeFileListR
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListTaskTaskFiles", method: "BatchData/ListTaskTaskFiles", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}/files")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("recursive", distilled.told(req.recursive)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_task_task_files_match(f) }, { res, mode => list_task_task_files_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3376,6 +3424,7 @@ pub fn list_task_tasks(req: ListTaskTasksRequest) -> BatchTaskListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "BatchData.ListTaskTasks", method: "BatchData/ListTaskTasks", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("maxresults", distilled.told(req.maxresults)), ("$$filter", distilled.told(req.filter)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("nextLink", distilled.told(req.next_link))], [], ["password"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => list_task_tasks_match(f) }, { res, mode => list_task_tasks_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3467,6 +3516,7 @@ pub fn nodes_deallocate_node(req: NodesDeallocateNodeRequest) -> NodesDeallocate
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.NodesDeallocateNode", method: "BatchData/NodesDeallocateNode", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/deallocate")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => nodes_deallocate_node_match(f) }, { res, mode => nodes_deallocate_node_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3524,6 +3574,7 @@ pub fn nodes_reimage_node(req: NodesReimageNodeRequest) -> NodesReimageNodeRespo
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.NodesReimageNode", method: "BatchData/NodesReimageNode", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/reimage")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => nodes_reimage_node_match(f) }, { res, mode => nodes_reimage_node_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3575,6 +3626,7 @@ pub fn pools_pool_exists(req: PoolsPoolExistsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "BatchData.PoolsPoolExists", method: "BatchData/PoolsPoolExists", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pools_pool_exists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3641,6 +3693,7 @@ pub fn pools_stop_pool_resize(req: PoolsStopPoolResizeRequest) -> PoolsStopPoolR
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.PoolsStopPoolResize", method: "BatchData/PoolsStopPoolResize", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/stopresize")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => pools_stop_pool_resize_match(f) }, { res, mode => pools_stop_pool_resize_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3698,6 +3751,7 @@ pub fn reboot_node_node(req: RebootNodeNodeRequest) -> RebootNodeNodeResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.RebootNodeNode", method: "BatchData/RebootNodeNode", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/reboot")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => reboot_node_node_match(f) }, { res, mode => reboot_node_node_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3768,6 +3822,7 @@ pub fn remove_pool_nodes(req: RemovePoolNodesRequest) -> RemovePoolNodesResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.RemovePoolNodes", method: "BatchData/RemovePoolNodes", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/removenodes")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => remove_pool_nodes_match(f) }, { res, mode => remove_pool_nodes_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3842,6 +3897,7 @@ pub fn replace_job_job(req: ReplaceJobJobRequest) -> ReplaceJobJobResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.ReplaceJobJob", method: "BatchData/ReplaceJobJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["accountKey", "password", "sasKey", "sshPrivateKey"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => replace_job_job_match(f) }, { res, mode => replace_job_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3914,6 +3970,7 @@ pub fn replace_job_schedule_job_schedule(req: ReplaceJobScheduleJobScheduleReque
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.ReplaceJobScheduleJobSchedule", method: "BatchData/ReplaceJobScheduleJobSchedule", system: "azure-api", attributes: [("url.template", .Str("/jobschedules/{jobScheduleId}")), ("azure.job_schedule_id", .Str(req.job_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobScheduleId", distilled.to_value(req.job_schedule_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["accountKey", "password", "sasKey", "sshPrivateKey"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => replace_job_schedule_job_schedule_match(f) }, { res, mode => replace_job_schedule_job_schedule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3977,6 +4034,7 @@ pub fn replace_node_node_user(req: ReplaceNodeNodeUserRequest) -> ReplaceNodeNod
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.ReplaceNodeNodeUser", method: "BatchData/ReplaceNodeNodeUser", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/users/{userName}")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone())), ("azure.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("userName", distilled.to_value(req.user_name)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], ["password"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => replace_node_node_user_match(f) }, { res, mode => replace_node_node_user_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4035,6 +4093,7 @@ pub fn replace_pool_pool_properties(req: ReplacePoolPoolPropertiesRequest) -> Re
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.ReplacePoolPoolProperties", method: "BatchData/ReplacePoolPoolProperties", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/updateproperties")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], ["password"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => replace_pool_pool_properties_match(f) }, { res, mode => replace_pool_pool_properties_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4104,6 +4163,7 @@ pub fn replace_task_task(req: ReplaceTaskTaskRequest) -> ReplaceTaskTaskResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.ReplaceTaskTask", method: "BatchData/ReplaceTaskTask", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => replace_task_task_match(f) }, { res, mode => replace_task_task_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4181,6 +4241,7 @@ pub fn resize_pool_pool(req: ResizePoolPoolRequest) -> ResizePoolPoolResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.ResizePoolPool", method: "BatchData/ResizePoolPool", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/resize")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => resize_pool_pool_match(f) }, { res, mode => resize_pool_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4239,6 +4300,7 @@ pub fn scale_pools_evaluate_pool_auto(req: ScalePoolsEvaluatePoolAutoRequest) ->
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.ScalePoolsEvaluatePoolAuto", method: "BatchData/ScalePoolsEvaluatePoolAuto", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/evaluateautoscale")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => scale_pools_evaluate_pool_auto_match(f) }, { res, mode => scale_pools_evaluate_pool_auto_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4289,6 +4351,7 @@ pub fn start_node_node(req: StartNodeNodeRequest) -> StartNodeNodeResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.StartNodeNode", method: "BatchData/StartNodeNode", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/start")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => start_node_node_match(f) }, { res, mode => start_node_node_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4358,6 +4421,7 @@ pub fn tasks_reactivate_task(req: TasksReactivateTaskRequest) -> TasksReactivate
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.TasksReactivateTask", method: "BatchData/TasksReactivateTask", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}/reactivate")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => tasks_reactivate_task_match(f) }, { res, mode => tasks_reactivate_task_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4434,6 +4498,7 @@ pub fn terminate_job_job(req: TerminateJobJobRequest) -> TerminateJobJobResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.TerminateJobJob", method: "BatchData/TerminateJobJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/terminate")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("force", distilled.told(req.force)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => terminate_job_job_match(f) }, { res, mode => terminate_job_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4498,6 +4563,7 @@ pub fn terminate_job_schedule_job_schedule(req: TerminateJobScheduleJobScheduleR
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.TerminateJobScheduleJobSchedule", method: "BatchData/TerminateJobScheduleJobSchedule", system: "azure-api", attributes: [("url.template", .Str("/jobschedules/{jobScheduleId}/terminate")), ("azure.job_schedule_id", .Str(req.job_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobScheduleId", distilled.to_value(req.job_schedule_id)), ("timeOut", distilled.told(req.time_out)), ("force", distilled.told(req.force)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => terminate_job_schedule_job_schedule_match(f) }, { res, mode => terminate_job_schedule_job_schedule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4564,6 +4630,7 @@ pub fn terminate_task_task(req: TerminateTaskTaskRequest) -> TerminateTaskTaskRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.TerminateTaskTask", method: "BatchData/TerminateTaskTask", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}/tasks/{taskId}/terminate")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("taskId", distilled.to_value(req.task_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => terminate_task_task_match(f) }, { res, mode => terminate_task_task_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4640,6 +4707,7 @@ pub fn update_job_job(req: UpdateJobJobRequest) -> UpdateJobJobResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.UpdateJobJob", method: "BatchData/UpdateJobJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["accountKey", "password", "sasKey", "sshPrivateKey"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_job_job_match(f) }, { res, mode => update_job_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4712,6 +4780,7 @@ pub fn update_job_schedule_job_schedule(req: UpdateJobScheduleJobScheduleRequest
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.UpdateJobScheduleJobSchedule", method: "BatchData/UpdateJobScheduleJobSchedule", system: "azure-api", attributes: [("url.template", .Str("/jobschedules/{jobScheduleId}")), ("azure.job_schedule_id", .Str(req.job_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobScheduleId", distilled.to_value(req.job_schedule_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["accountKey", "password", "sasKey", "sshPrivateKey"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_job_schedule_job_schedule_match(f) }, { res, mode => update_job_schedule_job_schedule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4793,6 +4862,7 @@ pub fn update_pool_pool(req: UpdatePoolPoolRequest) -> UpdatePoolPoolResponse
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.UpdatePoolPool", method: "BatchData/UpdatePoolPool", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}")), ("azure.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date)), ("If-Modified-Since", distilled.told(req.if_modified_since)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], ["accountKey", "password", "sasKey", "sshPrivateKey"], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_pool_pool_match(f) }, { res, mode => update_pool_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4856,6 +4926,7 @@ pub fn upload_node_node_logs(req: UploadNodeNodeLogsRequest) -> UploadBatchServi
     headers.push(("Content-Type", "application/json; odata=minimalmetadata"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "BatchData.UploadNodeNodeLogs", method: "BatchData/UploadNodeNodeLogs", system: "azure-api", attributes: [("url.template", .Str("/pools/{poolId}/nodes/{nodeId}/uploadbatchservicelogs")), ("azure.pool_id", .Str(req.pool_id.clone())), ("azure.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("poolId", distilled.to_value(req.pool_id)), ("nodeId", distilled.to_value(req.node_id)), ("timeOut", distilled.told(req.time_out)), ("client-request-id", distilled.told(req.client_request_id)), ("return-client-request-id", distilled.told(req.return_client_request_id)), ("ocp-date", distilled.told(req.ocp_date))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => upload_node_node_logs_match(f) }, { res, mode => upload_node_node_logs_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

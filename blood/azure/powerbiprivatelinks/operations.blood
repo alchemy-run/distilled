@@ -29,6 +29,7 @@ pub fn create_power_bi_resource(req: CreatePowerBIResourceRequest) -> TenantReso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.CreatePowerBIResource", method: "Powerbiprivatelinks/CreatePowerBIResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TenantResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_private_endpoint_connection(req: CreatePrivateEndpointConnectionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.CreatePrivateEndpointConnection", method: "Powerbiprivatelinks/CreatePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}/privateEndpointConnections/{privateEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone())), ("azure.private_endpoint_name", .Str(req.private_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name)), ("privateEndpointName", distilled.to_value(req.private_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn delete_power_bi_resource(req: DeletePowerBIResourceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.DeletePowerBIResource", method: "Powerbiprivatelinks/DeletePowerBIResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2020-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.DeletePrivateEndpointConnection", method: "Powerbiprivatelinks/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}/privateEndpointConnections/{privateEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone())), ("azure.private_endpoint_name", .Str(req.private_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name)), ("privateEndpointName", distilled.to_value(req.private_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2020-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.GetPrivateEndpointConnection", method: "Powerbiprivatelinks/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}/privateEndpointConnections/{privateEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone())), ("azure.private_endpoint_name", .Str(req.private_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name)), ("privateEndpointName", distilled.to_value(req.private_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -152,6 +157,7 @@ pub fn get_private_link_resource(req: GetPrivateLinkResourceRequest) -> PrivateL
     distilled.push_query(mut target, "api-version", "2020-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.GetPrivateLinkResource", method: "Powerbiprivatelinks/GetPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}/privateLinkResources/{privateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone())), ("azure.private_link_resource_name", .Str(req.private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name)), ("privateLinkResourceName", distilled.to_value(req.private_link_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -170,6 +176,7 @@ pub fn get_private_link_service_resource_operation_result(req: GetPrivateLinkSer
     distilled.push_query(mut target, "api-version", "2020-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.GetPrivateLinkServiceResourceOperationResult", method: "Powerbiprivatelinks/GetPrivateLinkServiceResourceOperationResult", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PowerBI/operationResults/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AsyncOperationDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-06-01")? }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.ListOperations", method: "Powerbiprivatelinks/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PowerBI/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -240,6 +248,7 @@ pub fn list_power_bi_resource_by_resource_name(req: ListPowerBIResourceByResourc
     distilled.push_query(mut target, "api-version", "2020-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.ListPowerBIResourceByResourceName", method: "Powerbiprivatelinks/ListPowerBIResourceByResourceName", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<TenantResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -263,6 +272,7 @@ pub fn list_private_endpoint_connection_by_resource(req: ListPrivateEndpointConn
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-06-01")? }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.ListPrivateEndpointConnectionByResource", method: "Powerbiprivatelinks/ListPrivateEndpointConnectionByResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -320,6 +330,7 @@ pub fn list_private_link_resource_by_resource(req: ListPrivateLinkResourceByReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-06-01")? }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.ListPrivateLinkResourceByResource", method: "Powerbiprivatelinks/ListPrivateLinkResourceByResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourcesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -373,6 +384,7 @@ pub fn list_private_link_service_by_resource_group(req: ListPrivateLinkServiceBy
     distilled.push_query(mut target, "api-version", "2020-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.ListPrivateLinkServiceByResourceGroup", method: "Powerbiprivatelinks/ListPrivateLinkServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<TenantResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -390,6 +402,7 @@ pub fn list_private_link_services_for_power_bi_by_subscription_id(req: ListPriva
     distilled.push_query(mut target, "api-version", "2020-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.ListPrivateLinkServicesForPowerBIBySubscriptionId", method: "Powerbiprivatelinks/ListPrivateLinkServicesForPowerBIBySubscriptionId", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<TenantResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -418,6 +431,7 @@ pub fn update_power_bi_resource(req: UpdatePowerBIResourceRequest) -> TenantReso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Powerbiprivatelinks.UpdatePowerBIResource", method: "Powerbiprivatelinks/UpdatePowerBIResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBI/privateLinkServicesForPowerBI/{azureResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBI")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.azure_resource_name", .Str(req.azure_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("azureResourceName", distilled.to_value(req.azure_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TenantResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -53,6 +53,7 @@ pub fn create_slack_channel_configuration(req: CreateSlackChannelConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.CreateSlackChannelConfiguration", method: "SupportApp/CreateSlackChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/control/create-slack-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_slack_channel_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn delete_account_alias(req: DeleteAccountAliasRequest) -> ()
     let target: str = "/control/delete-account-alias"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.DeleteAccountAlias", method: "SupportApp/DeleteAccountAlias", system: "aws-api", attributes: [("url.template", .Str("/control/delete-account-alias"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn delete_slack_channel_configuration(req: DeleteSlackChannelConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.DeleteSlackChannelConfiguration", method: "SupportApp/DeleteSlackChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/control/delete-slack-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slack_channel_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn delete_slack_workspace_configuration(req: DeleteSlackWorkspaceConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.DeleteSlackWorkspaceConfiguration", method: "SupportApp/DeleteSlackWorkspaceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/control/delete-slack-workspace-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slack_workspace_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn get_account_alias(req: GetAccountAliasRequest) -> GetAccountAliasResult
     let target: str = "/control/get-account-alias"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.GetAccountAlias", method: "SupportApp/GetAccountAlias", system: "aws-api", attributes: [("url.template", .Str("/control/get-account-alias"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_alias_match(f) }, { res, mode => distilled.json_body<GetAccountAliasResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +239,7 @@ pub fn list_slack_channel_configurations(req: ListSlackChannelConfigurationsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.ListSlackChannelConfigurations", method: "SupportApp/ListSlackChannelConfigurations", system: "aws-api", attributes: [("url.template", .Str("/control/list-slack-channel-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_slack_channel_configurations_match(f) }, { res, mode => distilled.json_body<ListSlackChannelConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn list_slack_workspace_configurations(req: ListSlackWorkspaceConfigurations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.ListSlackWorkspaceConfigurations", method: "SupportApp/ListSlackWorkspaceConfigurations", system: "aws-api", attributes: [("url.template", .Str("/control/list-slack-workspace-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_slack_workspace_configurations_match(f) }, { res, mode => distilled.json_body<ListSlackWorkspaceConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +343,7 @@ pub fn put_account_alias(req: PutAccountAliasRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.PutAccountAlias", method: "SupportApp/PutAccountAlias", system: "aws-api", attributes: [("url.template", .Str("/control/put-account-alias"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +405,7 @@ pub fn register_slack_workspace_for_organization(req: RegisterSlackWorkspaceForO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.RegisterSlackWorkspaceForOrganization", method: "SupportApp/RegisterSlackWorkspaceForOrganization", system: "aws-api", attributes: [("url.template", .Str("/control/register-slack-workspace-for-organization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_slack_workspace_for_organization_match(f) }, { res, mode => distilled.json_body<RegisterSlackWorkspaceForOrganizationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +455,7 @@ pub fn update_slack_channel_configuration(req: UpdateSlackChannelConfigurationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SupportApp.UpdateSlackChannelConfiguration", method: "SupportApp/UpdateSlackChannelConfiguration", system: "aws-api", attributes: [("url.template", .Str("/control/update-slack-channel-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_slack_channel_configuration_match(f) }, { res, mode => distilled.json_body<UpdateSlackChannelConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

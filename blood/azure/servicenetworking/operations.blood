@@ -38,6 +38,7 @@ pub fn associations_interface_create_or_update(req: AssociationsInterfaceCreateO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.AssociationsInterfaceCreateOrUpdate", method: "Servicenetworking/AssociationsInterfaceCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/associations/{associationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.association_name", .Str(req.association_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("associationName", distilled.to_value(req.association_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => associations_interface_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn delete_associations_interface(req: DeleteAssociationsInterfaceRequest) ->
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicenetworking.DeleteAssociationsInterface", method: "Servicenetworking/DeleteAssociationsInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/associations/{associationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.association_name", .Str(req.association_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("associationName", distilled.to_value(req.association_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_associations_interface_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn delete_frontends_interface(req: DeleteFrontendsInterfaceRequest) -> Delet
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicenetworking.DeleteFrontendsInterface", method: "Servicenetworking/DeleteFrontendsInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/frontends/{frontendName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.frontend_name", .Str(req.frontend_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("frontendName", distilled.to_value(req.frontend_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_frontends_interface_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -125,6 +128,7 @@ pub fn delete_private_endpoint_connections_interface(req: DeletePrivateEndpointC
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicenetworking.DeletePrivateEndpointConnectionsInterface", method: "Servicenetworking/DeletePrivateEndpointConnectionsInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connections_interface_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -154,6 +158,7 @@ pub fn delete_security_policies_interface(req: DeleteSecurityPoliciesInterfaceRe
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicenetworking.DeleteSecurityPoliciesInterface", method: "Servicenetworking/DeleteSecurityPoliciesInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/securityPolicies/{securityPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.security_policy_name", .Str(req.security_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("securityPolicyName", distilled.to_value(req.security_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_security_policies_interface_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -181,6 +186,7 @@ pub fn delete_traffic_controller_interface(req: DeleteTrafficControllerInterface
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicenetworking.DeleteTrafficControllerInterface", method: "Servicenetworking/DeleteTrafficControllerInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_traffic_controller_interface_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -218,6 +224,7 @@ pub fn frontends_interface_create_or_update(req: FrontendsInterfaceCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.FrontendsInterfaceCreateOrUpdate", method: "Servicenetworking/FrontendsInterfaceCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/frontends/{frontendName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.frontend_name", .Str(req.frontend_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("frontendName", distilled.to_value(req.frontend_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => frontends_interface_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -240,6 +247,7 @@ pub fn get_associations_interface(req: GetAssociationsInterfaceRequest) -> GetAs
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetAssociationsInterface", method: "Servicenetworking/GetAssociationsInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/associations/{associationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.association_name", .Str(req.association_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("associationName", distilled.to_value(req.association_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAssociationsInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -262,6 +270,7 @@ pub fn get_frontends_interface(req: GetFrontendsInterfaceRequest) -> GetFrontend
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetFrontendsInterface", method: "Servicenetworking/GetFrontendsInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/frontends/{frontendName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.frontend_name", .Str(req.frontend_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("frontendName", distilled.to_value(req.frontend_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFrontendsInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -284,6 +293,7 @@ pub fn get_private_endpoint_connections_interface(req: GetPrivateEndpointConnect
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetPrivateEndpointConnectionsInterface", method: "Servicenetworking/GetPrivateEndpointConnectionsInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionsInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -306,6 +316,7 @@ pub fn get_private_link_resources_interface(req: GetPrivateLinkResourcesInterfac
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetPrivateLinkResourcesInterface", method: "Servicenetworking/GetPrivateLinkResourcesInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/privateLinkResources/{privateLinkResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.private_link_resource_name", .Str(req.private_link_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("privateLinkResourceName", distilled.to_value(req.private_link_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateLinkResourcesInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -328,6 +339,7 @@ pub fn get_security_policies_interface(req: GetSecurityPoliciesInterfaceRequest)
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetSecurityPoliciesInterface", method: "Servicenetworking/GetSecurityPoliciesInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/securityPolicies/{securityPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.security_policy_name", .Str(req.security_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("securityPolicyName", distilled.to_value(req.security_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSecurityPoliciesInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -348,6 +360,7 @@ pub fn get_traffic_controller_interface(req: GetTrafficControllerInterfaceReques
     distilled.push_query(mut target, "api-version", "2026-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicenetworking.GetTrafficControllerInterface", method: "Servicenetworking/GetTrafficControllerInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTrafficControllerInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -370,6 +383,7 @@ pub fn list_associations_interface_by_traffic_controller(req: ListAssociationsIn
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Servicenetworking.ListAssociationsInterfaceByTrafficController", method: "Servicenetworking/ListAssociationsInterfaceByTrafficController", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/associations")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AssociationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -426,6 +440,7 @@ pub fn list_frontends_interface_by_traffic_controller(req: ListFrontendsInterfac
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Servicenetworking.ListFrontendsInterfaceByTrafficController", method: "Servicenetworking/ListFrontendsInterfaceByTrafficController", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/frontends")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FrontendListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -476,6 +491,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Servicenetworking.ListOperations", method: "Servicenetworking/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ServiceNetworking/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -532,6 +548,7 @@ pub fn list_private_endpoint_connections_interface_by_traffic_controller(req: Li
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Servicenetworking.ListPrivateEndpointConnectionsInterfaceByTrafficController", method: "Servicenetworking/ListPrivateEndpointConnectionsInterfaceByTrafficController", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -588,6 +605,7 @@ pub fn list_private_link_resources_interface_by_traffic_controller(req: ListPriv
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Servicenetworking.ListPrivateLinkResourcesInterfaceByTrafficController", method: "Servicenetworking/ListPrivateLinkResourcesInterfaceByTrafficController", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -644,6 +662,7 @@ pub fn list_security_policies_interface_by_traffic_controller(req: ListSecurityP
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Servicenetworking.ListSecurityPoliciesInterfaceByTrafficController", method: "Servicenetworking/ListSecurityPoliciesInterfaceByTrafficController", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/securityPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SecurityPolicyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -698,6 +717,7 @@ pub fn list_traffic_controller_interface_by_resource_group(req: ListTrafficContr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Servicenetworking.ListTrafficControllerInterfaceByResourceGroup", method: "Servicenetworking/ListTrafficControllerInterfaceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrafficControllerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -750,6 +770,7 @@ pub fn list_traffic_controller_interface_by_subscription(req: ListTrafficControl
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-01")? }
     let op = described(distilled.Operation { name: "Servicenetworking.ListTrafficControllerInterfaceBySubscription", method: "Servicenetworking/ListTrafficControllerInterfaceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ServiceNetworking/trafficControllers")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TrafficControllerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -821,6 +842,7 @@ pub fn security_policies_interface_create_or_update(req: SecurityPoliciesInterfa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.SecurityPoliciesInterfaceCreateOrUpdate", method: "Servicenetworking/SecurityPoliciesInterfaceCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/securityPolicies/{securityPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.security_policy_name", .Str(req.security_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("securityPolicyName", distilled.to_value(req.security_policy_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => security_policies_interface_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -856,6 +878,7 @@ pub fn traffic_controller_interface_create_or_update(req: TrafficControllerInter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.TrafficControllerInterfaceCreateOrUpdate", method: "Servicenetworking/TrafficControllerInterfaceCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => traffic_controller_interface_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -885,6 +908,7 @@ pub fn update_associations_interface(req: UpdateAssociationsInterfaceRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.UpdateAssociationsInterface", method: "Servicenetworking/UpdateAssociationsInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/associations/{associationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.association_name", .Str(req.association_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("associationName", distilled.to_value(req.association_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAssociationsInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -914,6 +938,7 @@ pub fn update_frontends_interface(req: UpdateFrontendsInterfaceRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.UpdateFrontendsInterface", method: "Servicenetworking/UpdateFrontendsInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/frontends/{frontendName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.frontend_name", .Str(req.frontend_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("frontendName", distilled.to_value(req.frontend_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateFrontendsInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -950,6 +975,7 @@ pub fn update_private_endpoint_connections_interface(req: UpdatePrivateEndpointC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.UpdatePrivateEndpointConnectionsInterface", method: "Servicenetworking/UpdatePrivateEndpointConnectionsInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_private_endpoint_connections_interface_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -979,6 +1005,7 @@ pub fn update_security_policies_interface(req: UpdateSecurityPoliciesInterfaceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.UpdateSecurityPoliciesInterface", method: "Servicenetworking/UpdateSecurityPoliciesInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}/securityPolicies/{securityPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone())), ("azure.security_policy_name", .Str(req.security_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name)), ("securityPolicyName", distilled.to_value(req.security_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSecurityPoliciesInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1006,6 +1033,7 @@ pub fn update_traffic_controller_interface(req: UpdateTrafficControllerInterface
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicenetworking.UpdateTrafficControllerInterface", method: "Servicenetworking/UpdateTrafficControllerInterface", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceNetworking/trafficControllers/{trafficControllerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceNetworking")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.traffic_controller_name", .Str(req.traffic_controller_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("trafficControllerName", distilled.to_value(req.traffic_controller_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateTrafficControllerInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

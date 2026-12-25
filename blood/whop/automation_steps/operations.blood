@@ -40,6 +40,7 @@ pub fn create_automation_step(req: CreateAutomationStepRequest) -> AutomationSte
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateAutomationStep", method: "AutomationSteps/CreateAutomationStep", system: "whop-api", attributes: [("url.template", .Str("/automation_steps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_automation_step_match(f) }, { res, mode => distilled.json_body<AutomationStep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn delete_automation_step(req: DeleteAutomationStepRequest) -> AutomationSte
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteAutomationStep", method: "AutomationSteps/DeleteAutomationStep", system: "whop-api", attributes: [("url.template", .Str("/automation_steps/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<AutomationStep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn get_automation_step(req: GetAutomationStepRequest) -> AutomationStep
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetAutomationStep", method: "AutomationSteps/GetAutomationStep", system: "whop-api", attributes: [("url.template", .Str("/automation_steps/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automation_step_match(f) }, { res, mode => distilled.json_body<AutomationStep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +139,7 @@ pub fn list_automation_steps(req: ListAutomationStepsRequest) -> ListAutomationS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListAutomationSteps", method: "AutomationSteps/ListAutomationSteps", system: "whop-api", attributes: [("url.template", .Str("/automation_steps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("automation_id", distilled.told(req.automation_id)), ("version", distilled.told(req.version)), ("account_id", distilled.told(req.account_id)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automation_steps_match(f) }, { res, mode => distilled.json_body<ListAutomationStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +216,7 @@ pub fn preview_automation_step(req: PreviewAutomationStepRequest) -> AutomationS
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.PreviewAutomationStep", method: "AutomationSteps/PreviewAutomationStep", system: "whop-api", attributes: [("url.template", .Str("/automation_steps/{id}/preview")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_automation_step_match(f) }, { res, mode => distilled.json_body<AutomationStepPreview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +254,7 @@ pub fn update_automation_step(req: UpdateAutomationStepRequest) -> AutomationSte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateAutomationStep", method: "AutomationSteps/UpdateAutomationStep", system: "whop-api", attributes: [("url.template", .Str("/automation_steps/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_automation_step_match(f) }, { res, mode => distilled.json_body<AutomationStep>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

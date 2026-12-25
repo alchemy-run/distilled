@@ -21,6 +21,7 @@ pub fn check_custom_domain_availability<T: distilled.graphql.Selection + std.Jso
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query CheckCustomDomainAvailability($$input: CheckCustomDomainAvailabilityInput!)", "checkCustomDomainAvailability(input: $$input)", "CheckCustomDomainAvailability", target, data)
     let op = described(distilled.Operation { name: "Hashnode.checkCustomDomainAvailability", method: "Hashnode/checkCustomDomainAvailability", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("checkCustomDomainAvailability"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn check_subdomain_availability<T: distilled.graphql.Selection + std.Json>(r
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("query CheckSubdomainAvailability($$subdomain: String!)", "checkSubdomainAvailability(subdomain: $$subdomain)", "CheckSubdomainAvailability", target, data)
     let op = described(distilled.Operation { name: "Hashnode.checkSubdomainAvailability", method: "Hashnode/checkSubdomainAvailability", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("checkSubdomainAvailability"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn confirm_image_upload<T: distilled.graphql.Selection + std.Json>(req: Conf
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation ConfirmImageUpload($$input: ConfirmImageUploadInput!)", "confirmImageUpload(input: $$input)", "ConfirmImageUpload", target, data)
     let op = described(distilled.Operation { name: "Hashnode.confirmImageUpload", method: "Hashnode/confirmImageUpload", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("confirmImageUpload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -85,6 +88,7 @@ pub fn create_draft<T: distilled.graphql.Selection + std.Json>(req: CreateDraftA
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation CreateDraft($$input: CreateDraftInput!)", "createDraft(input: $$input)", "CreateDraft", target, data)
     let op = described(distilled.Operation { name: "Hashnode.createDraft", method: "Hashnode/createDraft", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createDraft"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -107,6 +111,7 @@ pub fn create_image_upload_url<T: distilled.graphql.Selection + std.Json>(req: C
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation CreateImageUploadURL($$input: CreateImageUploadInput!)", "createImageUploadURL(input: $$input)", "CreateImageUploadURL", target, data)
     let op = described(distilled.Operation { name: "Hashnode.createImageUploadURL", method: "Hashnode/createImageUploadURL", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("createImageUploadURL"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -130,6 +135,7 @@ pub fn delete_draft<T: distilled.graphql.Selection + std.Json>(req: DeleteDraftA
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation DeleteDraft($$input: DeleteDraftInput!)", "deleteDraft(input: $$input)", "DeleteDraft", target, data)
     let op = described(distilled.Operation { name: "Hashnode.deleteDraft", method: "Hashnode/deleteDraft", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("deleteDraft"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -156,6 +162,7 @@ pub fn documentation_project<T: distilled.graphql.Selection + std.Json>(req: Doc
         distilled.set_fact(mut facts, "hashnode.documentation_project_id", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Hashnode.documentationProject", method: "Hashnode/documentationProject", system: "hashnode-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -177,6 +184,7 @@ pub fn draft<T: distilled.graphql.Selection + std.Json>(req: DraftArgs) -> Optio
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query Draft($$id: ObjectId!)", "draft(id: $$id)", "Draft", target, data)
     let op = described(distilled.Operation { name: "Hashnode.draft", method: "Hashnode/draft", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("draft"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -199,6 +207,7 @@ pub fn feed<T: distilled.graphql.Selection + std.Json>(req: FeedArgs) -> distill
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Edges<T>>("query Feed($$first: Int!, $$after: String, $$filter: FeedFilter)", "feed(first: $$first, after: $$after, filter: $$filter)", "Feed", target, data)
     let op = described(distilled.Operation { name: "Hashnode.feed", method: "Hashnode/feed", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("feed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Edges<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -230,6 +239,7 @@ pub fn me<T: distilled.graphql.Selection + std.Json>(req: MeArgs) -> Option<T>
     let target: str = "/"
     let call = distilled.graphql.request<Option<T>>("query Me", "me", "Me", target, "{}")
     let op = described(distilled.Operation { name: "Hashnode.me", method: "Hashnode/me", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -251,6 +261,7 @@ pub fn post<T: distilled.graphql.Selection + std.Json>(req: PostArgs) -> Option<
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query Post($$id: ID!)", "post(id: $$id)", "Post", target, data)
     let op = described(distilled.Operation { name: "Hashnode.post", method: "Hashnode/post", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("post")), ("hashnode.post_id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -273,6 +284,7 @@ pub fn publication<T: distilled.graphql.Selection + std.Json>(req: PublicationAr
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query Publication($$id: ObjectId, $$host: String)", "publication(id: $$id, host: $$host)", "Publication", target, data)
     let op = described(distilled.Operation { name: "Hashnode.publication", method: "Hashnode/publication", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("publication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -295,6 +307,7 @@ pub fn publish_draft<T: distilled.graphql.Selection + std.Json>(req: PublishDraf
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation PublishDraft($$input: PublishDraftInput!)", "publishDraft(input: $$input)", "PublishDraft", target, data)
     let op = described(distilled.Operation { name: "Hashnode.publishDraft", method: "Hashnode/publishDraft", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("publishDraft"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -317,6 +330,7 @@ pub fn publish_post<T: distilled.graphql.Selection + std.Json>(req: PublishPostA
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation PublishPost($$input: PublishPostInput!)", "publishPost(input: $$input)", "PublishPost", target, data)
     let op = described(distilled.Operation { name: "Hashnode.publishPost", method: "Hashnode/publishPost", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("publishPost"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -340,6 +354,7 @@ pub fn reject_draft_submission<T: distilled.graphql.Selection + std.Json>(req: R
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation RejectDraftSubmission($$input: RejectDraftSubmissionInput!)", "rejectDraftSubmission(input: $$input)", "RejectDraftSubmission", target, data)
     let op = described(distilled.Operation { name: "Hashnode.rejectDraftSubmission", method: "Hashnode/rejectDraftSubmission", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("rejectDraftSubmission"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -363,6 +378,7 @@ pub fn remove_post<T: distilled.graphql.Selection + std.Json>(req: RemovePostArg
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation RemovePost($$input: RemovePostInput!)", "removePost(input: $$input)", "RemovePost", target, data)
     let op = described(distilled.Operation { name: "Hashnode.removePost", method: "Hashnode/removePost", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("removePost"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -385,6 +401,7 @@ pub fn scheduled_post<T: distilled.graphql.Selection + std.Json>(req: ScheduledP
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query ScheduledPost($$id: ObjectId!)", "scheduledPost(id: $$id)", "ScheduledPost", target, data)
     let op = described(distilled.Operation { name: "Hashnode.scheduledPost", method: "Hashnode/scheduledPost", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("scheduledPost"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -409,6 +426,7 @@ pub fn search_posts_of_publication<T: distilled.graphql.Selection + std.Json>(re
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<distilled.graphql.Edges<T>>("query SearchPostsOfPublication($$first: Int!, $$after: String, $$sortBy: PostSortBy, $$filter: SearchPostsOfPublicationFilter!)", "searchPostsOfPublication(first: $$first, after: $$after, sortBy: $$sortBy, filter: $$filter)", "SearchPostsOfPublication", target, data)
     let op = described(distilled.Operation { name: "Hashnode.searchPostsOfPublication", method: "Hashnode/searchPostsOfPublication", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("searchPostsOfPublication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<distilled.graphql.Edges<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -446,6 +464,7 @@ pub fn submit_draft_for_review<T: distilled.graphql.Selection + std.Json>(req: S
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation SubmitDraftForReview($$input: SubmitDraftForReviewInput!)", "submitDraftForReview(input: $$input)", "SubmitDraftForReview", target, data)
     let op = described(distilled.Operation { name: "Hashnode.submitDraftForReview", method: "Hashnode/submitDraftForReview", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("submitDraftForReview"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -467,6 +486,7 @@ pub fn tag<T: distilled.graphql.Selection + std.Json>(req: TagArgs) -> Option<T>
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query Tag($$slug: String!)", "tag(slug: $$slug)", "Tag", target, data)
     let op = described(distilled.Operation { name: "Hashnode.tag", method: "Hashnode/tag", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("tag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -489,6 +509,7 @@ pub fn top_commenters<T: distilled.graphql.Selection + std.Json>(req: TopComment
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Vec<T>>("query TopCommenters($$publicationId: ObjectId!, $$limit: Int)", "topCommenters(publicationId: $$publicationId, limit: $$limit)", "TopCommenters", target, data)
     let op = described(distilled.Operation { name: "Hashnode.topCommenters", method: "Hashnode/topCommenters", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("topCommenters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<Vec<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)
@@ -510,6 +531,7 @@ pub fn update_draft<T: distilled.graphql.Selection + std.Json>(req: UpdateDraftA
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation UpdateDraft($$input: UpdateDraftInput!)", "updateDraft(input: $$input)", "UpdateDraft", target, data)
     let op = described(distilled.Operation { name: "Hashnode.updateDraft", method: "Hashnode/updateDraft", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("updateDraft"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -532,6 +554,7 @@ pub fn update_post<T: distilled.graphql.Selection + std.Json>(req: UpdatePostArg
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<T>("mutation UpdatePost($$input: UpdatePostInput!)", "updatePost(input: $$input)", "UpdatePost", target, data)
     let op = described(distilled.Operation { name: "Hashnode.updatePost", method: "Hashnode/updatePost", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("mutation")), ("graphql.operation.name", .Str("updatePost"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     op.retry.max_attempts = .Some(1)
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<T>(res, mode) })? {
         .Done(value) => value
@@ -553,6 +576,7 @@ pub fn user<T: distilled.graphql.Selection + std.Json>(req: UserArgs) -> Option<
     let data = distilled.finish(move w)
     let call = distilled.graphql.request<Option<T>>("query User($$username: String!)", "user(username: $$username)", "User", target, data)
     let op = described(distilled.Operation { name: "Hashnode.user", method: "Hashnode/user", system: "hashnode-api", attributes: [("graphql.operation.type", .Str("query")), ("graphql.operation.name", .Str("user"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["*"], []) }
     match move distilled.execute(op, to, call, { f => hashnode.api_match(f) }, { res, mode => distilled.json_body<Option<T>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hashnode.api_error(found.id, failure)

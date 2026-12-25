@@ -18,6 +18,7 @@ pub fn approval_policies_destroy(req: ApprovalPoliciesDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ApprovalPoliciesDestroy", method: "PlatformFeatures/ApprovalPoliciesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/approval_policies/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn change_requests_approve_create(req: ChangeRequestsApproveCreateRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ChangeRequestsApproveCreate", method: "PlatformFeatures/ChangeRequestsApproveCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/change_requests/{id}/approve/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChangeRequestDecisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn change_requests_cancel_create(req: ChangeRequestsCancelCreateRequest) -> 
     target.push("/cancel/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.ChangeRequestsCancelCreate", method: "PlatformFeatures/ChangeRequestsCancelCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/change_requests/{id}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChangeRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn change_requests_reject_create(req: ChangeRequestsRejectCreateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ChangeRequestsRejectCreate", method: "PlatformFeatures/ChangeRequestsRejectCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/change_requests/{id}/reject/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChangeRequestDecisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -112,6 +116,7 @@ pub fn create_approval_policy(req: CreateApprovalPolicyRequest) -> ApprovalPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateApprovalPolicy", method: "PlatformFeatures/CreateApprovalPolicy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/approval_policies/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ApprovalPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn get_approval_policy(req: GetApprovalPolicyRequest) -> ApprovalPolicy
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetApprovalPolicy", method: "PlatformFeatures/GetApprovalPolicy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/approval_policies/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ApprovalPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -146,6 +152,7 @@ pub fn get_change_request(req: GetChangeRequestRequest) -> ChangeRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetChangeRequest", method: "PlatformFeatures/GetChangeRequest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/change_requests/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChangeRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -167,6 +174,7 @@ pub fn list_approval_policies(req: ListApprovalPoliciesRequest) -> PaginatedAppr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListApprovalPolicies", method: "PlatformFeatures/ListApprovalPolicies", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/approval_policies/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedApprovalPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -205,6 +213,7 @@ pub fn list_change_requests(req: ListChangeRequestsRequest) -> PaginatedChangeRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListChangeRequests", method: "PlatformFeatures/ListChangeRequests", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/change_requests/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("action_key", distilled.told(req.action_key)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("requester", distilled.told(req.requester)), ("resource_id", distilled.told(req.resource_id)), ("resource_type", distilled.told(req.resource_type)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedChangeRequestList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -235,6 +244,7 @@ pub fn update_approval_policies_partial(req: UpdateApprovalPoliciesPartialReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateApprovalPoliciesPartial", method: "PlatformFeatures/UpdateApprovalPoliciesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/approval_policies/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ApprovalPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -265,6 +275,7 @@ pub fn update_approval_policy(req: UpdateApprovalPolicyRequest) -> ApprovalPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateApprovalPolicy", method: "PlatformFeatures/UpdateApprovalPolicy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/approval_policies/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ApprovalPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

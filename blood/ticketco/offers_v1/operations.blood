@@ -29,6 +29,7 @@ pub fn accept_offer_link(req: AcceptOfferLinkRequest) -> ()
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.AcceptOfferLink", method: "OffersV1/AcceptOfferLink", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/links/{token}/accept")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_offer_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn cancel_offer(req: CancelOfferRequest) -> OffersCampaign
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.CancelOffer", method: "OffersV1/CancelOffer", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/cancel")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_offer_match(f) }, { res, mode => distilled.json_body<OffersCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn create_offer(req: CreateOfferRequest) -> OffersCampaign
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateOffer", method: "OffersV1/CreateOffer", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_offer_match(f) }, { res, mode => distilled.json_body<OffersCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +125,7 @@ pub fn create_reminder(req: CreateReminderRequest) -> OffersReminder
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateReminder", method: "OffersV1/CreateReminder", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_reminder_match(f) }, { res, mode => distilled.json_body<OffersReminder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +151,7 @@ pub fn delete_offer(req: DeleteOfferRequest) -> ()
     distilled.push_label(mut target, "offer_id", req.offer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ticketco.DeleteOffer", method: "OffersV1/DeleteOffer", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_offer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +179,7 @@ pub fn delete_reminder(req: DeleteReminderRequest) -> ()
     distilled.push_label(mut target, "reminder_id", req.reminder_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ticketco.DeleteReminder", method: "OffersV1/DeleteReminder", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders/{reminder_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone())), ("ticketco.reminder_id", .Str(req.reminder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("reminder_id", distilled.to_value(req.reminder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reminder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +209,7 @@ pub fn deploy_offer(req: DeployOfferRequest) -> ()
     target.push("/deploy")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.DeployOffer", method: "OffersV1/DeployOffer", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/deploy")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_offer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +254,7 @@ pub fn export_recipients(req: ExportRecipientsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ExportRecipients", method: "OffersV1/ExportRecipients", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/recipients/export")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("filter[state]", distilled.told(req.filter_state_)), ("filter[skip_reason]", distilled.told(req.filter_skip_reason_)), ("filter[delivery]", distilled.told(req.filter_delivery_)), ("pattern", distilled.told(req.pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_recipients_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +280,7 @@ pub fn get_offer(req: GetOfferRequest) -> OffersCampaign
     distilled.push_label(mut target, "offer_id", req.offer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetOffer", method: "OffersV1/GetOffer", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_offer_match(f) }, { res, mode => distilled.json_body<OffersCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +308,7 @@ pub fn get_offer_link(req: GetOfferLinkRequest) -> OffersLink
     distilled.push_label(mut target, "token", req.token)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetOfferLink", method: "OffersV1/GetOfferLink", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/links/{token}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_offer_link_match(f) }, { res, mode => distilled.json_body<OffersLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +336,7 @@ pub fn get_reminder(req: GetReminderRequest) -> OffersReminder
     distilled.push_label(mut target, "reminder_id", req.reminder_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetReminder", method: "OffersV1/GetReminder", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders/{reminder_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone())), ("ticketco.reminder_id", .Str(req.reminder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("reminder_id", distilled.to_value(req.reminder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reminder_match(f) }, { res, mode => distilled.json_body<OffersReminder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +377,7 @@ pub fn list_offers(req: ListOffersRequest) -> OffersCampaigns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListOffers", method: "OffersV1/ListOffers", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("filter[status]", distilled.told(req.filter_status_)), ("filter[target_event_id]", distilled.told(req.filter_target_event_id_)), ("filter[q]", distilled.told(req.filter_q_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offers_match(f) }, { res, mode => distilled.json_body<OffersCampaigns>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +407,7 @@ pub fn list_product_mappings(req: ListProductMappingsRequest) -> OffersProductMa
     target.push("/product_mappings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListProductMappings", method: "OffersV1/ListProductMappings", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/product_mappings")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_product_mappings_match(f) }, { res, mode => distilled.json_body<OffersProductMappings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +456,7 @@ pub fn list_recipients(req: ListRecipientsRequest) -> OffersRecipients
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListRecipients", method: "OffersV1/ListRecipients", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/recipients")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("filter[state]", distilled.told(req.filter_state_)), ("filter[skip_reason]", distilled.told(req.filter_skip_reason_)), ("filter[delivery]", distilled.told(req.filter_delivery_)), ("pattern", distilled.told(req.pattern)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recipients_match(f) }, { res, mode => distilled.json_body<OffersRecipients>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +499,7 @@ pub fn list_reminder_recipients(req: ListReminderRecipientsRequest) -> OffersRec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListReminderRecipients", method: "OffersV1/ListReminderRecipients", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders/{reminder_id}/recipients")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone())), ("ticketco.reminder_id", .Str(req.reminder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("reminder_id", distilled.to_value(req.reminder_id)), ("pattern", distilled.told(req.pattern)), ("filter[state]", distilled.told(req.filter_state_)), ("filter[delivery]", distilled.told(req.filter_delivery_)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { res, mode => distilled.json_body<OffersRecipients>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)
@@ -511,6 +526,7 @@ pub fn list_reminders(req: ListRemindersRequest) -> OffersReminders
     target.push("/reminders")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListReminders", method: "OffersV1/ListReminders", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reminders_match(f) }, { res, mode => distilled.json_body<OffersReminders>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +559,7 @@ pub fn list_scope(req: ListScopeRequest) -> OfferScopeRows
     target.push("/scope")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListScope", method: "OffersV1/ListScope", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/scope")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scope_match(f) }, { res, mode => distilled.json_body<OfferScopeRows>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +593,7 @@ pub fn plan_offer(req: PlanOfferRequest) -> ()
     target.push("/plan")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.PlanOffer", method: "OffersV1/PlanOffer", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/plan")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => plan_offer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -615,6 +633,7 @@ pub fn replace_product_mappings(req: ReplaceProductMappingsRequest) -> OffersPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.ReplaceProductMappings", method: "OffersV1/ReplaceProductMappings", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/product_mappings")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_product_mappings_match(f) }, { res, mode => distilled.json_body<OffersProductMappings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +672,7 @@ pub fn replace_scope(req: ReplaceScopeRequest) -> OfferScopeRows
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.ReplaceScope", method: "OffersV1/ReplaceScope", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/scope")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_scope_match(f) }, { res, mode => distilled.json_body<OfferScopeRows>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +712,7 @@ pub fn revoke_recipient(req: RevokeRecipientRequest) -> OffersRecipient
     target.push("/revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.RevokeRecipient", method: "OffersV1/RevokeRecipient", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/recipients/{recipient_id}/revoke")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone())), ("ticketco.recipient_id", .Str(req.recipient_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("recipient_id", distilled.to_value(req.recipient_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_recipient_match(f) }, { res, mode => distilled.json_body<OffersRecipient>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +746,7 @@ pub fn schedule_reminder(req: ScheduleReminderRequest) -> OffersReminder
     target.push("/schedule")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.ScheduleReminder", method: "OffersV1/ScheduleReminder", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders/{reminder_id}/schedule")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone())), ("ticketco.reminder_id", .Str(req.reminder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("reminder_id", distilled.to_value(req.reminder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => schedule_reminder_match(f) }, { res, mode => distilled.json_body<OffersReminder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +776,7 @@ pub fn send_reminder(req: SendReminderRequest) -> OffersReminder
     target.push("/send")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.SendReminder", method: "OffersV1/SendReminder", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders/{reminder_id}/send")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone())), ("ticketco.reminder_id", .Str(req.reminder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("reminder_id", distilled.to_value(req.reminder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_reminder_match(f) }, { res, mode => distilled.json_body<OffersReminder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +815,7 @@ pub fn set_offer_audience(req: SetOfferAudienceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.SetOfferAudience", method: "OffersV1/SetOfferAudience", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/audience")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_offer_audience_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +846,7 @@ pub fn unschedule_reminder(req: UnscheduleReminderRequest) -> OffersReminder
     target.push("/unschedule")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Ticketco.UnscheduleReminder", method: "OffersV1/UnscheduleReminder", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders/{reminder_id}/unschedule")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone())), ("ticketco.reminder_id", .Str(req.reminder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("reminder_id", distilled.to_value(req.reminder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unschedule_reminder_match(f) }, { res, mode => distilled.json_body<OffersReminder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -855,6 +880,7 @@ pub fn update_offer(req: UpdateOfferRequest) -> OffersCampaign
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateOffer", method: "OffersV1/UpdateOffer", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_offer_match(f) }, { res, mode => distilled.json_body<OffersCampaign>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +932,7 @@ pub fn update_recipients(req: UpdateRecipientsRequest) -> UpdateRecipientsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateRecipients", method: "OffersV1/UpdateRecipients", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/recipients")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("filter[ids]", distilled.told(req.filter_ids_)), ("filter[state]", distilled.told(req.filter_state_)), ("filter[delivery]", distilled.told(req.filter_delivery_)), ("pattern", distilled.told(req.pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recipients_match(f) }, { res, mode => distilled.json_body<UpdateRecipientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +969,7 @@ pub fn update_reminder(req: UpdateReminderRequest) -> OffersReminder
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateReminder", method: "OffersV1/UpdateReminder", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders/{reminder_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone())), ("ticketco.reminder_id", .Str(req.reminder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("reminder_id", distilled.to_value(req.reminder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reminder_match(f) }, { res, mode => distilled.json_body<OffersReminder>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1009,7 @@ pub fn update_reminder_recipients(req: UpdateReminderRecipientsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateReminderRecipients", method: "OffersV1/UpdateReminderRecipients", system: "ticketco-api", attributes: [("url.template", .Str("/offers/v1/{account_id}/{offer_id}/reminders/{reminder_id}/recipients")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.offer_id", .Str(req.offer_id.clone())), ("ticketco.reminder_id", .Str(req.reminder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("offer_id", distilled.to_value(req.offer_id)), ("reminder_id", distilled.to_value(req.reminder_id)), ("filter[ids]", distilled.told(req.filter_ids_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reminder_recipients_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

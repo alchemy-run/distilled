@@ -36,6 +36,7 @@ pub fn add_collaborator_for_org(req: AddCollaboratorForOrgRequest) -> CopilotSpa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/copilot-spaces/{space_number}/collaborators")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.AddCollaboratorForOrg", method: "CopilotSpaces/AddCollaboratorForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceCollaborator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn add_collaborator_for_user(req: AddCollaboratorForUserRequest) -> CopilotS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/copilot-spaces/{space_number}/collaborators")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.AddCollaboratorForUser", method: "CopilotSpaces/AddCollaboratorForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceCollaborator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn create_for_org(req: CreateForOrgRequest) -> CopilotSpace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateForOrg", method: "CopilotSpaces/CreateForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot-spaces")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -128,6 +131,7 @@ pub fn create_for_user(req: CreateForUserRequest) -> CopilotSpace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateForUser", method: "CopilotSpaces/CreateForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/copilot-spaces")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -164,6 +168,7 @@ pub fn create_resource_for_org(req: CreateResourceForOrgRequest) -> CopilotSpace
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/copilot-spaces/{space_number}/resources")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.CreateResourceForOrg", method: "CopilotSpaces/CreateResourceForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -198,6 +203,7 @@ pub fn create_resource_for_user(req: CreateResourceForUserRequest) -> CopilotSpa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/copilot-spaces/{space_number}/resources")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.CreateResourceForUser", method: "CopilotSpaces/CreateResourceForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -225,6 +231,7 @@ pub fn delete_for_org(req: DeleteForOrgRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/copilot-spaces/{space_number}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.DeleteForOrg", method: "CopilotSpaces/DeleteForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -247,6 +254,7 @@ pub fn delete_for_user(req: DeleteForUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/copilot-spaces/{space_number}")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.DeleteForUser", method: "CopilotSpaces/DeleteForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -274,6 +282,7 @@ pub fn delete_resource_for_org(req: DeleteResourceForOrgRequest) -> ()
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.space_resource_id", .Int(req.space_resource_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteResourceForOrg", method: "CopilotSpaces/DeleteResourceForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number)), ("space_resource_id", distilled.to_value(req.space_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -299,6 +308,7 @@ pub fn delete_resource_for_user(req: DeleteResourceForUserRequest) -> ()
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.space_resource_id", .Int(req.space_resource_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteResourceForUser", method: "CopilotSpaces/DeleteResourceForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number)), ("space_resource_id", distilled.to_value(req.space_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -324,6 +334,7 @@ pub fn get_for_org(req: GetForOrgRequest) -> CopilotSpace
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/copilot-spaces/{space_number}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.GetForOrg", method: "CopilotSpaces/GetForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -347,6 +358,7 @@ pub fn get_for_user(req: GetForUserRequest) -> CopilotSpace
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/copilot-spaces/{space_number}")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.GetForUser", method: "CopilotSpaces/GetForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -374,6 +386,7 @@ pub fn get_resource_for_org(req: GetResourceForOrgRequest) -> CopilotSpaceResour
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.space_resource_id", .Int(req.space_resource_id))
     let op = described(distilled.Operation { name: "GitHub.GetResourceForOrg", method: "CopilotSpaces/GetResourceForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number)), ("space_resource_id", distilled.to_value(req.space_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -399,6 +412,7 @@ pub fn get_resource_for_user(req: GetResourceForUserRequest) -> CopilotSpaceReso
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.space_resource_id", .Int(req.space_resource_id))
     let op = described(distilled.Operation { name: "GitHub.GetResourceForUser", method: "CopilotSpaces/GetResourceForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number)), ("space_resource_id", distilled.to_value(req.space_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -427,6 +441,7 @@ pub fn list_collaborators_for_org(req: ListCollaboratorsForOrgRequest) -> ListCo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/copilot-spaces/{space_number}/collaborators")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.ListCollaboratorsForOrg", method: "CopilotSpaces/ListCollaboratorsForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListCollaboratorsForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -452,6 +467,7 @@ pub fn list_collaborators_for_user(req: ListCollaboratorsForUserRequest) -> List
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/copilot-spaces/{space_number}/collaborators")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.ListCollaboratorsForUser", method: "CopilotSpaces/ListCollaboratorsForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListCollaboratorsForUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -484,6 +500,7 @@ pub fn list_for_org(req: ListForOrgRequest) -> ListForOrgResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForOrg", method: "CopilotSpaces/ListForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/copilot-spaces")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -513,6 +530,7 @@ pub fn list_for_user(req: ListForUserRequest) -> ListForUserResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForUser", method: "CopilotSpaces/ListForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/copilot-spaces")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListForUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -538,6 +556,7 @@ pub fn list_resources_for_org(req: ListResourcesForOrgRequest) -> ListResourcesF
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/copilot-spaces/{space_number}/resources")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.ListResourcesForOrg", method: "CopilotSpaces/ListResourcesForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListResourcesForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -561,6 +580,7 @@ pub fn list_resources_for_user(req: ListResourcesForUserRequest) -> ListResource
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/copilot-spaces/{space_number}/resources")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.ListResourcesForUser", method: "CopilotSpaces/ListResourcesForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListResourcesForUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -590,6 +610,7 @@ pub fn remove_collaborator_for_org(req: RemoveCollaboratorForOrgRequest) -> ()
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.actor_type", .Str(req.actor_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.RemoveCollaboratorForOrg", method: "CopilotSpaces/RemoveCollaboratorForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number)), ("actor_type", distilled.to_value(req.actor_type)), ("actor_identifier", distilled.to_value(req.actor_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -617,6 +638,7 @@ pub fn remove_collaborator_for_user(req: RemoveCollaboratorForUserRequest) -> ()
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.actor_type", .Str(req.actor_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.RemoveCollaboratorForUser", method: "CopilotSpaces/RemoveCollaboratorForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number)), ("actor_type", distilled.to_value(req.actor_type)), ("actor_identifier", distilled.to_value(req.actor_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -652,6 +674,7 @@ pub fn update_collaborator_for_org(req: UpdateCollaboratorForOrgRequest) -> Copi
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.actor_type", .Str(req.actor_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.UpdateCollaboratorForOrg", method: "CopilotSpaces/UpdateCollaboratorForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number)), ("actor_type", distilled.to_value(req.actor_type)), ("actor_identifier", distilled.to_value(req.actor_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceCollaborator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -685,6 +708,7 @@ pub fn update_collaborator_for_user(req: UpdateCollaboratorForUserRequest) -> Co
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.actor_type", .Str(req.actor_type.to_str()))
     let op = described(distilled.Operation { name: "GitHub.UpdateCollaboratorForUser", method: "CopilotSpaces/UpdateCollaboratorForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number)), ("actor_type", distilled.to_value(req.actor_type)), ("actor_identifier", distilled.to_value(req.actor_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceCollaborator>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -720,6 +744,7 @@ pub fn update_for_org(req: UpdateForOrgRequest) -> CopilotSpace
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/copilot-spaces/{space_number}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.UpdateForOrg", method: "CopilotSpaces/UpdateForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -752,6 +777,7 @@ pub fn update_for_user(req: UpdateForUserRequest) -> CopilotSpace
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/copilot-spaces/{space_number}")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     let op = described(distilled.Operation { name: "GitHub.UpdateForUser", method: "CopilotSpaces/UpdateForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -786,6 +812,7 @@ pub fn update_resource_for_org(req: UpdateResourceForOrgRequest) -> CopilotSpace
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.space_resource_id", .Int(req.space_resource_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateResourceForOrg", method: "CopilotSpaces/UpdateResourceForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("space_number", distilled.to_value(req.space_number)), ("space_resource_id", distilled.to_value(req.space_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -817,6 +844,7 @@ pub fn update_resource_for_user(req: UpdateResourceForUserRequest) -> CopilotSpa
     distilled.set_fact(mut facts, "github.space_number", .Int(req.space_number))
     distilled.set_fact(mut facts, "github.space_resource_id", .Int(req.space_resource_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateResourceForUser", method: "CopilotSpaces/UpdateResourceForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("space_number", distilled.to_value(req.space_number)), ("space_resource_id", distilled.to_value(req.space_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CopilotSpaceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

@@ -29,6 +29,7 @@ pub fn application_group_create_or_update_application_group(req: ApplicationGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.ApplicationGroupCreateOrUpdateApplicationGroup", method: "Eventhub/ApplicationGroupCreateOrUpdateApplicationGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/applicationGroups/{applicationGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("applicationGroupName", distilled.to_value(req.application_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationGroupCreateOrUpdateApplicationGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn check_disaster_recovery_config_name_availability(req: CheckDisasterRecove
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.CheckDisasterRecoveryConfigNameAvailability", method: "Eventhub/CheckDisasterRecoveryConfigNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn check_namespace_name_availability(req: CheckNamespaceNameAvailabilityRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.CheckNamespaceNameAvailability", method: "Eventhub/CheckNamespaceNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EventHub/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +119,7 @@ pub fn clusters_create_or_update(req: ClustersCreateOrUpdateRequest) -> Clusters
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.ClustersCreateOrUpdate", method: "Eventhub/ClustersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => clusters_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -146,6 +150,7 @@ pub fn consumer_groups_create_or_update(req: ConsumerGroupsCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.ConsumerGroupsCreateOrUpdate", method: "Eventhub/ConsumerGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/consumergroups/{consumerGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.consumer_group_name", .Str(req.consumer_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("consumerGroupName", distilled.to_value(req.consumer_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConsumerGroupsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn delete_application_group(req: DeleteApplicationGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeleteApplicationGroup", method: "Eventhub/DeleteApplicationGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/applicationGroups/{applicationGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("applicationGroupName", distilled.to_value(req.application_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -195,6 +201,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeleteCluster", method: "Eventhub/DeleteCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -219,6 +226,7 @@ pub fn delete_consumer_group(req: DeleteConsumerGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeleteConsumerGroup", method: "Eventhub/DeleteConsumerGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/consumergroups/{consumerGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.consumer_group_name", .Str(req.consumer_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("consumerGroupName", distilled.to_value(req.consumer_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -241,6 +249,7 @@ pub fn delete_disaster_recovery_config(req: DeleteDisasterRecoveryConfigRequest)
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeleteDisasterRecoveryConfig", method: "Eventhub/DeleteDisasterRecoveryConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -263,6 +272,7 @@ pub fn delete_event_hub(req: DeleteEventHubRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeleteEventHub", method: "Eventhub/DeleteEventHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -287,6 +297,7 @@ pub fn delete_event_hub_authorization_rule(req: DeleteEventHubAuthorizationRuleR
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeleteEventHubAuthorizationRule", method: "Eventhub/DeleteEventHubAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +326,7 @@ pub fn delete_namespace(req: DeleteNamespaceRequest) -> DeleteNamespaceResponse
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeleteNamespace", method: "Eventhub/DeleteNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_namespace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -337,6 +349,7 @@ pub fn delete_namespace_authorization_rule(req: DeleteNamespaceAuthorizationRule
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeleteNamespaceAuthorizationRule", method: "Eventhub/DeleteNamespaceAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -367,6 +380,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeletePrivateEndpointConnection", method: "Eventhub/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -389,6 +403,7 @@ pub fn delete_schema_registry(req: DeleteSchemaRegistryRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Eventhub.DeleteSchemaRegistry", method: "Eventhub/DeleteSchemaRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/schemagroups/{schemaGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.schema_group_name", .Str(req.schema_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("schemaGroupName", distilled.to_value(req.schema_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -413,6 +428,7 @@ pub fn disaster_recovery_configs_break_pairing(req: DisasterRecoveryConfigsBreak
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Eventhub.DisasterRecoveryConfigsBreakPairing", method: "Eventhub/DisasterRecoveryConfigsBreakPairing", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/breakPairing")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -441,6 +457,7 @@ pub fn disaster_recovery_configs_create_or_update(req: DisasterRecoveryConfigsCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.DisasterRecoveryConfigsCreateOrUpdate", method: "Eventhub/DisasterRecoveryConfigsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DisasterRecoveryConfigsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -464,6 +481,7 @@ pub fn disaster_recovery_configs_fail_over(req: DisasterRecoveryConfigsFailOverR
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Eventhub.DisasterRecoveryConfigsFailOver", method: "Eventhub/DisasterRecoveryConfigsFailOver", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/failover")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -492,6 +510,7 @@ pub fn event_hubs_create_or_update(req: EventHubsCreateOrUpdateRequest) -> Event
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.EventHubsCreateOrUpdate", method: "Eventhub/EventHubsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventHubsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -523,6 +542,7 @@ pub fn event_hubs_create_or_update_authorization_rule(req: EventHubsCreateOrUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.EventHubsCreateOrUpdateAuthorizationRule", method: "Eventhub/EventHubsCreateOrUpdateAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventHubsCreateOrUpdateAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -545,6 +565,7 @@ pub fn get_application_group(req: GetApplicationGroupRequest) -> GetApplicationG
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetApplicationGroup", method: "Eventhub/GetApplicationGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/applicationGroups/{applicationGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("applicationGroupName", distilled.to_value(req.application_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApplicationGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -565,6 +586,7 @@ pub fn get_cluster(req: GetClusterRequest) -> GetClusterResponse
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetCluster", method: "Eventhub/GetCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -587,6 +609,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> ClusterQuotaConfigurat
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetConfiguration", method: "Eventhub/GetConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/clusters/{clusterName}/quotaConfiguration/default")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterQuotaConfigurationProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -611,6 +634,7 @@ pub fn get_consumer_group(req: GetConsumerGroupRequest) -> GetConsumerGroupRespo
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetConsumerGroup", method: "Eventhub/GetConsumerGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/consumergroups/{consumerGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.consumer_group_name", .Str(req.consumer_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("consumerGroupName", distilled.to_value(req.consumer_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConsumerGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -633,6 +657,7 @@ pub fn get_disaster_recovery_config(req: GetDisasterRecoveryConfigRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetDisasterRecoveryConfig", method: "Eventhub/GetDisasterRecoveryConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDisasterRecoveryConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -657,6 +682,7 @@ pub fn get_disaster_recovery_config_authorization_rule(req: GetDisasterRecoveryC
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetDisasterRecoveryConfigAuthorizationRule", method: "Eventhub/GetDisasterRecoveryConfigAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.alias", .Str(req.alias.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("alias", distilled.to_value(req.alias)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDisasterRecoveryConfigAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -679,6 +705,7 @@ pub fn get_event_hub(req: GetEventHubRequest) -> GetEventHubResponse
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetEventHub", method: "Eventhub/GetEventHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEventHubResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -703,6 +730,7 @@ pub fn get_event_hub_authorization_rule(req: GetEventHubAuthorizationRuleRequest
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetEventHubAuthorizationRule", method: "Eventhub/GetEventHubAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEventHubAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -723,6 +751,7 @@ pub fn get_namespace(req: GetNamespaceRequest) -> GetNamespaceResponse
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetNamespace", method: "Eventhub/GetNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -745,6 +774,7 @@ pub fn get_namespace_authorization_rule(req: GetNamespaceAuthorizationRuleReques
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetNamespaceAuthorizationRule", method: "Eventhub/GetNamespaceAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -766,6 +796,7 @@ pub fn get_namespace_network_rule_set(req: GetNamespaceNetworkRuleSetRequest) ->
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetNamespaceNetworkRuleSet", method: "Eventhub/GetNamespaceNetworkRuleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/networkRuleSets/default")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNamespaceNetworkRuleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -788,6 +819,7 @@ pub fn get_network_security_perimeter_configuration_resource_association_name(re
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetNetworkSecurityPerimeterConfigurationResourceAssociationName", method: "Eventhub/GetNetworkSecurityPerimeterConfigurationResourceAssociationName", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/networkSecurityPerimeterConfigurations/{resourceAssociationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.resource_association_name", .Str(req.resource_association_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("resourceAssociationName", distilled.to_value(req.resource_association_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNetworkSecurityPerimeterConfigurationResourceAssociationNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -810,6 +842,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetPrivateEndpointConnection", method: "Eventhub/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -831,6 +864,7 @@ pub fn get_private_link_resource(req: GetPrivateLinkResourceRequest) -> PrivateL
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetPrivateLinkResource", method: "Eventhub/GetPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourcesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -853,6 +887,7 @@ pub fn get_schema_registry(req: GetSchemaRegistryRequest) -> GetSchemaRegistryRe
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.GetSchemaRegistry", method: "Eventhub/GetSchemaRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/schemagroups/{schemaGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.schema_group_name", .Str(req.schema_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("schemaGroupName", distilled.to_value(req.schema_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSchemaRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -875,6 +910,7 @@ pub fn list_application_group_by_namespace(req: ListApplicationGroupByNamespaceR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListApplicationGroupByNamespace", method: "Eventhub/ListApplicationGroupByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/applicationGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -926,6 +962,7 @@ pub fn list_cluster_available_cluster_region(req: ListClusterAvailableClusterReg
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.ListClusterAvailableClusterRegion", method: "Eventhub/ListClusterAvailableClusterRegion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EventHub/availableClusterRegions")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailableClustersList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -946,6 +983,7 @@ pub fn list_cluster_by_resource_group(req: ListClusterByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListClusterByResourceGroup", method: "Eventhub/ListClusterByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/clusters")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -998,6 +1036,7 @@ pub fn list_cluster_by_subscription(req: ListClusterBySubscriptionRequest) -> Cl
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListClusterBySubscription", method: "Eventhub/ListClusterBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EventHub/clusters")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1053,6 +1092,7 @@ pub fn list_cluster_namespaces(req: ListClusterNamespacesRequest) -> EHNamespace
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.ListClusterNamespaces", method: "Eventhub/ListClusterNamespaces", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/clusters/{clusterName}/namespaces")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EHNamespaceIdListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1084,6 +1124,7 @@ pub fn list_consumer_group_by_event_hub(req: ListConsumerGroupByEventHubRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListConsumerGroupByEventHub", method: "Eventhub/ListConsumerGroupByEventHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/consumergroups")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("$$skip", distilled.told(req.skip)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConsumerGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1142,6 +1183,7 @@ pub fn list_disaster_recovery_config_authorization_rules(req: ListDisasterRecove
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListDisasterRecoveryConfigAuthorizationRules", method: "Eventhub/ListDisasterRecoveryConfigAuthorizationRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("alias", distilled.to_value(req.alias)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AuthorizationRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1201,6 +1243,7 @@ pub fn list_disaster_recovery_config_keys(req: ListDisasterRecoveryConfigKeysReq
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Eventhub.ListDisasterRecoveryConfigKeys", method: "Eventhub/ListDisasterRecoveryConfigKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules/{authorizationRuleName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.alias", .Str(req.alias.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("alias", distilled.to_value(req.alias)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["aliasPrimaryConnectionString", "aliasSecondaryConnectionString", "primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1223,6 +1266,7 @@ pub fn list_disaster_recovery_configs(req: ListDisasterRecoveryConfigsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListDisasterRecoveryConfigs", method: "Eventhub/ListDisasterRecoveryConfigs", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ArmDisasterRecoveryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1281,6 +1325,7 @@ pub fn list_event_hub_authorization_rules(req: ListEventHubAuthorizationRulesReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListEventHubAuthorizationRules", method: "Eventhub/ListEventHubAuthorizationRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AuthorizationRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1343,6 +1388,7 @@ pub fn list_event_hub_by_namespace(req: ListEventHubByNamespaceRequest) -> Event
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListEventHubByNamespace", method: "Eventhub/ListEventHubByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("$$skip", distilled.told(req.skip)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventHubListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1402,6 +1448,7 @@ pub fn list_event_hub_keys(req: ListEventHubKeysRequest) -> AccessKeys
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Eventhub.ListEventHubKeys", method: "Eventhub/ListEventHubKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["aliasPrimaryConnectionString", "aliasSecondaryConnectionString", "primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1424,6 +1471,7 @@ pub fn list_namespace_authorization_rules(req: ListNamespaceAuthorizationRulesRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListNamespaceAuthorizationRules", method: "Eventhub/ListNamespaceAuthorizationRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AuthorizationRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1478,6 +1526,7 @@ pub fn list_namespace_by_resource_group(req: ListNamespaceByResourceGroupRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListNamespaceByResourceGroup", method: "Eventhub/ListNamespaceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EHNamespaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1535,6 +1584,7 @@ pub fn list_namespace_keys(req: ListNamespaceKeysRequest) -> AccessKeys
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Eventhub.ListNamespaceKeys", method: "Eventhub/ListNamespaceKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["aliasPrimaryConnectionString", "aliasSecondaryConnectionString", "primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1556,6 +1606,7 @@ pub fn list_namespace_network_rule_set(req: ListNamespaceNetworkRuleSetRequest) 
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.ListNamespaceNetworkRuleSet", method: "Eventhub/ListNamespaceNetworkRuleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/networkRuleSets")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkRuleSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1574,6 +1625,7 @@ pub fn list_namespaces(req: ListNamespacesRequest) -> EHNamespaceListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListNamespaces", method: "Eventhub/ListNamespaces", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EventHub/namespaces")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EHNamespaceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1629,6 +1681,7 @@ pub fn list_network_security_perimeter_configuration(req: ListNetworkSecurityPer
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Eventhub.ListNetworkSecurityPerimeterConfiguration", method: "Eventhub/ListNetworkSecurityPerimeterConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/networkSecurityPerimeterConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NetworkSecurityPerimeterConfigurationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1645,6 +1698,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListOperations", method: "Eventhub/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.EventHub/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1701,6 +1755,7 @@ pub fn list_private_endpoint_connections(req: ListPrivateEndpointConnectionsRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListPrivateEndpointConnections", method: "Eventhub/ListPrivateEndpointConnections", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1763,6 +1818,7 @@ pub fn list_schema_registry_by_namespace(req: ListSchemaRegistryByNamespaceReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-01-01")? }
     let op = described(distilled.Operation { name: "Eventhub.ListSchemaRegistryByNamespace", method: "Eventhub/ListSchemaRegistryByNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/schemagroups")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("$$skip", distilled.told(req.skip)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemaGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1837,6 +1893,7 @@ pub fn namespaces_create_or_update(req: NamespacesCreateOrUpdateRequest) -> Name
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.NamespacesCreateOrUpdate", method: "Eventhub/NamespacesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => namespaces_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1865,6 +1922,7 @@ pub fn namespaces_create_or_update_authorization_rule(req: NamespacesCreateOrUpd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.NamespacesCreateOrUpdateAuthorizationRule", method: "Eventhub/NamespacesCreateOrUpdateAuthorizationRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespacesCreateOrUpdateAuthorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1892,6 +1950,7 @@ pub fn namespaces_create_or_update_network_rule_set(req: NamespacesCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.NamespacesCreateOrUpdateNetworkRuleSet", method: "Eventhub/NamespacesCreateOrUpdateNetworkRuleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/networkRuleSets/default")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NamespacesCreateOrUpdateNetworkRuleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1927,6 +1986,7 @@ pub fn namespaces_failover(req: NamespacesFailoverRequest) -> NamespacesFailover
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.NamespacesFailover", method: "Eventhub/NamespacesFailover", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/failover")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => namespaces_failover_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1957,6 +2017,7 @@ pub fn network_security_perimeter_configurations_create_or_update(req: NetworkSe
     distilled.push_query(mut target, "api-version", "2026-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Eventhub.NetworkSecurityPerimeterConfigurationsCreateOrUpdate", method: "Eventhub/NetworkSecurityPerimeterConfigurationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/networkSecurityPerimeterConfigurations/{resourceAssociationName}/reconcile")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.resource_association_name", .Str(req.resource_association_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("resourceAssociationName", distilled.to_value(req.resource_association_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => network_security_perimeter_configurations_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1985,6 +2046,7 @@ pub fn patch_configuration(req: PatchConfigurationRequest) -> ClusterQuotaConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.PatchConfiguration", method: "Eventhub/PatchConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/clusters/{clusterName}/quotaConfiguration/default")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterQuotaConfigurationProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2013,6 +2075,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.PrivateEndpointConnectionsCreateOrUpdate", method: "Eventhub/PrivateEndpointConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2045,6 +2108,7 @@ pub fn regenerate_event_hub_keys(req: RegenerateEventHubKeysRequest) -> AccessKe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.RegenerateEventHubKeys", method: "Eventhub/RegenerateEventHubKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}/regenerateKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.event_hub_name", .Str(req.event_hub_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("eventHubName", distilled.to_value(req.event_hub_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["aliasPrimaryConnectionString", "aliasSecondaryConnectionString", "primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2075,6 +2139,7 @@ pub fn regenerate_namespace_keys(req: RegenerateNamespaceKeysRequest) -> AccessK
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.RegenerateNamespaceKeys", method: "Eventhub/RegenerateNamespaceKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}/regenerateKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.authorization_rule_name", .Str(req.authorization_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("authorizationRuleName", distilled.to_value(req.authorization_rule_name))], [], ["aliasPrimaryConnectionString", "aliasSecondaryConnectionString", "primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2103,6 +2168,7 @@ pub fn schema_registry_create_or_update(req: SchemaRegistryCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.SchemaRegistryCreateOrUpdate", method: "Eventhub/SchemaRegistryCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/schemagroups/{schemaGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone())), ("azure.schema_group_name", .Str(req.schema_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name)), ("schemaGroupName", distilled.to_value(req.schema_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SchemaRegistryCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2140,6 +2206,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.UpdateCluster", method: "Eventhub/UpdateCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2180,6 +2247,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Eventhub.UpdateNamespace", method: "Eventhub/UpdateNamespace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EventHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.namespace_name", .Str(req.namespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("namespaceName", distilled.to_value(req.namespace_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_namespace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

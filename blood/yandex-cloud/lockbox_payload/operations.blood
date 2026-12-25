@@ -23,6 +23,7 @@ pub fn get_ex(req: GetExRequest) -> GetExResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetEx", method: "PayloadService/GetEx", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets:getEx"))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.told(req.secret_id)), ("folderAndName", distilled.told(req.folder_and_name)), ("versionId", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetExResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn get_payload(req: GetPayloadRequest) -> GetPayloadResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPayload", method: "PayloadService/GetPayload", system: "yandex-cloud-api", attributes: [("url.template", .Str("/lockbox/v1/secrets/{secretId}/payload")), ("yandex_cloud.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secretId", distilled.to_value(req.secret_id)), ("versionId", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPayloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

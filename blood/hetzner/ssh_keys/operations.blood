@@ -24,6 +24,7 @@ pub fn create_ssh_key(req: CreateSshKeyRequest) -> CreateSshKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.CreateSshKey", method: "SshKeys/CreateSshKey", system: "hetzner-api", attributes: [("url.template", .Str("/ssh_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<CreateSshKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_ssh_key(req: DeleteSshKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ssh_keys/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DeleteSshKey", method: "SshKeys/DeleteSshKey", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_ssh_key(req: GetSshKeyRequest) -> GetSshKeyResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ssh_keys/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetSshKey", method: "SshKeys/GetSshKey", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetSshKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn list_ssh_keys(req: ListSshKeysRequest) -> ListSshKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListSshKeys", method: "SshKeys/ListSshKeys", system: "hetzner-api", attributes: [("url.template", .Str("/ssh_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sort", distilled.told(req.sort)), ("name", distilled.told(req.name)), ("fingerprint", distilled.told(req.fingerprint)), ("label_selector", distilled.told(req.label_selector)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListSshKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -148,6 +152,7 @@ pub fn update_ssh_key(req: UpdateSshKeyRequest) -> UpdateSshKeyResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/ssh_keys/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UpdateSshKey", method: "SshKeys/UpdateSshKey", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdateSshKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

@@ -44,6 +44,7 @@ pub fn create_node_v1_runtime_class(req: CreateNodeV1RuntimeClassRequest) -> IoK
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateNodeV1RuntimeClass", method: "Node/CreateNodeV1RuntimeClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/runtimeclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_node_v1_runtime_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiNodeV1RuntimeClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +116,7 @@ pub fn delete_node_v1_collection_runtime_class(req: DeleteNodeV1CollectionRuntim
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNodeV1CollectionRuntimeClass", method: "Node/DeleteNodeV1CollectionRuntimeClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/runtimeclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -162,6 +164,7 @@ pub fn delete_node_v1_runtime_class(req: DeleteNodeV1RuntimeClassRequest) -> IoK
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNodeV1RuntimeClass", method: "Node/DeleteNodeV1RuntimeClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/runtimeclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_node_v1_runtime_class_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +183,7 @@ pub fn get_node_api_group(req: GetNodeAPIGroupRequest) -> IoK8sApimachineryPkgAp
     let target: str = "/apis/node.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetNodeAPIGroup", method: "Node/GetNodeAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -194,6 +198,7 @@ pub fn get_node_v1_api_resources(req: GetNodeV1APIResourcesRequest) -> IoK8sApim
     let target: str = "/apis/node.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetNodeV1APIResources", method: "Node/GetNodeV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -244,6 +249,7 @@ pub fn list_node_v1_runtime_class(req: ListNodeV1RuntimeClassRequest) -> IoK8sAp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListNodeV1RuntimeClass", method: "Node/ListNodeV1RuntimeClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/runtimeclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiNodeV1RuntimeClassList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -297,6 +303,7 @@ pub fn patch_node_v1_runtime_class(req: PatchNodeV1RuntimeClassRequest) -> IoK8s
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchNodeV1RuntimeClass", method: "Node/PatchNodeV1RuntimeClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/runtimeclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_node_v1_runtime_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiNodeV1RuntimeClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +332,7 @@ pub fn read_node_v1_runtime_class(req: ReadNodeV1RuntimeClassRequest) -> IoK8sAp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadNodeV1RuntimeClass", method: "Node/ReadNodeV1RuntimeClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/runtimeclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_node_v1_runtime_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiNodeV1RuntimeClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +381,7 @@ pub fn replace_node_v1_runtime_class(req: ReplaceNodeV1RuntimeClassRequest) -> I
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceNodeV1RuntimeClass", method: "Node/ReplaceNodeV1RuntimeClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/runtimeclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_node_v1_runtime_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiNodeV1RuntimeClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +439,7 @@ pub fn watch_node_v1_runtime_class(req: WatchNodeV1RuntimeClassRequest) -> IoK8s
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNodeV1RuntimeClass", method: "Node/WatchNodeV1RuntimeClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/watch/runtimeclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -481,6 +491,7 @@ pub fn watch_node_v1_runtime_class_list(req: WatchNodeV1RuntimeClassListRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNodeV1RuntimeClassList", method: "Node/WatchNodeV1RuntimeClassList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/node.k8s.io/v1/watch/runtimeclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

@@ -50,6 +50,7 @@ pub fn add_bookmark(req: AddBookmarkRequest) -> AddBookmarkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddBookmark", method: "Bookmarks/AddBookmark", system: "slack-api", attributes: [("url.template", .Str("/bookmarks.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddBookmarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -86,6 +87,7 @@ pub fn edit_bookmark(req: EditBookmarkRequest) -> EditBookmarkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.EditBookmark", method: "Bookmarks/EditBookmark", system: "slack-api", attributes: [("url.template", .Str("/bookmarks.edit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<EditBookmarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -110,6 +112,7 @@ pub fn list_bookmarks(req: ListBookmarksRequest) -> ListBookmarksResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ListBookmarks", method: "Bookmarks/ListBookmarks", system: "slack-api", attributes: [("url.template", .Str("/bookmarks.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListBookmarksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -142,6 +145,7 @@ pub fn remove_bookmark(req: RemoveBookmarkRequest) -> RemoveBookmarkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveBookmark", method: "Bookmarks/RemoveBookmark", system: "slack-api", attributes: [("url.template", .Str("/bookmarks.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveBookmarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

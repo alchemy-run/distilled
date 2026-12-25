@@ -44,6 +44,7 @@ pub fn add_application_cloud_watch_logging_option(req: AddApplicationCloudWatchL
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.AddApplicationCloudWatchLoggingOption", method: "KinesisAnalytics/AddApplicationCloudWatchLoggingOption", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_application_cloud_watch_logging_option_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn add_application_input(req: AddApplicationInputRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.AddApplicationInput", method: "KinesisAnalytics/AddApplicationInput", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_application_input_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +154,7 @@ pub fn add_application_input_processing_configuration(req: AddApplicationInputPr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.AddApplicationInputProcessingConfiguration", method: "KinesisAnalytics/AddApplicationInputProcessingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_application_input_processing_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +218,7 @@ pub fn add_application_output(req: AddApplicationOutputRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.AddApplicationOutput", method: "KinesisAnalytics/AddApplicationOutput", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_application_output_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +274,7 @@ pub fn add_application_reference_data_source(req: AddApplicationReferenceDataSou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.AddApplicationReferenceDataSource", method: "KinesisAnalytics/AddApplicationReferenceDataSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_application_reference_data_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +343,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.CreateApplication", method: "KinesisAnalytics/CreateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +391,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.DeleteApplication", method: "KinesisAnalytics/DeleteApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +439,7 @@ pub fn delete_application_cloud_watch_logging_option(req: DeleteApplicationCloud
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.DeleteApplicationCloudWatchLoggingOption", method: "KinesisAnalytics/DeleteApplicationCloudWatchLoggingOption", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_cloud_watch_logging_option_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +487,7 @@ pub fn delete_application_input_processing_configuration(req: DeleteApplicationI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.DeleteApplicationInputProcessingConfiguration", method: "KinesisAnalytics/DeleteApplicationInputProcessingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_input_processing_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +536,7 @@ pub fn delete_application_output(req: DeleteApplicationOutputRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.DeleteApplicationOutput", method: "KinesisAnalytics/DeleteApplicationOutput", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_output_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +587,7 @@ pub fn delete_application_reference_data_source(req: DeleteApplicationReferenceD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.DeleteApplicationReferenceDataSource", method: "KinesisAnalytics/DeleteApplicationReferenceDataSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_reference_data_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +635,7 @@ pub fn describe_application(req: DescribeApplicationRequest) -> DescribeApplicat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.DescribeApplication", method: "KinesisAnalytics/DescribeApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_application_match(f) }, { res, mode => distilled.json_body<DescribeApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +688,7 @@ pub fn discover_input_schema(req: DiscoverInputSchemaRequest) -> DiscoverInputSc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.DiscoverInputSchema", method: "KinesisAnalytics/DiscoverInputSchema", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => discover_input_schema_match(f) }, { res, mode => distilled.json_body<DiscoverInputSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +731,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.ListApplications", method: "KinesisAnalytics/ListApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -750,6 +764,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.ListTagsForResource", method: "KinesisAnalytics/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +818,7 @@ pub fn start_application(req: StartApplicationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.StartApplication", method: "KinesisAnalytics/StartApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +866,7 @@ pub fn stop_application(req: StopApplicationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.StopApplication", method: "KinesisAnalytics/StopApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +909,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.TagResource", method: "KinesisAnalytics/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +952,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.UntagResource", method: "KinesisAnalytics/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -984,6 +1003,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisAnalytics.UpdateApplication", method: "KinesisAnalytics/UpdateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

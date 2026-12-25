@@ -31,6 +31,7 @@ pub fn add_member(req: AddMemberRequest) -> Member
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.AddMember", method: "OzoneTeam/AddMember", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.team.addMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_member_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn delete_member(req: DeleteMemberRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeleteMember", method: "OzoneTeam/DeleteMember", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.team.deleteMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListMembers", method: "OzoneTeam/ListMembers", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.team.listMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("disabled", distilled.told(req.disabled)), ("roles", distilled.told(req.roles)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -156,6 +159,7 @@ pub fn list_online_members(req: ListOnlineMembersRequest) -> ListOnlineMembersRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListOnlineMembers", method: "OzoneTeam/ListOnlineMembers", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.team.listOnlineMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListOnlineMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -187,6 +191,7 @@ pub fn update_member(req: UpdateMemberRequest) -> Member
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpdateMember", method: "OzoneTeam/UpdateMember", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/tools.ozone.team.updateMember"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_member_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

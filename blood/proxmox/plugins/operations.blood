@@ -15,6 +15,7 @@ pub fn get_plugins(req: GetPluginsRequest) -> Vec<GetPluginsResultItem>
     let target: str = "/plugins"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetPlugins", method: "Plugins/GetPlugins", system: "proxmox-api", attributes: [("url.template", .Str("/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetPluginsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -29,6 +30,7 @@ pub fn get_plugins_storage(req: GetPluginsStorageRequest) -> Vec<GetPluginsStora
     let target: str = "/plugins/storage"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetPluginsStorage", method: "Plugins/GetPluginsStorage", system: "proxmox-api", attributes: [("url.template", .Str("/plugins/storage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetPluginsStorageResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -46,6 +48,7 @@ pub fn get_plugins_storage_plugin(req: GetPluginsStoragePluginRequest) -> Vec<Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetPluginsStoragePlugin", method: "Plugins/GetPluginsStoragePlugin", system: "proxmox-api", attributes: [("url.template", .Str("/plugins/storage/plugin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("origin", distilled.told(req.origin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetPluginsStoragePluginResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -63,6 +66,7 @@ pub fn get_plugins_storage_plugin_by_type(req: GetPluginsStoragePluginByTypeRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/plugins/storage/plugin/{type}"))]
     distilled.set_fact(mut facts, "proxmox.type", .Str(req.r#type.to_str()))
     let op = described(distilled.Operation { name: "Proxmox.GetPluginsStoragePluginByType", method: "Plugins/GetPluginsStoragePluginByType", system: "proxmox-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetPluginsStoragePluginByTypeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

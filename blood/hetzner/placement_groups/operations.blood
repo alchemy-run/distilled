@@ -23,6 +23,7 @@ pub fn create_placement_group(req: CreatePlacementGroupRequest) -> CreatePlaceme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.CreatePlacementGroup", method: "PlacementGroups/CreatePlacementGroup", system: "hetzner-api", attributes: [("url.template", .Str("/placement_groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<CreatePlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_placement_group(req: DeletePlacementGroupRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/placement_groups/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DeletePlacementGroup", method: "PlacementGroups/DeletePlacementGroup", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_placement_group(req: GetPlacementGroupRequest) -> GetPlacementGroupRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/placement_groups/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetPlacementGroup", method: "PlacementGroups/GetPlacementGroup", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn list_placement_groups(req: ListPlacementGroupsRequest) -> ListPlacementGr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListPlacementGroups", method: "PlacementGroups/ListPlacementGroups", system: "hetzner-api", attributes: [("url.template", .Str("/placement_groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sort", distilled.told(req.sort)), ("name", distilled.told(req.name)), ("label_selector", distilled.told(req.label_selector)), ("type", distilled.told(req.r#type)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListPlacementGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -148,6 +152,7 @@ pub fn update_placement_group(req: UpdatePlacementGroupRequest) -> UpdatePlaceme
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/placement_groups/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UpdatePlacementGroup", method: "PlacementGroups/UpdatePlacementGroup", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdatePlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

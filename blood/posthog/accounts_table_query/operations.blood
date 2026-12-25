@@ -30,6 +30,7 @@ pub fn create_customer_analytics_accounts_table_query(req: CreateCustomerAnalyti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCustomerAnalyticsAccountsTableQuery", method: "AccountsTableQuery/CreateCustomerAnalyticsAccountsTableQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/accounts_table_query/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AccountsTableQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

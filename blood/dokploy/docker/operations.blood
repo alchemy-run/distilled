@@ -28,6 +28,7 @@ pub fn delete_docker_container_file(req: DeleteDockerContainerFileRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteDockerContainerFile", method: "Docker/DeleteDockerContainerFile", system: "dokploy-api", attributes: [("url.template", .Str("/docker.deleteContainerFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_docker_container_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn get_docker_config(req: GetDockerConfigRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerConfig", method: "Docker/GetDockerConfig", system: "dokploy-api", attributes: [("url.template", .Str("/docker.getConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("containerId", distilled.to_value(req.container_id)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +86,7 @@ pub fn get_docker_containers(req: GetDockerContainersRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerContainers", method: "Docker/GetDockerContainers", system: "dokploy-api", attributes: [("url.template", .Str("/docker.getContainers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_containers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn get_docker_containers_by_app_label(req: GetDockerContainersByAppLabelRequ
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerContainersByAppLabel", method: "Docker/GetDockerContainersByAppLabel", system: "dokploy-api", attributes: [("url.template", .Str("/docker.getContainersByAppLabel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appName", distilled.to_value(req.app_name)), ("serverId", distilled.told(req.server_id)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_containers_by_app_label_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +150,7 @@ pub fn get_docker_containers_by_app_name_match(req: GetDockerContainersByAppName
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerContainersByAppNameMatch", method: "Docker/GetDockerContainersByAppNameMatch", system: "dokploy-api", attributes: [("url.template", .Str("/docker.getContainersByAppNameMatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appType", distilled.told(req.app_type)), ("appName", distilled.to_value(req.app_name)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_containers_by_app_name_match_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +182,7 @@ pub fn get_docker_events(req: GetDockerEventsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerEvents", method: "Docker/GetDockerEvents", system: "dokploy-api", attributes: [("url.template", .Str("/docker.getEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id)), ("minutes", distilled.told(req.minutes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_events_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +214,7 @@ pub fn get_docker_server_health(req: GetDockerServerHealthRequest) -> std.json.V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerServerHealth", method: "Docker/GetDockerServerHealth", system: "dokploy-api", attributes: [("url.template", .Str("/docker.getServerHealth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id)), ("sinceHours", distilled.told(req.since_hours))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_server_health_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +244,7 @@ pub fn get_docker_service_containers_by_app_name(req: GetDockerServiceContainers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerServiceContainersByAppName", method: "Docker/GetDockerServiceContainersByAppName", system: "dokploy-api", attributes: [("url.template", .Str("/docker.getServiceContainersByAppName"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appName", distilled.to_value(req.app_name)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_service_containers_by_app_name_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +274,7 @@ pub fn get_docker_stack_containers_by_app_name(req: GetDockerStackContainersByAp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetDockerStackContainersByAppName", method: "Docker/GetDockerStackContainersByAppName", system: "dokploy-api", attributes: [("url.template", .Str("/docker.getStackContainersByAppName"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appName", distilled.to_value(req.app_name)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_docker_stack_containers_by_app_name_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +306,7 @@ pub fn kill_docker_container(req: KillDockerContainerRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.KillDockerContainer", method: "Docker/KillDockerContainer", system: "dokploy-api", attributes: [("url.template", .Str("/docker.killContainer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kill_docker_container_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +336,7 @@ pub fn list_docker_container_files(req: ListDockerContainerFilesRequest) -> std.
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListDockerContainerFiles", method: "Docker/ListDockerContainerFiles", system: "dokploy-api", attributes: [("url.template", .Str("/docker.listContainerFiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("containerId", distilled.to_value(req.container_id)), ("path", distilled.to_value(req.path)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_docker_container_files_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +367,7 @@ pub fn read_docker_container_file(req: ReadDockerContainerFileRequest) -> std.js
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadDockerContainerFile", method: "Docker/ReadDockerContainerFile", system: "dokploy-api", attributes: [("url.template", .Str("/docker.readContainerFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("containerId", distilled.to_value(req.container_id)), ("path", distilled.to_value(req.path)), ("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_docker_container_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +399,7 @@ pub fn remove_docker_container(req: RemoveDockerContainerRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveDockerContainer", method: "Docker/RemoveDockerContainer", system: "dokploy-api", attributes: [("url.template", .Str("/docker.removeContainer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_docker_container_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +430,7 @@ pub fn restart_docker_container(req: RestartDockerContainerRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RestartDockerContainer", method: "Docker/RestartDockerContainer", system: "dokploy-api", attributes: [("url.template", .Str("/docker.restartContainer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_docker_container_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +461,7 @@ pub fn start_docker_container(req: StartDockerContainerRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StartDockerContainer", method: "Docker/StartDockerContainer", system: "dokploy-api", attributes: [("url.template", .Str("/docker.startContainer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_docker_container_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +492,7 @@ pub fn stop_docker_container(req: StopDockerContainerRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StopDockerContainer", method: "Docker/StopDockerContainer", system: "dokploy-api", attributes: [("url.template", .Str("/docker.stopContainer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_docker_container_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +527,7 @@ pub fn upload_docker_file_to_container(req: UploadDockerFileToContainerRequest) 
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UploadDockerFileToContainer", method: "Docker/UploadDockerFileToContainer", system: "dokploy-api", attributes: [("url.template", .Str("/docker.uploadFileToContainer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_docker_file_to_container_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +560,7 @@ pub fn write_docker_container_file(req: WriteDockerContainerFileRequest) -> std.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.WriteDockerContainerFile", method: "Docker/WriteDockerContainerFile", system: "dokploy-api", attributes: [("url.template", .Str("/docker.writeContainerFile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_docker_container_file_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

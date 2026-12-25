@@ -38,6 +38,7 @@ pub fn acknowledge_purchases_products(req: AcknowledgePurchasesProductsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.AcknowledgePurchasesProducts", method: "androidpublisher/AcknowledgePurchasesProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/products/{productId}/tokens/{token}:acknowledge")), ("gcp.token", .Str(req.token.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.to_value(req.token)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_purchases_products_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn acknowledge_purchases_subscriptions(req: AcknowledgePurchasesSubscription
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.AcknowledgePurchasesSubscriptions", method: "androidpublisher/AcknowledgePurchasesSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptions/{subscriptionId}/tokens/{token}:acknowledge")), ("gcp.subscription_id", .Str(req.subscription_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("packageName", distilled.to_value(req.package_name)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_purchases_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn activate_monetization_onetimeproducts_purchase_options_offers(req: Activa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.ActivateMonetizationOnetimeproductsPurchaseOptionsOffers", method: "androidpublisher/ActivateMonetizationOnetimeproductsPurchaseOptionsOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions/{purchaseOptionId}/offers/{offerId}:activate")), ("gcp.offer_id", .Str(req.offer_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.purchase_option_id", .Str(req.purchase_option_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("offerId", distilled.to_value(req.offer_id)), ("packageName", distilled.to_value(req.package_name)), ("purchaseOptionId", distilled.to_value(req.purchase_option_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_monetization_onetimeproducts_purchase_options_offers_match(f) }, { res, mode => distilled.json_body<OneTimeProductOffer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn activate_monetization_subscriptions_base_plans(req: ActivateMonetizationS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.ActivateMonetizationSubscriptionsBasePlans", method: "androidpublisher/ActivateMonetizationSubscriptionsBasePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}:activate")), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_monetization_subscriptions_base_plans_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +220,7 @@ pub fn activate_monetization_subscriptions_base_plans_offers(req: ActivateMoneti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.ActivateMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/ActivateMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers/{offerId}:activate")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_monetization_subscriptions_base_plans_offers_match(f) }, { res, mode => distilled.json_body<SubscriptionOffer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +262,7 @@ pub fn activateoffertargeting_purchases_subscriptionsv2(req: Activateoffertarget
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.ActivateoffertargetingPurchasesSubscriptionsv2", method: "androidpublisher/ActivateoffertargetingPurchasesSubscriptionsv2", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{purchaseToken}:activateOfferTargeting")), ("gcp.purchase_token", .Str(req.purchase_token.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("purchaseToken", distilled.to_value(req.purchase_token)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activateoffertargeting_purchases_subscriptionsv2_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +306,7 @@ pub fn addexternallyhosted_edits_apks(req: AddexternallyhostedEditsApksRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.AddexternallyhostedEditsApks", method: "androidpublisher/AddexternallyhostedEditsApks", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/apks/externallyHosted")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => addexternallyhosted_edits_apks_match(f) }, { res, mode => distilled.json_body<ApksAddExternallyHostedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +349,7 @@ pub fn add_targeting_apprecovery(req: AddTargetingApprecoveryRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.AddTargetingApprecovery", method: "androidpublisher/AddTargetingApprecovery", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/appRecoveries/{appRecoveryId}:addTargeting")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.app_recovery_id", .Str(req.app_recovery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("appRecoveryId", distilled.to_value(req.app_recovery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_targeting_apprecovery_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +390,7 @@ pub fn archive_monetization_subscriptions(req: ArchiveMonetizationSubscriptionsR
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.ArchiveMonetizationSubscriptions", method: "androidpublisher/ArchiveMonetizationSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}:archive")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_monetization_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +434,7 @@ pub fn batch_delete_inappproducts(req: BatchDeleteInappproductsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchDeleteInappproducts", method: "androidpublisher/BatchDeleteInappproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/inappproducts:batchDelete")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_inappproducts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +474,7 @@ pub fn batch_delete_monetization_onetimeproducts(req: BatchDeleteMonetizationOne
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchDeleteMonetizationOnetimeproducts", method: "androidpublisher/BatchDeleteMonetizationOnetimeproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts:batchDelete")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_monetization_onetimeproducts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -507,6 +518,7 @@ pub fn batch_delete_monetization_onetimeproducts_purchase_options(req: BatchDele
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchDeleteMonetizationOnetimeproductsPurchaseOptions", method: "androidpublisher/BatchDeleteMonetizationOnetimeproductsPurchaseOptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions:batchDelete")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_monetization_onetimeproducts_purchase_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +562,7 @@ pub fn batch_delete_monetization_onetimeproducts_purchase_options_offers(req: Ba
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchDeleteMonetizationOnetimeproductsPurchaseOptionsOffers", method: "androidpublisher/BatchDeleteMonetizationOnetimeproductsPurchaseOptionsOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions/{purchaseOptionId}/offers:batchDelete")), ("gcp.purchase_option_id", .Str(req.purchase_option_id.clone())), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("purchaseOptionId", distilled.to_value(req.purchase_option_id)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_monetization_onetimeproducts_purchase_options_offers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +600,7 @@ pub fn batch_get_inappproducts(req: BatchGetInappproductsRequest) -> Inappproduc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchGetInappproducts", method: "androidpublisher/BatchGetInappproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/inappproducts:batchGet")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sku", distilled.told(req.sku)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_inappproducts_match(f) }, { res, mode => distilled.json_body<InappproductsBatchGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -619,6 +633,7 @@ pub fn batch_get_monetization_onetimeproducts(req: BatchGetMonetizationOnetimepr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchGetMonetizationOnetimeproducts", method: "androidpublisher/BatchGetMonetizationOnetimeproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts:batchGet")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productIds", distilled.told(req.product_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_monetization_onetimeproducts_match(f) }, { res, mode => distilled.json_body<BatchGetOneTimeProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +675,7 @@ pub fn batch_get_monetization_onetimeproducts_purchase_options_offers(req: Batch
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchGetMonetizationOnetimeproductsPurchaseOptionsOffers", method: "androidpublisher/BatchGetMonetizationOnetimeproductsPurchaseOptionsOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions/{purchaseOptionId}/offers:batchGet")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.purchase_option_id", .Str(req.purchase_option_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id)), ("purchaseOptionId", distilled.to_value(req.purchase_option_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_monetization_onetimeproducts_purchase_options_offers_match(f) }, { res, mode => distilled.json_body<BatchGetOneTimeProductOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -694,6 +710,7 @@ pub fn batch_get_monetization_subscriptions(req: BatchGetMonetizationSubscriptio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchGetMonetizationSubscriptions", method: "androidpublisher/BatchGetMonetizationSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions:batchGet")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productIds", distilled.told(req.product_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_monetization_subscriptions_match(f) }, { res, mode => distilled.json_body<BatchGetSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +752,7 @@ pub fn batch_get_monetization_subscriptions_base_plans_offers(req: BatchGetMonet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchGetMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/BatchGetMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers:batchGet")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_monetization_subscriptions_base_plans_offers_match(f) }, { res, mode => distilled.json_body<BatchGetSubscriptionOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +787,7 @@ pub fn batchget_orders(req: BatchgetOrdersRequest) -> BatchGetOrdersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchgetOrders", method: "androidpublisher/BatchgetOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/orders:batchGet")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("orderIds", distilled.told(req.order_ids))], [], ["purchaseToken"], []) }
     match move distilled.execute(op, to, call, { f => batchget_orders_match(f) }, { res, mode => distilled.json_body<BatchGetOrdersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +829,7 @@ pub fn batch_migrate_prices_monetization_subscriptions_base_plans(req: BatchMigr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchMigratePricesMonetizationSubscriptionsBasePlans", method: "androidpublisher/BatchMigratePricesMonetizationSubscriptionsBasePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans:batchMigratePrices")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_migrate_prices_monetization_subscriptions_base_plans_match(f) }, { res, mode => distilled.json_body<BatchMigrateBasePlanPricesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +874,7 @@ pub fn batch_update_inappproducts(req: BatchUpdateInappproductsRequest) -> Inapp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchUpdateInappproducts", method: "androidpublisher/BatchUpdateInappproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/inappproducts:batchUpdate")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_inappproducts_match(f) }, { res, mode => distilled.json_body<InappproductsBatchUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -893,6 +914,7 @@ pub fn batch_update_monetization_onetimeproducts(req: BatchUpdateMonetizationOne
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchUpdateMonetizationOnetimeproducts", method: "androidpublisher/BatchUpdateMonetizationOnetimeproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts:batchUpdate")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_monetization_onetimeproducts_match(f) }, { res, mode => distilled.json_body<BatchUpdateOneTimeProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +958,7 @@ pub fn batch_update_monetization_onetimeproducts_purchase_options_offers(req: Ba
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchUpdateMonetizationOnetimeproductsPurchaseOptionsOffers", method: "androidpublisher/BatchUpdateMonetizationOnetimeproductsPurchaseOptionsOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions/{purchaseOptionId}/offers:batchUpdate")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.purchase_option_id", .Str(req.purchase_option_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("purchaseOptionId", distilled.to_value(req.purchase_option_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_monetization_onetimeproducts_purchase_options_offers_match(f) }, { res, mode => distilled.json_body<BatchUpdateOneTimeProductOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +999,7 @@ pub fn batch_update_monetization_subscriptions(req: BatchUpdateMonetizationSubsc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchUpdateMonetizationSubscriptions", method: "androidpublisher/BatchUpdateMonetizationSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions:batchUpdate")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_monetization_subscriptions_match(f) }, { res, mode => distilled.json_body<BatchUpdateSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1020,6 +1044,7 @@ pub fn batch_update_monetization_subscriptions_base_plans_offers(req: BatchUpdat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchUpdateMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/BatchUpdateMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers:batchUpdate")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id)), ("basePlanId", distilled.to_value(req.base_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_monetization_subscriptions_base_plans_offers_match(f) }, { res, mode => distilled.json_body<BatchUpdateSubscriptionOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1061,6 +1086,7 @@ pub fn batch_update_states_monetization_onetimeproducts_purchase_options(req: Ba
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptions", method: "androidpublisher/BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions:batchUpdateStates")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_states_monetization_onetimeproducts_purchase_options_match(f) }, { res, mode => distilled.json_body<BatchUpdatePurchaseOptionStatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1130,7 @@ pub fn batch_update_states_monetization_onetimeproducts_purchase_options_offers(
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptionsOffers", method: "androidpublisher/BatchUpdateStatesMonetizationOnetimeproductsPurchaseOptionsOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions/{purchaseOptionId}/offers:batchUpdateStates")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.purchase_option_id", .Str(req.purchase_option_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name)), ("purchaseOptionId", distilled.to_value(req.purchase_option_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_states_monetization_onetimeproducts_purchase_options_offers_match(f) }, { res, mode => distilled.json_body<BatchUpdateOneTimeProductOfferStatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1174,7 @@ pub fn batch_update_states_monetization_subscriptions_base_plans(req: BatchUpdat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchUpdateStatesMonetizationSubscriptionsBasePlans", method: "androidpublisher/BatchUpdateStatesMonetizationSubscriptionsBasePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans:batchUpdateStates")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_states_monetization_subscriptions_base_plans_match(f) }, { res, mode => distilled.json_body<BatchUpdateBasePlanStatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1191,6 +1219,7 @@ pub fn batch_update_states_monetization_subscriptions_base_plans_offers(req: Bat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.BatchUpdateStatesMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/BatchUpdateStatesMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers:batchUpdateStates")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_states_monetization_subscriptions_base_plans_offers_match(f) }, { res, mode => distilled.json_body<BatchUpdateSubscriptionOfferStatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1232,6 +1261,7 @@ pub fn cancel_apprecovery(req: CancelApprecoveryRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CancelApprecovery", method: "androidpublisher/CancelApprecovery", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/appRecoveries/{appRecoveryId}:cancel")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.app_recovery_id", .Str(req.app_recovery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("appRecoveryId", distilled.to_value(req.app_recovery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_apprecovery_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1277,6 +1307,7 @@ pub fn cancel_monetization_onetimeproducts_purchase_options_offers(req: CancelMo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CancelMonetizationOnetimeproductsPurchaseOptionsOffers", method: "androidpublisher/CancelMonetizationOnetimeproductsPurchaseOptionsOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions/{purchaseOptionId}/offers/{offerId}:cancel")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.offer_id", .Str(req.offer_id.clone())), ("gcp.purchase_option_id", .Str(req.purchase_option_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name)), ("offerId", distilled.to_value(req.offer_id)), ("purchaseOptionId", distilled.to_value(req.purchase_option_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_monetization_onetimeproducts_purchase_options_offers_match(f) }, { res, mode => distilled.json_body<OneTimeProductOffer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1350,7 @@ pub fn cancelplantransition_purchases_subscriptionsv2(req: CancelplantransitionP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CancelplantransitionPurchasesSubscriptionsv2", method: "androidpublisher/CancelplantransitionPurchasesSubscriptionsv2", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{token}:cancelPlanTransition")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancelplantransition_purchases_subscriptionsv2_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1390,7 @@ pub fn cancel_purchases_subscriptions(req: CancelPurchasesSubscriptionsRequest) 
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidpublisher.CancelPurchasesSubscriptions", method: "androidpublisher/CancelPurchasesSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptions/{subscriptionId}/tokens/{token}:cancel")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.token", .Str(req.token.clone())), ("gcp.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("token", distilled.to_value(req.token)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_purchases_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1399,6 +1432,7 @@ pub fn cancel_purchases_subscriptionsv2(req: CancelPurchasesSubscriptionsv2Reque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CancelPurchasesSubscriptionsv2", method: "androidpublisher/CancelPurchasesSubscriptionsv2", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{token}:cancel")), ("gcp.token", .Str(req.token.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.to_value(req.token)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_purchases_subscriptionsv2_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1474,7 @@ pub fn commit_edits(req: CommitEditsRequest) -> AppEdit
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidpublisher.CommitEdits", method: "androidpublisher/CommitEdits", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}:commit")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("changesInReviewBehavior", distilled.told(req.changes_in_review_behavior)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id)), ("changesNotSentForReview", distilled.told(req.changes_not_sent_for_review))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_edits_match(f) }, { res, mode => distilled.json_body<AppEdit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1477,6 +1512,7 @@ pub fn consume_purchases_products(req: ConsumePurchasesProductsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ConsumePurchasesProducts", method: "androidpublisher/ConsumePurchasesProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/products/{productId}/tokens/{token}:consume")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => consume_purchases_products_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1518,6 +1554,7 @@ pub fn convert_region_prices_monetization(req: ConvertRegionPricesMonetizationRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.ConvertRegionPricesMonetization", method: "androidpublisher/ConvertRegionPricesMonetization", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/pricing:convertRegionPrices")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convert_region_prices_monetization_match(f) }, { res, mode => distilled.json_body<ConvertRegionPricesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1563,6 +1600,7 @@ pub fn create_applications_device_tier_configs(req: CreateApplicationsDeviceTier
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateApplicationsDeviceTierConfigs", method: "androidpublisher/CreateApplicationsDeviceTierConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/deviceTierConfigs")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowUnknownDevices", distilled.told(req.allow_unknown_devices)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_applications_device_tier_configs_match(f) }, { res, mode => distilled.json_body<DeviceTierConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1604,6 +1642,7 @@ pub fn create_apprecovery(req: CreateApprecoveryRequest) -> AppRecoveryAction
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateApprecovery", method: "androidpublisher/CreateApprecovery", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/appRecoveries")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_apprecovery_match(f) }, { res, mode => distilled.json_body<AppRecoveryAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1643,6 +1682,7 @@ pub fn createappstorehostedapp_appstoreappsreview(req: CreateappstorehostedappAp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateappstorehostedappAppstoreappsreview", method: "androidpublisher/CreateappstorehostedappAppstoreappsreview", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstore/{appStorePackageName}/apps:create")), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appStorePackageName", distilled.to_value(req.app_store_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => createappstorehostedapp_appstoreappsreview_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1686,6 +1726,7 @@ pub fn create_edits_tracks(req: CreateEditsTracksRequest) -> Track
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateEditsTracks", method: "androidpublisher/CreateEditsTracks", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/tracks")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_edits_tracks_match(f) }, { res, mode => distilled.json_body<Track>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1744,6 +1785,7 @@ pub fn createexternaltransaction_externaltransactions(req: Createexternaltransac
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateexternaltransactionExternaltransactions", method: "androidpublisher/CreateexternaltransactionExternaltransactions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+parent}/externalTransactions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("externalTransactionId", distilled.told(req.external_transaction_id)), ("parent", distilled.to_value(req.parent))], ["externalTransactionToken"], ["externalTransactionToken"], []) }
     match move distilled.execute(op, to, call, { f => createexternaltransaction_externaltransactions_match(f) }, { res, mode => distilled.json_body<ExternalTransaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1785,6 +1827,7 @@ pub fn create_grants(req: CreateGrantsRequest) -> Grant
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateGrants", method: "androidpublisher/CreateGrants", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+parent}/grants")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_grants_match(f) }, { res, mode => distilled.json_body<Grant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1834,6 +1877,7 @@ pub fn create_monetization_subscriptions(req: CreateMonetizationSubscriptionsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateMonetizationSubscriptions", method: "androidpublisher/CreateMonetizationSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("regionsVersion.version", distilled.told(req.regions_version_version)), ("productId", distilled.told(req.product_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monetization_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1891,6 +1935,7 @@ pub fn create_monetization_subscriptions_base_plans_offers(req: CreateMonetizati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/CreateMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("regionsVersion.version", distilled.told(req.regions_version_version)), ("offerId", distilled.told(req.offer_id)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monetization_subscriptions_base_plans_offers_match(f) }, { res, mode => distilled.json_body<SubscriptionOffer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1935,6 +1980,7 @@ pub fn create_systemapks_variants(req: CreateSystemapksVariantsRequest) -> Varia
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateSystemapksVariants", method: "androidpublisher/CreateSystemapksVariants", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/systemApks/{versionCode}/variants")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.version_code", .Str(req.version_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("versionCode", distilled.to_value(req.version_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_systemapks_variants_match(f) }, { res, mode => distilled.json_body<Variant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1980,6 +2026,7 @@ pub fn create_users(req: CreateUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.CreateUsers", method: "androidpublisher/CreateUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2019,6 +2066,7 @@ pub fn data_safety_applications(req: DataSafetyApplicationsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.DataSafetyApplications", method: "androidpublisher/DataSafetyApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/dataSafety")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => data_safety_applications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2064,6 +2112,7 @@ pub fn deactivate_monetization_onetimeproducts_purchase_options_offers(req: Deac
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.DeactivateMonetizationOnetimeproductsPurchaseOptionsOffers", method: "androidpublisher/DeactivateMonetizationOnetimeproductsPurchaseOptionsOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions/{purchaseOptionId}/offers/{offerId}:deactivate")), ("gcp.purchase_option_id", .Str(req.purchase_option_id.clone())), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("purchaseOptionId", distilled.to_value(req.purchase_option_id)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_monetization_onetimeproducts_purchase_options_offers_match(f) }, { res, mode => distilled.json_body<OneTimeProductOffer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2157,7 @@ pub fn deactivate_monetization_subscriptions_base_plans(req: DeactivateMonetizat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.DeactivateMonetizationSubscriptionsBasePlans", method: "androidpublisher/DeactivateMonetizationSubscriptionsBasePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}:deactivate")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_monetization_subscriptions_base_plans_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2154,6 +2204,7 @@ pub fn deactivate_monetization_subscriptions_base_plans_offers(req: DeactivateMo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.DeactivateMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/DeactivateMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers/{offerId}:deactivate")), ("gcp.offer_id", .Str(req.offer_id.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("offerId", distilled.to_value(req.offer_id)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_monetization_subscriptions_base_plans_offers_match(f) }, { res, mode => distilled.json_body<SubscriptionOffer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2195,6 +2246,7 @@ pub fn deactivateoffertargeting_purchases_subscriptionsv2(req: Deactivateofferta
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.DeactivateoffertargetingPurchasesSubscriptionsv2", method: "androidpublisher/DeactivateoffertargetingPurchasesSubscriptionsv2", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{purchaseToken}:deactivateOfferTargeting")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.purchase_token", .Str(req.purchase_token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("purchaseToken", distilled.to_value(req.purchase_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivateoffertargeting_purchases_subscriptionsv2_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2239,6 +2291,7 @@ pub fn defer_purchases_subscriptions(req: DeferPurchasesSubscriptionsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.DeferPurchasesSubscriptions", method: "androidpublisher/DeferPurchasesSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptions/{subscriptionId}/tokens/{token}:defer")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.token", .Str(req.token.clone())), ("gcp.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("token", distilled.to_value(req.token)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => defer_purchases_subscriptions_match(f) }, { res, mode => distilled.json_body<SubscriptionPurchasesDeferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2280,6 +2333,7 @@ pub fn defer_purchases_subscriptionsv2(req: DeferPurchasesSubscriptionsv2Request
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.DeferPurchasesSubscriptionsv2", method: "androidpublisher/DeferPurchasesSubscriptionsv2", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{token}:defer")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => defer_purchases_subscriptionsv2_match(f) }, { res, mode => distilled.json_body<DeferSubscriptionPurchaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2321,6 +2375,7 @@ pub fn deleteall_edits_images(req: DeleteallEditsImagesRequest) -> ImagesDeleteA
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings/{language}/{imageType}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.language", .Str(req.language.clone()))]
     distilled.set_fact(mut facts, "gcp.image_type", .Str(req.image_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteallEditsImages", method: "androidpublisher/DeleteallEditsImages", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("imageType", distilled.to_value(req.image_type)), ("packageName", distilled.to_value(req.package_name)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deleteall_edits_images_match(f) }, { res, mode => distilled.json_body<ImagesDeleteAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2356,6 +2411,7 @@ pub fn deleteall_edits_listings(req: DeleteallEditsListingsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteallEditsListings", method: "androidpublisher/DeleteallEditsListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deleteall_edits_listings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2390,6 +2446,7 @@ pub fn delete_edits(req: DeleteEditsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteEdits", method: "androidpublisher/DeleteEdits", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edits_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2432,6 +2489,7 @@ pub fn delete_edits_images(req: DeleteEditsImagesRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings/{language}/{imageType}/{imageId}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.image_id", .Str(req.image_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.language", .Str(req.language.clone()))]
     distilled.set_fact(mut facts, "gcp.image_type", .Str(req.image_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteEditsImages", method: "androidpublisher/DeleteEditsImages", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("imageType", distilled.to_value(req.image_type)), ("imageId", distilled.to_value(req.image_id)), ("packageName", distilled.to_value(req.package_name)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edits_images_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2468,6 +2526,7 @@ pub fn delete_edits_listings(req: DeleteEditsListingsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteEditsListings", method: "androidpublisher/DeleteEditsListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings/{language}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.language", .Str(req.language.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("language", distilled.to_value(req.language)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edits_listings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2500,6 +2559,7 @@ pub fn delete_grants(req: DeleteGrantsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteGrants", method: "androidpublisher/DeleteGrants", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_grants_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2540,6 +2600,7 @@ pub fn delete_inappproducts(req: DeleteInappproductsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteInappproducts", method: "androidpublisher/DeleteInappproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/inappproducts/{sku}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.sku", .Str(req.sku.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("sku", distilled.to_value(req.sku)), ("latencyTolerance", distilled.told(req.latency_tolerance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inappproducts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2577,6 +2638,7 @@ pub fn delete_monetization_onetimeproducts(req: DeleteMonetizationOnetimeproduct
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteMonetizationOnetimeproducts", method: "androidpublisher/DeleteMonetizationOnetimeproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id)), ("latencyTolerance", distilled.told(req.latency_tolerance))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monetization_onetimeproducts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2612,6 +2674,7 @@ pub fn delete_monetization_subscriptions(req: DeleteMonetizationSubscriptionsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteMonetizationSubscriptions", method: "androidpublisher/DeleteMonetizationSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monetization_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2648,6 +2711,7 @@ pub fn delete_monetization_subscriptions_base_plans(req: DeleteMonetizationSubsc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteMonetizationSubscriptionsBasePlans", method: "androidpublisher/DeleteMonetizationSubscriptionsBasePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}")), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monetization_subscriptions_base_plans_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2686,6 +2750,7 @@ pub fn delete_monetization_subscriptions_base_plans_offers(req: DeleteMonetizati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/DeleteMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers/{offerId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.offer_id", .Str(req.offer_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("offerId", distilled.to_value(req.offer_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monetization_subscriptions_base_plans_offers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2718,6 +2783,7 @@ pub fn delete_users(req: DeleteUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Androidpublisher.DeleteUsers", method: "androidpublisher/DeleteUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2759,6 +2825,7 @@ pub fn deploy_apprecovery(req: DeployApprecoveryRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.DeployApprecovery", method: "androidpublisher/DeployApprecovery", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/appRecoveries/{appRecoveryId}:deploy")), ("gcp.app_recovery_id", .Str(req.app_recovery_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appRecoveryId", distilled.to_value(req.app_recovery_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_apprecovery_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2796,6 +2863,7 @@ pub fn download_generatedapks(req: DownloadGeneratedapksRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/generatedApks/{versionCode}/downloads/{downloadId}:download")), ("gcp.download_id", .Str(req.download_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "gcp.version_code", .Int(req.version_code))
     let op = described(distilled.Operation { name: "Androidpublisher.DownloadGeneratedapks", method: "androidpublisher/DownloadGeneratedapks", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("downloadId", distilled.to_value(req.download_id)), ("packageName", distilled.to_value(req.package_name)), ("versionCode", distilled.to_value(req.version_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_generatedapks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2831,6 +2899,7 @@ pub fn download_systemapks_variants(req: DownloadSystemapksVariantsRequest) -> (
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/systemApks/{versionCode}/variants/{variantId}:download")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.version_code", .Str(req.version_code.clone()))]
     distilled.set_fact(mut facts, "gcp.variant_id", .Int(req.variant_id))
     let op = described(distilled.Operation { name: "Androidpublisher.DownloadSystemapksVariants", method: "androidpublisher/DownloadSystemapksVariants", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("versionCode", distilled.to_value(req.version_code)), ("variantId", distilled.to_value(req.variant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_systemapks_variants_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2877,6 +2946,7 @@ pub fn enroll_app_appsigning(req: EnrollAppAppsigningRequest) -> EnrollAppRespon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.EnrollAppAppsigning", method: "androidpublisher/EnrollAppAppsigning", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{name}/appSigning:enrollApp")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enroll_app_appsigning_match(f) }, { res, mode => distilled.json_body<EnrollAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2909,6 +2979,7 @@ pub fn get_applications_device_tier_configs(req: GetApplicationsDeviceTierConfig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetApplicationsDeviceTierConfigs", method: "androidpublisher/GetApplicationsDeviceTierConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/deviceTierConfigs/{deviceTierConfigId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.device_tier_config_id", .Str(req.device_tier_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("deviceTierConfigId", distilled.to_value(req.device_tier_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_applications_device_tier_configs_match(f) }, { res, mode => distilled.json_body<DeviceTierConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2939,6 +3010,7 @@ pub fn get_appstorecatalog_recentappviews(req: GetAppstorecatalogRecentappviewsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetAppstorecatalogRecentappviews", method: "androidpublisher/GetAppstorecatalogRecentappviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstorecatalog/{appStorePackageName}/recentAppViews/{playAppPackageName}")), ("gcp.play_app_package_name", .Str(req.play_app_package_name.clone())), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("playAppPackageName", distilled.to_value(req.play_app_package_name)), ("appStorePackageName", distilled.to_value(req.app_store_package_name))], [], ["deliveryToken"], []) }
     match move distilled.execute(op, to, call, { f => get_appstorecatalog_recentappviews_match(f) }, { res, mode => distilled.json_body<RecentAppView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2969,6 +3041,7 @@ pub fn get_edits(req: GetEditsRequest) -> AppEdit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetEdits", method: "androidpublisher/GetEdits", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edits_match(f) }, { res, mode => distilled.json_body<AppEdit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3001,6 +3074,7 @@ pub fn get_edits_countryavailability(req: GetEditsCountryavailabilityRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetEditsCountryavailability", method: "androidpublisher/GetEditsCountryavailability", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/countryAvailability/{track}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.track", .Str(req.track.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id)), ("track", distilled.to_value(req.track))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edits_countryavailability_match(f) }, { res, mode => distilled.json_body<TrackCountryAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3032,6 +3106,7 @@ pub fn get_edits_details(req: GetEditsDetailsRequest) -> AppDetails
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetEditsDetails", method: "androidpublisher/GetEditsDetails", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/details")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edits_details_match(f) }, { res, mode => distilled.json_body<AppDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3069,6 +3144,7 @@ pub fn get_edits_expansionfiles(req: GetEditsExpansionfilesRequest) -> Expansion
     distilled.set_fact(mut facts, "gcp.apk_version_code", .Int(req.apk_version_code))
     distilled.set_fact(mut facts, "gcp.expansion_file_type", .Str(req.expansion_file_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.GetEditsExpansionfiles", method: "androidpublisher/GetEditsExpansionfiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("apkVersionCode", distilled.to_value(req.apk_version_code)), ("editId", distilled.to_value(req.edit_id)), ("expansionFileType", distilled.to_value(req.expansion_file_type)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edits_expansionfiles_match(f) }, { res, mode => distilled.json_body<ExpansionFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3101,6 +3177,7 @@ pub fn get_edits_listings(req: GetEditsListingsRequest) -> Listing
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetEditsListings", method: "androidpublisher/GetEditsListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings/{language}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edits_listings_match(f) }, { res, mode => distilled.json_body<Listing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3133,6 +3210,7 @@ pub fn get_edits_testers(req: GetEditsTestersRequest) -> Testers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetEditsTesters", method: "androidpublisher/GetEditsTesters", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/testers/{track}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.track", .Str(req.track.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("track", distilled.to_value(req.track)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edits_testers_match(f) }, { res, mode => distilled.json_body<Testers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3165,6 +3243,7 @@ pub fn get_edits_tracks(req: GetEditsTracksRequest) -> Track
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetEditsTracks", method: "androidpublisher/GetEditsTracks", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/tracks/{track}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.track", .Str(req.track.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id)), ("track", distilled.to_value(req.track))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edits_tracks_match(f) }, { res, mode => distilled.json_body<Track>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3195,6 +3274,7 @@ pub fn getexternaltransaction_externaltransactions(req: GetexternaltransactionEx
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetexternaltransactionExternaltransactions", method: "androidpublisher/GetexternaltransactionExternaltransactions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["externalTransactionToken"], []) }
     match move distilled.execute(op, to, call, { f => getexternaltransaction_externaltransactions_match(f) }, { res, mode => distilled.json_body<ExternalTransaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3228,6 +3308,7 @@ pub fn get_inappproducts(req: GetInappproductsRequest) -> InAppProduct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetInappproducts", method: "androidpublisher/GetInappproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/inappproducts/{sku}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.sku", .Str(req.sku.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("sku", distilled.to_value(req.sku))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inappproducts_match(f) }, { res, mode => distilled.json_body<InAppProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3258,6 +3339,7 @@ pub fn get_monetization_onetimeproducts(req: GetMonetizationOnetimeproductsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetMonetizationOnetimeproducts", method: "androidpublisher/GetMonetizationOnetimeproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monetization_onetimeproducts_match(f) }, { res, mode => distilled.json_body<OneTimeProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3288,6 +3370,7 @@ pub fn get_monetization_subscriptions(req: GetMonetizationSubscriptionsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetMonetizationSubscriptions", method: "androidpublisher/GetMonetizationSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monetization_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3322,6 +3405,7 @@ pub fn get_monetization_subscriptions_base_plans_offers(req: GetMonetizationSubs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/GetMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers/{offerId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.offer_id", .Str(req.offer_id.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id)), ("offerId", distilled.to_value(req.offer_id)), ("basePlanId", distilled.to_value(req.base_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monetization_subscriptions_base_plans_offers_match(f) }, { res, mode => distilled.json_body<SubscriptionOffer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3352,6 +3436,7 @@ pub fn get_orders(req: GetOrdersRequest) -> Order
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetOrders", method: "androidpublisher/GetOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/orders/{orderId}")), ("gcp.order_id", .Str(req.order_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderId", distilled.to_value(req.order_id)), ("packageName", distilled.to_value(req.package_name))], [], ["purchaseToken"], []) }
     match move distilled.execute(op, to, call, { f => get_orders_match(f) }, { res, mode => distilled.json_body<Order>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3382,6 +3467,7 @@ pub fn getproductpurchasev2_purchases_productsv2(req: Getproductpurchasev2Purcha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.Getproductpurchasev2PurchasesProductsv2", method: "androidpublisher/Getproductpurchasev2PurchasesProductsv2", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/productsv2/tokens/{token}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("token", distilled.to_value(req.token))], [], ["offerToken"], []) }
     match move distilled.execute(op, to, call, { f => getproductpurchasev2_purchases_productsv2_match(f) }, { res, mode => distilled.json_body<ProductPurchaseV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3414,6 +3500,7 @@ pub fn get_purchases_products(req: GetPurchasesProductsRequest) -> ProductPurcha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetPurchasesProducts", method: "androidpublisher/GetPurchasesProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/products/{productId}/tokens/{token}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id)), ("token", distilled.to_value(req.token))], [], ["purchaseToken"], []) }
     match move distilled.execute(op, to, call, { f => get_purchases_products_match(f) }, { res, mode => distilled.json_body<ProductPurchase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3444,6 +3531,7 @@ pub fn get_purchases_subscriptionsv2(req: GetPurchasesSubscriptionsv2Request) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetPurchasesSubscriptionsv2", method: "androidpublisher/GetPurchasesSubscriptionsv2", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{token}")), ("gcp.token", .Str(req.token.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.to_value(req.token)), ("packageName", distilled.to_value(req.package_name))], [], ["expiredPurchaseToken", "linkedPurchaseToken"], []) }
     match move distilled.execute(op, to, call, { f => get_purchases_subscriptionsv2_match(f) }, { res, mode => distilled.json_body<SubscriptionPurchaseV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3477,6 +3565,7 @@ pub fn get_reviews(req: GetReviewsRequest) -> Review
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.GetReviews", method: "androidpublisher/GetReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/reviews/{reviewId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("reviewId", distilled.to_value(req.review_id)), ("translationLanguage", distilled.told(req.translation_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reviews_match(f) }, { res, mode => distilled.json_body<Review>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3511,6 +3600,7 @@ pub fn get_systemapks_variants(req: GetSystemapksVariantsRequest) -> Variant
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/systemApks/{versionCode}/variants/{variantId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.version_code", .Str(req.version_code.clone()))]
     distilled.set_fact(mut facts, "gcp.variant_id", .Int(req.variant_id))
     let op = described(distilled.Operation { name: "Androidpublisher.GetSystemapksVariants", method: "androidpublisher/GetSystemapksVariants", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("variantId", distilled.to_value(req.variant_id)), ("packageName", distilled.to_value(req.package_name)), ("versionCode", distilled.to_value(req.version_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_systemapks_variants_match(f) }, { res, mode => distilled.json_body<Variant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3549,6 +3639,7 @@ pub fn insert_edits(req: InsertEditsRequest) -> AppEdit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.InsertEdits", method: "androidpublisher/InsertEdits", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_edits_match(f) }, { res, mode => distilled.json_body<AppEdit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3605,6 +3696,7 @@ pub fn insert_inappproducts(req: InsertInappproductsRequest) -> InAppProduct
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.InsertInappproducts", method: "androidpublisher/InsertInappproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/inappproducts")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("autoConvertMissingPrices", distilled.told(req.auto_convert_missing_prices))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_inappproducts_match(f) }, { res, mode => distilled.json_body<InAppProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3642,6 +3734,7 @@ pub fn list_applications_device_tier_configs(req: ListApplicationsDeviceTierConf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListApplicationsDeviceTierConfigs", method: "androidpublisher/ListApplicationsDeviceTierConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/deviceTierConfigs")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_device_tier_configs_match(f) }, { res, mode => distilled.json_body<ListDeviceTierConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3688,6 +3781,7 @@ pub fn list_applications_tracks_releases(req: ListApplicationsTracksReleasesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListApplicationsTracksReleases", method: "androidpublisher/ListApplicationsTracksReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_tracks_releases_match(f) }, { res, mode => distilled.json_body<ListReleaseSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3721,6 +3815,7 @@ pub fn list_apprecovery(req: ListApprecoveryRequest) -> ListAppRecoveriesRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListApprecovery", method: "androidpublisher/ListApprecovery", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/appRecoveries")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("versionCode", distilled.told(req.version_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apprecovery_match(f) }, { res, mode => distilled.json_body<ListAppRecoveriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3762,6 +3857,7 @@ pub fn list_appstorecatalog_recentupdateevents(req: ListAppstorecatalogRecentupd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListAppstorecatalogRecentupdateevents", method: "androidpublisher/ListAppstorecatalogRecentupdateevents", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstorecatalog/{appStorePackageName}/recentUpdateEvents")), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appStorePackageName", distilled.to_value(req.app_store_package_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_appstorecatalog_recentupdateevents_match(f) }, { res, mode => distilled.json_body<ListRecentUpdateEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3809,6 +3905,7 @@ pub fn list_edits_apks(req: ListEditsApksRequest) -> ApksListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListEditsApks", method: "androidpublisher/ListEditsApks", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/apks")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_edits_apks_match(f) }, { res, mode => distilled.json_body<ApksListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3840,6 +3937,7 @@ pub fn list_edits_bundles(req: ListEditsBundlesRequest) -> BundlesListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListEditsBundles", method: "androidpublisher/ListEditsBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/bundles")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_edits_bundles_match(f) }, { res, mode => distilled.json_body<BundlesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3876,6 +3974,7 @@ pub fn list_edits_images(req: ListEditsImagesRequest) -> ImagesListResponse
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings/{language}/{imageType}")), ("gcp.language", .Str(req.language.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))]
     distilled.set_fact(mut facts, "gcp.image_type", .Str(req.image_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.ListEditsImages", method: "androidpublisher/ListEditsImages", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("imageType", distilled.to_value(req.image_type)), ("language", distilled.to_value(req.language)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_edits_images_match(f) }, { res, mode => distilled.json_body<ImagesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3907,6 +4006,7 @@ pub fn list_edits_listings(req: ListEditsListingsRequest) -> ListingsListRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListEditsListings", method: "androidpublisher/ListEditsListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_edits_listings_match(f) }, { res, mode => distilled.json_body<ListingsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3938,6 +4038,7 @@ pub fn list_edits_tracks(req: ListEditsTracksRequest) -> TracksListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListEditsTracks", method: "androidpublisher/ListEditsTracks", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/tracks")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_edits_tracks_match(f) }, { res, mode => distilled.json_body<TracksListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3970,6 +4071,7 @@ pub fn list_generatedapks(req: ListGeneratedapksRequest) -> GeneratedApksListRes
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/generatedApks/{versionCode}")), ("gcp.package_name", .Str(req.package_name.clone()))]
     distilled.set_fact(mut facts, "gcp.version_code", .Int(req.version_code))
     let op = described(distilled.Operation { name: "Androidpublisher.ListGeneratedapks", method: "androidpublisher/ListGeneratedapks", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("versionCode", distilled.to_value(req.version_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_generatedapks_match(f) }, { res, mode => distilled.json_body<GeneratedApksListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4014,6 +4116,7 @@ pub fn list_inappproducts(req: ListInappproductsRequest) -> InappproductsListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListInappproducts", method: "androidpublisher/ListInappproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/inappproducts")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.told(req.token)), ("maxResults", distilled.told(req.max_results)), ("startIndex", distilled.told(req.start_index)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inappproducts_match(f) }, { res, mode => distilled.json_body<InappproductsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4049,6 +4152,7 @@ pub fn list_monetization_onetimeproducts(req: ListMonetizationOnetimeproductsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListMonetizationOnetimeproducts", method: "androidpublisher/ListMonetizationOnetimeproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("packageName", distilled.to_value(req.package_name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monetization_onetimeproducts_match(f) }, { res, mode => distilled.json_body<ListOneTimeProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4104,6 +4208,7 @@ pub fn list_monetization_onetimeproducts_purchase_options_offers(req: ListMoneti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListMonetizationOnetimeproductsPurchaseOptionsOffers", method: "androidpublisher/ListMonetizationOnetimeproductsPurchaseOptionsOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/oneTimeProducts/{productId}/purchaseOptions/{purchaseOptionId}/offers")), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.purchase_option_id", .Str(req.purchase_option_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("productId", distilled.to_value(req.product_id)), ("pageToken", distilled.told(req.page_token)), ("purchaseOptionId", distilled.to_value(req.purchase_option_id)), ("pageSize", distilled.told(req.page_size)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monetization_onetimeproducts_purchase_options_offers_match(f) }, { res, mode => distilled.json_body<ListOneTimeProductOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4158,6 +4263,7 @@ pub fn list_monetization_subscriptions(req: ListMonetizationSubscriptionsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListMonetizationSubscriptions", method: "androidpublisher/ListMonetizationSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("packageName", distilled.to_value(req.package_name)), ("pageToken", distilled.told(req.page_token)), ("showArchived", distilled.told(req.show_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monetization_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4213,6 +4319,7 @@ pub fn list_monetization_subscriptions_base_plans_offers(req: ListMonetizationSu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/ListMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers")), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monetization_subscriptions_base_plans_offers_match(f) }, { res, mode => distilled.json_body<ListSubscriptionOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4279,6 +4386,7 @@ pub fn list_purchases_voidedpurchases(req: ListPurchasesVoidedpurchasesRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListPurchasesVoidedpurchases", method: "androidpublisher/ListPurchasesVoidedpurchases", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/voidedpurchases")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeQuantityBasedPartialRefund", distilled.told(req.include_quantity_based_partial_refund)), ("token", distilled.told(req.token)), ("type", distilled.told(req.r#type)), ("maxResults", distilled.told(req.max_results)), ("packageName", distilled.to_value(req.package_name)), ("endTime", distilled.told(req.end_time)), ("startTime", distilled.told(req.start_time)), ("startIndex", distilled.told(req.start_index))], [], ["purchaseToken"], []) }
     match move distilled.execute(op, to, call, { f => list_purchases_voidedpurchases_match(f) }, { res, mode => distilled.json_body<VoidedPurchasesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4320,6 +4428,7 @@ pub fn list_reviews(req: ListReviewsRequest) -> ReviewsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListReviews", method: "androidpublisher/ListReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/reviews")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("startIndex", distilled.told(req.start_index)), ("packageName", distilled.to_value(req.package_name)), ("token", distilled.told(req.token)), ("maxResults", distilled.told(req.max_results)), ("translationLanguage", distilled.told(req.translation_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reviews_match(f) }, { res, mode => distilled.json_body<ReviewsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4351,6 +4460,7 @@ pub fn list_systemapks_variants(req: ListSystemapksVariantsRequest) -> SystemApk
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListSystemapksVariants", method: "androidpublisher/ListSystemapksVariants", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/systemApks/{versionCode}/variants")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.version_code", .Str(req.version_code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("versionCode", distilled.to_value(req.version_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_systemapks_variants_match(f) }, { res, mode => distilled.json_body<SystemApksListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4386,6 +4496,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ListUsers", method: "androidpublisher/ListUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4447,6 +4558,7 @@ pub fn migrate_prices_monetization_subscriptions_base_plans(req: MigratePricesMo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.MigratePricesMonetizationSubscriptionsBasePlans", method: "androidpublisher/MigratePricesMonetizationSubscriptionsBasePlans", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}:migratePrices")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => migrate_prices_monetization_subscriptions_base_plans_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4491,6 +4603,7 @@ pub fn patch_edits_details(req: PatchEditsDetailsRequest) -> AppDetails
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchEditsDetails", method: "androidpublisher/PatchEditsDetails", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/details")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_edits_details_match(f) }, { res, mode => distilled.json_body<AppDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4540,6 +4653,7 @@ pub fn patch_edits_expansionfiles(req: PatchEditsExpansionfilesRequest) -> Expan
     distilled.set_fact(mut facts, "gcp.apk_version_code", .Int(req.apk_version_code))
     distilled.set_fact(mut facts, "gcp.expansion_file_type", .Str(req.expansion_file_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.PatchEditsExpansionfiles", method: "androidpublisher/PatchEditsExpansionfiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("apkVersionCode", distilled.to_value(req.apk_version_code)), ("packageName", distilled.to_value(req.package_name)), ("expansionFileType", distilled.to_value(req.expansion_file_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_edits_expansionfiles_match(f) }, { res, mode => distilled.json_body<ExpansionFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4585,6 +4699,7 @@ pub fn patch_edits_listings(req: PatchEditsListingsRequest) -> Listing
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchEditsListings", method: "androidpublisher/PatchEditsListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings/{language}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_edits_listings_match(f) }, { res, mode => distilled.json_body<Listing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4627,6 +4742,7 @@ pub fn patch_edits_testers(req: PatchEditsTestersRequest) -> Testers
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchEditsTesters", method: "androidpublisher/PatchEditsTesters", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/testers/{track}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.track", .Str(req.track.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("track", distilled.to_value(req.track)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_edits_testers_match(f) }, { res, mode => distilled.json_body<Testers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4669,6 +4785,7 @@ pub fn patch_edits_tracks(req: PatchEditsTracksRequest) -> Track
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchEditsTracks", method: "androidpublisher/PatchEditsTracks", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/tracks/{track}")), ("gcp.track", .Str(req.track.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("track", distilled.to_value(req.track)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_edits_tracks_match(f) }, { res, mode => distilled.json_body<Track>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4711,6 +4828,7 @@ pub fn patch_grants(req: PatchGrantsRequest) -> Grant
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchGrants", method: "androidpublisher/PatchGrants", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_grants_match(f) }, { res, mode => distilled.json_body<Grant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4770,6 +4888,7 @@ pub fn patch_inappproducts(req: PatchInappproductsRequest) -> InAppProduct
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchInappproducts", method: "androidpublisher/PatchInappproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/inappproducts/{sku}")), ("gcp.sku", .Str(req.sku.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("autoConvertMissingPrices", distilled.told(req.auto_convert_missing_prices)), ("latencyTolerance", distilled.told(req.latency_tolerance)), ("sku", distilled.to_value(req.sku)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_inappproducts_match(f) }, { res, mode => distilled.json_body<InAppProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4827,6 +4946,7 @@ pub fn patch_monetization_onetimeproducts(req: PatchMonetizationOnetimeproductsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchMonetizationOnetimeproducts", method: "androidpublisher/PatchMonetizationOnetimeproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/onetimeproducts/{productId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("latencyTolerance", distilled.told(req.latency_tolerance)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id)), ("regionsVersion.version", distilled.told(req.regions_version_version)), ("allowMissing", distilled.told(req.allow_missing)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_monetization_onetimeproducts_match(f) }, { res, mode => distilled.json_body<OneTimeProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4883,6 +5003,7 @@ pub fn patch_monetization_subscriptions(req: PatchMonetizationSubscriptionsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchMonetizationSubscriptions", method: "androidpublisher/PatchMonetizationSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("regionsVersion.version", distilled.told(req.regions_version_version)), ("updateMask", distilled.told(req.update_mask)), ("packageName", distilled.to_value(req.package_name)), ("productId", distilled.to_value(req.product_id)), ("latencyTolerance", distilled.told(req.latency_tolerance)), ("allowMissing", distilled.told(req.allow_missing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_monetization_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4946,6 +5067,7 @@ pub fn patch_monetization_subscriptions_base_plans_offers(req: PatchMonetization
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchMonetizationSubscriptionsBasePlansOffers", method: "androidpublisher/PatchMonetizationSubscriptionsBasePlansOffers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/subscriptions/{productId}/basePlans/{basePlanId}/offers/{offerId}")), ("gcp.base_plan_id", .Str(req.base_plan_id.clone())), ("gcp.offer_id", .Str(req.offer_id.clone())), ("gcp.product_id", .Str(req.product_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("latencyTolerance", distilled.told(req.latency_tolerance)), ("regionsVersion.version", distilled.told(req.regions_version_version)), ("allowMissing", distilled.told(req.allow_missing)), ("basePlanId", distilled.to_value(req.base_plan_id)), ("offerId", distilled.to_value(req.offer_id)), ("productId", distilled.to_value(req.product_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_monetization_subscriptions_base_plans_offers_match(f) }, { res, mode => distilled.json_body<SubscriptionOffer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4992,6 +5114,7 @@ pub fn patch_users(req: PatchUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.PatchUsers", method: "androidpublisher/PatchUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5035,6 +5158,7 @@ pub fn refundexternaltransaction_externaltransactions(req: Refundexternaltransac
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.RefundexternaltransactionExternaltransactions", method: "androidpublisher/RefundexternaltransactionExternaltransactions", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/{+name}:refund")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["externalTransactionToken"], []) }
     match move distilled.execute(op, to, call, { f => refundexternaltransaction_externaltransactions_match(f) }, { res, mode => distilled.json_body<ExternalTransaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5074,6 +5198,7 @@ pub fn refund_orders(req: RefundOrdersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidpublisher.RefundOrders", method: "androidpublisher/RefundOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/orders/{orderId}:refund")), ("gcp.order_id", .Str(req.order_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderId", distilled.to_value(req.order_id)), ("packageName", distilled.to_value(req.package_name)), ("revoke", distilled.told(req.revoke))], [], [], []) }
     match move distilled.execute(op, to, call, { f => refund_orders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5115,6 +5240,7 @@ pub fn reply_reviews(req: ReplyReviewsRequest) -> ReviewsReplyResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.ReplyReviews", method: "androidpublisher/ReplyReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/reviews/{reviewId}:reply")), ("gcp.review_id", .Str(req.review_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("reviewId", distilled.to_value(req.review_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reply_reviews_match(f) }, { res, mode => distilled.json_body<ReviewsReplyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5160,6 +5286,7 @@ pub fn reviewrefund_orders(req: ReviewrefundOrdersRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.ReviewrefundOrders", method: "androidpublisher/ReviewrefundOrders", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/orders/{orderId}:reviewrefund")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.order_id", .Str(req.order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("orderId", distilled.to_value(req.order_id))], ["pendingRefundToken"], [], []) }
     match move distilled.execute(op, to, call, { f => reviewrefund_orders_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5201,6 +5328,7 @@ pub fn revoke_purchases_subscriptionsv2(req: RevokePurchasesSubscriptionsv2Reque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.RevokePurchasesSubscriptionsv2", method: "androidpublisher/RevokePurchasesSubscriptionsv2", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{token}:revoke")), ("gcp.token", .Str(req.token.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.to_value(req.token)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_purchases_subscriptionsv2_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5245,6 +5373,7 @@ pub fn rotate_app_signing_key_appsigning(req: RotateAppSigningKeyAppsigningReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.RotateAppSigningKeyAppsigning", method: "androidpublisher/RotateAppSigningKeyAppsigning", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{name}/appSigning:rotateAppSigningKey")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rotate_app_signing_key_appsigning_match(f) }, { res, mode => distilled.json_body<RotateAppSigningKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5290,6 +5419,7 @@ pub fn scheduleplantransition_purchases_subscriptionsv2(req: Scheduleplantransit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.ScheduleplantransitionPurchasesSubscriptionsv2", method: "androidpublisher/ScheduleplantransitionPurchasesSubscriptionsv2", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/purchases/subscriptionsv2/tokens/{token}:schedulePlanTransition")), ("gcp.token", .Str(req.token.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("token", distilled.to_value(req.token)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scheduleplantransition_purchases_subscriptionsv2_match(f) }, { res, mode => distilled.json_body<SchedulePlanTransitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5335,6 +5465,7 @@ pub fn updateappstorehostedapp_appstoreappsreview(req: UpdateappstorehostedappAp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.UpdateappstorehostedappAppstoreappsreview", method: "androidpublisher/UpdateappstorehostedappAppstoreappsreview", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstore/{appStorePackageName}/apps:update")), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appStorePackageName", distilled.to_value(req.app_store_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => updateappstorehostedapp_appstoreappsreview_match(f) }, { res, mode => distilled.json_body<UpdateAppStoreHostedAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5378,6 +5509,7 @@ pub fn updateappstorehostedapppublishstatus_appstoreappsreview(req: Updateappsto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.UpdateappstorehostedapppublishstatusAppstoreappsreview", method: "androidpublisher/UpdateappstorehostedapppublishstatusAppstoreappsreview", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstore/{appStorePackageName}/apps/{packageName}:updateAppStoreHostedAppPublishStatus")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("appStorePackageName", distilled.to_value(req.app_store_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => updateappstorehostedapppublishstatus_appstoreappsreview_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5422,6 +5554,7 @@ pub fn update_edits_details(req: UpdateEditsDetailsRequest) -> AppDetails
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.UpdateEditsDetails", method: "androidpublisher/UpdateEditsDetails", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/details")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_edits_details_match(f) }, { res, mode => distilled.json_body<AppDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5471,6 +5604,7 @@ pub fn update_edits_expansionfiles(req: UpdateEditsExpansionfilesRequest) -> Exp
     distilled.set_fact(mut facts, "gcp.apk_version_code", .Int(req.apk_version_code))
     distilled.set_fact(mut facts, "gcp.expansion_file_type", .Str(req.expansion_file_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.UpdateEditsExpansionfiles", method: "androidpublisher/UpdateEditsExpansionfiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id)), ("apkVersionCode", distilled.to_value(req.apk_version_code)), ("expansionFileType", distilled.to_value(req.expansion_file_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_edits_expansionfiles_match(f) }, { res, mode => distilled.json_body<ExpansionFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5516,6 +5650,7 @@ pub fn update_edits_listings(req: UpdateEditsListingsRequest) -> Listing
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.UpdateEditsListings", method: "androidpublisher/UpdateEditsListings", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings/{language}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.language", .Str(req.language.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id)), ("language", distilled.to_value(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_edits_listings_match(f) }, { res, mode => distilled.json_body<Listing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5558,6 +5693,7 @@ pub fn update_edits_testers(req: UpdateEditsTestersRequest) -> Testers
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.UpdateEditsTesters", method: "androidpublisher/UpdateEditsTesters", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/testers/{track}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.track", .Str(req.track.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("track", distilled.to_value(req.track)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_edits_testers_match(f) }, { res, mode => distilled.json_body<Testers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5600,6 +5736,7 @@ pub fn update_edits_tracks(req: UpdateEditsTracksRequest) -> Track
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.UpdateEditsTracks", method: "androidpublisher/UpdateEditsTracks", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/tracks/{track}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.track", .Str(req.track.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name)), ("track", distilled.to_value(req.track))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_edits_tracks_match(f) }, { res, mode => distilled.json_body<Track>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5662,6 +5799,7 @@ pub fn update_inappproducts(req: UpdateInappproductsRequest) -> InAppProduct
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Androidpublisher.UpdateInappproducts", method: "androidpublisher/UpdateInappproducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/inappproducts/{sku}")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.sku", .Str(req.sku.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("autoConvertMissingPrices", distilled.told(req.auto_convert_missing_prices)), ("latencyTolerance", distilled.told(req.latency_tolerance)), ("packageName", distilled.to_value(req.package_name)), ("allowMissing", distilled.told(req.allow_missing)), ("sku", distilled.to_value(req.sku))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_inappproducts_match(f) }, { res, mode => distilled.json_body<InAppProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5710,6 +5848,7 @@ pub fn uploadapk_appstoreappsreview(req: UploadapkAppstoreappsreviewRequest) -> 
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://androidpublisher.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Androidpublisher.UploadapkAppstoreappsreview", method: "androidpublisher/UploadapkAppstoreappsreview", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstore/{appStorePackageName}/apps/{packageName}/apks:upload")), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appStorePackageName", distilled.to_value(req.app_store_package_name)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadapk_appstoreappsreview_match(f) }, { res, mode => distilled.json_body<UploadApkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5749,6 +5888,7 @@ pub fn uploadapk_appstoreappsreview_open(req: UploadapkAppstoreappsreviewRequest
     media_target.push("/apks:upload")
     call = distilled.open_session_call(mut to, call, media_target, "https://androidpublisher.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Androidpublisher.UploadapkAppstoreappsreview", method: "androidpublisher/UploadapkAppstoreappsreview", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstore/{appStorePackageName}/apps/{packageName}/apks:upload")), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appStorePackageName", distilled.to_value(req.app_store_package_name)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadapk_appstoreappsreview_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5809,6 +5949,7 @@ pub fn uploadapk_internalappsharingartifacts(req: UploadapkInternalappsharingart
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://androidpublisher.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Androidpublisher.UploadapkInternalappsharingartifacts", method: "androidpublisher/UploadapkInternalappsharingartifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/internalappsharing/{packageName}/artifacts/apk")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadapk_internalappsharingartifacts_match(f) }, { res, mode => distilled.json_body<InternalAppSharingArtifact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5839,6 +5980,7 @@ pub fn uploadapk_internalappsharingartifacts_open(req: UploadapkInternalappshari
     media_target.push("/artifacts/apk")
     call = distilled.open_session_call(mut to, call, media_target, "https://androidpublisher.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Androidpublisher.UploadapkInternalappsharingartifacts", method: "androidpublisher/UploadapkInternalappsharingartifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/internalappsharing/{packageName}/artifacts/apk")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadapk_internalappsharingartifacts_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5905,6 +6047,7 @@ pub fn uploadappstoreapppolicydeclarationfile_appstoreappsreview(req: Uploadapps
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://androidpublisher.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Androidpublisher.UploadappstoreapppolicydeclarationfileAppstoreappsreview", method: "androidpublisher/UploadappstoreapppolicydeclarationfileAppstoreappsreview", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstore/{appStorePackageName}/apps/{packageName}/policyDeclarationFiles:upload")), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appStorePackageName", distilled.to_value(req.app_store_package_name)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadappstoreapppolicydeclarationfile_appstoreappsreview_match(f) }, { res, mode => distilled.json_body<UploadAppStoreAppPolicyDeclarationFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5945,6 +6088,7 @@ pub fn uploadappstoreapppolicydeclarationfile_appstoreappsreview_open(req: Uploa
     media_target.push("/policyDeclarationFiles:upload")
     call = distilled.open_session_call(mut to, call, media_target, "https://androidpublisher.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Androidpublisher.UploadappstoreapppolicydeclarationfileAppstoreappsreview", method: "androidpublisher/UploadappstoreapppolicydeclarationfileAppstoreappsreview", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstore/{appStorePackageName}/apps/{packageName}/policyDeclarationFiles:upload")), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appStorePackageName", distilled.to_value(req.app_store_package_name)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadappstoreapppolicydeclarationfile_appstoreappsreview_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6005,6 +6149,7 @@ pub fn uploadbundle_internalappsharingartifacts(req: UploadbundleInternalappshar
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://androidpublisher.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Androidpublisher.UploadbundleInternalappsharingartifacts", method: "androidpublisher/UploadbundleInternalappsharingartifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/internalappsharing/{packageName}/artifacts/bundle")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadbundle_internalappsharingartifacts_match(f) }, { res, mode => distilled.json_body<InternalAppSharingArtifact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6035,6 +6180,7 @@ pub fn uploadbundle_internalappsharingartifacts_open(req: UploadbundleInternalap
     media_target.push("/artifacts/bundle")
     call = distilled.open_session_call(mut to, call, media_target, "https://androidpublisher.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Androidpublisher.UploadbundleInternalappsharingartifacts", method: "androidpublisher/UploadbundleInternalappsharingartifacts", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/internalappsharing/{packageName}/artifacts/bundle")), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadbundle_internalappsharingartifacts_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6095,6 +6241,7 @@ pub fn upload_edits_apks(req: UploadEditsApksRequest) -> Apk
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://androidpublisher.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsApks", method: "androidpublisher/UploadEditsApks", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/apks")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_apks_match(f) }, { res, mode => distilled.json_body<Apk>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6129,6 +6276,7 @@ pub fn upload_edits_apks_open(req: UploadEditsApksRequest, file: distilled.Sessi
     media_target.push("/apks")
     call = distilled.open_session_call(mut to, call, media_target, "https://androidpublisher.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsApks", method: "androidpublisher/UploadEditsApks", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/apks")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.edit_id", .Str(req.edit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("editId", distilled.to_value(req.edit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_apks_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6199,6 +6347,7 @@ pub fn upload_edits_bundles(req: UploadEditsBundlesRequest) -> Bundle
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://androidpublisher.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsBundles", method: "androidpublisher/UploadEditsBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/bundles")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name)), ("ackBundleInstallationWarning", distilled.told(req.ack_bundle_installation_warning)), ("deviceTierConfigId", distilled.told(req.device_tier_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_bundles_match(f) }, { res, mode => distilled.json_body<Bundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6239,6 +6388,7 @@ pub fn upload_edits_bundles_open(req: UploadEditsBundlesRequest, file: distilled
     media_target.push("/bundles")
     call = distilled.open_session_call(mut to, call, media_target, "https://androidpublisher.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsBundles", method: "androidpublisher/UploadEditsBundles", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/bundles")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name)), ("ackBundleInstallationWarning", distilled.told(req.ack_bundle_installation_warning)), ("deviceTierConfigId", distilled.told(req.device_tier_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_bundles_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6308,6 +6458,7 @@ pub fn upload_edits_deobfuscationfiles(req: UploadEditsDeobfuscationfilesRequest
     distilled.set_fact(mut facts, "gcp.deobfuscation_file_type", .Str(req.deobfuscation_file_type.to_str()))
     distilled.set_fact(mut facts, "gcp.apk_version_code", .Int(req.apk_version_code))
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsDeobfuscationfiles", method: "androidpublisher/UploadEditsDeobfuscationfiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("deobfuscationFileType", distilled.to_value(req.deobfuscation_file_type)), ("packageName", distilled.to_value(req.package_name)), ("apkVersionCode", distilled.to_value(req.apk_version_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_deobfuscationfiles_match(f) }, { res, mode => distilled.json_body<DeobfuscationFilesUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6351,6 +6502,7 @@ pub fn upload_edits_deobfuscationfiles_open(req: UploadEditsDeobfuscationfilesRe
     distilled.set_fact(mut facts, "gcp.deobfuscation_file_type", .Str(req.deobfuscation_file_type.to_str()))
     distilled.set_fact(mut facts, "gcp.apk_version_code", .Int(req.apk_version_code))
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsDeobfuscationfiles", method: "androidpublisher/UploadEditsDeobfuscationfiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("deobfuscationFileType", distilled.to_value(req.deobfuscation_file_type)), ("packageName", distilled.to_value(req.package_name)), ("apkVersionCode", distilled.to_value(req.apk_version_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_deobfuscationfiles_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6420,6 +6572,7 @@ pub fn upload_edits_expansionfiles(req: UploadEditsExpansionfilesRequest) -> Exp
     distilled.set_fact(mut facts, "gcp.apk_version_code", .Int(req.apk_version_code))
     distilled.set_fact(mut facts, "gcp.expansion_file_type", .Str(req.expansion_file_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsExpansionfiles", method: "androidpublisher/UploadEditsExpansionfiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("apkVersionCode", distilled.to_value(req.apk_version_code)), ("expansionFileType", distilled.to_value(req.expansion_file_type)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_expansionfiles_match(f) }, { res, mode => distilled.json_body<ExpansionFilesUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6463,6 +6616,7 @@ pub fn upload_edits_expansionfiles_open(req: UploadEditsExpansionfilesRequest, f
     distilled.set_fact(mut facts, "gcp.apk_version_code", .Int(req.apk_version_code))
     distilled.set_fact(mut facts, "gcp.expansion_file_type", .Str(req.expansion_file_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsExpansionfiles", method: "androidpublisher/UploadEditsExpansionfiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("apkVersionCode", distilled.to_value(req.apk_version_code)), ("expansionFileType", distilled.to_value(req.expansion_file_type)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_expansionfiles_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6534,6 +6688,7 @@ pub fn upload_edits_images(req: UploadEditsImagesRequest) -> ImagesUploadRespons
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings/{language}/{imageType}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.language", .Str(req.language.clone()))]
     distilled.set_fact(mut facts, "gcp.image_type", .Str(req.image_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsImages", method: "androidpublisher/UploadEditsImages", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name)), ("language", distilled.to_value(req.language)), ("aiGeneratedState", distilled.told(req.ai_generated_state)), ("imageType", distilled.to_value(req.image_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_images_match(f) }, { res, mode => distilled.json_body<ImagesUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6579,6 +6734,7 @@ pub fn upload_edits_images_open(req: UploadEditsImagesRequest, file: distilled.S
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}/listings/{language}/{imageType}")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.language", .Str(req.language.clone()))]
     distilled.set_fact(mut facts, "gcp.image_type", .Str(req.image_type.to_str()))
     let op = described(distilled.Operation { name: "Androidpublisher.UploadEditsImages", method: "androidpublisher/UploadEditsImages", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name)), ("language", distilled.to_value(req.language)), ("aiGeneratedState", distilled.told(req.ai_generated_state)), ("imageType", distilled.to_value(req.image_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_edits_images_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6644,6 +6800,7 @@ pub fn uploadimage_appstoreappsreview(req: UploadimageAppstoreappsreviewRequest)
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://androidpublisher.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Androidpublisher.UploadimageAppstoreappsreview", method: "androidpublisher/UploadimageAppstoreappsreview", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstore/{appStorePackageName}/apps/{packageName}/images:upload")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("appStorePackageName", distilled.to_value(req.app_store_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadimage_appstoreappsreview_match(f) }, { res, mode => distilled.json_body<UploadImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6683,6 +6840,7 @@ pub fn uploadimage_appstoreappsreview_open(req: UploadimageAppstoreappsreviewReq
     media_target.push("/images:upload")
     call = distilled.open_session_call(mut to, call, media_target, "https://androidpublisher.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Androidpublisher.UploadimageAppstoreappsreview", method: "androidpublisher/UploadimageAppstoreappsreview", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/appstore/{appStorePackageName}/apps/{packageName}/images:upload")), ("gcp.package_name", .Str(req.package_name.clone())), ("gcp.app_store_package_name", .Str(req.app_store_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("packageName", distilled.to_value(req.package_name)), ("appStorePackageName", distilled.to_value(req.app_store_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => uploadimage_appstoreappsreview_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6735,6 +6893,7 @@ pub fn validate_edits(req: ValidateEditsRequest) -> AppEdit
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Androidpublisher.ValidateEdits", method: "androidpublisher/ValidateEdits", system: "gcp-api", attributes: [("gcp.client.service", .Str("androidpublisher")), ("url.template", .Str("androidpublisher/v3/applications/{packageName}/edits/{editId}:validate")), ("gcp.edit_id", .Str(req.edit_id.clone())), ("gcp.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("editId", distilled.to_value(req.edit_id)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_edits_match(f) }, { res, mode => distilled.json_body<AppEdit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

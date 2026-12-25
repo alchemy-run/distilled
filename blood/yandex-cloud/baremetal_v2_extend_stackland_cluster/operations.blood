@@ -24,6 +24,7 @@ pub fn create_stackland_cluster(req: CreateStacklandClusterRequest) -> CreateSta
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateStacklandCluster", method: "StacklandClusterService/CreateStacklandCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/clouds/{cloudId}/folders/{folderId}/extend/stacklandClusters")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id))], ["passwordLockboxSecret", "passwordPlainText"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateStacklandClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn delete_stackland_cluster(req: DeleteStacklandClusterRequest) -> DeleteSta
     distilled.push_label(mut target, "stacklandClusterId", req.stackland_cluster_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteStacklandCluster", method: "StacklandClusterService/DeleteStacklandCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/clouds/{cloudId}/folders/{folderId}/extend/stacklandClusters/{stacklandClusterId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.stackland_cluster_id", .Str(req.stackland_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("stacklandClusterId", distilled.to_value(req.stackland_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteStacklandClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn get_stackland_cluster(req: GetStacklandClusterRequest) -> GetStacklandClu
     distilled.push_label(mut target, "stacklandClusterId", req.stackland_cluster_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetStacklandCluster", method: "StacklandClusterService/GetStacklandCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/clouds/{cloudId}/folders/{folderId}/extend/stacklandClusters/{stacklandClusterId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.stackland_cluster_id", .Str(req.stackland_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("stacklandClusterId", distilled.to_value(req.stackland_cluster_id))], [], ["passwordLockboxSecret", "passwordPlainText"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetStacklandClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn get_stackland_cluster_configs(req: GetStacklandClusterConfigsRequest) -> 
     target.push(":configs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetStacklandClusterConfigs", method: "StacklandClusterService/GetStacklandClusterConfigs", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/clouds/{cloudId}/folders/{folderId}/extend/stacklandClusters/{stacklandClusterId}:configs")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.stackland_cluster_id", .Str(req.stackland_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("stacklandClusterId", distilled.to_value(req.stackland_cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetStacklandClusterConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn list_stackland_cluster_operations(req: ListStacklandClusterOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListStacklandClusterOperations", method: "StacklandClusterService/ListStacklandClusterOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/clouds/{cloudId}/folders/{folderId}/extend/stacklandClusters/{stacklandClusterId}/operations")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.stackland_cluster_id", .Str(req.stackland_cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("stacklandClusterId", distilled.to_value(req.stackland_cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListStacklandClusterOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -176,6 +181,7 @@ pub fn list_stackland_clusters(req: ListStacklandClustersRequest) -> ListStackla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListStacklandClusters", method: "StacklandClusterService/ListStacklandClusters", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/clouds/{cloudId}/folders/{folderId}/extend/stacklandClusters")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], ["passwordLockboxSecret", "passwordPlainText"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListStacklandClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -230,6 +236,7 @@ pub fn list_stackland_versions(req: ListStacklandVersionsRequest) -> ListStackla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListStacklandVersions", method: "StacklandClusterService/ListStacklandVersions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v2/extend/stacklandClusters/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListStacklandVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

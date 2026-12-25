@@ -45,6 +45,7 @@ pub fn generate_reports(req: GenerateReportsRequest) -> Report
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doubleclicksearch.GenerateReports", method: "doubleclicksearch/GenerateReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/reports/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn get_by_customer_id_conversion(req: GetByCustomerIdConversionRequest) -> C
     distilled.push_query(mut target, "startRow", "${req.start_row}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doubleclicksearch.GetByCustomerIdConversion", method: "doubleclicksearch/GetByCustomerIdConversion", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/customer/{customerId}/conversion")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("campaignId", distilled.told(req.campaign_id)), ("adId", distilled.told(req.ad_id)), ("rowCount", distilled.to_value(req.row_count)), ("criterionId", distilled.told(req.criterion_id)), ("adGroupId", distilled.told(req.ad_group_id)), ("customerId", distilled.to_value(req.customer_id)), ("endDate", distilled.to_value(req.end_date)), ("advertiserId", distilled.told(req.advertiser_id)), ("agencyId", distilled.told(req.agency_id)), ("startDate", distilled.to_value(req.start_date)), ("engineAccountId", distilled.told(req.engine_account_id)), ("startRow", distilled.to_value(req.start_row))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_by_customer_id_conversion_match(f) }, { res, mode => distilled.json_body<ConversionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +155,7 @@ pub fn get_conversion(req: GetConversionRequest) -> ConversionList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doubleclicksearch.GetConversion", method: "doubleclicksearch/GetConversion", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/agency/{agencyId}/advertiser/{advertiserId}/engine/{engineAccountId}/conversion")), ("gcp.engine_account_id", .Str(req.engine_account_id.clone())), ("gcp.agency_id", .Str(req.agency_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("engineAccountId", distilled.to_value(req.engine_account_id)), ("adGroupId", distilled.told(req.ad_group_id)), ("campaignId", distilled.told(req.campaign_id)), ("agencyId", distilled.to_value(req.agency_id)), ("startRow", distilled.to_value(req.start_row)), ("customerId", distilled.told(req.customer_id)), ("endDate", distilled.to_value(req.end_date)), ("adId", distilled.told(req.ad_id)), ("startDate", distilled.to_value(req.start_date)), ("rowCount", distilled.to_value(req.row_count)), ("criterionId", distilled.told(req.criterion_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_conversion_match(f) }, { res, mode => distilled.json_body<ConversionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn get_file_reports(req: GetFileReportsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/reports/{reportId}/files/{reportFragment}")), ("gcp.report_id", .Str(req.report_id.clone()))]
     distilled.set_fact(mut facts, "gcp.report_fragment", .Int(req.report_fragment))
     let op = described(distilled.Operation { name: "Doubleclicksearch.GetFileReports", method: "doubleclicksearch/GetFileReports", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("reportFragment", distilled.to_value(req.report_fragment)), ("reportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_reports_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn get_id_mapping_file_reports(req: GetIdMappingFileReportsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doubleclicksearch.GetIdMappingFileReports", method: "doubleclicksearch/GetIdMappingFileReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/agency/{agencyId}/advertiser/{advertiserId}/idmapping")), ("gcp.advertiser_id", .Str(req.advertiser_id.clone())), ("gcp.agency_id", .Str(req.agency_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("advertiserId", distilled.to_value(req.advertiser_id)), ("agencyId", distilled.to_value(req.agency_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_id_mapping_file_reports_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +251,7 @@ pub fn get_reports(req: GetReportsRequest) -> Report
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doubleclicksearch.GetReports", method: "doubleclicksearch/GetReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/reports/{reportId}")), ("gcp.report_id", .Str(req.report_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("reportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +288,7 @@ pub fn insert_conversion(req: InsertConversionRequest) -> ConversionList
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doubleclicksearch.InsertConversion", method: "doubleclicksearch/InsertConversion", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/conversion"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_conversion_match(f) }, { res, mode => distilled.json_body<ConversionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +322,7 @@ pub fn list_saved_columns(req: ListSavedColumnsRequest) -> SavedColumnList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Doubleclicksearch.ListSavedColumns", method: "doubleclicksearch/ListSavedColumns", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/agency/{agencyId}/advertiser/{advertiserId}/savedcolumns")), ("gcp.agency_id", .Str(req.agency_id.clone())), ("gcp.advertiser_id", .Str(req.advertiser_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("agencyId", distilled.to_value(req.agency_id)), ("advertiserId", distilled.to_value(req.advertiser_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_saved_columns_match(f) }, { res, mode => distilled.json_body<SavedColumnList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +371,7 @@ pub fn request_reports(req: RequestReportsRequest) -> Report
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doubleclicksearch.RequestReports", method: "doubleclicksearch/RequestReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +409,7 @@ pub fn update_availability_conversion(req: UpdateAvailabilityConversionRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Doubleclicksearch.UpdateAvailabilityConversion", method: "doubleclicksearch/UpdateAvailabilityConversion", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/conversion/updateAvailability"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_availability_conversion_match(f) }, { res, mode => distilled.json_body<UpdateAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +448,7 @@ pub fn update_conversion(req: UpdateConversionRequest) -> ConversionList
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Doubleclicksearch.UpdateConversion", method: "doubleclicksearch/UpdateConversion", system: "gcp-api", attributes: [("gcp.client.service", .Str("doubleclicksearch")), ("url.template", .Str("doubleclicksearch/v2/conversion"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_conversion_match(f) }, { res, mode => distilled.json_body<ConversionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

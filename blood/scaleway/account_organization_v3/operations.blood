@@ -24,6 +24,7 @@ pub fn change_support_plan(req: ChangeSupportPlanRequest) -> SupportPlan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ChangeSupportPlan", method: "AccountOrganizationV3/ChangeSupportPlan", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}/support-plans")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SupportPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn close_organization(req: CloseOrganizationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CloseOrganization", method: "AccountOrganizationV3/CloseOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}/close")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn get_active_support_plan(req: GetActiveSupportPlanRequest) -> ActiveSuppor
     target.push("/active-support-plan")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetActiveSupportPlan", method: "AccountOrganizationV3/GetActiveSupportPlan", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}/active-support-plan")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ActiveSupportPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_label(mut target, "organization_id", req.organization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetOrganization", method: "AccountOrganizationV3/GetOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -104,6 +108,7 @@ pub fn list_support_plans(req: ListSupportPlansRequest) -> ListSupportPlansRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListSupportPlans", method: "AccountOrganizationV3/ListSupportPlans", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}/support-plans")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSupportPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -154,6 +159,7 @@ pub fn reopen_organization(req: ReopenOrganizationRequest) -> ()
     target.push("/reopen")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.ReopenOrganization", method: "AccountOrganizationV3/ReopenOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}/reopen")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -174,6 +180,7 @@ pub fn set_organization_use_cases(req: SetOrganizationUseCasesRequest) -> SetOrg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.SetOrganizationUseCases", method: "AccountOrganizationV3/SetOrganizationUseCases", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organization-use-cases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetOrganizationUseCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -196,6 +203,7 @@ pub fn set_picture(req: SetPictureRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.SetPicture", method: "AccountOrganizationV3/SetPicture", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}/picture")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -213,6 +221,7 @@ pub fn skip_onboarding_billing_details(req: SkipOnboardingBillingDetailsRequest)
     target.push("/skip-onboarding-billing-details")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.SkipOnboardingBillingDetails", method: "AccountOrganizationV3/SkipOnboardingBillingDetails", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}/skip-onboarding-billing-details")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -243,6 +252,7 @@ pub fn update_organization_billing_details(req: UpdateOrganizationBillingDetails
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateOrganizationBillingDetails", method: "AccountOrganizationV3/UpdateOrganizationBillingDetails", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}/update-billing-details")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -267,6 +277,7 @@ pub fn update_organization_details(req: UpdateOrganizationDetailsRequest) -> Org
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateOrganizationDetails", method: "AccountOrganizationV3/UpdateOrganizationDetails", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/organizations/{organization_id}/update-details")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

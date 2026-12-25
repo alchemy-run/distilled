@@ -43,6 +43,7 @@ pub fn batch_create_custom_vocabulary_item(req: BatchCreateCustomVocabularyItemR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.BatchCreateCustomVocabularyItem", method: "LexModelsV2/BatchCreateCustomVocabularyItem", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/batchcreate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_custom_vocabulary_item_match(f) }, { res, mode => distilled.json_body<BatchCreateCustomVocabularyItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn batch_delete_custom_vocabulary_item(req: BatchDeleteCustomVocabularyItemR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.BatchDeleteCustomVocabularyItem", method: "LexModelsV2/BatchDeleteCustomVocabularyItem", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/batchdelete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_custom_vocabulary_item_match(f) }, { res, mode => distilled.json_body<BatchDeleteCustomVocabularyItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +141,7 @@ pub fn batch_update_custom_vocabulary_item(req: BatchUpdateCustomVocabularyItemR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.BatchUpdateCustomVocabularyItem", method: "LexModelsV2/BatchUpdateCustomVocabularyItem", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/batchupdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_custom_vocabulary_item_match(f) }, { res, mode => distilled.json_body<BatchUpdateCustomVocabularyItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +186,7 @@ pub fn build_bot_locale(req: BuildBotLocaleRequest) -> BuildBotLocaleResponse
     distilled.push_label(mut target, "localeId", req.locale_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.BuildBotLocale", method: "LexModelsV2/BuildBotLocale", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => build_bot_locale_match(f) }, { res, mode => distilled.json_body<BuildBotLocaleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +241,7 @@ pub fn create_bot(req: CreateBotRequest) -> CreateBotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateBot", method: "LexModelsV2/CreateBot", system: "aws-api", attributes: [("url.template", .Str("/bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bot_match(f) }, { res, mode => distilled.json_body<CreateBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +297,7 @@ pub fn create_bot_alias(req: CreateBotAliasRequest) -> CreateBotAliasResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateBotAlias", method: "LexModelsV2/CreateBotAlias", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botaliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bot_alias_match(f) }, { res, mode => distilled.json_body<CreateBotAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +358,7 @@ pub fn create_bot_locale(req: CreateBotLocaleRequest) -> CreateBotLocaleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateBotLocale", method: "LexModelsV2/CreateBotLocale", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bot_locale_match(f) }, { res, mode => distilled.json_body<CreateBotLocaleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +406,7 @@ pub fn create_bot_replica(req: CreateBotReplicaRequest) -> CreateBotReplicaRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateBotReplica", method: "LexModelsV2/CreateBotReplica", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/replicas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bot_replica_match(f) }, { res, mode => distilled.json_body<CreateBotReplicaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +459,7 @@ pub fn create_bot_version(req: CreateBotVersionRequest) -> CreateBotVersionRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateBotVersion", method: "LexModelsV2/CreateBotVersion", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bot_version_match(f) }, { res, mode => distilled.json_body<CreateBotVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +513,7 @@ pub fn create_export(req: CreateExportRequest) -> CreateExportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateExport", method: "LexModelsV2/CreateExport", system: "aws-api", attributes: [("url.template", .Str("/exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["filePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_export_match(f) }, { res, mode => distilled.json_body<CreateExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +593,7 @@ pub fn create_intent(req: CreateIntentRequest) -> CreateIntentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateIntent", method: "LexModelsV2/CreateIntent", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_intent_match(f) }, { res, mode => distilled.json_body<CreateIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -629,6 +640,7 @@ pub fn create_resource_policy(req: CreateResourcePolicyRequest) -> CreateResourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateResourcePolicy", method: "LexModelsV2/CreateResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/policy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_policy_match(f) }, { res, mode => distilled.json_body<CreateResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +701,7 @@ pub fn create_resource_policy_statement(req: CreateResourcePolicyStatementReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateResourcePolicyStatement", method: "LexModelsV2/CreateResourcePolicyStatement", system: "aws-api", attributes: [("url.template", .Str("/policy/{resourceArn}/statements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("expectedRevisionId", distilled.told(req.expected_revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_policy_statement_match(f) }, { res, mode => distilled.json_body<CreateResourcePolicyStatementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +765,7 @@ pub fn create_slot(req: CreateSlotRequest) -> CreateSlotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateSlot", method: "LexModelsV2/CreateSlot", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("intentId", distilled.to_value(req.intent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_slot_match(f) }, { res, mode => distilled.json_body<CreateSlotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +824,7 @@ pub fn create_slot_type(req: CreateSlotTypeRequest) -> CreateSlotTypeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateSlotType", method: "LexModelsV2/CreateSlotType", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_slot_type_match(f) }, { res, mode => distilled.json_body<CreateSlotTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +872,7 @@ pub fn create_test_set_discrepancy_report(req: CreateTestSetDiscrepancyReportReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateTestSetDiscrepancyReport", method: "LexModelsV2/CreateTestSetDiscrepancyReport", system: "aws-api", attributes: [("url.template", .Str("/testsets/{testSetId}/testsetdiscrepancy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testSetId", distilled.to_value(req.test_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_test_set_discrepancy_report_match(f) }, { res, mode => distilled.json_body<CreateTestSetDiscrepancyReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +911,7 @@ pub fn create_upload_url(req: CreateUploadUrlRequest) -> CreateUploadUrlResponse
     let target: str = "/createuploadurl"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.CreateUploadUrl", method: "LexModelsV2/CreateUploadUrl", system: "aws-api", attributes: [("url.template", .Str("/createuploadurl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_upload_url_match(f) }, { res, mode => distilled.json_body<CreateUploadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -943,6 +960,7 @@ pub fn delete_bot(req: DeleteBotRequest) -> DeleteBotResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteBot", method: "LexModelsV2/DeleteBot", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("skipResourceInUseCheck", distilled.told(req.skip_resource_in_use_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bot_match(f) }, { res, mode => distilled.json_body<DeleteBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1006,7 @@ pub fn delete_bot_alias(req: DeleteBotAliasRequest) -> DeleteBotAliasResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteBotAlias", method: "LexModelsV2/DeleteBotAlias", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botaliases/{botAliasId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botAliasId", distilled.to_value(req.bot_alias_id)), ("botId", distilled.to_value(req.bot_id)), ("skipResourceInUseCheck", distilled.told(req.skip_resource_in_use_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bot_alias_match(f) }, { res, mode => distilled.json_body<DeleteBotAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1049,7 @@ pub fn delete_bot_analyzer_recommendation(req: DeleteBotAnalyzerRecommendationRe
     distilled.push_label(mut target, "botAnalyzerRequestId", req.bot_analyzer_request_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteBotAnalyzerRecommendation", method: "LexModelsV2/DeleteBotAnalyzerRecommendation", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botanalyzer/{botAnalyzerRequestId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botAnalyzerRequestId", distilled.to_value(req.bot_analyzer_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bot_analyzer_recommendation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1093,7 @@ pub fn delete_bot_locale(req: DeleteBotLocaleRequest) -> DeleteBotLocaleResponse
     distilled.push_label(mut target, "localeId", req.locale_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteBotLocale", method: "LexModelsV2/DeleteBotLocale", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bot_locale_match(f) }, { res, mode => distilled.json_body<DeleteBotLocaleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1136,7 @@ pub fn delete_bot_replica(req: DeleteBotReplicaRequest) -> DeleteBotReplicaRespo
     distilled.push_label(mut target, "replicaRegion", req.replica_region)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteBotReplica", method: "LexModelsV2/DeleteBotReplica", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/replicas/{replicaRegion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("replicaRegion", distilled.to_value(req.replica_region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bot_replica_match(f) }, { res, mode => distilled.json_body<DeleteBotReplicaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1162,6 +1184,7 @@ pub fn delete_bot_version(req: DeleteBotVersionRequest) -> DeleteBotVersionRespo
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteBotVersion", method: "LexModelsV2/DeleteBotVersion", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("skipResourceInUseCheck", distilled.told(req.skip_resource_in_use_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bot_version_match(f) }, { res, mode => distilled.json_body<DeleteBotVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1207,6 +1230,7 @@ pub fn delete_custom_vocabulary(req: DeleteCustomVocabularyRequest) -> DeleteCus
     target.push("/customvocabulary")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteCustomVocabulary", method: "LexModelsV2/DeleteCustomVocabulary", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_vocabulary_match(f) }, { res, mode => distilled.json_body<DeleteCustomVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1269,7 @@ pub fn delete_export(req: DeleteExportRequest) -> DeleteExportResponse
     distilled.push_label(mut target, "exportId", req.export_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteExport", method: "LexModelsV2/DeleteExport", system: "aws-api", attributes: [("url.template", .Str("/exports/{exportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("exportId", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_export_match(f) }, { res, mode => distilled.json_body<DeleteExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1307,7 @@ pub fn delete_import(req: DeleteImportRequest) -> DeleteImportResponse
     distilled.push_label(mut target, "importId", req.import_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteImport", method: "LexModelsV2/DeleteImport", system: "aws-api", attributes: [("url.template", .Str("/imports/{importId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("importId", distilled.to_value(req.import_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_import_match(f) }, { res, mode => distilled.json_body<DeleteImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1328,6 +1354,7 @@ pub fn delete_intent(req: DeleteIntentRequest) -> ()
     distilled.push_label(mut target, "intentId", req.intent_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteIntent", method: "LexModelsV2/DeleteIntent", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("intentId", distilled.to_value(req.intent_id)), ("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_intent_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1395,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> DeleteResourc
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteResourcePolicy", method: "LexModelsV2/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/policy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("expectedRevisionId", distilled.told(req.expected_revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { res, mode => distilled.json_body<DeleteResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1411,6 +1439,7 @@ pub fn delete_resource_policy_statement(req: DeleteResourcePolicyStatementReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteResourcePolicyStatement", method: "LexModelsV2/DeleteResourcePolicyStatement", system: "aws-api", attributes: [("url.template", .Str("/policy/{resourceArn}/statements/{statementId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("statementId", distilled.to_value(req.statement_id)), ("expectedRevisionId", distilled.told(req.expected_revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_statement_match(f) }, { res, mode => distilled.json_body<DeleteResourcePolicyStatementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1457,6 +1486,7 @@ pub fn delete_slot(req: DeleteSlotRequest) -> ()
     distilled.push_label(mut target, "slotId", req.slot_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteSlot", method: "LexModelsV2/DeleteSlot", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots/{slotId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slotId", distilled.to_value(req.slot_id)), ("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("intentId", distilled.to_value(req.intent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1538,7 @@ pub fn delete_slot_type(req: DeleteSlotTypeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteSlotType", method: "LexModelsV2/DeleteSlotType", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes/{slotTypeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slotTypeId", distilled.to_value(req.slot_type_id)), ("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("skipResourceInUseCheck", distilled.told(req.skip_resource_in_use_check))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slot_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1548,6 +1579,7 @@ pub fn delete_test_set(req: DeleteTestSetRequest) -> ()
     distilled.push_label(mut target, "testSetId", req.test_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteTestSet", method: "LexModelsV2/DeleteTestSet", system: "aws-api", attributes: [("url.template", .Str("/testsets/{testSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testSetId", distilled.to_value(req.test_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_test_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1597,6 +1629,7 @@ pub fn delete_utterances(req: DeleteUtterancesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DeleteUtterances", method: "LexModelsV2/DeleteUtterances", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/utterances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("localeId", distilled.told(req.locale_id)), ("sessionId", distilled.told(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_utterances_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1632,6 +1665,7 @@ pub fn describe_bot(req: DescribeBotRequest) -> DescribeBotResponse
     distilled.push_label(mut target, "botId", req.bot_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeBot", method: "LexModelsV2/DescribeBot", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bot_match(f) }, { res, mode => distilled.json_body<DescribeBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1671,6 +1705,7 @@ pub fn describe_bot_alias(req: DescribeBotAliasRequest) -> DescribeBotAliasRespo
     distilled.push_label(mut target, "botAliasId", req.bot_alias_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeBotAlias", method: "LexModelsV2/DescribeBotAlias", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botaliases/{botAliasId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botAliasId", distilled.to_value(req.bot_alias_id)), ("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bot_alias_match(f) }, { res, mode => distilled.json_body<DescribeBotAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1718,6 +1753,7 @@ pub fn describe_bot_analyzer_recommendation(req: DescribeBotAnalyzerRecommendati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeBotAnalyzerRecommendation", method: "LexModelsV2/DescribeBotAnalyzerRecommendation", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botanalyzer/describe/{botAnalyzerRequestId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botAnalyzerRequestId", distilled.to_value(req.bot_analyzer_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bot_analyzer_recommendation_match(f) }, { res, mode => distilled.json_body<DescribeBotAnalyzerRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1792,6 +1828,7 @@ pub fn describe_bot_locale(req: DescribeBotLocaleRequest) -> DescribeBotLocaleRe
     distilled.push_label(mut target, "localeId", req.locale_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeBotLocale", method: "LexModelsV2/DescribeBotLocale", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bot_locale_match(f) }, { res, mode => distilled.json_body<DescribeBotLocaleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1835,6 +1872,7 @@ pub fn describe_bot_recommendation(req: DescribeBotRecommendationRequest) -> Des
     distilled.push_label(mut target, "botRecommendationId", req.bot_recommendation_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeBotRecommendation", method: "LexModelsV2/DescribeBotRecommendation", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("botRecommendationId", distilled.to_value(req.bot_recommendation_id))], [], ["associatedTranscriptsPassword", "botLocaleExportPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_bot_recommendation_match(f) }, { res, mode => distilled.json_body<DescribeBotRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1873,6 +1911,7 @@ pub fn describe_bot_replica(req: DescribeBotReplicaRequest) -> DescribeBotReplic
     distilled.push_label(mut target, "replicaRegion", req.replica_region)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeBotReplica", method: "LexModelsV2/DescribeBotReplica", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/replicas/{replicaRegion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("replicaRegion", distilled.to_value(req.replica_region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bot_replica_match(f) }, { res, mode => distilled.json_body<DescribeBotReplicaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1917,6 +1956,7 @@ pub fn describe_bot_resource_generation(req: DescribeBotResourceGenerationReques
     distilled.push_label(mut target, "generationId", req.generation_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeBotResourceGeneration", method: "LexModelsV2/DescribeBotResourceGeneration", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/generations/{generationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("generationId", distilled.to_value(req.generation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bot_resource_generation_match(f) }, { res, mode => distilled.json_body<DescribeBotResourceGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1955,6 +1995,7 @@ pub fn describe_bot_version(req: DescribeBotVersionRequest) -> DescribeBotVersio
     distilled.push_label(mut target, "botVersion", req.bot_version)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeBotVersion", method: "LexModelsV2/DescribeBotVersion", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bot_version_match(f) }, { res, mode => distilled.json_body<DescribeBotVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1997,6 +2038,7 @@ pub fn describe_custom_vocabulary_metadata(req: DescribeCustomVocabularyMetadata
     target.push("/customvocabulary/DEFAULT/metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeCustomVocabularyMetadata", method: "LexModelsV2/DescribeCustomVocabularyMetadata", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_custom_vocabulary_metadata_match(f) }, { res, mode => distilled.json_body<DescribeCustomVocabularyMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2032,6 +2074,7 @@ pub fn describe_export(req: DescribeExportRequest) -> DescribeExportResponse
     distilled.push_label(mut target, "exportId", req.export_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeExport", method: "LexModelsV2/DescribeExport", system: "aws-api", attributes: [("url.template", .Str("/exports/{exportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("exportId", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_export_match(f) }, { res, mode => distilled.json_body<DescribeExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2066,6 +2109,7 @@ pub fn describe_import(req: DescribeImportRequest) -> DescribeImportResponse
     distilled.push_label(mut target, "importId", req.import_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeImport", method: "LexModelsV2/DescribeImport", system: "aws-api", attributes: [("url.template", .Str("/imports/{importId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("importId", distilled.to_value(req.import_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_import_match(f) }, { res, mode => distilled.json_body<DescribeImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2152,7 @@ pub fn describe_intent(req: DescribeIntentRequest) -> DescribeIntentResponse
     distilled.push_label(mut target, "intentId", req.intent_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeIntent", method: "LexModelsV2/DescribeIntent", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("intentId", distilled.to_value(req.intent_id)), ("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_intent_match(f) }, { res, mode => distilled.json_body<DescribeIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2141,6 +2186,7 @@ pub fn describe_resource_policy(req: DescribeResourcePolicyRequest) -> DescribeR
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeResourcePolicy", method: "LexModelsV2/DescribeResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/policy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_policy_match(f) }, { res, mode => distilled.json_body<DescribeResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2184,6 +2230,7 @@ pub fn describe_slot(req: DescribeSlotRequest) -> DescribeSlotResponse
     distilled.push_label(mut target, "slotId", req.slot_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeSlot", method: "LexModelsV2/DescribeSlot", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots/{slotId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slotId", distilled.to_value(req.slot_id)), ("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("intentId", distilled.to_value(req.intent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_slot_match(f) }, { res, mode => distilled.json_body<DescribeSlotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2227,6 +2274,7 @@ pub fn describe_slot_type(req: DescribeSlotTypeRequest) -> DescribeSlotTypeRespo
     distilled.push_label(mut target, "slotTypeId", req.slot_type_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeSlotType", method: "LexModelsV2/DescribeSlotType", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes/{slotTypeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slotTypeId", distilled.to_value(req.slot_type_id)), ("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_slot_type_match(f) }, { res, mode => distilled.json_body<DescribeSlotTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2264,6 +2312,7 @@ pub fn describe_test_execution(req: DescribeTestExecutionRequest) -> DescribeTes
     distilled.push_label(mut target, "testExecutionId", req.test_execution_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeTestExecution", method: "LexModelsV2/DescribeTestExecution", system: "aws-api", attributes: [("url.template", .Str("/testexecutions/{testExecutionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testExecutionId", distilled.to_value(req.test_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_test_execution_match(f) }, { res, mode => distilled.json_body<DescribeTestExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2301,6 +2350,7 @@ pub fn describe_test_set(req: DescribeTestSetRequest) -> DescribeTestSetResponse
     distilled.push_label(mut target, "testSetId", req.test_set_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeTestSet", method: "LexModelsV2/DescribeTestSet", system: "aws-api", attributes: [("url.template", .Str("/testsets/{testSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testSetId", distilled.to_value(req.test_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_test_set_match(f) }, { res, mode => distilled.json_body<DescribeTestSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2338,6 +2388,7 @@ pub fn describe_test_set_discrepancy_report(req: DescribeTestSetDiscrepancyRepor
     distilled.push_label(mut target, "testSetDiscrepancyReportId", req.test_set_discrepancy_report_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeTestSetDiscrepancyReport", method: "LexModelsV2/DescribeTestSetDiscrepancyReport", system: "aws-api", attributes: [("url.template", .Str("/testsetdiscrepancy/{testSetDiscrepancyReportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testSetDiscrepancyReportId", distilled.to_value(req.test_set_discrepancy_report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_test_set_discrepancy_report_match(f) }, { res, mode => distilled.json_body<DescribeTestSetDiscrepancyReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2375,6 +2426,7 @@ pub fn describe_test_set_generation(req: DescribeTestSetGenerationRequest) -> De
     distilled.push_label(mut target, "testSetGenerationId", req.test_set_generation_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.DescribeTestSetGeneration", method: "LexModelsV2/DescribeTestSetGeneration", system: "aws-api", attributes: [("url.template", .Str("/testsetgenerations/{testSetGenerationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testSetGenerationId", distilled.to_value(req.test_set_generation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_test_set_generation_match(f) }, { res, mode => distilled.json_body<DescribeTestSetGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2427,6 +2479,7 @@ pub fn generate_bot_element(req: GenerateBotElementRequest) -> GenerateBotElemen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.GenerateBotElement", method: "LexModelsV2/GenerateBotElement", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_bot_element_match(f) }, { res, mode => distilled.json_body<GenerateBotElementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2467,6 +2520,7 @@ pub fn get_test_execution_artifacts_url(req: GetTestExecutionArtifactsUrlRequest
     target.push("/artifacturl")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.GetTestExecutionArtifactsUrl", method: "LexModelsV2/GetTestExecutionArtifactsUrl", system: "aws-api", attributes: [("url.template", .Str("/testexecutions/{testExecutionId}/artifacturl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testExecutionId", distilled.to_value(req.test_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_execution_artifacts_url_match(f) }, { res, mode => distilled.json_body<GetTestExecutionArtifactsUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2526,6 +2580,7 @@ pub fn list_aggregated_utterances(req: ListAggregatedUtterancesRequest) -> ListA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListAggregatedUtterances", method: "LexModelsV2/ListAggregatedUtterances", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/aggregatedutterances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aggregated_utterances_match(f) }, { res, mode => distilled.json_body<ListAggregatedUtterancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2586,6 +2641,7 @@ pub fn list_bot_aliases(req: ListBotAliasesRequest) -> ListBotAliasesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBotAliases", method: "LexModelsV2/ListBotAliases", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botaliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bot_aliases_match(f) }, { res, mode => distilled.json_body<ListBotAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2647,6 +2703,7 @@ pub fn list_bot_alias_replicas(req: ListBotAliasReplicasRequest) -> ListBotAlias
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBotAliasReplicas", method: "LexModelsV2/ListBotAliasReplicas", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/replicas/{replicaRegion}/botaliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("replicaRegion", distilled.to_value(req.replica_region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bot_alias_replicas_match(f) }, { res, mode => distilled.json_body<ListBotAliasReplicasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2709,6 +2766,7 @@ pub fn list_bot_analyzer_history(req: ListBotAnalyzerHistoryRequest) -> ListBotA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBotAnalyzerHistory", method: "LexModelsV2/ListBotAnalyzerHistory", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botanalyzer/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bot_analyzer_history_match(f) }, { res, mode => distilled.json_body<ListBotAnalyzerHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2789,6 +2847,7 @@ pub fn list_bot_locales(req: ListBotLocalesRequest) -> ListBotLocalesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBotLocales", method: "LexModelsV2/ListBotLocales", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bot_locales_match(f) }, { res, mode => distilled.json_body<ListBotLocalesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2851,6 +2910,7 @@ pub fn list_bot_recommendations(req: ListBotRecommendationsRequest) -> ListBotRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBotRecommendations", method: "LexModelsV2/ListBotRecommendations", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bot_recommendations_match(f) }, { res, mode => distilled.json_body<ListBotRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2902,6 +2962,7 @@ pub fn list_bot_replicas(req: ListBotReplicasRequest) -> ListBotReplicasResponse
     target.push("/replicas")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBotReplicas", method: "LexModelsV2/ListBotReplicas", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/replicas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bot_replicas_match(f) }, { res, mode => distilled.json_body<ListBotReplicasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2949,6 +3010,7 @@ pub fn list_bot_resource_generations(req: ListBotResourceGenerationsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBotResourceGenerations", method: "LexModelsV2/ListBotResourceGenerations", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/generations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bot_resource_generations_match(f) }, { res, mode => distilled.json_body<ListBotResourceGenerationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3007,6 +3069,7 @@ pub fn list_bots(req: ListBotsRequest) -> ListBotsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBots", method: "LexModelsV2/ListBots", system: "aws-api", attributes: [("url.template", .Str("/bots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bots_match(f) }, { res, mode => distilled.json_body<ListBotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3069,6 +3132,7 @@ pub fn list_bot_version_replicas(req: ListBotVersionReplicasRequest) -> ListBotV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBotVersionReplicas", method: "LexModelsV2/ListBotVersionReplicas", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/replicas/{replicaRegion}/botversions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("replicaRegion", distilled.to_value(req.replica_region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bot_version_replicas_match(f) }, { res, mode => distilled.json_body<ListBotVersionReplicasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3133,6 +3197,7 @@ pub fn list_bot_versions(req: ListBotVersionsRequest) -> ListBotVersionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBotVersions", method: "LexModelsV2/ListBotVersions", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bot_versions_match(f) }, { res, mode => distilled.json_body<ListBotVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3196,6 +3261,7 @@ pub fn list_built_in_intents(req: ListBuiltInIntentsRequest) -> ListBuiltInInten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBuiltInIntents", method: "LexModelsV2/ListBuiltInIntents", system: "aws-api", attributes: [("url.template", .Str("/builtins/locales/{localeId}/intents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_built_in_intents_match(f) }, { res, mode => distilled.json_body<ListBuiltInIntentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3255,6 +3321,7 @@ pub fn list_built_in_slot_types(req: ListBuiltInSlotTypesRequest) -> ListBuiltIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListBuiltInSlotTypes", method: "LexModelsV2/ListBuiltInSlotTypes", system: "aws-api", attributes: [("url.template", .Str("/builtins/locales/{localeId}/slottypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_built_in_slot_types_match(f) }, { res, mode => distilled.json_body<ListBuiltInSlotTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3319,6 +3386,7 @@ pub fn list_custom_vocabulary_items(req: ListCustomVocabularyItemsRequest) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListCustomVocabularyItems", method: "LexModelsV2/ListCustomVocabularyItems", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/customvocabulary/DEFAULT/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_vocabulary_items_match(f) }, { res, mode => distilled.json_body<ListCustomVocabularyItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3380,6 +3448,7 @@ pub fn list_exports(req: ListExportsRequest) -> ListExportsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListExports", method: "LexModelsV2/ListExports", system: "aws-api", attributes: [("url.template", .Str("/exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_exports_match(f) }, { res, mode => distilled.json_body<ListExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3439,6 +3508,7 @@ pub fn list_imports(req: ListImportsRequest) -> ListImportsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListImports", method: "LexModelsV2/ListImports", system: "aws-api", attributes: [("url.template", .Str("/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_imports_match(f) }, { res, mode => distilled.json_body<ListImportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3520,6 +3590,7 @@ pub fn list_intent_metrics(req: ListIntentMetricsRequest) -> ListIntentMetricsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListIntentMetrics", method: "LexModelsV2/ListIntentMetrics", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/analytics/intentmetrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_intent_metrics_match(f) }, { res, mode => distilled.json_body<ListIntentMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3590,6 +3661,7 @@ pub fn list_intent_paths(req: ListIntentPathsRequest) -> ListIntentPathsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListIntentPaths", method: "LexModelsV2/ListIntentPaths", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/analytics/intentpaths"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_intent_paths_match(f) }, { res, mode => distilled.json_body<ListIntentPathsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3641,6 +3713,7 @@ pub fn list_intents(req: ListIntentsRequest) -> ListIntentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListIntents", method: "LexModelsV2/ListIntents", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_intents_match(f) }, { res, mode => distilled.json_body<ListIntentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3724,6 +3797,7 @@ pub fn list_intent_stage_metrics(req: ListIntentStageMetricsRequest) -> ListInte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListIntentStageMetrics", method: "LexModelsV2/ListIntentStageMetrics", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/analytics/intentstagemetrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_intent_stage_metrics_match(f) }, { res, mode => distilled.json_body<ListIntentStageMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3792,6 +3866,7 @@ pub fn list_recommended_intents(req: ListRecommendedIntentsRequest) -> ListRecom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListRecommendedIntents", method: "LexModelsV2/ListRecommendedIntents", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}/intents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("botRecommendationId", distilled.to_value(req.bot_recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommended_intents_match(f) }, { res, mode => distilled.json_body<ListRecommendedIntentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3864,6 +3939,7 @@ pub fn list_session_analytics_data(req: ListSessionAnalyticsDataRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListSessionAnalyticsData", method: "LexModelsV2/ListSessionAnalyticsData", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/analytics/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_session_analytics_data_match(f) }, { res, mode => distilled.json_body<ListSessionAnalyticsDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3947,6 +4023,7 @@ pub fn list_session_metrics(req: ListSessionMetricsRequest) -> ListSessionMetric
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListSessionMetrics", method: "LexModelsV2/ListSessionMetrics", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/analytics/sessionmetrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_session_metrics_match(f) }, { res, mode => distilled.json_body<ListSessionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4014,6 +4091,7 @@ pub fn list_slots(req: ListSlotsRequest) -> ListSlotsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListSlots", method: "LexModelsV2/ListSlots", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("intentId", distilled.to_value(req.intent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_slots_match(f) }, { res, mode => distilled.json_body<ListSlotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4080,6 +4158,7 @@ pub fn list_slot_types(req: ListSlotTypesRequest) -> ListSlotTypesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListSlotTypes", method: "LexModelsV2/ListSlotTypes", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_slot_types_match(f) }, { res, mode => distilled.json_body<ListSlotTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4132,6 +4211,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceARN", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListTagsForResource", method: "LexModelsV2/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4177,6 +4257,7 @@ pub fn list_test_execution_result_items(req: ListTestExecutionResultItemsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListTestExecutionResultItems", method: "LexModelsV2/ListTestExecutionResultItems", system: "aws-api", attributes: [("url.template", .Str("/testexecutions/{testExecutionId}/results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testExecutionId", distilled.to_value(req.test_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_execution_result_items_match(f) }, { res, mode => distilled.json_body<ListTestExecutionResultItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4235,6 +4316,7 @@ pub fn list_test_executions(req: ListTestExecutionsRequest) -> ListTestExecution
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListTestExecutions", method: "LexModelsV2/ListTestExecutions", system: "aws-api", attributes: [("url.template", .Str("/testexecutions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_executions_match(f) }, { res, mode => distilled.json_body<ListTestExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4295,6 +4377,7 @@ pub fn list_test_set_records(req: ListTestSetRecordsRequest) -> ListTestSetRecor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListTestSetRecords", method: "LexModelsV2/ListTestSetRecords", system: "aws-api", attributes: [("url.template", .Str("/testsets/{testSetId}/records"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testSetId", distilled.to_value(req.test_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_set_records_match(f) }, { res, mode => distilled.json_body<ListTestSetRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4353,6 +4436,7 @@ pub fn list_test_sets(req: ListTestSetsRequest) -> ListTestSetsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListTestSets", method: "LexModelsV2/ListTestSets", system: "aws-api", attributes: [("url.template", .Str("/testsets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_sets_match(f) }, { res, mode => distilled.json_body<ListTestSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4429,6 +4513,7 @@ pub fn list_utterance_analytics_data(req: ListUtteranceAnalyticsDataRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListUtteranceAnalyticsData", method: "LexModelsV2/ListUtteranceAnalyticsData", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/analytics/utterances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_utterance_analytics_data_match(f) }, { res, mode => distilled.json_body<ListUtteranceAnalyticsDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4518,6 +4603,7 @@ pub fn list_utterance_metrics(req: ListUtteranceMetricsRequest) -> ListUtterance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.ListUtteranceMetrics", method: "LexModelsV2/ListUtteranceMetrics", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/analytics/utterancemetrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_utterance_metrics_match(f) }, { res, mode => distilled.json_body<ListUtteranceMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4587,6 +4673,7 @@ pub fn search_associated_transcripts(req: SearchAssociatedTranscriptsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.SearchAssociatedTranscripts", method: "LexModelsV2/SearchAssociatedTranscripts", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}/associatedtranscripts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("botRecommendationId", distilled.to_value(req.bot_recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_associated_transcripts_match(f) }, { res, mode => distilled.json_body<SearchAssociatedTranscriptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4636,6 +4723,7 @@ pub fn start_bot_analyzer(req: StartBotAnalyzerRequest) -> StartBotAnalyzerRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.StartBotAnalyzer", method: "LexModelsV2/StartBotAnalyzer", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botanalyzer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_bot_analyzer_match(f) }, { res, mode => distilled.json_body<StartBotAnalyzerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4689,6 +4777,7 @@ pub fn start_bot_recommendation(req: StartBotRecommendationRequest) -> StartBotR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.StartBotRecommendation", method: "LexModelsV2/StartBotRecommendation", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], ["associatedTranscriptsPassword", "botLocaleExportPassword"], ["associatedTranscriptsPassword", "botLocaleExportPassword"], []) }
     match move distilled.execute(op, to, call, { f => start_bot_recommendation_match(f) }, { res, mode => distilled.json_body<StartBotRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4746,6 +4835,7 @@ pub fn start_bot_resource_generation(req: StartBotResourceGenerationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.StartBotResourceGeneration", method: "LexModelsV2/StartBotResourceGeneration", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/startgeneration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_bot_resource_generation_match(f) }, { res, mode => distilled.json_body<StartBotResourceGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4795,6 +4885,7 @@ pub fn start_import(req: StartImportRequest) -> StartImportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.StartImport", method: "LexModelsV2/StartImport", system: "aws-api", attributes: [("url.template", .Str("/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["filePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => start_import_match(f) }, { res, mode => distilled.json_body<StartImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4844,6 +4935,7 @@ pub fn start_test_execution(req: StartTestExecutionRequest) -> StartTestExecutio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.StartTestExecution", method: "LexModelsV2/StartTestExecution", system: "aws-api", attributes: [("url.template", .Str("/testsets/{testSetId}/testexecutions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testSetId", distilled.to_value(req.test_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_test_execution_match(f) }, { res, mode => distilled.json_body<StartTestExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4894,6 +4986,7 @@ pub fn start_test_set_generation(req: StartTestSetGenerationRequest) -> StartTes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.StartTestSetGeneration", method: "LexModelsV2/StartTestSetGeneration", system: "aws-api", attributes: [("url.template", .Str("/testsetgenerations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_test_set_generation_match(f) }, { res, mode => distilled.json_body<StartTestSetGenerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4934,6 +5027,7 @@ pub fn stop_bot_analyzer(req: StopBotAnalyzerRequest) -> StopBotAnalyzerResponse
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.StopBotAnalyzer", method: "LexModelsV2/StopBotAnalyzer", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botanalyzer/{botAnalyzerRequestId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botAnalyzerRequestId", distilled.to_value(req.bot_analyzer_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_bot_analyzer_match(f) }, { res, mode => distilled.json_body<StopBotAnalyzerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4981,6 +5075,7 @@ pub fn stop_bot_recommendation(req: StopBotRecommendationRequest) -> StopBotReco
     target.push("/stopbotrecommendation")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.StopBotRecommendation", method: "LexModelsV2/StopBotRecommendation", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}/stopbotrecommendation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("botRecommendationId", distilled.to_value(req.bot_recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_bot_recommendation_match(f) }, { res, mode => distilled.json_body<StopBotRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5025,6 +5120,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.TagResource", method: "LexModelsV2/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5060,6 +5156,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UntagResource", method: "LexModelsV2/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5111,6 +5208,7 @@ pub fn update_bot(req: UpdateBotRequest) -> UpdateBotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateBot", method: "LexModelsV2/UpdateBot", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bot_match(f) }, { res, mode => distilled.json_body<UpdateBotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5164,6 +5262,7 @@ pub fn update_bot_alias(req: UpdateBotAliasRequest) -> UpdateBotAliasResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateBotAlias", method: "LexModelsV2/UpdateBotAlias", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botaliases/{botAliasId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botAliasId", distilled.to_value(req.bot_alias_id)), ("botId", distilled.to_value(req.bot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bot_alias_match(f) }, { res, mode => distilled.json_body<UpdateBotAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5222,6 +5321,7 @@ pub fn update_bot_locale(req: UpdateBotLocaleRequest) -> UpdateBotLocaleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateBotLocale", method: "LexModelsV2/UpdateBotLocale", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bot_locale_match(f) }, { res, mode => distilled.json_body<UpdateBotLocaleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5276,6 +5376,7 @@ pub fn update_bot_recommendation(req: UpdateBotRecommendationRequest) -> UpdateB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateBotRecommendation", method: "LexModelsV2/UpdateBotRecommendation", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/botrecommendations/{botRecommendationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("botRecommendationId", distilled.to_value(req.bot_recommendation_id))], ["associatedTranscriptsPassword", "botLocaleExportPassword"], ["associatedTranscriptsPassword", "botLocaleExportPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_bot_recommendation_match(f) }, { res, mode => distilled.json_body<UpdateBotRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5327,6 +5428,7 @@ pub fn update_export(req: UpdateExportRequest) -> UpdateExportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateExport", method: "LexModelsV2/UpdateExport", system: "aws-api", attributes: [("url.template", .Str("/exports/{exportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("exportId", distilled.to_value(req.export_id))], ["filePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_export_match(f) }, { res, mode => distilled.json_body<UpdateExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5394,6 +5496,7 @@ pub fn update_intent(req: UpdateIntentRequest) -> UpdateIntentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateIntent", method: "LexModelsV2/UpdateIntent", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("intentId", distilled.to_value(req.intent_id)), ("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_intent_match(f) }, { res, mode => distilled.json_body<UpdateIntentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5444,6 +5547,7 @@ pub fn update_resource_policy(req: UpdateResourcePolicyRequest) -> UpdateResourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateResourcePolicy", method: "LexModelsV2/UpdateResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/policy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("expectedRevisionId", distilled.told(req.expected_revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_policy_match(f) }, { res, mode => distilled.json_body<UpdateResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5504,6 +5608,7 @@ pub fn update_slot(req: UpdateSlotRequest) -> UpdateSlotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateSlot", method: "LexModelsV2/UpdateSlot", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/intents/{intentId}/slots/{slotId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slotId", distilled.to_value(req.slot_id)), ("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id)), ("intentId", distilled.to_value(req.intent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_slot_match(f) }, { res, mode => distilled.json_body<UpdateSlotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5562,6 +5667,7 @@ pub fn update_slot_type(req: UpdateSlotTypeRequest) -> UpdateSlotTypeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateSlotType", method: "LexModelsV2/UpdateSlotType", system: "aws-api", attributes: [("url.template", .Str("/bots/{botId}/botversions/{botVersion}/botlocales/{localeId}/slottypes/{slotTypeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("slotTypeId", distilled.to_value(req.slot_type_id)), ("botId", distilled.to_value(req.bot_id)), ("botVersion", distilled.to_value(req.bot_version)), ("localeId", distilled.to_value(req.locale_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_slot_type_match(f) }, { res, mode => distilled.json_body<UpdateSlotTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5609,6 +5715,7 @@ pub fn update_test_set(req: UpdateTestSetRequest) -> UpdateTestSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexModelsV2.UpdateTestSet", method: "LexModelsV2/UpdateTestSet", system: "aws-api", attributes: [("url.template", .Str("/testsets/{testSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testSetId", distilled.to_value(req.test_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_test_set_match(f) }, { res, mode => distilled.json_body<UpdateTestSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

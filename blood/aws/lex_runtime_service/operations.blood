@@ -37,6 +37,7 @@ pub fn delete_session(req: DeleteSessionRequest) -> DeleteSessionResponse
     target.push("/session")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LexRuntimeService.DeleteSession", method: "LexRuntimeService/DeleteSession", system: "aws-api", attributes: [("url.template", .Str("/bot/{botName}/alias/{botAlias}/user/{userId}/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botName", distilled.to_value(req.bot_name)), ("botAlias", distilled.to_value(req.bot_alias)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_session_match(f) }, { res, mode => distilled.json_body<DeleteSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LexRuntimeService.GetSession", method: "LexRuntimeService/GetSession", system: "aws-api", attributes: [("url.template", .Str("/bot/{botName}/alias/{botAlias}/user/{userId}/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botName", distilled.to_value(req.bot_name)), ("botAlias", distilled.to_value(req.bot_alias)), ("userId", distilled.to_value(req.user_id)), ("checkpointLabelFilter", distilled.told(req.checkpoint_label_filter))], [], ["activeContexts", "message", "sessionAttributes", "slots"], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +185,7 @@ pub fn post_content(req: PostContentRequest, f: ([u8]) -> () fails E) -> http.Cl
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexRuntimeService.PostContent", method: "LexRuntimeService/PostContent", system: "aws-api", attributes: [("url.template", .Str("/bot/{botName}/alias/{botAlias}/user/{userId}/content"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botName", distilled.to_value(req.bot_name)), ("botAlias", distilled.to_value(req.bot_alias)), ("userId", distilled.to_value(req.user_id)), ("x-amz-lex-session-attributes", distilled.told_secret(req.session_attributes is .Some(_))), ("x-amz-lex-request-attributes", distilled.told_secret(req.request_attributes is .Some(_))), ("Content-Type", distilled.to_value(req.content_type)), ("Accept", distilled.told(req.accept)), ("x-amz-lex-active-contexts", distilled.told_secret(req.active_contexts is .Some(_)))], ["x-amz-lex-active-contexts", "x-amz-lex-request-attributes", "x-amz-lex-session-attributes"], ["x-amz-lex-active-contexts", "x-amz-lex-encoded-input-transcript", "x-amz-lex-encoded-message", "x-amz-lex-message"], [("Content-Type", "content-type"), ("x-amz-lex-intent-name", "x-amz-lex-intent-name"), ("x-amz-lex-nlu-intent-confidence", "x-amz-lex-nlu-intent-confidence"), ("x-amz-lex-alternative-intents", "x-amz-lex-alternative-intents"), ("x-amz-lex-slots", "x-amz-lex-slots"), ("x-amz-lex-session-attributes", "x-amz-lex-session-attributes"), ("x-amz-lex-sentiment", "x-amz-lex-sentiment"), ("x-amz-lex-message", "x-amz-lex-message"), ("x-amz-lex-encoded-message", "x-amz-lex-encoded-message"), ("x-amz-lex-message-format", "x-amz-lex-message-format"), ("x-amz-lex-dialog-state", "x-amz-lex-dialog-state"), ("x-amz-lex-slot-to-elicit", "x-amz-lex-slot-to-elicit"), ("x-amz-lex-input-transcript", "x-amz-lex-input-transcript"), ("x-amz-lex-encoded-input-transcript", "x-amz-lex-encoded-input-transcript"), ("x-amz-lex-bot-version", "x-amz-lex-bot-version"), ("x-amz-lex-session-id", "x-amz-lex-session-id"), ("x-amz-lex-active-contexts", "x-amz-lex-active-contexts")]) }
     match move distilled.download(op, to, call, { f => post_content_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -276,6 +279,7 @@ pub fn post_text(req: PostTextRequest) -> PostTextResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexRuntimeService.PostText", method: "LexRuntimeService/PostText", system: "aws-api", attributes: [("url.template", .Str("/bot/{botName}/alias/{botAlias}/user/{userId}/text"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botName", distilled.to_value(req.bot_name)), ("botAlias", distilled.to_value(req.bot_alias)), ("userId", distilled.to_value(req.user_id))], ["activeContexts", "inputText", "requestAttributes", "sessionAttributes"], ["activeContexts", "message", "sessionAttributes", "slots"], []) }
     match move distilled.execute(op, to, call, { f => post_text_match(f) }, { res, mode => distilled.json_body<PostTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +348,7 @@ pub fn put_session(req: PutSessionRequest, f: ([u8]) -> () fails E) -> http.Clie
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LexRuntimeService.PutSession", method: "LexRuntimeService/PutSession", system: "aws-api", attributes: [("url.template", .Str("/bot/{botName}/alias/{botAlias}/user/{userId}/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("botName", distilled.to_value(req.bot_name)), ("botAlias", distilled.to_value(req.bot_alias)), ("userId", distilled.to_value(req.user_id)), ("Accept", distilled.told(req.accept))], ["activeContexts", "message", "sessionAttributes", "slots"], ["x-amz-lex-active-contexts", "x-amz-lex-encoded-message", "x-amz-lex-message"], [("Content-Type", "content-type"), ("x-amz-lex-intent-name", "x-amz-lex-intent-name"), ("x-amz-lex-slots", "x-amz-lex-slots"), ("x-amz-lex-session-attributes", "x-amz-lex-session-attributes"), ("x-amz-lex-message", "x-amz-lex-message"), ("x-amz-lex-encoded-message", "x-amz-lex-encoded-message"), ("x-amz-lex-message-format", "x-amz-lex-message-format"), ("x-amz-lex-dialog-state", "x-amz-lex-dialog-state"), ("x-amz-lex-slot-to-elicit", "x-amz-lex-slot-to-elicit"), ("x-amz-lex-session-id", "x-amz-lex-session-id"), ("x-amz-lex-active-contexts", "x-amz-lex-active-contexts")]) }
     match move distilled.download(op, to, call, { f => put_session_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {

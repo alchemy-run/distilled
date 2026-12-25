@@ -24,6 +24,7 @@ pub fn get_batch(req: GetBatchRequest) -> GetBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.GetBatch", method: "SubjectDetailsService/GetBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/subjects:batchGet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn get_subject(req: GetSubjectRequest) -> GetSubjectResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSubject", method: "SubjectDetailsService/GetSubject", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/subjects/{subjectId}")), ("yandex_cloud.subject_id", .Str(req.subject_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjectId", distilled.to_value(req.subject_id)), ("fieldMask", distilled.told(req.field_mask)), ("resourceContext", distilled.told(req.resource_context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSubjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn list_subjects(req: ListSubjectsRequest) -> ListSubjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSubjects", method: "SubjectDetailsService/ListSubjects", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/subjects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceContext", distilled.told(req.resource_context)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("fieldMask", distilled.told(req.field_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSubjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

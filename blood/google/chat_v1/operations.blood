@@ -38,6 +38,7 @@ pub fn append_stream_message_content_spaces_stream_messages(req: AppendStreamMes
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.AppendStreamMessageContentSpacesStreamMessages", method: "chat/AppendStreamMessageContentSpacesStreamMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}:appendStreamMessageContent")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["chunkToken"], ["nextChunkToken"], []) }
     match move distilled.execute(op, to, call, { f => append_stream_message_content_spaces_stream_messages_match(f) }, { res, mode => distilled.json_body<StreamMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn commit_spaces_stream_messages(req: CommitSpacesStreamMessagesRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CommitSpacesStreamMessages", method: "chat/CommitSpacesStreamMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}:commit")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["chunkToken"], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => commit_spaces_stream_messages_match(f) }, { res, mode => distilled.json_body<CommitStreamMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +126,7 @@ pub fn complete_import_spaces(req: CompleteImportSpacesRequest) -> CompleteImpor
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CompleteImportSpaces", method: "chat/CompleteImportSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}:completeImport")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_import_spaces_match(f) }, { res, mode => distilled.json_body<CompleteImportSpaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn create_custom_emojis(req: CreateCustomEmojisRequest) -> CustomEmoji
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CreateCustomEmojis", method: "chat/CreateCustomEmojis", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/customEmojis"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_emojis_match(f) }, { res, mode => distilled.json_body<CustomEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +260,7 @@ pub fn create_spaces(req: CreateSpacesRequest) -> Space
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CreateSpaces", method: "chat/CreateSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/spaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_spaces_match(f) }, { res, mode => distilled.json_body<Space>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +334,7 @@ pub fn create_spaces_members(req: CreateSpacesMembersRequest) -> Membership
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CreateSpacesMembers", method: "chat/CreateSpacesMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/members")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("useAdminAccess", distilled.told(req.use_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_spaces_members_match(f) }, { res, mode => distilled.json_body<Membership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +380,7 @@ pub fn create_spaces_message_pins(req: CreateSpacesMessagePinsRequest) -> Messag
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CreateSpacesMessagePins", method: "chat/CreateSpacesMessagePins", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/messagePins")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_spaces_message_pins_match(f) }, { res, mode => distilled.json_body<MessagePin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +486,7 @@ pub fn create_spaces_messages(req: CreateSpacesMessagesRequest) -> Message
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CreateSpacesMessages", method: "chat/CreateSpacesMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/messages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("messageReplyOption", distilled.told(req.message_reply_option)), ("createMessageNotificationOptions.notificationType", distilled.told(req.create_message_notification_options_notification_type)), ("parent", distilled.to_value(req.parent)), ("threadKey", distilled.told(req.thread_key)), ("messageId", distilled.told(req.message_id))], ["attachmentUploadToken"], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => create_spaces_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +545,7 @@ pub fn create_spaces_messages_reactions(req: CreateSpacesMessagesReactionsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CreateSpacesMessagesReactions", method: "chat/CreateSpacesMessagesReactions", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/reactions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_spaces_messages_reactions_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +592,7 @@ pub fn create_spaces_stream_messages(req: CreateSpacesStreamMessagesRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CreateSpacesStreamMessages", method: "chat/CreateSpacesStreamMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/streamMessages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["nextChunkToken"], ["nextChunkToken"], []) }
     match move distilled.execute(op, to, call, { f => create_spaces_stream_messages_match(f) }, { res, mode => distilled.json_body<StreamMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +642,7 @@ pub fn create_users_sections(req: CreateUsersSectionsRequest) -> GoogleChatV1Sec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.CreateUsersSections", method: "chat/CreateUsersSections", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/sections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_sections_match(f) }, { res, mode => distilled.json_body<GoogleChatV1Section>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +686,7 @@ pub fn delete_custom_emojis(req: DeleteCustomEmojisRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chat.DeleteCustomEmojis", method: "chat/DeleteCustomEmojis", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_emojis_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +736,7 @@ pub fn delete_spaces(req: DeleteSpacesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chat.DeleteSpaces", method: "chat/DeleteSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("useAdminAccess", distilled.told(req.use_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_spaces_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +791,7 @@ pub fn delete_spaces_members(req: DeleteSpacesMembersRequest) -> Membership
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chat.DeleteSpacesMembers", method: "chat/DeleteSpacesMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_spaces_members_match(f) }, { res, mode => distilled.json_body<Membership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +829,7 @@ pub fn delete_spaces_message_pins(req: DeleteSpacesMessagePinsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chat.DeleteSpacesMessagePins", method: "chat/DeleteSpacesMessagePins", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_spaces_message_pins_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +875,7 @@ pub fn delete_spaces_messages(req: DeleteSpacesMessagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chat.DeleteSpacesMessages", method: "chat/DeleteSpacesMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_spaces_messages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +925,7 @@ pub fn delete_spaces_messages_reactions(req: DeleteSpacesMessagesReactionsReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chat.DeleteSpacesMessagesReactions", method: "chat/DeleteSpacesMessagesReactions", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_spaces_messages_reactions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -943,6 +960,7 @@ pub fn delete_spaces_stream_messages(req: DeleteSpacesStreamMessagesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chat.DeleteSpacesStreamMessages", method: "chat/DeleteSpacesStreamMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_spaces_stream_messages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -982,6 +1000,7 @@ pub fn delete_users_sections(req: DeleteUsersSectionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chat.DeleteUsersSections", method: "chat/DeleteUsersSections", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_sections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1012,6 +1031,7 @@ pub fn download_media(req: DownloadMediaRequest) -> Media
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.DownloadMedia", method: "chat/DownloadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/media/{+resourceName}")), ("gcp.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_media_match(f) }, { res, mode => distilled.json_body<Media>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1056,6 +1076,7 @@ pub fn find_direct_message_spaces(req: FindDirectMessageSpacesRequest) -> Space
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.FindDirectMessageSpaces", method: "chat/FindDirectMessageSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/spaces:findDirectMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_direct_message_spaces_match(f) }, { res, mode => distilled.json_body<Space>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1107,6 +1128,7 @@ pub fn find_group_chats_spaces(req: FindGroupChatsSpacesRequest) -> FindGroupCha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.FindGroupChatsSpaces", method: "chat/FindGroupChatsSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/spaces:findGroupChats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("users", distilled.told(req.users)), ("pageSize", distilled.told(req.page_size)), ("spaceView", distilled.told(req.space_view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_group_chats_spaces_match(f) }, { res, mode => distilled.json_body<FindGroupChatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1182,7 @@ pub fn get_custom_emojis(req: GetCustomEmojisRequest) -> CustomEmoji
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetCustomEmojis", method: "chat/GetCustomEmojis", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_emojis_match(f) }, { res, mode => distilled.json_body<CustomEmoji>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1195,6 +1218,7 @@ pub fn get_space_read_state_users_spaces(req: GetSpaceReadStateUsersSpacesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetSpaceReadStateUsersSpaces", method: "chat/GetSpaceReadStateUsersSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_space_read_state_users_spaces_match(f) }, { res, mode => distilled.json_body<SpaceReadState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1243,6 +1267,7 @@ pub fn get_spaces(req: GetSpacesRequest) -> Space
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetSpaces", method: "chat/GetSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("useAdminAccess", distilled.told(req.use_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_spaces_match(f) }, { res, mode => distilled.json_body<Space>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1314,7 @@ pub fn get_spaces_members(req: GetSpacesMembersRequest) -> Membership
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetSpacesMembers", method: "chat/GetSpacesMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_spaces_members_match(f) }, { res, mode => distilled.json_body<Membership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1336,6 +1362,7 @@ pub fn get_spaces_messages(req: GetSpacesMessagesRequest) -> Message
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetSpacesMessages", method: "chat/GetSpacesMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("markupSyntax", distilled.told(req.markup_syntax))], [], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => get_spaces_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1371,6 +1398,7 @@ pub fn get_spaces_messages_attachments(req: GetSpacesMessagesAttachmentsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetSpacesMessagesAttachments", method: "chat/GetSpacesMessagesAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => get_spaces_messages_attachments_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1455,7 @@ pub fn get_spaces_space_events(req: GetSpacesSpaceEventsRequest) -> SpaceEvent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetSpacesSpaceEvents", method: "chat/GetSpacesSpaceEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => get_spaces_space_events_match(f) }, { res, mode => distilled.json_body<SpaceEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1459,6 +1488,7 @@ pub fn get_spaces_threads(req: GetSpacesThreadsRequest) -> Thread
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetSpacesThreads", method: "chat/GetSpacesThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_spaces_threads_match(f) }, { res, mode => distilled.json_body<Thread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1494,6 +1524,7 @@ pub fn get_thread_read_state_users_spaces_threads(req: GetThreadReadStateUsersSp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetThreadReadStateUsersSpacesThreads", method: "chat/GetThreadReadStateUsersSpacesThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_thread_read_state_users_spaces_threads_match(f) }, { res, mode => distilled.json_body<ThreadReadState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1529,6 +1560,7 @@ pub fn get_users_availability(req: GetUsersAvailabilityRequest) -> Availability
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetUsersAvailability", method: "chat/GetUsersAvailability", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_availability_match(f) }, { res, mode => distilled.json_body<Availability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1563,6 +1595,7 @@ pub fn get_users_spaces_space_notification_setting(req: GetUsersSpacesSpaceNotif
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.GetUsersSpacesSpaceNotificationSetting", method: "chat/GetUsersSpacesSpaceNotificationSetting", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_spaces_space_notification_setting_match(f) }, { res, mode => distilled.json_body<SpaceNotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1608,6 +1641,7 @@ pub fn list_custom_emojis(req: ListCustomEmojisRequest) -> ListCustomEmojisRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListCustomEmojis", method: "chat/ListCustomEmojis", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/customEmojis"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_emojis_match(f) }, { res, mode => distilled.json_body<ListCustomEmojisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1672,6 +1706,7 @@ pub fn list_spaces(req: ListSpacesRequest) -> ListSpacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListSpaces", method: "chat/ListSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/spaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_match(f) }, { res, mode => distilled.json_body<ListSpacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1756,6 +1791,7 @@ pub fn list_spaces_members(req: ListSpacesMembersRequest) -> ListMembershipsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListSpacesMembers", method: "chat/ListSpacesMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/members")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("showGroups", distilled.told(req.show_groups)), ("showInvited", distilled.told(req.show_invited)), ("pageSize", distilled.told(req.page_size)), ("useAdminAccess", distilled.told(req.use_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_members_match(f) }, { res, mode => distilled.json_body<ListMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1816,6 +1852,7 @@ pub fn list_spaces_message_pins(req: ListSpacesMessagePinsRequest) -> ListMessag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListSpacesMessagePins", method: "chat/ListSpacesMessagePins", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/messagePins")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_message_pins_match(f) }, { res, mode => distilled.json_body<ListMessagePinsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1895,6 +1932,7 @@ pub fn list_spaces_messages(req: ListSpacesMessagesRequest) -> ListMessagesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListSpacesMessages", method: "chat/ListSpacesMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/messages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("showDeleted", distilled.told(req.show_deleted)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("markupSyntax", distilled.told(req.markup_syntax)), ("filter", distilled.told(req.filter))], [], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_messages_match(f) }, { res, mode => distilled.json_body<ListMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1967,6 +2005,7 @@ pub fn list_spaces_messages_reactions(req: ListSpacesMessagesReactionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListSpacesMessagesReactions", method: "chat/ListSpacesMessagesReactions", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/reactions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_messages_reactions_match(f) }, { res, mode => distilled.json_body<ListReactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2088,7 @@ pub fn list_spaces_space_events(req: ListSpacesSpaceEventsRequest) -> ListSpaceE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListSpacesSpaceEvents", method: "chat/ListSpacesSpaceEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/spaceEvents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_space_events_match(f) }, { res, mode => distilled.json_body<ListSpaceEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2104,6 +2144,7 @@ pub fn list_spaces_threads(req: ListSpacesThreadsRequest) -> ListThreadsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListSpacesThreads", method: "chat/ListSpacesThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/threads")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_threads_match(f) }, { res, mode => distilled.json_body<ListThreadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2163,6 +2204,7 @@ pub fn list_users_sections(req: ListUsersSectionsRequest) -> ListSectionsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListUsersSections", method: "chat/ListUsersSections", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/sections")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_sections_match(f) }, { res, mode => distilled.json_body<ListSectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2224,6 +2266,7 @@ pub fn list_users_sections_items(req: ListUsersSectionsItemsRequest) -> ListSect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.ListUsersSectionsItems", method: "chat/ListUsersSectionsItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/items")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_sections_items_match(f) }, { res, mode => distilled.json_body<ListSectionItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2286,6 +2329,7 @@ pub fn mark_as_active_users_availability(req: MarkAsActiveUsersAvailabilityReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.MarkAsActiveUsersAvailability", method: "chat/MarkAsActiveUsersAvailability", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}:markAsActive")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_as_active_users_availability_match(f) }, { res, mode => distilled.json_body<Availability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2329,6 +2373,7 @@ pub fn mark_as_away_users_availability(req: MarkAsAwayUsersAvailabilityRequest) 
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.MarkAsAwayUsersAvailability", method: "chat/MarkAsAwayUsersAvailability", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}:markAsAway")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_as_away_users_availability_match(f) }, { res, mode => distilled.json_body<Availability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2376,6 +2421,7 @@ pub fn mark_as_do_not_disturb_users_availability(req: MarkAsDoNotDisturbUsersAva
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.MarkAsDoNotDisturbUsersAvailability", method: "chat/MarkAsDoNotDisturbUsersAvailability", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}:markAsDoNotDisturb")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_as_do_not_disturb_users_availability_match(f) }, { res, mode => distilled.json_body<Availability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2421,6 +2467,7 @@ pub fn move_users_sections_items(req: MoveUsersSectionsItemsRequest) -> MoveSect
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.MoveUsersSectionsItems", method: "chat/MoveUsersSectionsItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}:move")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_users_sections_items_match(f) }, { res, mode => distilled.json_body<MoveSectionItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2503,6 +2550,7 @@ pub fn patch_spaces(req: PatchSpacesRequest) -> Space
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.PatchSpaces", method: "chat/PatchSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_spaces_match(f) }, { res, mode => distilled.json_body<Space>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2567,6 +2615,7 @@ pub fn patch_spaces_members(req: PatchSpacesMembersRequest) -> Membership
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.PatchSpacesMembers", method: "chat/PatchSpacesMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_spaces_members_match(f) }, { res, mode => distilled.json_body<Membership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2650,6 +2699,7 @@ pub fn patch_spaces_messages(req: PatchSpacesMessagesRequest) -> Message
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.PatchSpacesMessages", method: "chat/PatchSpacesMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("allowMissing", distilled.told(req.allow_missing))], ["attachmentUploadToken"], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => patch_spaces_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2697,6 +2747,7 @@ pub fn patch_spaces_stream_messages(req: PatchSpacesStreamMessagesRequest) -> St
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.PatchSpacesStreamMessages", method: "chat/PatchSpacesStreamMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["nextChunkToken"], ["nextChunkToken"], []) }
     match move distilled.execute(op, to, call, { f => patch_spaces_stream_messages_match(f) }, { res, mode => distilled.json_body<StreamMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2743,6 +2794,7 @@ pub fn patch_spaces_threads(req: PatchSpacesThreadsRequest) -> Thread
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.PatchSpacesThreads", method: "chat/PatchSpacesThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_spaces_threads_match(f) }, { res, mode => distilled.json_body<Thread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2792,6 +2844,7 @@ pub fn patch_users_availability(req: PatchUsersAvailabilityRequest) -> Availabil
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.PatchUsersAvailability", method: "chat/PatchUsersAvailability", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_availability_match(f) }, { res, mode => distilled.json_body<Availability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2841,6 +2894,7 @@ pub fn patch_users_sections(req: PatchUsersSectionsRequest) -> GoogleChatV1Secti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.PatchUsersSections", method: "chat/PatchUsersSections", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_sections_match(f) }, { res, mode => distilled.json_body<GoogleChatV1Section>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2890,6 +2944,7 @@ pub fn patch_users_spaces_space_notification_setting(req: PatchUsersSpacesSpaceN
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.PatchUsersSpacesSpaceNotificationSetting", method: "chat/PatchUsersSpacesSpaceNotificationSetting", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_spaces_space_notification_setting_match(f) }, { res, mode => distilled.json_body<SpaceNotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2935,6 +2990,7 @@ pub fn position_users_sections(req: PositionUsersSectionsRequest) -> PositionSec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.PositionUsersSections", method: "chat/PositionUsersSections", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}:position")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => position_users_sections_match(f) }, { res, mode => distilled.json_body<PositionSectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2981,6 +3037,7 @@ pub fn replace_cards_spaces_messages(req: ReplaceCardsSpacesMessagesRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.ReplaceCardsSpacesMessages", method: "chat/ReplaceCardsSpacesMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}:replaceCards")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_cards_spaces_messages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3039,6 +3096,7 @@ pub fn search_spaces(req: SearchSpacesRequest) -> SearchSpacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chat.SearchSpaces", method: "chat/SearchSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/spaces:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("useAdminAccess", distilled.told(req.use_admin_access)), ("query", distilled.told(req.query)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_spaces_match(f) }, { res, mode => distilled.json_body<SearchSpacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3110,6 +3168,7 @@ pub fn search_spaces_messages(req: SearchSpacesMessagesRequest) -> SearchMessage
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.SearchSpacesMessages", method: "chat/SearchSpacesMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/messages:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => search_spaces_messages_match(f) }, { res, mode => distilled.json_body<SearchMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3184,6 +3243,7 @@ pub fn setup_spaces(req: SetupSpacesRequest) -> Space
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chat.SetupSpaces", method: "chat/SetupSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/spaces:setup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => setup_spaces_match(f) }, { res, mode => distilled.json_body<Space>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3231,6 +3291,7 @@ pub fn update_space_read_state_users_spaces(req: UpdateSpaceReadStateUsersSpaces
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.UpdateSpaceReadStateUsersSpaces", method: "chat/UpdateSpaceReadStateUsersSpaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_space_read_state_users_spaces_match(f) }, { res, mode => distilled.json_body<SpaceReadState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3314,6 +3375,7 @@ pub fn update_spaces_messages(req: UpdateSpacesMessagesRequest) -> Message
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chat.UpdateSpacesMessages", method: "chat/UpdateSpacesMessages", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("allowMissing", distilled.told(req.allow_missing))], ["attachmentUploadToken"], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => update_spaces_messages_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3361,6 +3423,7 @@ pub fn update_thread_read_state_users_spaces_threads(req: UpdateThreadReadStateU
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Chat.UpdateThreadReadStateUsersSpacesThreads", method: "chat/UpdateThreadReadStateUsersSpacesThreads", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_thread_read_state_users_spaces_threads_match(f) }, { res, mode => distilled.json_body<ThreadReadState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3422,6 +3485,7 @@ pub fn upload_media(req: UploadMediaRequest) -> UploadAttachmentResponse
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://chat.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Chat.UploadMedia", method: "chat/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/attachments:upload")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<UploadAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3458,6 +3522,7 @@ pub fn upload_media_open(req: UploadMediaRequest, file: distilled.SessionFile) -
     media_target.push("/attachments:upload")
     call = distilled.open_session_call(mut to, call, media_target, "https://chat.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Chat.UploadMedia", method: "chat/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("chat")), ("url.template", .Str("v1/{+parent}/attachments:upload")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], ["attachmentUploadToken"], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

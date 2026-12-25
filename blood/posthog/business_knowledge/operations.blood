@@ -26,6 +26,7 @@ pub fn add_business_knowledge_library_sources(req: AddBusinessKnowledgeLibrarySo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AddBusinessKnowledgeLibrarySources", method: "BusinessKnowledge/AddBusinessKnowledgeLibrarySources", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/libraries/{id}/add_sources/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeLibrary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn business_knowledge_documents_search_create(req: BusinessKnowledgeDocument
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgeDocumentsSearchCreate", method: "BusinessKnowledge/BusinessKnowledgeDocumentsSearchCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/documents/search/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<KnowledgeSearchResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn business_knowledge_documents_search_list(req: BusinessKnowledgeDocumentsS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgeDocumentsSearchList", method: "BusinessKnowledge/BusinessKnowledgeDocumentsSearchList", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/documents/search/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("library_id", distilled.told(req.library_id)), ("limit", distilled.told(req.limit)), ("query", distilled.to_value(req.query)), ("rerank", distilled.told(req.rerank))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<KnowledgeSearchResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn business_knowledge_gap_suggestions_accept_create(req: BusinessKnowledgeGa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgeGapSuggestionsAcceptCreate", method: "BusinessKnowledge/BusinessKnowledgeGapSuggestionsAcceptCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/gap_suggestions/{id}/accept/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeGapSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn business_knowledge_gap_suggestions_accept_topic_create(req: BusinessKnowl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgeGapSuggestionsAcceptTopicCreate", method: "BusinessKnowledge/BusinessKnowledgeGapSuggestionsAcceptTopicCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/gap_suggestions/accept_topic/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GapTopicActionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -150,6 +155,7 @@ pub fn business_knowledge_libraries_destroy(req: BusinessKnowledgeLibrariesDestr
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgeLibrariesDestroy", method: "BusinessKnowledge/BusinessKnowledgeLibrariesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/libraries/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -169,6 +175,7 @@ pub fn business_knowledge_playground_chats_destroy(req: BusinessKnowledgePlaygro
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgePlaygroundChatsDestroy", method: "BusinessKnowledge/BusinessKnowledgePlaygroundChatsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/playground/chats/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn business_knowledge_repositories_connect_create(req: BusinessKnowledgeRepo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgeRepositoriesConnectCreate", method: "BusinessKnowledge/BusinessKnowledgeRepositoriesConnectCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/repositories/connect/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RepositoryConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -209,6 +217,7 @@ pub fn business_knowledge_repositories_disconnect_create(req: BusinessKnowledgeR
     target.push("/business_knowledge/repositories/disconnect/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgeRepositoriesDisconnectCreate", method: "BusinessKnowledge/BusinessKnowledgeRepositoriesDisconnectCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/repositories/disconnect/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RepositoryConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -226,6 +235,7 @@ pub fn business_knowledge_sources_destroy(req: BusinessKnowledgeSourcesDestroyRe
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgeSourcesDestroy", method: "BusinessKnowledge/BusinessKnowledgeSourcesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -243,6 +253,7 @@ pub fn business_knowledge_sources_refresh_create(req: BusinessKnowledgeSourcesRe
     target.push("/refresh/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.BusinessKnowledgeSourcesRefreshCreate", method: "BusinessKnowledge/BusinessKnowledgeSourcesRefreshCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/{id}/refresh/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -264,6 +275,7 @@ pub fn create_business_knowledge_gap_suggestions_dismiss(req: CreateBusinessKnow
     target.push("/dismiss/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgeGapSuggestionsDismiss", method: "BusinessKnowledge/CreateBusinessKnowledgeGapSuggestionsDismiss", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/gap_suggestions/{id}/dismiss/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeGapSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -287,6 +299,7 @@ pub fn create_business_knowledge_gap_suggestions_dismiss_topic(req: CreateBusine
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgeGapSuggestionsDismissTopic", method: "BusinessKnowledge/CreateBusinessKnowledgeGapSuggestionsDismissTopic", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/gap_suggestions/dismiss_topic/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GapTopicActionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -313,6 +326,7 @@ pub fn create_business_knowledge_key(req: CreateBusinessKnowledgeKeyRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgeKey", method: "BusinessKnowledge/CreateBusinessKnowledgeKey", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/keys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -336,6 +350,7 @@ pub fn create_business_knowledge_learning_backfill(req: CreateBusinessKnowledgeL
     target.push("/business_knowledge/learning_backfill/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgeLearningBackfill", method: "BusinessKnowledge/CreateBusinessKnowledgeLearningBackfill", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/learning_backfill/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_business_knowledge_learning_backfill_match(f) }, { res, mode => distilled.json_body<BusinessKnowledgeSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +376,7 @@ pub fn create_business_knowledge_library(req: CreateBusinessKnowledgeLibraryRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgeLibrary", method: "BusinessKnowledge/CreateBusinessKnowledgeLibrary", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/libraries/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeLibrary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -378,6 +394,7 @@ pub fn create_business_knowledge_playground_chat(req: CreateBusinessKnowledgePla
     target.push("/business_knowledge/playground/chats/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgePlaygroundChat", method: "BusinessKnowledge/CreateBusinessKnowledgePlaygroundChat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/playground/chats/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PlaygroundChat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -411,6 +428,7 @@ pub fn create_business_knowledge_playground_chats_ask(req: CreateBusinessKnowled
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgePlaygroundChatsAsk", method: "BusinessKnowledge/CreateBusinessKnowledgePlaygroundChatsAsk", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/playground/chats/{id}/ask/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_business_knowledge_playground_chats_ask_match(f) }, { res, mode => distilled.json_body<PlaygroundChat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +457,7 @@ pub fn create_business_knowledge_repositories_selection(req: CreateBusinessKnowl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgeRepositoriesSelection", method: "BusinessKnowledge/CreateBusinessKnowledgeRepositoriesSelection", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/repositories/selection/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RepositoryConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -468,6 +487,7 @@ pub fn create_business_knowledge_sandbox(req: CreateBusinessKnowledgeSandboxRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgeSandbox", method: "BusinessKnowledge/CreateBusinessKnowledgeSandbox", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sandbox/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_business_knowledge_sandbox_match(f) }, { res, mode => distilled.json_body<SandboxRunStarted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +515,7 @@ pub fn create_business_knowledge_source(req: CreateBusinessKnowledgeSourceReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateBusinessKnowledgeSource", method: "BusinessKnowledge/CreateBusinessKnowledgeSource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -513,6 +534,7 @@ pub fn get_business_knowledge_access(req: GetBusinessKnowledgeAccessRequest) -> 
     target.push("/business_knowledge/access/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeAccess", method: "BusinessKnowledge/GetBusinessKnowledgeAccess", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/access/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -531,6 +553,7 @@ pub fn get_business_knowledge_library(req: GetBusinessKnowledgeLibraryRequest) -
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeLibrary", method: "BusinessKnowledge/GetBusinessKnowledgeLibrary", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/libraries/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeLibrary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -555,6 +578,7 @@ pub fn get_business_knowledge_playground_chat(req: GetBusinessKnowledgePlaygroun
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgePlaygroundChat", method: "BusinessKnowledge/GetBusinessKnowledgePlaygroundChat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/playground/chats/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_business_knowledge_playground_chat_match(f) }, { res, mode => distilled.json_body<PlaygroundChat>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +604,7 @@ pub fn get_business_knowledge_repositories_file(req: GetBusinessKnowledgeReposit
     distilled.push_query(mut target, "repo", req.repo)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeRepositoriesFile", method: "BusinessKnowledge/GetBusinessKnowledgeRepositoriesFile", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/repositories/file/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("library_id", distilled.told(req.library_id)), ("path", distilled.to_value(req.path)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RepositoryFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -597,6 +622,7 @@ pub fn get_business_knowledge_repositories_status(req: GetBusinessKnowledgeRepos
     target.push("/business_knowledge/repositories/status/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeRepositoriesStatus", method: "BusinessKnowledge/GetBusinessKnowledgeRepositoriesStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/repositories/status/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RepositoryConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -621,6 +647,7 @@ pub fn get_business_knowledge_sandbox(req: GetBusinessKnowledgeSandboxRequest) -
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeSandbox", method: "BusinessKnowledge/GetBusinessKnowledgeSandbox", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sandbox/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_business_knowledge_sandbox_match(f) }, { res, mode => distilled.json_body<SandboxRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +668,7 @@ pub fn get_business_knowledge_settings(req: GetBusinessKnowledgeSettingsRequest)
     target.push("/business_knowledge/settings/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeSettings", method: "BusinessKnowledge/GetBusinessKnowledgeSettings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BusinessKnowledgeSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -658,6 +686,7 @@ pub fn get_business_knowledge_source(req: GetBusinessKnowledgeSourceRequest) -> 
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeSource", method: "BusinessKnowledge/GetBusinessKnowledgeSource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -675,6 +704,7 @@ pub fn get_business_knowledge_sources_availability(req: GetBusinessKnowledgeSour
     target.push("/business_knowledge/sources/availability/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeSourcesAvailability", method: "BusinessKnowledge/GetBusinessKnowledgeSourcesAvailability", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/availability/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -692,6 +722,7 @@ pub fn get_business_knowledge_sources_text(req: GetBusinessKnowledgeSourcesTextR
     target.push("/text/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeSourcesText", method: "BusinessKnowledge/GetBusinessKnowledgeSourcesText", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/{id}/text/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<GetBusinessKnowledgeSourcesTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -712,6 +743,7 @@ pub fn get_business_knowledge_sources_usage(req: GetBusinessKnowledgeSourcesUsag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetBusinessKnowledgeSourcesUsage", method: "BusinessKnowledge/GetBusinessKnowledgeSourcesUsage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/usage/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("days", distilled.told(req.days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -736,6 +768,7 @@ pub fn list_business_knowledge_documents_window(req: ListBusinessKnowledgeDocume
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBusinessKnowledgeDocumentsWindow", method: "BusinessKnowledge/ListBusinessKnowledgeDocumentsWindow", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/documents/{id}/window/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("around_ordinal", distilled.to_value(req.around_ordinal)), ("radius", distilled.told(req.radius))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<KnowledgeDocumentWindow>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -764,6 +797,7 @@ pub fn list_business_knowledge_gap_suggestions(req: ListBusinessKnowledgeGapSugg
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBusinessKnowledgeGapSuggestions", method: "BusinessKnowledge/ListBusinessKnowledgeGapSuggestions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/gap_suggestions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("ticket_id", distilled.told(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedKnowledgeGapSuggestionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -781,6 +815,7 @@ pub fn list_business_knowledge_keys(req: ListBusinessKnowledgeKeysRequest) -> Ve
     target.push("/business_knowledge/keys/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBusinessKnowledgeKeys", method: "BusinessKnowledge/ListBusinessKnowledgeKeys", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/keys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<KnowledgeKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -797,6 +832,7 @@ pub fn list_business_knowledge_libraries(req: ListBusinessKnowledgeLibrariesRequ
     target.push("/business_knowledge/libraries/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBusinessKnowledgeLibraries", method: "BusinessKnowledge/ListBusinessKnowledgeLibraries", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/libraries/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<KnowledgeLibrary>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -819,6 +855,7 @@ pub fn list_business_knowledge_playground_chats(req: ListBusinessKnowledgePlaygr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBusinessKnowledgePlaygroundChats", method: "BusinessKnowledge/ListBusinessKnowledgePlaygroundChats", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/playground/chats/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedPlaygroundChatListList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -855,6 +892,7 @@ pub fn list_business_knowledge_sources(req: ListBusinessKnowledgeSourcesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBusinessKnowledgeSources", method: "BusinessKnowledge/ListBusinessKnowledgeSources", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("added_by", distilled.told(req.added_by)), ("library_id", distilled.told(req.library_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("source_type", distilled.told(req.source_type)), ("unfiled", distilled.told(req.unfiled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedKnowledgeSourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -878,6 +916,7 @@ pub fn list_business_knowledge_sources_documents(req: ListBusinessKnowledgeSourc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListBusinessKnowledgeSourcesDocuments", method: "BusinessKnowledge/ListBusinessKnowledgeSourcesDocuments", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/{id}/documents/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedKnowledgeSourceDocumentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -903,6 +942,7 @@ pub fn search_business_knowledge_repository(req: SearchBusinessKnowledgeReposito
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.SearchBusinessKnowledgeRepository", method: "BusinessKnowledge/SearchBusinessKnowledgeRepository", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/repositories/search/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("library_id", distilled.told(req.library_id)), ("query", distilled.to_value(req.query)), ("repo", distilled.told(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RepositorySearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -933,6 +973,7 @@ pub fn update_business_knowledge_libraries_partial(req: UpdateBusinessKnowledgeL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateBusinessKnowledgeLibrariesPartial", method: "BusinessKnowledge/UpdateBusinessKnowledgeLibrariesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/libraries/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeLibrary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -961,6 +1002,7 @@ pub fn update_business_knowledge_settings_partial(req: UpdateBusinessKnowledgeSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateBusinessKnowledgeSettingsPartial", method: "BusinessKnowledge/UpdateBusinessKnowledgeSettingsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_business_knowledge_settings_partial_match(f) }, { res, mode => distilled.json_body<BusinessKnowledgeSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1032,7 @@ pub fn update_business_knowledge_sources_partial(req: UpdateBusinessKnowledgeSou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateBusinessKnowledgeSourcesPartial", method: "BusinessKnowledge/UpdateBusinessKnowledgeSourcesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/business_knowledge/sources/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<KnowledgeSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

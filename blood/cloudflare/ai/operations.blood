@@ -25,6 +25,7 @@ pub fn create_ai_to_markdown(req: CreateAiToMarkdownRequest) -> Option<Vec<Creat
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAiToMarkdown", method: "Ai/CreateAiToMarkdown", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/tomarkdown")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<CreateAiToMarkdownResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn create_ai_websearch(req: CreateAiWebsearchRequest) -> CreateAiWebsearchRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAiWebsearch", method: "Ai/CreateAiWebsearch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/websearch")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateAiWebsearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn create_anthropic_message(req: CreateAnthropicMessageRequest) -> CreateAnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAnthropicMessage", method: "Ai/CreateAnthropicMessage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/v1/messages")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateAnthropicMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn create_finetune(req: CreateFinetuneRequest) -> CreateFinetuneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateFinetune", method: "Ai/CreateFinetune", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/finetunes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_finetune_match(f) }, { res, mode => distilled.json_body<CreateFinetuneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +149,7 @@ pub fn create_finetune_asset(req: CreateFinetuneAssetRequest) -> CreateFinetuneA
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateFinetuneAsset", method: "Ai/CreateFinetuneAsset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.finetune_id", .Str(req.finetune_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("finetune_id", distilled.to_value(req.finetune_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_finetune_asset_match(f) }, { res, mode => distilled.json_body<CreateFinetuneAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +180,7 @@ pub fn create_openai_chat_completion(req: CreateOpenaiChatCompletionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOpenaiChatCompletion", method: "Ai/CreateOpenaiChatCompletion", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/v1/chat/completions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateOpenaiChatCompletionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -199,6 +205,7 @@ pub fn create_openai_embedding(req: CreateOpenaiEmbeddingRequest) -> CreateOpena
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOpenaiEmbedding", method: "Ai/CreateOpenaiEmbedding", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/v1/embeddings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateOpenaiEmbeddingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -227,6 +234,7 @@ pub fn create_openai_response(req: CreateOpenaiResponseRequest) -> CreateOpenaiR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOpenaiResponse", method: "Ai/CreateOpenaiResponse", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/v1/responses")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateOpenaiResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -245,6 +253,7 @@ pub fn delete_finetune(req: DeleteFinetuneRequest) -> DeleteFinetuneResponse
     distilled.push_label(mut target, "finetune_id", req.finetune_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteFinetune", method: "Ai/DeleteFinetune", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/finetunes/{finetune_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.finetune_id", .Str(req.finetune_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("finetune_id", distilled.to_value(req.finetune_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteFinetuneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -264,6 +273,7 @@ pub fn download_finetune_asset(req: DownloadFinetuneAssetRequest) -> DownloadFin
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.DownloadFinetuneAsset", method: "Ai/DownloadFinetuneAsset", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets/{file_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.finetune_id", .Str(req.finetune_id.clone())), ("cloudflare.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("finetune_id", distilled.to_value(req.finetune_id)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DownloadFinetuneAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -290,6 +300,7 @@ pub fn get_ai_model_schema(req: GetAiModelSchemaRequest) -> GetAiModelSchemaResp
     distilled.push_query(mut target, "model", req.model)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAiModelSchema", method: "Ai/GetAiModelSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/models/schema")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("model", distilled.to_value(req.model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ai_model_schema_match(f) }, { res, mode => distilled.json_body<GetAiModelSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +324,7 @@ pub fn list_ai_markdown_supported_formats(req: ListAiMarkdownSupportedFormatsReq
     target.push("/ai/tomarkdown/supported")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAiMarkdownSupportedFormats", method: "Ai/ListAiMarkdownSupportedFormats", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/tomarkdown/supported")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListAiMarkdownSupportedFormatsResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -329,6 +341,7 @@ pub fn list_authors(req: ListAuthorsRequest) -> Option<Vec<std.json.Value>>
     target.push("/ai/authors/search")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAuthors", method: "Ai/ListAuthors", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/authors/search")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -355,6 +368,7 @@ pub fn list_finetune_public(req: ListFinetunePublicRequest) -> Option<Vec<ListFi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListFinetunePublic", method: "Ai/ListFinetunePublic", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/finetunes/public")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListFinetunePublicResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -376,6 +390,7 @@ pub fn list_finetunes(req: ListFinetunesRequest) -> ListFinetunesResponse
     target.push("/ai/finetunes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListFinetunes", method: "Ai/ListFinetunes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/finetunes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_finetunes_match(f) }, { res, mode => distilled.json_body<ListFinetunesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +441,7 @@ priv fn list_models_linked(req: ListModelsRequest) -> (Option<Vec<std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListModels", method: "Ai/ListModels", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/models/search")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("task", distilled.told(req.task)), ("author", distilled.told(req.author)), ("source", distilled.told(req.source)), ("hide_experimental", distilled.told(req.hide_experimental)), ("search", distilled.told(req.search)), ("include_deprecated", distilled.told(req.include_deprecated)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_models_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -483,6 +499,7 @@ pub fn list_tasks(req: ListTasksRequest) -> Option<Vec<std.json.Value>>
     target.push("/ai/tasks/search")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListTasks", method: "Ai/ListTasks", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/tasks/search")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -513,6 +530,7 @@ pub fn run_ai(req: RunAiRequest) -> Option<std.json.Value>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RunAi", method: "Ai/RunAi", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/run")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -546,6 +564,7 @@ pub fn run_ai_model(req: RunAiModelRequest) -> Option<RunAiModelResponseResult>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.RunAiModel", method: "Ai/RunAiModel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/ai/run/{model_name+}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.model_name", .Str(req.model_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("model_name", distilled.to_value(req.model_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_ai_model_match(f) }, { res, mode => distilled.json_body<Option<RunAiModelResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

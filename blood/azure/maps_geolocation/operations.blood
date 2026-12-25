@@ -29,6 +29,7 @@ pub fn get_geolocation_ip_to_location(req: GetGeolocationIPToLocationRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/geolocation/ip/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsGeolocation.GetGeolocationIPToLocation", method: "MapsGeolocation/GetGeolocationIPToLocation", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("ip", distilled.to_value(req.ip)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IpAddressToLocationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

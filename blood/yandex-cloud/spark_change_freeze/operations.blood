@@ -24,6 +24,7 @@ pub fn create_change_freeze(req: CreateChangeFreezeRequest) -> CreateChangeFreez
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateChangeFreeze", method: "ChangeFreezeService/CreateChangeFreeze", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-spark/v1/changeFreezes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateChangeFreezeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn get_change_freeze(req: GetChangeFreezeRequest) -> GetChangeFreezeResponse
     distilled.push_label(mut target, "changeFreezeId", req.change_freeze_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetChangeFreeze", method: "ChangeFreezeService/GetChangeFreeze", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-spark/v1/changeFreezes/{changeFreezeId}")), ("yandex_cloud.change_freeze_id", .Str(req.change_freeze_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("changeFreezeId", distilled.to_value(req.change_freeze_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetChangeFreezeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_limits(req: GetLimitsRequest) -> GetLimitsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetLimits", method: "ChangeFreezeService/GetLimits", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-spark/v1/changeFreezeLimits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.told(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn list_change_freezes(req: ListChangeFreezesRequest) -> ListChangeFreezesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ListChangeFreezes", method: "ChangeFreezeService/ListChangeFreezes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-spark/v1/changeFreezes:list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListChangeFreezesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn terminate_change_freeze(req: TerminateChangeFreezeRequest) -> TerminateCh
     target.push(":terminate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.TerminateChangeFreeze", method: "ChangeFreezeService/TerminateChangeFreeze", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-spark/v1/changeFreezes/{changeFreezeId}:terminate")), ("yandex_cloud.change_freeze_id", .Str(req.change_freeze_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("changeFreezeId", distilled.to_value(req.change_freeze_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<TerminateChangeFreezeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

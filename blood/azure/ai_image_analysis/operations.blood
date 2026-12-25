@@ -39,6 +39,7 @@ pub fn analyze_from_image_data(req: AnalyzeFromImageDataRequest) -> ImageAnalysi
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiImageAnalysis.AnalyzeFromImageData", method: "AiImageAnalysis/AnalyzeFromImageData", system: "azure-api", attributes: [("url.template", .Str("/imageanalysis:analyze"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("features", distilled.to_value(req.features)), ("language", distilled.told(req.language)), ("gender-neutral-caption", distilled.told(req.gender_neutral_caption)), ("smartcrops-aspect-ratios", distilled.told(req.smartcrops_aspect_ratios)), ("model-version", distilled.told(req.model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageAnalysisResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -80,6 +81,7 @@ pub fn analyze_from_url(req: AnalyzeFromUrlRequest) -> ImageAnalysisResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiImageAnalysis.AnalyzeFromUrl", method: "AiImageAnalysis/AnalyzeFromUrl", system: "azure-api", attributes: [("url.template", .Str("/imageanalysis:analyze"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("features", distilled.to_value(req.features)), ("language", distilled.told(req.language)), ("gender-neutral-caption", distilled.told(req.gender_neutral_caption)), ("smartcrops-aspect-ratios", distilled.told(req.smartcrops_aspect_ratios)), ("model-version", distilled.told(req.model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImageAnalysisResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

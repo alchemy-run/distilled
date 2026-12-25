@@ -39,6 +39,7 @@ pub fn batch_put_property_values(req: BatchPutPropertyValuesRequest) -> BatchPut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.BatchPutPropertyValues", method: "IoTTwinMaker/BatchPutPropertyValues", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/entity-properties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_put_property_values_match(f) }, { res, mode => distilled.json_body<BatchPutPropertyValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn cancel_metadata_transfer_job(req: CancelMetadataTransferJobRequest) -> Ca
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.CancelMetadataTransferJob", method: "IoTTwinMaker/CancelMetadataTransferJob", system: "aws-api", attributes: [("url.template", .Str("/metadata-transfer-jobs/{metadataTransferJobId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("metadataTransferJobId", distilled.to_value(req.metadata_transfer_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_metadata_transfer_job_match(f) }, { res, mode => distilled.json_body<CancelMetadataTransferJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +140,7 @@ pub fn create_component_type(req: CreateComponentTypeRequest) -> CreateComponent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.CreateComponentType", method: "IoTTwinMaker/CreateComponentType", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/component-types/{componentTypeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("componentTypeId", distilled.to_value(req.component_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_component_type_match(f) }, { res, mode => distilled.json_body<CreateComponentTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn create_entity(req: CreateEntityRequest) -> CreateEntityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.CreateEntity", method: "IoTTwinMaker/CreateEntity", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/entities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_entity_match(f) }, { res, mode => distilled.json_body<CreateEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +249,7 @@ pub fn create_metadata_transfer_job(req: CreateMetadataTransferJobRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.CreateMetadataTransferJob", method: "IoTTwinMaker/CreateMetadataTransferJob", system: "aws-api", attributes: [("url.template", .Str("/metadata-transfer-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_metadata_transfer_job_match(f) }, { res, mode => distilled.json_body<CreateMetadataTransferJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +305,7 @@ pub fn create_scene(req: CreateSceneRequest) -> CreateSceneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.CreateScene", method: "IoTTwinMaker/CreateScene", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/scenes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scene_match(f) }, { res, mode => distilled.json_body<CreateSceneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +357,7 @@ pub fn create_sync_job(req: CreateSyncJobRequest) -> CreateSyncJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.CreateSyncJob", method: "IoTTwinMaker/CreateSyncJob", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/sync-jobs/{syncSource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("syncSource", distilled.to_value(req.sync_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sync_job_match(f) }, { res, mode => distilled.json_body<CreateSyncJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +409,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> CreateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.CreateWorkspace", method: "IoTTwinMaker/CreateWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +452,7 @@ pub fn delete_component_type(req: DeleteComponentTypeRequest) -> DeleteComponent
     distilled.push_label(mut target, "componentTypeId", req.component_type_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.DeleteComponentType", method: "IoTTwinMaker/DeleteComponentType", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/component-types/{componentTypeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("componentTypeId", distilled.to_value(req.component_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_component_type_match(f) }, { res, mode => distilled.json_body<DeleteComponentTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +497,7 @@ pub fn delete_entity(req: DeleteEntityRequest) -> DeleteEntityResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.DeleteEntity", method: "IoTTwinMaker/DeleteEntity", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/entities/{entityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("entityId", distilled.to_value(req.entity_id)), ("isRecursive", distilled.told(req.is_recursive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_entity_match(f) }, { res, mode => distilled.json_body<DeleteEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +539,7 @@ pub fn delete_scene(req: DeleteSceneRequest) -> ()
     distilled.push_label(mut target, "sceneId", req.scene_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.DeleteScene", method: "IoTTwinMaker/DeleteScene", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/scenes/{sceneId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("sceneId", distilled.to_value(req.scene_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scene_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +583,7 @@ pub fn delete_sync_job(req: DeleteSyncJobRequest) -> DeleteSyncJobResponse
     distilled.push_label(mut target, "syncSource", req.sync_source)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.DeleteSyncJob", method: "IoTTwinMaker/DeleteSyncJob", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/sync-jobs/{syncSource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("syncSource", distilled.to_value(req.sync_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sync_job_match(f) }, { res, mode => distilled.json_body<DeleteSyncJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +624,7 @@ pub fn delete_workspace(req: DeleteWorkspaceRequest) -> DeleteWorkspaceResponse
     distilled.push_label(mut target, "workspaceId", req.workspace_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.DeleteWorkspace", method: "IoTTwinMaker/DeleteWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_match(f) }, { res, mode => distilled.json_body<DeleteWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +676,7 @@ pub fn execute_query(req: ExecuteQueryRequest) -> ExecuteQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ExecuteQuery", method: "IoTTwinMaker/ExecuteQuery", system: "aws-api", attributes: [("url.template", .Str("/queries/execution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_query_match(f) }, { res, mode => distilled.json_body<ExecuteQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +735,7 @@ pub fn get_component_type(req: GetComponentTypeRequest) -> GetComponentTypeRespo
     distilled.push_label(mut target, "componentTypeId", req.component_type_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.GetComponentType", method: "IoTTwinMaker/GetComponentType", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/component-types/{componentTypeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("componentTypeId", distilled.to_value(req.component_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_component_type_match(f) }, { res, mode => distilled.json_body<GetComponentTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +777,7 @@ pub fn get_entity(req: GetEntityRequest) -> GetEntityResponse
     distilled.push_label(mut target, "entityId", req.entity_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.GetEntity", method: "IoTTwinMaker/GetEntity", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/entities/{entityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("entityId", distilled.to_value(req.entity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_entity_match(f) }, { res, mode => distilled.json_body<GetEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -801,6 +817,7 @@ pub fn get_metadata_transfer_job(req: GetMetadataTransferJobRequest) -> GetMetad
     distilled.push_label(mut target, "metadataTransferJobId", req.metadata_transfer_job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.GetMetadataTransferJob", method: "IoTTwinMaker/GetMetadataTransferJob", system: "aws-api", attributes: [("url.template", .Str("/metadata-transfer-jobs/{metadataTransferJobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("metadataTransferJobId", distilled.to_value(req.metadata_transfer_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_transfer_job_match(f) }, { res, mode => distilled.json_body<GetMetadataTransferJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +854,7 @@ pub fn get_pricing_plan(req: GetPricingPlanRequest) -> GetPricingPlanResponse
     let target: str = "/pricingplan"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.GetPricingPlan", method: "IoTTwinMaker/GetPricingPlan", system: "aws-api", attributes: [("url.template", .Str("/pricingplan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pricing_plan_match(f) }, { res, mode => distilled.json_body<GetPricingPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +912,7 @@ pub fn get_property_value(req: GetPropertyValueRequest) -> GetPropertyValueRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.GetPropertyValue", method: "IoTTwinMaker/GetPropertyValue", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/entity-properties/value"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_property_value_match(f) }, { res, mode => distilled.json_body<GetPropertyValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +996,7 @@ pub fn get_property_value_history(req: GetPropertyValueHistoryRequest) -> GetPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.GetPropertyValueHistory", method: "IoTTwinMaker/GetPropertyValueHistory", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/entity-properties/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_property_value_history_match(f) }, { res, mode => distilled.json_body<GetPropertyValueHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1036,6 +1056,7 @@ pub fn get_scene(req: GetSceneRequest) -> GetSceneResponse
     distilled.push_label(mut target, "sceneId", req.scene_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.GetScene", method: "IoTTwinMaker/GetScene", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/scenes/{sceneId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("sceneId", distilled.to_value(req.scene_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scene_match(f) }, { res, mode => distilled.json_body<GetSceneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1101,7 @@ pub fn get_sync_job(req: GetSyncJobRequest) -> GetSyncJobResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.GetSyncJob", method: "IoTTwinMaker/GetSyncJob", system: "aws-api", attributes: [("url.template", .Str("/sync-jobs/{syncSource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("syncSource", distilled.to_value(req.sync_source)), ("workspace", distilled.told(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sync_job_match(f) }, { res, mode => distilled.json_body<GetSyncJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1142,7 @@ pub fn get_workspace(req: GetWorkspaceRequest) -> GetWorkspaceResponse
     distilled.push_label(mut target, "workspaceId", req.workspace_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.GetWorkspace", method: "IoTTwinMaker/GetWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workspace_match(f) }, { res, mode => distilled.json_body<GetWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1170,6 +1193,7 @@ pub fn list_components(req: ListComponentsRequest) -> ListComponentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListComponents", method: "IoTTwinMaker/ListComponents", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/entities/{entityId}/components-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("entityId", distilled.to_value(req.entity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_components_match(f) }, { res, mode => distilled.json_body<ListComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1232,6 +1256,7 @@ pub fn list_component_types(req: ListComponentTypesRequest) -> ListComponentType
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListComponentTypes", method: "IoTTwinMaker/ListComponentTypes", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/component-types-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_component_types_match(f) }, { res, mode => distilled.json_body<ListComponentTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1293,6 +1318,7 @@ pub fn list_entities(req: ListEntitiesRequest) -> ListEntitiesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListEntities", method: "IoTTwinMaker/ListEntities", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/entities-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entities_match(f) }, { res, mode => distilled.json_body<ListEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1354,6 +1380,7 @@ pub fn list_metadata_transfer_jobs(req: ListMetadataTransferJobsRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListMetadataTransferJobs", method: "IoTTwinMaker/ListMetadataTransferJobs", system: "aws-api", attributes: [("url.template", .Str("/metadata-transfer-jobs-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_metadata_transfer_jobs_match(f) }, { res, mode => distilled.json_body<ListMetadataTransferJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1419,6 +1446,7 @@ pub fn list_properties(req: ListPropertiesRequest) -> ListPropertiesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListProperties", method: "IoTTwinMaker/ListProperties", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/properties-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_match(f) }, { res, mode => distilled.json_body<ListPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1480,6 +1508,7 @@ pub fn list_scenes(req: ListScenesRequest) -> ListScenesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListScenes", method: "IoTTwinMaker/ListScenes", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/scenes-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scenes_match(f) }, { res, mode => distilled.json_body<ListScenesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1571,7 @@ pub fn list_sync_jobs(req: ListSyncJobsRequest) -> ListSyncJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListSyncJobs", method: "IoTTwinMaker/ListSyncJobs", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/sync-jobs-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sync_jobs_match(f) }, { res, mode => distilled.json_body<ListSyncJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1608,6 +1638,7 @@ pub fn list_sync_resources(req: ListSyncResourcesRequest) -> ListSyncResourcesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListSyncResources", method: "IoTTwinMaker/ListSyncResources", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/sync-jobs/{syncSource}/resources-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("syncSource", distilled.to_value(req.sync_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sync_resources_match(f) }, { res, mode => distilled.json_body<ListSyncResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1664,6 +1695,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListTagsForResource", method: "IoTTwinMaker/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1704,6 +1736,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> ListWorkspacesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.ListWorkspaces", method: "IoTTwinMaker/ListWorkspaces", system: "aws-api", attributes: [("url.template", .Str("/workspaces-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspaces_match(f) }, { res, mode => distilled.json_body<ListWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1760,6 +1793,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.TagResource", method: "IoTTwinMaker/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1792,6 +1826,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.UntagResource", method: "IoTTwinMaker/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceARN", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1845,6 +1880,7 @@ pub fn update_component_type(req: UpdateComponentTypeRequest) -> UpdateComponent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.UpdateComponentType", method: "IoTTwinMaker/UpdateComponentType", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/component-types/{componentTypeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("componentTypeId", distilled.to_value(req.component_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_component_type_match(f) }, { res, mode => distilled.json_body<UpdateComponentTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1901,6 +1937,7 @@ pub fn update_entity(req: UpdateEntityRequest) -> UpdateEntityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.UpdateEntity", method: "IoTTwinMaker/UpdateEntity", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/entities/{entityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("entityId", distilled.to_value(req.entity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_entity_match(f) }, { res, mode => distilled.json_body<UpdateEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1946,6 +1983,7 @@ pub fn update_pricing_plan(req: UpdatePricingPlanRequest) -> UpdatePricingPlanRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.UpdatePricingPlan", method: "IoTTwinMaker/UpdatePricingPlan", system: "aws-api", attributes: [("url.template", .Str("/pricingplan"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pricing_plan_match(f) }, { res, mode => distilled.json_body<UpdatePricingPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1995,6 +2033,7 @@ pub fn update_scene(req: UpdateSceneRequest) -> UpdateSceneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.UpdateScene", method: "IoTTwinMaker/UpdateScene", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}/scenes/{sceneId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id)), ("sceneId", distilled.to_value(req.scene_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_scene_match(f) }, { res, mode => distilled.json_body<UpdateSceneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2044,6 +2083,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTTwinMaker.UpdateWorkspace", method: "IoTTwinMaker/UpdateWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_match(f) }, { res, mode => distilled.json_body<UpdateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

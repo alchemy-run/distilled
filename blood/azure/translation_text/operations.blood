@@ -39,6 +39,7 @@ pub fn get_supported_languages(req: GetSupportedLanguagesRequest) -> GetSupporte
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "TranslationText.GetSupportedLanguages", method: "TranslationText/GetSupportedLanguages", system: "azure-api", attributes: [("url.template", .Str("/languages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("scope", distilled.told(req.r#scope)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id)), ("Accept-Language", distilled.told(req.accept_language)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_supported_languages_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -66,6 +67,7 @@ pub fn translate(req: TranslateRequest) -> TranslationResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "TranslationText.Translate", method: "TranslationText/Translate", system: "azure-api", attributes: [("url.template", .Str("/translate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TranslationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn transliterate(req: TransliterateRequest) -> TransliterateResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "TranslationText.Transliterate", method: "TranslationText/Transliterate", system: "azure-api", attributes: [("url.template", .Str("/transliterate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("language", distilled.to_value(req.language)), ("fromScript", distilled.to_value(req.from_script)), ("toScript", distilled.to_value(req.to_script)), ("X-ClientTraceId", distilled.told(req.x_client_trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TransliterateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

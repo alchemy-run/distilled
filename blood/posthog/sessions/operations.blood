@@ -22,6 +22,7 @@ pub fn get_sessions_property_definition(req: GetSessionsPropertyDefinitionReques
     target.push("/sessions/property_definitions/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSessionsPropertyDefinition", method: "Sessions/GetSessionsPropertyDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sessions/property_definitions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sessions_property_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -47,6 +48,7 @@ pub fn get_sessions_value(req: GetSessionsValueRequest) -> ()
     target.push("/sessions/values/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetSessionsValue", method: "Sessions/GetSessionsValue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/sessions/values/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sessions_value_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

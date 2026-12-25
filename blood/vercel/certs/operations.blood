@@ -29,6 +29,7 @@ pub fn get_cert(req: GetCertRequest) -> GetCertResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetCert", method: "Certs/GetCert", system: "vercel-api", attributes: [("url.template", .Str("/v8/certs/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cert_match(f) }, { res, mode => distilled.json_body<GetCertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn get_certs(req: GetCertsRequest) -> GetCertsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetCerts", method: "Certs/GetCerts", system: "vercel-api", attributes: [("url.template", .Str("/v8/certs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certs_match(f) }, { res, mode => distilled.json_body<GetCertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn issue_cert(req: IssueCertRequest) -> IssueCertResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.IssueCert", method: "Certs/IssueCert", system: "vercel-api", attributes: [("url.template", .Str("/v8/certs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_cert_match(f) }, { res, mode => distilled.json_body<IssueCertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +135,7 @@ pub fn remove_cert(req: RemoveCertRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.RemoveCert", method: "Certs/RemoveCert", system: "vercel-api", attributes: [("url.template", .Str("/v8/certs/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_cert_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn upload_cert(req: UploadCertRequest) -> UploadCertResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UploadCert", method: "Certs/UploadCert", system: "vercel-api", attributes: [("url.template", .Str("/v8/certs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_cert_match(f) }, { res, mode => distilled.json_body<UploadCertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -26,6 +26,7 @@ pub fn get_actor_starter_packs(req: GetActorStarterPacksRequest) -> GetActorStar
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetActorStarterPacks", method: "BskyGraph/GetActorStarterPacks", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getActorStarterPacks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor", distilled.to_value(req.actor)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetActorStarterPacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -84,6 +85,7 @@ pub fn get_blocks(req: GetBlocksRequest) -> GetBlocksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetBlocks", method: "BskyGraph/GetBlocks", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getBlocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetBlocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -146,6 +148,7 @@ pub fn get_followers(req: GetFollowersRequest) -> GetFollowersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetFollowers", method: "BskyGraph/GetFollowers", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getFollowers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor", distilled.to_value(req.actor)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetFollowersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -208,6 +211,7 @@ pub fn get_follows(req: GetFollowsRequest) -> GetFollowsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetFollows", method: "BskyGraph/GetFollows", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getFollows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor", distilled.to_value(req.actor)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetFollowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -267,6 +271,7 @@ pub fn get_known_followers(req: GetKnownFollowersRequest) -> GetKnownFollowersRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetKnownFollowers", method: "BskyGraph/GetKnownFollowers", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getKnownFollowers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor", distilled.to_value(req.actor)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetKnownFollowersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -326,6 +331,7 @@ pub fn get_list(req: GetListRequest) -> GetListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetList", method: "BskyGraph/GetList", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getList"))] })
+    if distilled.Telemetry.verbose() { op.tell([("list", distilled.to_value(req.list)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -384,6 +390,7 @@ pub fn get_list_blocks(req: GetListBlocksRequest) -> GetListBlocksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetListBlocks", method: "BskyGraph/GetListBlocks", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getListBlocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetListBlocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -442,6 +449,7 @@ pub fn get_list_mutes(req: GetListMutesRequest) -> GetListMutesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetListMutes", method: "BskyGraph/GetListMutes", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getListMutes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetListMutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -504,6 +512,7 @@ pub fn get_lists(req: GetListsRequest) -> GetListsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetLists", method: "BskyGraph/GetLists", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getLists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor", distilled.to_value(req.actor)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("purposes", distilled.told(req.purposes)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -568,6 +577,7 @@ pub fn get_lists_with_membership(req: GetListsWithMembershipRequest) -> GetLists
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetListsWithMembership", method: "BskyGraph/GetListsWithMembership", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getListsWithMembership"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor", distilled.to_value(req.actor)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("purposes", distilled.told(req.purposes)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetListsWithMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -628,6 +638,7 @@ pub fn get_mutes(req: GetMutesRequest) -> GetMutesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetMutes", method: "BskyGraph/GetMutes", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getMutes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetMutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -690,6 +701,7 @@ pub fn get_relationships(req: GetRelationshipsRequest) -> GetRelationshipsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetRelationships", method: "BskyGraph/GetRelationships", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getRelationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor", distilled.to_value(req.actor)), ("others", distilled.told(req.others)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_relationships_match(f) }, { res, mode => distilled.json_body<GetRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +724,7 @@ pub fn get_starter_pack(req: GetStarterPackRequest) -> GetStarterPackResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetStarterPack", method: "BskyGraph/GetStarterPack", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getStarterPack"))] })
+    if distilled.Telemetry.verbose() { op.tell([("starterPack", distilled.to_value(req.starter_pack)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetStarterPackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -731,6 +744,7 @@ pub fn get_starter_packs(req: GetStarterPacksRequest) -> GetStarterPacksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetStarterPacks", method: "BskyGraph/GetStarterPacks", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getStarterPacks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("uris", distilled.to_value(req.uris)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetStarterPacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -757,6 +771,7 @@ pub fn get_starter_packs_with_membership(req: GetStarterPacksWithMembershipReque
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetStarterPacksWithMembership", method: "BskyGraph/GetStarterPacksWithMembership", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getStarterPacksWithMembership"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor", distilled.to_value(req.actor)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetStarterPacksWithMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -811,6 +826,7 @@ pub fn get_suggested_follows_by_actor(req: GetSuggestedFollowsByActorRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetSuggestedFollowsByActor", method: "BskyGraph/GetSuggestedFollowsByActor", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.getSuggestedFollowsByActor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor", distilled.to_value(req.actor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetSuggestedFollowsByActorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -839,6 +855,7 @@ pub fn mute_actor(req: MuteActorRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.MuteActor", method: "BskyGraph/MuteActor", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.muteActor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -864,6 +881,7 @@ pub fn mute_actor_list(req: MuteActorListRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.MuteActorList", method: "BskyGraph/MuteActorList", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.muteActorList"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -889,6 +907,7 @@ pub fn mute_thread(req: MuteThreadRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.MuteThread", method: "BskyGraph/MuteThread", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.muteThread"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -914,6 +933,7 @@ pub fn search_starter_packs(req: SearchStarterPacksRequest) -> SearchStarterPack
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.SearchStarterPacks", method: "BskyGraph/SearchStarterPacks", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.searchStarterPacks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<SearchStarterPacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -973,6 +993,7 @@ pub fn search_starter_packs_v2(req: SearchStarterPacksV2Request) -> SearchStarte
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.SearchStarterPacksV2", method: "BskyGraph/SearchStarterPacksV2", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.searchStarterPacksV2"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<SearchStarterPacksV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -1031,6 +1052,7 @@ pub fn unmute_actor(req: UnmuteActorRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UnmuteActor", method: "BskyGraph/UnmuteActor", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.unmuteActor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -1055,6 +1077,7 @@ pub fn unmute_actor_list(req: UnmuteActorListRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UnmuteActorList", method: "BskyGraph/UnmuteActorList", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.unmuteActorList"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -1079,6 +1102,7 @@ pub fn unmute_thread(req: UnmuteThreadRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UnmuteThread", method: "BskyGraph/UnmuteThread", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.graph.unmuteThread"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

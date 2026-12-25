@@ -30,6 +30,7 @@ pub fn get_checkpoint(req: GetCheckpointRequest) -> CheckpointResolveOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetCheckpoint", method: "Checkpoints/GetCheckpoint", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/checkpoints/{checkpoint_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.checkpoint_id", .Str(req.checkpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("checkpoint_id", distilled.to_value(req.checkpoint_id)), ("branch", distilled.told(req.branch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CheckpointResolveOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn get_checkpoint_analysis(req: GetCheckpointAnalysisRequest) -> CheckpointA
     target.push("/analysis")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetCheckpointAnalysis", method: "Checkpoints/GetCheckpointAnalysis", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/checkpoints/{checkpoint_id}/analysis")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.checkpoint_id", .Str(req.checkpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("checkpoint_id", distilled.to_value(req.checkpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CheckpointAnalysisBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn get_checkpoint_asset(req: GetCheckpointAssetRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetCheckpointAsset", method: "Checkpoints/GetCheckpointAsset", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/checkpoints/{checkpoint_id}/assets/{name}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.checkpoint_id", .Str(req.checkpoint_id.clone())), ("entire.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("checkpoint_id", distilled.to_value(req.checkpoint_id)), ("name", distilled.to_value(req.name)), ("session", distilled.told(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn get_checkpoint_status(req: GetCheckpointStatusRequest) -> CheckpointStatu
     target.push("/checkpoint-status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetCheckpointStatus", method: "Checkpoints/GetCheckpointStatus", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/checkpoint-status")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CheckpointStatusOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -117,6 +121,7 @@ pub fn get_checkpoint_transcript(req: GetCheckpointTranscriptRequest) -> Checkpo
     target.push("/transcript")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetCheckpointTranscript", method: "Checkpoints/GetCheckpointTranscript", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/checkpoints/{checkpoint_id}/transcript")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.checkpoint_id", .Str(req.checkpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("checkpoint_id", distilled.to_value(req.checkpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CheckpointTranscriptOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn get_checkpoint_transcript_raw(req: GetCheckpointTranscriptRawRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetCheckpointTranscriptRaw", method: "Checkpoints/GetCheckpointTranscriptRaw", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/checkpoints/{checkpoint_id}/transcript/raw")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.checkpoint_id", .Str(req.checkpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("checkpoint_id", distilled.to_value(req.checkpoint_id)), ("session", distilled.told(req.session))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -185,6 +191,7 @@ pub fn list_checkpoints(req: ListCheckpointsRequest) -> RepoCheckpointsOutputBod
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListCheckpoints", method: "Checkpoints/ListCheckpoints", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/checkpoints")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("branch", distilled.told(req.branch)), ("excludeBranch", distilled.told(req.exclude_branch)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoCheckpointsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -215,6 +222,7 @@ pub fn list_commit_checkpoints(req: ListCommitCheckpointsRequest) -> RepoCheckpo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListCommitCheckpoints", method: "Checkpoints/ListCommitCheckpoints", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/commits/{sha}/checkpoints")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("sha", distilled.to_value(req.sha)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoCheckpointsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn add_remote(req: AddRemoteRequest) -> AddRemoteResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.AddRemote", method: "Files/AddRemote", system: "slack-api", attributes: [("url.template", .Str("/files.remote.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddRemoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -81,6 +82,7 @@ pub fn complete_upload_external(req: CompleteUploadExternalRequest) -> CompleteU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.CompleteUploadExternal", method: "Files/CompleteUploadExternal", system: "slack-api", attributes: [("url.template", .Str("/files.completeUploadExternal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<CompleteUploadExternalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -106,6 +108,7 @@ pub fn delete_comment(req: DeleteCommentRequest) -> DeleteCommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DeleteComment", method: "Files/DeleteComment", system: "slack-api", attributes: [("url.template", .Str("/files.comments.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DeleteCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -134,6 +137,7 @@ pub fn delete_file(req: DeleteFileRequest) -> DeleteFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DeleteFile", method: "Files/DeleteFile", system: "slack-api", attributes: [("url.template", .Str("/files.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DeleteFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -170,6 +174,7 @@ pub fn files_info(req: FilesInfoRequest) -> FilesInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.FilesInfo", method: "Files/FilesInfo", system: "slack-api", attributes: [("url.template", .Str("/files.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("count", distilled.told(req.count)), ("cursor", distilled.told(req.cursor)), ("file", distilled.to_value(req.file)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<FilesInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -242,6 +247,7 @@ pub fn get_upload_url_external(req: GetUploadURLExternalRequest) -> GetUploadURL
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.GetUploadURLExternal", method: "Files/GetUploadURLExternal", system: "slack-api", attributes: [("url.template", .Str("/files.getUploadURLExternal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<GetUploadURLExternalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -288,6 +294,7 @@ pub fn list_files(req: ListFilesRequest) -> ListFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListFiles", method: "Files/ListFiles", system: "slack-api", attributes: [("url.template", .Str("/files.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channel", distilled.told(req.channel)), ("count", distilled.told(req.count)), ("page", distilled.told(req.page)), ("show_files_hidden_by_limit", distilled.told(req.show_files_hidden_by_limit)), ("team_id", distilled.told(req.team_id)), ("ts_from", distilled.told(req.ts_from)), ("ts_to", distilled.told(req.ts_to)), ("types", distilled.told(req.types)), ("user", distilled.told(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -321,6 +328,7 @@ pub fn list_remote(req: ListRemoteRequest) -> ListRemoteResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListRemote", method: "Files/ListRemote", system: "slack-api", attributes: [("url.template", .Str("/files.remote.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channel", distilled.told(req.channel)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("ts_from", distilled.told(req.ts_from)), ("ts_to", distilled.told(req.ts_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListRemoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -381,6 +389,7 @@ pub fn remote_info(req: RemoteInfoRequest) -> RemoteInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.RemoteInfo", method: "Files/RemoteInfo", system: "slack-api", attributes: [("url.template", .Str("/files.remote.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.told(req.external_id)), ("file", distilled.told(req.file))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoteInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -409,6 +418,7 @@ pub fn remove_remote(req: RemoveRemoteRequest) -> RemoveRemoteResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveRemote", method: "Files/RemoveRemote", system: "slack-api", attributes: [("url.template", .Str("/files.remote.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveRemoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -432,6 +442,7 @@ pub fn revoke_public_url(req: RevokePublicURLRequest) -> RevokePublicURLResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RevokePublicURL", method: "Files/RevokePublicURL", system: "slack-api", attributes: [("url.template", .Str("/files.revokePublicURL"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RevokePublicURLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -464,6 +475,7 @@ pub fn shared_public_url(req: SharedPublicURLRequest) -> SharedPublicURLResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SharedPublicURL", method: "Files/SharedPublicURL", system: "slack-api", attributes: [("url.template", .Str("/files.sharedPublicURL"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SharedPublicURLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -492,6 +504,7 @@ pub fn share_remote(req: ShareRemoteRequest) -> ShareRemoteResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ShareRemote", method: "Files/ShareRemote", system: "slack-api", attributes: [("url.template", .Str("/files.remote.share"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channels", distilled.to_value(req.channels)), ("external_id", distilled.told(req.external_id)), ("file", distilled.told(req.file))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ShareRemoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -527,6 +540,7 @@ pub fn update_remote(req: UpdateRemoteRequest) -> UpdateRemoteResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.UpdateRemote", method: "Files/UpdateRemote", system: "slack-api", attributes: [("url.template", .Str("/files.remote.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<UpdateRemoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -570,6 +584,7 @@ pub fn upload_file(req: UploadFileRequest) -> UploadFileResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.UploadFile", method: "Files/UploadFile", system: "slack-api", attributes: [("url.template", .Str("/files.upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<UploadFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

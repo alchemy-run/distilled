@@ -26,6 +26,7 @@ pub fn add_location_to_group(req: AddLocationToGroupRequest) -> AddLocationToGro
     distilled.push_label(mut target, "location", req.location)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Turso.AddLocationToGroup", method: "Turso/AddLocationToGroup", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}/locations/{location}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone())), ("turso.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_location_to_group_match(f) }, { res, mode => distilled.json_body<AddLocationToGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn add_organization_member(req: AddOrganizationMemberRequest) -> AddOrganiza
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Turso.AddOrganizationMember", method: "Turso/AddOrganizationMember", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/members")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_organization_member_match(f) }, { res, mode => distilled.json_body<AddOrganizationMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn create_api_token(req: CreateAPITokenRequest) -> CreateAPITokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Turso.CreateAPIToken", method: "Turso/CreateAPIToken", system: "turso-api", attributes: [("url.template", .Str("/v1/auth/api-tokens/{tokenName}")), ("turso.token_name", .Str(req.token_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenName", distilled.to_value(req.token_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_api_token_match(f) }, { res, mode => distilled.json_body<CreateAPITokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> CreateDatabaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Turso.CreateDatabase", method: "Turso/CreateDatabase", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], ["encryption_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_database_match(f) }, { res, mode => distilled.json_body<CreateDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +187,7 @@ pub fn create_database_token(req: CreateDatabaseTokenRequest) -> CreateDatabaseT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Turso.CreateDatabaseToken", method: "Turso/CreateDatabaseToken", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}/auth/tokens")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name)), ("expiration", distilled.told(req.expiration)), ("authorization", distilled.told(req.authorization))], [], ["jwt"], []) }
     match move distilled.execute(op, to, call, { f => create_database_token_match(f) }, { res, mode => distilled.json_body<CreateDatabaseTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +222,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Turso.CreateGroup", method: "Turso/CreateGroup", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +263,7 @@ pub fn create_group_token(req: CreateGroupTokenRequest) -> CreateGroupTokenRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Turso.CreateGroupToken", method: "Turso/CreateGroupToken", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}/auth/tokens")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name)), ("expiration", distilled.told(req.expiration)), ("authorization", distilled.told(req.authorization))], [], ["jwt"], []) }
     match move distilled.execute(op, to, call, { f => create_group_token_match(f) }, { res, mode => distilled.json_body<CreateGroupTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +290,7 @@ pub fn delete_database(req: DeleteDatabaseRequest) -> DeleteDatabaseResponse
     distilled.push_label(mut target, "databaseName", req.database_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Turso.DeleteDatabase", method: "Turso/DeleteDatabase", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_database_match(f) }, { res, mode => distilled.json_body<DeleteDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +316,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> DeleteGroupResponse
     distilled.push_label(mut target, "groupName", req.group_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Turso.DeleteGroup", method: "Turso/DeleteGroup", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { res, mode => distilled.json_body<DeleteGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +342,7 @@ pub fn delete_organization_invite_by_email_v2(req: DeleteOrganizationInviteByEma
     distilled.push_label(mut target, "email", req.email)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Turso.DeleteOrganizationInviteByEmailV2", method: "Turso/DeleteOrganizationInviteByEmailV2", system: "turso-api", attributes: [("url.template", .Str("/v2/organizations/{organizationSlug}/invites/{email}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_invite_by_email_v2_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +360,7 @@ pub fn get_current_user(req: GetCurrentUserRequest) -> GetCurrentUserResponse
     let target: str = "/v1/user"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetCurrentUser", method: "Turso/GetCurrentUser", system: "turso-api", attributes: [("url.template", .Str("/v1/user"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<GetCurrentUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -372,6 +383,7 @@ pub fn get_database(req: GetDatabaseRequest) -> GetDatabaseResponse
     distilled.push_label(mut target, "databaseName", req.database_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetDatabase", method: "Turso/GetDatabase", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_match(f) }, { res, mode => distilled.json_body<GetDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +411,7 @@ pub fn get_database_configuration(req: GetDatabaseConfigurationRequest) -> Datab
     target.push("/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetDatabaseConfiguration", method: "Turso/GetDatabaseConfiguration", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}/configuration")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_configuration_match(f) }, { res, mode => distilled.json_body<DatabaseConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +439,7 @@ pub fn get_database_instance(req: GetDatabaseInstanceRequest) -> GetDatabaseInst
     distilled.push_label(mut target, "instanceName", req.instance_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetDatabaseInstance", method: "Turso/GetDatabaseInstance", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}/instances/{instanceName}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone())), ("turso.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name)), ("instanceName", distilled.to_value(req.instance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_instance_match(f) }, { res, mode => distilled.json_body<GetDatabaseInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -453,6 +467,7 @@ pub fn get_database_stats(req: GetDatabaseStatsRequest) -> GetDatabaseStatsRespo
     target.push("/stats")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetDatabaseStats", method: "Turso/GetDatabaseStats", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}/stats")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_stats_match(f) }, { res, mode => distilled.json_body<GetDatabaseStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +501,7 @@ pub fn get_database_usage(req: GetDatabaseUsageRequest) -> GetDatabaseUsageRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetDatabaseUsage", method: "Turso/GetDatabaseUsage", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}/usage")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_usage_match(f) }, { res, mode => distilled.json_body<GetDatabaseUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +528,7 @@ pub fn get_group(req: GetGroupRequest) -> GetGroupResponse
     distilled.push_label(mut target, "groupName", req.group_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetGroup", method: "Turso/GetGroup", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_match(f) }, { res, mode => distilled.json_body<GetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +556,7 @@ pub fn get_group_configuration(req: GetGroupConfigurationRequest) -> GroupConfig
     target.push("/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetGroupConfiguration", method: "Turso/GetGroupConfiguration", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}/configuration")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_configuration_match(f) }, { res, mode => distilled.json_body<GroupConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +580,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> GetOrganizationResponse
     distilled.push_label(mut target, "organizationSlug", req.organization_slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetOrganization", method: "Turso/GetOrganization", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_match(f) }, { res, mode => distilled.json_body<GetOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +606,7 @@ pub fn get_organization_member(req: GetOrganizationMemberRequest) -> GetOrganiza
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetOrganizationMember", method: "Turso/GetOrganizationMember", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/members/{username}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_member_match(f) }, { res, mode => distilled.json_body<GetOrganizationMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +626,7 @@ pub fn get_organization_subscription(req: GetOrganizationSubscriptionRequest) ->
     target.push("/subscription")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetOrganizationSubscription", method: "Turso/GetOrganizationSubscription", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/subscription")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<GetOrganizationSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -622,6 +643,7 @@ pub fn get_organization_usage(req: GetOrganizationUsageRequest) -> GetOrganizati
     target.push("/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.GetOrganizationUsage", method: "Turso/GetOrganizationUsage", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/usage")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<GetOrganizationUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -647,6 +669,7 @@ pub fn invalidate_database_tokens(req: InvalidateDatabaseTokensRequest) -> ()
     target.push("/auth/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Turso.InvalidateDatabaseTokens", method: "Turso/InvalidateDatabaseTokens", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}/auth/rotate")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_database_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +697,7 @@ pub fn invalidate_group_tokens(req: InvalidateGroupTokensRequest) -> ()
     target.push("/auth/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Turso.InvalidateGroupTokens", method: "Turso/InvalidateGroupTokens", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}/auth/rotate")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_group_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +732,7 @@ pub fn invite_organization_member_v2(req: InviteOrganizationMemberV2Request) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Turso.InviteOrganizationMemberV2", method: "Turso/InviteOrganizationMemberV2", system: "turso-api", attributes: [("url.template", .Str("/v2/organizations/{organizationSlug}/invites")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invite_organization_member_v2_match(f) }, { res, mode => distilled.json_body<InviteOrganizationMemberV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +750,7 @@ pub fn list_api_tokens(req: ListAPITokensRequest) -> ListAPITokensResponse
     let target: str = "/v1/auth/api-tokens"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListAPITokens", method: "Turso/ListAPITokens", system: "turso-api", attributes: [("url.template", .Str("/v1/auth/api-tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListAPITokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -749,6 +775,7 @@ pub fn list_database_instances(req: ListDatabaseInstancesRequest) -> ListDatabas
     target.push("/instances")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListDatabaseInstances", method: "Turso/ListDatabaseInstances", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}/instances")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_database_instances_match(f) }, { res, mode => distilled.json_body<ListDatabaseInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -777,6 +804,7 @@ pub fn list_databases(req: ListDatabasesRequest) -> ListDatabasesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListDatabases", method: "Turso/ListDatabases", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("group", distilled.told(req.group)), ("schema", distilled.told(req.schema)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -809,6 +837,7 @@ pub fn list_deleted_databases(req: ListDeletedDatabasesRequest) -> ListDeletedDa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListDeletedDatabases", method: "Turso/ListDeletedDatabases", system: "turso-api", attributes: [("url.template", .Str("/v3/organizations/{organizationId}/databases")), ("turso.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("deleted", distilled.to_value(req.deleted)), ("search", distilled.told(req.search)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deleted_databases_match(f) }, { res, mode => distilled.json_body<ListDeletedDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -875,6 +904,7 @@ pub fn list_deleted_groups(req: ListDeletedGroupsRequest) -> ListDeletedGroupsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListDeletedGroups", method: "Turso/ListDeletedGroups", system: "turso-api", attributes: [("url.template", .Str("/v3/organizations/{organizationId}/deleted-groups")), ("turso.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deleted_groups_match(f) }, { res, mode => distilled.json_body<ListDeletedGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +958,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     target.push("/groups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListGroups", method: "Turso/ListGroups", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -942,6 +973,7 @@ pub fn list_locations(req: ListLocationsRequest) -> ListLocationsResponse
     let target: str = "/v1/locations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListLocations", method: "Turso/ListLocations", system: "turso-api", attributes: [("url.template", .Str("/v1/locations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -964,6 +996,7 @@ pub fn list_organization_api_tokens(req: ListOrganizationAPITokensRequest) -> Li
     target.push("/api-tokens")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListOrganizationAPITokens", method: "Turso/ListOrganizationAPITokens", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/api-tokens")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationAPITokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -987,6 +1020,7 @@ pub fn list_organization_audit_logs(req: ListOrganizationAuditLogsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListOrganizationAuditLogs", method: "Turso/ListOrganizationAuditLogs", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/audit-logs")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationAuditLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -1003,6 +1037,7 @@ pub fn list_organization_invites_v2(req: ListOrganizationInvitesV2Request) -> Li
     target.push("/invites")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListOrganizationInvitesV2", method: "Turso/ListOrganizationInvitesV2", system: "turso-api", attributes: [("url.template", .Str("/v2/organizations/{organizationSlug}/invites")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationInvitesV2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -1022,6 +1057,7 @@ pub fn list_organization_invoices(req: ListOrganizationInvoicesRequest) -> ListO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListOrganizationInvoices", method: "Turso/ListOrganizationInvoices", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/invoices")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -1038,6 +1074,7 @@ pub fn list_organization_members(req: ListOrganizationMembersRequest) -> ListOrg
     target.push("/members")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListOrganizationMembers", method: "Turso/ListOrganizationMembers", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/members")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -1054,6 +1091,7 @@ pub fn list_organization_plans(req: ListOrganizationPlansRequest) -> ListOrganiz
     target.push("/plans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListOrganizationPlans", method: "Turso/ListOrganizationPlans", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/plans")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -1069,6 +1107,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> Vec<Organization>
     let target: str = "/v1/organizations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ListOrganizations", method: "Turso/ListOrganizations", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<Vec<Organization>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -1094,6 +1133,7 @@ pub fn remove_location_from_group(req: RemoveLocationFromGroupRequest) -> Remove
     distilled.push_label(mut target, "location", req.location)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Turso.RemoveLocationFromGroup", method: "Turso/RemoveLocationFromGroup", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}/locations/{location}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone())), ("turso.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_location_from_group_match(f) }, { res, mode => distilled.json_body<RemoveLocationFromGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1160,7 @@ pub fn remove_organization_member(req: RemoveOrganizationMemberRequest) -> Remov
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Turso.RemoveOrganizationMember", method: "Turso/RemoveOrganizationMember", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/members/{username}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_organization_member_match(f) }, { res, mode => distilled.json_body<RemoveOrganizationMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1156,6 +1197,7 @@ pub fn restore_database(req: RestoreDatabaseRequest) -> RestoreDatabaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Turso.RestoreDatabase", method: "Turso/RestoreDatabase", system: "turso-api", attributes: [("url.template", .Str("/v3/organizations/{organizationId}/databases/{databaseId}/restore")), ("turso.organization_id", .Str(req.organization_id.clone())), ("turso.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("databaseId", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_database_match(f) }, { res, mode => distilled.json_body<RestoreDatabaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1231,7 @@ pub fn restore_group(req: RestoreGroupRequest) -> RestoreGroupResponse
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Turso.RestoreGroup", method: "Turso/RestoreGroup", system: "turso-api", attributes: [("url.template", .Str("/v3/organizations/{organizationId}/groups/{groupId}/restore")), ("turso.organization_id", .Str(req.organization_id.clone())), ("turso.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_group_match(f) }, { res, mode => distilled.json_body<RestoreGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1214,6 +1257,7 @@ pub fn revoke_api_token(req: RevokeAPITokenRequest) -> RevokeAPITokenResponse
     distilled.push_label(mut target, "tokenName", req.token_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Turso.RevokeAPIToken", method: "Turso/RevokeAPIToken", system: "turso-api", attributes: [("url.template", .Str("/v1/auth/api-tokens/{tokenName}")), ("turso.token_name", .Str(req.token_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenName", distilled.to_value(req.token_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => revoke_api_token_match(f) }, { res, mode => distilled.json_body<RevokeAPITokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1291,7 @@ pub fn revoke_organization_api_token(req: RevokeOrganizationAPITokenRequest) -> 
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Turso.RevokeOrganizationAPIToken", method: "Turso/RevokeOrganizationAPIToken", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/api-tokens/{tokenId}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("tokenId", distilled.to_value(req.token_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => revoke_organization_api_token_match(f) }, { res, mode => distilled.json_body<RevokeOrganizationAPITokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1324,7 @@ pub fn transfer_group(req: TransferGroupRequest) -> TransferGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Turso.TransferGroup", method: "Turso/TransferGroup", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}/transfer")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_group_match(f) }, { res, mode => distilled.json_body<TransferGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1305,6 +1351,7 @@ pub fn unarchive_group(req: UnarchiveGroupRequest) -> UnarchiveGroupResponse
     target.push("/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Turso.UnarchiveGroup", method: "Turso/UnarchiveGroup", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}/unarchive")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unarchive_group_match(f) }, { res, mode => distilled.json_body<UnarchiveGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1344,6 +1391,7 @@ pub fn update_database_configuration(req: UpdateDatabaseConfigurationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Turso.UpdateDatabaseConfiguration", method: "Turso/UpdateDatabaseConfiguration", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/databases/{databaseName}/configuration")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.database_name", .Str(req.database_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("databaseName", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_database_configuration_match(f) }, { res, mode => distilled.json_body<DatabaseConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1376,6 +1424,7 @@ pub fn update_group_configuration(req: UpdateGroupConfigurationRequest) -> Group
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Turso.UpdateGroupConfiguration", method: "Turso/UpdateGroupConfiguration", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}/configuration")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_configuration_match(f) }, { res, mode => distilled.json_body<GroupConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1402,6 +1451,7 @@ pub fn update_group_databases(req: UpdateGroupDatabasesRequest) -> ()
     target.push("/update")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Turso.UpdateGroupDatabases", method: "Turso/UpdateGroupDatabases", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/groups/{groupName}/update")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_databases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1436,6 +1486,7 @@ pub fn update_member_role(req: UpdateMemberRoleRequest) -> UpdateMemberRoleRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Turso.UpdateMemberRole", method: "Turso/UpdateMemberRole", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}/members/{username}")), ("turso.organization_slug", .Str(req.organization_slug.clone())), ("turso.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_member_role_match(f) }, { res, mode => distilled.json_body<UpdateMemberRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1464,6 +1515,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> UpdateOrganization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Turso.UpdateOrganization", method: "Turso/UpdateOrganization", system: "turso-api", attributes: [("url.template", .Str("/v1/organizations/{organizationSlug}")), ("turso.organization_slug", .Str(req.organization_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationSlug", distilled.to_value(req.organization_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<UpdateOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)
@@ -1478,6 +1530,7 @@ pub fn validate_api_token(req: ValidateAPITokenRequest) -> ValidateAPITokenRespo
     let target: str = "/v1/auth/validate"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Turso.ValidateAPIToken", method: "Turso/ValidateAPIToken", system: "turso-api", attributes: [("url.template", .Str("/v1/auth/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => turso.api_match(f) }, { res, mode => distilled.json_body<ValidateAPITokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail turso.api_error(found.id, failure)

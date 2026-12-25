@@ -52,6 +52,7 @@ pub fn create_pipe(req: CreatePipeRequest) -> CreatePipeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.CreatePipe", method: "Pipes/CreatePipe", system: "aws-api", attributes: [("url.template", .Str("/v1/pipes/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], ["AdditionalBootstrapServers", "ConsumerGroupID", "Database", "DbUser", "Description", "DetailType", "EndpointId", "HeaderParameters", "InputTemplate", "MessageDeduplicationId", "MessageGroupId", "Name", "PartitionKey", "PathParameterValues", "Pattern", "QueryStringParameters", "QueueName", "ReferenceId", "SecurityGroup", "SecurityGroups", "Source", "Sqls", "StatementName", "Subnets", "Tags", "TopicName", "Value", "VirtualHost", "capacityProvider", "expression", "field"], [], []) }
     match move distilled.execute(op, to, call, { f => create_pipe_match(f) }, { res, mode => distilled.json_body<CreatePipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn delete_pipe(req: DeletePipeRequest) -> DeletePipeResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.DeletePipe", method: "Pipes/DeletePipe", system: "aws-api", attributes: [("url.template", .Str("/v1/pipes/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pipe_match(f) }, { res, mode => distilled.json_body<DeletePipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn describe_pipe(req: DescribePipeRequest) -> DescribePipeResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.DescribePipe", method: "Pipes/DescribePipe", system: "aws-api", attributes: [("url.template", .Str("/v1/pipes/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], ["AdditionalBootstrapServers", "ConsumerGroupID", "Database", "DbUser", "Description", "DetailType", "EndpointId", "HeaderParameters", "InputTemplate", "MessageDeduplicationId", "MessageGroupId", "Name", "PartitionKey", "PathParameterValues", "Pattern", "QueryStringParameters", "QueueName", "ReferenceId", "SecurityGroup", "SecurityGroups", "Source", "Sqls", "StatementName", "Subnets", "Tags", "TopicName", "Value", "VirtualHost", "capacityProvider", "expression", "field"], []) }
     match move distilled.execute(op, to, call, { f => describe_pipe_match(f) }, { res, mode => distilled.json_body<DescribePipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +186,7 @@ pub fn list_pipes(req: ListPipesRequest) -> ListPipesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.ListPipes", method: "Pipes/ListPipes", system: "aws-api", attributes: [("url.template", .Str("/v1/pipes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NamePrefix", distilled.told(req.name_prefix)), ("DesiredState", distilled.told(req.desired_state)), ("CurrentState", distilled.told(req.current_state)), ("SourcePrefix", distilled.told(req.source_prefix)), ("TargetPrefix", distilled.told(req.target_prefix)), ("NextToken", distilled.told_secret(req.next_token is .Some(_))), ("Limit", distilled.told(req.limit))], ["NextToken"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_pipes_match(f) }, { res, mode => distilled.json_body<ListPipesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +252,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.ListTagsForResource", method: "Pipes/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +289,7 @@ pub fn start_pipe(req: StartPipeRequest) -> StartPipeResponse
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.StartPipe", method: "Pipes/StartPipe", system: "aws-api", attributes: [("url.template", .Str("/v1/pipes/{Name}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_pipe_match(f) }, { res, mode => distilled.json_body<StartPipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +328,7 @@ pub fn stop_pipe(req: StopPipeRequest) -> StopPipeResponse
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.StopPipe", method: "Pipes/StopPipe", system: "aws-api", attributes: [("url.template", .Str("/v1/pipes/{Name}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_pipe_match(f) }, { res, mode => distilled.json_body<StopPipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +376,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.TagResource", method: "Pipes/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +409,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.UntagResource", method: "Pipes/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +470,7 @@ pub fn update_pipe(req: UpdatePipeRequest) -> UpdatePipeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Pipes.UpdatePipe", method: "Pipes/UpdatePipe", system: "aws-api", attributes: [("url.template", .Str("/v1/pipes/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], ["Database", "DbUser", "Description", "DetailType", "EndpointId", "HeaderParameters", "InputTemplate", "MessageDeduplicationId", "MessageGroupId", "Name", "PartitionKey", "PathParameterValues", "Pattern", "QueryStringParameters", "ReferenceId", "SecurityGroup", "SecurityGroups", "Source", "Sqls", "StatementName", "Subnets", "Value", "capacityProvider", "expression", "field"], [], []) }
     match move distilled.execute(op, to, call, { f => update_pipe_match(f) }, { res, mode => distilled.json_body<UpdatePipeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -29,6 +29,7 @@ pub fn get_google_updated_locations_lodging(req: GetGoogleUpdatedLocationsLodgin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinesslodging.GetGoogleUpdatedLocationsLodging", method: "mybusinesslodging/GetGoogleUpdatedLocationsLodging", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinesslodging")), ("url.template", .Str("v1/{+name}:getGoogleUpdated")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("readMask", distilled.told(req.read_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_google_updated_locations_lodging_match(f) }, { res, mode => distilled.json_body<GetGoogleUpdatedLodgingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn get_lodging_locations(req: GetLodgingLocationsRequest) -> Lodging
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinesslodging.GetLodgingLocations", method: "mybusinesslodging/GetLodgingLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinesslodging")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("readMask", distilled.told(req.read_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lodging_locations_match(f) }, { res, mode => distilled.json_body<Lodging>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn update_lodging_locations(req: UpdateLodgingLocationsRequest) -> Lodging
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinesslodging.UpdateLodgingLocations", method: "mybusinesslodging/UpdateLodgingLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinesslodging")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lodging_locations_match(f) }, { res, mode => distilled.json_body<Lodging>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

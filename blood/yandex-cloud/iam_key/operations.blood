@@ -24,6 +24,7 @@ pub fn create_key(req: CreateKeyRequest) -> CreateKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateKey", method: "KeyService/CreateKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> DeleteKeyResponse
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteKey", method: "KeyService/DeleteKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/keys/{keyId}")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_key(req: GetKeyRequest) -> GetKeyResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetKey", method: "KeyService/GetKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/keys/{keyId}")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn list_keys(req: ListKeysRequest) -> ListKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListKeys", method: "KeyService/ListKeys", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("format", distilled.told(req.format)), ("serviceAccountId", distilled.told(req.service_account_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "KeyService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/keys/{keyId}/operations")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -196,6 +201,7 @@ pub fn update_key(req: UpdateKeyRequest) -> UpdateKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateKey", method: "KeyService/UpdateKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/keys/{keyId}")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

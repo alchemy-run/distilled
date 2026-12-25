@@ -162,6 +162,7 @@ pub fn create_group(req: CreateGroupRequest) -> APIEntitiesGroupDetail
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroup", method: "GitLabGroups/CreateGroup", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -179,6 +180,7 @@ pub fn create_group_archive(req: CreateGroupArchiveRequest) -> APIEntitiesGroup
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupArchive", method: "GitLabGroups/CreateGroupArchive", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/archive")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -203,6 +205,7 @@ pub fn create_group_placeholder_reassignment(req: CreateGroupPlaceholderReassign
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupPlaceholderReassignment", method: "GitLabGroups/CreateGroupPlaceholderReassignment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/placeholder_reassignments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -220,6 +223,7 @@ pub fn create_group_placeholder_reassignments_authorize(req: CreateGroupPlacehol
     target.push("/placeholder_reassignments/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupPlaceholderReassignmentsAuthorize", method: "GitLabGroups/CreateGroupPlaceholderReassignmentsAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/placeholder_reassignments/authorize")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -237,6 +241,7 @@ pub fn create_group_restore(req: CreateGroupRestoreRequest) -> APIEntitiesGroupD
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupRestore", method: "GitLabGroups/CreateGroupRestore", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/restore")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -262,6 +267,7 @@ pub fn create_group_share(req: CreateGroupShareRequest) -> APIEntitiesGroupDetai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupShare", method: "GitLabGroups/CreateGroupShare", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/share")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -290,6 +296,7 @@ pub fn create_group_transfer(req: CreateGroupTransferRequest) -> APIEntitiesGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupTransfer", method: "GitLabGroups/CreateGroupTransfer", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/transfer")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -307,6 +314,7 @@ pub fn create_group_unarchive(req: CreateGroupUnarchiveRequest) -> APIEntitiesGr
     target.push("/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupUnarchive", method: "GitLabGroups/CreateGroupUnarchive", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/unarchive")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -330,6 +338,7 @@ pub fn create_group_upload(req: CreateGroupUploadRequest) -> APIEntitiesGroupUpl
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupUpload", method: "GitLabGroups/CreateGroupUpload", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/uploads")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupUpload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -346,6 +355,7 @@ pub fn create_group_uploads_authorize(req: CreateGroupUploadsAuthorizeRequest) -
     target.push("/uploads/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupUploadsAuthorize", method: "GitLabGroups/CreateGroupUploadsAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/uploads/authorize")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -367,6 +377,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroup", method: "GitLabGroups/DeleteGroup", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -388,6 +399,7 @@ pub fn delete_group_shared_project(req: DeleteGroupSharedProjectRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/shared_projects/{project_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupSharedProject", method: "GitLabGroups/DeleteGroupSharedProject", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -407,6 +419,7 @@ pub fn delete_group_share_group(req: DeleteGroupShareGroupRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/share/{group_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.group_id", .Int(req.group_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupShareGroup", method: "GitLabGroups/DeleteGroupShareGroup", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -427,6 +440,7 @@ pub fn delete_group_upload(req: DeleteGroupUploadRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/uploads/{upload_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.upload_id", .Int(req.upload_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupUpload", method: "GitLabGroups/DeleteGroupUpload", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("upload_id", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -448,6 +462,7 @@ pub fn delete_group_upload_by_filename(req: DeleteGroupUploadByFilenameRequest) 
     distilled.push_label(mut target, "filename", req.filename)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupUploadByFilename", method: "GitLabGroups/DeleteGroupUploadByFilename", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/uploads/{secret}/{filename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.secret", .Str(req.secret.clone())), ("gitlab.filename", .Str(req.filename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("secret", distilled.to_value(req.secret)), ("filename", distilled.to_value(req.filename))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -477,6 +492,7 @@ pub fn get_group(req: GetGroupRequest) -> APIEntitiesGroupDetail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroup", method: "GitLabGroups/GetGroup", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes)), ("with_projects", distilled.told(req.with_projects))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -497,6 +513,7 @@ pub fn get_group_audit_event(req: GetGroupAuditEventRequest) -> APIEntitiesAudit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/audit_events/{audit_event_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.audit_event_id", .Int(req.audit_event_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupAuditEvent", method: "GitLabGroups/GetGroupAuditEvent", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("audit_event_id", distilled.to_value(req.audit_event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAuditEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -529,6 +546,7 @@ priv fn get_group_billable_members_linked(req: GetGroupBillableMembersRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupBillableMembers", method: "GitLabGroups/GetGroupBillableMembers", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/billable_members")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_billable_members_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -654,6 +672,7 @@ priv fn get_group_descendant_groups_linked(req: GetGroupDescendantGroupsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupDescendantGroups", method: "GitLabGroups/GetGroupDescendantGroups", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/descendant_groups")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("statistics", distilled.told(req.statistics)), ("archived", distilled.told(req.archived)), ("skip_groups", distilled.told(req.skip_groups)), ("all_available", distilled.told(req.all_available)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("owned", distilled.told(req.owned)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("min_access_level", distilled.told(req.min_access_level)), ("top_level_only", distilled.told(req.top_level_only)), ("marked_for_deletion_on", distilled.told(req.marked_for_deletion_on)), ("active", distilled.told(req.active)), ("repository_storage", distilled.told(req.repository_storage)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_descendant_groups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -748,6 +767,7 @@ priv fn get_group_groups_shared_linked(req: GetGroupGroupsSharedRequest) -> (Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupGroupsShared", method: "GitLabGroups/GetGroupGroupsShared", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/groups/shared")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("skip_groups", distilled.told(req.skip_groups)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("min_access_level", distilled.told(req.min_access_level)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_groups_shared_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -833,6 +853,7 @@ priv fn get_group_invited_groups_linked(req: GetGroupInvitedGroupsRequest) -> (V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupInvitedGroups", method: "GitLabGroups/GetGroupInvitedGroups", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/invited_groups")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("relation", distilled.told(req.relation)), ("search", distilled.told(req.search)), ("min_access_level", distilled.told(req.min_access_level)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_invited_groups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1036,6 +1057,7 @@ priv fn get_group_issues_linked(req: GetGroupIssuesRequest) -> (Vec<APIEntitiesI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupIssues", method: "GitLabGroups/GetGroupIssues", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/issues")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("with_labels_details", distilled.told(req.with_labels_details)), ("state", distilled.told(req.state)), ("closed_by_id", distilled.told(req.closed_by_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("due_date", distilled.told(req.due_date)), ("issue_type", distilled.told(req.issue_type)), ("labels", distilled.told(req.labels)), ("milestone", distilled.told(req.milestone)), ("milestone_id", distilled.told(req.milestone_id)), ("iids", distilled.told(req.iids)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("author_id", distilled.told(req.author_id)), ("author_username", distilled.told(req.author_username)), ("assignee_id", distilled.told(req.assignee_id)), ("assignee_username", distilled.told(req.assignee_username)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("updated_before", distilled.told(req.updated_before)), ("not", distilled.told(req.not)), ("not[labels]", distilled.told(req.not_labels_)), ("not[milestone]", distilled.told(req.not_milestone_)), ("not[milestone_id]", distilled.told(req.not_milestone_id_)), ("not[iids]", distilled.told(req.not_iids_)), ("not[author_id]", distilled.told(req.not_author_id_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("not[assignee_id]", distilled.told(req.not_assignee_id_)), ("not[assignee_username]", distilled.told(req.not_assignee_username_)), ("not[weight]", distilled.told(req.not_weight_)), ("not[iteration_id]", distilled.told(req.not_iteration_id_)), ("not[iteration_title]", distilled.told(req.not_iteration_title_)), ("scope", distilled.told(req.r#scope)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("confidential", distilled.told(req.confidential)), ("weight", distilled.told(req.weight)), ("epic_id", distilled.told(req.epic_id)), ("health_status", distilled.told(req.health_status)), ("iteration_id", distilled.told(req.iteration_id)), ("iteration_title", distilled.told(req.iteration_title)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("non_archived", distilled.told(req.non_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_issues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1207,6 +1229,7 @@ pub fn get_group_issues_statistics(req: GetGroupIssuesStatisticsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupIssuesStatistics", method: "GitLabGroups/GetGroupIssuesStatistics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/issues_statistics")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("labels", distilled.told(req.labels)), ("milestone", distilled.told(req.milestone)), ("milestone_id", distilled.told(req.milestone_id)), ("iids", distilled.told(req.iids)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("author_id", distilled.told(req.author_id)), ("author_username", distilled.told(req.author_username)), ("assignee_id", distilled.told(req.assignee_id)), ("assignee_username", distilled.told(req.assignee_username)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("updated_before", distilled.told(req.updated_before)), ("not", distilled.told(req.not)), ("not[labels]", distilled.told(req.not_labels_)), ("not[milestone]", distilled.told(req.not_milestone_)), ("not[milestone_id]", distilled.told(req.not_milestone_id_)), ("not[iids]", distilled.told(req.not_iids_)), ("not[author_id]", distilled.told(req.not_author_id_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("not[assignee_id]", distilled.told(req.not_assignee_id_)), ("not[assignee_username]", distilled.told(req.not_assignee_username_)), ("not[weight]", distilled.told(req.not_weight_)), ("not[iteration_id]", distilled.told(req.not_iteration_id_)), ("not[iteration_title]", distilled.told(req.not_iteration_title_)), ("scope", distilled.told(req.r#scope)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("confidential", distilled.told(req.confidential)), ("weight", distilled.told(req.weight)), ("epic_id", distilled.told(req.epic_id)), ("health_status", distilled.told(req.health_status)), ("iteration_id", distilled.told(req.iteration_id)), ("iteration_title", distilled.told(req.iteration_title))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1226,6 +1249,7 @@ pub fn get_group_placeholder_reassignments(req: GetGroupPlaceholderReassignments
     target.push("/placeholder_reassignments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupPlaceholderReassignments", method: "GitLabGroups/GetGroupPlaceholderReassignments", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/placeholder_reassignments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1312,6 +1336,7 @@ priv fn get_group_projects_linked(req: GetGroupProjectsRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupProjects", method: "GitLabGroups/GetGroupProjects", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/projects")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("active", distilled.told(req.active)), ("archived", distilled.told(req.archived)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("simple", distilled.told(req.simple)), ("owned", distilled.told(req.owned)), ("starred", distilled.told(req.starred)), ("with_issues_enabled", distilled.told(req.with_issues_enabled)), ("with_merge_requests_enabled", distilled.told(req.with_merge_requests_enabled)), ("with_shared", distilled.told(req.with_shared)), ("include_subgroups", distilled.told(req.include_subgroups)), ("include_ancestor_groups", distilled.told(req.include_ancestor_groups)), ("min_access_level", distilled.told(req.min_access_level)), ("id_after", distilled.told(req.id_after)), ("id_before", distilled.told(req.id_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes)), ("with_security_reports", distilled.told(req.with_security_reports))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_projects_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1417,6 +1442,7 @@ priv fn get_group_projects_shared_linked(req: GetGroupProjectsSharedRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupProjectsShared", method: "GitLabGroups/GetGroupProjectsShared", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/projects/shared")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("archived", distilled.told(req.archived)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("simple", distilled.told(req.simple)), ("starred", distilled.told(req.starred)), ("with_issues_enabled", distilled.told(req.with_issues_enabled)), ("with_merge_requests_enabled", distilled.told(req.with_merge_requests_enabled)), ("min_access_level", distilled.told(req.min_access_level)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_projects_shared_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1503,6 +1529,7 @@ priv fn get_group_provisioned_users_linked(req: GetGroupProvisionedUsersRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupProvisionedUsers", method: "GitLabGroups/GetGroupProvisionedUsers", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/provisioned_users")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("username", distilled.told(req.username)), ("search", distilled.told(req.search)), ("active", distilled.told(req.active)), ("blocked", distilled.told(req.blocked)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_provisioned_users_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1619,6 +1646,7 @@ priv fn get_groups_linked(req: GetGroupsRequest) -> (Vec<APIEntitiesGroup>, Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroups", method: "GitLabGroups/GetGroups", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("statistics", distilled.told(req.statistics)), ("archived", distilled.told(req.archived)), ("skip_groups", distilled.told(req.skip_groups)), ("all_available", distilled.told(req.all_available)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("owned", distilled.told(req.owned)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("min_access_level", distilled.told(req.min_access_level)), ("top_level_only", distilled.told(req.top_level_only)), ("marked_for_deletion_on", distilled.told(req.marked_for_deletion_on)), ("active", distilled.told(req.active)), ("repository_storage", distilled.told(req.repository_storage)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_groups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1707,6 +1735,7 @@ priv fn get_group_saml_users_linked(req: GetGroupSamlUsersRequest) -> (Vec<APIEn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupSamlUsers", method: "GitLabGroups/GetGroupSamlUsers", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/saml_users")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("username", distilled.told(req.username)), ("search", distilled.told(req.search)), ("active", distilled.told(req.active)), ("blocked", distilled.told(req.blocked)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_saml_users_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1826,6 +1855,7 @@ priv fn get_group_subgroups_linked(req: GetGroupSubgroupsRequest) -> (Vec<APIEnt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupSubgroups", method: "GitLabGroups/GetGroupSubgroups", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/subgroups")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("statistics", distilled.told(req.statistics)), ("archived", distilled.told(req.archived)), ("skip_groups", distilled.told(req.skip_groups)), ("all_available", distilled.told(req.all_available)), ("visibility", distilled.told(req.visibility)), ("search", distilled.told(req.search)), ("owned", distilled.told(req.owned)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("min_access_level", distilled.told(req.min_access_level)), ("top_level_only", distilled.told(req.top_level_only)), ("marked_for_deletion_on", distilled.told(req.marked_for_deletion_on)), ("active", distilled.told(req.active)), ("repository_storage", distilled.told(req.repository_storage)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("with_custom_attributes", distilled.told(req.with_custom_attributes)), ("custom_attributes", distilled.told(req.custom_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_subgroups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1896,6 +1926,7 @@ priv fn get_group_transfer_locations_linked(req: GetGroupTransferLocationsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupTransferLocations", method: "GitLabGroups/GetGroupTransferLocations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/transfer_locations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("search", distilled.told(req.search)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_transfer_locations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1959,6 +1990,7 @@ pub fn get_group_upload(req: GetGroupUploadRequest, f: ([u8]) -> () fails E) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/uploads/{upload_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.upload_id", .Int(req.upload_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupUpload", method: "GitLabGroups/GetGroupUpload", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("upload_id", distilled.to_value(req.upload_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -1988,6 +2020,7 @@ pub fn get_group_upload_by_filename(req: GetGroupUploadByFilenameRequest, f: ([u
     distilled.push_label(mut target, "filename", req.filename)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupUploadByFilename", method: "GitLabGroups/GetGroupUploadByFilename", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/uploads/{secret}/{filename}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.secret", .Str(req.secret.clone())), ("gitlab.filename", .Str(req.filename.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("secret", distilled.to_value(req.secret)), ("filename", distilled.to_value(req.filename))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2014,6 +2047,7 @@ priv fn get_group_uploads_linked(req: GetGroupUploadsRequest) -> (Vec<APIEntitie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupUploads", method: "GitLabGroups/GetGroupUploads", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/uploads")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_uploads_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2080,6 +2114,7 @@ pub fn post_api_v4_groups_id_transfer_to_organization(req: PostApiV4GroupsIdTran
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PostApiV4GroupsIdTransferToOrganization", method: "GitLabGroups/PostApiV4GroupsIdTransferToOrganization", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/transfer_to_organization")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2376,6 +2411,7 @@ pub fn put_group(req: PutGroupRequest) -> APIEntitiesGroupDetail
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroup", method: "GitLabGroups/PutGroup", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2401,6 +2437,7 @@ pub fn put_group_security_settings(req: PutGroupSecuritySettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupSecuritySettings", method: "GitLabGroups/PutGroupSecuritySettings", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/security_settings")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -2420,6 +2457,7 @@ pub fn update_group_project(req: UpdateGroupProjectRequest) -> APIEntitiesGroupD
     distilled.push_label(mut target, "project_id", req.project_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.UpdateGroupProject", method: "GitLabGroups/UpdateGroupProject", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/projects/{project_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("project_id", distilled.to_value(req.project_id))], [], ["runners_token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGroupDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

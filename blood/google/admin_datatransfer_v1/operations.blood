@@ -25,6 +25,7 @@ pub fn get_applications(req: GetApplicationsRequest) -> Application
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetApplications", method: "admin/GetApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/datatransfer/v1/applications/{applicationId}")), ("gcp.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_applications_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -53,6 +54,7 @@ pub fn get_transfers(req: GetTransfersRequest) -> DataTransfer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetTransfers", method: "admin/GetTransfers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/datatransfer/v1/transfers/{dataTransferId}")), ("gcp.data_transfer_id", .Str(req.data_transfer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataTransferId", distilled.to_value(req.data_transfer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transfers_match(f) }, { res, mode => distilled.json_body<DataTransfer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn insert_transfers(req: InsertTransfersRequest) -> DataTransfer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertTransfers", method: "admin/InsertTransfers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/datatransfer/v1/transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_transfers_match(f) }, { res, mode => distilled.json_body<DataTransfer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ApplicationsListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListApplications", method: "admin/ListApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/datatransfer/v1/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("customerId", distilled.told(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ApplicationsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn list_transfers(req: ListTransfersRequest) -> DataTransfersListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListTransfers", method: "admin/ListTransfers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/datatransfer/v1/transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("customerId", distilled.told(req.customer_id)), ("status", distilled.told(req.status)), ("newOwnerUserId", distilled.told(req.new_owner_user_id)), ("oldOwnerUserId", distilled.told(req.old_owner_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transfers_match(f) }, { res, mode => distilled.json_body<DataTransfersListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

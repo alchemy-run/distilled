@@ -21,6 +21,9 @@ pub fn Config.from_env() -> Config needs { std.sys.Env } fails { distilled.Confi
     }
 }
 
+/// For a program without credentials: what the operations that take none are called with.
+pub fn Config.signed_out(org_url: str) -> Config { Config { api_token: distilled.Secret.new(""), org_url: org_url.clone() } }
+
 /// Where every call reads its credentials and endpoint.
 pub shareable service Credentials {
     fn resolve() -> Config

@@ -27,6 +27,7 @@ pub fn abort_environment_update(req: AbortEnvironmentUpdateMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.AbortEnvironmentUpdate", method: "ElasticBeanstalk/AbortEnvironmentUpdate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => abort_environment_update_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn apply_environment_managed_action(req: ApplyEnvironmentManagedActionReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.ApplyEnvironmentManagedAction", method: "ElasticBeanstalk/ApplyEnvironmentManagedAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_environment_managed_action_match(f) }, { res, mode => aws.xml_body<ApplyEnvironmentManagedActionResult>(res, ["ApplyEnvironmentManagedActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn associate_environment_operations_role(req: AssociateEnvironmentOperations
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.AssociateEnvironmentOperationsRole", method: "ElasticBeanstalk/AssociateEnvironmentOperationsRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_environment_operations_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +116,7 @@ pub fn check_dns_availability(req: CheckDNSAvailabilityMessage) -> CheckDNSAvail
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.CheckDNSAvailability", method: "ElasticBeanstalk/CheckDNSAvailability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<CheckDNSAvailabilityResultMessage>(res, ["CheckDNSAvailabilityResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -146,6 +150,7 @@ pub fn compose_environments(req: ComposeEnvironmentsMessage) -> EnvironmentDescr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.ComposeEnvironments", method: "ElasticBeanstalk/ComposeEnvironments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => compose_environments_match(f) }, { res, mode => aws.xml_body<EnvironmentDescriptionsMessage>(res, ["ComposeEnvironmentsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +183,7 @@ pub fn create_application(req: CreateApplicationMessage) -> ApplicationDescripti
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.CreateApplication", method: "ElasticBeanstalk/CreateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => aws.xml_body<ApplicationDescriptionMessage>(res, ["CreateApplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +234,7 @@ pub fn create_application_version(req: CreateApplicationVersionMessage) -> Appli
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.CreateApplicationVersion", method: "ElasticBeanstalk/CreateApplicationVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_version_match(f) }, { res, mode => aws.xml_body<ApplicationVersionDescriptionMessage>(res, ["CreateApplicationVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +283,7 @@ pub fn create_configuration_template(req: CreateConfigurationTemplateMessage) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.CreateConfigurationTemplate", method: "ElasticBeanstalk/CreateConfigurationTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_template_match(f) }, { res, mode => aws.xml_body<ConfigurationSettingsDescription>(res, ["CreateConfigurationTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +328,7 @@ pub fn create_environment(req: CreateEnvironmentMessage) -> EnvironmentDescripti
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.CreateEnvironment", method: "ElasticBeanstalk/CreateEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => aws.xml_body<EnvironmentDescription>(res, ["CreateEnvironmentResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +364,7 @@ pub fn create_platform_version(req: CreatePlatformVersionRequest) -> CreatePlatf
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.CreatePlatformVersion", method: "ElasticBeanstalk/CreatePlatformVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platform_version_match(f) }, { res, mode => aws.xml_body<CreatePlatformVersionResult>(res, ["CreatePlatformVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +399,7 @@ pub fn create_storage_location(req: CreateStorageLocationRequest) -> CreateStora
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.CreateStorageLocation", method: "ElasticBeanstalk/CreateStorageLocation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_storage_location_match(f) }, { res, mode => aws.xml_body<CreateStorageLocationResultMessage>(res, ["CreateStorageLocationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -422,6 +433,7 @@ pub fn delete_application(req: DeleteApplicationMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DeleteApplication", method: "ElasticBeanstalk/DeleteApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -457,6 +469,7 @@ pub fn delete_application_version(req: DeleteApplicationVersionMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DeleteApplicationVersion", method: "ElasticBeanstalk/DeleteApplicationVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +505,7 @@ pub fn delete_configuration_template(req: DeleteConfigurationTemplateMessage) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DeleteConfigurationTemplate", method: "ElasticBeanstalk/DeleteConfigurationTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +534,7 @@ pub fn delete_environment_configuration(req: DeleteEnvironmentConfigurationMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DeleteEnvironmentConfiguration", method: "ElasticBeanstalk/DeleteEnvironmentConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -548,6 +563,7 @@ pub fn delete_platform_version(req: DeletePlatformVersionRequest) -> DeletePlatf
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DeletePlatformVersion", method: "ElasticBeanstalk/DeletePlatformVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_platform_version_match(f) }, { res, mode => aws.xml_body<DeletePlatformVersionResult>(res, ["DeletePlatformVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +607,7 @@ pub fn describe_account_attributes(req: DescribeAccountAttributesRequest) -> Des
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeAccountAttributes", method: "ElasticBeanstalk/DescribeAccountAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_attributes_match(f) }, { res, mode => aws.xml_body<DescribeAccountAttributesResult>(res, ["DescribeAccountAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -625,6 +642,7 @@ pub fn describe_applications(req: DescribeApplicationsMessage) -> ApplicationDes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeApplications", method: "ElasticBeanstalk/DescribeApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ApplicationDescriptionsMessage>(res, ["DescribeApplicationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -660,6 +678,7 @@ pub fn describe_application_versions(req: DescribeApplicationVersionsMessage) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeApplicationVersions", method: "ElasticBeanstalk/DescribeApplicationVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ApplicationVersionDescriptionsMessage>(res, ["DescribeApplicationVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -705,6 +724,7 @@ pub fn describe_configuration_options(req: DescribeConfigurationOptionsMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeConfigurationOptions", method: "ElasticBeanstalk/DescribeConfigurationOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_options_match(f) }, { res, mode => aws.xml_body<ConfigurationOptionsDescription>(res, ["DescribeConfigurationOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +773,7 @@ pub fn describe_configuration_settings(req: DescribeConfigurationSettingsMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeConfigurationSettings", method: "ElasticBeanstalk/DescribeConfigurationSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_settings_match(f) }, { res, mode => aws.xml_body<ConfigurationSettingsDescriptions>(res, ["DescribeConfigurationSettingsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +819,7 @@ pub fn describe_environment_health(req: DescribeEnvironmentHealthRequest) -> Des
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeEnvironmentHealth", method: "ElasticBeanstalk/DescribeEnvironmentHealth", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_environment_health_match(f) }, { res, mode => aws.xml_body<DescribeEnvironmentHealthResult>(res, ["DescribeEnvironmentHealthResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +851,7 @@ pub fn describe_environment_managed_action_history(req: DescribeEnvironmentManag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeEnvironmentManagedActionHistory", method: "ElasticBeanstalk/DescribeEnvironmentManagedActionHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_environment_managed_action_history_match(f) }, { res, mode => aws.xml_body<DescribeEnvironmentManagedActionHistoryResult>(res, ["DescribeEnvironmentManagedActionHistoryResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +933,7 @@ pub fn describe_environment_managed_actions(req: DescribeEnvironmentManagedActio
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeEnvironmentManagedActions", method: "ElasticBeanstalk/DescribeEnvironmentManagedActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_environment_managed_actions_match(f) }, { res, mode => aws.xml_body<DescribeEnvironmentManagedActionsResult>(res, ["DescribeEnvironmentManagedActionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -938,6 +962,7 @@ pub fn describe_environment_resources(req: DescribeEnvironmentResourcesMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeEnvironmentResources", method: "ElasticBeanstalk/DescribeEnvironmentResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_environment_resources_match(f) }, { res, mode => aws.xml_body<EnvironmentResourceDescriptionsMessage>(res, ["DescribeEnvironmentResourcesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1006,7 @@ pub fn describe_environments(req: DescribeEnvironmentsMessage) -> EnvironmentDes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeEnvironments", method: "ElasticBeanstalk/DescribeEnvironments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EnvironmentDescriptionsMessage>(res, ["DescribeEnvironmentsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1025,6 +1051,7 @@ pub fn describe_events(req: DescribeEventsMessage) -> EventDescriptionsMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeEvents", method: "ElasticBeanstalk/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EventDescriptionsMessage>(res, ["DescribeEventsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1107,6 +1134,7 @@ pub fn describe_instances_health(req: DescribeInstancesHealthRequest) -> Describ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribeInstancesHealth", method: "ElasticBeanstalk/DescribeInstancesHealth", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_instances_health_match(f) }, { res, mode => aws.xml_body<DescribeInstancesHealthResult>(res, ["DescribeInstancesHealthResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1181,7 @@ pub fn describe_platform_version(req: DescribePlatformVersionRequest) -> Describ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DescribePlatformVersion", method: "ElasticBeanstalk/DescribePlatformVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_platform_version_match(f) }, { res, mode => aws.xml_body<DescribePlatformVersionResult>(res, ["DescribePlatformVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1184,6 +1213,7 @@ pub fn disassociate_environment_operations_role(req: DisassociateEnvironmentOper
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.DisassociateEnvironmentOperationsRole", method: "ElasticBeanstalk/DisassociateEnvironmentOperationsRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_environment_operations_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1249,7 @@ pub fn list_available_solution_stacks(req: ListAvailableSolutionStacksRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.ListAvailableSolutionStacks", method: "ElasticBeanstalk/ListAvailableSolutionStacks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListAvailableSolutionStacksResultMessage>(res, ["ListAvailableSolutionStacksResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1257,6 +1288,7 @@ pub fn list_platform_branches(req: ListPlatformBranchesRequest) -> ListPlatformB
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.ListPlatformBranches", method: "ElasticBeanstalk/ListPlatformBranches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListPlatformBranchesResult>(res, ["ListPlatformBranchesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1319,6 +1351,7 @@ pub fn list_platform_versions(req: ListPlatformVersionsRequest) -> ListPlatformV
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.ListPlatformVersions", method: "ElasticBeanstalk/ListPlatformVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platform_versions_match(f) }, { res, mode => aws.xml_body<ListPlatformVersionsResult>(res, ["ListPlatformVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1404,6 +1437,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceMessage) -> ResourceTagsDe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.ListTagsForResource", method: "ElasticBeanstalk/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => aws.xml_body<ResourceTagsDescriptionMessage>(res, ["ListTagsForResourceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1435,6 +1469,7 @@ pub fn rebuild_environment(req: RebuildEnvironmentMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.RebuildEnvironment", method: "ElasticBeanstalk/RebuildEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebuild_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1468,6 +1503,7 @@ pub fn request_environment_info(req: RequestEnvironmentInfoMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.RequestEnvironmentInfo", method: "ElasticBeanstalk/RequestEnvironmentInfo", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1489,6 +1525,7 @@ pub fn restart_app_server(req: RestartAppServerMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.RestartAppServer", method: "ElasticBeanstalk/RestartAppServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1511,6 +1548,7 @@ pub fn retrieve_environment_info(req: RetrieveEnvironmentInfoMessage) -> Retriev
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.RetrieveEnvironmentInfo", method: "ElasticBeanstalk/RetrieveEnvironmentInfo", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<RetrieveEnvironmentInfoResultMessage>(res, ["RetrieveEnvironmentInfoResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1533,6 +1571,7 @@ pub fn swap_environment_cnam_es(req: SwapEnvironmentCNAMEsMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.SwapEnvironmentCNAMEs", method: "ElasticBeanstalk/SwapEnvironmentCNAMEs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1560,6 +1599,7 @@ pub fn terminate_environment(req: TerminateEnvironmentMessage) -> EnvironmentDes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.TerminateEnvironment", method: "ElasticBeanstalk/TerminateEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_environment_match(f) }, { res, mode => aws.xml_body<EnvironmentDescription>(res, ["TerminateEnvironmentResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1625,7 @@ pub fn update_application(req: UpdateApplicationMessage) -> ApplicationDescripti
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.UpdateApplication", method: "ElasticBeanstalk/UpdateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ApplicationDescriptionMessage>(res, ["UpdateApplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1610,6 +1651,7 @@ pub fn update_application_resource_lifecycle(req: UpdateApplicationResourceLifec
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.UpdateApplicationResourceLifecycle", method: "ElasticBeanstalk/UpdateApplicationResourceLifecycle", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_resource_lifecycle_match(f) }, { res, mode => aws.xml_body<ApplicationResourceLifecycleDescriptionMessage>(res, ["UpdateApplicationResourceLifecycleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1636,6 +1678,7 @@ pub fn update_application_version(req: UpdateApplicationVersionMessage) -> Appli
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.UpdateApplicationVersion", method: "ElasticBeanstalk/UpdateApplicationVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ApplicationVersionDescriptionMessage>(res, ["UpdateApplicationVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1669,6 +1712,7 @@ pub fn update_configuration_template(req: UpdateConfigurationTemplateMessage) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.UpdateConfigurationTemplate", method: "ElasticBeanstalk/UpdateConfigurationTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_template_match(f) }, { res, mode => aws.xml_body<ConfigurationSettingsDescription>(res, ["UpdateConfigurationTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1760,7 @@ pub fn update_environment(req: UpdateEnvironmentMessage) -> EnvironmentDescripti
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.UpdateEnvironment", method: "ElasticBeanstalk/UpdateEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { res, mode => aws.xml_body<EnvironmentDescription>(res, ["UpdateEnvironmentResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1764,6 +1809,7 @@ pub fn update_tags_for_resource(req: UpdateTagsForResourceMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.UpdateTagsForResource", method: "ElasticBeanstalk/UpdateTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tags_for_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1801,6 +1847,7 @@ pub fn validate_configuration_settings(req: ValidateConfigurationSettingsMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticBeanstalk.ValidateConfigurationSettings", method: "ElasticBeanstalk/ValidateConfigurationSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_configuration_settings_match(f) }, { res, mode => aws.xml_body<ConfigurationSettingsValidationMessages>(res, ["ValidateConfigurationSettingsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

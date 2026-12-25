@@ -47,6 +47,7 @@ pub fn add_custom_routing_endpoints(req: AddCustomRoutingEndpointsRequest) -> Ad
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.AddCustomRoutingEndpoints", method: "GlobalAccelerator/AddCustomRoutingEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_custom_routing_endpoints_match(f) }, { res, mode => distilled.json_body<AddCustomRoutingEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn add_endpoints(req: AddEndpointsRequest) -> AddEndpointsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.AddEndpoints", method: "GlobalAccelerator/AddEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_endpoints_match(f) }, { res, mode => distilled.json_body<AddEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +153,7 @@ pub fn advertise_byoip_cidr(req: AdvertiseByoipCidrRequest) -> AdvertiseByoipCid
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.AdvertiseByoipCidr", method: "GlobalAccelerator/AdvertiseByoipCidr", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => advertise_byoip_cidr_match(f) }, { res, mode => distilled.json_body<AdvertiseByoipCidrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +201,7 @@ pub fn allow_custom_routing_traffic(req: AllowCustomRoutingTrafficRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.AllowCustomRoutingTraffic", method: "GlobalAccelerator/AllowCustomRoutingTraffic", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => allow_custom_routing_traffic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +249,7 @@ pub fn create_accelerator(req: CreateAcceleratorRequest) -> CreateAcceleratorRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.CreateAccelerator", method: "GlobalAccelerator/CreateAccelerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accelerator_match(f) }, { res, mode => distilled.json_body<CreateAcceleratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn create_cross_account_attachment(req: CreateCrossAccountAttachmentRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.CreateCrossAccountAttachment", method: "GlobalAccelerator/CreateCrossAccountAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cross_account_attachment_match(f) }, { res, mode => distilled.json_body<CreateCrossAccountAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +363,7 @@ pub fn create_custom_routing_accelerator(req: CreateCustomRoutingAcceleratorRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.CreateCustomRoutingAccelerator", method: "GlobalAccelerator/CreateCustomRoutingAccelerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_routing_accelerator_match(f) }, { res, mode => distilled.json_body<CreateCustomRoutingAcceleratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +410,7 @@ pub fn create_custom_routing_endpoint_group(req: CreateCustomRoutingEndpointGrou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.CreateCustomRoutingEndpointGroup", method: "GlobalAccelerator/CreateCustomRoutingEndpointGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_routing_endpoint_group_match(f) }, { res, mode => distilled.json_body<CreateCustomRoutingEndpointGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +457,7 @@ pub fn create_custom_routing_listener(req: CreateCustomRoutingListenerRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.CreateCustomRoutingListener", method: "GlobalAccelerator/CreateCustomRoutingListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_routing_listener_match(f) }, { res, mode => distilled.json_body<CreateCustomRoutingListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +514,7 @@ pub fn create_endpoint_group(req: CreateEndpointGroupRequest) -> CreateEndpointG
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.CreateEndpointGroup", method: "GlobalAccelerator/CreateEndpointGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_endpoint_group_match(f) }, { res, mode => distilled.json_body<CreateEndpointGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -552,6 +562,7 @@ pub fn create_listener(req: CreateListenerRequest) -> CreateListenerResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.CreateListener", method: "GlobalAccelerator/CreateListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_listener_match(f) }, { res, mode => distilled.json_body<CreateListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +616,7 @@ pub fn delete_accelerator(req: DeleteAcceleratorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DeleteAccelerator", method: "GlobalAccelerator/DeleteAccelerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accelerator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +663,7 @@ pub fn delete_cross_account_attachment(req: DeleteCrossAccountAttachmentRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DeleteCrossAccountAttachment", method: "GlobalAccelerator/DeleteCrossAccountAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cross_account_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +716,7 @@ pub fn delete_custom_routing_accelerator(req: DeleteCustomRoutingAcceleratorRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DeleteCustomRoutingAccelerator", method: "GlobalAccelerator/DeleteCustomRoutingAccelerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_routing_accelerator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +755,7 @@ pub fn delete_custom_routing_endpoint_group(req: DeleteCustomRoutingEndpointGrou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DeleteCustomRoutingEndpointGroup", method: "GlobalAccelerator/DeleteCustomRoutingEndpointGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_routing_endpoint_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -777,6 +792,7 @@ pub fn delete_custom_routing_listener(req: DeleteCustomRoutingListenerRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DeleteCustomRoutingListener", method: "GlobalAccelerator/DeleteCustomRoutingListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_routing_listener_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -813,6 +829,7 @@ pub fn delete_endpoint_group(req: DeleteEndpointGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DeleteEndpointGroup", method: "GlobalAccelerator/DeleteEndpointGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_endpoint_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +866,7 @@ pub fn delete_listener(req: DeleteListenerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DeleteListener", method: "GlobalAccelerator/DeleteListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_listener_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +913,7 @@ pub fn deny_custom_routing_traffic(req: DenyCustomRoutingTrafficRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DenyCustomRoutingTraffic", method: "GlobalAccelerator/DenyCustomRoutingTraffic", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deny_custom_routing_traffic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +959,7 @@ pub fn deprovision_byoip_cidr(req: DeprovisionByoipCidrRequest) -> DeprovisionBy
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DeprovisionByoipCidr", method: "GlobalAccelerator/DeprovisionByoipCidr", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deprovision_byoip_cidr_match(f) }, { res, mode => distilled.json_body<DeprovisionByoipCidrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +997,7 @@ pub fn describe_accelerator(req: DescribeAcceleratorRequest) -> DescribeAccelera
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DescribeAccelerator", method: "GlobalAccelerator/DescribeAccelerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_accelerator_match(f) }, { res, mode => distilled.json_body<DescribeAcceleratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1012,6 +1033,7 @@ pub fn describe_accelerator_attributes(req: DescribeAcceleratorAttributesRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DescribeAcceleratorAttributes", method: "GlobalAccelerator/DescribeAcceleratorAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_accelerator_attributes_match(f) }, { res, mode => distilled.json_body<DescribeAcceleratorAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1070,7 @@ pub fn describe_cross_account_attachment(req: DescribeCrossAccountAttachmentRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DescribeCrossAccountAttachment", method: "GlobalAccelerator/DescribeCrossAccountAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cross_account_attachment_match(f) }, { res, mode => distilled.json_body<DescribeCrossAccountAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1107,7 @@ pub fn describe_custom_routing_accelerator(req: DescribeCustomRoutingAccelerator
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DescribeCustomRoutingAccelerator", method: "GlobalAccelerator/DescribeCustomRoutingAccelerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_custom_routing_accelerator_match(f) }, { res, mode => distilled.json_body<DescribeCustomRoutingAcceleratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1119,6 +1143,7 @@ pub fn describe_custom_routing_accelerator_attributes(req: DescribeCustomRouting
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DescribeCustomRoutingAcceleratorAttributes", method: "GlobalAccelerator/DescribeCustomRoutingAcceleratorAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_custom_routing_accelerator_attributes_match(f) }, { res, mode => distilled.json_body<DescribeCustomRoutingAcceleratorAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1154,6 +1179,7 @@ pub fn describe_custom_routing_endpoint_group(req: DescribeCustomRoutingEndpoint
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DescribeCustomRoutingEndpointGroup", method: "GlobalAccelerator/DescribeCustomRoutingEndpointGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_custom_routing_endpoint_group_match(f) }, { res, mode => distilled.json_body<DescribeCustomRoutingEndpointGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1215,7 @@ pub fn describe_custom_routing_listener(req: DescribeCustomRoutingListenerReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DescribeCustomRoutingListener", method: "GlobalAccelerator/DescribeCustomRoutingListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_custom_routing_listener_match(f) }, { res, mode => distilled.json_body<DescribeCustomRoutingListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1224,6 +1251,7 @@ pub fn describe_endpoint_group(req: DescribeEndpointGroupRequest) -> DescribeEnd
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DescribeEndpointGroup", method: "GlobalAccelerator/DescribeEndpointGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_endpoint_group_match(f) }, { res, mode => distilled.json_body<DescribeEndpointGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1259,6 +1287,7 @@ pub fn describe_listener(req: DescribeListenerRequest) -> DescribeListenerRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.DescribeListener", method: "GlobalAccelerator/DescribeListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_listener_match(f) }, { res, mode => distilled.json_body<DescribeListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1295,6 +1324,7 @@ pub fn list_accelerators(req: ListAcceleratorsRequest) -> ListAcceleratorsRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListAccelerators", method: "GlobalAccelerator/ListAccelerators", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accelerators_match(f) }, { res, mode => distilled.json_body<ListAcceleratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1398,7 @@ pub fn list_byoip_cidrs(req: ListByoipCidrsRequest) -> ListByoipCidrsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListByoipCidrs", method: "GlobalAccelerator/ListByoipCidrs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_byoip_cidrs_match(f) }, { res, mode => distilled.json_body<ListByoipCidrsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1471,7 @@ pub fn list_cross_account_attachments(req: ListCrossAccountAttachmentsRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListCrossAccountAttachments", method: "GlobalAccelerator/ListCrossAccountAttachments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cross_account_attachments_match(f) }, { res, mode => distilled.json_body<ListCrossAccountAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1507,6 +1539,7 @@ pub fn list_cross_account_resource_accounts(req: ListCrossAccountResourceAccount
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListCrossAccountResourceAccounts", method: "GlobalAccelerator/ListCrossAccountResourceAccounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cross_account_resource_accounts_match(f) }, { res, mode => distilled.json_body<ListCrossAccountResourceAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1579,7 @@ pub fn list_cross_account_resources(req: ListCrossAccountResourcesRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListCrossAccountResources", method: "GlobalAccelerator/ListCrossAccountResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cross_account_resources_match(f) }, { res, mode => distilled.json_body<ListCrossAccountResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1618,6 +1652,7 @@ pub fn list_custom_routing_accelerators(req: ListCustomRoutingAcceleratorsReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListCustomRoutingAccelerators", method: "GlobalAccelerator/ListCustomRoutingAccelerators", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_routing_accelerators_match(f) }, { res, mode => distilled.json_body<ListCustomRoutingAcceleratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1691,6 +1726,7 @@ pub fn list_custom_routing_endpoint_groups(req: ListCustomRoutingEndpointGroupsR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListCustomRoutingEndpointGroups", method: "GlobalAccelerator/ListCustomRoutingEndpointGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_routing_endpoint_groups_match(f) }, { res, mode => distilled.json_body<ListCustomRoutingEndpointGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1764,6 +1800,7 @@ pub fn list_custom_routing_listeners(req: ListCustomRoutingListenersRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListCustomRoutingListeners", method: "GlobalAccelerator/ListCustomRoutingListeners", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_routing_listeners_match(f) }, { res, mode => distilled.json_body<ListCustomRoutingListenersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1849,6 +1886,7 @@ pub fn list_custom_routing_port_mappings(req: ListCustomRoutingPortMappingsReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListCustomRoutingPortMappings", method: "GlobalAccelerator/ListCustomRoutingPortMappings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_routing_port_mappings_match(f) }, { res, mode => distilled.json_body<ListCustomRoutingPortMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1927,6 +1965,7 @@ pub fn list_custom_routing_port_mappings_by_destination(req: ListCustomRoutingPo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListCustomRoutingPortMappingsByDestination", method: "GlobalAccelerator/ListCustomRoutingPortMappingsByDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_routing_port_mappings_by_destination_match(f) }, { res, mode => distilled.json_body<ListCustomRoutingPortMappingsByDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2000,6 +2039,7 @@ pub fn list_endpoint_groups(req: ListEndpointGroupsRequest) -> ListEndpointGroup
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListEndpointGroups", method: "GlobalAccelerator/ListEndpointGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_endpoint_groups_match(f) }, { res, mode => distilled.json_body<ListEndpointGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2073,6 +2113,7 @@ pub fn list_listeners(req: ListListenersRequest) -> ListListenersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListListeners", method: "GlobalAccelerator/ListListeners", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_listeners_match(f) }, { res, mode => distilled.json_body<ListListenersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2148,6 +2189,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ListTagsForResource", method: "GlobalAccelerator/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2195,6 +2237,7 @@ pub fn provision_byoip_cidr(req: ProvisionByoipCidrRequest) -> ProvisionByoipCid
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.ProvisionByoipCidr", method: "GlobalAccelerator/ProvisionByoipCidr", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => provision_byoip_cidr_match(f) }, { res, mode => distilled.json_body<ProvisionByoipCidrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2236,6 +2279,7 @@ pub fn remove_custom_routing_endpoints(req: RemoveCustomRoutingEndpointsRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.RemoveCustomRoutingEndpoints", method: "GlobalAccelerator/RemoveCustomRoutingEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_custom_routing_endpoints_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2287,6 +2331,7 @@ pub fn remove_endpoints(req: RemoveEndpointsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.RemoveEndpoints", method: "GlobalAccelerator/RemoveEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_endpoints_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2327,6 +2372,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.TagResource", method: "GlobalAccelerator/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2367,6 +2413,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.UntagResource", method: "GlobalAccelerator/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2420,6 +2467,7 @@ pub fn update_accelerator(req: UpdateAcceleratorRequest) -> UpdateAcceleratorRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.UpdateAccelerator", method: "GlobalAccelerator/UpdateAccelerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accelerator_match(f) }, { res, mode => distilled.json_body<UpdateAcceleratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2463,6 +2511,7 @@ pub fn update_accelerator_attributes(req: UpdateAcceleratorAttributesRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.UpdateAcceleratorAttributes", method: "GlobalAccelerator/UpdateAcceleratorAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accelerator_attributes_match(f) }, { res, mode => distilled.json_body<UpdateAcceleratorAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2513,6 +2562,7 @@ pub fn update_cross_account_attachment(req: UpdateCrossAccountAttachmentRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.UpdateCrossAccountAttachment", method: "GlobalAccelerator/UpdateCrossAccountAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cross_account_attachment_match(f) }, { res, mode => distilled.json_body<UpdateCrossAccountAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2557,6 +2607,7 @@ pub fn update_custom_routing_accelerator(req: UpdateCustomRoutingAcceleratorRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.UpdateCustomRoutingAccelerator", method: "GlobalAccelerator/UpdateCustomRoutingAccelerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_routing_accelerator_match(f) }, { res, mode => distilled.json_body<UpdateCustomRoutingAcceleratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2599,6 +2650,7 @@ pub fn update_custom_routing_accelerator_attributes(req: UpdateCustomRoutingAcce
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.UpdateCustomRoutingAcceleratorAttributes", method: "GlobalAccelerator/UpdateCustomRoutingAcceleratorAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_routing_accelerator_attributes_match(f) }, { res, mode => distilled.json_body<UpdateCustomRoutingAcceleratorAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2639,6 +2691,7 @@ pub fn update_custom_routing_listener(req: UpdateCustomRoutingListenerRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.UpdateCustomRoutingListener", method: "GlobalAccelerator/UpdateCustomRoutingListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_routing_listener_match(f) }, { res, mode => distilled.json_body<UpdateCustomRoutingListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2687,6 +2740,7 @@ pub fn update_endpoint_group(req: UpdateEndpointGroupRequest) -> UpdateEndpointG
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.UpdateEndpointGroup", method: "GlobalAccelerator/UpdateEndpointGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_endpoint_group_match(f) }, { res, mode => distilled.json_body<UpdateEndpointGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2729,6 +2783,7 @@ pub fn update_listener(req: UpdateListenerRequest) -> UpdateListenerResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.UpdateListener", method: "GlobalAccelerator/UpdateListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_listener_match(f) }, { res, mode => distilled.json_body<UpdateListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2773,6 +2828,7 @@ pub fn withdraw_byoip_cidr(req: WithdrawByoipCidrRequest) -> WithdrawByoipCidrRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GlobalAccelerator.WithdrawByoipCidr", method: "GlobalAccelerator/WithdrawByoipCidr", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => withdraw_byoip_cidr_match(f) }, { res, mode => distilled.json_body<WithdrawByoipCidrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

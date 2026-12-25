@@ -40,6 +40,7 @@ pub fn create_app(req: CreateAppRequest) -> App
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateApp", method: "Apps/CreateApp", system: "whop-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["obfuscated_secret_key", "preview_token", "secret_key", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn delete_app(req: DeleteAppRequest) -> DeleteAppResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteApp", method: "Apps/DeleteApp", system: "whop-api", attributes: [("url.template", .Str("/apps/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<DeleteAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn deploy_app(req: DeployAppRequest) -> AppDeployment
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.DeployApp", method: "Apps/DeployApp", system: "whop-api", attributes: [("url.template", .Str("/apps/{id}/deploy")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_app_match(f) }, { res, mode => distilled.json_body<AppDeployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +135,7 @@ pub fn get_app(req: GetAppRequest) -> App
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetApp", method: "Apps/GetApp", system: "whop-api", attributes: [("url.template", .Str("/apps/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["obfuscated_secret_key", "preview_token", "secret_key", "token"], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn list_app_categories(req: ListAppCategoriesRequest) -> ListAppCategoriesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListAppCategories", method: "Apps/ListAppCategories", system: "whop-api", attributes: [("url.template", .Str("/apps/categories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_type", distilled.told(req.app_type)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_categories_match(f) }, { res, mode => distilled.json_body<ListAppCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +262,7 @@ pub fn list_app_logs(req: ListAppLogsRequest) -> ListAppLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListAppLogs", method: "Apps/ListAppLogs", system: "whop-api", attributes: [("url.template", .Str("/apps/{id}/logs")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("app_build_id", distilled.told(req.app_build_id)), ("level", distilled.told(req.level)), ("query", distilled.told(req.query)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_logs_match(f) }, { res, mode => distilled.json_body<ListAppLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +377,7 @@ pub fn list_apps(req: ListAppsRequest) -> ListAppsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListApps", method: "Apps/ListApps", system: "whop-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("app_type", distilled.told(req.app_type)), ("view_type", distilled.told(req.view_type)), ("verified", distilled.told(req.verified)), ("verified_apps_only", distilled.told(req.verified_apps_only)), ("recommended", distilled.told(req.recommended)), ("query", distilled.told(req.query)), ("product_category", distilled.told(req.product_category)), ("business_type", distilled.told(req.business_type)), ("industry_type", distilled.told(req.industry_type)), ("marketplace_category_route", distilled.told(req.marketplace_category_route)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("include_total_count", distilled.told(req.include_total_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<ListAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +468,7 @@ pub fn update_app(req: UpdateAppRequest) -> App
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateApp", method: "Apps/UpdateApp", system: "whop-api", attributes: [("url.template", .Str("/apps/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["obfuscated_secret_key", "preview_token", "secret_key", "token"], []) }
     match move distilled.execute(op, to, call, { f => update_app_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +505,7 @@ pub fn update_app_permissions(req: UpdateAppPermissionsRequest) -> App
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateAppPermissions", method: "Apps/UpdateAppPermissions", system: "whop-api", attributes: [("url.template", .Str("/apps/{id}/permissions")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["obfuscated_secret_key", "preview_token", "secret_key", "token"], []) }
     match move distilled.execute(op, to, call, { f => update_app_permissions_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

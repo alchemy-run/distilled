@@ -38,6 +38,7 @@ pub fn add_db_cluster_to_db_cluster_group(req: AddDBClusterToDBClusterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.AddDBClusterToDBClusterGroup", method: "RDS/AddDBClusterToDBClusterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_db_cluster_to_db_cluster_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn add_role_to_db_cluster(req: AddRoleToDBClusterMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.AddRoleToDBCluster", method: "RDS/AddRoleToDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_role_to_db_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn add_role_to_db_instance(req: AddRoleToDBInstanceMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.AddRoleToDBInstance", method: "RDS/AddRoleToDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_role_to_db_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn add_source_identifier_to_subscription(req: AddSourceIdentifierToSubscript
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.AddSourceIdentifierToSubscription", method: "RDS/AddSourceIdentifierToSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_source_identifier_to_subscription_match(f) }, { res, mode => aws.xml_body<AddSourceIdentifierToSubscriptionResult>(res, ["AddSourceIdentifierToSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +220,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.AddTagsToResource", method: "RDS/AddTagsToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn apply_pending_maintenance_action(req: ApplyPendingMaintenanceActionMessag
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ApplyPendingMaintenanceAction", method: "RDS/ApplyPendingMaintenanceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_pending_maintenance_action_match(f) }, { res, mode => aws.xml_body<ApplyPendingMaintenanceActionResult>(res, ["ApplyPendingMaintenanceActionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +333,7 @@ pub fn authorize_db_security_group_ingress(req: AuthorizeDBSecurityGroupIngressM
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.AuthorizeDBSecurityGroupIngress", method: "RDS/AuthorizeDBSecurityGroupIngress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_db_security_group_ingress_match(f) }, { res, mode => aws.xml_body<AuthorizeDBSecurityGroupIngressResult>(res, ["AuthorizeDBSecurityGroupIngressResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +372,7 @@ pub fn backtrack_db_cluster(req: BacktrackDBClusterMessage) -> DBClusterBacktrac
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.BacktrackDBCluster", method: "RDS/BacktrackDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => backtrack_db_cluster_match(f) }, { res, mode => aws.xml_body<DBClusterBacktrack>(res, ["BacktrackDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +415,7 @@ pub fn cancel_db_capacity_reservation(req: CancelDBCapacityReservationRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CancelDBCapacityReservation", method: "RDS/CancelDBCapacityReservation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_db_capacity_reservation_match(f) }, { res, mode => aws.xml_body<CancelDBCapacityReservationResponse>(res, ["CancelDBCapacityReservationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +447,7 @@ pub fn cancel_export_task(req: CancelExportTaskMessage) -> ExportTask
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CancelExportTask", method: "RDS/CancelExportTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_export_task_match(f) }, { res, mode => aws.xml_body<ExportTask>(res, ["CancelExportTaskResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +487,7 @@ pub fn copy_db_cluster_parameter_group(req: CopyDBClusterParameterGroupMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CopyDBClusterParameterGroup", method: "RDS/CopyDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<CopyDBClusterParameterGroupResult>(res, ["CopyDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +555,7 @@ pub fn copy_db_cluster_snapshot(req: CopyDBClusterSnapshotMessage) -> CopyDBClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CopyDBClusterSnapshot", method: "RDS/CopyDBClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PreSignedUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => copy_db_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<CopyDBClusterSnapshotResult>(res, ["CopyDBClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +598,7 @@ pub fn copy_db_parameter_group(req: CopyDBParameterGroupMessage) -> CopyDBParame
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CopyDBParameterGroup", method: "RDS/CopyDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_db_parameter_group_match(f) }, { res, mode => aws.xml_body<CopyDBParameterGroupResult>(res, ["CopyDBParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +656,7 @@ pub fn copy_db_snapshot(req: CopyDBSnapshotMessage) -> CopyDBSnapshotResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CopyDBSnapshot", method: "RDS/CopyDBSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PreSignedUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => copy_db_snapshot_match(f) }, { res, mode => aws.xml_body<CopyDBSnapshotResult>(res, ["CopyDBSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +694,7 @@ pub fn copy_option_group(req: CopyOptionGroupMessage) -> CopyOptionGroupResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CopyOptionGroup", method: "RDS/CopyOptionGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => copy_option_group_match(f) }, { res, mode => aws.xml_body<CopyOptionGroupResult>(res, ["CopyOptionGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +767,7 @@ pub fn create_blue_green_deployment(req: CreateBlueGreenDeploymentRequest) -> Cr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateBlueGreenDeployment", method: "RDS/CreateBlueGreenDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_blue_green_deployment_match(f) }, { res, mode => aws.xml_body<CreateBlueGreenDeploymentResponse>(res, ["CreateBlueGreenDeploymentResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +835,7 @@ pub fn create_branch(req: CreateBranchMessage) -> CreateBranchResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateBranch", method: "RDS/CreateBranch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_branch_match(f) }, { res, mode => aws.xml_body<CreateBranchResult>(res, ["CreateBranchResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +890,7 @@ pub fn create_custom_db_engine_version(req: CreateCustomDBEngineVersionMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateCustomDBEngineVersion", method: "RDS/CreateCustomDBEngineVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_db_engine_version_match(f) }, { res, mode => aws.xml_body<DBEngineVersion>(res, ["CreateCustomDBEngineVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +940,7 @@ pub fn create_data_group(req: CreateDataGroupMessage) -> CreateDataGroupResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDataGroup", method: "RDS/CreateDataGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_group_match(f) }, { res, mode => aws.xml_body<CreateDataGroupResult>(res, ["CreateDataGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1023,7 @@ pub fn create_db_capacity_reservation(req: CreateDBCapacityReservationRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBCapacityReservation", method: "RDS/CreateDBCapacityReservation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_capacity_reservation_match(f) }, { res, mode => aws.xml_body<CreateDBCapacityReservationResponse>(res, ["CreateDBCapacityReservationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1173,7 @@ pub fn create_db_cluster(req: CreateDBClusterMessage) -> CreateDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBCluster", method: "RDS/CreateDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword", "PreSignedUrl"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_match(f) }, { res, mode => aws.xml_body<CreateDBClusterResult>(res, ["CreateDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1240,7 @@ pub fn create_db_cluster_endpoint(req: CreateDBClusterEndpointMessage) -> DBClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBClusterEndpoint", method: "RDS/CreateDBClusterEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_endpoint_match(f) }, { res, mode => aws.xml_body<DBClusterEndpoint>(res, ["CreateDBClusterEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1270,6 +1292,7 @@ pub fn create_db_cluster_group(req: CreateDBClusterGroupMessage) -> CreateDBClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBClusterGroup", method: "RDS/CreateDBClusterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AdminUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_group_match(f) }, { res, mode => aws.xml_body<CreateDBClusterGroupResult>(res, ["CreateDBClusterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1310,6 +1333,7 @@ pub fn create_db_cluster_group_snapshot(req: CreateDBClusterGroupSnapshotMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBClusterGroupSnapshot", method: "RDS/CreateDBClusterGroupSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_group_snapshot_match(f) }, { res, mode => aws.xml_body<CreateDBClusterGroupSnapshotResult>(res, ["CreateDBClusterGroupSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1371,6 +1395,7 @@ pub fn create_db_cluster_parameter_group(req: CreateDBClusterParameterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBClusterParameterGroup", method: "RDS/CreateDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<CreateDBClusterParameterGroupResult>(res, ["CreateDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1411,6 +1436,7 @@ pub fn create_db_cluster_snapshot(req: CreateDBClusterSnapshotMessage) -> Create
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBClusterSnapshot", method: "RDS/CreateDBClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<CreateDBClusterSnapshotResult>(res, ["CreateDBClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1555,6 +1581,7 @@ pub fn create_db_instance(req: CreateDBInstanceMessage) -> CreateDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBInstance", method: "RDS/CreateDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword", "TdeCredentialPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_db_instance_match(f) }, { res, mode => aws.xml_body<CreateDBInstanceResult>(res, ["CreateDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1736,7 @@ pub fn create_db_instance_read_replica(req: CreateDBInstanceReadReplicaMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBInstanceReadReplica", method: "RDS/CreateDBInstanceReadReplica", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PreSignedUrl"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_db_instance_read_replica_match(f) }, { res, mode => aws.xml_body<CreateDBInstanceReadReplicaResult>(res, ["CreateDBInstanceReadReplicaResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1775,6 +1803,7 @@ pub fn create_db_parameter_group(req: CreateDBParameterGroupMessage) -> CreateDB
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBParameterGroup", method: "RDS/CreateDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_parameter_group_match(f) }, { res, mode => aws.xml_body<CreateDBParameterGroupResult>(res, ["CreateDBParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1817,6 +1846,7 @@ pub fn create_db_proxy(req: CreateDBProxyRequest) -> CreateDBProxyResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBProxy", method: "RDS/CreateDBProxy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_proxy_match(f) }, { res, mode => aws.xml_body<CreateDBProxyResponse>(res, ["CreateDBProxyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1859,6 +1889,7 @@ pub fn create_db_proxy_endpoint(req: CreateDBProxyEndpointRequest) -> CreateDBPr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBProxyEndpoint", method: "RDS/CreateDBProxyEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_proxy_endpoint_match(f) }, { res, mode => aws.xml_body<CreateDBProxyEndpointResponse>(res, ["CreateDBProxyEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1906,6 +1937,7 @@ pub fn create_db_security_group(req: CreateDBSecurityGroupMessage) -> CreateDBSe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBSecurityGroup", method: "RDS/CreateDBSecurityGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_security_group_match(f) }, { res, mode => aws.xml_body<CreateDBSecurityGroupResult>(res, ["CreateDBSecurityGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1950,6 +1982,7 @@ pub fn create_db_shard_group(req: CreateDBShardGroupMessage) -> DBShardGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBShardGroup", method: "RDS/CreateDBShardGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_shard_group_match(f) }, { res, mode => aws.xml_body<DBShardGroup>(res, ["CreateDBShardGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1993,6 +2026,7 @@ pub fn create_db_snapshot(req: CreateDBSnapshotMessage) -> CreateDBSnapshotResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBSnapshot", method: "RDS/CreateDBSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_snapshot_match(f) }, { res, mode => aws.xml_body<CreateDBSnapshotResult>(res, ["CreateDBSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2033,6 +2067,7 @@ pub fn create_db_subnet_group(req: CreateDBSubnetGroupMessage) -> CreateDBSubnet
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateDBSubnetGroup", method: "RDS/CreateDBSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_db_subnet_group_match(f) }, { res, mode => aws.xml_body<CreateDBSubnetGroupResult>(res, ["CreateDBSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2105,6 +2140,7 @@ pub fn create_event_subscription(req: CreateEventSubscriptionMessage) -> CreateE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateEventSubscription", method: "RDS/CreateEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_subscription_match(f) }, { res, mode => aws.xml_body<CreateEventSubscriptionResult>(res, ["CreateEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2159,6 +2195,7 @@ pub fn create_global_cluster(req: CreateGlobalClusterMessage) -> CreateGlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateGlobalCluster", method: "RDS/CreateGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_global_cluster_match(f) }, { res, mode => aws.xml_body<CreateGlobalClusterResult>(res, ["CreateGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2205,6 +2242,7 @@ pub fn create_integration(req: CreateIntegrationMessage) -> Integration
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateIntegration", method: "RDS/CreateIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => aws.xml_body<Integration>(res, ["CreateIntegrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2243,6 +2281,7 @@ pub fn create_option_group(req: CreateOptionGroupMessage) -> CreateOptionGroupRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateOptionGroup", method: "RDS/CreateOptionGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => create_option_group_match(f) }, { res, mode => aws.xml_body<CreateOptionGroupResult>(res, ["CreateOptionGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2288,6 +2327,7 @@ pub fn create_tenant_database(req: CreateTenantDatabaseMessage) -> CreateTenantD
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.CreateTenantDatabase", method: "RDS/CreateTenantDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_tenant_database_match(f) }, { res, mode => aws.xml_body<CreateTenantDatabaseResult>(res, ["CreateTenantDatabaseResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2327,6 +2367,7 @@ pub fn delete_blue_green_deployment(req: DeleteBlueGreenDeploymentRequest) -> De
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteBlueGreenDeployment", method: "RDS/DeleteBlueGreenDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_blue_green_deployment_match(f) }, { res, mode => aws.xml_body<DeleteBlueGreenDeploymentResponse>(res, ["DeleteBlueGreenDeploymentResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2362,6 +2403,7 @@ pub fn delete_branch(req: DeleteBranchMessage) -> DeleteBranchResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteBranch", method: "RDS/DeleteBranch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_branch_match(f) }, { res, mode => aws.xml_body<DeleteBranchResult>(res, ["DeleteBranchResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2405,6 +2447,7 @@ pub fn delete_custom_db_engine_version(req: DeleteCustomDBEngineVersionMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteCustomDBEngineVersion", method: "RDS/DeleteCustomDBEngineVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_db_engine_version_match(f) }, { res, mode => aws.xml_body<DBEngineVersion>(res, ["DeleteCustomDBEngineVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2437,6 +2480,7 @@ pub fn delete_data_group(req: DeleteDataGroupMessage) -> DeleteDataGroupResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDataGroup", method: "RDS/DeleteDataGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_group_match(f) }, { res, mode => aws.xml_body<DeleteDataGroupResult>(res, ["DeleteDataGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2491,6 +2535,7 @@ pub fn delete_db_cluster(req: DeleteDBClusterMessage) -> DeleteDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBCluster", method: "RDS/DeleteDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterResult>(res, ["DeleteDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2528,6 +2573,7 @@ pub fn delete_db_cluster_automated_backup(req: DeleteDBClusterAutomatedBackupMes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBClusterAutomatedBackup", method: "RDS/DeleteDBClusterAutomatedBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_automated_backup_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterAutomatedBackupResult>(res, ["DeleteDBClusterAutomatedBackupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2559,6 +2605,7 @@ pub fn delete_db_cluster_endpoint(req: DeleteDBClusterEndpointMessage) -> DBClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBClusterEndpoint", method: "RDS/DeleteDBClusterEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_endpoint_match(f) }, { res, mode => aws.xml_body<DBClusterEndpoint>(res, ["DeleteDBClusterEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2594,6 +2641,7 @@ pub fn delete_db_cluster_group(req: DeleteDBClusterGroupMessage) -> DeleteDBClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBClusterGroup", method: "RDS/DeleteDBClusterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_group_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterGroupResult>(res, ["DeleteDBClusterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2625,6 +2673,7 @@ pub fn delete_db_cluster_group_automated_backup(req: DeleteDBClusterGroupAutomat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBClusterGroupAutomatedBackup", method: "RDS/DeleteDBClusterGroupAutomatedBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_group_automated_backup_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterGroupAutomatedBackupResult>(res, ["DeleteDBClusterGroupAutomatedBackupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2656,6 +2705,7 @@ pub fn delete_db_cluster_group_snapshot(req: DeleteDBClusterGroupSnapshotMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBClusterGroupSnapshot", method: "RDS/DeleteDBClusterGroupSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_group_snapshot_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterGroupSnapshotResult>(res, ["DeleteDBClusterGroupSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2693,6 +2743,7 @@ pub fn delete_db_cluster_parameter_group(req: DeleteDBClusterParameterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBClusterParameterGroup", method: "RDS/DeleteDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_parameter_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2729,6 +2780,7 @@ pub fn delete_db_cluster_snapshot(req: DeleteDBClusterSnapshotMessage) -> Delete
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBClusterSnapshot", method: "RDS/DeleteDBClusterSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_cluster_snapshot_match(f) }, { res, mode => aws.xml_body<DeleteDBClusterSnapshotResult>(res, ["DeleteDBClusterSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2791,6 +2843,7 @@ pub fn delete_db_instance(req: DeleteDBInstanceMessage) -> DeleteDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBInstance", method: "RDS/DeleteDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_db_instance_match(f) }, { res, mode => aws.xml_body<DeleteDBInstanceResult>(res, ["DeleteDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2830,6 +2883,7 @@ pub fn delete_db_instance_automated_backup(req: DeleteDBInstanceAutomatedBackupM
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBInstanceAutomatedBackup", method: "RDS/DeleteDBInstanceAutomatedBackup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_instance_automated_backup_match(f) }, { res, mode => aws.xml_body<DeleteDBInstanceAutomatedBackupResult>(res, ["DeleteDBInstanceAutomatedBackupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2862,6 +2916,7 @@ pub fn delete_db_parameter_group(req: DeleteDBParameterGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBParameterGroup", method: "RDS/DeleteDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_parameter_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2891,6 +2946,7 @@ pub fn delete_db_proxy(req: DeleteDBProxyRequest) -> DeleteDBProxyResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBProxy", method: "RDS/DeleteDBProxy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_proxy_match(f) }, { res, mode => aws.xml_body<DeleteDBProxyResponse>(res, ["DeleteDBProxyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2923,6 +2979,7 @@ pub fn delete_db_proxy_endpoint(req: DeleteDBProxyEndpointRequest) -> DeleteDBPr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBProxyEndpoint", method: "RDS/DeleteDBProxyEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_proxy_endpoint_match(f) }, { res, mode => aws.xml_body<DeleteDBProxyEndpointResponse>(res, ["DeleteDBProxyEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2963,6 +3020,7 @@ pub fn delete_db_security_group(req: DeleteDBSecurityGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBSecurityGroup", method: "RDS/DeleteDBSecurityGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_security_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2995,6 +3053,7 @@ pub fn delete_db_shard_group(req: DeleteDBShardGroupMessage) -> DBShardGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBShardGroup", method: "RDS/DeleteDBShardGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_shard_group_match(f) }, { res, mode => aws.xml_body<DBShardGroup>(res, ["DeleteDBShardGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3028,6 +3087,7 @@ pub fn delete_db_snapshot(req: DeleteDBSnapshotMessage) -> DeleteDBSnapshotResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBSnapshot", method: "RDS/DeleteDBSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_snapshot_match(f) }, { res, mode => aws.xml_body<DeleteDBSnapshotResult>(res, ["DeleteDBSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3059,6 +3119,7 @@ pub fn delete_db_subnet_group(req: DeleteDBSubnetGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteDBSubnetGroup", method: "RDS/DeleteDBSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_db_subnet_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3091,6 +3152,7 @@ pub fn delete_event_subscription(req: DeleteEventSubscriptionMessage) -> DeleteE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteEventSubscription", method: "RDS/DeleteEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_subscription_match(f) }, { res, mode => aws.xml_body<DeleteEventSubscriptionResult>(res, ["DeleteEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3122,6 +3184,7 @@ pub fn delete_global_cluster(req: DeleteGlobalClusterMessage) -> DeleteGlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteGlobalCluster", method: "RDS/DeleteGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_global_cluster_match(f) }, { res, mode => aws.xml_body<DeleteGlobalClusterResult>(res, ["DeleteGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3152,6 +3215,7 @@ pub fn delete_integration(req: DeleteIntegrationMessage) -> Integration
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteIntegration", method: "RDS/DeleteIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { res, mode => aws.xml_body<Integration>(res, ["DeleteIntegrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3182,6 +3246,7 @@ pub fn delete_option_group(req: DeleteOptionGroupMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteOptionGroup", method: "RDS/DeleteOptionGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_option_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3222,6 +3287,7 @@ pub fn delete_tenant_database(req: DeleteTenantDatabaseMessage) -> DeleteTenantD
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeleteTenantDatabase", method: "RDS/DeleteTenantDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_tenant_database_match(f) }, { res, mode => aws.xml_body<DeleteTenantDatabaseResult>(res, ["DeleteTenantDatabaseResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3259,6 +3325,7 @@ pub fn deregister_db_proxy_targets(req: DeregisterDBProxyTargetsRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DeregisterDBProxyTargets", method: "RDS/DeregisterDBProxyTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_db_proxy_targets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3286,6 +3353,7 @@ pub fn describe_account_attributes(req: DescribeAccountAttributesMessage) -> Acc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeAccountAttributes", method: "RDS/DescribeAccountAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<AccountAttributesMessage>(res, ["DescribeAccountAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3319,6 +3387,7 @@ pub fn describe_blue_green_deployments(req: DescribeBlueGreenDeploymentsRequest)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeBlueGreenDeployments", method: "RDS/DescribeBlueGreenDeployments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_blue_green_deployments_match(f) }, { res, mode => aws.xml_body<DescribeBlueGreenDeploymentsResponse>(res, ["DescribeBlueGreenDeploymentsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3394,6 +3463,7 @@ pub fn describe_branches(req: DescribeBranchesMessage) -> DescribeBranchesRespon
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeBranches", method: "RDS/DescribeBranches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_branches_match(f) }, { res, mode => aws.xml_body<DescribeBranchesResponse>(res, ["DescribeBranchesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3470,6 +3540,7 @@ pub fn describe_certificates(req: DescribeCertificatesMessage) -> CertificateMes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeCertificates", method: "RDS/DescribeCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_certificates_match(f) }, { res, mode => aws.xml_body<CertificateMessage>(res, ["DescribeCertificatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3544,6 +3615,7 @@ pub fn describe_data_group_restore_windows(req: DescribeDataGroupRestoreWindowsM
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDataGroupRestoreWindows", method: "RDS/DescribeDataGroupRestoreWindows", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_group_restore_windows_match(f) }, { res, mode => aws.xml_body<DescribeDataGroupRestoreWindowsResponse>(res, ["DescribeDataGroupRestoreWindowsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3615,6 +3687,7 @@ pub fn describe_data_groups(req: DescribeDataGroupsMessage) -> DescribeDataGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDataGroups", method: "RDS/DescribeDataGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_groups_match(f) }, { res, mode => aws.xml_body<DescribeDataGroupsResponse>(res, ["DescribeDataGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3689,6 +3762,7 @@ pub fn describe_db_capacity_reservations(req: DescribeDBCapacityReservationsRequ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBCapacityReservations", method: "RDS/DescribeDBCapacityReservations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_capacity_reservations_match(f) }, { res, mode => aws.xml_body<DescribeDBCapacityReservationsResponse>(res, ["DescribeDBCapacityReservationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3761,6 +3835,7 @@ pub fn describe_db_cluster_automated_backups(req: DescribeDBClusterAutomatedBack
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterAutomatedBackups", method: "RDS/DescribeDBClusterAutomatedBackups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_automated_backups_match(f) }, { res, mode => aws.xml_body<DBClusterAutomatedBackupMessage>(res, ["DescribeDBClusterAutomatedBackupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3835,6 +3910,7 @@ pub fn describe_db_cluster_backtracks(req: DescribeDBClusterBacktracksMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterBacktracks", method: "RDS/DescribeDBClusterBacktracks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_backtracks_match(f) }, { res, mode => aws.xml_body<DBClusterBacktrackMessage>(res, ["DescribeDBClusterBacktracksResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3906,6 +3982,7 @@ pub fn describe_db_cluster_endpoints(req: DescribeDBClusterEndpointsMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterEndpoints", method: "RDS/DescribeDBClusterEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_endpoints_match(f) }, { res, mode => aws.xml_body<DBClusterEndpointMessage>(res, ["DescribeDBClusterEndpointsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3981,6 +4058,7 @@ pub fn describe_db_cluster_group_automated_backup_members(req: DescribeDBCluster
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterGroupAutomatedBackupMembers", method: "RDS/DescribeDBClusterGroupAutomatedBackupMembers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_group_automated_backup_members_match(f) }, { res, mode => aws.xml_body<DescribeDBClusterGroupAutomatedBackupMembersResponse>(res, ["DescribeDBClusterGroupAutomatedBackupMembersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4052,6 +4130,7 @@ pub fn describe_db_cluster_group_automated_backups(req: DescribeDBClusterGroupAu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterGroupAutomatedBackups", method: "RDS/DescribeDBClusterGroupAutomatedBackups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_group_automated_backups_match(f) }, { res, mode => aws.xml_body<DescribeDBClusterGroupAutomatedBackupsResponse>(res, ["DescribeDBClusterGroupAutomatedBackupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4121,6 +4200,7 @@ pub fn describe_db_cluster_groups(req: DescribeDBClusterGroupsMessage) -> Descri
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterGroups", method: "RDS/DescribeDBClusterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_groups_match(f) }, { res, mode => aws.xml_body<DescribeDBClusterGroupsResponse>(res, ["DescribeDBClusterGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4192,6 +4272,7 @@ pub fn describe_db_cluster_group_snapshots(req: DescribeDBClusterGroupSnapshotsM
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterGroupSnapshots", method: "RDS/DescribeDBClusterGroupSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_group_snapshots_match(f) }, { res, mode => aws.xml_body<DescribeDBClusterGroupSnapshotsResponse>(res, ["DescribeDBClusterGroupSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4269,6 +4350,7 @@ pub fn describe_db_cluster_parameter_groups(req: DescribeDBClusterParameterGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterParameterGroups", method: "RDS/DescribeDBClusterParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_parameter_groups_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupsMessage>(res, ["DescribeDBClusterParameterGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4345,6 +4427,7 @@ pub fn describe_db_cluster_parameters(req: DescribeDBClusterParametersMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterParameters", method: "RDS/DescribeDBClusterParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_parameters_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupDetails>(res, ["DescribeDBClusterParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4421,6 +4504,7 @@ pub fn describe_db_clusters(req: DescribeDBClustersMessage) -> DBClusterMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusters", method: "RDS/DescribeDBClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_db_clusters_match(f) }, { res, mode => aws.xml_body<DBClusterMessage>(res, ["DescribeDBClustersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4495,6 +4579,7 @@ pub fn describe_db_cluster_snapshot_attributes(req: DescribeDBClusterSnapshotAtt
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterSnapshotAttributes", method: "RDS/DescribeDBClusterSnapshotAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_snapshot_attributes_match(f) }, { res, mode => aws.xml_body<DescribeDBClusterSnapshotAttributesResult>(res, ["DescribeDBClusterSnapshotAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4526,6 +4611,7 @@ pub fn describe_db_cluster_snapshot_data_groups(req: DescribeDBClusterSnapshotDa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterSnapshotDataGroups", method: "RDS/DescribeDBClusterSnapshotDataGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_snapshot_data_groups_match(f) }, { res, mode => aws.xml_body<DescribeDBClusterSnapshotDataGroupsResponse>(res, ["DescribeDBClusterSnapshotDataGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4606,6 +4692,7 @@ pub fn describe_db_cluster_snapshots(req: DescribeDBClusterSnapshotsMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBClusterSnapshots", method: "RDS/DescribeDBClusterSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_cluster_snapshots_match(f) }, { res, mode => aws.xml_body<DBClusterSnapshotMessage>(res, ["DescribeDBClusterSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4680,6 +4767,7 @@ pub fn describe_db_engine_versions(req: DescribeDBEngineVersionsMessage) -> DBEn
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBEngineVersions", method: "RDS/DescribeDBEngineVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_engine_versions_match(f) }, { res, mode => aws.xml_body<DBEngineVersionMessage>(res, ["DescribeDBEngineVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4755,6 +4843,7 @@ pub fn describe_db_instance_automated_backups(req: DescribeDBInstanceAutomatedBa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBInstanceAutomatedBackups", method: "RDS/DescribeDBInstanceAutomatedBackups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_instance_automated_backups_match(f) }, { res, mode => aws.xml_body<DBInstanceAutomatedBackupMessage>(res, ["DescribeDBInstanceAutomatedBackupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4826,6 +4915,7 @@ pub fn describe_db_instances(req: DescribeDBInstancesMessage) -> DBInstanceMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBInstances", method: "RDS/DescribeDBInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_db_instances_match(f) }, { res, mode => aws.xml_body<DBInstanceMessage>(res, ["DescribeDBInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4901,6 +4991,7 @@ pub fn describe_db_log_files(req: DescribeDBLogFilesMessage) -> DescribeDBLogFil
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBLogFiles", method: "RDS/DescribeDBLogFiles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_log_files_match(f) }, { res, mode => aws.xml_body<DescribeDBLogFilesResponse>(res, ["DescribeDBLogFilesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4965,6 +5056,7 @@ pub fn describe_db_major_engine_versions(req: DescribeDBMajorEngineVersionsReque
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBMajorEngineVersions", method: "RDS/DescribeDBMajorEngineVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeDBMajorEngineVersionsResponse>(res, ["DescribeDBMajorEngineVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -5033,6 +5125,7 @@ pub fn describe_db_parameter_groups(req: DescribeDBParameterGroupsMessage) -> DB
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBParameterGroups", method: "RDS/DescribeDBParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_parameter_groups_match(f) }, { res, mode => aws.xml_body<DBParameterGroupsMessage>(res, ["DescribeDBParameterGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5103,6 +5196,7 @@ pub fn describe_db_parameters(req: DescribeDBParametersMessage) -> DBParameterGr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBParameters", method: "RDS/DescribeDBParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_parameters_match(f) }, { res, mode => aws.xml_body<DBParameterGroupDetails>(res, ["DescribeDBParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5171,6 +5265,7 @@ pub fn describe_db_proxies(req: DescribeDBProxiesRequest) -> DescribeDBProxiesRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBProxies", method: "RDS/DescribeDBProxies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_proxies_match(f) }, { res, mode => aws.xml_body<DescribeDBProxiesResponse>(res, ["DescribeDBProxiesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5241,6 +5336,7 @@ pub fn describe_db_proxy_endpoints(req: DescribeDBProxyEndpointsRequest) -> Desc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBProxyEndpoints", method: "RDS/DescribeDBProxyEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_proxy_endpoints_match(f) }, { res, mode => aws.xml_body<DescribeDBProxyEndpointsResponse>(res, ["DescribeDBProxyEndpointsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5314,6 +5410,7 @@ pub fn describe_db_proxy_target_groups(req: DescribeDBProxyTargetGroupsRequest) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBProxyTargetGroups", method: "RDS/DescribeDBProxyTargetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["InitQuery"], []) }
     match move distilled.execute(op, to, call, { f => describe_db_proxy_target_groups_match(f) }, { res, mode => aws.xml_body<DescribeDBProxyTargetGroupsResponse>(res, ["DescribeDBProxyTargetGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5389,6 +5486,7 @@ pub fn describe_db_proxy_targets(req: DescribeDBProxyTargetsRequest) -> Describe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBProxyTargets", method: "RDS/DescribeDBProxyTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_proxy_targets_match(f) }, { res, mode => aws.xml_body<DescribeDBProxyTargetsResponse>(res, ["DescribeDBProxyTargetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5458,6 +5556,7 @@ pub fn describe_db_recommendations(req: DescribeDBRecommendationsMessage) -> DBR
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBRecommendations", method: "RDS/DescribeDBRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DBRecommendationsMessage>(res, ["DescribeDBRecommendationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -5534,6 +5633,7 @@ pub fn describe_db_security_groups(req: DescribeDBSecurityGroupsMessage) -> DBSe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBSecurityGroups", method: "RDS/DescribeDBSecurityGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_security_groups_match(f) }, { res, mode => aws.xml_body<DBSecurityGroupMessage>(res, ["DescribeDBSecurityGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5604,6 +5704,7 @@ pub fn describe_db_shard_groups(req: DescribeDBShardGroupsMessage) -> DescribeDB
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBShardGroups", method: "RDS/DescribeDBShardGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_shard_groups_match(f) }, { res, mode => aws.xml_body<DescribeDBShardGroupsResponse>(res, ["DescribeDBShardGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5641,6 +5742,7 @@ pub fn describe_db_snapshot_attributes(req: DescribeDBSnapshotAttributesMessage)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBSnapshotAttributes", method: "RDS/DescribeDBSnapshotAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_snapshot_attributes_match(f) }, { res, mode => aws.xml_body<DescribeDBSnapshotAttributesResult>(res, ["DescribeDBSnapshotAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5677,6 +5779,7 @@ pub fn describe_db_snapshots(req: DescribeDBSnapshotsMessage) -> DBSnapshotMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBSnapshots", method: "RDS/DescribeDBSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_snapshots_match(f) }, { res, mode => aws.xml_body<DBSnapshotMessage>(res, ["DescribeDBSnapshotsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5753,6 +5856,7 @@ pub fn describe_db_snapshot_tenant_databases(req: DescribeDBSnapshotTenantDataba
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBSnapshotTenantDatabases", method: "RDS/DescribeDBSnapshotTenantDatabases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_snapshot_tenant_databases_match(f) }, { res, mode => aws.xml_body<DBSnapshotTenantDatabasesMessage>(res, ["DescribeDBSnapshotTenantDatabasesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5824,6 +5928,7 @@ pub fn describe_db_subnet_groups(req: DescribeDBSubnetGroupsMessage) -> DBSubnet
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeDBSubnetGroups", method: "RDS/DescribeDBSubnetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_db_subnet_groups_match(f) }, { res, mode => aws.xml_body<DBSubnetGroupMessage>(res, ["DescribeDBSubnetGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5890,6 +5995,7 @@ pub fn describe_engine_default_cluster_parameters(req: DescribeEngineDefaultClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeEngineDefaultClusterParameters", method: "RDS/DescribeEngineDefaultClusterParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeEngineDefaultClusterParametersResult>(res, ["DescribeEngineDefaultClusterParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -5951,6 +6057,7 @@ pub fn describe_engine_default_parameters(req: DescribeEngineDefaultParametersMe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeEngineDefaultParameters", method: "RDS/DescribeEngineDefaultParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeEngineDefaultParametersResult>(res, ["DescribeEngineDefaultParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -6015,6 +6122,7 @@ pub fn describe_event_categories(req: DescribeEventCategoriesMessage) -> EventCa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeEventCategories", method: "RDS/DescribeEventCategories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EventCategoriesMessage>(res, ["DescribeEventCategoriesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -6051,6 +6159,7 @@ pub fn describe_events(req: DescribeEventsMessage) -> EventsMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeEvents", method: "RDS/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EventsMessage>(res, ["DescribeEventsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -6121,6 +6230,7 @@ pub fn describe_event_subscriptions(req: DescribeEventSubscriptionsMessage) -> E
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeEventSubscriptions", method: "RDS/DescribeEventSubscriptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_subscriptions_match(f) }, { res, mode => aws.xml_body<EventSubscriptionsMessage>(res, ["DescribeEventSubscriptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6193,6 +6303,7 @@ pub fn describe_export_tasks(req: DescribeExportTasksMessage) -> ExportTasksMess
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeExportTasks", method: "RDS/DescribeExportTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_export_tasks_match(f) }, { res, mode => aws.xml_body<ExportTasksMessage>(res, ["DescribeExportTasksResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6265,6 +6376,7 @@ pub fn describe_global_clusters(req: DescribeGlobalClustersMessage) -> GlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeGlobalClusters", method: "RDS/DescribeGlobalClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_global_clusters_match(f) }, { res, mode => aws.xml_body<GlobalClustersMessage>(res, ["DescribeGlobalClustersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6333,6 +6445,7 @@ pub fn describe_integrations(req: DescribeIntegrationsMessage) -> DescribeIntegr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeIntegrations", method: "RDS/DescribeIntegrations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_integrations_match(f) }, { res, mode => aws.xml_body<DescribeIntegrationsResponse>(res, ["DescribeIntegrationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6397,6 +6510,7 @@ pub fn describe_option_group_options(req: DescribeOptionGroupOptionsMessage) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeOptionGroupOptions", method: "RDS/DescribeOptionGroupOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<OptionGroupOptionsMessage>(res, ["DescribeOptionGroupOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -6464,6 +6578,7 @@ pub fn describe_option_groups(req: DescribeOptionGroupsMessage) -> OptionGroups
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeOptionGroups", method: "RDS/DescribeOptionGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => describe_option_groups_match(f) }, { res, mode => aws.xml_body<OptionGroups>(res, ["DescribeOptionGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6532,6 +6647,7 @@ pub fn describe_orderable_db_instance_options(req: DescribeOrderableDBInstanceOp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeOrderableDBInstanceOptions", method: "RDS/DescribeOrderableDBInstanceOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<OrderableDBInstanceOptionsMessage>(res, ["DescribeOrderableDBInstanceOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -6602,6 +6718,7 @@ pub fn describe_pending_maintenance_actions(req: DescribePendingMaintenanceActio
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribePendingMaintenanceActions", method: "RDS/DescribePendingMaintenanceActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pending_maintenance_actions_match(f) }, { res, mode => aws.xml_body<PendingMaintenanceActionsMessage>(res, ["DescribePendingMaintenanceActionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6679,6 +6796,7 @@ pub fn describe_reserved_db_instances(req: DescribeReservedDBInstancesMessage) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeReservedDBInstances", method: "RDS/DescribeReservedDBInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_db_instances_match(f) }, { res, mode => aws.xml_body<ReservedDBInstanceMessage>(res, ["DescribeReservedDBInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6753,6 +6871,7 @@ pub fn describe_reserved_db_instances_offerings(req: DescribeReservedDBInstances
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeReservedDBInstancesOfferings", method: "RDS/DescribeReservedDBInstancesOfferings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reserved_db_instances_offerings_match(f) }, { res, mode => aws.xml_body<ReservedDBInstancesOfferingMessage>(res, ["DescribeReservedDBInstancesOfferingsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6819,6 +6938,7 @@ pub fn describe_serverless_v2_platform_versions(req: DescribeServerlessV2Platfor
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeServerlessV2PlatformVersions", method: "RDS/DescribeServerlessV2PlatformVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ServerlessV2PlatformVersionsMessage>(res, ["DescribeServerlessV2PlatformVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -6886,6 +7006,7 @@ pub fn describe_source_regions(req: DescribeSourceRegionsMessage) -> SourceRegio
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeSourceRegions", method: "RDS/DescribeSourceRegions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<SourceRegionMessage>(res, ["DescribeSourceRegionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -6954,6 +7075,7 @@ pub fn describe_tenant_databases(req: DescribeTenantDatabasesMessage) -> TenantD
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeTenantDatabases", method: "RDS/DescribeTenantDatabases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_tenant_databases_match(f) }, { res, mode => aws.xml_body<TenantDatabasesMessage>(res, ["DescribeTenantDatabasesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7024,6 +7146,7 @@ pub fn describe_valid_db_instance_modifications(req: DescribeValidDBInstanceModi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DescribeValidDBInstanceModifications", method: "RDS/DescribeValidDBInstanceModifications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_valid_db_instance_modifications_match(f) }, { res, mode => aws.xml_body<DescribeValidDBInstanceModificationsResult>(res, ["DescribeValidDBInstanceModificationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7059,6 +7182,7 @@ pub fn disable_http_endpoint(req: DisableHttpEndpointRequest) -> DisableHttpEndp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DisableHttpEndpoint", method: "RDS/DisableHttpEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_http_endpoint_match(f) }, { res, mode => aws.xml_body<DisableHttpEndpointResponse>(res, ["DisableHttpEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7099,6 +7223,7 @@ pub fn download_db_log_file_portion(req: DownloadDBLogFilePortionMessage) -> Dow
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.DownloadDBLogFilePortion", method: "RDS/DownloadDBLogFilePortion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["LogFileData"], []) }
     match move distilled.execute(op, to, call, { f => download_db_log_file_portion_match(f) }, { res, mode => aws.xml_body<DownloadDBLogFilePortionDetails>(res, ["DownloadDBLogFilePortionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7154,6 +7279,7 @@ pub fn enable_http_endpoint(req: EnableHttpEndpointRequest) -> EnableHttpEndpoin
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.EnableHttpEndpoint", method: "RDS/EnableHttpEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_http_endpoint_match(f) }, { res, mode => aws.xml_body<EnableHttpEndpointResponse>(res, ["EnableHttpEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7203,6 +7329,7 @@ pub fn failover_db_cluster(req: FailoverDBClusterMessage) -> FailoverDBClusterRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.FailoverDBCluster", method: "RDS/FailoverDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => failover_db_cluster_match(f) }, { res, mode => aws.xml_body<FailoverDBClusterResult>(res, ["FailoverDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7265,6 +7392,7 @@ pub fn failover_global_cluster(req: FailoverGlobalClusterMessage) -> FailoverGlo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.FailoverGlobalCluster", method: "RDS/FailoverGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => failover_global_cluster_match(f) }, { res, mode => aws.xml_body<FailoverGlobalClusterResult>(res, ["FailoverGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7326,6 +7454,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceMessage) -> TagListMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ListTagsForResource", method: "RDS/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => aws.xml_body<TagListMessage>(res, ["ListTagsForResourceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7381,6 +7510,7 @@ pub fn modify_activity_stream(req: ModifyActivityStreamRequest) -> ModifyActivit
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyActivityStream", method: "RDS/ModifyActivityStream", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_activity_stream_match(f) }, { res, mode => aws.xml_body<ModifyActivityStreamResponse>(res, ["ModifyActivityStreamResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7429,6 +7559,7 @@ pub fn modify_certificates(req: ModifyCertificatesMessage) -> ModifyCertificates
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyCertificates", method: "RDS/ModifyCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_certificates_match(f) }, { res, mode => aws.xml_body<ModifyCertificatesResult>(res, ["ModifyCertificatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7476,6 +7607,7 @@ pub fn modify_current_db_cluster_capacity(req: ModifyCurrentDBClusterCapacityMes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyCurrentDBClusterCapacity", method: "RDS/ModifyCurrentDBClusterCapacity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_current_db_cluster_capacity_match(f) }, { res, mode => aws.xml_body<DBClusterCapacityInfo>(res, ["ModifyCurrentDBClusterCapacityResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7518,6 +7650,7 @@ pub fn modify_custom_db_engine_version(req: ModifyCustomDBEngineVersionMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyCustomDBEngineVersion", method: "RDS/ModifyCustomDBEngineVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_custom_db_engine_version_match(f) }, { res, mode => aws.xml_body<DBEngineVersion>(res, ["ModifyCustomDBEngineVersionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7556,6 +7689,7 @@ pub fn modify_data_group(req: ModifyDataGroupMessage) -> ModifyDataGroupResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDataGroup", method: "RDS/ModifyDataGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_data_group_match(f) }, { res, mode => aws.xml_body<ModifyDataGroupResult>(res, ["ModifyDataGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7605,6 +7739,7 @@ pub fn modify_db_capacity_reservation(req: ModifyDBCapacityReservationRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBCapacityReservation", method: "RDS/ModifyDBCapacityReservation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_capacity_reservation_match(f) }, { res, mode => aws.xml_body<ModifyDBCapacityReservationResponse>(res, ["ModifyDBCapacityReservationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7725,6 +7860,7 @@ pub fn modify_db_cluster(req: ModifyDBClusterMessage) -> ModifyDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBCluster", method: "RDS/ModifyDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_match(f) }, { res, mode => aws.xml_body<ModifyDBClusterResult>(res, ["ModifyDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7784,6 +7920,7 @@ pub fn modify_db_cluster_endpoint(req: ModifyDBClusterEndpointMessage) -> DBClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBClusterEndpoint", method: "RDS/ModifyDBClusterEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_endpoint_match(f) }, { res, mode => aws.xml_body<DBClusterEndpoint>(res, ["ModifyDBClusterEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7833,6 +7970,7 @@ pub fn modify_db_cluster_group(req: ModifyDBClusterGroupMessage) -> ModifyDBClus
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBClusterGroup", method: "RDS/ModifyDBClusterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AdminUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_group_match(f) }, { res, mode => aws.xml_body<ModifyDBClusterGroupResult>(res, ["ModifyDBClusterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7883,6 +8021,7 @@ pub fn modify_db_cluster_parameter_group(req: ModifyDBClusterParameterGroupMessa
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBClusterParameterGroup", method: "RDS/ModifyDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupNameMessage>(res, ["ModifyDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7931,6 +8070,7 @@ pub fn modify_db_cluster_snapshot_attribute(req: ModifyDBClusterSnapshotAttribut
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBClusterSnapshotAttribute", method: "RDS/ModifyDBClusterSnapshotAttribute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_cluster_snapshot_attribute_match(f) }, { res, mode => aws.xml_body<ModifyDBClusterSnapshotAttributeResult>(res, ["ModifyDBClusterSnapshotAttributeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8069,6 +8209,7 @@ pub fn modify_db_instance(req: ModifyDBInstanceMessage) -> ModifyDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBInstance", method: "RDS/ModifyDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword", "TdeCredentialPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_db_instance_match(f) }, { res, mode => aws.xml_body<ModifyDBInstanceResult>(res, ["ModifyDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8136,6 +8277,7 @@ pub fn modify_db_parameter_group(req: ModifyDBParameterGroupMessage) -> DBParame
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBParameterGroup", method: "RDS/ModifyDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_parameter_group_match(f) }, { res, mode => aws.xml_body<DBParameterGroupNameMessage>(res, ["ModifyDBParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8174,6 +8316,7 @@ pub fn modify_db_proxy(req: ModifyDBProxyRequest) -> ModifyDBProxyResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBProxy", method: "RDS/ModifyDBProxy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_proxy_match(f) }, { res, mode => aws.xml_body<ModifyDBProxyResponse>(res, ["ModifyDBProxyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8208,6 +8351,7 @@ pub fn modify_db_proxy_endpoint(req: ModifyDBProxyEndpointRequest) -> ModifyDBPr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBProxyEndpoint", method: "RDS/ModifyDBProxyEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_proxy_endpoint_match(f) }, { res, mode => aws.xml_body<ModifyDBProxyEndpointResponse>(res, ["ModifyDBProxyEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8243,6 +8387,7 @@ pub fn modify_db_proxy_target_group(req: ModifyDBProxyTargetGroupRequest) -> Mod
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBProxyTargetGroup", method: "RDS/ModifyDBProxyTargetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["InitQuery"], ["InitQuery"], []) }
     match move distilled.execute(op, to, call, { f => modify_db_proxy_target_group_match(f) }, { res, mode => aws.xml_body<ModifyDBProxyTargetGroupResponse>(res, ["ModifyDBProxyTargetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8271,6 +8416,7 @@ pub fn modify_db_recommendation(req: ModifyDBRecommendationMessage) -> DBRecomme
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBRecommendation", method: "RDS/ModifyDBRecommendation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DBRecommendationMessage>(res, ["ModifyDBRecommendationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -8303,6 +8449,7 @@ pub fn modify_db_shard_group(req: ModifyDBShardGroupMessage) -> DBShardGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBShardGroup", method: "RDS/ModifyDBShardGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_shard_group_match(f) }, { res, mode => aws.xml_body<DBShardGroup>(res, ["ModifyDBShardGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8341,6 +8488,7 @@ pub fn modify_db_snapshot(req: ModifyDBSnapshotMessage) -> ModifyDBSnapshotResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBSnapshot", method: "RDS/ModifyDBSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_snapshot_match(f) }, { res, mode => aws.xml_body<ModifyDBSnapshotResult>(res, ["ModifyDBSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8391,6 +8539,7 @@ pub fn modify_db_snapshot_attribute(req: ModifyDBSnapshotAttributeMessage) -> Mo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBSnapshotAttribute", method: "RDS/ModifyDBSnapshotAttribute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_snapshot_attribute_match(f) }, { res, mode => aws.xml_body<ModifyDBSnapshotAttributeResult>(res, ["ModifyDBSnapshotAttributeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8428,6 +8577,7 @@ pub fn modify_db_subnet_group(req: ModifyDBSubnetGroupMessage) -> ModifyDBSubnet
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyDBSubnetGroup", method: "RDS/ModifyDBSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_db_subnet_group_match(f) }, { res, mode => aws.xml_body<ModifyDBSubnetGroupResult>(res, ["ModifyDBSubnetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8481,6 +8631,7 @@ pub fn modify_event_subscription(req: ModifyEventSubscriptionMessage) -> ModifyE
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyEventSubscription", method: "RDS/ModifyEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_event_subscription_match(f) }, { res, mode => aws.xml_body<ModifyEventSubscriptionResult>(res, ["ModifyEventSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8527,6 +8678,7 @@ pub fn modify_global_cluster(req: ModifyGlobalClusterMessage) -> ModifyGlobalClu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyGlobalCluster", method: "RDS/ModifyGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_global_cluster_match(f) }, { res, mode => aws.xml_body<ModifyGlobalClusterResult>(res, ["ModifyGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8564,6 +8716,7 @@ pub fn modify_integration(req: ModifyIntegrationMessage) -> Integration
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyIntegration", method: "RDS/ModifyIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_integration_match(f) }, { res, mode => aws.xml_body<Integration>(res, ["ModifyIntegrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8597,6 +8750,7 @@ pub fn modify_option_group(req: ModifyOptionGroupMessage) -> ModifyOptionGroupRe
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyOptionGroup", method: "RDS/ModifyOptionGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Value"], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => modify_option_group_match(f) }, { res, mode => aws.xml_body<ModifyOptionGroupResult>(res, ["ModifyOptionGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8641,6 +8795,7 @@ pub fn modify_tenant_database(req: ModifyTenantDatabaseMessage) -> ModifyTenantD
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ModifyTenantDatabase", method: "RDS/ModifyTenantDatabase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_tenant_database_match(f) }, { res, mode => aws.xml_body<ModifyTenantDatabaseResult>(res, ["ModifyTenantDatabaseResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8685,6 +8840,7 @@ pub fn move_data_group(req: MoveDataGroupMessage) -> MoveDataGroupResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.MoveDataGroup", method: "RDS/MoveDataGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_data_group_match(f) }, { res, mode => aws.xml_body<MoveDataGroupResult>(res, ["MoveDataGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8732,6 +8888,7 @@ pub fn promote_read_replica(req: PromoteReadReplicaMessage) -> PromoteReadReplic
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.PromoteReadReplica", method: "RDS/PromoteReadReplica", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => promote_read_replica_match(f) }, { res, mode => aws.xml_body<PromoteReadReplicaResult>(res, ["PromoteReadReplicaResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8761,6 +8918,7 @@ pub fn promote_read_replica_db_cluster(req: PromoteReadReplicaDBClusterMessage) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.PromoteReadReplicaDBCluster", method: "RDS/PromoteReadReplicaDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => promote_read_replica_db_cluster_match(f) }, { res, mode => aws.xml_body<PromoteReadReplicaDBClusterResult>(res, ["PromoteReadReplicaDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8797,6 +8955,7 @@ pub fn purchase_reserved_db_instances_offering(req: PurchaseReservedDBInstancesO
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.PurchaseReservedDBInstancesOffering", method: "RDS/PurchaseReservedDBInstancesOffering", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_reserved_db_instances_offering_match(f) }, { res, mode => aws.xml_body<PurchaseReservedDBInstancesOfferingResult>(res, ["PurchaseReservedDBInstancesOfferingResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8837,6 +8996,7 @@ pub fn reboot_db_cluster(req: RebootDBClusterMessage) -> RebootDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RebootDBCluster", method: "RDS/RebootDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => reboot_db_cluster_match(f) }, { res, mode => aws.xml_body<RebootDBClusterResult>(res, ["RebootDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8880,6 +9040,7 @@ pub fn reboot_db_instance(req: RebootDBInstanceMessage) -> RebootDBInstanceResul
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RebootDBInstance", method: "RDS/RebootDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => reboot_db_instance_match(f) }, { res, mode => aws.xml_body<RebootDBInstanceResult>(res, ["RebootDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8914,6 +9075,7 @@ pub fn reboot_db_shard_group(req: RebootDBShardGroupMessage) -> DBShardGroup
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RebootDBShardGroup", method: "RDS/RebootDBShardGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_db_shard_group_match(f) }, { res, mode => aws.xml_body<DBShardGroup>(res, ["RebootDBShardGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8956,6 +9118,7 @@ pub fn register_db_proxy_targets(req: RegisterDBProxyTargetsRequest) -> Register
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RegisterDBProxyTargets", method: "RDS/RegisterDBProxyTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_db_proxy_targets_match(f) }, { res, mode => aws.xml_body<RegisterDBProxyTargetsResponse>(res, ["RegisterDBProxyTargetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8998,6 +9161,7 @@ pub fn remove_db_cluster_from_db_cluster_group(req: RemoveDBClusterFromDBCluster
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RemoveDBClusterFromDBClusterGroup", method: "RDS/RemoveDBClusterFromDBClusterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_db_cluster_from_db_cluster_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9035,6 +9199,7 @@ pub fn remove_from_global_cluster(req: RemoveFromGlobalClusterMessage) -> Remove
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RemoveFromGlobalCluster", method: "RDS/RemoveFromGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_from_global_cluster_match(f) }, { res, mode => aws.xml_body<RemoveFromGlobalClusterResult>(res, ["RemoveFromGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9076,6 +9241,7 @@ pub fn remove_role_from_db_cluster(req: RemoveRoleFromDBClusterMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RemoveRoleFromDBCluster", method: "RDS/RemoveRoleFromDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_role_from_db_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9113,6 +9279,7 @@ pub fn remove_role_from_db_instance(req: RemoveRoleFromDBInstanceMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RemoveRoleFromDBInstance", method: "RDS/RemoveRoleFromDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_role_from_db_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9146,6 +9313,7 @@ pub fn remove_source_identifier_from_subscription(req: RemoveSourceIdentifierFro
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RemoveSourceIdentifierFromSubscription", method: "RDS/RemoveSourceIdentifierFromSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_source_identifier_from_subscription_match(f) }, { res, mode => aws.xml_body<RemoveSourceIdentifierFromSubscriptionResult>(res, ["RemoveSourceIdentifierFromSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9209,6 +9377,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceMessage) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RemoveTagsFromResource", method: "RDS/RemoveTagsFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9273,6 +9442,7 @@ pub fn reset_db_cluster_parameter_group(req: ResetDBClusterParameterGroupMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ResetDBClusterParameterGroup", method: "RDS/ResetDBClusterParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_db_cluster_parameter_group_match(f) }, { res, mode => aws.xml_body<DBClusterParameterGroupNameMessage>(res, ["ResetDBClusterParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9312,6 +9482,7 @@ pub fn reset_db_parameter_group(req: ResetDBParameterGroupMessage) -> DBParamete
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ResetDBParameterGroup", method: "RDS/ResetDBParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_db_parameter_group_match(f) }, { res, mode => aws.xml_body<DBParameterGroupNameMessage>(res, ["ResetDBParameterGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9415,6 +9586,7 @@ pub fn restore_db_cluster_from_s3(req: RestoreDBClusterFromS3Message) -> Restore
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RestoreDBClusterFromS3", method: "RDS/RestoreDBClusterFromS3", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => restore_db_cluster_from_s3_match(f) }, { res, mode => aws.xml_body<RestoreDBClusterFromS3Result>(res, ["RestoreDBClusterFromS3Result"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9555,6 +9727,7 @@ pub fn restore_db_cluster_from_snapshot(req: RestoreDBClusterFromSnapshotMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RestoreDBClusterFromSnapshot", method: "RDS/RestoreDBClusterFromSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => restore_db_cluster_from_snapshot_match(f) }, { res, mode => aws.xml_body<RestoreDBClusterFromSnapshotResult>(res, ["RestoreDBClusterFromSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9635,6 +9808,7 @@ pub fn restore_db_cluster_group_from_snapshot(req: RestoreDBClusterGroupFromSnap
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RestoreDBClusterGroupFromSnapshot", method: "RDS/RestoreDBClusterGroupFromSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AdminUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => restore_db_cluster_group_from_snapshot_match(f) }, { res, mode => aws.xml_body<RestoreDBClusterGroupFromSnapshotResult>(res, ["RestoreDBClusterGroupFromSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9708,6 +9882,7 @@ pub fn restore_db_cluster_group_to_point_in_time(req: RestoreDBClusterGroupToPoi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RestoreDBClusterGroupToPointInTime", method: "RDS/RestoreDBClusterGroupToPointInTime", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AdminUserPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => restore_db_cluster_group_to_point_in_time_match(f) }, { res, mode => aws.xml_body<RestoreDBClusterGroupToPointInTimeResult>(res, ["RestoreDBClusterGroupToPointInTimeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9845,6 +10020,7 @@ pub fn restore_db_cluster_to_point_in_time(req: RestoreDBClusterToPointInTimeMes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RestoreDBClusterToPointInTime", method: "RDS/RestoreDBClusterToPointInTime", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => restore_db_cluster_to_point_in_time_match(f) }, { res, mode => aws.xml_body<RestoreDBClusterToPointInTimeResult>(res, ["RestoreDBClusterToPointInTimeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10006,6 +10182,7 @@ pub fn restore_db_instance_from_db_snapshot(req: RestoreDBInstanceFromDBSnapshot
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RestoreDBInstanceFromDBSnapshot", method: "RDS/RestoreDBInstanceFromDBSnapshot", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TdeCredentialPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => restore_db_instance_from_db_snapshot_match(f) }, { res, mode => aws.xml_body<RestoreDBInstanceFromDBSnapshotResult>(res, ["RestoreDBInstanceFromDBSnapshotResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10151,6 +10328,7 @@ pub fn restore_db_instance_from_s3(req: RestoreDBInstanceFromS3Message) -> Resto
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RestoreDBInstanceFromS3", method: "RDS/RestoreDBInstanceFromS3", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["MasterUserPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => restore_db_instance_from_s3_match(f) }, { res, mode => aws.xml_body<RestoreDBInstanceFromS3Result>(res, ["RestoreDBInstanceFromS3Result"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10304,6 +10482,7 @@ pub fn restore_db_instance_to_point_in_time(req: RestoreDBInstanceToPointInTimeM
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RestoreDBInstanceToPointInTime", method: "RDS/RestoreDBInstanceToPointInTime", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TdeCredentialPassword"], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => restore_db_instance_to_point_in_time_match(f) }, { res, mode => aws.xml_body<RestoreDBInstanceToPointInTimeResult>(res, ["RestoreDBInstanceToPointInTimeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10363,6 +10542,7 @@ pub fn resync_integration(req: ResyncIntegrationMessage) -> Integration
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.ResyncIntegration", method: "RDS/ResyncIntegration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resync_integration_match(f) }, { res, mode => aws.xml_body<Integration>(res, ["ResyncIntegrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10411,6 +10591,7 @@ pub fn revoke_db_security_group_ingress(req: RevokeDBSecurityGroupIngressMessage
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.RevokeDBSecurityGroupIngress", method: "RDS/RevokeDBSecurityGroupIngress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_db_security_group_ingress_match(f) }, { res, mode => aws.xml_body<RevokeDBSecurityGroupIngressResult>(res, ["RevokeDBSecurityGroupIngressResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10457,6 +10638,7 @@ pub fn start_activity_stream(req: StartActivityStreamRequest) -> StartActivitySt
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.StartActivityStream", method: "RDS/StartActivityStream", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_activity_stream_match(f) }, { res, mode => aws.xml_body<StartActivityStreamResponse>(res, ["StartActivityStreamResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10501,6 +10683,7 @@ pub fn start_db_cluster(req: StartDBClusterMessage) -> StartDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.StartDBCluster", method: "RDS/StartDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => start_db_cluster_match(f) }, { res, mode => aws.xml_body<StartDBClusterResult>(res, ["StartDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10559,6 +10742,7 @@ pub fn start_db_instance(req: StartDBInstanceMessage) -> StartDBInstanceResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.StartDBInstance", method: "RDS/StartDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => start_db_instance_match(f) }, { res, mode => aws.xml_body<StartDBInstanceResult>(res, ["StartDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10617,6 +10801,7 @@ pub fn start_db_instance_automated_backups_replication(req: StartDBInstanceAutom
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.StartDBInstanceAutomatedBackupsReplication", method: "RDS/StartDBInstanceAutomatedBackupsReplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PreSignedUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => start_db_instance_automated_backups_replication_match(f) }, { res, mode => aws.xml_body<StartDBInstanceAutomatedBackupsReplicationResult>(res, ["StartDBInstanceAutomatedBackupsReplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10682,6 +10867,7 @@ pub fn start_export_task(req: StartExportTaskMessage) -> ExportTask
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.StartExportTask", method: "RDS/StartExportTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_export_task_match(f) }, { res, mode => aws.xml_body<ExportTask>(res, ["StartExportTaskResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10732,6 +10918,7 @@ pub fn stop_activity_stream(req: StopActivityStreamRequest) -> StopActivityStrea
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.StopActivityStream", method: "RDS/StopActivityStream", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_activity_stream_match(f) }, { res, mode => aws.xml_body<StopActivityStreamResponse>(res, ["StopActivityStreamResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10774,6 +10961,7 @@ pub fn stop_db_cluster(req: StopDBClusterMessage) -> StopDBClusterResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.StopDBCluster", method: "RDS/StopDBCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => stop_db_cluster_match(f) }, { res, mode => aws.xml_body<StopDBClusterResult>(res, ["StopDBClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10823,6 +11011,7 @@ pub fn stop_db_instance(req: StopDBInstanceMessage) -> StopDBInstanceResult
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.StopDBInstance", method: "RDS/StopDBInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => stop_db_instance_match(f) }, { res, mode => aws.xml_body<StopDBInstanceResult>(res, ["StopDBInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10862,6 +11051,7 @@ pub fn stop_db_instance_automated_backups_replication(req: StopDBInstanceAutomat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.StopDBInstanceAutomatedBackupsReplication", method: "RDS/StopDBInstanceAutomatedBackupsReplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_db_instance_automated_backups_replication_match(f) }, { res, mode => aws.xml_body<StopDBInstanceAutomatedBackupsReplicationResult>(res, ["StopDBInstanceAutomatedBackupsReplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10900,6 +11090,7 @@ pub fn switchover_blue_green_deployment(req: SwitchoverBlueGreenDeploymentReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.SwitchoverBlueGreenDeployment", method: "RDS/SwitchoverBlueGreenDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => switchover_blue_green_deployment_match(f) }, { res, mode => aws.xml_body<SwitchoverBlueGreenDeploymentResponse>(res, ["SwitchoverBlueGreenDeploymentResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10945,6 +11136,7 @@ pub fn switchover_global_cluster(req: SwitchoverGlobalClusterMessage) -> Switcho
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.SwitchoverGlobalCluster", method: "RDS/SwitchoverGlobalCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => switchover_global_cluster_match(f) }, { res, mode => aws.xml_body<SwitchoverGlobalClusterResult>(res, ["SwitchoverGlobalClusterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -10980,6 +11172,7 @@ pub fn switchover_read_replica(req: SwitchoverReadReplicaMessage) -> SwitchoverR
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDS.SwitchoverReadReplica", method: "RDS/SwitchoverReadReplica", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["MasterUserPassword"], []) }
     match move distilled.execute(op, to, call, { f => switchover_read_replica_match(f) }, { res, mode => aws.xml_body<SwitchoverReadReplicaResult>(res, ["SwitchoverReadReplicaResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

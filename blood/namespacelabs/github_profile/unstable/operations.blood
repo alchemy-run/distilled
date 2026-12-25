@@ -33,6 +33,7 @@ pub fn create_profile(req: CreateProfileRequest) -> CreateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateProfile", method: "ProfileService/CreateProfile", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.github.v1beta.ProfileService/CreateProfile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_profile_match(f) }, { res, mode => distilled.json_body<CreateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn delete_profile(req: DeleteProfileRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DeleteProfile", method: "ProfileService/DeleteProfile", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.github.v1beta.ProfileService/DeleteProfile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn list_profiles(req: ListProfilesRequest) -> ListProfilesResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListProfiles", method: "ProfileService/ListProfiles", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.github.v1beta.ProfileService/ListProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_match(f) }, { res, mode => distilled.json_body<ListProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn rebuild_profile_image(req: RebuildProfileImageRequest) -> RebuildProfileI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.RebuildProfileImage", method: "ProfileService/RebuildProfileImage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.github.v1beta.ProfileService/RebuildProfileImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebuild_profile_image_match(f) }, { res, mode => distilled.json_body<RebuildProfileImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +196,7 @@ pub fn update_profile(req: UpdateProfileRequest) -> UpdateProfileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateProfile", method: "ProfileService/UpdateProfile", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.github.v1beta.ProfileService/UpdateProfile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profile_match(f) }, { res, mode => distilled.json_body<UpdateProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

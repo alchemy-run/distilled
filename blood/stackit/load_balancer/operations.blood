@@ -37,6 +37,7 @@ pub fn create_credentials(req: CreateCredentialsRequest) -> CreateCredentialsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateCredentials", method: "LoadBalancer/CreateCredentials", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/credentials")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_credentials_match(f) }, { res, mode => distilled.json_body<CreateCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerRequest) -> LoadBalancer2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateLoadBalancer", method: "LoadBalancer/CreateLoadBalancer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/load-balancers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_load_balancer_match(f) }, { res, mode => distilled.json_body<LoadBalancer2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn delete_credentials(req: DeleteCredentialsRequest) -> std.json.Value
     distilled.push_label(mut target, "credentialsRef", req.credentials_ref)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteCredentials", method: "LoadBalancer/DeleteCredentials", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/credentials/{credentialsRef}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.credentials_ref", .Str(req.credentials_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("credentialsRef", distilled.to_value(req.credentials_ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credentials_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn delete_load_balancer(req: DeleteLoadBalancerRequest) -> std.json.Value
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteLoadBalancer", method: "LoadBalancer/DeleteLoadBalancer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/load-balancers/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn get_credentials(req: GetCredentialsRequest) -> GetCredentialsResponse
     distilled.push_label(mut target, "credentialsRef", req.credentials_ref)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetCredentials", method: "LoadBalancer/GetCredentials", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/credentials/{credentialsRef}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.credentials_ref", .Str(req.credentials_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("credentialsRef", distilled.to_value(req.credentials_ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credentials_match(f) }, { res, mode => distilled.json_body<GetCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +211,7 @@ pub fn get_load_balancer(req: GetLoadBalancerRequest) -> LoadBalancer2
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetLoadBalancer", method: "LoadBalancer/GetLoadBalancer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/load-balancers/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_match(f) }, { res, mode => distilled.json_body<LoadBalancer2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +242,7 @@ pub fn get_quota(req: GetQuotaRequest) -> GetQuotaResponse
     target.push("/quota")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetQuota", method: "LoadBalancer/GetQuota", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/quota")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_quota_match(f) }, { res, mode => distilled.json_body<GetQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +271,7 @@ pub fn list_credentials(req: ListCredentialsRequest) -> ListCredentialsResponse
     target.push("/credentials")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListCredentials", method: "LoadBalancer/ListCredentials", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/credentials")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_credentials_match(f) }, { res, mode => distilled.json_body<ListCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +309,7 @@ pub fn list_load_balancers(req: ListLoadBalancersRequest) -> ListLoadBalancersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListLoadBalancers", method: "LoadBalancer/ListLoadBalancers", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/load-balancers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("pageSize", distilled.told(req.page_size)), ("pageId", distilled.told(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_load_balancers_match(f) }, { res, mode => distilled.json_body<ListLoadBalancersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +336,7 @@ pub fn list_plans(req: ListPlansRequest) -> ListPlansResponse
     target.push("/plans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPlans", method: "LoadBalancer/ListPlans", system: "stackit-api", attributes: [("url.template", .Str("/v2/regions/{region}/plans")), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plans_match(f) }, { res, mode => distilled.json_body<ListPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +375,7 @@ pub fn update_credentials(req: UpdateCredentialsRequest) -> UpdateCredentialsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateCredentials", method: "LoadBalancer/UpdateCredentials", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/credentials/{credentialsRef}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.credentials_ref", .Str(req.credentials_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("credentialsRef", distilled.to_value(req.credentials_ref))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_credentials_match(f) }, { res, mode => distilled.json_body<UpdateCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +425,7 @@ pub fn update_load_balancer(req: UpdateLoadBalancerRequest) -> LoadBalancer2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateLoadBalancer", method: "LoadBalancer/UpdateLoadBalancer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/load-balancers/{name}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_load_balancer_match(f) }, { res, mode => distilled.json_body<LoadBalancer2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +470,7 @@ pub fn update_target_pool(req: UpdateTargetPoolRequest) -> TargetPool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateTargetPool", method: "LoadBalancer/UpdateTargetPool", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/load-balancers/{name}/target-pools/{targetPoolName}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.name", .Str(req.name.clone())), ("stackit.target_pool_name", .Str(req.target_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("name", distilled.to_value(req.name)), ("targetPoolName", distilled.to_value(req.target_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_target_pool_match(f) }, { res, mode => distilled.json_body<TargetPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

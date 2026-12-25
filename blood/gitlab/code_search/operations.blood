@@ -22,6 +22,7 @@ pub fn delete_admin_zoekt_shard_indexed_namespace(req: DeleteAdminZoektShardInde
     distilled.set_fact(mut facts, "gitlab.node_id", .Int(req.node_id))
     distilled.set_fact(mut facts, "gitlab.namespace_id", .Int(req.namespace_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteAdminZoektShardIndexedNamespace", method: "GitLabCodeSearch/DeleteAdminZoektShardIndexedNamespace", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node_id", distilled.to_value(req.node_id)), ("namespace_id", distilled.to_value(req.namespace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn get_admin_zoekt_shard_indexed_namespaces(req: GetAdminZoektShardIndexedNa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/zoekt/shards/{node_id}/indexed_namespaces"))]
     distilled.set_fact(mut facts, "gitlab.node_id", .Int(req.node_id))
     let op = described(distilled.Operation { name: "Gitlab.GetAdminZoektShardIndexedNamespaces", method: "GitLabCodeSearch/GetAdminZoektShardIndexedNamespaces", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesSearchZoektIndexedNamespace>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn get_admin_zoekt_shards(req: GetAdminZoektShardsRequest) -> Vec<APIEntitie
     let target: str = "/api/v4/admin/zoekt/shards"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminZoektShards", method: "GitLabCodeSearch/GetAdminZoektShards", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/zoekt/shards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesSearchZoektNode>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -74,6 +77,7 @@ pub fn put_admin_zoekt_project_index(req: PutAdminZoektProjectIndexRequest) -> A
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/zoekt/projects/{project_id}/index"))]
     distilled.set_fact(mut facts, "gitlab.project_id", .Int(req.project_id))
     let op = described(distilled.Operation { name: "Gitlab.PutAdminZoektProjectIndex", method: "GitLabCodeSearch/PutAdminZoektProjectIndex", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSearchZoektProjectIndexSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn put_admin_zoekt_shard_indexed_namespace(req: PutAdminZoektShardIndexedNam
     distilled.set_fact(mut facts, "gitlab.node_id", .Int(req.node_id))
     distilled.set_fact(mut facts, "gitlab.namespace_id", .Int(req.namespace_id))
     let op = described(distilled.Operation { name: "Gitlab.PutAdminZoektShardIndexedNamespace", method: "GitLabCodeSearch/PutAdminZoektShardIndexedNamespace", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("node_id", distilled.to_value(req.node_id)), ("namespace_id", distilled.to_value(req.namespace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSearchZoektIndexedNamespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -123,6 +128,7 @@ pub fn update_admin_zoekt_namespace(req: UpdateAdminZoektNamespaceRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateAdminZoektNamespace", method: "GitLabCodeSearch/UpdateAdminZoektNamespace", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/zoekt/namespaces/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesSearchZoektIndexedNamespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

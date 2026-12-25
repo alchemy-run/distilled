@@ -29,6 +29,7 @@ pub fn migration_exchange(req: MigrationExchangeRequest) -> MigrationExchangeRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.MigrationExchange", method: "Migration/MigrationExchange", system: "slack-api", attributes: [("url.template", .Str("/migration.exchange"))] })
+    if distilled.Telemetry.verbose() { op.tell([("users", distilled.to_value(req.users)), ("team_id", distilled.told(req.team_id)), ("to_old", distilled.told(req.to_old))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<MigrationExchangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

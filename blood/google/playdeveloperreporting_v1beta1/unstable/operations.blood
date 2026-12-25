@@ -26,6 +26,7 @@ pub fn fetch_release_filter_options_apps(req: FetchReleaseFilterOptionsAppsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.FetchReleaseFilterOptionsApps", method: "playdeveloperreporting/FetchReleaseFilterOptionsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:fetchReleaseFilterOptions")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_release_filter_options_apps_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1ReleaseFilterOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -54,6 +55,7 @@ pub fn get_vitals_anonrssandswapmemoryusage(req: GetVitalsAnonrssandswapmemoryus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsAnonrssandswapmemoryusage", method: "playdeveloperreporting/GetVitalsAnonrssandswapmemoryusage", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_anonrssandswapmemoryusage_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1AnonRssAndSwapMemoryUsageMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn get_vitals_anrrate(req: GetVitalsAnrrateRequest) -> GooglePlayDeveloperRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsAnrrate", method: "playdeveloperreporting/GetVitalsAnrrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_anrrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1AnrRateMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +113,7 @@ pub fn get_vitals_bitmapmemoryusage(req: GetVitalsBitmapmemoryusageRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsBitmapmemoryusage", method: "playdeveloperreporting/GetVitalsBitmapmemoryusage", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_bitmapmemoryusage_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1BitmapMemoryUsageMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +142,7 @@ pub fn get_vitals_crashrate(req: GetVitalsCrashrateRequest) -> GooglePlayDevelop
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsCrashrate", method: "playdeveloperreporting/GetVitalsCrashrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_crashrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1CrashRateMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +171,7 @@ pub fn get_vitals_errors_counts(req: GetVitalsErrorsCountsRequest) -> GooglePlay
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsErrorsCounts", method: "playdeveloperreporting/GetVitalsErrorsCounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_errors_counts_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1ErrorCountMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +200,7 @@ pub fn get_vitals_excessivewakeuprate(req: GetVitalsExcessivewakeuprateRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsExcessivewakeuprate", method: "playdeveloperreporting/GetVitalsExcessivewakeuprate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_excessivewakeuprate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1ExcessiveWakeupRateMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +229,7 @@ pub fn get_vitals_lmkrate(req: GetVitalsLmkrateRequest) -> GooglePlayDeveloperRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsLmkrate", method: "playdeveloperreporting/GetVitalsLmkrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_lmkrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1LmkRateMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +258,7 @@ pub fn get_vitals_slowrenderingrate(req: GetVitalsSlowrenderingrateRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsSlowrenderingrate", method: "playdeveloperreporting/GetVitalsSlowrenderingrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_slowrenderingrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1SlowRenderingRateMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +287,7 @@ pub fn get_vitals_slowstartrate(req: GetVitalsSlowstartrateRequest) -> GooglePla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsSlowstartrate", method: "playdeveloperreporting/GetVitalsSlowstartrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_slowstartrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1SlowStartRateMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +316,7 @@ pub fn get_vitals_stuckbackgroundwakelockrate(req: GetVitalsStuckbackgroundwakel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.GetVitalsStuckbackgroundwakelockrate", method: "playdeveloperreporting/GetVitalsStuckbackgroundwakelockrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vitals_stuckbackgroundwakelockrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1StuckBackgroundWakelockRateMetricSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +355,7 @@ pub fn list_anomalies(req: ListAnomaliesRequest) -> GooglePlayDeveloperReporting
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.ListAnomalies", method: "playdeveloperreporting/ListAnomalies", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+parent}/anomalies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_anomalies_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1ListAnomaliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +415,7 @@ pub fn query_vitals_anonrssandswapmemoryusage(req: QueryVitalsAnonrssandswapmemo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsAnonrssandswapmemoryusage", method: "playdeveloperreporting/QueryVitalsAnonrssandswapmemoryusage", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_anonrssandswapmemoryusage_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QueryAnonRssAndSwapMemoryUsageMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +461,7 @@ pub fn query_vitals_anrrate(req: QueryVitalsAnrrateRequest) -> GooglePlayDevelop
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsAnrrate", method: "playdeveloperreporting/QueryVitalsAnrrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_anrrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QueryAnrRateMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +507,7 @@ pub fn query_vitals_bitmapmemoryusage(req: QueryVitalsBitmapmemoryusageRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsBitmapmemoryusage", method: "playdeveloperreporting/QueryVitalsBitmapmemoryusage", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_bitmapmemoryusage_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QueryBitmapMemoryUsageMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -538,6 +553,7 @@ pub fn query_vitals_crashrate(req: QueryVitalsCrashrateRequest) -> GooglePlayDev
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsCrashrate", method: "playdeveloperreporting/QueryVitalsCrashrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_crashrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QueryCrashRateMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -582,6 +598,7 @@ pub fn query_vitals_errors_counts(req: QueryVitalsErrorsCountsRequest) -> Google
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsErrorsCounts", method: "playdeveloperreporting/QueryVitalsErrorsCounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_errors_counts_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QueryErrorCountMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +644,7 @@ pub fn query_vitals_excessivewakeuprate(req: QueryVitalsExcessivewakeuprateReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsExcessivewakeuprate", method: "playdeveloperreporting/QueryVitalsExcessivewakeuprate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_excessivewakeuprate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QueryExcessiveWakeupRateMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -672,6 +690,7 @@ pub fn query_vitals_lmkrate(req: QueryVitalsLmkrateRequest) -> GooglePlayDevelop
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsLmkrate", method: "playdeveloperreporting/QueryVitalsLmkrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_lmkrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QueryLmkRateMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +736,7 @@ pub fn query_vitals_slowrenderingrate(req: QueryVitalsSlowrenderingrateRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsSlowrenderingrate", method: "playdeveloperreporting/QueryVitalsSlowrenderingrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_slowrenderingrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QuerySlowRenderingRateMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +782,7 @@ pub fn query_vitals_slowstartrate(req: QueryVitalsSlowstartrateRequest) -> Googl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsSlowstartrate", method: "playdeveloperreporting/QueryVitalsSlowstartrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_slowstartrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QuerySlowStartRateMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +828,7 @@ pub fn query_vitals_stuckbackgroundwakelockrate(req: QueryVitalsStuckbackgroundw
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.QueryVitalsStuckbackgroundwakelockrate", method: "playdeveloperreporting/QueryVitalsStuckbackgroundwakelockrate", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_vitals_stuckbackgroundwakelockrate_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1QueryStuckBackgroundWakelockRateMetricSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +864,7 @@ pub fn search_apps(req: SearchAppsRequest) -> GooglePlayDeveloperReportingV1beta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.SearchApps", method: "playdeveloperreporting/SearchApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/apps:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_apps_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1SearchAccessibleAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +985,7 @@ pub fn search_vitals_errors_issues(req: SearchVitalsErrorsIssuesRequest) -> Goog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.SearchVitalsErrorsIssues", method: "playdeveloperreporting/SearchVitalsErrorsIssues", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+parent}/errorIssues:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("interval.startTime.year", distilled.told(req.interval_start_time_year)), ("interval.startTime.timeZone.version", distilled.told(req.interval_start_time_time_zone_version)), ("interval.endTime.month", distilled.told(req.interval_end_time_month)), ("interval.endTime.year", distilled.told(req.interval_end_time_year)), ("interval.startTime.month", distilled.told(req.interval_start_time_month)), ("interval.startTime.seconds", distilled.told(req.interval_start_time_seconds)), ("interval.startTime.timeZone.id", distilled.told(req.interval_start_time_time_zone_id)), ("interval.endTime.utcOffset", distilled.told(req.interval_end_time_utc_offset)), ("pageSize", distilled.told(req.page_size)), ("interval.endTime.hours", distilled.told(req.interval_end_time_hours)), ("interval.startTime.hours", distilled.told(req.interval_start_time_hours)), ("interval.endTime.day", distilled.told(req.interval_end_time_day)), ("interval.endTime.nanos", distilled.told(req.interval_end_time_nanos)), ("parent", distilled.to_value(req.parent)), ("interval.startTime.minutes", distilled.told(req.interval_start_time_minutes)), ("interval.endTime.seconds", distilled.told(req.interval_end_time_seconds)), ("interval.startTime.utcOffset", distilled.told(req.interval_start_time_utc_offset)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("interval.endTime.timeZone.id", distilled.told(req.interval_end_time_time_zone_id)), ("interval.endTime.minutes", distilled.told(req.interval_end_time_minutes)), ("interval.startTime.day", distilled.told(req.interval_start_time_day)), ("interval.startTime.nanos", distilled.told(req.interval_start_time_nanos)), ("interval.endTime.timeZone.version", distilled.told(req.interval_end_time_time_zone_version)), ("sampleErrorReportLimit", distilled.told(req.sample_error_report_limit)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_vitals_errors_issues_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1SearchErrorIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1100,7 @@ pub fn search_vitals_errors_reports(req: SearchVitalsErrorsReportsRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Playdeveloperreporting.SearchVitalsErrorsReports", method: "playdeveloperreporting/SearchVitalsErrorsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("playdeveloperreporting")), ("url.template", .Str("v1beta1/{+parent}/errorReports:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("interval.startTime.seconds", distilled.told(req.interval_start_time_seconds)), ("parent", distilled.to_value(req.parent)), ("interval.startTime.nanos", distilled.told(req.interval_start_time_nanos)), ("pageSize", distilled.told(req.page_size)), ("interval.endTime.hours", distilled.told(req.interval_end_time_hours)), ("interval.endTime.utcOffset", distilled.told(req.interval_end_time_utc_offset)), ("interval.startTime.timeZone.version", distilled.told(req.interval_start_time_time_zone_version)), ("interval.startTime.minutes", distilled.told(req.interval_start_time_minutes)), ("interval.endTime.minutes", distilled.told(req.interval_end_time_minutes)), ("interval.endTime.timeZone.id", distilled.told(req.interval_end_time_time_zone_id)), ("interval.endTime.nanos", distilled.told(req.interval_end_time_nanos)), ("interval.startTime.hours", distilled.told(req.interval_start_time_hours)), ("interval.startTime.day", distilled.told(req.interval_start_time_day)), ("interval.startTime.utcOffset", distilled.told(req.interval_start_time_utc_offset)), ("interval.endTime.month", distilled.told(req.interval_end_time_month)), ("interval.endTime.timeZone.version", distilled.told(req.interval_end_time_time_zone_version)), ("interval.startTime.month", distilled.told(req.interval_start_time_month)), ("interval.endTime.seconds", distilled.told(req.interval_end_time_seconds)), ("interval.endTime.day", distilled.told(req.interval_end_time_day)), ("pageToken", distilled.told(req.page_token)), ("interval.startTime.year", distilled.told(req.interval_start_time_year)), ("interval.startTime.timeZone.id", distilled.told(req.interval_start_time_time_zone_id)), ("interval.endTime.year", distilled.told(req.interval_end_time_year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_vitals_errors_reports_match(f) }, { res, mode => distilled.json_body<GooglePlayDeveloperReportingV1beta1SearchErrorReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

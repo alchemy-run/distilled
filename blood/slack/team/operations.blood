@@ -42,6 +42,7 @@ pub fn access_logs(req: AccessLogsRequest) -> AccessLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.AccessLogs", method: "Team/AccessLogs", system: "slack-api", attributes: [("url.template", .Str("/team.accessLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("before", distilled.told(req.before)), ("count", distilled.told(req.count)), ("page", distilled.told(req.page)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AccessLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -107,6 +108,7 @@ pub fn billable_info(req: BillableInfoRequest) -> BillableInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.BillableInfo", method: "Team/BillableInfo", system: "slack-api", attributes: [("url.template", .Str("/team.billableInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("user", distilled.told(req.user)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<BillableInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -124,6 +126,7 @@ pub fn billing_info(req: BillingInfoRequest) -> BillingInfoResponse
     let target: str = "/team.billing.info"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Slack.BillingInfo", method: "Team/BillingInfo", system: "slack-api", attributes: [("url.template", .Str("/team.billing.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<BillingInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -150,6 +153,7 @@ pub fn disconnect_external_team(req: DisconnectExternalTeamRequest) -> Disconnec
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Slack.DisconnectExternalTeam", method: "Team/DisconnectExternalTeam", system: "slack-api", attributes: [("url.template", .Str("/team.externalTeams.disconnect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DisconnectExternalTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -169,6 +173,7 @@ pub fn get_profile(req: GetProfileRequest) -> GetProfileResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.GetProfile", method: "Team/GetProfile", system: "slack-api", attributes: [("url.template", .Str("/team.profile.get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("visibility", distilled.told(req.visibility))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<GetProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -207,6 +212,7 @@ pub fn integration_logs(req: IntegrationLogsRequest) -> IntegrationLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.IntegrationLogs", method: "Team/IntegrationLogs", system: "slack-api", attributes: [("url.template", .Str("/team.integrationLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("app_id", distilled.told(req.app_id)), ("change_type", distilled.told(req.change_type)), ("count", distilled.told(req.count)), ("page", distilled.told(req.page)), ("service_id", distilled.told(req.service_id)), ("team_id", distilled.told(req.team_id)), ("user", distilled.told(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<IntegrationLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -254,6 +260,7 @@ pub fn list_external_teams(req: ListExternalTeamsRequest) -> ListExternalTeamsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ListExternalTeams", method: "Team/ListExternalTeams", system: "slack-api", attributes: [("url.template", .Str("/team.externalTeams.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort_field", distilled.told(req.sort_field)), ("sort_direction", distilled.told(req.sort_direction)), ("slack_connect_pref_filter", distilled.told(req.slack_connect_pref_filter)), ("workspace_filter", distilled.told(req.workspace_filter)), ("connection_status_filter", distilled.told(req.connection_status_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListExternalTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -306,6 +313,7 @@ pub fn list_preferences(req: ListPreferencesRequest) -> ListPreferencesResponse
     let target: str = "/team.preferences.list"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Slack.ListPreferences", method: "Team/ListPreferences", system: "slack-api", attributes: [("url.template", .Str("/team.preferences.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -336,6 +344,7 @@ pub fn team_info(req: TeamInfoRequest) -> TeamInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.TeamInfo", method: "Team/TeamInfo", system: "slack-api", attributes: [("url.template", .Str("/team.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.told(req.domain)), ("team", distilled.told(req.team)), ("include_slackbot_availability", distilled.told(req.include_slackbot_availability))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<TeamInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

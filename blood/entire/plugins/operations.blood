@@ -35,6 +35,7 @@ pub fn connect_plugin_template(req: ConnectPluginTemplateRequest) -> ConnectPlug
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ConnectPluginTemplate", method: "Plugins/ConnectPluginTemplate", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugin-templates/{template}/instances")), ("entire.template", .Str(req.template.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("template", distilled.to_value(req.template))], ["connect_token"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConnectPluginTemplateOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -69,6 +70,7 @@ pub fn create_plugin_installation(req: CreatePluginInstallationRequest) -> Plugi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreatePluginInstallation", method: "Plugins/CreatePluginInstallation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/installations")), ("entire.plugin", .Str(req.plugin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -95,6 +97,7 @@ pub fn create_plugin_installation_access_token(req: CreatePluginInstallationAcce
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreatePluginInstallationAccessToken", method: "Plugins/CreatePluginInstallationAccessToken", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/installations/{id}/access-tokens")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginAccessTokenOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -147,6 +150,7 @@ pub fn create_plugin_registration(req: CreatePluginRegistrationRequest) -> Plugi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreatePluginRegistration", method: "Plugins/CreatePluginRegistration", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugin-registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -164,6 +168,7 @@ pub fn delete_plugin_installation(req: DeletePluginInstallationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeletePluginInstallation", method: "Plugins/DeletePluginInstallation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/installations/{id}")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn delete_plugin_registration(req: DeletePluginRegistrationRequest) -> ()
     distilled.push_label(mut target, "plugin_id", req.plugin_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeletePluginRegistration", method: "Plugins/DeletePluginRegistration", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugin-registrations/{plugin_id}")), ("entire.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -201,6 +207,7 @@ pub fn get_plugin(req: GetPluginRequest) -> Plugin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetPlugin", method: "Plugins/GetPlugin", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}")), ("entire.plugin", .Str(req.plugin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -226,6 +233,7 @@ pub fn get_plugin_installation(req: GetPluginInstallationRequest) -> GetPluginIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetPluginInstallation", method: "Plugins/GetPluginInstallation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/installations/{id}")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetPluginInstallationOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -243,6 +251,7 @@ pub fn get_plugin_registration(req: GetPluginRegistrationRequest) -> PluginRegis
     distilled.push_label(mut target, "plugin_id", req.plugin_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetPluginRegistration", method: "Plugins/GetPluginRegistration", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugin-registrations/{plugin_id}")), ("entire.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -262,6 +271,7 @@ pub fn get_project_plugin_installation(req: GetProjectPluginInstallationRequest)
     target.push("/id")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectPluginInstallation", method: "Plugins/GetProjectPluginInstallation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/plugin-installations/{plugin}/id")), ("entire.project_id", .Str(req.project_id.clone())), ("entire.plugin", .Str(req.plugin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("plugin", distilled.to_value(req.plugin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetProjectPluginInstallationOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -296,6 +306,7 @@ pub fn list_managed_plugin_installations(req: ListManagedPluginInstallationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListManagedPluginInstallations", method: "Plugins/ListManagedPluginInstallations", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugin-installations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("lifecycle_state", distilled.told(req.lifecycle_state)), ("plugin", distilled.told(req.plugin)), ("q", distilled.told(req.q)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListManagedPluginInstallationsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -361,6 +372,7 @@ pub fn list_plugin_installation_repositories(req: ListPluginInstallationReposito
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListPluginInstallationRepositories", method: "Plugins/ListPluginInstallationRepositories", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/installations/{id}/repositories")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginRepositoriesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -419,6 +431,7 @@ pub fn list_plugin_installations(req: ListPluginInstallationsRequest) -> PluginI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListPluginInstallations", method: "Plugins/ListPluginInstallations", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/installations")), ("entire.plugin", .Str(req.plugin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginInstallationsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -467,6 +480,7 @@ pub fn list_plugin_permissions(req: ListPluginPermissionsRequest) -> ListPluginP
     let target: str = "/api/v1/plugin-permissions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListPluginPermissions", method: "Plugins/ListPluginPermissions", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugin-permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListPluginPermissionsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -496,6 +510,7 @@ pub fn list_plugin_registrations(req: ListPluginRegistrationsRequest) -> ListPlu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListPluginRegistrations", method: "Plugins/ListPluginRegistrations", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugin-registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id)), ("q", distilled.told(req.q)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListPluginRegistrationsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -559,6 +574,7 @@ pub fn list_plugins(req: ListPluginsRequest) -> ListPluginsOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListPlugins", method: "Plugins/ListPlugins", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id)), ("q", distilled.told(req.q)), ("listing", distilled.told(req.listing)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListPluginsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -623,6 +639,7 @@ pub fn list_plugin_user_installation_repositories(req: ListPluginUserInstallatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListPluginUserInstallationRepositories", method: "Plugins/ListPluginUserInstallationRepositories", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/user/installations/{id}/repositories")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginUserRepositoriesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -682,6 +699,7 @@ pub fn list_plugin_user_installations(req: ListPluginUserInstallationsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListPluginUserInstallations", method: "Plugins/ListPluginUserInstallations", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/user/installations")), ("entire.plugin", .Str(req.plugin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginUserInstallationsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -739,6 +757,7 @@ pub fn list_project_plugin_installations(req: ListProjectPluginInstallationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectPluginInstallations", method: "Plugins/ListProjectPluginInstallations", system: "entire-api", attributes: [("url.template", .Str("/api/v1/projects/{projectId}/plugin-installations")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListProjectPluginInstallationsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -823,6 +842,7 @@ pub fn replace_plugin_registration(req: ReplacePluginRegistrationRequest) -> Plu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ReplacePluginRegistration", method: "Plugins/ReplacePluginRegistration", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugin-registrations/{plugin_id}")), ("entire.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -843,6 +863,7 @@ pub fn resume_plugin_installation(req: ResumePluginInstallationRequest) -> Plugi
     target.push("/suspended")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.ResumePluginInstallation", method: "Plugins/ResumePluginInstallation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/installations/{id}/suspended")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginInstallationView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -864,6 +885,7 @@ pub fn suspend_plugin_installation(req: SuspendPluginInstallationRequest) -> Plu
     target.push("/suspended")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Entire.SuspendPluginInstallation", method: "Plugins/SuspendPluginInstallation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/installations/{id}/suspended")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<PluginInstallationView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -898,6 +920,7 @@ pub fn update_plugin_installation(req: UpdatePluginInstallationRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdatePluginInstallation", method: "Plugins/UpdatePluginInstallation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/installations/{id}")), ("entire.plugin", .Str(req.plugin.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<UpdatePluginInstallationOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -917,6 +940,7 @@ pub fn validate_plugin_install_redirect(req: ValidatePluginInstallRedirectReques
     distilled.push_query(mut target, "state", req.state)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ValidatePluginInstallRedirect", method: "Plugins/ValidatePluginInstallRedirect", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugins/{plugin}/install/validate")), ("entire.plugin", .Str(req.plugin.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin", distilled.to_value(req.plugin)), ("redirect_uri", distilled.to_value(req.redirect_uri)), ("state", distilled.to_value(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ValidatePluginInstallRedirectOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -943,6 +967,7 @@ pub fn validate_plugin_template_connect(req: ValidatePluginTemplateConnectReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ValidatePluginTemplateConnect", method: "Plugins/ValidatePluginTemplateConnect", system: "entire-api", attributes: [("url.template", .Str("/api/v1/plugin-templates/{template}/connect/validate")), ("entire.template", .Str(req.template.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("template", distilled.to_value(req.template))], ["connect_token"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ValidatePluginTemplateConnectOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

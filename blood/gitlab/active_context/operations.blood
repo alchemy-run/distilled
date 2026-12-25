@@ -23,6 +23,7 @@ pub fn create_admin_active_context_dead_queue_replay(req: CreateAdminActiveConte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAdminActiveContextDeadQueueReplay", method: "GitLabActiveContext/CreateAdminActiveContextDeadQueueReplay", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/active_context/dead_queue/replay"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn delete_admin_active_context_dead_queue(req: DeleteAdminActiveContextDeadQ
     let target: str = "/api/v4/admin/active_context/dead_queue"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteAdminActiveContextDeadQueue", method: "GitLabActiveContext/DeleteAdminActiveContextDeadQueue", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/active_context/dead_queue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn get_admin_active_context_connections(req: GetAdminActiveContextConnection
     let target: str = "/api/v4/admin/active_context/connections"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminActiveContextConnections", method: "GitLabActiveContext/GetAdminActiveContextConnections", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/active_context/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesAiActiveContextConnection>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -76,6 +79,7 @@ pub fn put_admin_active_context_code_enabled_namespaces(req: PutAdminActiveConte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutAdminActiveContextCodeEnabledNamespaces", method: "GitLabActiveContext/PutAdminActiveContextCodeEnabledNamespaces", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/active_context/code/enabled_namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiActiveContextCodeEnabledNamespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn put_admin_active_context_collection(req: PutAdminActiveContextCollectionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutAdminActiveContextCollection", method: "GitLabActiveContext/PutAdminActiveContextCollection", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/active_context/collections/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiActiveContextCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -122,6 +127,7 @@ pub fn put_admin_active_context_connections_activate(req: PutAdminActiveContextC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutAdminActiveContextConnectionsActivate", method: "GitLabActiveContext/PutAdminActiveContextConnectionsActivate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/active_context/connections/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiActiveContextConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -143,6 +149,7 @@ pub fn put_admin_active_context_connections_deactivate(req: PutAdminActiveContex
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutAdminActiveContextConnectionsDeactivate", method: "GitLabActiveContext/PutAdminActiveContextConnectionsDeactivate", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/active_context/connections/deactivate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAiActiveContextConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

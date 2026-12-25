@@ -51,6 +51,7 @@ pub fn authorize_order(req: AuthorizeOrderRequest) -> AuthorizeOrderResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.AuthorizeOrder", method: "CheckoutOrdersV2/AuthorizeOrder", system: "paypal-api", attributes: [("url.template", .Str("/v2/checkout/orders/{id}/authorize")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id)), ("Prefer", distilled.told(req.prefer)), ("PayPal-Client-Metadata-Id", distilled.told(req.pay_pal_client_metadata_id)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => authorize_order_match(f) }, { res, mode => distilled.json_body<AuthorizeOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +109,7 @@ pub fn capture_order(req: CaptureOrderRequest) -> CaptureOrderResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.CaptureOrder", method: "CheckoutOrdersV2/CaptureOrder", system: "paypal-api", attributes: [("url.template", .Str("/v2/checkout/orders/{id}/capture")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id)), ("Prefer", distilled.told(req.prefer)), ("PayPal-Client-Metadata-Id", distilled.told(req.pay_pal_client_metadata_id)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => capture_order_match(f) }, { res, mode => distilled.json_body<CaptureOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +158,7 @@ pub fn confirm_order(req: ConfirmOrderRequest) -> ConfirmOrderResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.ConfirmOrder", method: "CheckoutOrdersV2/ConfirmOrder", system: "paypal-api", attributes: [("url.template", .Str("/v2/checkout/orders/{id}/confirm-payment-source")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("PayPal-Client-Metadata-Id", distilled.told(req.pay_pal_client_metadata_id)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion)), ("Prefer", distilled.told(req.prefer))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => confirm_order_match(f) }, { res, mode => distilled.json_body<ConfirmOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +217,7 @@ pub fn create_order(req: CreateOrderRequest) -> CreateOrderResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.CreateOrder", method: "CheckoutOrdersV2/CreateOrder", system: "paypal-api", attributes: [("url.template", .Str("/v2/checkout/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PayPal-Request-Id", distilled.told(req.pay_pal_request_id)), ("PayPal-Partner-Attribution-Id", distilled.told(req.pay_pal_partner_attribution_id)), ("PayPal-Client-Metadata-Id", distilled.told(req.pay_pal_client_metadata_id)), ("Prefer", distilled.told(req.prefer)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_order_match(f) }, { res, mode => distilled.json_body<CreateOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +262,7 @@ pub fn create_orders_track(req: CreateOrdersTrackRequest) -> CreateOrdersTrackRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.CreateOrdersTrack", method: "CheckoutOrdersV2/CreateOrdersTrack", system: "paypal-api", attributes: [("url.template", .Str("/v2/checkout/orders/{id}/track")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_orders_track_match(f) }, { res, mode => distilled.json_body<CreateOrdersTrackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +300,7 @@ pub fn get_order(req: GetOrderRequest) -> GetOrderResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "PayPal.GetOrder", method: "CheckoutOrdersV2/GetOrder", system: "paypal-api", attributes: [("url.template", .Str("/v2/checkout/orders/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("fields", distilled.told(req.fields)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_order_match(f) }, { res, mode => distilled.json_body<GetOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +376,7 @@ pub fn patch_order(req: PatchOrderRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.PatchOrder", method: "CheckoutOrdersV2/PatchOrder", system: "paypal-api", attributes: [("url.template", .Str("/v2/checkout/orders/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_order_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +423,7 @@ pub fn patch_orders_tracker(req: PatchOrdersTrackerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.PatchOrdersTracker", method: "CheckoutOrdersV2/PatchOrdersTracker", system: "paypal-api", attributes: [("url.template", .Str("/v2/checkout/orders/{id}/trackers/{tracker_id}")), ("paypal.id", .Str(req.id.clone())), ("paypal.tracker_id", .Str(req.tracker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("tracker_id", distilled.to_value(req.tracker_id)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_orders_tracker_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +464,7 @@ pub fn server_callback(req: ServerCallbackRequest) -> OrderUpdateCallbackRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.ServerCallback", method: "CheckoutOrdersV2/ServerCallback", system: "paypal-api", attributes: [("url.template", .Str("/v2/checkout/orders/order-update-callback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => server_callback_match(f) }, { res, mode => distilled.json_body<OrderUpdateCallbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

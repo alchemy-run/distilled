@@ -32,6 +32,7 @@ pub fn approve_stage_package_version(req: ApproveStagePackageVersionRequest) -> 
     headers.push(("npm-otp", "${req.npm_otp.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Npm.ApproveStagePackageVersion", method: "Stage/ApproveStagePackageVersion", system: "npm-api", attributes: [("url.template", .Str("/-/stage/{stage_id}/approve")), ("npm.stage_id", .Str(req.stage_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stage_id", distilled.to_value(req.stage_id)), ("npm-otp", distilled.told_secret(true))], ["npm-otp"], [], []) }
     match move distilled.execute(op, to, call, { f => approve_stage_package_version_match(f) }, { res, mode => distilled.json_body<ApproveStagePackageVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn delete_stage_package_version(req: DeleteStagePackageVersionRequest) -> ()
     headers.push(("npm-otp", "${req.npm_otp.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Npm.DeleteStagePackageVersion", method: "Stage/DeleteStagePackageVersion", system: "npm-api", attributes: [("url.template", .Str("/-/stage/{stage_id}")), ("npm.stage_id", .Str(req.stage_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stage_id", distilled.to_value(req.stage_id)), ("npm-otp", distilled.told_secret(true))], ["npm-otp"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stage_package_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn get_stage_items(req: GetStageItemsRequest) -> StagePackageList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetStageItems", method: "Stage/GetStageItems", system: "npm-api", attributes: [("url.template", .Str("/-/stage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("package", distilled.told(req.package)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<StagePackageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)
@@ -124,6 +127,7 @@ pub fn get_stage_package_tarball(req: GetStagePackageTarballRequest, f: ([u8]) -
     target.push("/tarball")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Npm.GetStagePackageTarball", method: "Stage/GetStagePackageTarball", system: "npm-api", attributes: [("url.template", .Str("/-/stage/{stage_id}/tarball")), ("npm.stage_id", .Str(req.stage_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stage_id", distilled.to_value(req.stage_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_stage_package_tarball_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -151,6 +155,7 @@ pub fn get_stage_package_version(req: GetStagePackageVersionRequest) -> StagePac
     distilled.push_label(mut target, "stage_id", req.stage_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetStagePackageVersion", method: "Stage/GetStagePackageVersion", system: "npm-api", attributes: [("url.template", .Str("/-/stage/{stage_id}")), ("npm.stage_id", .Str(req.stage_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stage_id", distilled.to_value(req.stage_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stage_package_version_match(f) }, { res, mode => distilled.json_body<StagePackageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +213,7 @@ pub fn stage_package(req: StagePackageRequest) -> StagePackageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Npm.StagePackage", method: "Stage/StagePackage", system: "npm-api", attributes: [("url.template", .Str("/-/stage/package/{package_name}")), ("npm.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stage_package_match(f) }, { res, mode => distilled.json_body<StagePackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

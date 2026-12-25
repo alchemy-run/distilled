@@ -39,6 +39,7 @@ pub fn docs_get_metadata(req: DocsGetMetadataRequest) -> PaperApiv2PaperDocGetMe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.DocsGetMetadata", method: "Paper/DocsGetMetadata", system: "dropbox-api", attributes: [("url.template", .Str("/2/paper/docs/get_metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => docs_get_metadata_match(f) }, { res, mode => distilled.json_body<PaperApiv2PaperDocGetMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

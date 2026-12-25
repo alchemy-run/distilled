@@ -39,6 +39,7 @@ pub fn create_projects_locations_documents(req: CreateProjectsLocationsDocuments
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.CreateProjectsLocationsDocuments", method: "contentwarehouse/CreateProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/documents")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_documents_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1CreateDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn create_projects_locations_document_schemas(req: CreateProjectsLocationsDo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.CreateProjectsLocationsDocumentSchemas", method: "contentwarehouse/CreateProjectsLocationsDocumentSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/documentSchemas")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_document_schemas_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1DocumentSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn create_projects_locations_documents_document_links(req: CreateProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.CreateProjectsLocationsDocumentsDocumentLinks", method: "contentwarehouse/CreateProjectsLocationsDocumentsDocumentLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/documentLinks")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_documents_document_links_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1DocumentLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn create_projects_locations_rule_sets(req: CreateProjectsLocationsRuleSetsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.CreateProjectsLocationsRuleSets", method: "contentwarehouse/CreateProjectsLocationsRuleSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/ruleSets")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_rule_sets_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1RuleSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +220,7 @@ pub fn create_projects_locations_synonym_sets(req: CreateProjectsLocationsSynony
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.CreateProjectsLocationsSynonymSets", method: "contentwarehouse/CreateProjectsLocationsSynonymSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/synonymSets")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_synonym_sets_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1SynonymSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +262,7 @@ pub fn delete_projects_locations_documents(req: DeleteProjectsLocationsDocuments
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.DeleteProjectsLocationsDocuments", method: "contentwarehouse/DeleteProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}:delete")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_documents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +298,7 @@ pub fn delete_projects_locations_document_schemas(req: DeleteProjectsLocationsDo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.DeleteProjectsLocationsDocumentSchemas", method: "contentwarehouse/DeleteProjectsLocationsDocumentSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_document_schemas_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +340,7 @@ pub fn delete_projects_locations_documents_document_links(req: DeleteProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.DeleteProjectsLocationsDocumentsDocumentLinks", method: "contentwarehouse/DeleteProjectsLocationsDocumentsDocumentLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}:delete")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_documents_document_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +382,7 @@ pub fn delete_projects_locations_documents_reference_id(req: DeleteProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.DeleteProjectsLocationsDocumentsReferenceId", method: "contentwarehouse/DeleteProjectsLocationsDocumentsReferenceId", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}:delete")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_documents_reference_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +417,7 @@ pub fn delete_projects_locations_rule_sets(req: DeleteProjectsLocationsRuleSetsR
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.DeleteProjectsLocationsRuleSets", method: "contentwarehouse/DeleteProjectsLocationsRuleSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_rule_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +453,7 @@ pub fn delete_projects_locations_synonym_sets(req: DeleteProjectsLocationsSynony
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.DeleteProjectsLocationsSynonymSets", method: "contentwarehouse/DeleteProjectsLocationsSynonymSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_synonym_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +497,7 @@ pub fn fetch_acl_projects(req: FetchAclProjectsRequest) -> GoogleCloudContentwar
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.FetchAclProjects", method: "contentwarehouse/FetchAclProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+resource}:fetchAcl")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_acl_projects_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1FetchAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +541,7 @@ pub fn fetch_acl_projects_locations_documents(req: FetchAclProjectsLocationsDocu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.FetchAclProjectsLocationsDocuments", method: "contentwarehouse/FetchAclProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+resource}:fetchAcl")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_acl_projects_locations_documents_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1FetchAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +583,7 @@ pub fn get_projects_locations_documents(req: GetProjectsLocationsDocumentsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.GetProjectsLocationsDocuments", method: "contentwarehouse/GetProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}:get")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_documents_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +616,7 @@ pub fn get_projects_locations_document_schemas(req: GetProjectsLocationsDocument
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.GetProjectsLocationsDocumentSchemas", method: "contentwarehouse/GetProjectsLocationsDocumentSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_document_schemas_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1DocumentSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +656,7 @@ pub fn get_projects_locations_documents_reference_id(req: GetProjectsLocationsDo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.GetProjectsLocationsDocumentsReferenceId", method: "contentwarehouse/GetProjectsLocationsDocumentsReferenceId", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}:get")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_documents_reference_id_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +690,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.GetProjectsLocationsOperations", method: "contentwarehouse/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -704,6 +721,7 @@ pub fn get_projects_locations_rule_sets(req: GetProjectsLocationsRuleSetsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.GetProjectsLocationsRuleSets", method: "contentwarehouse/GetProjectsLocationsRuleSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_rule_sets_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1RuleSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +753,7 @@ pub fn get_projects_locations_synonym_sets(req: GetProjectsLocationsSynonymSetsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.GetProjectsLocationsSynonymSets", method: "contentwarehouse/GetProjectsLocationsSynonymSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_synonym_sets_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1SynonymSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +785,7 @@ pub fn get_status_projects_locations(req: GetStatusProjectsLocationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.GetStatusProjectsLocations", method: "contentwarehouse/GetStatusProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+location}:getStatus")), ("gcp.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_status_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1ProjectStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +829,7 @@ pub fn initialize_projects_locations(req: InitializeProjectsLocationsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.InitializeProjectsLocations", method: "contentwarehouse/InitializeProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+location}:initialize")), ("gcp.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => initialize_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -852,6 +873,7 @@ pub fn linked_sources_projects_locations_documents(req: LinkedSourcesProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.LinkedSourcesProjectsLocationsDocuments", method: "contentwarehouse/LinkedSourcesProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/linkedSources")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => linked_sources_projects_locations_documents_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1ListLinkedSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -893,6 +915,7 @@ pub fn linked_targets_projects_locations_documents(req: LinkedTargetsProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.LinkedTargetsProjectsLocationsDocuments", method: "contentwarehouse/LinkedTargetsProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/linkedTargets")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => linked_targets_projects_locations_documents_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1ListLinkedTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -932,6 +955,7 @@ pub fn list_projects_locations_document_schemas(req: ListProjectsLocationsDocume
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.ListProjectsLocationsDocumentSchemas", method: "contentwarehouse/ListProjectsLocationsDocumentSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/documentSchemas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_document_schemas_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1ListDocumentSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -985,6 +1009,7 @@ pub fn list_projects_locations_rule_sets(req: ListProjectsLocationsRuleSetsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.ListProjectsLocationsRuleSets", method: "contentwarehouse/ListProjectsLocationsRuleSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/ruleSets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_rule_sets_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1ListRuleSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1063,7 @@ pub fn list_projects_locations_synonym_sets(req: ListProjectsLocationsSynonymSet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contentwarehouse.ListProjectsLocationsSynonymSets", method: "contentwarehouse/ListProjectsLocationsSynonymSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/synonymSets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_synonym_sets_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1ListSynonymSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1120,7 @@ pub fn lock_projects_locations_documents(req: LockProjectsLocationsDocumentsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.LockProjectsLocationsDocuments", method: "contentwarehouse/LockProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}:lock")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lock_projects_locations_documents_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1165,7 @@ pub fn patch_projects_locations_documents(req: PatchProjectsLocationsDocumentsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.PatchProjectsLocationsDocuments", method: "contentwarehouse/PatchProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_documents_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1UpdateDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1181,6 +1209,7 @@ pub fn patch_projects_locations_document_schemas(req: PatchProjectsLocationsDocu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.PatchProjectsLocationsDocumentSchemas", method: "contentwarehouse/PatchProjectsLocationsDocumentSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_document_schemas_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1DocumentSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1254,7 @@ pub fn patch_projects_locations_documents_reference_id(req: PatchProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.PatchProjectsLocationsDocumentsReferenceId", method: "contentwarehouse/PatchProjectsLocationsDocumentsReferenceId", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_documents_reference_id_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1UpdateDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1296,7 @@ pub fn patch_projects_locations_rule_sets(req: PatchProjectsLocationsRuleSetsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.PatchProjectsLocationsRuleSets", method: "contentwarehouse/PatchProjectsLocationsRuleSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_rule_sets_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1RuleSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1339,7 @@ pub fn patch_projects_locations_synonym_sets(req: PatchProjectsLocationsSynonymS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.PatchProjectsLocationsSynonymSets", method: "contentwarehouse/PatchProjectsLocationsSynonymSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_synonym_sets_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1SynonymSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1353,6 +1385,7 @@ pub fn run_pipeline_projects_locations(req: RunPipelineProjectsLocationsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.RunPipelineProjectsLocations", method: "contentwarehouse/RunPipelineProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+name}:runPipeline")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_pipeline_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1404,6 +1437,7 @@ pub fn search_projects_locations_documents(req: SearchProjectsLocationsDocuments
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.SearchProjectsLocationsDocuments", method: "contentwarehouse/SearchProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+parent}/documents:search")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_locations_documents_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1SearchDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1447,6 +1481,7 @@ pub fn set_acl_projects(req: SetAclProjectsRequest) -> GoogleCloudContentwarehou
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.SetAclProjects", method: "contentwarehouse/SetAclProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+resource}:setAcl")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_acl_projects_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1SetAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1490,6 +1525,7 @@ pub fn set_acl_projects_locations_documents(req: SetAclProjectsLocationsDocument
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contentwarehouse.SetAclProjectsLocationsDocuments", method: "contentwarehouse/SetAclProjectsLocationsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("contentwarehouse")), ("url.template", .Str("v1/{+resource}:setAcl")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_acl_projects_locations_documents_match(f) }, { res, mode => distilled.json_body<GoogleCloudContentwarehouseV1SetAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

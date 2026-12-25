@@ -18,6 +18,7 @@ pub fn get_message(req: GetMessageRequest) -> GetMessageToSignResponse
     headers.push(("x-coinflow-auth-blockchain", req.auth_blockchain.to_str()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetMessage", method: "Authentication/GetMessage", system: "coinflow-api", attributes: [("url.template", .Str("/auth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-wallet", distilled.to_value(req.auth_wallet)), ("x-coinflow-auth-blockchain", distilled.to_value(req.auth_blockchain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<GetMessageToSignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn get_session_key(req: GetSessionKeyRequest) -> GetSessionKeyResponse
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetSessionKey", method: "Authentication/GetSessionKey", system: "coinflow-api", attributes: [("url.template", .Str("/auth/session-key"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-user-id", distilled.to_value(req.auth_user_id))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<GetSessionKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -50,6 +52,7 @@ pub fn verify_token(req: VerifyTokenRequest) -> ()
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.VerifyToken", method: "Authentication/VerifyToken", system: "coinflow-api", attributes: [("url.template", .Str("/auth/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

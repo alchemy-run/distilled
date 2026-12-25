@@ -30,6 +30,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> NamespacesCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Rivet.CreateNamespace", method: "Namespaces/CreateNamespace", system: "rivet-api", attributes: [("url.template", .Str("/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_namespace_match(f) }, { res, mode => distilled.json_body<NamespacesCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn list_namespaces(req: ListNamespacesRequest) -> NamespaceListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Rivet.ListNamespaces", method: "Namespaces/ListNamespaces", system: "rivet-api", attributes: [("url.template", .Str("/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_namespaces_match(f) }, { res, mode => distilled.json_body<NamespaceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

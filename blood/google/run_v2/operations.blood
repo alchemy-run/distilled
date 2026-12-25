@@ -35,6 +35,7 @@ pub fn cancel_projects_locations_jobs_executions(req: CancelProjectsLocationsJob
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.CancelProjectsLocationsJobsExecutions", method: "run/CancelProjectsLocationsJobsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_jobs_executions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +121,7 @@ pub fn create_projects_locations_instances(req: CreateProjectsLocationsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.CreateProjectsLocationsInstances", method: "run/CreateProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("instanceId", distilled.told(req.instance_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +193,7 @@ pub fn create_projects_locations_jobs(req: CreateProjectsLocationsJobsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.CreateProjectsLocationsJobs", method: "run/CreateProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/jobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("jobId", distilled.told(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +278,7 @@ pub fn create_projects_locations_services(req: CreateProjectsLocationsServicesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.CreateProjectsLocationsServices", method: "run/CreateProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/services")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("serviceId", distilled.told(req.service_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +353,7 @@ pub fn create_projects_locations_worker_pools(req: CreateProjectsLocationsWorker
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.CreateProjectsLocationsWorkerPools", method: "run/CreateProjectsLocationsWorkerPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/workerPools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("workerPoolId", distilled.told(req.worker_pool_id)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_worker_pools_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +392,7 @@ pub fn delete_projects_locations_instances(req: DeleteProjectsLocationsInstances
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Run.DeleteProjectsLocationsInstances", method: "run/DeleteProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +431,7 @@ pub fn delete_projects_locations_jobs(req: DeleteProjectsLocationsJobsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Run.DeleteProjectsLocationsJobs", method: "run/DeleteProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +470,7 @@ pub fn delete_projects_locations_jobs_executions(req: DeleteProjectsLocationsJob
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Run.DeleteProjectsLocationsJobsExecutions", method: "run/DeleteProjectsLocationsJobsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_jobs_executions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +505,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Run.DeleteProjectsLocationsOperations", method: "run/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +545,7 @@ pub fn delete_projects_locations_services(req: DeleteProjectsLocationsServicesRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Run.DeleteProjectsLocationsServices", method: "run/DeleteProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +584,7 @@ pub fn delete_projects_locations_services_revisions(req: DeleteProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Run.DeleteProjectsLocationsServicesRevisions", method: "run/DeleteProjectsLocationsServicesRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_services_revisions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +623,7 @@ pub fn delete_projects_locations_worker_pools(req: DeleteProjectsLocationsWorker
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Run.DeleteProjectsLocationsWorkerPools", method: "run/DeleteProjectsLocationsWorkerPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_worker_pools_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -650,6 +662,7 @@ pub fn delete_projects_locations_worker_pools_revisions(req: DeleteProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Run.DeleteProjectsLocationsWorkerPoolsRevisions", method: "run/DeleteProjectsLocationsWorkerPoolsRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_worker_pools_revisions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +694,7 @@ pub fn export_image_metadata_projects_locations(req: ExportImageMetadataProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ExportImageMetadataProjectsLocations", method: "run/ExportImageMetadataProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}:exportImageMetadata")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_image_metadata_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Metadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +732,7 @@ pub fn export_image_projects_locations(req: ExportImageProjectsLocationsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.ExportImageProjectsLocations", method: "run/ExportImageProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}:exportImage")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_image_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ExportImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -749,6 +764,7 @@ pub fn export_metadata_projects_locations(req: ExportMetadataProjectsLocationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ExportMetadataProjectsLocations", method: "run/ExportMetadataProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}:exportMetadata")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_metadata_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Metadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +794,7 @@ pub fn export_project_metadata_projects_locations(req: ExportProjectMetadataProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ExportProjectMetadataProjectsLocations", method: "run/ExportProjectMetadataProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}:exportProjectMetadata")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_project_metadata_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Metadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +826,7 @@ pub fn export_status_projects_locations_jobs_executions(req: ExportStatusProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ExportStatusProjectsLocationsJobsExecutions", method: "run/ExportStatusProjectsLocationsJobsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}/{+operationId}:exportStatus")), ("gcp.name", .Str(req.name.clone())), ("gcp.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_status_projects_locations_jobs_executions_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ExportStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +858,7 @@ pub fn export_status_projects_locations_services_revisions(req: ExportStatusProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ExportStatusProjectsLocationsServicesRevisions", method: "run/ExportStatusProjectsLocationsServicesRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}/{+operationId}:exportStatus")), ("gcp.name", .Str(req.name.clone())), ("gcp.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_status_projects_locations_services_revisions_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ExportStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +892,7 @@ pub fn get_iam_policy_projects_locations_instances(req: GetIamPolicyProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetIamPolicyProjectsLocationsInstances", method: "run/GetIamPolicyProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +926,7 @@ pub fn get_iam_policy_projects_locations_jobs(req: GetIamPolicyProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetIamPolicyProjectsLocationsJobs", method: "run/GetIamPolicyProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +960,7 @@ pub fn get_iam_policy_projects_locations_services(req: GetIamPolicyProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetIamPolicyProjectsLocationsServices", method: "run/GetIamPolicyProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +994,7 @@ pub fn get_iam_policy_projects_locations_worker_pools(req: GetIamPolicyProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetIamPolicyProjectsLocationsWorkerPools", method: "run/GetIamPolicyProjectsLocationsWorkerPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_worker_pools_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1023,7 @@ pub fn get_projects_locations_instances(req: GetProjectsLocationsInstancesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetProjectsLocationsInstances", method: "run/GetProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1052,7 @@ pub fn get_projects_locations_jobs(req: GetProjectsLocationsJobsRequest) -> Goog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetProjectsLocationsJobs", method: "run/GetProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1056,6 +1081,7 @@ pub fn get_projects_locations_jobs_executions(req: GetProjectsLocationsJobsExecu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetProjectsLocationsJobsExecutions", method: "run/GetProjectsLocationsJobsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_jobs_executions_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Execution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1110,7 @@ pub fn get_projects_locations_jobs_executions_tasks(req: GetProjectsLocationsJob
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetProjectsLocationsJobsExecutionsTasks", method: "run/GetProjectsLocationsJobsExecutionsTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_jobs_executions_tasks_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1140,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetProjectsLocationsOperations", method: "run/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1141,6 +1169,7 @@ pub fn get_projects_locations_services(req: GetProjectsLocationsServicesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetProjectsLocationsServices", method: "run/GetProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Service>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1198,7 @@ pub fn get_projects_locations_services_revisions(req: GetProjectsLocationsServic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetProjectsLocationsServicesRevisions", method: "run/GetProjectsLocationsServicesRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_services_revisions_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Revision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1227,7 @@ pub fn get_projects_locations_worker_pools(req: GetProjectsLocationsWorkerPoolsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetProjectsLocationsWorkerPools", method: "run/GetProjectsLocationsWorkerPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_worker_pools_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2WorkerPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1256,7 @@ pub fn get_projects_locations_worker_pools_revisions(req: GetProjectsLocationsWo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.GetProjectsLocationsWorkerPoolsRevisions", method: "run/GetProjectsLocationsWorkerPoolsRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_worker_pools_revisions_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2Revision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1295,7 @@ pub fn list_projects_locations_instances(req: ListProjectsLocationsInstancesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ListProjectsLocationsInstances", method: "run/ListProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("showDeleted", distilled.told(req.show_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1350,7 @@ pub fn list_projects_locations_jobs(req: ListProjectsLocationsJobsRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ListProjectsLocationsJobs", method: "run/ListProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/jobs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("showDeleted", distilled.told(req.show_deleted)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1371,6 +1405,7 @@ pub fn list_projects_locations_jobs_executions(req: ListProjectsLocationsJobsExe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ListProjectsLocationsJobsExecutions", method: "run/ListProjectsLocationsJobsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/executions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("showDeleted", distilled.told(req.show_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_jobs_executions_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ListExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1425,6 +1460,7 @@ pub fn list_projects_locations_jobs_executions_tasks(req: ListProjectsLocationsJ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ListProjectsLocationsJobsExecutionsTasks", method: "run/ListProjectsLocationsJobsExecutionsTasks", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/tasks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showDeleted", distilled.told(req.show_deleted)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_jobs_executions_tasks_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1519,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ListProjectsLocationsOperations", method: "run/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1537,6 +1574,7 @@ pub fn list_projects_locations_services(req: ListProjectsLocationsServicesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ListProjectsLocationsServices", method: "run/ListProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/services")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("showDeleted", distilled.told(req.show_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1592,6 +1630,7 @@ pub fn list_projects_locations_services_revisions(req: ListProjectsLocationsServ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ListProjectsLocationsServicesRevisions", method: "run/ListProjectsLocationsServicesRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/revisions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("showDeleted", distilled.told(req.show_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_services_revisions_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ListRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1647,6 +1686,7 @@ pub fn list_projects_locations_worker_pools(req: ListProjectsLocationsWorkerPool
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ListProjectsLocationsWorkerPools", method: "run/ListProjectsLocationsWorkerPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/workerPools")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("showDeleted", distilled.told(req.show_deleted)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_worker_pools_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ListWorkerPoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1703,6 +1743,7 @@ pub fn list_projects_locations_worker_pools_revisions(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Run.ListProjectsLocationsWorkerPoolsRevisions", method: "run/ListProjectsLocationsWorkerPoolsRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/revisions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("showDeleted", distilled.told(req.show_deleted)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_worker_pools_revisions_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2ListRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1803,6 +1844,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Run.PatchProjectsLocationsInstances", method: "run/PatchProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only)), ("allowMissing", distilled.told(req.allow_missing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1872,6 +1914,7 @@ pub fn patch_projects_locations_jobs(req: PatchProjectsLocationsJobsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Run.PatchProjectsLocationsJobs", method: "run/PatchProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("validateOnly", distilled.told(req.validate_only)), ("allowMissing", distilled.told(req.allow_missing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1960,6 +2003,7 @@ pub fn patch_projects_locations_services(req: PatchProjectsLocationsServicesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Run.PatchProjectsLocationsServices", method: "run/PatchProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("validateOnly", distilled.told(req.validate_only)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name)), ("forceNewRevision", distilled.told(req.force_new_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2038,6 +2082,7 @@ pub fn patch_projects_locations_worker_pools(req: PatchProjectsLocationsWorkerPo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Run.PatchProjectsLocationsWorkerPools", method: "run/PatchProjectsLocationsWorkerPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("allowMissing", distilled.told(req.allow_missing)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("forceNewRevision", distilled.told(req.force_new_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_worker_pools_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2079,6 +2124,7 @@ pub fn run_projects_locations_jobs(req: RunProjectsLocationsJobsRequest) -> Goog
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.RunProjectsLocationsJobs", method: "run/RunProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}:run")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2119,6 +2165,7 @@ pub fn set_iam_policy_projects_locations_instances(req: SetIamPolicyProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.SetIamPolicyProjectsLocationsInstances", method: "run/SetIamPolicyProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2159,6 +2206,7 @@ pub fn set_iam_policy_projects_locations_jobs(req: SetIamPolicyProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.SetIamPolicyProjectsLocationsJobs", method: "run/SetIamPolicyProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2199,6 +2247,7 @@ pub fn set_iam_policy_projects_locations_services(req: SetIamPolicyProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.SetIamPolicyProjectsLocationsServices", method: "run/SetIamPolicyProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2239,6 +2288,7 @@ pub fn set_iam_policy_projects_locations_worker_pools(req: SetIamPolicyProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.SetIamPolicyProjectsLocationsWorkerPools", method: "run/SetIamPolicyProjectsLocationsWorkerPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_worker_pools_match(f) }, { res, mode => distilled.json_body<GoogleIamV1Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2279,6 +2329,7 @@ pub fn start_projects_locations_instances(req: StartProjectsLocationsInstancesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.StartProjectsLocationsInstances", method: "run/StartProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}:start")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2319,6 +2370,7 @@ pub fn stop_projects_locations_instances(req: StopProjectsLocationsInstancesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.StopProjectsLocationsInstances", method: "run/StopProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}:stop")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2367,6 +2419,7 @@ pub fn submit_projects_locations_builds(req: SubmitProjectsLocationsBuildsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.SubmitProjectsLocationsBuilds", method: "run/SubmitProjectsLocationsBuilds", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}/builds:submit")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_projects_locations_builds_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2SubmitBuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2407,6 +2460,7 @@ pub fn test_iam_permissions_projects_locations_instances(req: TestIamPermissions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.TestIamPermissionsProjectsLocationsInstances", method: "run/TestIamPermissionsProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<GoogleIamV1TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2447,6 +2501,7 @@ pub fn test_iam_permissions_projects_locations_jobs(req: TestIamPermissionsProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.TestIamPermissionsProjectsLocationsJobs", method: "run/TestIamPermissionsProjectsLocationsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_jobs_match(f) }, { res, mode => distilled.json_body<GoogleIamV1TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2487,6 +2542,7 @@ pub fn test_iam_permissions_projects_locations_services(req: TestIamPermissionsP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.TestIamPermissionsProjectsLocationsServices", method: "run/TestIamPermissionsProjectsLocationsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_services_match(f) }, { res, mode => distilled.json_body<GoogleIamV1TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2527,6 +2583,7 @@ pub fn test_iam_permissions_projects_locations_worker_pools(req: TestIamPermissi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.TestIamPermissionsProjectsLocationsWorkerPools", method: "run/TestIamPermissionsProjectsLocationsWorkerPools", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_worker_pools_match(f) }, { res, mode => distilled.json_body<GoogleIamV1TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2576,6 +2633,7 @@ pub fn upload_projects_locations_source_uploads(req: UploadProjectsLocationsSour
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://run.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Run.UploadProjectsLocationsSourceUploads", method: "run/UploadProjectsLocationsSourceUploads", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+parent}:uploadSource")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_projects_locations_source_uploads_match(f) }, { res, mode => distilled.json_body<GoogleCloudRunV2UploadSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2621,6 +2679,7 @@ pub fn wait_projects_locations_operations(req: WaitProjectsLocationsOperationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Run.WaitProjectsLocationsOperations", method: "run/WaitProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("run")), ("url.template", .Str("v2/{+name}:wait")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

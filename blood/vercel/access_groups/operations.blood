@@ -36,6 +36,7 @@ pub fn create_access_group(req: CreateAccessGroupRequest) -> CreateAccessGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateAccessGroup", method: "AccessGroups/CreateAccessGroup", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_group_match(f) }, { res, mode => distilled.json_body<CreateAccessGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_access_group_project(req: CreateAccessGroupProjectRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateAccessGroupProject", method: "AccessGroups/CreateAccessGroupProject", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups/{accessGroupIdOrName}/projects")), ("vercel.access_group_id_or_name", .Str(req.access_group_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessGroupIdOrName", distilled.to_value(req.access_group_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_group_project_match(f) }, { res, mode => distilled.json_body<CreateAccessGroupProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn delete_access_group(req: DeleteAccessGroupRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteAccessGroup", method: "AccessGroups/DeleteAccessGroup", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups/{idOrName}")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +148,7 @@ pub fn delete_access_group_project(req: DeleteAccessGroupProjectRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteAccessGroupProject", method: "AccessGroups/DeleteAccessGroupProject", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups/{accessGroupIdOrName}/projects/{projectId}")), ("vercel.access_group_id_or_name", .Str(req.access_group_id_or_name.clone())), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessGroupIdOrName", distilled.to_value(req.access_group_id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_group_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +192,7 @@ pub fn list_access_group_members(req: ListAccessGroupMembersRequest) -> ListAcce
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAccessGroupMembers", method: "AccessGroups/ListAccessGroupMembers", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups/{idOrName}/members")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("limit", distilled.told(req.limit)), ("next", distilled.told(req.next)), ("search", distilled.told(req.search)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_group_members_match(f) }, { res, mode => distilled.json_body<ListAccessGroupMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +233,7 @@ pub fn list_access_group_projects(req: ListAccessGroupProjectsRequest) -> ListAc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAccessGroupProjects", method: "AccessGroups/ListAccessGroupProjects", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups/{idOrName}/projects")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("limit", distilled.told(req.limit)), ("next", distilled.told(req.next)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_group_projects_match(f) }, { res, mode => distilled.json_body<ListAccessGroupProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +284,7 @@ pub fn list_access_groups(req: ListAccessGroupsRequest) -> ListAccessGroupsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListAccessGroups", method: "AccessGroups/ListAccessGroups", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id)), ("search", distilled.told(req.search)), ("membersLimit", distilled.told(req.members_limit)), ("projectsLimit", distilled.told(req.projects_limit)), ("limit", distilled.told(req.limit)), ("next", distilled.told(req.next)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_groups_match(f) }, { res, mode => distilled.json_body<ListAccessGroupsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +318,7 @@ pub fn read_access_group(req: ReadAccessGroupRequest) -> ReadAccessGroupResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ReadAccessGroup", method: "AccessGroups/ReadAccessGroup", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups/{idOrName}")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_access_group_match(f) }, { res, mode => distilled.json_body<ReadAccessGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +354,7 @@ pub fn read_access_group_project(req: ReadAccessGroupProjectRequest) -> ReadAcce
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ReadAccessGroupProject", method: "AccessGroups/ReadAccessGroupProject", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups/{accessGroupIdOrName}/projects/{projectId}")), ("vercel.access_group_id_or_name", .Str(req.access_group_id_or_name.clone())), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessGroupIdOrName", distilled.to_value(req.access_group_id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_access_group_project_match(f) }, { res, mode => distilled.json_body<ReadAccessGroupProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +397,7 @@ pub fn update_access_group(req: UpdateAccessGroupRequest) -> UpdateAccessGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateAccessGroup", method: "AccessGroups/UpdateAccessGroup", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups/{idOrName}")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_group_match(f) }, { res, mode => distilled.json_body<UpdateAccessGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +439,7 @@ pub fn update_access_group_project(req: UpdateAccessGroupProjectRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateAccessGroupProject", method: "AccessGroups/UpdateAccessGroupProject", system: "vercel-api", attributes: [("url.template", .Str("/v1/access-groups/{accessGroupIdOrName}/projects/{projectId}")), ("vercel.access_group_id_or_name", .Str(req.access_group_id_or_name.clone())), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessGroupIdOrName", distilled.to_value(req.access_group_id_or_name)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_group_project_match(f) }, { res, mode => distilled.json_body<UpdateAccessGroupProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

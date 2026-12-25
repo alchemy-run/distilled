@@ -39,6 +39,7 @@ pub fn create_api_key(req: CreateApiKeyRequest) -> ApiKey
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateApiKey", method: "ApiKeys/CreateApiKey", system: "whop-api", attributes: [("url.template", .Str("/api_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["obfuscated_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => create_api_key_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn delete_api_key(req: DeleteApiKeyRequest) -> DeleteApiKeyResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteApiKey", method: "ApiKeys/DeleteApiKey", system: "whop-api", attributes: [("url.template", .Str("/api_keys/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_api_key_match(f) }, { res, mode => distilled.json_body<DeleteApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn get_api_key(req: GetApiKeyRequest) -> ApiKey
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetApiKey", method: "ApiKeys/GetApiKey", system: "whop-api", attributes: [("url.template", .Str("/api_keys/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["obfuscated_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => get_api_key_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn list_api_key_permissions(req: ListApiKeyPermissionsRequest) -> ListApiKey
     let target: str = "/api_keys/permissions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListApiKeyPermissions", method: "ApiKeys/ListApiKeyPermissions", system: "whop-api", attributes: [("url.template", .Str("/api_keys/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<ListApiKeyPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -162,6 +166,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> ListApiKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListApiKeys", method: "ApiKeys/ListApiKeys", system: "whop-api", attributes: [("url.template", .Str("/api_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource_id", distilled.to_value(req.resource_id)), ("resource_type", distilled.to_value(req.resource_type)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], ["obfuscated_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => list_api_keys_match(f) }, { res, mode => distilled.json_body<ListApiKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +232,7 @@ pub fn rotate_api_key(req: RotateApiKeyRequest) -> ApiKey
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.RotateApiKey", method: "ApiKeys/RotateApiKey", system: "whop-api", attributes: [("url.template", .Str("/api_keys/{id}/rotate")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["obfuscated_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => rotate_api_key_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +271,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> ApiKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateApiKey", method: "ApiKeys/UpdateApiKey", system: "whop-api", attributes: [("url.template", .Str("/api_keys/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["obfuscated_secret_key", "secret_key"], []) }
     match move distilled.execute(op, to, call, { f => update_api_key_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

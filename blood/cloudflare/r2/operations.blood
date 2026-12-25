@@ -25,6 +25,7 @@ pub fn abort_super_slurper_job(req: AbortSuperSlurperJobRequest) -> Option<str>
     target.push("/abort")
     let call = distilled.Call { method: http.Method.Put, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.AbortSuperSlurperJob", method: "R2/AbortSuperSlurperJob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs/{job_id}/abort")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => abort_super_slurper_job_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -45,6 +46,7 @@ pub fn abort_super_slurper_job_all(req: AbortSuperSlurperJobAllRequest) -> Optio
     target.push("/slurper/jobs/abortAll")
     let call = distilled.Call { method: http.Method.Put, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.AbortSuperSlurperJobAll", method: "R2/AbortSuperSlurperJobAll", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs/abortAll")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn bulk_delete_objects(req: BulkDeleteObjectsRequest) -> Option<std.json.Val
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteObjects", method: "R2/BulkDeleteObjects", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/objects")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("prefix", distilled.told(req.prefix)), ("cf-r2-data-catalog-check", distilled.told(req.cf_r2_data_catalog_check)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_delete_objects_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> CreateBucketResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBucket", method: "R2/CreateBucket", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_match(f) }, { res, mode => distilled.json_body<CreateBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn create_bucket_by_name(req: CreateBucketByNameRequest) -> CreateBucketByNa
     }
     let call = distilled.Call { method: http.Method.Put, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBucketByName", method: "R2/CreateBucketByName", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.cf_r2_jurisdiction)), ("cf-r2-storage-class", distilled.told(req.cf_r2_storage_class))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateBucketByNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -213,6 +218,7 @@ pub fn create_bucket_domain_custom(req: CreateBucketDomainCustomRequest) -> Crea
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBucketDomainCustom", method: "R2/CreateBucketDomainCustom", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_domain_custom_match(f) }, { res, mode => distilled.json_body<CreateBucketDomainCustomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +261,7 @@ pub fn create_bucket_domain_custom_legacy(req: CreateBucketDomainCustomLegacyReq
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBucketDomainCustomLegacy", method: "R2/CreateBucketDomainCustomLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.cf_r2_jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateBucketDomainCustomLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -297,6 +304,7 @@ pub fn create_bucket_event_notification(req: CreateBucketEventNotificationReques
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBucketEventNotification", method: "R2/CreateBucketEventNotification", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("queue_id", distilled.to_value(req.queue_id)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_event_notification_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +362,7 @@ pub fn create_bucket_job(req: CreateBucketJobRequest) -> Option<R2BucketJob>
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBucketJob", method: "R2/CreateBucketJob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/jobs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-data-catalog-check", distilled.told(req.cf_r2_data_catalog_check)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<R2BucketJob>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -384,6 +393,7 @@ pub fn create_super_slurper_job(req: CreateSuperSlurperJobRequest) -> CreateSupe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSuperSlurperJob", method: "R2/CreateSuperSlurperJob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["accessKeyId", "privateKey", "secretAccessKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_super_slurper_job_match(f) }, { res, mode => distilled.json_body<CreateSuperSlurperJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +433,7 @@ pub fn create_temporary_credentials(req: CreateTemporaryCredentialsRequest) -> C
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTemporaryCredentials", method: "R2/CreateTemporaryCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/temp-access-credentials")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf-r2-jurisdiction", distilled.told(req.cf_r2_jurisdiction))], [], ["accessKeyId", "secretAccessKey", "sessionToken"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateTemporaryCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -453,6 +464,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> Option<std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBucket", method: "R2/DeleteBucket", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +499,7 @@ pub fn delete_bucket_cors(req: DeleteBucketCorsRequest) -> Option<std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBucketCors", method: "R2/DeleteBucketCors", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/cors")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_cors_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +535,7 @@ pub fn delete_bucket_domain_custom(req: DeleteBucketDomainCustomRequest) -> Dele
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBucketDomainCustom", method: "R2/DeleteBucketDomainCustom", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("domain", distilled.to_value(req.domain)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_domain_custom_match(f) }, { res, mode => distilled.json_body<DeleteBucketDomainCustomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +571,7 @@ pub fn delete_bucket_domain_custom_legacy(req: DeleteBucketDomainCustomLegacyReq
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBucketDomainCustomLegacy", method: "R2/DeleteBucketDomainCustomLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains/{domain}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("domain", distilled.to_value(req.domain)), ("cf-r2-jurisdiction", distilled.told(req.cf_r2_jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteBucketDomainCustomLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -596,6 +611,7 @@ pub fn delete_bucket_event_notification(req: DeleteBucketEventNotificationReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBucketEventNotification", method: "R2/DeleteBucketEventNotification", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("queue_id", distilled.to_value(req.queue_id)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_event_notification_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +640,7 @@ pub fn delete_bucket_lock(req: DeleteBucketLockRequest) -> Option<std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBucketLock", method: "R2/DeleteBucketLock", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/lock")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.cf_r2_jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -656,6 +673,7 @@ pub fn delete_object(req: DeleteObjectRequest) -> DeleteObjectResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteObject", method: "R2/DeleteObject", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.object_name", .Str(req.object_name.clone())), ("cloudflare.r2.object_key", .Str(req.object_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("object_name", distilled.to_value(req.object_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_object_match(f) }, { res, mode => distilled.json_body<DeleteObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +696,7 @@ pub fn delete_super_slurper_job(req: DeleteSuperSlurperJobRequest) -> Option<str
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSuperSlurperJob", method: "R2/DeleteSuperSlurperJob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -708,6 +727,7 @@ pub fn disable_bucket_sippy(req: DisableBucketSippyRequest) -> DisableBucketSipp
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DisableBucketSippy", method: "R2/DisableBucketSippy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/sippy")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_bucket_sippy_match(f) }, { res, mode => distilled.json_body<DisableBucketSippyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +762,7 @@ pub fn edit_bucket(req: EditBucketRequest) -> EditBucketResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.EditBucket", method: "R2/EditBucket", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-storage-class", distilled.to_value(req.storage_class)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_bucket_match(f) }, { res, mode => distilled.json_body<EditBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +804,7 @@ pub fn edit_bucket_domain_custom(req: EditBucketDomainCustomRequest) -> EditBuck
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditBucketDomainCustom", method: "R2/EditBucketDomainCustom", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("domain", distilled.to_value(req.domain)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_bucket_domain_custom_match(f) }, { res, mode => distilled.json_body<EditBucketDomainCustomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +845,7 @@ pub fn enable_bucket_sippy(req: EnableBucketSippyRequest) -> EnableBucketSippyRe
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EnableBucketSippy", method: "R2/EnableBucketSippy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/sippy")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], ["accessKeyId", "secretAccessKey"], ["accessKeyId"], []) }
     match move distilled.execute(op, to, call, { f => enable_bucket_sippy_match(f) }, { res, mode => distilled.json_body<EnableBucketSippyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +877,7 @@ pub fn get_bucket(req: GetBucketRequest) -> GetBucketResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucket", method: "R2/GetBucket", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_match(f) }, { res, mode => distilled.json_body<GetBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +911,7 @@ pub fn get_bucket_cors(req: GetBucketCorsRequest) -> GetBucketCorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucketCors", method: "R2/GetBucketCors", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/cors")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_cors_match(f) }, { res, mode => distilled.json_body<GetBucketCorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +947,7 @@ pub fn get_bucket_domain_custom(req: GetBucketDomainCustomRequest) -> GetBucketD
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucketDomainCustom", method: "R2/GetBucketDomainCustom", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("domain", distilled.to_value(req.domain)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_domain_custom_match(f) }, { res, mode => distilled.json_body<GetBucketDomainCustomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -956,6 +982,7 @@ pub fn get_bucket_domain_managed(req: GetBucketDomainManagedRequest) -> GetBucke
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucketDomainManaged", method: "R2/GetBucketDomainManaged", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_domain_managed_match(f) }, { res, mode => distilled.json_body<GetBucketDomainManagedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1022,7 @@ pub fn get_bucket_event_notification(req: GetBucketEventNotificationRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucketEventNotification", method: "R2/GetBucketEventNotification", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration/queues/{queue_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("queue_id", distilled.to_value(req.queue_id)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_event_notification_match(f) }, { res, mode => distilled.json_body<GetBucketEventNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1056,7 @@ pub fn get_bucket_job(req: GetBucketJobRequest) -> Option<R2BucketJob>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucketJob", method: "R2/GetBucketJob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/jobs/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("job_id", distilled.to_value(req.job_id)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<R2BucketJob>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1056,6 +1085,7 @@ pub fn get_bucket_lifecycle(req: GetBucketLifecycleRequest) -> GetBucketLifecycl
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucketLifecycle", method: "R2/GetBucketLifecycle", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_lifecycle_match(f) }, { res, mode => distilled.json_body<GetBucketLifecycleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1118,7 @@ pub fn get_bucket_lock(req: GetBucketLockRequest) -> GetBucketLockResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucketLock", method: "R2/GetBucketLock", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/lock")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_lock_match(f) }, { res, mode => distilled.json_body<GetBucketLockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1152,7 @@ pub fn get_bucket_sippy(req: GetBucketSippyRequest) -> GetBucketSippyResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetBucketSippy", method: "R2/GetBucketSippy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/sippy")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], ["accessKeyId"], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_sippy_match(f) }, { res, mode => distilled.json_body<GetBucketSippyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1177,6 +1209,7 @@ pub fn get_object(req: GetObjectRequest) -> GetObjectResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetObject", method: "R2/GetObject", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.object_name", .Str(req.object_name.clone())), ("cloudflare.r2.object_key", .Str(req.object_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("object_name", distilled.to_value(req.object_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], [("etag", "etag"), ("content-type", "content-type"), ("content-length", "content-length"), ("content-encoding", "content-encoding"), ("content-disposition", "content-disposition"), ("content-language", "content-language"), ("content-range", "content-range"), ("cache-control", "cache-control"), ("expires", "expires"), ("last-modified", "last-modified"), ("cf-r2-storage-class", "cf-r2-storage-class")]) }
     match move distilled.execute(op, to, call, { f => get_object_match(f) }, { res, mode => get_object_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1238,7 @@ pub fn get_super_slurper_job(req: GetSuperSlurperJobRequest) -> GetSuperSlurperJ
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSuperSlurperJob", method: "R2/GetSuperSlurperJob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_super_slurper_job_match(f) }, { res, mode => distilled.json_body<GetSuperSlurperJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1260,7 @@ pub fn get_super_slurper_job_progress(req: GetSuperSlurperJobProgressRequest) ->
     target.push("/progress")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSuperSlurperJobProgress", method: "R2/GetSuperSlurperJobProgress", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs/{job_id}/progress")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSuperSlurperJobProgressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1255,6 +1290,7 @@ pub fn list_bucket_domain_custom(req: ListBucketDomainCustomRequest) -> ListBuck
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ListBucketDomainCustom", method: "R2/ListBucketDomainCustom", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bucket_domain_custom_match(f) }, { res, mode => distilled.json_body<ListBucketDomainCustomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1324,7 @@ pub fn list_bucket_domain_custom_legacy(req: ListBucketDomainCustomLegacyRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ListBucketDomainCustomLegacy", method: "R2/ListBucketDomainCustomLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/custom_domains")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.cf_r2_jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListBucketDomainCustomLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1319,6 +1356,7 @@ pub fn list_bucket_event_notifications(req: ListBucketEventNotificationsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ListBucketEventNotifications", method: "R2/ListBucketEventNotifications", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/event_notifications/r2/{bucket_name}/configuration")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bucket_event_notifications_match(f) }, { res, mode => distilled.json_body<ListBucketEventNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1399,7 @@ pub fn list_bucket_jobs(req: ListBucketJobsRequest) -> ListBucketJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ListBucketJobs", method: "R2/ListBucketJobs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/jobs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("jobType", distilled.told(req.job_type)), ("status", distilled.told(req.status)), ("maxKeys", distilled.told(req.max_keys)), ("continuationToken", distilled.told(req.continuation_token)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListBucketJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1383,6 +1422,7 @@ pub fn list_bucket_metrics(req: ListBucketMetricsRequest) -> ListBucketMetricsRe
     target.push("/r2/metrics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListBucketMetrics", method: "R2/ListBucketMetrics", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/metrics")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bucket_metrics_match(f) }, { res, mode => distilled.json_body<ListBucketMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1433,6 +1473,7 @@ priv fn list_buckets_linked(req: ListBucketsRequest) -> (ListBucketsResponse, Op
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ListBuckets", method: "R2/ListBuckets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("name_contains", distilled.told(req.name_contains)), ("start_after", distilled.told(req.start_after)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("cursor", distilled.told(req.cursor)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buckets_match(f) }, { res, mode => list_buckets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1565,7 @@ priv fn list_objects_linked(req: ListObjectsRequest) -> (Option<Vec<R2Object>>, 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ListObjects", method: "R2/ListObjects", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/objects")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("per_page", distilled.told(req.per_page)), ("prefix", distilled.told(req.prefix)), ("delimiter", distilled.told(req.delimiter)), ("cursor", distilled.told(req.cursor)), ("start_after", distilled.told(req.start_after)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_objects_match(f) }, { res, mode => list_objects_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1596,6 +1638,7 @@ pub fn list_super_slurper_job_logs(req: ListSuperSlurperJobLogsRequest) -> Optio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSuperSlurperJobLogs", method: "R2/ListSuperSlurperJobLogs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs/{job_id}/logs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<JobLogResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1618,6 +1661,7 @@ pub fn list_super_slurper_jobs(req: ListSuperSlurperJobsRequest) -> Option<Vec<J
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSuperSlurperJobs", method: "R2/ListSuperSlurperJobs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<JobResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1642,6 +1686,7 @@ pub fn pause_super_slurper_job(req: PauseSuperSlurperJobRequest) -> Option<str>
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Put, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.PauseSuperSlurperJob", method: "R2/PauseSuperSlurperJob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs/{job_id}/pause")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_super_slurper_job_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1712,6 +1757,7 @@ pub fn put_object(req: PutObjectRequest) -> PutObjectResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PutObject", method: "R2/PutObject", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone())), ("cloudflare.object_name", .Str(req.object_name.clone())), ("cloudflare.r2.object_key", .Str(req.object_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("Content-Type", distilled.told(req.content_type)), ("Content-Length", distilled.told(req.content_length)), ("cf-r2-storage-class", distilled.told(req.cf_r2_storage_class)), ("object_name", distilled.to_value(req.object_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction)), ("Content-Type", distilled.told(req.content_type2)), ("Content-Disposition", distilled.told(req.content_disposition)), ("Content-Encoding", distilled.told(req.content_encoding)), ("Content-Language", distilled.told(req.content_language)), ("Content-Length", distilled.told(req.content_length2)), ("Cache-Control", distilled.told(req.cache_control)), ("Expires", distilled.told(req.expires))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_object_match(f) }, { res, mode => distilled.json_body<PutObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1751,6 +1797,7 @@ pub fn replace_bucket_cors(req: ReplaceBucketCorsRequest) -> Option<std.json.Val
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceBucketCors", method: "R2/ReplaceBucketCors", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/cors")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_bucket_cors_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1791,6 +1838,7 @@ pub fn replace_bucket_domain_managed(req: ReplaceBucketDomainManagedRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceBucketDomainManaged", method: "R2/ReplaceBucketDomainManaged", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/domains/managed")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_bucket_domain_managed_match(f) }, { res, mode => distilled.json_body<ReplaceBucketDomainManagedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1879,7 @@ pub fn replace_bucket_lifecycle(req: ReplaceBucketLifecycleRequest) -> Option<st
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceBucketLifecycle", method: "R2/ReplaceBucketLifecycle", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/lifecycle")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_bucket_lifecycle_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1871,6 +1920,7 @@ pub fn replace_bucket_lock(req: ReplaceBucketLockRequest) -> Option<std.json.Val
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceBucketLock", method: "R2/ReplaceBucketLock", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/r2/buckets/{bucket_name}/lock")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.bucket_name", .Str(req.bucket_name.clone())), ("cloudflare.r2.bucket", .Str(req.bucket_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("bucket_name", distilled.to_value(req.bucket_name)), ("cf-r2-jurisdiction", distilled.told(req.jurisdiction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_bucket_lock_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1899,6 +1949,7 @@ pub fn resume_super_slurper_job(req: ResumeSuperSlurperJobRequest) -> Option<str
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Put, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.ResumeSuperSlurperJob", method: "R2/ResumeSuperSlurperJob", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/jobs/{job_id}/resume")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_super_slurper_job_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1931,6 +1982,7 @@ pub fn update_super_slurper_connectivity_precheck_source(req: UpdateSuperSlurper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSuperSlurperConnectivityPrecheckSource", method: "R2/UpdateSuperSlurperConnectivityPrecheckSource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/source/connectivity-precheck")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["accessKeyId", "secretAccessKey"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSuperSlurperConnectivityPrecheckSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1956,6 +2008,7 @@ pub fn update_super_slurper_connectivity_precheck_target(req: UpdateSuperSlurper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSuperSlurperConnectivityPrecheckTarget", method: "R2/UpdateSuperSlurperConnectivityPrecheckTarget", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/slurper/target/connectivity-precheck")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["accessKeyId", "secretAccessKey"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSuperSlurperConnectivityPrecheckTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

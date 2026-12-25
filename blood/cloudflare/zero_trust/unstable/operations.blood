@@ -29,6 +29,7 @@ pub fn bulk_apply_cws_tenant_structure_nodes(req: BulkApplyCwsTenantStructureNod
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkApplyCwsTenantStructureNodes", method: "ZeroTrust/BulkApplyCwsTenantStructureNodes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/batch")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.structure_id", .Str(req.structure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("structure_id", distilled.to_value(req.structure_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkApplyCwsTenantStructureNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -98,6 +99,7 @@ pub fn create_access_application_for_account(req: CreateAccessApplicationForAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAccessApplicationForAccount", method: "ZeroTrust/CreateAccessApplicationForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["client_secret", "password", "token"], ["client_secret", "password", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_access_application_for_account_match(f) }, { res, mode => distilled.json_body<Option<AppResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +156,7 @@ pub fn create_access_application_for_zone(req: CreateAccessApplicationForZoneReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAccessApplicationForZone", method: "ZeroTrust/CreateAccessApplicationForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/access/apps")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["client_secret", "password", "token"], ["client_secret", "password", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_access_application_for_zone_match(f) }, { res, mode => distilled.json_body<Option<AccessApps>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn create_access_identity_provider_for_zone(req: CreateAccessIdentityProvide
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAccessIdentityProviderForZone", method: "ZeroTrust/CreateAccessIdentityProviderForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/access/identity_providers")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], ["client_secret"], ["client_secret", "secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<IdentityProvidersOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -214,6 +218,7 @@ pub fn create_casb_integration(req: CreateCasbIntegrationRequest) -> CreateCasbI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCasbIntegration", method: "ZeroTrust/CreateCasbIntegration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCasbIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -236,6 +241,7 @@ pub fn create_cws_basic_auth_credentials(req: CreateCwsBasicAuthCredentialsReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsBasicAuthCredentials", method: "ZeroTrust/CreateCwsBasicAuthCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/basic-auth-credentials")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsBasicAuthCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -261,6 +267,7 @@ pub fn create_cws_basic_auth_credentials_secret(req: CreateCwsBasicAuthCredentia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsBasicAuthCredentialsSecret", method: "ZeroTrust/CreateCwsBasicAuthCredentialsSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/basic-auth-credentials/{credential_id}/secrets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_id", distilled.to_value(req.credential_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsBasicAuthCredentialsSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -292,6 +299,7 @@ pub fn create_cws_deployment(req: CreateCwsDeploymentRequest) -> CreateCwsDeploy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsDeployment", method: "ZeroTrust/CreateCwsDeployment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/deployments")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -317,6 +325,7 @@ pub fn create_cws_domain_acl(req: CreateCwsDomainAclRequest) -> CreateCwsDomainA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsDomainAcl", method: "ZeroTrust/CreateCwsDomainAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/domain-acls")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsDomainAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -345,6 +354,7 @@ pub fn create_cws_policy(req: CreateCwsPolicyRequest) -> CreateCwsPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsPolicy", method: "ZeroTrust/CreateCwsPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policies")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -373,6 +383,7 @@ pub fn create_cws_policy_set(req: CreateCwsPolicySetRequest) -> CreateCwsPolicyS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsPolicySet", method: "ZeroTrust/CreateCwsPolicySet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policy-sets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsPolicySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -398,6 +409,7 @@ pub fn create_cws_rego_metadata(req: CreateCwsRegoMetadataRequest) -> CreateCwsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsRegoMetadata", method: "ZeroTrust/CreateCwsRegoMetadata", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-metadata")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsRegoMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -422,6 +434,7 @@ pub fn create_cws_rego_module(req: CreateCwsRegoModuleRequest) -> CreateCwsRegoM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsRegoModule", method: "ZeroTrust/CreateCwsRegoModule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-modules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsRegoModuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -446,6 +459,7 @@ pub fn create_cws_tenant_structure(req: CreateCwsTenantStructureRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsTenantStructure", method: "ZeroTrust/CreateCwsTenantStructure", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsTenantStructureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -473,6 +487,7 @@ pub fn create_cws_tenant_structure_node(req: CreateCwsTenantStructureNodeRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsTenantStructureNode", method: "ZeroTrust/CreateCwsTenantStructureNode", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.structure_id", .Str(req.structure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("structure_id", distilled.to_value(req.structure_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsTenantStructureNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -498,6 +513,7 @@ pub fn create_cws_workload(req: CreateCwsWorkloadRequest) -> CreateCwsWorkloadRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCwsWorkload", method: "ZeroTrust/CreateCwsWorkload", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/workloads")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCwsWorkloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -523,6 +539,7 @@ pub fn create_device_deployment_group(req: CreateDeviceDeploymentGroupRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDeviceDeploymentGroup", method: "ZeroTrust/CreateDeviceDeploymentGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/devices/deployment-groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDeviceDeploymentGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -549,6 +566,7 @@ pub fn create_dex_notification(req: CreateDexNotificationRequest) -> CreateDexNo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDexNotification", method: "ZeroTrust/CreateDexNotification", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dex/notifications")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDexNotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -575,6 +593,7 @@ pub fn create_identity_provider_federation_grant(req: CreateIdentityProviderFede
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateIdentityProviderFederationGrant", method: "ZeroTrust/CreateIdentityProviderFederationGrant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/idp_federation_grants")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateIdentityProviderFederationGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -592,6 +611,7 @@ pub fn delete_casb_integration(req: DeleteCasbIntegrationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCasbIntegration", method: "ZeroTrust/DeleteCasbIntegration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -610,6 +630,7 @@ pub fn delete_cws_basic_auth_credentials(req: DeleteCwsBasicAuthCredentialsReque
     distilled.push_label(mut target, "credential_id", req.credential_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsBasicAuthCredentials", method: "ZeroTrust/DeleteCwsBasicAuthCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/basic-auth-credentials/{credential_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_id", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsBasicAuthCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -629,6 +650,7 @@ pub fn delete_cws_basic_auth_credentials_secret(req: DeleteCwsBasicAuthCredentia
     distilled.push_label(mut target, "secret_id", req.secret_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsBasicAuthCredentialsSecret", method: "ZeroTrust/DeleteCwsBasicAuthCredentialsSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/basic-auth-credentials/{credential_id}/secrets/{secret_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone())), ("cloudflare.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_id", distilled.to_value(req.credential_id)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsBasicAuthCredentialsSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -647,6 +669,7 @@ pub fn delete_cws_deployment(req: DeleteCwsDeploymentRequest) -> DeleteCwsDeploy
     distilled.push_label(mut target, "deployment_id", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsDeployment", method: "ZeroTrust/DeleteCwsDeployment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/deployments/{deployment_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("deployment_id", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -664,6 +687,7 @@ pub fn delete_cws_domain_acl(req: DeleteCwsDomainAclRequest) -> DeleteCwsDomainA
     distilled.push_label(mut target, "domain_acl_id", req.domain_acl_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsDomainAcl", method: "ZeroTrust/DeleteCwsDomainAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/domain-acls/{domain_acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_acl_id", .Str(req.domain_acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_acl_id", distilled.to_value(req.domain_acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsDomainAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -682,6 +706,7 @@ pub fn delete_cws_policy(req: DeleteCwsPolicyRequest) -> DeleteCwsPolicyResponse
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsPolicy", method: "ZeroTrust/DeleteCwsPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -702,6 +727,7 @@ pub fn delete_cws_policy_set(req: DeleteCwsPolicySetRequest) -> DeleteCwsPolicyS
     distilled.push_label(mut target, "policy_set_id", req.policy_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsPolicySet", method: "ZeroTrust/DeleteCwsPolicySet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policy-sets/{policy_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_set_id", .Str(req.policy_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_set_id", distilled.to_value(req.policy_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsPolicySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -719,6 +745,7 @@ pub fn delete_cws_rego_metadata(req: DeleteCwsRegoMetadataRequest) -> DeleteCwsR
     distilled.push_label(mut target, "rego_metadata_id", req.rego_metadata_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsRegoMetadata", method: "ZeroTrust/DeleteCwsRegoMetadata", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-metadata/{rego_metadata_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rego_metadata_id", .Str(req.rego_metadata_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rego_metadata_id", distilled.to_value(req.rego_metadata_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsRegoMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -736,6 +763,7 @@ pub fn delete_cws_rego_module(req: DeleteCwsRegoModuleRequest) -> DeleteCwsRegoM
     distilled.push_label(mut target, "rego_module_id", req.rego_module_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsRegoModule", method: "ZeroTrust/DeleteCwsRegoModule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-modules/{rego_module_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rego_module_id", .Str(req.rego_module_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rego_module_id", distilled.to_value(req.rego_module_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsRegoModuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -753,6 +781,7 @@ pub fn delete_cws_tenant_structure(req: DeleteCwsTenantStructureRequest) -> Dele
     distilled.push_label(mut target, "structure_id", req.structure_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsTenantStructure", method: "ZeroTrust/DeleteCwsTenantStructure", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures/{structure_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.structure_id", .Str(req.structure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("structure_id", distilled.to_value(req.structure_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsTenantStructureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -772,6 +801,7 @@ pub fn delete_cws_tenant_structure_node(req: DeleteCwsTenantStructureNodeRequest
     distilled.push_label(mut target, "node_id", req.node_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsTenantStructureNode", method: "ZeroTrust/DeleteCwsTenantStructureNode", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/{node_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.structure_id", .Str(req.structure_id.clone())), ("cloudflare.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("structure_id", distilled.to_value(req.structure_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsTenantStructureNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -791,6 +821,7 @@ pub fn delete_cws_workload(req: DeleteCwsWorkloadRequest) -> DeleteCwsWorkloadRe
     distilled.push_label(mut target, "workload_id", req.workload_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCwsWorkload", method: "ZeroTrust/DeleteCwsWorkload", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/workloads/{workload_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workload_id", .Str(req.workload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workload_id", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCwsWorkloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -809,6 +840,7 @@ pub fn delete_device_deployment_group(req: DeleteDeviceDeploymentGroupRequest) -
     distilled.push_label(mut target, "group_id", req.group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDeviceDeploymentGroup", method: "ZeroTrust/DeleteDeviceDeploymentGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/devices/deployment-groups/{group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteDeviceDeploymentGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -832,6 +864,7 @@ pub fn get_access_application_for_account(req: GetAccessApplicationForAccountReq
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAccessApplicationForAccount", method: "ZeroTrust/GetAccessApplicationForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], [], ["client_secret", "password", "token"], []) }
     match move distilled.execute(op, to, call, { f => get_access_application_for_account_match(f) }, { res, mode => distilled.json_body<Option<AppResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -853,6 +886,7 @@ pub fn get_access_application_for_zone(req: GetAccessApplicationForZoneRequest) 
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAccessApplicationForZone", method: "ZeroTrust/GetAccessApplicationForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/access/apps/{app_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("app_id", distilled.to_value(req.app_id))], [], ["client_secret", "password", "token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<AccessApps>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -876,6 +910,7 @@ pub fn get_casb_application(req: GetCasbApplicationRequest) -> GetCasbApplicatio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/one/applications/{application_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.application_id", .Str(req.application_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetCasbApplication", method: "ZeroTrust/GetCasbApplication", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id)), ("environment", distilled.told(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCasbApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -893,6 +928,7 @@ pub fn get_casb_integration(req: GetCasbIntegrationRequest) -> GetCasbIntegratio
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCasbIntegration", method: "ZeroTrust/GetCasbIntegration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCasbIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -913,6 +949,7 @@ pub fn get_casb_integration_oauth_app(req: GetCasbIntegrationOauthAppRequest) ->
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCasbIntegrationOauthApp", method: "ZeroTrust/GetCasbIntegrationOauthApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCasbIntegrationOauthAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -930,6 +967,7 @@ pub fn get_cws_basic_auth_credentials(req: GetCwsBasicAuthCredentialsRequest) ->
     distilled.push_label(mut target, "credential_id", req.credential_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsBasicAuthCredentials", method: "ZeroTrust/GetCwsBasicAuthCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/basic-auth-credentials/{credential_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_id", distilled.to_value(req.credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsBasicAuthCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -950,6 +988,7 @@ pub fn get_cws_basic_auth_credentials_secret(req: GetCwsBasicAuthCredentialsSecr
     distilled.push_label(mut target, "secret_id", req.secret_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsBasicAuthCredentialsSecret", method: "ZeroTrust/GetCwsBasicAuthCredentialsSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/basic-auth-credentials/{credential_id}/secrets/{secret_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone())), ("cloudflare.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_id", distilled.to_value(req.credential_id)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsBasicAuthCredentialsSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -967,6 +1006,7 @@ pub fn get_cws_category_version(req: GetCwsCategoryVersionRequest) -> GetCwsCate
     distilled.push_label(mut target, "version_tag", req.version_tag)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsCategoryVersion", method: "ZeroTrust/GetCwsCategoryVersion", system: "cloudflare-api", attributes: [("url.template", .Str("/cws/categories/applications/{application_key}/versions/{version_tag}")), ("cloudflare.application_key", .Str(req.application_key.clone())), ("cloudflare.version_tag", .Str(req.version_tag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_key", distilled.to_value(req.application_key)), ("version_tag", distilled.to_value(req.version_tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsCategoryVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -988,6 +1028,7 @@ pub fn get_cws_category_version_latest(req: GetCwsCategoryVersionLatestRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsCategoryVersionLatest", method: "ZeroTrust/GetCwsCategoryVersionLatest", system: "cloudflare-api", attributes: [("url.template", .Str("/cws/categories/applications/{application_key}/versions/latest")), ("cloudflare.application_key", .Str(req.application_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_key", distilled.to_value(req.application_key)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsCategoryVersionLatestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1005,6 +1046,7 @@ pub fn get_cws_deployment(req: GetCwsDeploymentRequest) -> GetCwsDeploymentRespo
     distilled.push_label(mut target, "deployment_id", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsDeployment", method: "ZeroTrust/GetCwsDeployment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/deployments/{deployment_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("deployment_id", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1022,6 +1064,7 @@ pub fn get_cws_domain_acl(req: GetCwsDomainAclRequest) -> GetCwsDomainAclRespons
     distilled.push_label(mut target, "domain_acl_id", req.domain_acl_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsDomainAcl", method: "ZeroTrust/GetCwsDomainAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/domain-acls/{domain_acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_acl_id", .Str(req.domain_acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_acl_id", distilled.to_value(req.domain_acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsDomainAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1037,6 +1080,7 @@ pub fn get_cws_filter_schema(req: GetCwsFilterSchemaRequest) -> GetCwsFilterSche
     let target: str = "/cws/filter-schema"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsFilterSchema", method: "ZeroTrust/GetCwsFilterSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/cws/filter-schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsFilterSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1054,6 +1098,7 @@ pub fn get_cws_policy(req: GetCwsPolicyRequest) -> GetCwsPolicyResponse
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsPolicy", method: "ZeroTrust/GetCwsPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1071,6 +1116,7 @@ pub fn get_cws_policy_set(req: GetCwsPolicySetRequest) -> GetCwsPolicySetRespons
     distilled.push_label(mut target, "policy_set_id", req.policy_set_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsPolicySet", method: "ZeroTrust/GetCwsPolicySet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policy-sets/{policy_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_set_id", .Str(req.policy_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_set_id", distilled.to_value(req.policy_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsPolicySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1088,6 +1134,7 @@ pub fn get_cws_rego_metadata(req: GetCwsRegoMetadataRequest) -> GetCwsRegoMetada
     distilled.push_label(mut target, "rego_metadata_id", req.rego_metadata_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsRegoMetadata", method: "ZeroTrust/GetCwsRegoMetadata", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-metadata/{rego_metadata_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rego_metadata_id", .Str(req.rego_metadata_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rego_metadata_id", distilled.to_value(req.rego_metadata_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsRegoMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1105,6 +1152,7 @@ pub fn get_cws_rego_module(req: GetCwsRegoModuleRequest) -> GetCwsRegoModuleResp
     distilled.push_label(mut target, "rego_module_id", req.rego_module_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsRegoModule", method: "ZeroTrust/GetCwsRegoModule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-modules/{rego_module_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rego_module_id", .Str(req.rego_module_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rego_module_id", distilled.to_value(req.rego_module_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsRegoModuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1122,6 +1170,7 @@ pub fn get_cws_tenant_structure(req: GetCwsTenantStructureRequest) -> GetCwsTena
     distilled.push_label(mut target, "structure_id", req.structure_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsTenantStructure", method: "ZeroTrust/GetCwsTenantStructure", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures/{structure_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.structure_id", .Str(req.structure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("structure_id", distilled.to_value(req.structure_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsTenantStructureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1141,6 +1190,7 @@ pub fn get_cws_tenant_structure_node(req: GetCwsTenantStructureNodeRequest) -> G
     distilled.push_label(mut target, "node_id", req.node_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsTenantStructureNode", method: "ZeroTrust/GetCwsTenantStructureNode", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/{node_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.structure_id", .Str(req.structure_id.clone())), ("cloudflare.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("structure_id", distilled.to_value(req.structure_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsTenantStructureNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1158,6 +1208,7 @@ pub fn get_cws_workload(req: GetCwsWorkloadRequest) -> GetCwsWorkloadResponse
     distilled.push_label(mut target, "workload_id", req.workload_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCwsWorkload", method: "ZeroTrust/GetCwsWorkload", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/workloads/{workload_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workload_id", .Str(req.workload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workload_id", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCwsWorkloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1175,6 +1226,7 @@ pub fn get_device_deployment_group(req: GetDeviceDeploymentGroupRequest) -> GetD
     distilled.push_label(mut target, "group_id", req.group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDeviceDeploymentGroup", method: "ZeroTrust/GetDeviceDeploymentGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/devices/deployment-groups/{group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDeviceDeploymentGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1192,6 +1244,7 @@ pub fn get_identity_provider_federation_grant(req: GetIdentityProviderFederation
     distilled.push_label(mut target, "grant_id", req.grant_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetIdentityProviderFederationGrant", method: "ZeroTrust/GetIdentityProviderFederationGrant", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/idp_federation_grants/{grant_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.grant_id", .Str(req.grant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("grant_id", distilled.to_value(req.grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetIdentityProviderFederationGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1241,6 +1294,7 @@ priv fn list_access_applications_for_account_linked(req: ListAccessApplicationsF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAccessApplicationsForAccount", method: "ZeroTrust/ListAccessApplicationsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("name", distilled.told(req.name)), ("domain", distilled.told(req.domain)), ("aud", distilled.told(req.aud)), ("target_attributes", distilled.told(req.target_attributes)), ("exact", distilled.told(req.exact)), ("search", distilled.told(req.search)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["client_secret", "password", "token"], []) }
     match move distilled.execute(op, to, call, { f => list_access_applications_for_account_match(f) }, { res, mode => list_access_applications_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1316,6 +1370,7 @@ priv fn list_access_applications_for_zone_linked(req: ListAccessApplicationsForZ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAccessApplicationsForZone", method: "ZeroTrust/ListAccessApplicationsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/access/apps")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["client_secret", "password", "token"], []) }
     match move distilled.execute(op, to, call, { f => list_access_applications_for_zone_match(f) }, { res, mode => list_access_applications_for_zone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1393,6 +1448,7 @@ priv fn list_casb_application_auth_methods_linked(req: ListCasbApplicationAuthMe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/one/applications/{application_id}/auth-methods")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.application_id", .Str(req.application_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListCasbApplicationAuthMethods", method: "ZeroTrust/ListCasbApplicationAuthMethods", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id)), ("environment", distilled.told(req.environment)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_casb_application_auth_methods_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1465,6 +1521,7 @@ priv fn list_casb_applications_linked(req: ListCasbApplicationsRequest) -> (Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCasbApplications", method: "ZeroTrust/ListCasbApplications", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/applications")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("environment", distilled.told(req.environment)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_casb_applications_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1542,6 +1599,7 @@ priv fn list_casb_application_setup_flows_linked(req: ListCasbApplicationSetupFl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/one/applications/{application_id}/setup-flows")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.application_id", .Str(req.application_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.ListCasbApplicationSetupFlows", method: "ZeroTrust/ListCasbApplicationSetupFlows", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application_id", distilled.to_value(req.application_id)), ("auth_method", distilled.told(req.auth_method)), ("environment", distilled.told(req.environment)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_casb_application_setup_flows_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1604,6 +1662,7 @@ pub fn list_casb_integration_oauth_app_global_grants(req: ListCasbIntegrationOau
     target.push("/global-grants")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCasbIntegrationOauthAppGlobalGrants", method: "ZeroTrust/ListCasbIntegrationOauthAppGlobalGrants", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}/global-grants")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<OAuthUserGrant>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1643,6 +1702,7 @@ priv fn list_casb_integration_oauth_app_users_linked(req: ListCasbIntegrationOau
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCasbIntegrationOauthAppUsers", method: "ZeroTrust/ListCasbIntegrationOauthAppUsers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations/{id}/oauth-apps/{app_id}/users")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id)), ("app_id", distilled.to_value(req.app_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("permission", distilled.told(req.permission)), ("resource", distilled.told(req.resource)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_casb_integration_oauth_app_users_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1731,6 +1791,7 @@ priv fn list_casb_integrations_linked(req: ListCasbIntegrationsRequest) -> (Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCasbIntegrations", method: "ZeroTrust/ListCasbIntegrations", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("application", distilled.told(req.application)), ("direction", distilled.told(req.direction)), ("dlp_enabled", distilled.told(req.dlp_enabled)), ("order", distilled.told(req.order)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status)), ("use_cases", distilled.told(req.use_cases))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_casb_integrations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1804,6 +1865,7 @@ priv fn list_casb_oauth_apps_linked(req: ListCasbOauthAppsRequest) -> (Option<Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCasbOauthApps", method: "ZeroTrust/ListCasbOauthApps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/oauth-apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("integration", distilled.told(req.integration)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_casb_oauth_apps_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1884,6 +1946,7 @@ priv fn list_cws_basic_auth_credentials_linked(req: ListCwsBasicAuthCredentialsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsBasicAuthCredentials", method: "ZeroTrust/ListCwsBasicAuthCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/basic-auth-credentials")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("username", distilled.told(req.username)), ("deployment_id", distilled.told(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_basic_auth_credentials_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1960,6 +2023,7 @@ priv fn list_cws_basic_auth_credentials_secrets_linked(req: ListCwsBasicAuthCred
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsBasicAuthCredentialsSecrets", method: "ZeroTrust/ListCwsBasicAuthCredentialsSecrets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/basic-auth-credentials/{credential_id}/secrets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("credential_id", distilled.to_value(req.credential_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_basic_auth_credentials_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2035,6 +2099,7 @@ priv fn list_cws_categories_apis_linked(req: ListCwsCategoriesApisRequest) -> (O
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsCategoriesApis", method: "ZeroTrust/ListCwsCategoriesApis", system: "cloudflare-api", attributes: [("url.template", .Str("/cws/categories/apis"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("application", distilled.told(req.application)), ("name", distilled.told(req.name)), ("variants", distilled.told(req.variants))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_categories_apis_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2104,6 +2169,7 @@ priv fn list_cws_categories_applications_linked(req: ListCwsCategoriesApplicatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsCategoriesApplications", method: "ZeroTrust/ListCwsCategoriesApplications", system: "cloudflare-api", attributes: [("url.template", .Str("/cws/categories/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_categories_applications_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2181,6 +2247,7 @@ priv fn list_cws_categories_operations_linked(req: ListCwsCategoriesOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsCategoriesOperations", method: "ZeroTrust/ListCwsCategoriesOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/cws/categories/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("application", distilled.told(req.application)), ("api", distilled.told(req.api)), ("name", distilled.told(req.name)), ("variants", distilled.told(req.variants))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_categories_operations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2249,6 +2316,7 @@ priv fn list_cws_category_versions_linked(req: ListCwsCategoryVersionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsCategoryVersions", method: "ZeroTrust/ListCwsCategoryVersions", system: "cloudflare-api", attributes: [("url.template", .Str("/cws/categories/applications/{application_key}/versions")), ("cloudflare.application_key", .Str(req.application_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_key", distilled.to_value(req.application_key)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_category_versions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2325,6 +2393,7 @@ priv fn list_cws_deployments_linked(req: ListCwsDeploymentsRequest) -> (Option<V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsDeployments", method: "ZeroTrust/ListCwsDeployments", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/deployments")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_deployments_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2404,6 +2473,7 @@ priv fn list_cws_domain_acls_linked(req: ListCwsDomainAclsRequest) -> (Option<Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsDomainAcls", method: "ZeroTrust/ListCwsDomainAcls", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/domain-acls")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("name", distilled.told(req.name)), ("deployment_id", distilled.told(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_domain_acls_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2486,6 +2556,7 @@ priv fn list_cws_policies_linked(req: ListCwsPoliciesRequest) -> (Option<Vec<Cws
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsPolicies", method: "ZeroTrust/ListCwsPolicies", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policies")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("name", distilled.told(req.name)), ("policy_set_id", distilled.told(req.policy_set_id)), ("package_path", distilled.told(req.package_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_policies_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2565,6 +2636,7 @@ priv fn list_cws_policy_sets_linked(req: ListCwsPolicySetsRequest) -> (Option<Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsPolicySets", method: "ZeroTrust/ListCwsPolicySets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policy-sets")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("name", distilled.told(req.name)), ("deployment_id", distilled.told(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_policy_sets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2644,6 +2716,7 @@ priv fn list_cws_rego_metadata_linked(req: ListCwsRegoMetadataRequest) -> (Optio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsRegoMetadata", method: "ZeroTrust/ListCwsRegoMetadata", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-metadata")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("name", distilled.told(req.name)), ("import_path", distilled.told(req.import_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_rego_metadata_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2723,6 +2796,7 @@ priv fn list_cws_rego_modules_linked(req: ListCwsRegoModulesRequest) -> (Option<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsRegoModules", method: "ZeroTrust/ListCwsRegoModules", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-modules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("name", distilled.told(req.name)), ("package_path", distilled.told(req.package_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_rego_modules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2810,6 +2884,7 @@ priv fn list_cws_tenant_structure_nodes_linked(req: ListCwsTenantStructureNodesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsTenantStructureNodes", method: "ZeroTrust/ListCwsTenantStructureNodes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.structure_id", .Str(req.structure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("structure_id", distilled.to_value(req.structure_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("node_kind", distilled.told(req.node_kind)), ("native_id", distilled.told(req.native_id)), ("name", distilled.told(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_tenant_structure_nodes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2889,6 +2964,7 @@ priv fn list_cws_tenant_structures_linked(req: ListCwsTenantStructuresRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsTenantStructures", method: "ZeroTrust/ListCwsTenantStructures", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("name", distilled.told(req.name)), ("import_path", distilled.told(req.import_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_tenant_structures_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2969,6 +3045,7 @@ priv fn list_cws_workloads_linked(req: ListCwsWorkloadsRequest) -> (Option<Vec<C
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCwsWorkloads", method: "ZeroTrust/ListCwsWorkloads", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/workloads")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("name", distilled.told(req.name)), ("policy_set_id", distilled.told(req.policy_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_cws_workloads_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3038,6 +3115,7 @@ priv fn list_device_client_versions_linked(req: ListDeviceClientVersionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDeviceClientVersions", method: "ZeroTrust/ListDeviceClientVersions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/devices/client-versions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("target_environment", distilled.to_value(req.target_environment)), ("release_track", distilled.to_value(req.release_track)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_device_client_versions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3097,6 +3175,7 @@ pub fn list_device_client_version_target_environments(req: ListDeviceClientVersi
     target.push("/devices/client-versions/target-environments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDeviceClientVersionTargetEnvironments", method: "ZeroTrust/ListDeviceClientVersionTargetEnvironments", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/devices/client-versions/target-environments")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<TargetEnvironmentInfo>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3123,6 +3202,7 @@ priv fn list_device_deployment_groups_linked(req: ListDeviceDeploymentGroupsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDeviceDeploymentGroups", method: "ZeroTrust/ListDeviceDeploymentGroups", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/devices/deployment-groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_device_deployment_groups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3192,6 +3272,7 @@ pub fn list_dex_notification_outcomes(req: ListDexNotificationOutcomesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDexNotificationOutcomes", method: "ZeroTrust/ListDexNotificationOutcomes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dex/notifications/{notification_id}/outcomes")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.notification_id", .Str(req.notification_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("notification_id", distilled.to_value(req.notification_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("outcome", distilled.told(req.outcome))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListDexNotificationOutcomesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3230,6 +3311,7 @@ pub fn list_dex_notifications(req: ListDexNotificationsRequest) -> ListDexNotifi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDexNotifications", method: "ZeroTrust/ListDexNotifications", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dex/notifications")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("search", distilled.told(req.search)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("scope", distilled.told(req.r#scope)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListDexNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3246,6 +3328,7 @@ pub fn list_identity_provider_federation_grants(req: ListIdentityProviderFederat
     target.push("/access/idp_federation_grants")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListIdentityProviderFederationGrants", method: "ZeroTrust/ListIdentityProviderFederationGrants", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/idp_federation_grants")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<IdpFederationGrant>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3264,6 +3347,7 @@ pub fn pause_casb_integration(req: PauseCasbIntegrationRequest) -> PauseCasbInte
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.PauseCasbIntegration", method: "ZeroTrust/PauseCasbIntegration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations/{id}/pause")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PauseCasbIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3282,6 +3366,7 @@ pub fn resume_casb_integration(req: ResumeCasbIntegrationRequest) -> ResumeCasbI
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.ResumeCasbIntegration", method: "ZeroTrust/ResumeCasbIntegration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations/{id}/resume")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ResumeCasbIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3351,6 +3436,7 @@ pub fn update_access_application_for_account(req: UpdateAccessApplicationForAcco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAccessApplicationForAccount", method: "ZeroTrust/UpdateAccessApplicationForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/access/apps/{app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("app_id", distilled.to_value(req.app_id))], ["client_secret", "password", "token"], ["client_secret", "password", "token"], []) }
     match move distilled.execute(op, to, call, { f => update_access_application_for_account_match(f) }, { res, mode => distilled.json_body<Option<AppResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3407,6 +3493,7 @@ pub fn update_access_application_for_zone(req: UpdateAccessApplicationForZoneReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAccessApplicationForZone", method: "ZeroTrust/UpdateAccessApplicationForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/access/apps/{app_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("app_id", distilled.to_value(req.app_id))], ["client_secret", "password", "token"], ["client_secret", "password", "token"], []) }
     match move distilled.execute(op, to, call, { f => update_access_application_for_zone_match(f) }, { res, mode => distilled.json_body<Option<AccessApps>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3443,6 +3530,7 @@ pub fn update_access_identity_provider_for_zone(req: UpdateAccessIdentityProvide
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAccessIdentityProviderForZone", method: "ZeroTrust/UpdateAccessIdentityProviderForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/access/identity_providers/{identity_provider_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identity_provider_id", .Str(req.identity_provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identity_provider_id", distilled.to_value(req.identity_provider_id))], ["client_secret"], ["client_secret", "secret"], []) }
     match move distilled.execute(op, to, call, { f => update_access_identity_provider_for_zone_match(f) }, { res, mode => distilled.json_body<Option<IdentityProvidersOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3475,6 +3563,7 @@ pub fn update_casb_integration(req: UpdateCasbIntegrationRequest) -> UpdateCasbI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCasbIntegration", method: "ZeroTrust/UpdateCasbIntegration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/one/integrations/{id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCasbIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3506,6 +3595,7 @@ pub fn update_cws_deployment(req: UpdateCwsDeploymentRequest) -> UpdateCwsDeploy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCwsDeployment", method: "ZeroTrust/UpdateCwsDeployment", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/deployments/{deployment_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("deployment_id", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCwsDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3532,6 +3622,7 @@ pub fn update_cws_domain_acl(req: UpdateCwsDomainAclRequest) -> UpdateCwsDomainA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCwsDomainAcl", method: "ZeroTrust/UpdateCwsDomainAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/domain-acls/{domain_acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_acl_id", .Str(req.domain_acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_acl_id", distilled.to_value(req.domain_acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCwsDomainAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3560,6 +3651,7 @@ pub fn update_cws_policy(req: UpdateCwsPolicyRequest) -> UpdateCwsPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCwsPolicy", method: "ZeroTrust/UpdateCwsPolicy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policies/{policy_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCwsPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3588,6 +3680,7 @@ pub fn update_cws_policy_set(req: UpdateCwsPolicySetRequest) -> UpdateCwsPolicyS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCwsPolicySet", method: "ZeroTrust/UpdateCwsPolicySet", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/policy-sets/{policy_set_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.policy_set_id", .Str(req.policy_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("policy_set_id", distilled.to_value(req.policy_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCwsPolicySetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3614,6 +3707,7 @@ pub fn update_cws_rego_metadata(req: UpdateCwsRegoMetadataRequest) -> UpdateCwsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCwsRegoMetadata", method: "ZeroTrust/UpdateCwsRegoMetadata", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-metadata/{rego_metadata_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rego_metadata_id", .Str(req.rego_metadata_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rego_metadata_id", distilled.to_value(req.rego_metadata_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCwsRegoMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3638,6 +3732,7 @@ pub fn update_cws_rego_module(req: UpdateCwsRegoModuleRequest) -> UpdateCwsRegoM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCwsRegoModule", method: "ZeroTrust/UpdateCwsRegoModule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/rego-modules/{rego_module_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rego_module_id", .Str(req.rego_module_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rego_module_id", distilled.to_value(req.rego_module_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCwsRegoModuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3664,6 +3759,7 @@ pub fn update_cws_tenant_structure(req: UpdateCwsTenantStructureRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCwsTenantStructure", method: "ZeroTrust/UpdateCwsTenantStructure", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures/{structure_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.structure_id", .Str(req.structure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("structure_id", distilled.to_value(req.structure_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCwsTenantStructureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3693,6 +3789,7 @@ pub fn update_cws_tenant_structure_node(req: UpdateCwsTenantStructureNodeRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCwsTenantStructureNode", method: "ZeroTrust/UpdateCwsTenantStructureNode", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/{node_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.structure_id", .Str(req.structure_id.clone())), ("cloudflare.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("structure_id", distilled.to_value(req.structure_id)), ("node_id", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCwsTenantStructureNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3719,6 +3816,7 @@ pub fn update_cws_workload(req: UpdateCwsWorkloadRequest) -> UpdateCwsWorkloadRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCwsWorkload", method: "ZeroTrust/UpdateCwsWorkload", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/cws/workloads/{workload_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workload_id", .Str(req.workload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workload_id", distilled.to_value(req.workload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCwsWorkloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3742,6 +3840,7 @@ pub fn update_device(req: UpdateDeviceRequest) -> UpdateDeviceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateDevice", method: "ZeroTrust/UpdateDevice", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/devices/physical-devices/{device_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("device_id", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3768,6 +3867,7 @@ pub fn update_device_deployment_group(req: UpdateDeviceDeploymentGroupRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateDeviceDeploymentGroup", method: "ZeroTrust/UpdateDeviceDeploymentGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/devices/deployment-groups/{group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateDeviceDeploymentGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

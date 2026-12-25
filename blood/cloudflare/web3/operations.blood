@@ -32,6 +32,7 @@ pub fn create_hostname(req: CreateHostnameRequest) -> CreateHostnameResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateHostname", method: "Web3/CreateHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hostname_match(f) }, { res, mode => distilled.json_body<CreateHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn create_hostname_ipfs_universal_path_content_list_entry(req: CreateHostnam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateHostnameIpfsUniversalPathContentListEntry", method: "Web3/CreateHostnameIpfsUniversalPathContentListEntry", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateHostnameIpfsUniversalPathContentListEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn delete_hostname(req: DeleteHostnameRequest) -> DeleteHostnameResponse
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteHostname", method: "Web3/DeleteHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hostname_match(f) }, { res, mode => distilled.json_body<DeleteHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +113,7 @@ pub fn delete_hostname_ipfs_universal_path_content_list_entry(req: DeleteHostnam
     distilled.push_label(mut target, "content_list_entry_identifier", req.content_list_entry_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteHostnameIpfsUniversalPathContentListEntry", method: "Web3/DeleteHostnameIpfsUniversalPathContentListEntry", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.content_list_entry_identifier", .Str(req.content_list_entry_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier)), ("content_list_entry_identifier", distilled.to_value(req.content_list_entry_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteHostnameIpfsUniversalPathContentListEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn edit_hostname(req: EditHostnameRequest) -> EditHostnameResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditHostname", method: "Web3/EditHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_hostname_match(f) }, { res, mode => distilled.json_body<EditHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +173,7 @@ pub fn get_hostname(req: GetHostnameRequest) -> GetHostnameResponse
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetHostname", method: "Web3/GetHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hostname_match(f) }, { res, mode => distilled.json_body<GetHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +204,7 @@ pub fn get_hostname_ipfs_universal_path_content_list(req: GetHostnameIpfsUnivers
     target.push("/ipfs_universal_path/content_list")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetHostnameIpfsUniversalPathContentList", method: "Web3/GetHostnameIpfsUniversalPathContentList", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hostname_ipfs_universal_path_content_list_match(f) }, { res, mode => distilled.json_body<GetHostnameIpfsUniversalPathContentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +230,7 @@ pub fn get_hostname_ipfs_universal_path_content_list_entry(req: GetHostnameIpfsU
     distilled.push_label(mut target, "content_list_entry_identifier", req.content_list_entry_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetHostnameIpfsUniversalPathContentListEntry", method: "Web3/GetHostnameIpfsUniversalPathContentListEntry", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.content_list_entry_identifier", .Str(req.content_list_entry_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier)), ("content_list_entry_identifier", distilled.to_value(req.content_list_entry_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetHostnameIpfsUniversalPathContentListEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -249,6 +257,7 @@ pub fn list_hostname_ipfs_universal_path_content_list_entries(req: ListHostnameI
     target.push("/ipfs_universal_path/content_list/entries")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListHostnameIpfsUniversalPathContentListEntries", method: "Web3/ListHostnameIpfsUniversalPathContentListEntries", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hostname_ipfs_universal_path_content_list_entries_match(f) }, { res, mode => distilled.json_body<ListHostnameIpfsUniversalPathContentListEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +284,7 @@ pub fn list_hostnames(req: ListHostnamesRequest) -> Option<Vec<Web3Hostname>>
     target.push("/web3/hostnames")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListHostnames", method: "Web3/ListHostnames", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hostnames_match(f) }, { res, mode => distilled.json_body<Option<Vec<Web3Hostname>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +321,7 @@ pub fn update_hostname_ipfs_universal_path_content_list(req: UpdateHostnameIpfsU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateHostnameIpfsUniversalPathContentList", method: "Web3/UpdateHostnameIpfsUniversalPathContentList", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_hostname_ipfs_universal_path_content_list_match(f) }, { res, mode => distilled.json_body<UpdateHostnameIpfsUniversalPathContentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +355,7 @@ pub fn update_hostname_ipfs_universal_path_content_list_entry(req: UpdateHostnam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateHostnameIpfsUniversalPathContentListEntry", method: "Web3/UpdateHostnameIpfsUniversalPathContentListEntry", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/web3/hostnames/{identifier}/ipfs_universal_path/content_list/entries/{content_list_entry_identifier}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.identifier", .Str(req.identifier.clone())), ("cloudflare.content_list_entry_identifier", .Str(req.content_list_entry_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("identifier", distilled.to_value(req.identifier)), ("content_list_entry_identifier", distilled.to_value(req.content_list_entry_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateHostnameIpfsUniversalPathContentListEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -47,6 +47,7 @@ pub fn get_timezone_timezone_by_coordinates(req: GetTimezoneTimezoneByCoordinate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/timezone/byCoordinates/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsTimezone.GetTimezoneTimezoneByCoordinates", method: "MapsTimezone/GetTimezoneTimezoneByCoordinates", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("options", distilled.told(req.options)), ("timeStamp", distilled.told(req.time_stamp)), ("transitionsFrom", distilled.told(req.transitions_from)), ("transitionsYears", distilled.told(req.transitions_years)), ("query", distilled.to_value(req.query)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TimezoneResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -89,6 +90,7 @@ pub fn get_timezone_timezone_by_id(req: GetTimezoneTimezoneByIDRequest) -> Timez
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/timezone/byId/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsTimezone.GetTimezoneTimezoneByID", method: "MapsTimezone/GetTimezoneTimezoneByID", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("options", distilled.told(req.options)), ("timeStamp", distilled.told(req.time_stamp)), ("transitionsFrom", distilled.told(req.transitions_from)), ("transitionsYears", distilled.told(req.transitions_years)), ("query", distilled.to_value(req.query)), ("x-ms-client-id", distilled.told(req.x_ms_client_id)), ("Accept-Language", distilled.told(req.accept_language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TimezoneResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -115,6 +117,7 @@ pub fn get_timezone_timezone_enum_iana(req: GetTimezoneTimezoneEnumIANARequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/timezone/enumIana/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsTimezone.GetTimezoneTimezoneEnumIANA", method: "MapsTimezone/GetTimezoneTimezoneEnumIANA", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<IanaId>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -140,6 +143,7 @@ pub fn get_timezone_timezone_enum_windows(req: GetTimezoneTimezoneEnumWindowsReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/timezone/enumWindows/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsTimezone.GetTimezoneTimezoneEnumWindows", method: "MapsTimezone/GetTimezoneTimezoneEnumWindows", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<TimezoneWindows>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -166,6 +170,7 @@ pub fn get_timezone_timezone_iana_version(req: GetTimezoneTimezoneIANAVersionReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/timezone/ianaVersion/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsTimezone.GetTimezoneTimezoneIANAVersion", method: "MapsTimezone/GetTimezoneTimezoneIANAVersion", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TimezoneIanaVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -197,6 +202,7 @@ pub fn get_timezone_timezone_windows_to_iana(req: GetTimezoneTimezoneWindowsToIA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/timezone/windowsToIana/{format}"))]
     distilled.set_fact(mut facts, "azure.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "MapsTimezone.GetTimezoneTimezoneWindowsToIANA", method: "MapsTimezone/GetTimezoneTimezoneWindowsToIANA", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.told(req.endpoint)), ("format", distilled.to_value(req.format)), ("query", distilled.to_value(req.query)), ("territory", distilled.told(req.territory)), ("x-ms-client-id", distilled.told(req.x_ms_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<IanaId>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

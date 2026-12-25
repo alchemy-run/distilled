@@ -31,6 +31,7 @@ pub fn create_project_group(req: CreateProjectGroupRequest) -> ProjectGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateProjectGroup", method: "ProjectGroups/CreateProjectGroup", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_group_match(f) }, { res, mode => distilled.json_body<ProjectGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn delete_project_group(req: DeleteProjectGroupRequest) -> ProjectGroup
     distilled.push_label(mut target, "project_group_id", req.project_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteProjectGroup", method: "ProjectGroups/DeleteProjectGroup", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_group/{project_group_id}")), ("braintrust.project_group_id", .Str(req.project_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_group_id", distilled.to_value(req.project_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_group_match(f) }, { res, mode => distilled.json_body<ProjectGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn get_project_group(req: GetProjectGroupRequest) -> GetProjectGroupResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetProjectGroup", method: "ProjectGroups/GetProjectGroup", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("project_group_name", distilled.told(req.project_group_name)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_group_match(f) }, { res, mode => distilled.json_body<GetProjectGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn get_project_group_by_project_group_id(req: GetProjectGroupByProjectGroupI
     distilled.push_label(mut target, "project_group_id", req.project_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetProjectGroupByProjectGroupId", method: "ProjectGroups/GetProjectGroupByProjectGroupId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_group/{project_group_id}")), ("braintrust.project_group_id", .Str(req.project_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_group_id", distilled.to_value(req.project_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_group_by_project_group_id_match(f) }, { res, mode => distilled.json_body<ProjectGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn put_project_group(req: PutProjectGroupRequest) -> ProjectGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutProjectGroup", method: "ProjectGroups/PutProjectGroup", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_group"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_group_match(f) }, { res, mode => distilled.json_body<ProjectGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn update_project_group(req: UpdateProjectGroupRequest) -> ProjectGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateProjectGroup", method: "ProjectGroups/UpdateProjectGroup", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_group/{project_group_id}")), ("braintrust.project_group_id", .Str(req.project_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_group_id", distilled.to_value(req.project_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_group_match(f) }, { res, mode => distilled.json_body<ProjectGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

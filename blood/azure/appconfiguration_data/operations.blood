@@ -35,6 +35,7 @@ pub fn check_keys(req: CheckKeysRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.CheckKeys", method: "AppconfigurationData/CheckKeys", system: "azure-api", attributes: [("url.template", .Str("/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.told(req.name)), ("After", distilled.told(req.after)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -81,6 +82,7 @@ pub fn check_key_value(req: CheckKeyValueRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.CheckKeyValue", method: "AppconfigurationData/CheckKeyValue", system: "azure-api", attributes: [("url.template", .Str("/kv/{key}")), ("azure.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.to_value(req.key)), ("label", distilled.told(req.label)), ("$$Select", distilled.told(req.select)), ("tags", distilled.told(req.tags)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -135,6 +137,7 @@ pub fn check_key_values(req: CheckKeyValuesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.CheckKeyValues", method: "AppconfigurationData/CheckKeyValues", system: "azure-api", attributes: [("url.template", .Str("/kv"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.told(req.key)), ("label", distilled.told(req.label)), ("After", distilled.told(req.after)), ("$$Select", distilled.told(req.select)), ("snapshot", distilled.told(req.snapshot)), ("tags", distilled.told(req.tags)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -174,6 +177,7 @@ pub fn check_labels(req: CheckLabelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.CheckLabels", method: "AppconfigurationData/CheckLabels", system: "azure-api", attributes: [("url.template", .Str("/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.told(req.name)), ("After", distilled.told(req.after)), ("$$Select", distilled.told(req.select)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -219,6 +223,7 @@ pub fn check_revisions(req: CheckRevisionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.CheckRevisions", method: "AppconfigurationData/CheckRevisions", system: "azure-api", attributes: [("url.template", .Str("/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.told(req.key)), ("label", distilled.told(req.label)), ("After", distilled.told(req.after)), ("$$Select", distilled.told(req.select)), ("tags", distilled.told(req.tags)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -251,6 +256,7 @@ pub fn check_snapshot(req: CheckSnapshotRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.CheckSnapshot", method: "AppconfigurationData/CheckSnapshot", system: "azure-api", attributes: [("url.template", .Str("/snapshots/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("Sync-Token", distilled.told(req.sync_token)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -279,6 +285,7 @@ pub fn check_snapshots(req: CheckSnapshotsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Head, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.CheckSnapshots", method: "AppconfigurationData/CheckSnapshots", system: "azure-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("After", distilled.told(req.after)), ("Sync-Token", distilled.told(req.sync_token)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -319,6 +326,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> CreateSnapshotResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "AppconfigurationData.CreateSnapshot", method: "AppconfigurationData/CreateSnapshot", system: "azure-api", attributes: [("url.template", .Str("/snapshots/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("Sync-Token", distilled.told(req.sync_token))], [], [], [("ETag", "etag"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_snapshot_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -357,6 +365,7 @@ pub fn delete_key_value(req: DeleteKeyValueRequest) -> DeleteKeyValueResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.DeleteKeyValue", method: "AppconfigurationData/DeleteKeyValue", system: "azure-api", attributes: [("url.template", .Str("/kv/{key}")), ("azure.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.to_value(req.key)), ("label", distilled.told(req.label)), ("Sync-Token", distilled.told(req.sync_token)), ("If-Match", distilled.told(req.if_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_key_value_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -398,6 +407,7 @@ pub fn delete_lock(req: DeleteLockRequest) -> DeleteLockResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.DeleteLock", method: "AppconfigurationData/DeleteLock", system: "azure-api", attributes: [("url.template", .Str("/locks/{key}")), ("azure.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.to_value(req.key)), ("label", distilled.told(req.label)), ("Sync-Token", distilled.told(req.sync_token)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_lock_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -429,6 +439,7 @@ pub fn get_keys(req: GetKeysRequest) -> KeyListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "AppconfigurationData.GetKeys", method: "AppconfigurationData/GetKeys", system: "azure-api", attributes: [("url.template", .Str("/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.told(req.name)), ("After", distilled.told(req.after)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KeyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -515,6 +526,7 @@ pub fn get_key_value(req: GetKeyValueRequest) -> GetKeyValueResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.GetKeyValue", method: "AppconfigurationData/GetKeyValue", system: "azure-api", attributes: [("url.template", .Str("/kv/{key}")), ("azure.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.to_value(req.key)), ("label", distilled.told(req.label)), ("$$Select", distilled.told(req.select)), ("tags", distilled.told(req.tags)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_key_value_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -573,6 +585,7 @@ pub fn get_key_values(req: GetKeyValuesRequest) -> KeyValueListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "AppconfigurationData.GetKeyValues", method: "AppconfigurationData/GetKeyValues", system: "azure-api", attributes: [("url.template", .Str("/kv"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.told(req.key)), ("label", distilled.told(req.label)), ("After", distilled.told(req.after)), ("$$Select", distilled.told(req.select)), ("snapshot", distilled.told(req.snapshot)), ("tags", distilled.told(req.tags)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_key_values_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -646,6 +659,7 @@ pub fn get_labels(req: GetLabelsRequest) -> LabelListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "AppconfigurationData.GetLabels", method: "AppconfigurationData/GetLabels", system: "azure-api", attributes: [("url.template", .Str("/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.told(req.name)), ("After", distilled.told(req.after)), ("$$Select", distilled.told(req.select)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LabelListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -702,6 +716,7 @@ pub fn get_operation_details(req: GetOperationDetailsRequest) -> OperationDetail
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.GetOperationDetails", method: "AppconfigurationData/GetOperationDetails", system: "azure-api", attributes: [("url.template", .Str("/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("snapshot", distilled.to_value(req.snapshot)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -754,6 +769,7 @@ pub fn get_revisions(req: GetRevisionsRequest) -> KeyValueListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "AppconfigurationData.GetRevisions", method: "AppconfigurationData/GetRevisions", system: "azure-api", attributes: [("url.template", .Str("/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.told(req.key)), ("label", distilled.told(req.label)), ("After", distilled.told(req.after)), ("$$Select", distilled.told(req.select)), ("tags", distilled.told(req.tags)), ("Sync-Token", distilled.told(req.sync_token)), ("Accept-Datetime", distilled.told(req.accept_datetime)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_revisions_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -831,6 +847,7 @@ pub fn get_snapshot(req: GetSnapshotRequest) -> GetSnapshotResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AppconfigurationData.GetSnapshot", method: "AppconfigurationData/GetSnapshot", system: "azure-api", attributes: [("url.template", .Str("/snapshots/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("$$Select", distilled.told(req.select)), ("Sync-Token", distilled.told(req.sync_token)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => get_snapshot_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -869,6 +886,7 @@ pub fn get_snapshots(req: GetSnapshotsRequest) -> SnapshotListResult
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "AppconfigurationData.GetSnapshots", method: "AppconfigurationData/GetSnapshots", system: "azure-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.told(req.name)), ("After", distilled.told(req.after)), ("$$Select", distilled.told(req.select)), ("status", distilled.told(req.status)), ("Sync-Token", distilled.told(req.sync_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SnapshotListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -956,6 +974,7 @@ pub fn put_key_value(req: PutKeyValueRequest) -> PutKeyValueResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "AppconfigurationData.PutKeyValue", method: "AppconfigurationData/PutKeyValue", system: "azure-api", attributes: [("url.template", .Str("/kv/{key}")), ("azure.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.to_value(req.key)), ("label", distilled.told(req.label)), ("Sync-Token", distilled.told(req.sync_token)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => put_key_value_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -998,6 +1017,7 @@ pub fn put_lock(req: PutLockRequest) -> PutLockResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "AppconfigurationData.PutLock", method: "AppconfigurationData/PutLock", system: "azure-api", attributes: [("url.template", .Str("/locks/{key}")), ("azure.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("key", distilled.to_value(req.key)), ("label", distilled.told(req.label)), ("Sync-Token", distilled.told(req.sync_token)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => put_lock_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1042,6 +1062,7 @@ pub fn update_snapshot(req: UpdateSnapshotRequest) -> UpdateSnapshotResponse
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "AppconfigurationData.UpdateSnapshot", method: "AppconfigurationData/UpdateSnapshot", system: "azure-api", attributes: [("url.template", .Str("/snapshots/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("Sync-Token", distilled.told(req.sync_token)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_snapshot_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

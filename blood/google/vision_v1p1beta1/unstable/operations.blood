@@ -37,6 +37,7 @@ pub fn annotate_files(req: AnnotateFilesRequest) -> GoogleCloudVisionV1p1beta1Ba
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateFiles", method: "vision/AnnotateFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/files:annotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_files_match(f) }, { res, mode => distilled.json_body<GoogleCloudVisionV1p1beta1BatchAnnotateFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn annotate_images(req: AnnotateImagesRequest) -> GoogleCloudVisionV1p1beta1
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateImages", method: "vision/AnnotateImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/images:annotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_images_match(f) }, { res, mode => distilled.json_body<GoogleCloudVisionV1p1beta1BatchAnnotateImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn annotate_projects_files(req: AnnotateProjectsFilesRequest) -> GoogleCloud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateProjectsFiles", method: "vision/AnnotateProjectsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/{+parent}/files:annotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_projects_files_match(f) }, { res, mode => distilled.json_body<GoogleCloudVisionV1p1beta1BatchAnnotateFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn annotate_projects_images(req: AnnotateProjectsImagesRequest) -> GoogleClo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateProjectsImages", method: "vision/AnnotateProjectsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/{+parent}/images:annotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_projects_images_match(f) }, { res, mode => distilled.json_body<GoogleCloudVisionV1p1beta1BatchAnnotateImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn annotate_projects_locations_files(req: AnnotateProjectsLocationsFilesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateProjectsLocationsFiles", method: "vision/AnnotateProjectsLocationsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/{+parent}/files:annotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_projects_locations_files_match(f) }, { res, mode => distilled.json_body<GoogleCloudVisionV1p1beta1BatchAnnotateFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +247,7 @@ pub fn annotate_projects_locations_images(req: AnnotateProjectsLocationsImagesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AnnotateProjectsLocationsImages", method: "vision/AnnotateProjectsLocationsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/{+parent}/images:annotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_projects_locations_images_match(f) }, { res, mode => distilled.json_body<GoogleCloudVisionV1p1beta1BatchAnnotateImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +291,7 @@ pub fn async_batch_annotate_files(req: AsyncBatchAnnotateFilesRequest) -> Operat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateFiles", method: "vision/AsyncBatchAnnotateFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/files:asyncBatchAnnotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_files_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +337,7 @@ pub fn async_batch_annotate_images(req: AsyncBatchAnnotateImagesRequest) -> Oper
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateImages", method: "vision/AsyncBatchAnnotateImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/images:asyncBatchAnnotate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_images_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -374,6 +382,7 @@ pub fn async_batch_annotate_projects_files(req: AsyncBatchAnnotateProjectsFilesR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateProjectsFiles", method: "vision/AsyncBatchAnnotateProjectsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/{+parent}/files:asyncBatchAnnotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_projects_files_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +429,7 @@ pub fn async_batch_annotate_projects_images(req: AsyncBatchAnnotateProjectsImage
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateProjectsImages", method: "vision/AsyncBatchAnnotateProjectsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/{+parent}/images:asyncBatchAnnotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_projects_images_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +474,7 @@ pub fn async_batch_annotate_projects_locations_files(req: AsyncBatchAnnotateProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateProjectsLocationsFiles", method: "vision/AsyncBatchAnnotateProjectsLocationsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/{+parent}/files:asyncBatchAnnotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_projects_locations_files_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +521,7 @@ pub fn async_batch_annotate_projects_locations_images(req: AsyncBatchAnnotatePro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vision.AsyncBatchAnnotateProjectsLocationsImages", method: "vision/AsyncBatchAnnotateProjectsLocationsImages", system: "gcp-api", attributes: [("gcp.client.service", .Str("vision")), ("url.template", .Str("v1p1beta1/{+parent}/images:asyncBatchAnnotate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => async_batch_annotate_projects_locations_images_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

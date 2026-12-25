@@ -32,6 +32,7 @@ pub fn acquire_lease(req: AcquireLeaseRequest) -> AcquireLeaseResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.AcquireLease", method: "DevBoxService/AcquireLease", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/AcquireLease"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "connectToken"], [], []) }
     match move distilled.execute(op, to, call, { f => acquire_lease_match(f) }, { res, mode => distilled.json_body<AcquireLeaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn activate(req: ActivateRequest) -> ActivateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.Activate", method: "DevBoxService/Activate", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/Activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "connectToken"], ["privateSshKey"], []) }
     match move distilled.execute(op, to, call, { f => activate_match(f) }, { res, mode => distilled.json_body<ActivateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn connect_begin_devin_outpost(req: ConnectBeginDevinOutpostRequest) -> Conn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ConnectBeginDevinOutpost", method: "DevBoxService/ConnectBeginDevinOutpost", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/BeginDevinOutpostConnect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => connect_begin_devin_outpost_match(f) }, { res, mode => distilled.json_body<ConnectBeginDevinOutpostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +189,7 @@ pub fn create(req: CreateRequest) -> CreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.Create", method: "DevBoxService/Create", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/Create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "connectToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_match(f) }, { res, mode => distilled.json_body<CreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +230,7 @@ pub fn create_blueprint(req: CreateBlueprintRequest) -> CreateBlueprintResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateBlueprint", method: "DevBoxService/CreateBlueprint", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/CreateBlueprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["claudeApiKey", "claudeEnvironmentKey", "claudeWebhookSigningKey", "cursorApiKey", "devinConnectCode"], [], []) }
     match move distilled.execute(op, to, call, { f => create_blueprint_match(f) }, { res, mode => distilled.json_body<CreateBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +276,7 @@ pub fn create_from_blueprint(req: CreateFromBlueprintRequest) -> CreateFromBluep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateFromBlueprint", method: "DevBoxService/CreateFromBlueprint", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/CreateFromBlueprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "connectToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_from_blueprint_match(f) }, { res, mode => distilled.json_body<CreateFromBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +323,7 @@ pub fn create_from_devbox(req: CreateFromDevboxRequest) -> CreateFromDevboxRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateFromDevbox", method: "DevBoxService/CreateFromDevbox", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/CreateFromDevbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "connectToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_from_devbox_match(f) }, { res, mode => distilled.json_body<CreateFromDevboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +370,7 @@ pub fn create_from_template(req: CreateFromTemplateRequest) -> CreateFromTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateFromTemplate", method: "DevBoxService/CreateFromTemplate", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/CreateFromTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "connectToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_from_template_match(f) }, { res, mode => distilled.json_body<CreateFromTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +410,7 @@ pub fn create_integration(req: CreateIntegrationRequest) -> CreateIntegrationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateIntegration", method: "DevBoxService/CreateIntegration", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/CreateIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["claudeApiKey", "claudeEnvironmentKey", "claudeWebhookSigningKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => distilled.json_body<CreateIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +450,7 @@ pub fn create_repository(req: CreateRepositoryRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateRepository", method: "DevBoxService/CreateRepository", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/CreateRepository"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +492,7 @@ pub fn create_template(req: CreateTemplateRequest) -> CreateTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateTemplate", method: "DevBoxService/CreateTemplate", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/CreateTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["claudeApiKey", "claudeEnvironmentKey", "claudeWebhookSigningKey", "cursorApiKey", "devinConnectCode"], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_match(f) }, { res, mode => distilled.json_body<CreateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -521,6 +532,7 @@ pub fn delete_integration(req: DeleteIntegrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DeleteIntegration", method: "DevBoxService/DeleteIntegration", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/DeleteIntegration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +575,7 @@ pub fn describe_image(req: DescribeImageRequest) -> DescribeImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DescribeImage", method: "DevBoxService/DescribeImage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/DescribeImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_image_match(f) }, { res, mode => distilled.json_body<DescribeImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -605,6 +618,7 @@ pub fn ensure_blueprint(req: EnsureBlueprintRequest) -> EnsureBlueprintResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.EnsureBlueprint", method: "DevBoxService/EnsureBlueprint", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/EnsureBlueprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["claudeApiKey", "claudeEnvironmentKey", "claudeWebhookSigningKey", "cursorApiKey", "devinConnectCode"], [], []) }
     match move distilled.execute(op, to, call, { f => ensure_blueprint_match(f) }, { res, mode => distilled.json_body<EnsureBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +658,7 @@ pub fn expire(req: ExpireRequest) -> ExpireResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.Expire", method: "DevBoxService/Expire", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/Expire"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expire_match(f) }, { res, mode => distilled.json_body<ExpireResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +698,7 @@ pub fn expire_blueprint(req: ExpireBlueprintRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ExpireBlueprint", method: "DevBoxService/ExpireBlueprint", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ExpireBlueprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expire_blueprint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +741,7 @@ pub fn expire_image(req: ExpireImageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ExpireImage", method: "DevBoxService/ExpireImage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ExpireImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expire_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +782,7 @@ pub fn expire_template(req: ExpireTemplateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ExpireTemplate", method: "DevBoxService/ExpireTemplate", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ExpireTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => expire_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +826,7 @@ pub fn fetch(req: FetchRequest) -> FetchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.Fetch", method: "DevBoxService/Fetch", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/Fetch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["privateSshKey"], []) }
     match move distilled.execute(op, to, call, { f => fetch_match(f) }, { res, mode => distilled.json_body<FetchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +866,7 @@ pub fn fetch_blueprint(req: FetchBlueprintRequest) -> FetchBlueprintResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.FetchBlueprint", method: "DevBoxService/FetchBlueprint", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/FetchBlueprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_blueprint_match(f) }, { res, mode => distilled.json_body<FetchBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +901,7 @@ pub fn fetch_defaults(req: FetchDefaultsRequest) -> FetchDefaultsResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.FetchDefaults", method: "DevBoxService/FetchDefaults", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/FetchDefaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_defaults_match(f) }, { res, mode => distilled.json_body<FetchDefaultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +942,7 @@ pub fn fetch_template(req: FetchTemplateRequest) -> FetchTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.FetchTemplate", method: "DevBoxService/FetchTemplate", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/FetchTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_template_match(f) }, { res, mode => distilled.json_body<FetchTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +983,7 @@ pub fn get_usage(req: GetUsageRequest) -> GetUsageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetUsage", method: "DevBoxService/GetUsage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/GetUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_match(f) }, { res, mode => distilled.json_body<GetUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1023,7 @@ pub fn inspect_image(req: InspectImageRequest) -> InspectImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.InspectImage", method: "DevBoxService/InspectImage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/InspectImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => inspect_image_match(f) }, { res, mode => distilled.json_body<InspectImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1070,7 @@ pub fn list(req: ListRequest) -> ListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.List", method: "DevBoxService/List", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/List"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_match(f) }, { res, mode => distilled.json_body<ListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1146,7 @@ pub fn list_blueprints(req: ListBlueprintsRequest) -> ListBlueprintsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListBlueprints", method: "DevBoxService/ListBlueprints", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ListBlueprints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_blueprints_match(f) }, { res, mode => distilled.json_body<ListBlueprintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1215,7 @@ pub fn list_composable_features(req: ListComposableFeaturesRequest) -> ListCompo
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListComposableFeatures", method: "DevBoxService/ListComposableFeatures", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ListComposableFeatures"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_composable_features_match(f) }, { res, mode => distilled.json_body<ListComposableFeaturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1229,6 +1256,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListImages", method: "DevBoxService/ListImages", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ListImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_images_match(f) }, { res, mode => distilled.json_body<ListImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1325,7 @@ pub fn list_integrations(req: ListIntegrationsRequest) -> ListIntegrationsRespon
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListIntegrations", method: "DevBoxService/ListIntegrations", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ListIntegrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["claudeApiKey", "claudeEnvironmentKey", "claudeWebhookSigningKey"], []) }
     match move distilled.execute(op, to, call, { f => list_integrations_match(f) }, { res, mode => distilled.json_body<ListIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1337,6 +1366,7 @@ pub fn list_snapshots(req: ListSnapshotsRequest) -> ListSnapshotsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListSnapshots", method: "DevBoxService/ListSnapshots", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ListSnapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_snapshots_match(f) }, { res, mode => distilled.json_body<ListSnapshotsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1379,6 +1409,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListTemplates", method: "DevBoxService/ListTemplates", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ListTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_templates_match(f) }, { res, mode => distilled.json_body<ListTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1447,6 +1478,7 @@ pub fn metadata(req: MetadataRequest) -> MetadataResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.Metadata", method: "DevBoxService/Metadata", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/Metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => metadata_match(f) }, { res, mode => distilled.json_body<MetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1481,6 +1513,7 @@ pub fn ping(req: PingRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.Ping", method: "DevBoxService/Ping", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/Ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ping_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1521,6 +1554,7 @@ pub fn register_composable_feature(req: RegisterComposableFeatureRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.RegisterComposableFeature", method: "DevBoxService/RegisterComposableFeature", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/RegisterComposableFeature"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_composable_feature_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1561,6 +1595,7 @@ pub fn release_lease(req: ReleaseLeaseRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ReleaseLease", method: "DevBoxService/ReleaseLease", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/ReleaseLease"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_lease_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1635,7 @@ pub fn remove_composable_feature(req: RemoveComposableFeatureRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.RemoveComposableFeature", method: "DevBoxService/RemoveComposableFeature", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/RemoveComposableFeature"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_composable_feature_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1639,6 +1675,7 @@ pub fn stop(req: StopRequest) -> StopResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.Stop", method: "DevBoxService/Stop", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/Stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_match(f) }, { res, mode => distilled.json_body<StopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1685,6 +1722,7 @@ pub fn update(req: UpdateRequest) -> UpdateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.Update", method: "DevBoxService/Update", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/Update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_match(f) }, { res, mode => distilled.json_body<UpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1726,6 +1764,7 @@ pub fn update_blueprint(req: UpdateBlueprintRequest) -> UpdateBlueprintResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateBlueprint", method: "DevBoxService/UpdateBlueprint", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/UpdateBlueprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["claudeApiKey", "claudeEnvironmentKey", "claudeWebhookSigningKey", "cursorApiKey", "devinConnectCode"], [], []) }
     match move distilled.execute(op, to, call, { f => update_blueprint_match(f) }, { res, mode => distilled.json_body<UpdateBlueprintResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1766,6 +1805,7 @@ pub fn update_defaults(req: UpdateDefaultsRequest) -> UpdateDefaultsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateDefaults", method: "DevBoxService/UpdateDefaults", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/UpdateDefaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_defaults_match(f) }, { res, mode => distilled.json_body<UpdateDefaultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1808,6 +1848,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> UpdateTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateTemplate", method: "DevBoxService/UpdateTemplate", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/UpdateTemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["claudeApiKey", "claudeEnvironmentKey", "claudeWebhookSigningKey", "cursorApiKey", "devinConnectCode"], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { res, mode => distilled.json_body<UpdateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1851,6 +1892,7 @@ pub fn wire_image(req: WireImageRequest) -> WireImageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.WireImage", method: "DevBoxService/WireImage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.private.devbox.v1beta.DevBoxService/WireImage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => wire_image_match(f) }, { res, mode => distilled.json_body<WireImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

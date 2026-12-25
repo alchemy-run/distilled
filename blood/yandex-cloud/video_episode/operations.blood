@@ -32,6 +32,7 @@ pub fn create_episode(req: CreateEpisodeRequest) -> CreateEpisodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateEpisode", method: "EpisodeService/CreateEpisode", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateEpisodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_episode(req: DeleteEpisodeRequest) -> DeleteEpisodeResponse
     distilled.push_label(mut target, "episodeId", req.episode_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteEpisode", method: "EpisodeService/DeleteEpisode", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes/{episodeId}")), ("yandex_cloud.episode_id", .Str(req.episode_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("episodeId", distilled.to_value(req.episode_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteEpisodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn download_episode(req: DownloadEpisodeRequest) -> DownloadEpisodeResponse
     target.push(":download")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DownloadEpisode", method: "EpisodeService/DownloadEpisode", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes/{episodeId}:download")), ("yandex_cloud.episode_id", .Str(req.episode_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("episodeId", distilled.to_value(req.episode_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DownloadEpisodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn get_batch(req: GetBatchRequest) -> GetBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.GetBatch", method: "EpisodeService/GetBatch", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes:batchGet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn get_episode(req: GetEpisodeRequest) -> GetEpisodeResponse
     distilled.push_label(mut target, "episodeId", req.episode_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetEpisode", method: "EpisodeService/GetEpisode", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes/{episodeId}")), ("yandex_cloud.episode_id", .Str(req.episode_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("episodeId", distilled.to_value(req.episode_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetEpisodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -122,6 +127,7 @@ pub fn get_manifests(req: GetManifestsRequest) -> GetManifestsResponse
     target.push(":getManifests")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetManifests", method: "EpisodeService/GetManifests", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes/{episodeId}:getManifests")), ("yandex_cloud.episode_id", .Str(req.episode_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("episodeId", distilled.to_value(req.episode_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetManifestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -146,6 +152,7 @@ pub fn get_player_url(req: GetPlayerURLRequest) -> GetPlayerURLResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPlayerURL", method: "EpisodeService/GetPlayerURL", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes/{episodeId}:getPlayerUrl")), ("yandex_cloud.episode_id", .Str(req.episode_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("episodeId", distilled.to_value(req.episode_id)), ("params", distilled.told(req.params)), ("signedUrlExpirationDuration", distilled.told(req.signed_url_expiration_duration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPlayerURLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -179,6 +186,7 @@ pub fn list_episodes(req: ListEpisodesRequest) -> ListEpisodesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListEpisodes", method: "EpisodeService/ListEpisodes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("streamId", distilled.told(req.stream_id)), ("lineId", distilled.told(req.line_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListEpisodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -236,6 +244,7 @@ pub fn perform_action(req: PerformActionRequest) -> PerformActionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.PerformAction", method: "EpisodeService/PerformAction", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes/{episodeId}:performAction")), ("yandex_cloud.episode_id", .Str(req.episode_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("episodeId", distilled.to_value(req.episode_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<PerformActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -267,6 +276,7 @@ pub fn update_episode(req: UpdateEpisodeRequest) -> UpdateEpisodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateEpisode", method: "EpisodeService/UpdateEpisode", system: "yandex-cloud-api", attributes: [("url.template", .Str("/video/v1/episodes/{episodeId}")), ("yandex_cloud.episode_id", .Str(req.episode_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("episodeId", distilled.to_value(req.episode_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateEpisodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

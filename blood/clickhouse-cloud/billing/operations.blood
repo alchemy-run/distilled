@@ -24,6 +24,7 @@ pub fn get_usage_cost(req: GetUsageCostRequest) -> UsageCost
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetUsageCost", method: "Billing/GetUsageCost", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/usageCost")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("from_date", distilled.to_value(req.from_date)), ("to_date", distilled.to_value(req.to_date)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<UsageCost>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

@@ -22,6 +22,7 @@ pub fn create_o_auth_client_secret(req: CreateOAuthClientSecretRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateOAuthClientSecret", method: "OAuthClientSecretService/CreateOAuthClientSecret", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/oauthClientSecrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateOAuthClientSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_o_auth_client_secret(req: DeleteOAuthClientSecretRequest) -> Delet
     distilled.push_label(mut target, "oauthClientSecretId", req.oauth_client_secret_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteOAuthClientSecret", method: "OAuthClientSecretService/DeleteOAuthClientSecret", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/oauthClientSecrets/{oauthClientSecretId}")), ("yandex_cloud.oauth_client_secret_id", .Str(req.oauth_client_secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("oauthClientSecretId", distilled.to_value(req.oauth_client_secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteOAuthClientSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn get_o_auth_client_secret(req: GetOAuthClientSecretRequest) -> GetOAuthCli
     distilled.push_label(mut target, "oauthClientSecretId", req.oauth_client_secret_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetOAuthClientSecret", method: "OAuthClientSecretService/GetOAuthClientSecret", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/oauthClientSecrets/{oauthClientSecretId}")), ("yandex_cloud.oauth_client_secret_id", .Str(req.oauth_client_secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("oauthClientSecretId", distilled.to_value(req.oauth_client_secret_id))], [], ["maskedSecret"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetOAuthClientSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -76,6 +79,7 @@ pub fn list_o_auth_client_secrets(req: ListOAuthClientSecretsRequest) -> ListOAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOAuthClientSecrets", method: "OAuthClientSecretService/ListOAuthClientSecrets", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iam/v1/oauthClientSecrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("oauthClientId", distilled.told(req.oauth_client_id))], [], ["maskedSecret"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOAuthClientSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

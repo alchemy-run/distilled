@@ -35,6 +35,7 @@ pub fn bulk_apply_records(req: BulkApplyRecordsRequest) -> BulkApplyRecordsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkApplyRecords", method: "Dns/BulkApplyRecords", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/batch")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("include_shadow_metadata", distilled.told(req.include_shadow_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkApplyRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -83,6 +84,7 @@ pub fn create_record(req: CreateRecordRequest) -> Option<DnsRecordResponse>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRecord", method: "Dns/CreateRecord", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("include_shadow_metadata", distilled.told(req.include_shadow_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_record_match(f) }, { res, mode => distilled.json_body<Option<DnsRecordResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn create_view(req: CreateViewRequest) -> CreateViewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateView", method: "Dns/CreateView", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/views")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_view_match(f) }, { res, mode => distilled.json_body<CreateViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn create_zone_transfer_acl(req: CreateZoneTransferAclRequest) -> CreateZone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateZoneTransferAcl", method: "Dns/CreateZoneTransferAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/acls")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateZoneTransferAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -167,6 +171,7 @@ pub fn create_zone_transfer_incoming(req: CreateZoneTransferIncomingRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateZoneTransferIncoming", method: "Dns/CreateZoneTransferIncoming", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/incoming")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateZoneTransferIncomingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -195,6 +200,7 @@ pub fn create_zone_transfer_outgoing(req: CreateZoneTransferOutgoingRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateZoneTransferOutgoing", method: "Dns/CreateZoneTransferOutgoing", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/outgoing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_zone_transfer_outgoing_match(f) }, { res, mode => distilled.json_body<CreateZoneTransferOutgoingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +226,7 @@ pub fn create_zone_transfer_peer(req: CreateZoneTransferPeerRequest) -> CreateZo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateZoneTransferPeer", method: "Dns/CreateZoneTransferPeer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/peers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateZoneTransferPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -244,6 +251,7 @@ pub fn create_zone_transfer_tsig(req: CreateZoneTransferTsigRequest) -> CreateZo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateZoneTransferTsig", method: "Dns/CreateZoneTransferTsig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/tsigs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateZoneTransferTsigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -265,6 +273,7 @@ pub fn delete_dnssec(req: DeleteDnssecRequest) -> Option<str>
     target.push("/dnssec")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDnssec", method: "Dns/DeleteDnssec", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dnssec")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dnssec_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +299,7 @@ pub fn delete_record(req: DeleteRecordRequest) -> DeleteRecordResponse
     distilled.push_label(mut target, "dns_record_id", req.dns_record_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRecord", method: "Dns/DeleteRecord", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/{dns_record_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.dns_record_id", .Str(req.dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dns_record_id", distilled.to_value(req.dns_record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_record_match(f) }, { res, mode => distilled.json_body<DeleteRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +326,7 @@ pub fn delete_view(req: DeleteViewRequest) -> DeleteViewResponse
     distilled.push_label(mut target, "view_id", req.view_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteView", method: "Dns/DeleteView", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/views/{view_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_view_match(f) }, { res, mode => distilled.json_body<DeleteViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +352,7 @@ pub fn delete_zone_transfer_acl(req: DeleteZoneTransferAclRequest) -> DeleteZone
     distilled.push_label(mut target, "acl_id", req.acl_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteZoneTransferAcl", method: "Dns/DeleteZoneTransferAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/acls/{acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_zone_transfer_acl_match(f) }, { res, mode => distilled.json_body<DeleteZoneTransferAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +378,7 @@ pub fn delete_zone_transfer_incoming(req: DeleteZoneTransferIncomingRequest) -> 
     target.push("/secondary_dns/incoming")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteZoneTransferIncoming", method: "Dns/DeleteZoneTransferIncoming", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/incoming")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_zone_transfer_incoming_match(f) }, { res, mode => distilled.json_body<DeleteZoneTransferIncomingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +404,7 @@ pub fn delete_zone_transfer_outgoing(req: DeleteZoneTransferOutgoingRequest) -> 
     target.push("/secondary_dns/outgoing")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteZoneTransferOutgoing", method: "Dns/DeleteZoneTransferOutgoing", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/outgoing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_zone_transfer_outgoing_match(f) }, { res, mode => distilled.json_body<DeleteZoneTransferOutgoingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +431,7 @@ pub fn delete_zone_transfer_peer(req: DeleteZoneTransferPeerRequest) -> DeleteZo
     distilled.push_label(mut target, "peer_id", req.peer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteZoneTransferPeer", method: "Dns/DeleteZoneTransferPeer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/peers/{peer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("peer_id", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_zone_transfer_peer_match(f) }, { res, mode => distilled.json_body<DeleteZoneTransferPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +457,7 @@ pub fn delete_zone_transfer_tsig(req: DeleteZoneTransferTsigRequest) -> DeleteZo
     distilled.push_label(mut target, "tsig_id", req.tsig_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteZoneTransferTsig", method: "Dns/DeleteZoneTransferTsig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/tsigs/{tsig_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tsig_id", .Str(req.tsig_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tsig_id", distilled.to_value(req.tsig_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_zone_transfer_tsig_match(f) }, { res, mode => distilled.json_body<DeleteZoneTransferTsigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +483,7 @@ pub fn disable_zone_transfer_outgoing(req: DisableZoneTransferOutgoingRequest) -
     target.push("/secondary_dns/outgoing/disable")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.DisableZoneTransferOutgoing", method: "Dns/DisableZoneTransferOutgoing", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/outgoing/disable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_zone_transfer_outgoing_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -500,6 +517,7 @@ pub fn edit_dnssec(req: EditDnssecRequest) -> EditDnssecResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditDnssec", method: "Dns/EditDnssec", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dnssec")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_dnssec_match(f) }, { res, mode => distilled.json_body<EditDnssecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +560,7 @@ pub fn edit_record(req: EditRecordRequest) -> Option<DnsRecordResponse>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRecord", method: "Dns/EditRecord", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/{dns_record_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.dns_record_id", .Str(req.dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dns_record_id", distilled.to_value(req.dns_record_id)), ("include_shadow_metadata", distilled.told(req.include_shadow_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<DnsRecordResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -570,6 +589,7 @@ pub fn edit_settings_for_account(req: EditSettingsForAccountRequest) -> EditSett
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettingsForAccount", method: "Dns/EditSettingsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_settings_for_account_match(f) }, { res, mode => distilled.json_body<EditSettingsForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -607,6 +627,7 @@ pub fn edit_settings_for_zone(req: EditSettingsForZoneRequest) -> EditSettingsFo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettingsForZone", method: "Dns/EditSettingsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_settings_for_zone_match(f) }, { res, mode => distilled.json_body<EditSettingsForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +661,7 @@ pub fn edit_view(req: EditViewRequest) -> EditViewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditView", method: "Dns/EditView", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/views/{view_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_view_match(f) }, { res, mode => distilled.json_body<EditViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +686,7 @@ pub fn enable_zone_transfer_outgoing(req: EnableZoneTransferOutgoingRequest) -> 
     target.push("/secondary_dns/outgoing/enable")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.EnableZoneTransferOutgoing", method: "Dns/EnableZoneTransferOutgoing", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/outgoing/enable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_zone_transfer_outgoing_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -736,6 +759,7 @@ pub fn export_record(req: ExportRecordRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ExportRecord", method: "Dns/ExportRecord", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/export")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("include_generated_records", distilled.told(req.include_generated_records)), ("type", distilled.told(req.r#type)), ("proxied", distilled.told(req.proxied)), ("match", distilled.told(req.r#match)), ("search", distilled.told(req.search)), ("tag_match", distilled.told(req.tag_match)), ("include_shadow_metadata", distilled.told(req.include_shadow_metadata)), ("shadowed_by_name", distilled.told(req.shadowed_by_name)), ("shadowing_name", distilled.told(req.shadowing_name)), ("name", distilled.told(req.name)), ("content", distilled.told(req.content)), ("comment", distilled.told(req.comment)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -752,6 +776,7 @@ pub fn force_zone_transfer_axfr(req: ForceZoneTransferAxfrRequest) -> Option<str
     target.push("/secondary_dns/force_axfr")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.ForceZoneTransferAxfr", method: "Dns/ForceZoneTransferAxfr", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/force_axfr")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -768,6 +793,7 @@ pub fn force_zone_transfer_outgoing_notify(req: ForceZoneTransferOutgoingNotifyR
     target.push("/secondary_dns/outgoing/force_notify")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.ForceZoneTransferOutgoingNotify", method: "Dns/ForceZoneTransferOutgoingNotify", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/outgoing/force_notify")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -807,6 +833,7 @@ pub fn get_analytics_report(req: GetAnalyticsReportRequest) -> GetAnalyticsRepor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAnalyticsReport", method: "Dns/GetAnalyticsReport", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_analytics/report")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("metrics", distilled.told(req.metrics)), ("dimensions", distilled.told(req.dimensions)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAnalyticsReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -849,6 +876,7 @@ pub fn get_analytics_report_bytime(req: GetAnalyticsReportBytimeRequest) -> GetA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAnalyticsReportBytime", method: "Dns/GetAnalyticsReportBytime", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_analytics/report/bytime")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("metrics", distilled.told(req.metrics)), ("dimensions", distilled.told(req.dimensions)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("filters", distilled.told(req.filters)), ("time_delta", distilled.told(req.time_delta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAnalyticsReportBytimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -870,6 +898,7 @@ pub fn get_dnssec(req: GetDnssecRequest) -> GetDnssecResponse
     target.push("/dnssec")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDnssec", method: "Dns/GetDnssec", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dnssec")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dnssec_match(f) }, { res, mode => distilled.json_body<GetDnssecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -890,6 +919,7 @@ pub fn get_domainconnect_domain_settings(req: GetDomainconnectDomainSettingsRequ
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDomainconnectDomainSettings", method: "Dns/GetDomainconnectDomainSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/dns/domainconnect/v2/{domain}/settings")), ("cloudflare.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -911,6 +941,7 @@ pub fn get_domainconnect_provider_template(req: GetDomainconnectProviderTemplate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDomainconnectProviderTemplate", method: "Dns/GetDomainconnectProviderTemplate", system: "cloudflare-api", attributes: [("url.template", .Str("/dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}")), ("cloudflare.provider", .Str(req.provider.clone())), ("cloudflare.service", .Str(req.r#service.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("service", distilled.to_value(req.r#service)), ("dump", distilled.told(req.dump))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -937,6 +968,7 @@ pub fn get_record(req: GetRecordRequest) -> Option<DnsRecordResponse>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecord", method: "Dns/GetRecord", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/{dns_record_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.dns_record_id", .Str(req.dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dns_record_id", distilled.to_value(req.dns_record_id)), ("include_shadow_metadata", distilled.told(req.include_shadow_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_record_match(f) }, { res, mode => distilled.json_body<Option<DnsRecordResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +990,7 @@ pub fn get_record_usage_for_account(req: GetRecordUsageForAccountRequest) -> Get
     target.push("/dns_records/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecordUsageForAccount", method: "Dns/GetRecordUsageForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_records/usage")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRecordUsageForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -975,6 +1008,7 @@ pub fn get_record_usage_for_zone(req: GetRecordUsageForZoneRequest) -> GetRecord
     target.push("/dns_records/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecordUsageForZone", method: "Dns/GetRecordUsageForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/usage")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRecordUsageForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -991,6 +1025,7 @@ pub fn get_settings_for_account(req: GetSettingsForAccountRequest) -> GetSetting
     target.push("/dns_settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettingsForAccount", method: "Dns/GetSettingsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSettingsForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1012,6 +1047,7 @@ pub fn get_settings_for_zone(req: GetSettingsForZoneRequest) -> GetSettingsForZo
     target.push("/dns_settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettingsForZone", method: "Dns/GetSettingsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_for_zone_match(f) }, { res, mode => distilled.json_body<GetSettingsForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1074,7 @@ pub fn get_view(req: GetViewRequest) -> GetViewResponse
     distilled.push_label(mut target, "view_id", req.view_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetView", method: "Dns/GetView", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/views/{view_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_view_match(f) }, { res, mode => distilled.json_body<GetViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1063,6 +1100,7 @@ pub fn get_zone_transfer_acl(req: GetZoneTransferAclRequest) -> GetZoneTransferA
     distilled.push_label(mut target, "acl_id", req.acl_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetZoneTransferAcl", method: "Dns/GetZoneTransferAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/acls/{acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_zone_transfer_acl_match(f) }, { res, mode => distilled.json_body<GetZoneTransferAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1126,7 @@ pub fn get_zone_transfer_incoming(req: GetZoneTransferIncomingRequest) -> GetZon
     target.push("/secondary_dns/incoming")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetZoneTransferIncoming", method: "Dns/GetZoneTransferIncoming", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/incoming")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_zone_transfer_incoming_match(f) }, { res, mode => distilled.json_body<GetZoneTransferIncomingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1152,7 @@ pub fn get_zone_transfer_outgoing(req: GetZoneTransferOutgoingRequest) -> GetZon
     target.push("/secondary_dns/outgoing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetZoneTransferOutgoing", method: "Dns/GetZoneTransferOutgoing", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/outgoing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_zone_transfer_outgoing_match(f) }, { res, mode => distilled.json_body<GetZoneTransferOutgoingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1173,7 @@ pub fn get_zone_transfer_outgoing_status(req: GetZoneTransferOutgoingStatusReque
     target.push("/secondary_dns/outgoing/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.GetZoneTransferOutgoingStatus", method: "Dns/GetZoneTransferOutgoingStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/outgoing/status")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1155,6 +1196,7 @@ pub fn get_zone_transfer_peer(req: GetZoneTransferPeerRequest) -> GetZoneTransfe
     distilled.push_label(mut target, "peer_id", req.peer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetZoneTransferPeer", method: "Dns/GetZoneTransferPeer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/peers/{peer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("peer_id", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_zone_transfer_peer_match(f) }, { res, mode => distilled.json_body<GetZoneTransferPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1222,7 @@ pub fn get_zone_transfer_tsig(req: GetZoneTransferTsigRequest) -> GetZoneTransfe
     distilled.push_label(mut target, "tsig_id", req.tsig_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetZoneTransferTsig", method: "Dns/GetZoneTransferTsig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/tsigs/{tsig_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tsig_id", .Str(req.tsig_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tsig_id", distilled.to_value(req.tsig_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => get_zone_transfer_tsig_match(f) }, { res, mode => distilled.json_body<GetZoneTransferTsigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1259,7 @@ pub fn import_record(req: ImportRecordRequest) -> ImportRecordResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ImportRecord", method: "Dns/ImportRecord", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/import")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ImportRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1232,6 +1276,7 @@ pub fn list_dnssec_zsks(req: ListDnssecZsksRequest) -> Option<Vec<DnssecZsk>>
     target.push("/dnssec/zsk")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDnssecZsks", method: "Dns/ListDnssecZsks", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dnssec/zsk")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<DnssecZsk>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1311,6 +1356,7 @@ priv fn list_records_linked(req: ListRecordsRequest) -> (Option<Vec<DnsRecordRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRecords", method: "Dns/ListRecords", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("type", distilled.told(req.r#type)), ("proxied", distilled.told(req.proxied)), ("match", distilled.told(req.r#match)), ("search", distilled.told(req.search)), ("tag_match", distilled.told(req.tag_match)), ("cursor", distilled.told(req.cursor)), ("prev_cursor", distilled.told(req.prev_cursor)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("include_shadow_metadata", distilled.told(req.include_shadow_metadata)), ("shadowed_by_name", distilled.told(req.shadowed_by_name)), ("shadowing_name", distilled.told(req.shadowing_name)), ("name", distilled.told(req.name)), ("content", distilled.told(req.content)), ("comment", distilled.told(req.comment)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_records_match(f) }, { res, mode => list_records_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1405,6 +1451,7 @@ priv fn list_views_linked(req: ListViewsRequest) -> (Option<Vec<DnsViewResponse>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListViews", method: "Dns/ListViews", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/dns_settings/views")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("zone_id", distilled.told(req.zone_id)), ("zone_name", distilled.told(req.zone_name)), ("match", distilled.told(req.r#match)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_views_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1462,6 +1509,7 @@ pub fn list_zone_transfer_acls(req: ListZoneTransferAclsRequest) -> Option<Vec<S
     target.push("/secondary_dns/acls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListZoneTransferAcls", method: "Dns/ListZoneTransferAcls", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/acls")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<SecondaryDnsAcl>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1478,6 +1526,7 @@ pub fn list_zone_transfer_peers(req: ListZoneTransferPeersRequest) -> Option<Vec
     target.push("/secondary_dns/peers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListZoneTransferPeers", method: "Dns/ListZoneTransferPeers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/peers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<SecondaryDnsPeer>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1494,6 +1543,7 @@ pub fn list_zone_transfer_tsigs(req: ListZoneTransferTsigsRequest) -> Option<Vec
     target.push("/secondary_dns/tsigs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListZoneTransferTsigs", method: "Dns/ListZoneTransferTsigs", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/tsigs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<SecondaryDnsTsig>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1511,6 +1561,7 @@ pub fn scan_record(req: ScanRecordRequest) -> ScanRecordResponse
     target.push("/dns_records/scan")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.ScanRecord", method: "Dns/ScanRecord", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/scan")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ScanRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1529,6 +1580,7 @@ pub fn scan_record_list(req: ScanRecordListRequest) -> Option<Vec<DnsRecordRespo
     target.push("/dns_records/scan/review")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ScanRecordList", method: "Dns/ScanRecordList", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/scan/review")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<DnsRecordResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1554,6 +1606,7 @@ pub fn scan_record_review(req: ScanRecordReviewRequest) -> ScanRecordReviewRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ScanRecordReview", method: "Dns/ScanRecordReview", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/scan/review")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ScanRecordReviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1573,6 +1626,7 @@ pub fn scan_record_trigger(req: ScanRecordTriggerRequest) -> ScanRecordTriggerRe
     target.push("/dns_records/scan/trigger")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.ScanRecordTrigger", method: "Dns/ScanRecordTrigger", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/scan/trigger")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ScanRecordTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1612,6 +1666,7 @@ pub fn update_record(req: UpdateRecordRequest) -> Option<DnsRecordResponse>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRecord", method: "Dns/UpdateRecord", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/dns_records/{dns_record_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.dns_record_id", .Str(req.dns_record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dns_record_id", distilled.to_value(req.dns_record_id)), ("include_shadow_metadata", distilled.told(req.include_shadow_metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<DnsRecordResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1641,6 +1696,7 @@ pub fn update_zone_transfer_acl(req: UpdateZoneTransferAclRequest) -> UpdateZone
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateZoneTransferAcl", method: "Dns/UpdateZoneTransferAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/acls/{acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_zone_transfer_acl_match(f) }, { res, mode => distilled.json_body<UpdateZoneTransferAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1674,6 +1730,7 @@ pub fn update_zone_transfer_incoming(req: UpdateZoneTransferIncomingRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateZoneTransferIncoming", method: "Dns/UpdateZoneTransferIncoming", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/incoming")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_zone_transfer_incoming_match(f) }, { res, mode => distilled.json_body<UpdateZoneTransferIncomingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1706,6 +1763,7 @@ pub fn update_zone_transfer_outgoing(req: UpdateZoneTransferOutgoingRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateZoneTransferOutgoing", method: "Dns/UpdateZoneTransferOutgoing", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/secondary_dns/outgoing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_zone_transfer_outgoing_match(f) }, { res, mode => distilled.json_body<UpdateZoneTransferOutgoingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1742,6 +1800,7 @@ pub fn update_zone_transfer_peer(req: UpdateZoneTransferPeerRequest) -> UpdateZo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateZoneTransferPeer", method: "Dns/UpdateZoneTransferPeer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/peers/{peer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("peer_id", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_zone_transfer_peer_match(f) }, { res, mode => distilled.json_body<UpdateZoneTransferPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1775,6 +1834,7 @@ pub fn update_zone_transfer_tsig(req: UpdateZoneTransferTsigRequest) -> UpdateZo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateZoneTransferTsig", method: "Dns/UpdateZoneTransferTsig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secondary_dns/tsigs/{tsig_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tsig_id", .Str(req.tsig_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tsig_id", distilled.to_value(req.tsig_id))], ["secret"], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => update_zone_transfer_tsig_match(f) }, { res, mode => distilled.json_body<UpdateZoneTransferTsigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

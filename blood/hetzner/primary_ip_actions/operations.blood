@@ -30,6 +30,7 @@ pub fn assign_primary_ip(req: AssignPrimaryIpRequest) -> AssignPrimaryIpResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/primary_ips/{id}/actions/assign"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.AssignPrimaryIp", method: "PrimaryIpActions/AssignPrimaryIp", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<AssignPrimaryIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn change_primary_ip_dns_ptr(req: ChangePrimaryIpDnsPtrRequest) -> ChangePri
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/primary_ips/{id}/actions/change_dns_ptr"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangePrimaryIpDnsPtr", method: "PrimaryIpActions/ChangePrimaryIpDnsPtr", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangePrimaryIpDnsPtrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn change_primary_ip_protection(req: ChangePrimaryIpProtectionRequest) -> Ch
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/primary_ips/{id}/actions/change_protection"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ChangePrimaryIpProtection", method: "PrimaryIpActions/ChangePrimaryIpProtection", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ChangePrimaryIpProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn get_primary_ips_action(req: GetPrimaryIpsActionRequest) -> GetPrimaryIpsA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/primary_ips/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetPrimaryIpsAction", method: "PrimaryIpActions/GetPrimaryIpsAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetPrimaryIpsActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn list_primary_ip_actions(req: ListPrimaryIpActionsRequest) -> ListPrimaryI
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/primary_ips/{id}/actions"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ListPrimaryIpActions", method: "PrimaryIpActions/ListPrimaryIpActions", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListPrimaryIpActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -194,6 +199,7 @@ pub fn list_primary_ips_actions(req: ListPrimaryIpsActionsRequest) -> ListPrimar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListPrimaryIpsActions", method: "PrimaryIpActions/ListPrimaryIpsActions", system: "hetzner-api", attributes: [("url.template", .Str("/primary_ips/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListPrimaryIpsActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -249,6 +255,7 @@ pub fn unassign_primary_ip(req: UnassignPrimaryIpRequest) -> UnassignPrimaryIpRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/primary_ips/{id}/actions/unassign"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UnassignPrimaryIp", method: "PrimaryIpActions/UnassignPrimaryIp", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UnassignPrimaryIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

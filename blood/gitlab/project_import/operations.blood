@@ -30,6 +30,7 @@ pub fn create_import_bitbucket(req: CreateImportBitbucketRequest) -> ProjectImpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateImportBitbucket", method: "GitLabProjectImport/CreateImportBitbucket", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/import/bitbucket"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["bitbucket_api_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<ProjectImportEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn create_import_bitbucket_server(req: CreateImportBitbucketServerRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateImportBitbucketServer", method: "GitLabProjectImport/CreateImportBitbucketServer", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/import/bitbucket_server"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["personal_access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<ProjectEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -100,6 +102,7 @@ pub fn create_import_github(req: CreateImportGithubRequest) -> ProjectEntity
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateImportGithub", method: "GitLabProjectImport/CreateImportGithub", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/import/github"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["personal_access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<ProjectEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -120,6 +123,7 @@ pub fn create_import_github_cancel(req: CreateImportGithubCancelRequest) -> Proj
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateImportGithubCancel", method: "GitLabProjectImport/CreateImportGithubCancel", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/import/github/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<ProjectImportEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -151,6 +155,7 @@ pub fn create_project_export(req: CreateProjectExportRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectExport", method: "GitLabProjectImport/CreateProjectExport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/export")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -177,6 +182,7 @@ pub fn create_project_export_relation(req: CreateProjectExportRelationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectExportRelation", method: "GitLabProjectImport/CreateProjectExportRelation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/export_relations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn create_project_github_webhook(req: CreateProjectGithubWebhookRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/github/webhooks"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectGithubWebhook", method: "GitLabProjectImport/CreateProjectGithubWebhook", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -221,6 +228,7 @@ pub fn create_project_import_git(req: CreateProjectImportGitRequest) -> APIEntit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectImportGit", method: "GitLabProjectImport/CreateProjectImportGit", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/import/git")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["import_url_password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectImportStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -254,6 +262,7 @@ pub fn create_project_import_github_sync_restore(req: CreateProjectImportGithubS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectImportGithubSyncRestore", method: "GitLabProjectImport/CreateProjectImportGithubSyncRestore", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/import/github/sync/restore")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["personal_access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -329,6 +338,7 @@ pub fn create_projects_import(req: CreateProjectsImportRequest) -> APIEntitiesPr
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectsImport", method: "GitLabProjectImport/CreateProjectsImport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectImportStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -343,6 +353,7 @@ pub fn create_projects_import_authorize(req: CreateProjectsImportAuthorizeReques
     let target: str = "/api/v4/projects/import/authorize"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectsImportAuthorize", method: "GitLabProjectImport/CreateProjectsImportAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/import/authorize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -403,6 +414,7 @@ pub fn create_projects_import_relation(req: CreateProjectsImportRelationRequest)
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectsImportRelation", method: "GitLabProjectImport/CreateProjectsImportRelation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/import-relation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesRelationImportTracker>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -418,6 +430,7 @@ pub fn create_projects_import_relation_authorize(req: CreateProjectsImportRelati
     let target: str = "/api/v4/projects/import-relation/authorize"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectsImportRelationAuthorize", method: "GitLabProjectImport/CreateProjectsImportRelationAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/import-relation/authorize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -464,6 +477,7 @@ pub fn create_projects_remote_import(req: CreateProjectsRemoteImportRequest) -> 
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectsRemoteImport", method: "GitLabProjectImport/CreateProjectsRemoteImport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/remote-import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectImportStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -520,6 +534,7 @@ pub fn create_projects_remote_import_s3(req: CreateProjectsRemoteImportS3Request
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectsRemoteImportS3", method: "GitLabProjectImport/CreateProjectsRemoteImportS3", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/remote-import-s3"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret_access_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectImportStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -544,6 +559,7 @@ pub fn get_project_export(req: GetProjectExportRequest) -> APIEntitiesProjectExp
     target.push("/export")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectExport", method: "GitLabProjectImport/GetProjectExport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/export")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectExportStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -561,6 +577,7 @@ pub fn get_project_export_download(req: GetProjectExportDownloadRequest, f: ([u8
     target.push("/export/download")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectExportDownload", method: "GitLabProjectImport/GetProjectExportDownload", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/export/download")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -589,6 +606,7 @@ pub fn get_project_export_relations_download(req: GetProjectExportRelationsDownl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectExportRelationsDownload", method: "GitLabProjectImport/GetProjectExportRelationsDownload", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/export_relations/download")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("relation", distilled.to_value(req.relation)), ("batched", distilled.told(req.batched)), ("batch_number", distilled.told(req.batch_number))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -614,6 +632,7 @@ pub fn get_project_export_relations_status(req: GetProjectExportRelationsStatusR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectExportRelationsStatus", method: "GitLabProjectImport/GetProjectExportRelationsStatus", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/export_relations/status")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("relation", distilled.told(req.relation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<GetProjectExportRelationsStatusResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -638,6 +657,7 @@ pub fn get_project_import(req: GetProjectImportRequest) -> APIEntitiesProjectImp
     target.push("/import")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectImport", method: "GitLabProjectImport/GetProjectImport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/import")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProjectImportStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -659,6 +679,7 @@ pub fn get_project_relation_imports(req: GetProjectRelationImportsRequest) -> Ve
     target.push("/relation-imports")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectRelationImports", method: "GitLabProjectImport/GetProjectRelationImports", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/relation-imports")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesRelationImportTracker>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

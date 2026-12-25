@@ -22,6 +22,7 @@ pub fn add_trigger(req: AddTriggerRequest) -> AddTriggerResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.AddTrigger", method: "Workflows/AddTrigger", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/triggers/{script_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.script_name", .Str(req.script_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("script_name", distilled.to_value(req.script_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<AddTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateInstance", method: "Workflows/CreateInstance", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<CreateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn create_instance_batch(req: CreateInstanceBatchRequest) -> Option<Vec<Crea
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateInstanceBatch", method: "Workflows/CreateInstanceBatch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/batch")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_batch_match(f) }, { res, mode => distilled.json_body<Option<Vec<CreateInstanceBatchResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +123,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> DeleteInstanceResponse
     distilled.push_label(mut target, "instance_id", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteInstance", method: "Workflows/DeleteInstance", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone())), ("cloudflare.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("instance_id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -145,6 +149,7 @@ pub fn delete_instance_batch(req: DeleteInstanceBatchRequest) -> DeleteInstanceB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteInstanceBatch", method: "Workflows/DeleteInstanceBatch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/batch/delete")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteInstanceBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn delete_trigger(req: DeleteTriggerRequest) -> DeleteTriggerResponse
     distilled.push_label(mut target, "script_name", req.script_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteTrigger", method: "Workflows/DeleteTrigger", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/triggers/{script_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.script_name", .Str(req.script_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("script_name", distilled.to_value(req.script_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -186,6 +192,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> DeleteWorkflowResponse
     distilled.push_label(mut target, "workflow_name", req.workflow_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteWorkflow", method: "Workflows/DeleteWorkflow", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_match(f) }, { res, mode => distilled.json_body<DeleteWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +236,7 @@ pub fn edit_instance_status(req: EditInstanceStatusRequest) -> EditInstanceStatu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditInstanceStatus", method: "Workflows/EditInstanceStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/status")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone())), ("cloudflare.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("instance_id", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_instance_status_match(f) }, { res, mode => distilled.json_body<EditInstanceStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +267,7 @@ pub fn edit_settings(req: EditSettingsRequest) -> EditSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettings", method: "Workflows/EditSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -294,6 +303,7 @@ pub fn get_instance(req: GetInstanceRequest) -> GetInstanceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInstance", method: "Workflows/GetInstance", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone())), ("cloudflare.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("instance_id", distilled.to_value(req.instance_id)), ("simple", distilled.told(req.simple)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_match(f) }, { res, mode => distilled.json_body<GetInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +329,7 @@ pub fn get_instance_batch_termination_status(req: GetInstanceBatchTerminationSta
     target.push("/instances/terminate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInstanceBatchTerminationStatus", method: "Workflows/GetInstanceBatchTerminationStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/terminate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetInstanceBatchTerminationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -350,6 +361,7 @@ pub fn get_instance_step(req: GetInstanceStepRequest) -> GetInstanceStepResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetInstanceStep", method: "Workflows/GetInstanceStep", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/step")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone())), ("cloudflare.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("instance_id", distilled.to_value(req.instance_id)), ("name", distilled.to_value(req.name)), ("type", distilled.to_value(req.r#type)), ("attempt", distilled.told(req.attempt))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetInstanceStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -367,6 +379,7 @@ pub fn get_settings(req: GetSettingsRequest) -> GetSettingsResponse
     target.push("/workflows/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettings", method: "Workflows/GetSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/settings")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -384,6 +397,7 @@ pub fn get_trigger(req: GetTriggerRequest) -> GetTriggerResponse
     distilled.push_label(mut target, "script_name", req.script_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTrigger", method: "Workflows/GetTrigger", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/triggers/{script_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.script_name", .Str(req.script_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("script_name", distilled.to_value(req.script_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -410,6 +424,7 @@ pub fn get_version(req: GetVersionRequest) -> GetVersionResponse
     distilled.push_label(mut target, "version_id", req.version_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVersion", method: "Workflows/GetVersion", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone())), ("cloudflare.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("version_id", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_version_match(f) }, { res, mode => distilled.json_body<GetVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +451,7 @@ pub fn get_version_dag(req: GetVersionDagRequest) -> GetVersionDagResponse
     target.push("/dag")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVersionDag", method: "Workflows/GetVersionDag", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}/dag")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone())), ("cloudflare.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("version_id", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVersionDagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -456,6 +472,7 @@ pub fn get_version_graph(req: GetVersionGraphRequest) -> GetVersionGraphResponse
     target.push("/graph")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVersionGraph", method: "Workflows/GetVersionGraph", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}/graph")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone())), ("cloudflare.version_id", .Str(req.version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("version_id", distilled.to_value(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVersionGraphResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -479,6 +496,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     distilled.push_label(mut target, "workflow_name", req.workflow_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetWorkflow", method: "Workflows/GetWorkflow", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +552,7 @@ priv fn list_instances_linked(req: ListInstancesRequest) -> (Option<Vec<ListInst
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInstances", method: "Workflows/ListInstances", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("direction", distilled.told(req.direction)), ("status", distilled.told(req.status)), ("date_start", distilled.told(req.date_start)), ("date_end", distilled.told(req.date_end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => list_instances_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -615,6 +634,7 @@ priv fn list_versions_linked(req: ListVersionsRequest) -> (Option<Vec<ListVersio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVersions", method: "Workflows/ListVersions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/versions")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_versions_match(f) }, { res, mode => list_versions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +709,7 @@ priv fn list_workflows_linked(req: ListWorkflowsRequest) -> (Option<Vec<ListWork
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListWorkflows", method: "Workflows/ListWorkflows", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_workflows_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -756,6 +777,7 @@ pub fn replace_trigger(req: ReplaceTriggerRequest) -> ReplaceTriggerResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceTrigger", method: "Workflows/ReplaceTrigger", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/triggers/{script_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.script_name", .Str(req.script_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("script_name", distilled.to_value(req.script_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_trigger_match(f) }, { res, mode => distilled.json_body<ReplaceTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +813,7 @@ pub fn send_instance_event(req: SendInstanceEventRequest) -> SendInstanceEventRe
     distilled.push_label(mut target, "event_type", req.event_type)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.SendInstanceEvent", method: "Workflows/SendInstanceEvent", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/events/{event_type}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone())), ("cloudflare.instance_id", .Str(req.instance_id.clone())), ("cloudflare.event_type", .Str(req.event_type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("instance_id", distilled.to_value(req.instance_id)), ("event_type", distilled.to_value(req.event_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_instance_event_match(f) }, { res, mode => distilled.json_body<SendInstanceEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +841,7 @@ pub fn subscribe_instance_token(req: SubscribeInstanceTokenRequest) -> Subscribe
     target.push("/subscribe/token")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.SubscribeInstanceToken", method: "Workflows/SubscribeInstanceToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/subscribe/token")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone())), ("cloudflare.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name)), ("instance_id", distilled.to_value(req.instance_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<SubscribeInstanceTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -840,6 +864,7 @@ pub fn terminate_instance_batch(req: TerminateInstanceBatchRequest) -> Terminate
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.TerminateInstanceBatch", method: "Workflows/TerminateInstanceBatch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}/instances/batch/terminate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<TerminateInstanceBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -875,6 +900,7 @@ pub fn update_workflow(req: UpdateWorkflowRequest) -> UpdateWorkflowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateWorkflow", method: "Workflows/UpdateWorkflow", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workflows/{workflow_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("workflow_name", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

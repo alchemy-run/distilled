@@ -19,6 +19,7 @@ pub fn cancel_sms_batch(req: CancelSmsBatchRequest) -> SmsBatch
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CancelSmsBatch", method: "Sms/CancelSmsBatch", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/batches/{id}/cancel")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_sms_batch(req: CreateSmsBatchRequest) -> SmsBatch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsBatch", method: "Sms/CreateSmsBatch", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/batches")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn create_sms_estimate(req: CreateSmsEstimateRequest) -> SmsJobEstimate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsEstimate", method: "Sms/CreateSmsEstimate", system: "ovh-api", attributes: [("url.template", .Str("/sms/estimate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsJobEstimate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn create_sms_hlr(req: CreateSmsHlrRequest) -> SmsSmsSendingReport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsHlr", method: "Sms/CreateSmsHlr", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/hlr")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsSmsSendingReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn create_sms_job(req: CreateSmsJobRequest) -> SmsSmsSendingReport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsJob", method: "Sms/CreateSmsJob", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/jobs")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsSmsSendingReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -152,6 +157,7 @@ pub fn create_sms_phonebook(req: CreateSmsPhonebookRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.CreateSmsPhonebook", method: "Sms/CreateSmsPhonebook", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/phonebooks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -182,6 +188,7 @@ pub fn create_sms_phonebook_phonebook_contact(req: CreateSmsPhonebookPhonebookCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsPhonebookPhonebookContact", method: "Sms/CreateSmsPhonebookPhonebookContact", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}/phonebookContact")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -208,6 +215,7 @@ pub fn create_sms_receiver(req: CreateSmsReceiverRequest) -> SmsReceiver
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsReceiver", method: "Sms/CreateSmsReceiver", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/receivers")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsReceiver>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -237,6 +245,7 @@ pub fn create_sms_receiver_clean(req: CreateSmsReceiverCleanRequest) -> SmsRecei
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/receivers/{slotId}/clean")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.CreateSmsReceiverClean", method: "Sms/CreateSmsReceiverClean", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsReceiversAsynchronousCleanReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -261,6 +270,7 @@ pub fn create_sms_sender(req: CreateSmsSenderRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.CreateSmsSender", method: "Sms/CreateSmsSender", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -286,6 +296,7 @@ pub fn create_sms_sender_document(req: CreateSmsSenderDocumentRequest) -> SmsSen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsSenderDocument", method: "Sms/CreateSmsSenderDocument", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders/{sender}/documents")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.sender", .Str(req.sender.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("sender", distilled.to_value(req.sender))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsSenderDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -302,6 +313,7 @@ pub fn create_sms_smpp_password(req: CreateSmsSmppPasswordRequest) -> ()
     target.push("/smpp/password")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateSmsSmppPassword", method: "Sms/CreateSmsSmppPassword", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/smpp/password")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -328,6 +340,7 @@ pub fn create_sms_templates_control(req: CreateSmsTemplatesControlRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsTemplatesControl", method: "Sms/CreateSmsTemplatesControl", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/templatesControl")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -353,6 +366,7 @@ pub fn create_sms_templates_control_relaunch_validation(req: CreateSmsTemplatesC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsTemplatesControlRelaunchValidation", method: "Sms/CreateSmsTemplatesControlRelaunchValidation", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/templatesControl/{name}/relaunchValidation")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -376,6 +390,7 @@ pub fn create_sms_user(req: CreateSmsUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsUser", method: "Sms/CreateSmsUser", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -413,6 +428,7 @@ pub fn create_sms_user_job(req: CreateSmsUserJobRequest) -> SmsSmsSendingReport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsUserJob", method: "Sms/CreateSmsUserJob", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}/jobs")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsSmsSendingReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -441,6 +457,7 @@ pub fn create_sms_user_receiver(req: CreateSmsUserReceiverRequest) -> SmsReceive
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsUserReceiver", method: "Sms/CreateSmsUserReceiver", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}/receivers")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsReceiver>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -472,6 +489,7 @@ pub fn create_sms_user_receiver_clean(req: CreateSmsUserReceiverCleanRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/receivers/{slotId}/clean")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.CreateSmsUserReceiverClean", method: "Sms/CreateSmsUserReceiverClean", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsReceiversAsynchronousCleanReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -490,6 +508,7 @@ pub fn create_sms_virtual_number_chat_access(req: CreateSmsVirtualNumberChatAcce
     target.push("/chatAccess")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateSmsVirtualNumberChatAccess", method: "Sms/CreateSmsVirtualNumberChatAccess", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/chatAccess")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsChatAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -524,6 +543,7 @@ pub fn create_sms_virtual_number_job(req: CreateSmsVirtualNumberJobRequest) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateSmsVirtualNumberJob", method: "Sms/CreateSmsVirtualNumberJob", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/jobs")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsSmsSendingReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -541,6 +561,7 @@ pub fn delete_sms_batch(req: DeleteSmsBatchRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteSmsBatch", method: "Sms/DeleteSmsBatch", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/batches/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -558,6 +579,7 @@ pub fn delete_sms_blacklist(req: DeleteSmsBlacklistRequest) -> ()
     distilled.push_label(mut target, "number", req.number)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteSmsBlacklist", method: "Sms/DeleteSmsBlacklist", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/blacklists/{number}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -577,6 +599,7 @@ pub fn delete_sms_incoming(req: DeleteSmsIncomingRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/incoming/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsIncoming", method: "Sms/DeleteSmsIncoming", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -596,6 +619,7 @@ pub fn delete_sms_job(req: DeleteSmsJobRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/jobs/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsJob", method: "Sms/DeleteSmsJob", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -615,6 +639,7 @@ pub fn delete_sms_outgoing(req: DeleteSmsOutgoingRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/outgoing/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsOutgoing", method: "Sms/DeleteSmsOutgoing", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -632,6 +657,7 @@ pub fn delete_sms_phonebook(req: DeleteSmsPhonebookRequest) -> ()
     distilled.push_label(mut target, "bookKey", req.book_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteSmsPhonebook", method: "Sms/DeleteSmsPhonebook", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -653,6 +679,7 @@ pub fn delete_sms_phonebook_phonebook_contact(req: DeleteSmsPhonebookPhonebookCo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}/phonebookContact/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsPhonebookPhonebookContact", method: "Sms/DeleteSmsPhonebookPhonebookContact", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -672,6 +699,7 @@ pub fn delete_sms_receiver(req: DeleteSmsReceiverRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/receivers/{slotId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsReceiver", method: "Sms/DeleteSmsReceiver", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -689,6 +717,7 @@ pub fn delete_sms_sender(req: DeleteSmsSenderRequest) -> ()
     distilled.push_label(mut target, "sender", req.sender)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteSmsSender", method: "Sms/DeleteSmsSender", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders/{sender}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.sender", .Str(req.sender.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("sender", distilled.to_value(req.sender))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -706,6 +735,7 @@ pub fn delete_sms_templates_control(req: DeleteSmsTemplatesControlRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteSmsTemplatesControl", method: "Sms/DeleteSmsTemplatesControl", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/templatesControl/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -723,6 +753,7 @@ pub fn delete_sms_user(req: DeleteSmsUserRequest) -> ()
     distilled.push_label(mut target, "login", req.login)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteSmsUser", method: "Sms/DeleteSmsUser", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -744,6 +775,7 @@ pub fn delete_sms_user_incoming(req: DeleteSmsUserIncomingRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/incoming/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsUserIncoming", method: "Sms/DeleteSmsUserIncoming", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -765,6 +797,7 @@ pub fn delete_sms_user_job(req: DeleteSmsUserJobRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/jobs/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsUserJob", method: "Sms/DeleteSmsUserJob", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -786,6 +819,7 @@ pub fn delete_sms_user_outgoing(req: DeleteSmsUserOutgoingRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/outgoing/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsUserOutgoing", method: "Sms/DeleteSmsUserOutgoing", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -807,6 +841,7 @@ pub fn delete_sms_user_receiver(req: DeleteSmsUserReceiverRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/receivers/{slotId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsUserReceiver", method: "Sms/DeleteSmsUserReceiver", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -825,6 +860,7 @@ pub fn delete_sms_virtual_number_chat_access(req: DeleteSmsVirtualNumberChatAcce
     target.push("/chatAccess")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteSmsVirtualNumberChatAccess", method: "Sms/DeleteSmsVirtualNumberChatAccess", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/chatAccess")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -846,6 +882,7 @@ pub fn delete_sms_virtual_number_incoming(req: DeleteSmsVirtualNumberIncomingReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/incoming/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsVirtualNumberIncoming", method: "Sms/DeleteSmsVirtualNumberIncoming", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -867,6 +904,7 @@ pub fn delete_sms_virtual_number_job(req: DeleteSmsVirtualNumberJobRequest) -> (
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/jobs/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsVirtualNumberJob", method: "Sms/DeleteSmsVirtualNumberJob", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -888,6 +926,7 @@ pub fn delete_sms_virtual_number_outgoing(req: DeleteSmsVirtualNumberOutgoingReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/outgoing/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteSmsVirtualNumberOutgoing", method: "Sms/DeleteSmsVirtualNumberOutgoing", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -903,6 +942,7 @@ pub fn get_sms(req: GetSmsRequest) -> SmsAccountWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSms", method: "Sms/GetSms", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsAccountWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -920,6 +960,7 @@ pub fn get_sms_batch(req: GetSmsBatchRequest) -> SmsBatch
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsBatch", method: "Sms/GetSmsBatch", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/batches/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -938,6 +979,7 @@ pub fn get_sms_batch_statistics(req: GetSmsBatchStatisticsRequest) -> SmsBatchSt
     target.push("/statistics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsBatchStatistics", method: "Sms/GetSmsBatchStatistics", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/batches/{id}/statistics")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsBatchStatistics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -955,6 +997,7 @@ pub fn get_sms_blacklist(req: GetSmsBlacklistRequest) -> SmsBlacklist
     distilled.push_label(mut target, "number", req.number)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsBlacklist", method: "Sms/GetSmsBlacklist", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/blacklists/{number}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsBlacklist>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -984,6 +1027,7 @@ pub fn get_sms_document(req: GetSmsDocumentRequest) -> str
     distilled.push_query(mut target, "wayType", req.way_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.GetSmsDocument", method: "Sms/GetSmsDocument", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/document")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("batchID", distilled.told(req.batch_id)), ("creationDatetime.from", distilled.told(req.creation_datetime_from)), ("creationDatetime.to", distilled.told(req.creation_datetime_to)), ("tag", distilled.told(req.tag)), ("wayType", distilled.to_value(req.way_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1003,6 +1047,7 @@ pub fn get_sms_hlr(req: GetSmsHlrRequest) -> SmsHlrLookupNumber
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/hlr/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsHlr", method: "Sms/GetSmsHlr", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsHlrLookupNumber>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1023,6 +1068,7 @@ pub fn get_sms_hlr_operator(req: GetSmsHlrOperatorRequest) -> SmsHlr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/hlr/{id}/operator")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsHlrOperator", method: "Sms/GetSmsHlrOperator", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsHlr>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1042,6 +1088,7 @@ pub fn get_sms_incoming(req: GetSmsIncomingRequest) -> SmsIncoming
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/incoming/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsIncoming", method: "Sms/GetSmsIncoming", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsIncoming>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1061,6 +1108,7 @@ pub fn get_sms_job(req: GetSmsJobRequest) -> SmsJob
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/jobs/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsJob", method: "Sms/GetSmsJob", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1080,6 +1128,7 @@ pub fn get_sms_outgoing(req: GetSmsOutgoingRequest) -> SmsOutgoing
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/outgoing/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsOutgoing", method: "Sms/GetSmsOutgoing", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsOutgoing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1100,6 +1149,7 @@ pub fn get_sms_outgoing_hlr(req: GetSmsOutgoingHlrRequest) -> SmsHlr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/outgoing/{id}/hlr")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsOutgoingHlr", method: "Sms/GetSmsOutgoingHlr", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsHlr>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1117,6 +1167,7 @@ pub fn get_sms_phonebook(req: GetSmsPhonebookRequest) -> SmsPhonebook
     distilled.push_label(mut target, "bookKey", req.book_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsPhonebook", method: "Sms/GetSmsPhonebook", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsPhonebook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1136,6 +1187,7 @@ pub fn get_sms_phonebook_export(req: GetSmsPhonebookExportRequest) -> TelephonyP
     distilled.push_query(mut target, "format", req.format.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsPhonebookExport", method: "Sms/GetSmsPhonebookExport", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}/export")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key)), ("format", distilled.to_value(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<TelephonyPcsFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1157,6 +1209,7 @@ pub fn get_sms_phonebook_phonebook_contact(req: GetSmsPhonebookPhonebookContactR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}/phonebookContact/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsPhonebookPhonebookContact", method: "Sms/GetSmsPhonebookPhonebookContact", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsPhonebookContact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1172,6 +1225,7 @@ pub fn get_sms_ptts(req: GetSmsPttsRequest) -> SmsPttDetails
     distilled.push_query(mut target, "ptt", "${req.ptt}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsPtts", method: "Sms/GetSmsPtts", system: "ovh-api", attributes: [("url.template", .Str("/sms/ptts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ptt", distilled.to_value(req.ptt))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsPttDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1190,6 +1244,7 @@ pub fn get_sms_rate_destinations(req: GetSmsRateDestinationsRequest) -> SmsDesti
     distilled.push_query(mut target, "country", req.country.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsRateDestinations", method: "Sms/GetSmsRateDestinations", system: "ovh-api", attributes: [("url.template", .Str("/sms/rates/destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingCountry", distilled.told(req.billing_country)), ("country", distilled.to_value(req.country))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsDestinationRates>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1209,6 +1264,7 @@ pub fn get_sms_receiver(req: GetSmsReceiverRequest) -> SmsReceiver
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/receivers/{slotId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.GetSmsReceiver", method: "Sms/GetSmsReceiver", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsReceiver>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1229,6 +1285,7 @@ pub fn get_sms_receiver_csv(req: GetSmsReceiverCsvRequest) -> str
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/receivers/{slotId}/csv")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.GetSmsReceiverCsv", method: "Sms/GetSmsReceiverCsv", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1246,6 +1303,7 @@ pub fn get_sms_sender(req: GetSmsSenderRequest) -> SmsSender
     distilled.push_label(mut target, "sender", req.sender)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsSender", method: "Sms/GetSmsSender", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders/{sender}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.sender", .Str(req.sender.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("sender", distilled.to_value(req.sender))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsSender>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1265,6 +1323,7 @@ pub fn get_sms_sender_document(req: GetSmsSenderDocumentRequest) -> SmsSenderDoc
     distilled.push_label(mut target, "documentID", req.document_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsSenderDocument", method: "Sms/GetSmsSenderDocument", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders/{sender}/documents/{documentID}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.sender", .Str(req.sender.clone())), ("ovh.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("sender", distilled.to_value(req.sender)), ("documentID", distilled.to_value(req.document_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsSenderDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1281,6 +1340,7 @@ pub fn get_sms_service_infos(req: GetSmsServiceInfosRequest) -> ServicesService
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsServiceInfos", method: "Sms/GetSmsServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1297,6 +1357,7 @@ pub fn get_sms_smpp_settings(req: GetSmsSmppSettingsRequest) -> SmsSettings
     target.push("/smpp/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsSmppSettings", method: "Sms/GetSmsSmppSettings", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/smpp/settings")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1316,6 +1377,7 @@ pub fn get_sms_task(req: GetSmsTaskRequest) -> SmsTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/task/{taskId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.task_id", .Int(req.task_id))
     let op = described(distilled.Operation { name: "OVH.GetSmsTask", method: "Sms/GetSmsTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1333,6 +1395,7 @@ pub fn get_sms_templates_control(req: GetSmsTemplatesControlRequest) -> SmsTempl
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsTemplatesControl", method: "Sms/GetSmsTemplatesControl", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/templatesControl/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsTemplateControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1350,6 +1413,7 @@ pub fn get_sms_user(req: GetSmsUserRequest) -> SmsUser
     distilled.push_label(mut target, "login", req.login)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsUser", method: "Sms/GetSmsUser", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1378,6 +1442,7 @@ pub fn get_sms_user_document(req: GetSmsUserDocumentRequest) -> str
     distilled.push_query(mut target, "wayType", req.way_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.GetSmsUserDocument", method: "Sms/GetSmsUserDocument", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}/document")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("creationDatetime.from", distilled.told(req.creation_datetime_from)), ("creationDatetime.to", distilled.told(req.creation_datetime_to)), ("tag", distilled.told(req.tag)), ("wayType", distilled.to_value(req.way_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1399,6 +1464,7 @@ pub fn get_sms_user_incoming(req: GetSmsUserIncomingRequest) -> SmsIncoming
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/incoming/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsUserIncoming", method: "Sms/GetSmsUserIncoming", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsIncoming>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1420,6 +1486,7 @@ pub fn get_sms_user_job(req: GetSmsUserJobRequest) -> SmsJob
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/jobs/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsUserJob", method: "Sms/GetSmsUserJob", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1441,6 +1508,7 @@ pub fn get_sms_user_outgoing(req: GetSmsUserOutgoingRequest) -> SmsOutgoing
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/outgoing/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsUserOutgoing", method: "Sms/GetSmsUserOutgoing", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsOutgoing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1463,6 +1531,7 @@ pub fn get_sms_user_outgoing_hlr(req: GetSmsUserOutgoingHlrRequest) -> SmsHlr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/outgoing/{id}/hlr")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsUserOutgoingHlr", method: "Sms/GetSmsUserOutgoingHlr", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsHlr>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1484,6 +1553,7 @@ pub fn get_sms_user_receiver(req: GetSmsUserReceiverRequest) -> SmsReceiver
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/receivers/{slotId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.GetSmsUserReceiver", method: "Sms/GetSmsUserReceiver", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsReceiver>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1506,6 +1576,7 @@ pub fn get_sms_user_receiver_csv(req: GetSmsUserReceiverCsvRequest) -> str
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/receivers/{slotId}/csv")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.GetSmsUserReceiverCsv", method: "Sms/GetSmsUserReceiverCsv", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1521,6 +1592,7 @@ pub fn get_sms_virtual_number(req: GetSmsVirtualNumberRequest) -> SmsVirtualNumb
     distilled.push_label(mut target, "number", req.number)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsVirtualNumber", method: "Sms/GetSmsVirtualNumber", system: "ovh-api", attributes: [("url.template", .Str("/sms/virtualNumbers/{number}")), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsVirtualNumberGenericServiceWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1538,6 +1610,7 @@ pub fn get_sms_virtual_number_by_number(req: GetSmsVirtualNumberByNumberRequest)
     distilled.push_label(mut target, "number", req.number)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsVirtualNumberByNumber", method: "Sms/GetSmsVirtualNumberByNumber", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsVirtualNumber>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1556,6 +1629,7 @@ pub fn get_sms_virtual_number_chat_access(req: GetSmsVirtualNumberChatAccessRequ
     target.push("/chatAccess")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsVirtualNumberChatAccess", method: "Sms/GetSmsVirtualNumberChatAccess", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/chatAccess")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsChatAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1577,6 +1651,7 @@ pub fn get_sms_virtual_number_incoming(req: GetSmsVirtualNumberIncomingRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/incoming/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsVirtualNumberIncoming", method: "Sms/GetSmsVirtualNumberIncoming", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsIncoming>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1598,6 +1673,7 @@ pub fn get_sms_virtual_number_job(req: GetSmsVirtualNumberJobRequest) -> SmsVirt
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/jobs/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsVirtualNumberJob", method: "Sms/GetSmsVirtualNumberJob", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsVirtualNumberJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1619,6 +1695,7 @@ pub fn get_sms_virtual_number_outgoing(req: GetSmsVirtualNumberOutgoingRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/outgoing/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsVirtualNumberOutgoing", method: "Sms/GetSmsVirtualNumberOutgoing", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsOutgoing>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1641,6 +1718,7 @@ pub fn get_sms_virtual_number_outgoing_hlr(req: GetSmsVirtualNumberOutgoingHlrRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/outgoing/{id}/hlr")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetSmsVirtualNumberOutgoingHlr", method: "Sms/GetSmsVirtualNumberOutgoingHlr", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsHlr>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1657,6 +1735,7 @@ pub fn get_sms_virtual_number_service_infos(req: GetSmsVirtualNumberServiceInfos
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetSmsVirtualNumberServiceInfos", method: "Sms/GetSmsVirtualNumberServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/sms/virtualNumbers/{number}/serviceInfos")), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1681,6 +1760,7 @@ pub fn import_sms_phonebook(req: ImportSmsPhonebookRequest) -> TelephonyTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ImportSmsPhonebook", method: "Sms/ImportSmsPhonebook", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}/import")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<TelephonyTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1698,6 +1778,7 @@ pub fn list_sms(req: ListSmsRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSms", method: "Sms/ListSms", system: "ovh-api", attributes: [("url.template", .Str("/sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1714,6 +1795,7 @@ pub fn list_sms_batches(req: ListSmsBatchesRequest) -> Vec<SmsBatch>
     target.push("/batches")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsBatches", method: "Sms/ListSmsBatches", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/batches")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<SmsBatch>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1736,6 +1818,7 @@ pub fn list_sms_blacklists(req: ListSmsBlacklistsRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsBlacklists", method: "Sms/ListSmsBlacklists", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/blacklists")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("batchID", distilled.told(req.batch_id)), ("smsOutgoingID", distilled.told(req.sms_outgoing_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1753,6 +1836,7 @@ pub fn list_sms_exceptions(req: ListSmsExceptionsRequest) -> Vec<SmsException>
     distilled.push_query(mut target, "receiver", req.receiver)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsExceptions", method: "Sms/ListSmsExceptions", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/exceptions")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("receiver", distilled.to_value(req.receiver))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<SmsException>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1769,6 +1853,7 @@ pub fn list_sms_hlr(req: ListSmsHlrRequest) -> Vec<i64>
     target.push("/hlr")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsHlr", method: "Sms/ListSmsHlr", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/hlr")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1797,6 +1882,7 @@ pub fn list_sms_incoming(req: ListSmsIncomingRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsIncoming", method: "Sms/ListSmsIncoming", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/incoming")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("creationDatetime.from", distilled.told(req.creation_datetime_from)), ("creationDatetime.to", distilled.told(req.creation_datetime_to)), ("sender", distilled.told(req.sender)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1813,6 +1899,7 @@ pub fn list_sms_jobs(req: ListSmsJobsRequest) -> Vec<i64>
     target.push("/jobs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsJobs", method: "Sms/ListSmsJobs", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/jobs")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1859,6 +1946,7 @@ pub fn list_sms_outgoing(req: ListSmsOutgoingRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsOutgoing", method: "Sms/ListSmsOutgoing", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/outgoing")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("batchID", distilled.told(req.batch_id)), ("creationDatetime.from", distilled.told(req.creation_datetime_from)), ("creationDatetime.to", distilled.told(req.creation_datetime_to)), ("deliveryReceipt", distilled.told(req.delivery_receipt)), ("differedDelivery", distilled.told(req.differed_delivery)), ("messageID", distilled.told(req.message_id)), ("ptt", distilled.told(req.ptt)), ("receiver", distilled.told(req.receiver)), ("sender", distilled.told(req.sender)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1877,6 +1965,7 @@ pub fn list_sms_phonebook_phonebook_contact(req: ListSmsPhonebookPhonebookContac
     target.push("/phonebookContact")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsPhonebookPhonebookContact", method: "Sms/ListSmsPhonebookPhonebookContact", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}/phonebookContact")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1893,6 +1982,7 @@ pub fn list_sms_phonebooks(req: ListSmsPhonebooksRequest) -> Vec<str>
     target.push("/phonebooks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsPhonebooks", method: "Sms/ListSmsPhonebooks", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/phonebooks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1911,6 +2001,7 @@ pub fn list_sms_rate_packs(req: ListSmsRatePacksRequest) -> Vec<SmsPackDetails>
     distilled.push_query(mut target, "country", req.country.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsRatePacks", method: "Sms/ListSmsRatePacks", system: "ovh-api", attributes: [("url.template", .Str("/sms/rates/packs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingCountry", distilled.told(req.billing_country)), ("country", distilled.to_value(req.country))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<SmsPackDetails>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1927,6 +2018,7 @@ pub fn list_sms_receivers(req: ListSmsReceiversRequest) -> Vec<i64>
     target.push("/receivers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsReceivers", method: "Sms/ListSmsReceivers", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/receivers")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1946,6 +2038,7 @@ pub fn list_sms_see_offers(req: ListSmsSeeOffersRequest) -> Vec<SmsPackOffer>
     distilled.push_query(mut target, "quantity", "${req.quantity}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsSeeOffers", method: "Sms/ListSmsSeeOffers", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/seeOffers")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("countryCurrencyPrice", distilled.to_value(req.country_currency_price)), ("countryDestination", distilled.to_value(req.country_destination)), ("quantity", distilled.to_value(req.quantity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<SmsPackOffer>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1964,6 +2057,7 @@ pub fn list_sms_sender_documents(req: ListSmsSenderDocumentsRequest) -> Vec<str>
     target.push("/documents")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsSenderDocuments", method: "Sms/ListSmsSenderDocuments", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders/{sender}/documents")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.sender", .Str(req.sender.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("sender", distilled.to_value(req.sender))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1980,6 +2074,7 @@ pub fn list_sms_senders(req: ListSmsSendersRequest) -> Vec<str>
     target.push("/senders")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsSenders", method: "Sms/ListSmsSenders", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2000,6 +2095,7 @@ pub fn list_sms_senders_available_for_validation(req: ListSmsSendersAvailableFor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsSendersAvailableForValidation", method: "Sms/ListSmsSendersAvailableForValidation", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/sendersAvailableForValidation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("referer", distilled.told(req.referer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<SmsSenderAvailable>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2016,6 +2112,7 @@ pub fn list_sms_smpp_allowed_i_ps(req: ListSmsSmppAllowedIPsRequest) -> Vec<str>
     target.push("/smpp/allowedIPs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsSmppAllowedIPs", method: "Sms/ListSmsSmppAllowedIPs", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/smpp/allowedIPs")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2035,6 +2132,7 @@ pub fn list_sms_task(req: ListSmsTaskRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsTask", method: "Sms/ListSmsTask", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/task")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2051,6 +2149,7 @@ pub fn list_sms_templates_control(req: ListSmsTemplatesControlRequest) -> Vec<st
     target.push("/templatesControl")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsTemplatesControl", method: "Sms/ListSmsTemplatesControl", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/templatesControl")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2075,6 +2174,7 @@ pub fn list_sms_user_incoming(req: ListSmsUserIncomingRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsUserIncoming", method: "Sms/ListSmsUserIncoming", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}/incoming")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("sender", distilled.told(req.sender)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2093,6 +2193,7 @@ pub fn list_sms_user_jobs(req: ListSmsUserJobsRequest) -> Vec<i64>
     target.push("/jobs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsUserJobs", method: "Sms/ListSmsUserJobs", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}/jobs")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2129,6 +2230,7 @@ pub fn list_sms_user_outgoing(req: ListSmsUserOutgoingRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsUserOutgoing", method: "Sms/ListSmsUserOutgoing", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}/outgoing")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("deliveryReceipt", distilled.told(req.delivery_receipt)), ("differedDelivery", distilled.told(req.differed_delivery)), ("ptt", distilled.told(req.ptt)), ("receiver", distilled.told(req.receiver)), ("sender", distilled.told(req.sender)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2147,6 +2249,7 @@ pub fn list_sms_user_receivers(req: ListSmsUserReceiversRequest) -> Vec<i64>
     target.push("/receivers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsUserReceivers", method: "Sms/ListSmsUserReceivers", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}/receivers")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2163,6 +2266,7 @@ pub fn list_sms_users(req: ListSmsUsersRequest) -> Vec<str>
     target.push("/users")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsUsers", method: "Sms/ListSmsUsers", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2193,6 +2297,7 @@ pub fn list_sms_virtual_number_incoming(req: ListSmsVirtualNumberIncomingRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsVirtualNumberIncoming", method: "Sms/ListSmsVirtualNumberIncoming", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/incoming")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("creationDatetime.from", distilled.told(req.creation_datetime_from)), ("creationDatetime.to", distilled.told(req.creation_datetime_to)), ("sender", distilled.told(req.sender)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2211,6 +2316,7 @@ pub fn list_sms_virtual_number_jobs(req: ListSmsVirtualNumberJobsRequest) -> Vec
     target.push("/jobs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsVirtualNumberJobs", method: "Sms/ListSmsVirtualNumberJobs", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/jobs")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2253,6 +2359,7 @@ pub fn list_sms_virtual_number_outgoing(req: ListSmsVirtualNumberOutgoingRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsVirtualNumberOutgoing", method: "Sms/ListSmsVirtualNumberOutgoing", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/virtualNumbers/{number}/outgoing")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("number", distilled.to_value(req.number)), ("creationDatetime.from", distilled.told(req.creation_datetime_from)), ("creationDatetime.to", distilled.told(req.creation_datetime_to)), ("deliveryReceipt", distilled.told(req.delivery_receipt)), ("differedDelivery", distilled.told(req.differed_delivery)), ("ptt", distilled.told(req.ptt)), ("receiver", distilled.told(req.receiver)), ("sender", distilled.told(req.sender)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2270,6 +2377,7 @@ pub fn list_sms_virtual_numbers(req: ListSmsVirtualNumbersRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsVirtualNumbers", method: "Sms/ListSmsVirtualNumbers", system: "ovh-api", attributes: [("url.template", .Str("/sms/virtualNumbers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2286,6 +2394,7 @@ pub fn list_sms_virtual_numbers2(req: ListSmsVirtualNumbersRequest2) -> Vec<str>
     target.push("/virtualNumbers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListSmsVirtualNumbers2", method: "Sms/ListSmsVirtualNumbers2", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/virtualNumbers")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2313,6 +2422,7 @@ pub fn put_sms(req: PutSmsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSms", method: "Sms/PutSms", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2336,6 +2446,7 @@ pub fn put_sms_batch(req: PutSmsBatchRequest) -> SmsBatch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSmsBatch", method: "Sms/PutSmsBatch", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/batches/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SmsBatch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2359,6 +2470,7 @@ pub fn put_sms_phonebook(req: PutSmsPhonebookRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSmsPhonebook", method: "Sms/PutSmsPhonebook", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2392,6 +2504,7 @@ pub fn put_sms_phonebook_phonebook_contact(req: PutSmsPhonebookPhonebookContactR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/phonebooks/{bookKey}/phonebookContact/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.book_key", .Str(req.book_key.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.PutSmsPhonebookPhonebookContact", method: "Sms/PutSmsPhonebookPhonebookContact", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("bookKey", distilled.to_value(req.book_key)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2418,6 +2531,7 @@ pub fn put_sms_receiver(req: PutSmsReceiverRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/receivers/{slotId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.PutSmsReceiver", method: "Sms/PutSmsReceiver", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2442,6 +2556,7 @@ pub fn put_sms_sender(req: PutSmsSenderRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSmsSender", method: "Sms/PutSmsSender", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders/{sender}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.sender", .Str(req.sender.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("sender", distilled.to_value(req.sender))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2468,6 +2583,7 @@ pub fn put_sms_sender_document(req: PutSmsSenderDocumentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSmsSenderDocument", method: "Sms/PutSmsSenderDocument", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders/{sender}/documents/{documentID}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.sender", .Str(req.sender.clone())), ("ovh.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("sender", distilled.to_value(req.sender)), ("documentID", distilled.to_value(req.document_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2490,6 +2606,7 @@ pub fn put_sms_service_infos(req: PutSmsServiceInfosRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSmsServiceInfos", method: "Sms/PutSmsServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2513,6 +2630,7 @@ pub fn put_sms_smpp_allowed_i_ps(req: PutSmsSmppAllowedIPsRequest) -> Vec<str>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSmsSmppAllowedIPs", method: "Sms/PutSmsSmppAllowedIPs", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/smpp/allowedIPs")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2539,6 +2657,7 @@ pub fn put_sms_templates_control(req: PutSmsTemplatesControlRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSmsTemplatesControl", method: "Sms/PutSmsTemplatesControl", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/templatesControl/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2567,6 +2686,7 @@ pub fn put_sms_user(req: PutSmsUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSmsUser", method: "Sms/PutSmsUser", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/users/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2595,6 +2715,7 @@ pub fn put_sms_user_receiver(req: PutSmsUserReceiverRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sms/{serviceName}/users/{login}/receivers/{slotId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.slot_id", .Int(req.slot_id))
     let op = described(distilled.Operation { name: "OVH.PutSmsUserReceiver", method: "Sms/PutSmsUserReceiver", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login)), ("slotId", distilled.to_value(req.slot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2617,6 +2738,7 @@ pub fn put_sms_virtual_number_service_infos(req: PutSmsVirtualNumberServiceInfos
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutSmsVirtualNumberServiceInfos", method: "Sms/PutSmsVirtualNumberServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/sms/virtualNumbers/{number}/serviceInfos")), ("ovh.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2640,6 +2762,7 @@ pub fn transfer_sms_credits(req: TransferSmsCreditsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.TransferSmsCredits", method: "Sms/TransferSmsCredits", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/transferCredits")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2664,6 +2787,7 @@ pub fn validate_sms_sender(req: ValidateSmsSenderRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ValidateSmsSender", method: "Sms/ValidateSmsSender", system: "ovh-api", attributes: [("url.template", .Str("/sms/{serviceName}/senders/{sender}/validate")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.sender", .Str(req.sender.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("sender", distilled.to_value(req.sender))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

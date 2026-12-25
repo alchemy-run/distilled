@@ -57,6 +57,7 @@ pub fn create_voice(req: CreateVoiceInput) -> CreateVoiceOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Polly.CreateVoice", method: "Polly/CreateVoice", system: "aws-api", attributes: [("url.template", .Str("/v1/voices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Bytes"], ["Bytes"], []) }
     match move distilled.execute(op, to, call, { f => create_voice_match(f) }, { res, mode => distilled.json_body<CreateVoiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn delete_lexicon(req: DeleteLexiconInput) -> ()
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Polly.DeleteLexicon", method: "Polly/DeleteLexicon", system: "aws-api", attributes: [("url.template", .Str("/v1/lexicons/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lexicon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn delete_voice(req: DeleteVoiceInput) -> ()
     distilled.push_label(mut target, "VoiceId", req.voice_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Polly.DeleteVoice", method: "Polly/DeleteVoice", system: "aws-api", attributes: [("url.template", .Str("/v1/voices/{VoiceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceId", distilled.to_value(req.voice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_voice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +200,7 @@ pub fn describe_voices(req: DescribeVoicesInput) -> DescribeVoicesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Polly.DescribeVoices", method: "Polly/DescribeVoices", system: "aws-api", attributes: [("url.template", .Str("/v1/voices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Engine", distilled.told(req.engine)), ("LanguageCode", distilled.told(req.language_code)), ("IncludeAdditionalLanguageCodes", distilled.told(req.include_additional_language_codes)), ("NextToken", distilled.told(req.next_token))], [], ["Bytes"], []) }
     match move distilled.execute(op, to, call, { f => describe_voices_match(f) }, { res, mode => distilled.json_body<DescribeVoicesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn get_lexicon(req: GetLexiconInput) -> GetLexiconOutput
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Polly.GetLexicon", method: "Polly/GetLexicon", system: "aws-api", attributes: [("url.template", .Str("/v1/lexicons/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], ["Content"], []) }
     match move distilled.execute(op, to, call, { f => get_lexicon_match(f) }, { res, mode => distilled.json_body<GetLexiconOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn get_speech_synthesis_task(req: GetSpeechSynthesisTaskInput) -> GetSpeechS
     distilled.push_label(mut target, "TaskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Polly.GetSpeechSynthesisTask", method: "Polly/GetSpeechSynthesisTask", system: "aws-api", attributes: [("url.template", .Str("/v1/synthesisTasks/{TaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TaskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_speech_synthesis_task_match(f) }, { res, mode => distilled.json_body<GetSpeechSynthesisTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +302,7 @@ pub fn get_voice(req: GetVoiceInput) -> GetVoiceOutput
     distilled.push_label(mut target, "VoiceId", req.voice_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Polly.GetVoice", method: "Polly/GetVoice", system: "aws-api", attributes: [("url.template", .Str("/v1/voices/{VoiceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("VoiceId", distilled.to_value(req.voice_id))], [], ["Bytes"], []) }
     match move distilled.execute(op, to, call, { f => get_voice_match(f) }, { res, mode => distilled.json_body<GetVoiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +338,7 @@ pub fn list_lexicons(req: ListLexiconsInput) -> ListLexiconsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Polly.ListLexicons", method: "Polly/ListLexicons", system: "aws-api", attributes: [("url.template", .Str("/v1/lexicons"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lexicons_match(f) }, { res, mode => distilled.json_body<ListLexiconsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +377,7 @@ pub fn list_speech_synthesis_tasks(req: ListSpeechSynthesisTasksInput) -> ListSp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Polly.ListSpeechSynthesisTasks", method: "Polly/ListSpeechSynthesisTasks", system: "aws-api", attributes: [("url.template", .Str("/v1/synthesisTasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("Status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_speech_synthesis_tasks_match(f) }, { res, mode => distilled.json_body<ListSpeechSynthesisTasksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +426,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_query(mut target, "arn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Polly.ListTagsForResource", method: "Polly/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/listTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +481,7 @@ pub fn put_lexicon(req: PutLexiconInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Polly.PutLexicon", method: "Polly/PutLexicon", system: "aws-api", attributes: [("url.template", .Str("/v1/lexicons/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], ["Content"], [], []) }
     match move distilled.execute(op, to, call, { f => put_lexicon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -551,6 +562,7 @@ pub fn start_speech_synthesis_stream(req: StartSpeechSynthesisStreamInput, f: (m
     headers.push(("Content-Type", "application/vnd.amazon.eventstream"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Polly.StartSpeechSynthesisStream", method: "Polly/StartSpeechSynthesisStream", system: "aws-api", attributes: [("url.template", .Str("/v1/synthesisStream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amzn-Engine", distilled.to_value(req.engine)), ("x-amzn-LanguageCode", distilled.told(req.language_code)), ("x-amzn-LexiconNames", distilled.told(req.lexicon_names)), ("x-amzn-OutputFormat", distilled.to_value(req.output_format)), ("x-amzn-SampleRate", distilled.told(req.sample_rate)), ("x-amzn-VoiceId", distilled.to_value(req.voice_id))], [], [], []) }
     match move distilled.stream<StartSpeechSynthesisStreamEventStream>(op, to, call, { f => start_speech_synthesis_stream_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [distilled.EventPayload { event: "AudioEvent", member: "AudioChunk", kind: .Bytes }] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -625,6 +637,7 @@ pub fn start_speech_synthesis_task(req: StartSpeechSynthesisTaskInput) -> StartS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Polly.StartSpeechSynthesisTask", method: "Polly/StartSpeechSynthesisTask", system: "aws-api", attributes: [("url.template", .Str("/v1/synthesisTasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_speech_synthesis_task_match(f) }, { res, mode => distilled.json_body<StartSpeechSynthesisTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +715,7 @@ pub fn synthesize_speech(req: SynthesizeSpeechInput, f: ([u8]) -> () fails E) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Polly.SynthesizeSpeech", method: "Polly/SynthesizeSpeech", system: "aws-api", attributes: [("url.template", .Str("/v1/speech"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Content-Type", "content-type"), ("x-amzn-RequestCharacters", "x-amzn-requestcharacters")]) }
     match move distilled.download(op, to, call, { f => synthesize_speech_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -752,6 +766,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Polly.TagResource", method: "Polly/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -794,6 +809,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Polly.UntagResource", method: "Polly/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/untagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

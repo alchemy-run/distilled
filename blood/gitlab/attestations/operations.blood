@@ -19,6 +19,7 @@ pub fn get_project_attestation(req: GetProjectAttestationRequest) -> Vec<APIEnti
     distilled.push_label(mut target, "subject_digest", req.subject_digest)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAttestation", method: "GitLabAttestations/GetProjectAttestation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/attestations/{subject_digest}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.subject_digest", .Str(req.subject_digest.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("subject_digest", distilled.to_value(req.subject_digest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesSupplyChainAttestation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn get_project_attestation_download(req: GetProjectAttestationDownloadReques
     target.push("/download")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAttestationDownload", method: "GitLabAttestations/GetProjectAttestationDownload", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/attestations/{attestation_iid}/download")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.attestation_iid", .Str(req.attestation_iid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("attestation_iid", distilled.to_value(req.attestation_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -64,6 +66,7 @@ priv fn get_project_attestations_signing_certificates_linked(req: GetProjectAtte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAttestationsSigningCertificates", method: "GitLabAttestations/GetProjectAttestationsSigningCertificates", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/attestations/signing_certificates")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_attestations_signing_certificates_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

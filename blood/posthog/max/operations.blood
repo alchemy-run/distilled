@@ -24,6 +24,7 @@ pub fn conversations_cancel_partial_update(req: ConversationsCancelPartialUpdate
     target.push("/cancel/")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "PostHog.ConversationsCancelPartialUpdate", method: "Max/ConversationsCancelPartialUpdate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/cancel/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conversations_cancel_partial_update_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -45,6 +46,7 @@ pub fn conversations_destroy(req: ConversationsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ConversationsDestroy", method: "Max/ConversationsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn conversations_queue_destroy(req: ConversationsQueueDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ConversationsQueueDestroy", method: "Max/ConversationsQueueDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/queue/{queue_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone())), ("posthog.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn create_conversation(req: CreateConversationRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversation", method: "Max/CreateConversation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn create_conversations_append_message(req: CreateConversationsAppendMessage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsAppendMessage", method: "Max/CreateConversationsAppendMessage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/append_message/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MessageMinimal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn create_conversations_open(req: CreateConversationsOpenRequest) -> Sandbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsOpen", method: "Max/CreateConversationsOpen", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/open/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversations_open_match(f) }, { res, mode => distilled.json_body<SandboxMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +185,7 @@ pub fn create_conversations_queue(req: CreateConversationsQueueRequest) -> Conve
     target.push("/queue/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsQueue", method: "Max/CreateConversationsQueue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/queue/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -196,6 +203,7 @@ pub fn create_conversations_queue_clear(req: CreateConversationsQueueClearReques
     target.push("/queue/clear/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsQueueClear", method: "Max/CreateConversationsQueueClear", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/queue/clear/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -213,6 +221,7 @@ pub fn get_conversation(req: GetConversationRequest) -> Conversation
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetConversation", method: "Max/GetConversation", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -230,6 +239,7 @@ pub fn get_conversations_queue(req: GetConversationsQueueRequest) -> Conversatio
     target.push("/queue/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetConversationsQueue", method: "Max/GetConversationsQueue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/queue/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -251,6 +261,7 @@ pub fn list_conversations(req: ListConversationsRequest) -> PaginatedConversatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListConversations", method: "Max/ListConversations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedConversationMinimalList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -270,6 +281,7 @@ pub fn update_conversations_queue_partial(req: UpdateConversationsQueuePartialRe
     target.push("/")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "PostHog.UpdateConversationsQueuePartial", method: "Max/UpdateConversationsQueuePartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/{conversation}/queue/{queue_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.conversation", .Str(req.conversation.clone())), ("posthog.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("conversation", distilled.to_value(req.conversation)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

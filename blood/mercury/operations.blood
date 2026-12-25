@@ -39,6 +39,7 @@ pub fn approve_reimbursement(req: ApproveReimbursementRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.ApproveReimbursement", method: "Mercury/ApproveReimbursement", system: "mercury-api", attributes: [("url.template", .Str("/spend/reimbursements/{reimbursementId}/approve")), ("mercury.reimbursement_id", .Str(req.reimbursement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reimbursementId", distilled.to_value(req.reimbursement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_reimbursement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn archive_budget(req: ArchiveBudgetRequest) -> ()
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.ArchiveBudget", method: "Mercury/ArchiveBudget", system: "mercury-api", attributes: [("url.template", .Str("/spend/budgets/{budgetId}/archive")), ("mercury.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budgetId", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_budget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn assign_transaction_to_budget(req: AssignTransactionToBudgetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.AssignTransactionToBudget", method: "Mercury/AssignTransactionToBudget", system: "mercury-api", attributes: [("url.template", .Str("/spend/budgets/{budgetId}/assign-transaction")), ("mercury.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budgetId", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => assign_transaction_to_budget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn attach_upload_to_transaction(req: AttachUploadToTransactionRequest) -> Ap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.AttachUploadToTransaction", method: "Mercury/AttachUploadToTransaction", system: "mercury-api", attributes: [("url.template", .Str("/transaction/{transactionId}/attachments/{attachmentId}")), ("mercury.transaction_id", .Str(req.transaction_id.clone())), ("mercury.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transactionId", distilled.to_value(req.transaction_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_upload_to_transaction_match(f) }, { res, mode => distilled.json_body<ApiV1TransactionAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +184,7 @@ pub fn bulk_create_books_journal_entries(req: BulkCreateBooksJournalEntriesReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.BulkCreateBooksJournalEntries", method: "Mercury/BulkCreateBooksJournalEntries", system: "mercury-api", attributes: [("url.template", .Str("/books/journal-entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_create_books_journal_entries_match(f) }, { res, mode => distilled.json_body<CreateBooksAPIJournalEntriesBulkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +218,7 @@ pub fn bulk_delete_books_journal_entries(req: BulkDeleteBooksJournalEntriesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.BulkDeleteBooksJournalEntries", method: "Mercury/BulkDeleteBooksJournalEntries", system: "mercury-api", attributes: [("url.template", .Str("/books/journal-entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_delete_books_journal_entries_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +256,7 @@ pub fn bulk_update_books_journal_entries(req: BulkUpdateBooksJournalEntriesReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.BulkUpdateBooksJournalEntries", method: "Mercury/BulkUpdateBooksJournalEntries", system: "mercury-api", attributes: [("url.template", .Str("/books/journal-entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_update_books_journal_entries_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +284,7 @@ pub fn cancel_approval_request(req: CancelApprovalRequestRequest) -> ApprovalReq
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.CancelApprovalRequest", method: "Mercury/CancelApprovalRequest", system: "mercury-api", attributes: [("url.template", .Str("/approval-requests/{approvalRequestId}/cancel")), ("mercury.approval_request_id", .Str(req.approval_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("approvalRequestId", distilled.to_value(req.approval_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_approval_request_match(f) }, { res, mode => distilled.json_body<ApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +311,7 @@ pub fn cancel_card(req: CancelCardRequest) -> Card
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.CancelCard", method: "Mercury/CancelCard", system: "mercury-api", attributes: [("url.template", .Str("/cards/{cardId}/cancel")), ("mercury.card_id", .Str(req.card_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cardId", distilled.to_value(req.card_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_card_match(f) }, { res, mode => distilled.json_body<Card>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +336,7 @@ pub fn cancel_invoice(req: CancelInvoiceRequest) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.CancelInvoice", method: "Mercury/CancelInvoice", system: "mercury-api", attributes: [("url.template", .Str("/ar/invoices/{invoiceId}/cancel")), ("mercury.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceId", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_invoice_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +364,7 @@ pub fn cancel_reimbursement(req: CancelReimbursementRequest) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.CancelReimbursement", method: "Mercury/CancelReimbursement", system: "mercury-api", attributes: [("url.template", .Str("/spend/reimbursements/{reimbursementId}/cancel")), ("mercury.reimbursement_id", .Str(req.reimbursement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reimbursementId", distilled.to_value(req.reimbursement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_reimbursement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +394,7 @@ pub fn cancel_send_money_approval_request(req: CancelSendMoneyApprovalRequestReq
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.CancelSendMoneyApprovalRequest", method: "Mercury/CancelSendMoneyApprovalRequest", system: "mercury-api", attributes: [("url.template", .Str("/request-send-money/{requestId}/cancel")), ("mercury.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_send_money_approval_request_match(f) }, { res, mode => distilled.json_body<SendMoneyApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -413,6 +425,7 @@ pub fn cancel_spend_request(req: CancelSpendRequestRequest) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.CancelSpendRequest", method: "Mercury/CancelSpendRequest", system: "mercury-api", attributes: [("url.template", .Str("/spend/spend-requests/{spendRequestId}/cancel")), ("mercury.spend_request_id", .Str(req.spend_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spendRequestId", distilled.to_value(req.spend_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_spend_request_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +497,7 @@ pub fn categorize_books_transactions(req: CategorizeBooksTransactionsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CategorizeBooksTransactions", method: "Mercury/CategorizeBooksTransactions", system: "mercury-api", attributes: [("url.template", .Str("/books/transactions/categorize"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => categorize_books_transactions_match(f) }, { res, mode => distilled.json_body<CategorizeBooksAPITransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +536,7 @@ pub fn create_attachment_upload_url(req: CreateAttachmentUploadUrlRequest) -> Ap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateAttachmentUploadUrl", method: "Mercury/CreateAttachmentUploadUrl", system: "mercury-api", attributes: [("url.template", .Str("/attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_attachment_upload_url_match(f) }, { res, mode => distilled.json_body<ApiV1AttachmentUploadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +601,7 @@ pub fn create_books_bill(req: CreateBooksBillRequest) -> BooksAPIBill
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateBooksBill", method: "Mercury/CreateBooksBill", system: "mercury-api", attributes: [("url.template", .Str("/books/bills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_books_bill_match(f) }, { res, mode => distilled.json_body<BooksAPIBill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +651,7 @@ pub fn create_books_categorization_rule(req: CreateBooksCategorizationRuleReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateBooksCategorizationRule", method: "Mercury/CreateBooksCategorizationRule", system: "mercury-api", attributes: [("url.template", .Str("/books/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_books_categorization_rule_match(f) }, { res, mode => distilled.json_body<CreateBooksAPICategorizationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +690,7 @@ pub fn create_books_close(req: CreateBooksCloseRequest) -> CreateBooksAPICloseRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateBooksClose", method: "Mercury/CreateBooksClose", system: "mercury-api", attributes: [("url.template", .Str("/books/closes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_books_close_match(f) }, { res, mode => distilled.json_body<CreateBooksAPICloseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +757,7 @@ pub fn create_books_invoice(req: CreateBooksInvoiceRequest) -> BooksAPIInvoice
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateBooksInvoice", method: "Mercury/CreateBooksInvoice", system: "mercury-api", attributes: [("url.template", .Str("/books/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_books_invoice_match(f) }, { res, mode => distilled.json_body<BooksAPIInvoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +804,7 @@ pub fn create_books_ledgers(req: CreateBooksLedgersRequest) -> CreateBooksAPILed
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateBooksLedgers", method: "Mercury/CreateBooksLedgers", system: "mercury-api", attributes: [("url.template", .Str("/books/ledgers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_books_ledgers_match(f) }, { res, mode => distilled.json_body<CreateBooksAPILedgersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +867,7 @@ pub fn create_books_payment_applications(req: CreateBooksPaymentApplicationsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateBooksPaymentApplications", method: "Mercury/CreateBooksPaymentApplications", system: "mercury-api", attributes: [("url.template", .Str("/books/line-entry/{lineEntryId}/payment-applications")), ("mercury.line_entry_id", .Str(req.line_entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("lineEntryId", distilled.to_value(req.line_entry_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_books_payment_applications_match(f) }, { res, mode => distilled.json_body<BooksAPIPaymentApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +913,7 @@ pub fn create_books_tag(req: CreateBooksTagRequest) -> BooksAPITagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateBooksTag", method: "Mercury/CreateBooksTag", system: "mercury-api", attributes: [("url.template", .Str("/books/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_books_tag_match(f) }, { res, mode => distilled.json_body<BooksAPITagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +956,7 @@ pub fn create_books_tag_group(req: CreateBooksTagGroupRequest) -> BooksAPITagGro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateBooksTagGroup", method: "Mercury/CreateBooksTagGroup", system: "mercury-api", attributes: [("url.template", .Str("/books/tag-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_books_tag_group_match(f) }, { res, mode => distilled.json_body<BooksAPITagGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +991,7 @@ pub fn create_budget(req: CreateBudgetRequest) -> ApiV1BudgetIdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateBudget", method: "Mercury/CreateBudget", system: "mercury-api", attributes: [("url.template", .Str("/spend/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_budget_match(f) }, { res, mode => distilled.json_body<ApiV1BudgetIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1026,7 @@ pub fn create_card(req: CreateCardRequest) -> Card
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateCard", method: "Mercury/CreateCard", system: "mercury-api", attributes: [("url.template", .Str("/cards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_card_match(f) }, { res, mode => distilled.json_body<Card>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1032,6 +1057,7 @@ pub fn create_card_reveal_url(req: CreateCardRevealUrlRequest) -> CardRevealUrlR
     target.push("/reveal-url")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.CreateCardRevealUrl", method: "Mercury/CreateCardRevealUrl", system: "mercury-api", attributes: [("url.template", .Str("/cards/{cardId}/reveal-url")), ("mercury.card_id", .Str(req.card_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cardId", distilled.to_value(req.card_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_card_reveal_url_match(f) }, { res, mode => distilled.json_body<CardRevealUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1063,6 +1089,7 @@ pub fn create_category(req: CreateCategoryRequest) -> CategoryData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateCategory", method: "Mercury/CreateCategory", system: "mercury-api", attributes: [("url.template", .Str("/categories"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_category_match(f) }, { res, mode => distilled.json_body<CategoryData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1093,6 +1120,7 @@ pub fn create_customer(req: CreateCustomerRequest) -> ApiV1ArCustomerResponseDat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateCustomer", method: "Mercury/CreateCustomer", system: "mercury-api", attributes: [("url.template", .Str("/ar/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_customer_match(f) }, { res, mode => distilled.json_body<ApiV1ArCustomerResponseData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1128,6 +1156,7 @@ pub fn create_internal_transfer(req: CreateInternalTransferRequest) -> InternalT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateInternalTransfer", method: "Mercury/CreateInternalTransfer", system: "mercury-api", attributes: [("url.template", .Str("/transfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_internal_transfer_match(f) }, { res, mode => distilled.json_body<InternalTransferAPIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1202,7 @@ pub fn create_invoice(req: CreateInvoiceRequest) -> ApiV1ArInvoiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateInvoice", method: "Mercury/CreateInvoice", system: "mercury-api", attributes: [("url.template", .Str("/ar/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_invoice_match(f) }, { res, mode => distilled.json_body<ApiV1ArInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1234,7 @@ pub fn create_product(req: CreateProductRequest) -> ApiV1ArProductResponseData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateProduct", method: "Mercury/CreateProduct", system: "mercury-api", attributes: [("url.template", .Str("/ar/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_match(f) }, { res, mode => distilled.json_body<ApiV1ArProductResponseData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1234,6 +1265,7 @@ pub fn create_receipt_upload_url(req: CreateReceiptUploadUrlRequest) -> ApiV1Rec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateReceiptUploadUrl", method: "Mercury/CreateReceiptUploadUrl", system: "mercury-api", attributes: [("url.template", .Str("/spend/receipts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_receipt_upload_url_match(f) }, { res, mode => distilled.json_body<ApiV1ReceiptUploadUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1304,7 @@ pub fn create_recipient(req: CreateRecipientRequest) -> RecipientInfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateRecipient", method: "Mercury/CreateRecipient", system: "mercury-api", attributes: [("url.template", .Str("/recipients"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recipient_match(f) }, { res, mode => distilled.json_body<RecipientInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1309,6 +1342,7 @@ pub fn create_recipient_invite(req: CreateRecipientInviteRequest) -> RecipientIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateRecipientInvite", method: "Mercury/CreateRecipientInvite", system: "mercury-api", attributes: [("url.template", .Str("/recipients/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recipient_invite_match(f) }, { res, mode => distilled.json_body<RecipientInviteApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1343,6 +1377,7 @@ pub fn create_reimbursement(req: CreateReimbursementRequest) -> ApiV1CreateReimb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateReimbursement", method: "Mercury/CreateReimbursement", system: "mercury-api", attributes: [("url.template", .Str("/spend/reimbursements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_reimbursement_match(f) }, { res, mode => distilled.json_body<ApiV1CreateReimbursementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1421,7 @@ pub fn create_spend_request(req: CreateSpendRequestRequest) -> ApiV1CreateSpendR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateSpendRequest", method: "Mercury/CreateSpendRequest", system: "mercury-api", attributes: [("url.template", .Str("/spend/spend-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_spend_request_match(f) }, { res, mode => distilled.json_body<ApiV1CreateSpendRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1463,7 @@ pub fn create_transaction(req: CreateTransactionRequest) -> Transaction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateTransaction", method: "Mercury/CreateTransaction", system: "mercury-api", attributes: [("url.template", .Str("/account/{accountId}/transactions")), ("mercury.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_transaction_match(f) }, { res, mode => distilled.json_body<Transaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1458,6 +1495,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> ApiWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.CreateWebhook", method: "Mercury/CreateWebhook", system: "mercury-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<ApiWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1490,6 +1528,7 @@ pub fn delete_books_categorization_rule(req: DeleteBooksCategorizationRuleReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.DeleteBooksCategorizationRule", method: "Mercury/DeleteBooksCategorizationRule", system: "mercury-api", attributes: [("url.template", .Str("/books/rule/{ruleId}")), ("mercury.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_books_categorization_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1584,7 @@ pub fn delete_books_ledgers(req: DeleteBooksLedgersRequest) -> DeleteBooksAPILed
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.DeleteBooksLedgers", method: "Mercury/DeleteBooksLedgers", system: "mercury-api", attributes: [("url.template", .Str("/books/ledgers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_books_ledgers_match(f) }, { res, mode => distilled.json_body<DeleteBooksAPILedgersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1635,7 @@ pub fn delete_books_payment_applications(req: DeleteBooksPaymentApplicationsRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.DeleteBooksPaymentApplications", method: "Mercury/DeleteBooksPaymentApplications", system: "mercury-api", attributes: [("url.template", .Str("/books/line-entry/{lineEntryId}/payment-applications")), ("mercury.line_entry_id", .Str(req.line_entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("lineEntryId", distilled.to_value(req.line_entry_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_books_payment_applications_match(f) }, { res, mode => distilled.json_body<BooksAPIPaymentApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1619,6 +1660,7 @@ pub fn delete_category(req: DeleteCategoryRequest) -> ()
     distilled.push_label(mut target, "expenseCategoryId", req.expense_category_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.DeleteCategory", method: "Mercury/DeleteCategory", system: "mercury-api", attributes: [("url.template", .Str("/categories/{expenseCategoryId}")), ("mercury.expense_category_id", .Str(req.expense_category_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("expenseCategoryId", distilled.to_value(req.expense_category_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_category_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1684,7 @@ pub fn delete_customer(req: DeleteCustomerRequest) -> ()
     distilled.push_label(mut target, "customerId", req.customer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.DeleteCustomer", method: "Mercury/DeleteCustomer", system: "mercury-api", attributes: [("url.template", .Str("/ar/customers/{customerId}")), ("mercury.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1709,7 @@ pub fn delete_product(req: DeleteProductRequest) -> ()
     distilled.push_label(mut target, "productId", req.product_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.DeleteProduct", method: "Mercury/DeleteProduct", system: "mercury-api", attributes: [("url.template", .Str("/ar/products/{productId}")), ("mercury.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1734,7 @@ pub fn delete_recipient(req: DeleteRecipientRequest) -> ()
     distilled.push_label(mut target, "recipientId", req.recipient_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.DeleteRecipient", method: "Mercury/DeleteRecipient", system: "mercury-api", attributes: [("url.template", .Str("/recipient/{recipientId}")), ("mercury.recipient_id", .Str(req.recipient_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("recipientId", distilled.to_value(req.recipient_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recipient_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1713,6 +1758,7 @@ pub fn delete_recipient_invite(req: DeleteRecipientInviteRequest) -> ()
     distilled.push_label(mut target, "inviteId", req.invite_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.DeleteRecipientInvite", method: "Mercury/DeleteRecipientInvite", system: "mercury-api", attributes: [("url.template", .Str("/recipients/invites/{inviteId}")), ("mercury.invite_id", .Str(req.invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inviteId", distilled.to_value(req.invite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recipient_invite_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1736,6 +1782,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     distilled.push_label(mut target, "webhookEndpointId", req.webhook_endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.DeleteWebhook", method: "Mercury/DeleteWebhook", system: "mercury-api", attributes: [("url.template", .Str("/webhooks/{webhookEndpointId}")), ("mercury.webhook_endpoint_id", .Str(req.webhook_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookEndpointId", distilled.to_value(req.webhook_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1770,6 +1817,7 @@ pub fn deny_reimbursement(req: DenyReimbursementRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.DenyReimbursement", method: "Mercury/DenyReimbursement", system: "mercury-api", attributes: [("url.template", .Str("/spend/reimbursements/{reimbursementId}/deny")), ("mercury.reimbursement_id", .Str(req.reimbursement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reimbursementId", distilled.to_value(req.reimbursement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deny_reimbursement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1799,6 +1847,7 @@ pub fn deny_spend_request(req: DenySpendRequestRequest) -> ()
     target.push("/deny")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.DenySpendRequest", method: "Mercury/DenySpendRequest", system: "mercury-api", attributes: [("url.template", .Str("/spend/spend-requests/{spendRequestId}/deny")), ("mercury.spend_request_id", .Str(req.spend_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spendRequestId", distilled.to_value(req.spend_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deny_spend_request_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1892,7 @@ pub fn detach_transaction_receipt(req: DetachTransactionReceiptRequest) -> ()
     distilled.push_label(mut target, "attachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.DetachTransactionReceipt", method: "Mercury/DetachTransactionReceipt", system: "mercury-api", attributes: [("url.template", .Str("/transaction/{transactionId}/attachments/{attachmentId}")), ("mercury.transaction_id", .Str(req.transaction_id.clone())), ("mercury.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transactionId", distilled.to_value(req.transaction_id)), ("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_transaction_receipt_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1878,6 +1928,7 @@ pub fn edit_category(req: EditCategoryRequest) -> CategoryData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.EditCategory", method: "Mercury/EditCategory", system: "mercury-api", attributes: [("url.template", .Str("/categories/{expenseCategoryId}")), ("mercury.expense_category_id", .Str(req.expense_category_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("expenseCategoryId", distilled.to_value(req.expense_category_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_category_match(f) }, { res, mode => distilled.json_body<CategoryData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1903,6 +1954,7 @@ pub fn freeze_card(req: FreezeCardRequest) -> Card
     target.push("/freeze")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.FreezeCard", method: "Mercury/FreezeCard", system: "mercury-api", attributes: [("url.template", .Str("/cards/{cardId}/freeze")), ("mercury.card_id", .Str(req.card_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cardId", distilled.to_value(req.card_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => freeze_card_match(f) }, { res, mode => distilled.json_body<Card>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1927,6 +1979,7 @@ pub fn get_account_cards(req: GetAccountCardsRequest) -> AccountCardsResponse
     target.push("/cards")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetAccountCards", method: "Mercury/GetAccountCards", system: "mercury-api", attributes: [("url.template", .Str("/account/{accountId}/cards")), ("mercury.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_cards_match(f) }, { res, mode => distilled.json_body<AccountCardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1967,6 +2020,7 @@ pub fn get_accounts(req: GetAccountsRequest) -> AccountsPaginatedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetAccounts", method: "Mercury/GetAccounts", system: "mercury-api", attributes: [("url.template", .Str("/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_match(f) }, { res, mode => distilled.json_body<AccountsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2013,6 +2067,7 @@ pub fn get_account_statements(req: GetAccountStatementsRequest) -> DepositoryAcc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetAccountStatements", method: "Mercury/GetAccountStatements", system: "mercury-api", attributes: [("url.template", .Str("/account/{accountId}/statements")), ("mercury.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_statements_match(f) }, { res, mode => distilled.json_body<DepositoryAccountStatementsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2038,6 +2093,7 @@ pub fn get_approval_request(req: GetApprovalRequestRequest) -> ApprovalRequestRe
     distilled.push_label(mut target, "approvalRequestId", req.approval_request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetApprovalRequest", method: "Mercury/GetApprovalRequest", system: "mercury-api", attributes: [("url.template", .Str("/approval-requests/{approvalRequestId}")), ("mercury.approval_request_id", .Str(req.approval_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("approvalRequestId", distilled.to_value(req.approval_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approval_request_match(f) }, { res, mode => distilled.json_body<ApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2134,7 @@ pub fn get_auto_transfer_rules(req: GetAutoTransferRulesRequest) -> AutoTransfer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetAutoTransferRules", method: "Mercury/GetAutoTransferRules", system: "mercury-api", attributes: [("url.template", .Str("/auto-transfer-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.told(req.account_id)), ("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_auto_transfer_rules_match(f) }, { res, mode => distilled.json_body<AutoTransferRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2148,6 +2205,7 @@ pub fn get_books_balance_sheet(req: GetBooksBalanceSheetRequest) -> BooksAPIRepo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksBalanceSheet", method: "Mercury/GetBooksBalanceSheet", system: "mercury-api", attributes: [("url.template", .Str("/books/reports/balance-sheet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date)), ("period", distilled.told(req.period)), ("includeEmpty", distilled.told(req.include_empty)), ("includeOnlyClosed", distilled.told(req.include_only_closed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_balance_sheet_match(f) }, { res, mode => distilled.json_body<BooksAPIReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2187,6 +2245,7 @@ pub fn get_books_bill(req: GetBooksBillRequest) -> GetBooksAPIBillResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksBill", method: "Mercury/GetBooksBill", system: "mercury-api", attributes: [("url.template", .Str("/books/bill/{billId}")), ("mercury.bill_id", .Str(req.bill_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billId", distilled.to_value(req.bill_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_bill_match(f) }, { res, mode => distilled.json_body<GetBooksAPIBillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2284,6 +2343,7 @@ pub fn get_books_bills(req: GetBooksBillsRequest) -> GetBooksAPIBillsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksBills", method: "Mercury/GetBooksBills", system: "mercury-api", attributes: [("url.template", .Str("/books/bills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("effectiveDateStart", distilled.told(req.effective_date_start)), ("effectiveDateEnd", distilled.told(req.effective_date_end)), ("dueDateStart", distilled.told(req.due_date_start)), ("dueDateEnd", distilled.told(req.due_date_end)), ("status", distilled.told(req.status)), ("displayStatus", distilled.told(req.display_status)), ("vendorIds", distilled.told(req.vendor_ids)), ("ids", distilled.told(req.ids)), ("referenceNumber", distilled.told(req.reference_number)), ("grossAmount", distilled.told(req.gross_amount)), ("minGrossAmount", distilled.told(req.min_gross_amount)), ("maxGrossAmount", distilled.told(req.max_gross_amount)), ("amountRemaining", distilled.told(req.amount_remaining)), ("minAmountRemaining", distilled.told(req.min_amount_remaining)), ("maxAmountRemaining", distilled.told(req.max_amount_remaining)), ("keywords", distilled.told(req.keywords)), ("sort", distilled.told(req.sort)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_bills_match(f) }, { res, mode => distilled.json_body<GetBooksAPIBillsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2359,6 +2419,7 @@ pub fn get_books_cash_flow(req: GetBooksCashFlowRequest) -> BooksAPICashFlowRepo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksCashFlow", method: "Mercury/GetBooksCashFlow", system: "mercury-api", attributes: [("url.template", .Str("/books/reports/cash-flow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date)), ("period", distilled.told(req.period)), ("includeOnlyClosed", distilled.told(req.include_only_closed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_cash_flow_match(f) }, { res, mode => distilled.json_body<BooksAPICashFlowReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2420,6 +2481,7 @@ pub fn get_books_categorization_rules(req: GetBooksCategorizationRulesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksCategorizationRules", method: "Mercury/GetBooksCategorizationRules", system: "mercury-api", attributes: [("url.template", .Str("/books/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_categorization_rules_match(f) }, { res, mode => distilled.json_body<GetBooksAPICategorizationRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2449,6 +2511,7 @@ pub fn get_books_closes(req: GetBooksClosesRequest) -> GetBooksAPIClosesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksCloses", method: "Mercury/GetBooksCloses", system: "mercury-api", attributes: [("url.template", .Str("/books/closes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_closes_match(f) }, { res, mode => distilled.json_body<GetBooksAPIClosesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2494,6 +2557,7 @@ pub fn get_books_instances(req: GetBooksInstancesRequest) -> GetBooksAPIInstance
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksInstances", method: "Mercury/GetBooksInstances", system: "mercury-api", attributes: [("url.template", .Str("/books/instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_instances_match(f) }, { res, mode => distilled.json_body<GetBooksAPIInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2540,6 +2604,7 @@ pub fn get_books_integrations(req: GetBooksIntegrationsRequest) -> GetBooksAPIIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksIntegrations", method: "Mercury/GetBooksIntegrations", system: "mercury-api", attributes: [("url.template", .Str("/books/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_integrations_match(f) }, { res, mode => distilled.json_body<GetBooksAPIIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2582,6 +2647,7 @@ pub fn get_books_invoice(req: GetBooksInvoiceRequest) -> GetBooksAPIInvoiceRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksInvoice", method: "Mercury/GetBooksInvoice", system: "mercury-api", attributes: [("url.template", .Str("/books/invoice/{invoiceId}")), ("mercury.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceId", distilled.to_value(req.invoice_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_invoice_match(f) }, { res, mode => distilled.json_body<GetBooksAPIInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2680,6 +2746,7 @@ pub fn get_books_invoices(req: GetBooksInvoicesRequest) -> GetBooksAPIInvoicesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksInvoices", method: "Mercury/GetBooksInvoices", system: "mercury-api", attributes: [("url.template", .Str("/books/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("effectiveDateStart", distilled.told(req.effective_date_start)), ("effectiveDateEnd", distilled.told(req.effective_date_end)), ("dueDateStart", distilled.told(req.due_date_start)), ("dueDateEnd", distilled.told(req.due_date_end)), ("status", distilled.told(req.status)), ("displayStatus", distilled.told(req.display_status)), ("customerIds", distilled.told(req.customer_ids)), ("ids", distilled.told(req.ids)), ("referenceNumber", distilled.told(req.reference_number)), ("grossAmount", distilled.told(req.gross_amount)), ("minGrossAmount", distilled.told(req.min_gross_amount)), ("maxGrossAmount", distilled.told(req.max_gross_amount)), ("amountRemaining", distilled.told(req.amount_remaining)), ("minAmountRemaining", distilled.told(req.min_amount_remaining)), ("maxAmountRemaining", distilled.told(req.max_amount_remaining)), ("keywords", distilled.told(req.keywords)), ("sort", distilled.told(req.sort)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_invoices_match(f) }, { res, mode => distilled.json_body<GetBooksAPIInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2719,6 +2786,7 @@ pub fn get_books_journal_entry(req: GetBooksJournalEntryRequest) -> GetBooksAPIJ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksJournalEntry", method: "Mercury/GetBooksJournalEntry", system: "mercury-api", attributes: [("url.template", .Str("/books/journal-entry/{journalEntryId}")), ("mercury.journal_entry_id", .Str(req.journal_entry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("journalEntryId", distilled.to_value(req.journal_entry_id)), ("booksId", distilled.told(req.books_id)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_journal_entry_match(f) }, { res, mode => distilled.json_body<GetBooksAPIJournalEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2756,6 +2824,7 @@ pub fn get_books_ledger(req: GetBooksLedgerRequest) -> GetBooksAPILedgerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksLedger", method: "Mercury/GetBooksLedger", system: "mercury-api", attributes: [("url.template", .Str("/books/ledger/{ledgerId}")), ("mercury.ledger_id", .Str(req.ledger_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerId", distilled.to_value(req.ledger_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_ledger_match(f) }, { res, mode => distilled.json_body<GetBooksAPILedgerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2801,6 +2870,7 @@ pub fn get_books_ledger_balances(req: GetBooksLedgerBalancesRequest) -> GetBooks
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksLedgerBalances", method: "Mercury/GetBooksLedgerBalances", system: "mercury-api", attributes: [("url.template", .Str("/books/ledger-balances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ledgerIds", distilled.to_value(req.ledger_ids)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_ledger_balances_match(f) }, { res, mode => distilled.json_body<GetBooksAPILedgerBalancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2858,6 +2928,7 @@ pub fn get_books_ledgers(req: GetBooksLedgersRequest) -> GetBooksAPILedgersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksLedgers", method: "Mercury/GetBooksLedgers", system: "mercury-api", attributes: [("url.template", .Str("/books/ledgers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("type", distilled.told(req.r#type)), ("subType", distilled.told(req.sub_type)), ("debitCredit", distilled.told(req.debit_credit)), ("ids", distilled.told(req.ids)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_ledgers_match(f) }, { res, mode => distilled.json_body<GetBooksAPILedgersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2920,6 +2991,7 @@ pub fn get_books_line_entries(req: GetBooksLineEntriesRequest) -> GetBooksAPILin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksLineEntries", method: "Mercury/GetBooksLineEntries", system: "mercury-api", attributes: [("url.template", .Str("/books/line-entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date)), ("ledgerIds", distilled.told(req.ledger_ids)), ("opposingLedgerIds", distilled.told(req.opposing_ledger_ids)), ("debitCredit", distilled.told(req.debit_credit)), ("minAmount", distilled.told(req.min_amount)), ("maxAmount", distilled.told(req.max_amount)), ("sort", distilled.told(req.sort)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_line_entries_match(f) }, { res, mode => distilled.json_body<GetBooksAPILineEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2962,6 +3034,7 @@ pub fn get_books_payroll_run(req: GetBooksPayrollRunRequest) -> GetBooksAPIPayro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksPayrollRun", method: "Mercury/GetBooksPayrollRun", system: "mercury-api", attributes: [("url.template", .Str("/books/payroll-run/{payrollRunId}")), ("mercury.payroll_run_id", .Str(req.payroll_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("payrollRunId", distilled.to_value(req.payroll_run_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_payroll_run_match(f) }, { res, mode => distilled.json_body<GetBooksAPIPayrollRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3046,6 +3119,7 @@ pub fn get_books_payroll_runs(req: GetBooksPayrollRunsRequest) -> GetBooksAPIPay
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksPayrollRuns", method: "Mercury/GetBooksPayrollRuns", system: "mercury-api", attributes: [("url.template", .Str("/books/payroll-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("matchingStatuses", distilled.told(req.matching_statuses)), ("runTypes", distilled.told(req.run_types)), ("payPeriodStartFrom", distilled.told(req.pay_period_start_from)), ("payPeriodStartTo", distilled.told(req.pay_period_start_to)), ("payPeriodEndFrom", distilled.told(req.pay_period_end_from)), ("payPeriodEndTo", distilled.told(req.pay_period_end_to)), ("postingDateFrom", distilled.told(req.posting_date_from)), ("postingDateTo", distilled.told(req.posting_date_to)), ("minTotalPayroll", distilled.told(req.min_total_payroll)), ("maxTotalPayroll", distilled.told(req.max_total_payroll)), ("minEmployerCost", distilled.told(req.min_employer_cost)), ("maxEmployerCost", distilled.told(req.max_employer_cost)), ("sort", distilled.told(req.sort)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_payroll_runs_match(f) }, { res, mode => distilled.json_body<GetBooksAPIPayrollRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3121,6 +3195,7 @@ pub fn get_books_profit_and_loss(req: GetBooksProfitAndLossRequest) -> BooksAPIR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksProfitAndLoss", method: "Mercury/GetBooksProfitAndLoss", system: "mercury-api", attributes: [("url.template", .Str("/books/reports/profit-and-loss"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date)), ("period", distilled.told(req.period)), ("includeEmpty", distilled.told(req.include_empty)), ("includeOnlyClosed", distilled.told(req.include_only_closed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_profit_and_loss_match(f) }, { res, mode => distilled.json_body<BooksAPIReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3157,6 +3232,7 @@ pub fn get_books_source_accounts(req: GetBooksSourceAccountsRequest) -> GetBooks
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksSourceAccounts", method: "Mercury/GetBooksSourceAccounts", system: "mercury-api", attributes: [("url.template", .Str("/books/source-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_source_accounts_match(f) }, { res, mode => distilled.json_body<GetBooksAPISourceAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3198,6 +3274,7 @@ pub fn get_books_tag_groups(req: GetBooksTagGroupsRequest) -> GetBooksAPITagGrou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksTagGroups", method: "Mercury/GetBooksTagGroups", system: "mercury-api", attributes: [("url.template", .Str("/books/tag-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_tag_groups_match(f) }, { res, mode => distilled.json_body<GetBooksAPITagGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3247,6 +3324,7 @@ pub fn get_books_tags(req: GetBooksTagsRequest) -> GetBooksAPITagsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksTags", method: "Mercury/GetBooksTags", system: "mercury-api", attributes: [("url.template", .Str("/books/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("tagGroupId", distilled.told(req.tag_group_id)), ("name", distilled.told(req.name)), ("includeDisabled", distilled.told(req.include_disabled)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_tags_match(f) }, { res, mode => distilled.json_body<GetBooksAPITagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3289,6 +3367,7 @@ pub fn get_books_transaction(req: GetBooksTransactionRequest) -> GetBooksAPITran
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksTransaction", method: "Mercury/GetBooksTransaction", system: "mercury-api", attributes: [("url.template", .Str("/books/transaction/{transactionId}")), ("mercury.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transactionId", distilled.to_value(req.transaction_id)), ("sourceAccountId", distilled.to_value(req.source_account_id)), ("booksId", distilled.told(req.books_id)), ("enrich", distilled.told(req.enrich))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_transaction_match(f) }, { res, mode => distilled.json_body<GetBooksAPITransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3338,6 +3417,7 @@ pub fn get_books_transactions(req: GetBooksTransactionsRequest) -> GetBooksAPITr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksTransactions", method: "Mercury/GetBooksTransactions", system: "mercury-api", attributes: [("url.template", .Str("/books/transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sourceAccountId", distilled.to_value(req.source_account_id)), ("booksId", distilled.told(req.books_id)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date)), ("reviewStatus", distilled.to_value(req.review_status)), ("pageToken", distilled.told(req.page_token)), ("enrich", distilled.told(req.enrich))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_transactions_match(f) }, { res, mode => distilled.json_body<GetBooksAPITransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3387,6 +3467,7 @@ pub fn get_books_vendors(req: GetBooksVendorsRequest) -> GetBooksAPIVendorsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBooksVendors", method: "Mercury/GetBooksVendors", system: "mercury-api", attributes: [("url.template", .Str("/books/vendors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_books_vendors_match(f) }, { res, mode => distilled.json_body<GetBooksAPIVendorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3411,6 +3492,7 @@ pub fn get_budget(req: GetBudgetRequest) -> ApiV1SpendBudgetResponse
     distilled.push_label(mut target, "budgetId", req.budget_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBudget", method: "Mercury/GetBudget", system: "mercury-api", attributes: [("url.template", .Str("/spend/budgets/{budgetId}")), ("mercury.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budgetId", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_budget_match(f) }, { res, mode => distilled.json_body<ApiV1SpendBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3453,6 +3535,7 @@ pub fn get_budget_expenditures(req: GetBudgetExpendituresRequest) -> ApiV1Budget
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBudgetExpenditures", method: "Mercury/GetBudgetExpenditures", system: "mercury-api", attributes: [("url.template", .Str("/spend/budgets/{budgetId}/expenditures")), ("mercury.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budgetId", distilled.to_value(req.budget_id)), ("limit", distilled.told(req.limit)), ("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_budget_expenditures_match(f) }, { res, mode => distilled.json_body<ApiV1BudgetExpendituresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3497,6 +3580,7 @@ pub fn get_budget_members(req: GetBudgetMembersRequest) -> ApiV1BudgetMembersRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetBudgetMembers", method: "Mercury/GetBudgetMembers", system: "mercury-api", attributes: [("url.template", .Str("/spend/budgets/{budgetId}/members")), ("mercury.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budgetId", distilled.to_value(req.budget_id)), ("limit", distilled.told(req.limit)), ("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_budget_members_match(f) }, { res, mode => distilled.json_body<ApiV1BudgetMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3521,6 +3605,7 @@ pub fn get_card(req: GetCardRequest) -> Card
     distilled.push_label(mut target, "cardId", req.card_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetCard", method: "Mercury/GetCard", system: "mercury-api", attributes: [("url.template", .Str("/cards/{cardId}")), ("mercury.card_id", .Str(req.card_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cardId", distilled.to_value(req.card_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_card_match(f) }, { res, mode => distilled.json_body<Card>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3569,6 +3654,7 @@ pub fn get_credit_account_statements(req: GetCreditAccountStatementsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetCreditAccountStatements", method: "Mercury/GetCreditAccountStatements", system: "mercury-api", attributes: [("url.template", .Str("/credit/{accountId}/statements")), ("mercury.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_credit_account_statements_match(f) }, { res, mode => distilled.json_body<CreditAccountStatementsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3593,6 +3679,7 @@ pub fn get_customer(req: GetCustomerRequest) -> ApiV1ArCustomerResponseData
     distilled.push_label(mut target, "customerId", req.customer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetCustomer", method: "Mercury/GetCustomer", system: "mercury-api", attributes: [("url.template", .Str("/ar/customers/{customerId}")), ("mercury.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_match(f) }, { res, mode => distilled.json_body<ApiV1ArCustomerResponseData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3616,6 +3703,7 @@ pub fn get_event(req: GetEventRequest) -> ApiEventResponse
     distilled.push_label(mut target, "eventId", req.event_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetEvent", method: "Mercury/GetEvent", system: "mercury-api", attributes: [("url.template", .Str("/events/{eventId}")), ("mercury.event_id", .Str(req.event_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventId", distilled.to_value(req.event_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_match(f) }, { res, mode => distilled.json_body<ApiEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3656,6 +3744,7 @@ pub fn get_events(req: GetEventsRequest) -> ApiEventsPaginatedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetEvents", method: "Mercury/GetEvents", system: "mercury-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order)), ("resourceType", distilled.told(req.resource_type)), ("resourceId", distilled.told(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_events_match(f) }, { res, mode => distilled.json_body<ApiEventsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3679,6 +3768,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> ApiV1ArInvoiceResponse
     distilled.push_label(mut target, "invoiceId", req.invoice_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetInvoice", method: "Mercury/GetInvoice", system: "mercury-api", attributes: [("url.template", .Str("/ar/invoices/{invoiceId}")), ("mercury.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceId", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_match(f) }, { res, mode => distilled.json_body<ApiV1ArInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3704,6 +3794,7 @@ pub fn get_invoice_attachment(req: GetInvoiceAttachmentRequest) -> ApiV1ArAttach
     distilled.push_label(mut target, "attachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetInvoiceAttachment", method: "Mercury/GetInvoiceAttachment", system: "mercury-api", attributes: [("url.template", .Str("/ar/attachments/{attachmentId}")), ("mercury.attachment_id", .Str(req.attachment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("attachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_attachment_match(f) }, { res, mode => distilled.json_body<ApiV1ArAttachmentResponseData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3729,6 +3820,7 @@ pub fn get_invoice_pdf(req: GetInvoicePdfRequest) -> ()
     target.push("/pdf")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetInvoicePdf", method: "Mercury/GetInvoicePdf", system: "mercury-api", attributes: [("url.template", .Str("/ar/invoices/{invoiceId}/pdf")), ("mercury.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceId", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_pdf_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3747,6 +3839,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> OrganizationResponse
     let target: str = "/organization"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetOrganization", method: "Mercury/GetOrganization", system: "mercury-api", attributes: [("url.template", .Str("/organization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mercury.api_match(f) }, { res, mode => distilled.json_body<OrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mercury.api_error(found.id, failure)
@@ -3769,6 +3862,7 @@ pub fn get_receipt(req: GetReceiptRequest) -> ApiV1ReceiptResponse
     distilled.push_label(mut target, "receiptId", req.receipt_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetReceipt", method: "Mercury/GetReceipt", system: "mercury-api", attributes: [("url.template", .Str("/spend/receipts/{receiptId}")), ("mercury.receipt_id", .Str(req.receipt_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("receiptId", distilled.to_value(req.receipt_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_receipt_match(f) }, { res, mode => distilled.json_body<ApiV1ReceiptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3792,6 +3886,7 @@ pub fn get_recipient(req: GetRecipientRequest) -> RecipientInfo
     distilled.push_label(mut target, "recipientId", req.recipient_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetRecipient", method: "Mercury/GetRecipient", system: "mercury-api", attributes: [("url.template", .Str("/recipient/{recipientId}")), ("mercury.recipient_id", .Str(req.recipient_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("recipientId", distilled.to_value(req.recipient_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recipient_match(f) }, { res, mode => distilled.json_body<RecipientInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3815,6 +3910,7 @@ pub fn get_recipient_invite(req: GetRecipientInviteRequest) -> RecipientInviteAp
     distilled.push_label(mut target, "inviteId", req.invite_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetRecipientInvite", method: "Mercury/GetRecipientInvite", system: "mercury-api", attributes: [("url.template", .Str("/recipients/invites/{inviteId}")), ("mercury.invite_id", .Str(req.invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inviteId", distilled.to_value(req.invite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recipient_invite_match(f) }, { res, mode => distilled.json_body<RecipientInviteApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3850,6 +3946,7 @@ pub fn get_recipients(req: GetRecipientsRequest) -> RecipientsPaginatedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetRecipients", method: "Mercury/GetRecipients", system: "mercury-api", attributes: [("url.template", .Str("/recipients"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recipients_match(f) }, { res, mode => distilled.json_body<RecipientsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3877,6 +3974,7 @@ pub fn get_reimbursement(req: GetReimbursementRequest) -> ApiV1ReimbursementResp
     distilled.push_label(mut target, "reimbursementId", req.reimbursement_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetReimbursement", method: "Mercury/GetReimbursement", system: "mercury-api", attributes: [("url.template", .Str("/spend/reimbursements/{reimbursementId}")), ("mercury.reimbursement_id", .Str(req.reimbursement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reimbursementId", distilled.to_value(req.reimbursement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reimbursement_match(f) }, { res, mode => distilled.json_body<ApiV1ReimbursementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3900,6 +3998,7 @@ pub fn get_safe_request(req: GetSafeRequestRequest) -> APISafeRequest
     distilled.push_label(mut target, "safeRequestId", req.safe_request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetSafeRequest", method: "Mercury/GetSafeRequest", system: "mercury-api", attributes: [("url.template", .Str("/safes/{safeRequestId}")), ("mercury.safe_request_id", .Str(req.safe_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("safeRequestId", distilled.to_value(req.safe_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_safe_request_match(f) }, { res, mode => distilled.json_body<APISafeRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3925,6 +4024,7 @@ pub fn get_safe_request_document(req: GetSafeRequestDocumentRequest) -> ()
     target.push("/document")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetSafeRequestDocument", method: "Mercury/GetSafeRequestDocument", system: "mercury-api", attributes: [("url.template", .Str("/safes/{safeRequestId}/document")), ("mercury.safe_request_id", .Str(req.safe_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("safeRequestId", distilled.to_value(req.safe_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_safe_request_document_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3943,6 +4043,7 @@ pub fn get_safe_requests(req: GetSafeRequestsRequest) -> Vec<APISafeRequest>
     let target: str = "/safes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetSafeRequests", method: "Mercury/GetSafeRequests", system: "mercury-api", attributes: [("url.template", .Str("/safes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mercury.api_match(f) }, { res, mode => distilled.json_body<Vec<APISafeRequest>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mercury.api_error(found.id, failure)
@@ -3963,6 +4064,7 @@ pub fn get_send_money_approval_request(req: GetSendMoneyApprovalRequestRequest) 
     distilled.push_label(mut target, "requestId", req.request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetSendMoneyApprovalRequest", method: "Mercury/GetSendMoneyApprovalRequest", system: "mercury-api", attributes: [("url.template", .Str("/request-send-money/{requestId}")), ("mercury.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_send_money_approval_request_match(f) }, { res, mode => distilled.json_body<SendMoneyApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3987,6 +4089,7 @@ pub fn get_spend_request(req: GetSpendRequestRequest) -> ApiV1SpendRequestRespon
     distilled.push_label(mut target, "spendRequestId", req.spend_request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetSpendRequest", method: "Mercury/GetSpendRequest", system: "mercury-api", attributes: [("url.template", .Str("/spend/spend-requests/{spendRequestId}")), ("mercury.spend_request_id", .Str(req.spend_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spendRequestId", distilled.to_value(req.spend_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_spend_request_match(f) }, { res, mode => distilled.json_body<ApiV1SpendRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4013,6 +4116,7 @@ pub fn get_statement_pdf(req: GetStatementPdfRequest) -> ()
     target.push("/pdf")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetStatementPdf", method: "Mercury/GetStatementPdf", system: "mercury-api", attributes: [("url.template", .Str("/statements/{statementId}/pdf")), ("mercury.statement_id", .Str(req.statement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("statementId", distilled.to_value(req.statement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_statement_pdf_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4037,6 +4141,7 @@ pub fn get_task(req: GetTaskRequest) -> Task
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetTask", method: "Mercury/GetTask", system: "mercury-api", attributes: [("url.template", .Str("/tasks/{taskId}")), ("mercury.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_task_match(f) }, { res, mode => distilled.json_body<Task>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4062,6 +4167,7 @@ pub fn get_transaction(req: GetTransactionRequest) -> Transaction
     distilled.push_label(mut target, "transactionId", req.transaction_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetTransaction", method: "Mercury/GetTransaction", system: "mercury-api", attributes: [("url.template", .Str("/account/{accountId}/transaction/{transactionId}")), ("mercury.account_id", .Str(req.account_id.clone())), ("mercury.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("transactionId", distilled.to_value(req.transaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transaction_match(f) }, { res, mode => distilled.json_body<Transaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4087,6 +4193,7 @@ pub fn get_transaction_by_transaction_id(req: GetTransactionByTransactionIdReque
     distilled.push_label(mut target, "transactionId", req.transaction_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetTransactionByTransactionId", method: "Mercury/GetTransactionByTransactionId", system: "mercury-api", attributes: [("url.template", .Str("/transaction/{transactionId}")), ("mercury.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transactionId", distilled.to_value(req.transaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transaction_by_transaction_id_match(f) }, { res, mode => distilled.json_body<Transaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4110,6 +4217,7 @@ pub fn get_transfer_money_approval_request(req: GetTransferMoneyApprovalRequestR
     distilled.push_label(mut target, "requestId", req.request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetTransferMoneyApprovalRequest", method: "Mercury/GetTransferMoneyApprovalRequest", system: "mercury-api", attributes: [("url.template", .Str("/request-transfer/{requestId}")), ("mercury.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transfer_money_approval_request_match(f) }, { res, mode => distilled.json_body<TransferMoneyApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4148,6 +4256,7 @@ pub fn get_treasury(req: GetTreasuryRequest) -> TreasuryAccountsPaginatedRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetTreasury", method: "Mercury/GetTreasury", system: "mercury-api", attributes: [("url.template", .Str("/treasury"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_treasury_match(f) }, { res, mode => distilled.json_body<TreasuryAccountsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4189,6 +4298,7 @@ pub fn get_treasury_statements(req: GetTreasuryStatementsRequest) -> TreasurySta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetTreasuryStatements", method: "Mercury/GetTreasuryStatements", system: "mercury-api", attributes: [("url.template", .Str("/treasury/{treasuryId}/statements")), ("mercury.treasury_id", .Str(req.treasury_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("treasuryId", distilled.to_value(req.treasury_id)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("documentType", distilled.told(req.document_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_treasury_statements_match(f) }, { res, mode => distilled.json_body<TreasuryStatementsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4225,6 +4335,7 @@ pub fn get_treasury_transactions(req: GetTreasuryTransactionsRequest) -> Treasur
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetTreasuryTransactions", method: "Mercury/GetTreasuryTransactions", system: "mercury-api", attributes: [("url.template", .Str("/treasury/{treasuryId}/transactions")), ("mercury.treasury_id", .Str(req.treasury_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("treasuryId", distilled.to_value(req.treasury_id)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_treasury_transactions_match(f) }, { res, mode => distilled.json_body<TreasuryTransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4249,6 +4360,7 @@ pub fn get_user(req: GetUserRequest) -> UserDetails
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetUser", method: "Mercury/GetUser", system: "mercury-api", attributes: [("url.template", .Str("/users/{userId}")), ("mercury.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<UserDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4283,6 +4395,7 @@ pub fn get_users(req: GetUsersRequest) -> UsersPaginatedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetUsers", method: "Mercury/GetUsers", system: "mercury-api", attributes: [("url.template", .Str("/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_match(f) }, { res, mode => distilled.json_body<UsersPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4306,6 +4419,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> ApiWebhookResponse
     distilled.push_label(mut target, "webhookEndpointId", req.webhook_endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetWebhook", method: "Mercury/GetWebhook", system: "mercury-api", attributes: [("url.template", .Str("/webhooks/{webhookEndpointId}")), ("mercury.webhook_endpoint_id", .Str(req.webhook_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookEndpointId", distilled.to_value(req.webhook_endpoint_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<ApiWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4344,6 +4458,7 @@ pub fn get_webhooks(req: GetWebhooksRequest) -> ApiWebhooksPaginatedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.GetWebhooks", method: "Mercury/GetWebhooks", system: "mercury-api", attributes: [("url.template", .Str("/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhooks_match(f) }, { res, mode => distilled.json_body<ApiWebhooksPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4400,6 +4515,7 @@ pub fn list_account_transactions(req: ListAccountTransactionsRequest) -> Transac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListAccountTransactions", method: "Mercury/ListAccountTransactions", system: "mercury-api", attributes: [("url.template", .Str("/account/{accountId}/transactions")), ("mercury.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("requestId", distilled.told(req.request_id)), ("mercuryCategory", distilled.told(req.mercury_category)), ("categoryId", distilled.told(req.category_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_transactions_match(f) }, { res, mode => distilled.json_body<TransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4440,6 +4556,7 @@ pub fn list_approval_requests(req: ListApprovalRequestsRequest) -> ApprovalReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListApprovalRequests", method: "Mercury/ListApprovalRequests", system: "mercury-api", attributes: [("url.template", .Str("/approval-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_approval_requests_match(f) }, { res, mode => distilled.json_body<ApprovalRequestsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4533,6 +4650,7 @@ pub fn list_books_journal_entries(req: ListBooksJournalEntriesRequest) -> GetBoo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListBooksJournalEntries", method: "Mercury/ListBooksJournalEntries", system: "mercury-api", attributes: [("url.template", .Str("/books/journal-entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date)), ("ledgerId", distilled.told(req.ledger_id)), ("creationSource", distilled.told(req.creation_source)), ("creationSources", distilled.told(req.creation_sources)), ("journalEntrySort", distilled.told(req.journal_entry_sort)), ("expand", distilled.told(req.expand)), ("pageToken", distilled.told(req.page_token)), ("keywords", distilled.told(req.keywords)), ("amount", distilled.told(req.amount)), ("minAmount", distilled.told(req.min_amount)), ("maxAmount", distilled.told(req.max_amount)), ("ledgerIdGroups", distilled.told(req.ledger_id_groups)), ("limit", distilled.told(req.limit)), ("tagIds", distilled.told(req.tag_ids)), ("categorizationStatus", distilled.told(req.categorization_status)), ("reviewStatus", distilled.told(req.review_status)), ("categorizationMethod", distilled.told(req.categorization_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_books_journal_entries_match(f) }, { res, mode => distilled.json_body<GetBooksAPIJournalEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4572,6 +4690,7 @@ pub fn list_budgets(req: ListBudgetsRequest) -> ApiV1SpendBudgetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListBudgets", method: "Mercury/ListBudgets", system: "mercury-api", attributes: [("url.template", .Str("/spend/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_budgets_match(f) }, { res, mode => distilled.json_body<ApiV1SpendBudgetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4627,6 +4746,7 @@ pub fn list_cards(req: ListCardsRequest) -> CardListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListCards", method: "Mercury/ListCards", system: "mercury-api", attributes: [("url.template", .Str("/cards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type)), ("kind", distilled.told(req.kind)), ("userId", distilled.told(req.user_id)), ("isAgentCard", distilled.told(req.is_agent_card)), ("isSingleUse", distilled.told(req.is_single_use)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cards_match(f) }, { res, mode => distilled.json_body<CardListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4663,6 +4783,7 @@ pub fn list_categories(req: ListCategoriesRequest) -> CategoriesPaginatedRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListCategories", method: "Mercury/ListCategories", system: "mercury-api", attributes: [("url.template", .Str("/categories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_categories_match(f) }, { res, mode => distilled.json_body<CategoriesPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4683,6 +4804,7 @@ pub fn list_credit(req: ListCreditRequest) -> CreditAccountsResponse
     let target: str = "/credit"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListCredit", method: "Mercury/ListCredit", system: "mercury-api", attributes: [("url.template", .Str("/credit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mercury.api_match(f) }, { res, mode => distilled.json_body<CreditAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mercury.api_error(found.id, failure)
@@ -4715,6 +4837,7 @@ pub fn list_customers(req: ListCustomersRequest) -> ApiV1ArCustomerPaginatedResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListCustomers", method: "Mercury/ListCustomers", system: "mercury-api", attributes: [("url.template", .Str("/ar/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_match(f) }, { res, mode => distilled.json_body<ApiV1ArCustomerPaginatedResponseData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4739,6 +4862,7 @@ pub fn list_invoice_attachments(req: ListInvoiceAttachmentsRequest) -> ApiV1ArAt
     target.push("/attachments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListInvoiceAttachments", method: "Mercury/ListInvoiceAttachments", system: "mercury-api", attributes: [("url.template", .Str("/ar/invoices/{invoiceId}/attachments")), ("mercury.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceId", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoice_attachments_match(f) }, { res, mode => distilled.json_body<ApiV1ArAttachmentsResponseData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4765,6 +4889,7 @@ pub fn list_invoice_payments(req: ListInvoicePaymentsRequest) -> ApiV1ArInvoiceP
     target.push("/payments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListInvoicePayments", method: "Mercury/ListInvoicePayments", system: "mercury-api", attributes: [("url.template", .Str("/ar/invoices/{invoiceId}/payments")), ("mercury.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceId", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoice_payments_match(f) }, { res, mode => distilled.json_body<ApiV1ArInvoicePaymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4800,6 +4925,7 @@ pub fn list_invoices(req: ListInvoicesRequest) -> ApiV1ArInvoicesPaginatedRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListInvoices", method: "Mercury/ListInvoices", system: "mercury-api", attributes: [("url.template", .Str("/ar/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invoices_match(f) }, { res, mode => distilled.json_body<ApiV1ArInvoicesPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4839,6 +4965,7 @@ pub fn list_merchants(req: ListMerchantsRequest) -> MerchantsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListMerchants", method: "Mercury/ListMerchants", system: "mercury-api", attributes: [("url.template", .Str("/merchants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_merchants_match(f) }, { res, mode => distilled.json_body<MerchantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4875,6 +5002,7 @@ pub fn list_products(req: ListProductsRequest) -> ApiV1ArProductPaginatedRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListProducts", method: "Mercury/ListProducts", system: "mercury-api", attributes: [("url.template", .Str("/ar/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_products_match(f) }, { res, mode => distilled.json_body<ApiV1ArProductPaginatedResponseData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4916,6 +5044,7 @@ pub fn list_receipts(req: ListReceiptsRequest) -> ApiV1ReceiptsPaginatedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListReceipts", method: "Mercury/ListReceipts", system: "mercury-api", attributes: [("url.template", .Str("/spend/receipts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_receipts_match(f) }, { res, mode => distilled.json_body<ApiV1ReceiptsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4954,6 +5083,7 @@ pub fn list_recipient_invites(req: ListRecipientInvitesRequest) -> RecipientInvi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListRecipientInvites", method: "Mercury/ListRecipientInvites", system: "mercury-api", attributes: [("url.template", .Str("/recipients/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recipient_invites_match(f) }, { res, mode => distilled.json_body<RecipientInviteApiPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4990,6 +5120,7 @@ pub fn list_recipients_attachments(req: ListRecipientsAttachmentsRequest) -> Rec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListRecipientsAttachments", method: "Mercury/ListRecipientsAttachments", system: "mercury-api", attributes: [("url.template", .Str("/recipients/attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recipients_attachments_match(f) }, { res, mode => distilled.json_body<RecipientsAttachmentsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5032,6 +5163,7 @@ pub fn list_reimbursements(req: ListReimbursementsRequest) -> ApiV1Reimbursement
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListReimbursements", method: "Mercury/ListReimbursements", system: "mercury-api", attributes: [("url.template", .Str("/spend/reimbursements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reimbursements_match(f) }, { res, mode => distilled.json_body<ApiV1ReimbursementsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5070,6 +5202,7 @@ pub fn list_send_money_approval_requests(req: ListSendMoneyApprovalRequestsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListSendMoneyApprovalRequests", method: "Mercury/ListSendMoneyApprovalRequests", system: "mercury-api", attributes: [("url.template", .Str("/request-send-money"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_send_money_approval_requests_match(f) }, { res, mode => distilled.json_body<SendMoneyApprovalRequestsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5124,6 +5257,7 @@ pub fn list_spend_requests(req: ListSpendRequestsRequest) -> ApiV1SpendRequestsP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListSpendRequests", method: "Mercury/ListSpendRequests", system: "mercury-api", attributes: [("url.template", .Str("/spend/spend-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("type", distilled.told(req.r#type)), ("requesterId", distilled.told(req.requester_id)), ("cardId", distilled.told(req.card_id)), ("limit", distilled.told(req.limit)), ("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spend_requests_match(f) }, { res, mode => distilled.json_body<ApiV1SpendRequestsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5168,6 +5302,7 @@ pub fn list_tasks(req: ListTasksRequest) -> TasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListTasks", method: "Mercury/ListTasks", system: "mercury-api", attributes: [("url.template", .Str("/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("category", distilled.told(req.category)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tasks_match(f) }, { res, mode => distilled.json_body<TasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5254,6 +5389,7 @@ pub fn list_transactions(req: ListTransactionsRequest) -> TransactionsPaginatedR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListTransactions", method: "Mercury/ListTransactions", system: "mercury-api", attributes: [("url.template", .Str("/transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("accountingStatus", distilled.told(req.accounting_status)), ("reviewGroup", distilled.told(req.review_group)), ("search", distilled.told(req.search)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("postedStart", distilled.told(req.posted_start)), ("postedEnd", distilled.told(req.posted_end)), ("accountId", distilled.told(req.account_id)), ("cardId", distilled.told(req.card_id)), ("mercuryCategory", distilled.told(req.mercury_category)), ("categoryId", distilled.told(req.category_id)), ("uncategorized", distilled.told(req.uncategorized)), ("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transactions_match(f) }, { res, mode => distilled.json_body<TransactionsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5302,6 +5438,7 @@ pub fn list_transfer_money_approval_requests(req: ListTransferMoneyApprovalReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.ListTransferMoneyApprovalRequests", method: "Mercury/ListTransferMoneyApprovalRequests", system: "mercury-api", attributes: [("url.template", .Str("/request-transfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sourceAccountId", distilled.told(req.source_account_id)), ("destinationAccountId", distilled.told(req.destination_account_id)), ("status", distilled.told(req.status)), ("start_at", distilled.told(req.start_at)), ("start_after", distilled.told(req.start_after)), ("end_before", distilled.told(req.end_before)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transfer_money_approval_requests_match(f) }, { res, mode => distilled.json_body<TransferMoneyApprovalRequestsPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5337,6 +5474,7 @@ pub fn mark_reimbursement_paid(req: MarkReimbursementPaidRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.MarkReimbursementPaid", method: "Mercury/MarkReimbursementPaid", system: "mercury-api", attributes: [("url.template", .Str("/spend/reimbursements/{reimbursementId}/mark-paid")), ("mercury.reimbursement_id", .Str(req.reimbursement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reimbursementId", distilled.to_value(req.reimbursement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mark_reimbursement_paid_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5399,6 +5537,7 @@ pub fn match_books_payroll_payment(req: MatchBooksPayrollPaymentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.MatchBooksPayrollPayment", method: "Mercury/MatchBooksPayrollPayment", system: "mercury-api", attributes: [("url.template", .Str("/books/payroll-runs/payments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => match_books_payroll_payment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5427,6 +5566,7 @@ pub fn match_receipt(req: MatchReceiptRequest) -> ()
     target.push("/match")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.MatchReceipt", method: "Mercury/MatchReceipt", system: "mercury-api", attributes: [("url.template", .Str("/spend/receipts/{receiptId}/match")), ("mercury.receipt_id", .Str(req.receipt_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("receiptId", distilled.to_value(req.receipt_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => match_receipt_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5461,6 +5601,7 @@ pub fn obtain_access_token(req: ObtainAccessTokenRequest) -> OAuth2TokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.ObtainAccessToken", method: "Mercury/ObtainAccessToken", system: "mercury-api", attributes: [("url.template", .Str("/oauth2/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["refresh_token"], ["access_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => obtain_access_token_match(f) }, { res, mode => distilled.json_body<OAuth2TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5501,6 +5642,7 @@ pub fn request_send_money(req: RequestSendMoneyRequest) -> SendMoneyApprovalRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.RequestSendMoney", method: "Mercury/RequestSendMoney", system: "mercury-api", attributes: [("url.template", .Str("/account/{accountId}/request-send-money")), ("mercury.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_send_money_match(f) }, { res, mode => distilled.json_body<SendMoneyApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5535,6 +5677,7 @@ pub fn request_transfer_money(req: RequestTransferMoneyRequest) -> TransferMoney
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.RequestTransferMoney", method: "Mercury/RequestTransferMoney", system: "mercury-api", attributes: [("url.template", .Str("/request-transfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_transfer_money_match(f) }, { res, mode => distilled.json_body<TransferMoneyApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5588,6 +5731,7 @@ pub fn set_books_ledger_opening_balances(req: SetBooksLedgerOpeningBalancesReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.SetBooksLedgerOpeningBalances", method: "Mercury/SetBooksLedgerOpeningBalances", system: "mercury-api", attributes: [("url.template", .Str("/books/ledgers/opening-balances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_books_ledger_opening_balances_match(f) }, { res, mode => distilled.json_body<SetBooksAPILedgerOpeningBalancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5625,6 +5769,7 @@ pub fn set_transaction_category(req: SetTransactionCategoryRequest) -> SetTransa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.SetTransactionCategory", method: "Mercury/SetTransactionCategory", system: "mercury-api", attributes: [("url.template", .Str("/transactions/set-category"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_transaction_category_match(f) }, { res, mode => distilled.json_body<SetTransactionCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5661,6 +5806,7 @@ pub fn start_o_auth2_flow(req: StartOAuth2FlowRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mercury.StartOAuth2Flow", method: "Mercury/StartOAuth2Flow", system: "mercury-api", attributes: [("url.template", .Str("/oauth2/auth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("client_id", distilled.to_value(req.client_id)), ("redirect_uri", distilled.to_value(req.redirect_uri)), ("scope", distilled.to_value(req.r#scope)), ("state", distilled.told(req.state)), ("response_type", distilled.to_value(req.response_type)), ("code_challenge", distilled.told(req.code_challenge)), ("code_challenge_method", distilled.told(req.code_challenge_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_o_auth2_flow_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5695,6 +5841,7 @@ pub fn undo_books_close(req: UndoBooksCloseRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mercury.UndoBooksClose", method: "Mercury/UndoBooksClose", system: "mercury-api", attributes: [("url.template", .Str("/books/close/{closeId}")), ("mercury.close_id", .Str(req.close_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("closeId", distilled.to_value(req.close_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undo_books_close_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5720,6 +5867,7 @@ pub fn unfreeze_card(req: UnfreezeCardRequest) -> Card
     target.push("/unfreeze")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.UnfreezeCard", method: "Mercury/UnfreezeCard", system: "mercury-api", attributes: [("url.template", .Str("/cards/{cardId}/unfreeze")), ("mercury.card_id", .Str(req.card_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cardId", distilled.to_value(req.card_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unfreeze_card_match(f) }, { res, mode => distilled.json_body<Card>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5751,6 +5899,7 @@ pub fn unmark_reimbursement_paid(req: UnmarkReimbursementPaidRequest) -> ()
     target.push("/unmark-paid")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mercury.UnmarkReimbursementPaid", method: "Mercury/UnmarkReimbursementPaid", system: "mercury-api", attributes: [("url.template", .Str("/spend/reimbursements/{reimbursementId}/unmark-paid")), ("mercury.reimbursement_id", .Str(req.reimbursement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reimbursementId", distilled.to_value(req.reimbursement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unmark_reimbursement_paid_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5812,6 +5961,7 @@ pub fn update_books_bill(req: UpdateBooksBillRequest) -> BooksAPIBill
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateBooksBill", method: "Mercury/UpdateBooksBill", system: "mercury-api", attributes: [("url.template", .Str("/books/bill/{billId}")), ("mercury.bill_id", .Str(req.bill_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billId", distilled.to_value(req.bill_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_books_bill_match(f) }, { res, mode => distilled.json_body<BooksAPIBill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5880,6 +6030,7 @@ pub fn update_books_invoice(req: UpdateBooksInvoiceRequest) -> BooksAPIInvoice
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateBooksInvoice", method: "Mercury/UpdateBooksInvoice", system: "mercury-api", attributes: [("url.template", .Str("/books/invoice/{invoiceId}")), ("mercury.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceId", distilled.to_value(req.invoice_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_books_invoice_match(f) }, { res, mode => distilled.json_body<BooksAPIInvoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5936,6 +6087,7 @@ pub fn update_books_ledgers(req: UpdateBooksLedgersRequest) -> UpdateBooksAPILed
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateBooksLedgers", method: "Mercury/UpdateBooksLedgers", system: "mercury-api", attributes: [("url.template", .Str("/books/ledgers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_books_ledgers_match(f) }, { res, mode => distilled.json_body<UpdateBooksAPILedgersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5977,6 +6129,7 @@ pub fn update_books_tag(req: UpdateBooksTagRequest) -> BooksAPITagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateBooksTag", method: "Mercury/UpdateBooksTag", system: "mercury-api", attributes: [("url.template", .Str("/books/tag/{tagId}")), ("mercury.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_books_tag_match(f) }, { res, mode => distilled.json_body<BooksAPITagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6019,6 +6172,7 @@ pub fn update_books_tag_group(req: UpdateBooksTagGroupRequest) -> BooksAPITagGro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateBooksTagGroup", method: "Mercury/UpdateBooksTagGroup", system: "mercury-api", attributes: [("url.template", .Str("/books/tag-group/{tagGroupId}")), ("mercury.tag_group_id", .Str(req.tag_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagGroupId", distilled.to_value(req.tag_group_id)), ("booksId", distilled.told(req.books_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_books_tag_group_match(f) }, { res, mode => distilled.json_body<BooksAPITagGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6059,6 +6213,7 @@ pub fn update_budget(req: UpdateBudgetRequest) -> ApiV1BudgetIdResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateBudget", method: "Mercury/UpdateBudget", system: "mercury-api", attributes: [("url.template", .Str("/spend/budgets/{budgetId}")), ("mercury.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("budgetId", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_budget_match(f) }, { res, mode => distilled.json_body<ApiV1BudgetIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6091,6 +6246,7 @@ pub fn update_card(req: UpdateCardRequest) -> Card
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateCard", method: "Mercury/UpdateCard", system: "mercury-api", attributes: [("url.template", .Str("/cards/{cardId}")), ("mercury.card_id", .Str(req.card_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cardId", distilled.to_value(req.card_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_card_match(f) }, { res, mode => distilled.json_body<Card>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6125,6 +6281,7 @@ pub fn update_customer(req: UpdateCustomerRequest) -> ApiV1ArCustomerResponseDat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateCustomer", method: "Mercury/UpdateCustomer", system: "mercury-api", attributes: [("url.template", .Str("/ar/customers/{customerId}")), ("mercury.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_customer_match(f) }, { res, mode => distilled.json_body<ApiV1ArCustomerResponseData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6169,6 +6326,7 @@ pub fn update_invoice(req: UpdateInvoiceRequest) -> ApiV1ArInvoiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateInvoice", method: "Mercury/UpdateInvoice", system: "mercury-api", attributes: [("url.template", .Str("/ar/invoices/{invoiceId}")), ("mercury.invoice_id", .Str(req.invoice_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invoiceId", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_invoice_match(f) }, { res, mode => distilled.json_body<ApiV1ArInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6208,6 +6366,7 @@ pub fn update_recipient(req: UpdateRecipientRequest) -> RecipientInfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateRecipient", method: "Mercury/UpdateRecipient", system: "mercury-api", attributes: [("url.template", .Str("/recipient/{recipientId}")), ("mercury.recipient_id", .Str(req.recipient_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("recipientId", distilled.to_value(req.recipient_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recipient_match(f) }, { res, mode => distilled.json_body<RecipientInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6245,6 +6404,7 @@ pub fn update_reimbursement(req: UpdateReimbursementRequest) -> ApiV1CreateReimb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateReimbursement", method: "Mercury/UpdateReimbursement", system: "mercury-api", attributes: [("url.template", .Str("/spend/reimbursements/{reimbursementId}")), ("mercury.reimbursement_id", .Str(req.reimbursement_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reimbursementId", distilled.to_value(req.reimbursement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reimbursement_match(f) }, { res, mode => distilled.json_body<ApiV1CreateReimbursementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6287,6 +6447,7 @@ pub fn update_spend_request(req: UpdateSpendRequestRequest) -> ApiV1SpendRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateSpendRequest", method: "Mercury/UpdateSpendRequest", system: "mercury-api", attributes: [("url.template", .Str("/spend/spend-requests/{spendRequestId}")), ("mercury.spend_request_id", .Str(req.spend_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spendRequestId", distilled.to_value(req.spend_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_spend_request_match(f) }, { res, mode => distilled.json_body<ApiV1SpendRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6322,6 +6483,7 @@ pub fn update_transaction(req: UpdateTransactionRequest) -> Transaction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateTransaction", method: "Mercury/UpdateTransaction", system: "mercury-api", attributes: [("url.template", .Str("/transaction/{transactionId}")), ("mercury.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transactionId", distilled.to_value(req.transaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_transaction_match(f) }, { res, mode => distilled.json_body<Transaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6358,6 +6520,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> ApiWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.UpdateWebhook", method: "Mercury/UpdateWebhook", system: "mercury-api", attributes: [("url.template", .Str("/webhooks/{webhookEndpointId}")), ("mercury.webhook_endpoint_id", .Str(req.webhook_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookEndpointId", distilled.to_value(req.webhook_endpoint_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<ApiWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6392,6 +6555,7 @@ pub fn upload_recipient_attachment(req: UploadRecipientAttachmentRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mercury.UploadRecipientAttachment", method: "Mercury/UploadRecipientAttachment", system: "mercury-api", attributes: [("url.template", .Str("/recipient/{recipientId}/attachments")), ("mercury.recipient_id", .Str(req.recipient_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("recipientId", distilled.to_value(req.recipient_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_recipient_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6429,6 +6593,7 @@ pub fn upload_transaction_attachment(req: UploadTransactionAttachmentRequest) ->
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mercury.UploadTransactionAttachment", method: "Mercury/UploadTransactionAttachment", system: "mercury-api", attributes: [("url.template", .Str("/transaction/{transactionId}/attachments")), ("mercury.transaction_id", .Str(req.transaction_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("transactionId", distilled.to_value(req.transaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_transaction_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6464,6 +6629,7 @@ pub fn verify_webhook(req: VerifyWebhookRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mercury.VerifyWebhook", method: "Mercury/VerifyWebhook", system: "mercury-api", attributes: [("url.template", .Str("/webhooks/{webhookEndpointId}/verify")), ("mercury.webhook_endpoint_id", .Str(req.webhook_endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookEndpointId", distilled.to_value(req.webhook_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -37,6 +37,7 @@ pub fn associate_delegate_to_resource(req: AssociateDelegateToResourceRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.AssociateDelegateToResource", method: "WorkMail/AssociateDelegateToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_delegate_to_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn associate_member_to_group(req: AssociateMemberToGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.AssociateMemberToGroup", method: "WorkMail/AssociateMemberToGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_member_to_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn assume_impersonation_role(req: AssumeImpersonationRoleRequest) -> AssumeI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.AssumeImpersonationRole", method: "WorkMail/AssumeImpersonationRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => assume_impersonation_role_match(f) }, { res, mode => distilled.json_body<AssumeImpersonationRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn cancel_mailbox_export_job(req: CancelMailboxExportJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CancelMailboxExportJob", method: "WorkMail/CancelMailboxExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_mailbox_export_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +213,7 @@ pub fn create_alias(req: CreateAliasRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CreateAlias", method: "WorkMail/CreateAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn create_availability_configuration(req: CreateAvailabilityConfigurationReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CreateAvailabilityConfiguration", method: "WorkMail/CreateAvailabilityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["EwsPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_availability_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +309,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CreateGroup", method: "WorkMail/CreateGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +353,7 @@ pub fn create_identity_center_application(req: CreateIdentityCenterApplicationRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CreateIdentityCenterApplication", method: "WorkMail/CreateIdentityCenterApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_identity_center_application_match(f) }, { res, mode => distilled.json_body<CreateIdentityCenterApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +399,7 @@ pub fn create_impersonation_role(req: CreateImpersonationRoleRequest) -> CreateI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CreateImpersonationRole", method: "WorkMail/CreateImpersonationRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_impersonation_role_match(f) }, { res, mode => distilled.json_body<CreateImpersonationRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +452,7 @@ pub fn create_mobile_device_access_rule(req: CreateMobileDeviceAccessRuleRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CreateMobileDeviceAccessRule", method: "WorkMail/CreateMobileDeviceAccessRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mobile_device_access_rule_match(f) }, { res, mode => distilled.json_body<CreateMobileDeviceAccessRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +513,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> CreateOrganization
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CreateOrganization", method: "WorkMail/CreateOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_match(f) }, { res, mode => distilled.json_body<CreateOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +560,7 @@ pub fn create_resource(req: CreateResourceRequest) -> CreateResourceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CreateResource", method: "WorkMail/CreateResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_match(f) }, { res, mode => distilled.json_body<CreateResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -604,6 +616,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.CreateUser", method: "WorkMail/CreateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["DisplayName", "FirstName", "LastName", "Password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<CreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -647,6 +660,7 @@ pub fn delete_access_control_rule(req: DeleteAccessControlRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteAccessControlRule", method: "WorkMail/DeleteAccessControlRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_control_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +699,7 @@ pub fn delete_alias(req: DeleteAliasRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteAlias", method: "WorkMail/DeleteAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +738,7 @@ pub fn delete_availability_configuration(req: DeleteAvailabilityConfigurationReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteAvailabilityConfiguration", method: "WorkMail/DeleteAvailabilityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_availability_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +773,7 @@ pub fn delete_email_monitoring_configuration(req: DeleteEmailMonitoringConfigura
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteEmailMonitoringConfiguration", method: "WorkMail/DeleteEmailMonitoringConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_email_monitoring_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +814,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteGroup", method: "WorkMail/DeleteGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +854,7 @@ pub fn delete_identity_center_application(req: DeleteIdentityCenterApplicationRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteIdentityCenterApplication", method: "WorkMail/DeleteIdentityCenterApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identity_center_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +891,7 @@ pub fn delete_identity_provider_configuration(req: DeleteIdentityProviderConfigu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteIdentityProviderConfiguration", method: "WorkMail/DeleteIdentityProviderConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identity_provider_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -908,6 +928,7 @@ pub fn delete_impersonation_role(req: DeleteImpersonationRoleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteImpersonationRole", method: "WorkMail/DeleteImpersonationRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_impersonation_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -947,6 +968,7 @@ pub fn delete_mailbox_permissions(req: DeleteMailboxPermissionsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteMailboxPermissions", method: "WorkMail/DeleteMailboxPermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mailbox_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1012,7 @@ pub fn delete_mobile_device_access_override(req: DeleteMobileDeviceAccessOverrid
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteMobileDeviceAccessOverride", method: "WorkMail/DeleteMobileDeviceAccessOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mobile_device_access_override_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1052,7 @@ pub fn delete_mobile_device_access_rule(req: DeleteMobileDeviceAccessRuleRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteMobileDeviceAccessRule", method: "WorkMail/DeleteMobileDeviceAccessRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mobile_device_access_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1097,7 @@ pub fn delete_organization(req: DeleteOrganizationRequest) -> DeleteOrganization
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteOrganization", method: "WorkMail/DeleteOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_match(f) }, { res, mode => distilled.json_body<DeleteOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1109,6 +1134,7 @@ pub fn delete_personal_access_token(req: DeletePersonalAccessTokenRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeletePersonalAccessToken", method: "WorkMail/DeletePersonalAccessToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_personal_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1173,7 @@ pub fn delete_resource(req: DeleteResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteResource", method: "WorkMail/DeleteResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1212,7 @@ pub fn delete_retention_policy(req: DeleteRetentionPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteRetentionPolicy", method: "WorkMail/DeleteRetentionPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_retention_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1228,6 +1256,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeleteUser", method: "WorkMail/DeleteUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1301,7 @@ pub fn deregister_from_work_mail(req: DeregisterFromWorkMailRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeregisterFromWorkMail", method: "WorkMail/DeregisterFromWorkMail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_from_work_mail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1315,6 +1345,7 @@ pub fn deregister_mail_domain(req: DeregisterMailDomainRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DeregisterMailDomain", method: "WorkMail/DeregisterMailDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_mail_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1353,6 +1384,7 @@ pub fn describe_email_monitoring_configuration(req: DescribeEmailMonitoringConfi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DescribeEmailMonitoringConfiguration", method: "WorkMail/DescribeEmailMonitoringConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_email_monitoring_configuration_match(f) }, { res, mode => distilled.json_body<DescribeEmailMonitoringConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1391,6 +1423,7 @@ pub fn describe_entity(req: DescribeEntityRequest) -> DescribeEntityResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DescribeEntity", method: "WorkMail/DescribeEntity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_entity_match(f) }, { res, mode => distilled.json_body<DescribeEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1462,7 @@ pub fn describe_group(req: DescribeGroupRequest) -> DescribeGroupResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DescribeGroup", method: "WorkMail/DescribeGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_group_match(f) }, { res, mode => distilled.json_body<DescribeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1466,6 +1500,7 @@ pub fn describe_identity_provider_configuration(req: DescribeIdentityProviderCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DescribeIdentityProviderConfiguration", method: "WorkMail/DescribeIdentityProviderConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_identity_provider_configuration_match(f) }, { res, mode => distilled.json_body<DescribeIdentityProviderConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1501,6 +1536,7 @@ pub fn describe_inbound_dmarc_settings(req: DescribeInboundDmarcSettingsRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DescribeInboundDmarcSettings", method: "WorkMail/DescribeInboundDmarcSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_inbound_dmarc_settings_match(f) }, { res, mode => distilled.json_body<DescribeInboundDmarcSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1537,6 +1573,7 @@ pub fn describe_mailbox_export_job(req: DescribeMailboxExportJobRequest) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DescribeMailboxExportJob", method: "WorkMail/DescribeMailboxExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_mailbox_export_job_match(f) }, { res, mode => distilled.json_body<DescribeMailboxExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1572,6 +1609,7 @@ pub fn describe_organization(req: DescribeOrganizationRequest) -> DescribeOrgani
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DescribeOrganization", method: "WorkMail/DescribeOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1609,6 +1647,7 @@ pub fn describe_resource(req: DescribeResourceRequest) -> DescribeResourceRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DescribeResource", method: "WorkMail/DescribeResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_match(f) }, { res, mode => distilled.json_body<DescribeResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1650,6 +1689,7 @@ pub fn describe_user(req: DescribeUserRequest) -> DescribeUserResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DescribeUser", method: "WorkMail/DescribeUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["City", "Company", "Country", "Department", "DisplayName", "FirstName", "Initials", "JobTitle", "LastName", "Office", "Street", "Telephone", "ZipCode"], []) }
     match move distilled.execute(op, to, call, { f => describe_user_match(f) }, { res, mode => distilled.json_body<DescribeUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1733,7 @@ pub fn disassociate_delegate_from_resource(req: DisassociateDelegateFromResource
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DisassociateDelegateFromResource", method: "WorkMail/DisassociateDelegateFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_delegate_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1738,6 +1779,7 @@ pub fn disassociate_member_from_group(req: DisassociateMemberFromGroupRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.DisassociateMemberFromGroup", method: "WorkMail/DisassociateMemberFromGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_member_from_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1787,6 +1829,7 @@ pub fn get_access_control_effect(req: GetAccessControlEffectRequest) -> GetAcces
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.GetAccessControlEffect", method: "WorkMail/GetAccessControlEffect", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_control_effect_match(f) }, { res, mode => distilled.json_body<GetAccessControlEffectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1825,6 +1868,7 @@ pub fn get_default_retention_policy(req: GetDefaultRetentionPolicyRequest) -> Ge
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.GetDefaultRetentionPolicy", method: "WorkMail/GetDefaultRetentionPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_retention_policy_match(f) }, { res, mode => distilled.json_body<GetDefaultRetentionPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1863,6 +1907,7 @@ pub fn get_impersonation_role(req: GetImpersonationRoleRequest) -> GetImpersonat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.GetImpersonationRole", method: "WorkMail/GetImpersonationRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_impersonation_role_match(f) }, { res, mode => distilled.json_body<GetImpersonationRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1904,6 +1949,7 @@ pub fn get_impersonation_role_effect(req: GetImpersonationRoleEffectRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.GetImpersonationRoleEffect", method: "WorkMail/GetImpersonationRoleEffect", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_impersonation_role_effect_match(f) }, { res, mode => distilled.json_body<GetImpersonationRoleEffectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1944,6 +1990,7 @@ pub fn get_mailbox_details(req: GetMailboxDetailsRequest) -> GetMailboxDetailsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.GetMailboxDetails", method: "WorkMail/GetMailboxDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mailbox_details_match(f) }, { res, mode => distilled.json_body<GetMailboxDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1983,6 +2030,7 @@ pub fn get_mail_domain(req: GetMailDomainRequest) -> GetMailDomainResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.GetMailDomain", method: "WorkMail/GetMailDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mail_domain_match(f) }, { res, mode => distilled.json_body<GetMailDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2025,6 +2073,7 @@ pub fn get_mobile_device_access_effect(req: GetMobileDeviceAccessEffectRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.GetMobileDeviceAccessEffect", method: "WorkMail/GetMobileDeviceAccessEffect", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mobile_device_access_effect_match(f) }, { res, mode => distilled.json_body<GetMobileDeviceAccessEffectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2065,6 +2114,7 @@ pub fn get_mobile_device_access_override(req: GetMobileDeviceAccessOverrideReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.GetMobileDeviceAccessOverride", method: "WorkMail/GetMobileDeviceAccessOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mobile_device_access_override_match(f) }, { res, mode => distilled.json_body<GetMobileDeviceAccessOverrideResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2104,6 +2154,7 @@ pub fn get_personal_access_token_metadata(req: GetPersonalAccessTokenMetadataReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.GetPersonalAccessTokenMetadata", method: "WorkMail/GetPersonalAccessTokenMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_personal_access_token_metadata_match(f) }, { res, mode => distilled.json_body<GetPersonalAccessTokenMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2139,6 +2190,7 @@ pub fn list_access_control_rules(req: ListAccessControlRulesRequest) -> ListAcce
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListAccessControlRules", method: "WorkMail/ListAccessControlRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_control_rules_match(f) }, { res, mode => distilled.json_body<ListAccessControlRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2178,6 +2230,7 @@ pub fn list_aliases(req: ListAliasesRequest) -> ListAliasesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListAliases", method: "WorkMail/ListAliases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_aliases_match(f) }, { res, mode => distilled.json_body<ListAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2287,7 @@ pub fn list_availability_configurations(req: ListAvailabilityConfigurationsReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListAvailabilityConfigurations", method: "WorkMail/ListAvailabilityConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_availability_configurations_match(f) }, { res, mode => distilled.json_body<ListAvailabilityConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2309,6 +2363,7 @@ pub fn list_group_members(req: ListGroupMembersRequest) -> ListGroupMembersRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListGroupMembers", method: "WorkMail/ListGroupMembers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_group_members_match(f) }, { res, mode => distilled.json_body<ListGroupMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2366,6 +2421,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListGroups", method: "WorkMail/ListGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2424,6 +2480,7 @@ pub fn list_groups_for_entity(req: ListGroupsForEntityRequest) -> ListGroupsForE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListGroupsForEntity", method: "WorkMail/ListGroupsForEntity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_for_entity_match(f) }, { res, mode => distilled.json_body<ListGroupsForEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2479,6 +2536,7 @@ pub fn list_impersonation_roles(req: ListImpersonationRolesRequest) -> ListImper
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListImpersonationRoles", method: "WorkMail/ListImpersonationRoles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_impersonation_roles_match(f) }, { res, mode => distilled.json_body<ListImpersonationRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2533,6 +2591,7 @@ pub fn list_mailbox_export_jobs(req: ListMailboxExportJobsRequest) -> ListMailbo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListMailboxExportJobs", method: "WorkMail/ListMailboxExportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mailbox_export_jobs_match(f) }, { res, mode => distilled.json_body<ListMailboxExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2588,6 +2647,7 @@ pub fn list_mailbox_permissions(req: ListMailboxPermissionsRequest) -> ListMailb
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListMailboxPermissions", method: "WorkMail/ListMailboxPermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mailbox_permissions_match(f) }, { res, mode => distilled.json_body<ListMailboxPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2642,6 +2702,7 @@ pub fn list_mail_domains(req: ListMailDomainsRequest) -> ListMailDomainsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListMailDomains", method: "WorkMail/ListMailDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mail_domains_match(f) }, { res, mode => distilled.json_body<ListMailDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2699,6 +2760,7 @@ pub fn list_mobile_device_access_overrides(req: ListMobileDeviceAccessOverridesR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListMobileDeviceAccessOverrides", method: "WorkMail/ListMobileDeviceAccessOverrides", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mobile_device_access_overrides_match(f) }, { res, mode => distilled.json_body<ListMobileDeviceAccessOverridesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2751,6 +2813,7 @@ pub fn list_mobile_device_access_rules(req: ListMobileDeviceAccessRulesRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListMobileDeviceAccessRules", method: "WorkMail/ListMobileDeviceAccessRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mobile_device_access_rules_match(f) }, { res, mode => distilled.json_body<ListMobileDeviceAccessRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2785,6 +2848,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> ListOrganizationsRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListOrganizations", method: "WorkMail/ListOrganizations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_match(f) }, { res, mode => distilled.json_body<ListOrganizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2839,6 +2903,7 @@ pub fn list_personal_access_tokens(req: ListPersonalAccessTokensRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListPersonalAccessTokens", method: "WorkMail/ListPersonalAccessTokens", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_personal_access_tokens_match(f) }, { res, mode => distilled.json_body<ListPersonalAccessTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2917,6 +2982,7 @@ pub fn list_resource_delegates(req: ListResourceDelegatesRequest) -> ListResourc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListResourceDelegates", method: "WorkMail/ListResourceDelegates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_delegates_match(f) }, { res, mode => distilled.json_body<ListResourceDelegatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2975,6 +3041,7 @@ pub fn list_resources(req: ListResourcesRequest) -> ListResourcesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListResources", method: "WorkMail/ListResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => list_resources_match(f) }, { res, mode => distilled.json_body<ListResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3025,6 +3092,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListTagsForResource", method: "WorkMail/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3061,6 +3129,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ListUsers", method: "WorkMail/ListUsers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["DisplayNamePrefix"], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3129,6 +3198,7 @@ pub fn put_access_control_rule(req: PutAccessControlRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.PutAccessControlRule", method: "WorkMail/PutAccessControlRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_access_control_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3170,6 +3240,7 @@ pub fn put_email_monitoring_configuration(req: PutEmailMonitoringConfigurationRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.PutEmailMonitoringConfiguration", method: "WorkMail/PutEmailMonitoringConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_email_monitoring_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3213,6 +3284,7 @@ pub fn put_identity_provider_configuration(req: PutIdentityProviderConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.PutIdentityProviderConfiguration", method: "WorkMail/PutIdentityProviderConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_identity_provider_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3249,6 +3321,7 @@ pub fn put_inbound_dmarc_settings(req: PutInboundDmarcSettingsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.PutInboundDmarcSettings", method: "WorkMail/PutInboundDmarcSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_inbound_dmarc_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3289,6 +3362,7 @@ pub fn put_mailbox_permissions(req: PutMailboxPermissionsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.PutMailboxPermissions", method: "WorkMail/PutMailboxPermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_mailbox_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3333,6 +3407,7 @@ pub fn put_mobile_device_access_override(req: PutMobileDeviceAccessOverrideReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.PutMobileDeviceAccessOverride", method: "WorkMail/PutMobileDeviceAccessOverride", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_mobile_device_access_override_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3375,6 +3450,7 @@ pub fn put_retention_policy(req: PutRetentionPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.PutRetentionPolicy", method: "WorkMail/PutRetentionPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => put_retention_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3418,6 +3494,7 @@ pub fn register_mail_domain(req: RegisterMailDomainRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.RegisterMailDomain", method: "WorkMail/RegisterMailDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_mail_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3473,6 +3550,7 @@ pub fn register_to_work_mail(req: RegisterToWorkMailRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.RegisterToWorkMail", method: "WorkMail/RegisterToWorkMail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_to_work_mail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3525,6 +3603,7 @@ pub fn reset_password(req: ResetPasswordRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.ResetPassword", method: "WorkMail/ResetPassword", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password"], [], []) }
     match move distilled.execute(op, to, call, { f => reset_password_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3579,6 +3658,7 @@ pub fn start_mailbox_export_job(req: StartMailboxExportJobRequest) -> StartMailb
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.StartMailboxExportJob", method: "WorkMail/StartMailboxExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_mailbox_export_job_match(f) }, { res, mode => distilled.json_body<StartMailboxExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3618,6 +3698,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.TagResource", method: "WorkMail/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3665,6 +3746,7 @@ pub fn test_availability_configuration(req: TestAvailabilityConfigurationRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.TestAvailabilityConfiguration", method: "WorkMail/TestAvailabilityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["EwsPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => test_availability_configuration_match(f) }, { res, mode => distilled.json_body<TestAvailabilityConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3700,6 +3782,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UntagResource", method: "WorkMail/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3738,6 +3821,7 @@ pub fn update_availability_configuration(req: UpdateAvailabilityConfigurationReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UpdateAvailabilityConfiguration", method: "WorkMail/UpdateAvailabilityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["EwsPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_availability_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3779,6 +3863,7 @@ pub fn update_default_mail_domain(req: UpdateDefaultMailDomainRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UpdateDefaultMailDomain", method: "WorkMail/UpdateDefaultMailDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_default_mail_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3821,6 +3906,7 @@ pub fn update_group(req: UpdateGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UpdateGroup", method: "WorkMail/UpdateGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3868,6 +3954,7 @@ pub fn update_impersonation_role(req: UpdateImpersonationRoleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UpdateImpersonationRole", method: "WorkMail/UpdateImpersonationRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_impersonation_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3911,6 +3998,7 @@ pub fn update_mailbox_quota(req: UpdateMailboxQuotaRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UpdateMailboxQuota", method: "WorkMail/UpdateMailboxQuota", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mailbox_quota_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3961,6 +4049,7 @@ pub fn update_mobile_device_access_rule(req: UpdateMobileDeviceAccessRuleRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UpdateMobileDeviceAccessRule", method: "WorkMail/UpdateMobileDeviceAccessRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mobile_device_access_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4009,6 +4098,7 @@ pub fn update_primary_email_address(req: UpdatePrimaryEmailAddressRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UpdatePrimaryEmailAddress", method: "WorkMail/UpdatePrimaryEmailAddress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_primary_email_address_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4069,6 +4159,7 @@ pub fn update_resource(req: UpdateResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UpdateResource", method: "WorkMail/UpdateResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4137,6 +4228,7 @@ pub fn update_user(req: UpdateUserRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkMail.UpdateUser", method: "WorkMail/UpdateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["City", "Company", "Country", "Department", "DisplayName", "FirstName", "Initials", "JobTitle", "LastName", "Office", "Street", "Telephone", "ZipCode"], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -32,6 +32,7 @@ pub fn upload(req: UploadRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "MonitorIngestion.Upload", method: "MonitorIngestion/Upload", system: "azure-api", attributes: [("url.template", .Str("/dataCollectionRules/{ruleId}/streams/{stream}")), ("azure.rule_id", .Str(req.rule_id.clone())), ("azure.stream", .Str(req.stream.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("ruleId", distilled.to_value(req.rule_id)), ("stream", distilled.to_value(req.stream)), ("Content-Encoding", distilled.told(req.content_encoding)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

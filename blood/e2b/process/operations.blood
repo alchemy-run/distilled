@@ -27,6 +27,7 @@ pub fn close_process_stdin(req: CloseStdinRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CloseProcessStdin", method: "ProcessService/CloseProcessStdin", system: "e2b-api", attributes: [("url.template", .Str("/process.Process/CloseStdin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_process_stdin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -49,6 +50,7 @@ pub fn list_processes(req: ListRequest) -> ListResponse
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.ListProcesses", method: "ProcessService/ListProcesses", system: "e2b-api", attributes: [("url.template", .Str("/process.Process/List"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_processes_match(f) }, { res, mode => distilled.json_body<ListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +79,7 @@ pub fn send_process_input(req: SendInputRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.SendProcessInput", method: "ProcessService/SendProcessInput", system: "e2b-api", attributes: [("url.template", .Str("/process.Process/SendInput"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_process_input_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +108,7 @@ pub fn send_process_signal(req: SendSignalRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.SendProcessSignal", method: "ProcessService/SendProcessSignal", system: "e2b-api", attributes: [("url.template", .Str("/process.Process/SendSignal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_process_signal_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +137,7 @@ pub fn update_process(req: UpdateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.UpdateProcess", method: "ProcessService/UpdateProcess", system: "e2b-api", attributes: [("url.template", .Str("/process.Process/Update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_process_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

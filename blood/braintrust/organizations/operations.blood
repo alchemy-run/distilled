@@ -38,6 +38,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> GetOrganizationResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetOrganization", method: "Organizations/GetOrganization", system: "braintrust-api", attributes: [("url.template", .Str("/v1/organization"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_match(f) }, { res, mode => distilled.json_body<GetOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +127,7 @@ pub fn get_organization_api_keys(req: GetOrganizationApiKeysRequest) -> GetOrgan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetOrganizationApiKeys", method: "Organizations/GetOrganizationApiKeys", system: "braintrust-api", attributes: [("url.template", .Str("/v1/organization/api_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("api_key_name", distilled.told(req.api_key_name)), ("org_id", distilled.told(req.org_id)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_api_keys_match(f) }, { res, mode => distilled.json_body<GetOrganizationApiKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +188,7 @@ pub fn get_organization_by_organization_id(req: GetOrganizationByOrganizationIdR
     distilled.push_label(mut target, "organization_id", req.organization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetOrganizationByOrganizationId", method: "Organizations/GetOrganizationByOrganizationId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/organization/{organization_id}")), ("braintrust.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_by_organization_id_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +229,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateOrganization", method: "Organizations/UpdateOrganization", system: "braintrust-api", attributes: [("url.template", .Str("/v1/organization/{organization_id}")), ("braintrust.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +264,7 @@ pub fn update_organization_members(req: UpdateOrganizationMembersRequest) -> Pat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateOrganizationMembers", method: "Organizations/UpdateOrganizationMembers", system: "braintrust-api", attributes: [("url.template", .Str("/v1/organization/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => update_organization_members_match(f) }, { res, mode => distilled.json_body<PatchOrganizationMembersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

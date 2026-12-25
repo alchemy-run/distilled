@@ -30,6 +30,7 @@ pub fn accounts_create_or_update(req: AccountsCreateOrUpdateRequest) -> Accounts
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vi.AccountsCreateOrUpdate", method: "Vi/AccountsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccountsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn check_account_name_availability(req: CheckAccountNameAvailabilityRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vi.CheckAccountNameAvailability", method: "Vi/CheckAccountNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.VideoIndexer/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn delete_account(req: DeleteAccountRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vi.DeleteAccount", method: "Vi/DeleteAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -103,6 +106,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2025-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vi.DeletePrivateEndpointConnection", method: "Vi/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Retry-After", "retry-after"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn generate_access_token(req: GenerateAccessTokenRequest) -> AccessToken
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vi.GenerateAccessToken", method: "Vi/GenerateAccessToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/generateAccessToken")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -164,6 +169,7 @@ pub fn generate_extension_access_token(req: GenerateExtensionAccessTokenRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vi.GenerateExtensionAccessToken", method: "Vi/GenerateExtensionAccessToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/generateExtensionAccessToken")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -194,6 +200,7 @@ pub fn generate_extension_restricted_viewer_access_token(req: GenerateExtensionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vi.GenerateExtensionRestrictedViewerAccessToken", method: "Vi/GenerateExtensionRestrictedViewerAccessToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/generateExtensionRestrictedViewerAccessToken")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -223,6 +230,7 @@ pub fn generate_restricted_viewer_access_token(req: GenerateRestrictedViewerAcce
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vi.GenerateRestrictedViewerAccessToken", method: "Vi/GenerateRestrictedViewerAccessToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/generateRestrictedViewerAccessToken")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -243,6 +251,7 @@ pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     distilled.push_query(mut target, "api-version", "2025-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vi.GetAccount", method: "Vi/GetAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -265,6 +274,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2025-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vi.GetPrivateEndpointConnection", method: "Vi/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -288,6 +298,7 @@ pub fn get_private_link_resource(req: GetPrivateLinkResourceRequest) -> GetPriva
     distilled.push_query(mut target, "api-version", "2025-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vi.GetPrivateLinkResource", method: "Vi/GetPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/privateLinkResources/{groupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateLinkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -308,6 +319,7 @@ pub fn list_account_by_resource_group(req: ListAccountByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-04-01")? }
     let op = described(distilled.Operation { name: "Vi.ListAccountByResourceGroup", method: "Vi/ListAccountByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -360,6 +372,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> AccountList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-04-01")? }
     let op = described(distilled.Operation { name: "Vi.ListAccounts", method: "Vi/ListAccounts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.VideoIndexer/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -410,6 +423,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-04-01")? }
     let op = described(distilled.Operation { name: "Vi.ListOperations", method: "Vi/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.VideoIndexer/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -466,6 +480,7 @@ pub fn list_private_endpoint_connection_by_account(req: ListPrivateEndpointConne
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-04-01")? }
     let op = described(distilled.Operation { name: "Vi.ListPrivateEndpointConnectionByAccount", method: "Vi/ListPrivateEndpointConnectionByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListPrivateEndpointConnectionByAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -522,6 +537,7 @@ pub fn list_private_link_resource_by_account(req: ListPrivateLinkResourceByAccou
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-04-01")? }
     let op = described(distilled.Operation { name: "Vi.ListPrivateLinkResourceByAccount", method: "Vi/ListPrivateLinkResourceByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListPrivateLinkResourceByAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -585,6 +601,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vi.PrivateEndpointConnectionsCreateOrUpdate", method: "Vi/PrivateEndpointConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -613,6 +630,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vi.UpdateAccount", method: "Vi/UpdateAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.VideoIndexer/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.VideoIndexer")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

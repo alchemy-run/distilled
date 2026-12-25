@@ -25,6 +25,7 @@ pub fn create_mirror_request(req: CreateMirrorRequestRequest) -> MirrorRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateMirrorRequest", method: "Mirrors/CreateMirrorRequest", system: "entire-api", attributes: [("url.template", .Str("/api/v1/mirror-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MirrorRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_mirror(req: DeleteMirrorRequest) -> ()
     distilled.push_query(mut target, "clusterHost", req.cluster_host)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteMirror", method: "Mirrors/DeleteMirror", system: "entire-api", attributes: [("url.template", .Str("/api/v1/mirrors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("clusterHost", distilled.to_value(req.cluster_host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_mirror(req: GetMirrorRequest2) -> Mirror
     distilled.push_label(mut target, "mirrorId", req.mirror_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetMirror", method: "Mirrors/GetMirror", system: "entire-api", attributes: [("url.template", .Str("/api/v1/mirrors/{mirrorId}")), ("entire.mirror_id", .Str(req.mirror_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mirrorId", distilled.to_value(req.mirror_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Mirror>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -74,6 +77,7 @@ pub fn get_mirror_request(req: GetMirrorRequestRequest) -> MirrorRequest
     distilled.push_label(mut target, "requestId", req.request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetMirrorRequest", method: "Mirrors/GetMirrorRequest", system: "entire-api", attributes: [("url.template", .Str("/api/v1/mirror-requests/{requestId}")), ("entire.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MirrorRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -91,6 +95,7 @@ pub fn list_available_mirrors(req: ListAvailableMirrorsRequest) -> ListAvailable
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListAvailableMirrors", method: "Mirrors/ListAvailableMirrors", system: "entire-api", attributes: [("url.template", .Str("/api/v1/mirrors/available"))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.told(req.owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListAvailableMirrorsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -109,6 +114,7 @@ pub fn list_mirror_collaborators(req: ListMirrorCollaboratorsRequest) -> ListMir
     distilled.push_query(mut target, "clusterHost", req.cluster_host)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMirrorCollaborators", method: "Mirrors/ListMirrorCollaborators", system: "entire-api", attributes: [("url.template", .Str("/api/v1/mirrors/collaborators"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("clusterHost", distilled.to_value(req.cluster_host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListMirrorCollaboratorsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -138,6 +144,7 @@ pub fn list_mirrors(req: ListMirrorsRequest) -> ListMirrorsOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMirrors", method: "Mirrors/ListMirrors", system: "entire-api", attributes: [("url.template", .Str("/api/v1/mirrors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("cluster", distilled.told(req.cluster)), ("provider", distilled.told(req.provider)), ("owner", distilled.told(req.owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListMirrorsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -189,6 +196,7 @@ pub fn resolve_mirror_placements(req: ResolveMirrorPlacementsRequest) -> Resolve
     distilled.push_query(mut target, "repo", req.repo)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ResolveMirrorPlacements", method: "Mirrors/ResolveMirrorPlacements", system: "entire-api", attributes: [("url.template", .Str("/api/v1/mirrors/placements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ResolvePlacementsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -211,6 +219,7 @@ pub fn resync_mirror(req: ResyncMirrorRequest) -> ResyncMirrorOutputBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ResyncMirror", method: "Mirrors/ResyncMirror", system: "entire-api", attributes: [("url.template", .Str("/api/v1/mirrors/resync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ResyncMirrorOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

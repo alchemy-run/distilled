@@ -40,6 +40,7 @@ pub fn accept_environment_account_connection(req: AcceptEnvironmentAccountConnec
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.AcceptEnvironmentAccountConnection", method: "Proton/AcceptEnvironmentAccountConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_environment_account_connection_match(f) }, { res, mode => distilled.json_body<AcceptEnvironmentAccountConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn cancel_component_deployment(req: CancelComponentDeploymentInput) -> Cance
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CancelComponentDeployment", method: "Proton/CancelComponentDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "description", "serviceSpec"], []) }
     match move distilled.execute(op, to, call, { f => cancel_component_deployment_match(f) }, { res, mode => distilled.json_body<CancelComponentDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn cancel_environment_deployment(req: CancelEnvironmentDeploymentInput) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CancelEnvironmentDeployment", method: "Proton/CancelEnvironmentDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "description", "spec"], []) }
     match move distilled.execute(op, to, call, { f => cancel_environment_deployment_match(f) }, { res, mode => distilled.json_body<CancelEnvironmentDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn cancel_service_instance_deployment(req: CancelServiceInstanceDeploymentIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CancelServiceInstanceDeployment", method: "Proton/CancelServiceInstanceDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "spec"], []) }
     match move distilled.execute(op, to, call, { f => cancel_service_instance_deployment_match(f) }, { res, mode => distilled.json_body<CancelServiceInstanceDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +239,7 @@ pub fn cancel_service_pipeline_deployment(req: CancelServicePipelineDeploymentIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CancelServicePipelineDeployment", method: "Proton/CancelServicePipelineDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "spec"], []) }
     match move distilled.execute(op, to, call, { f => cancel_service_pipeline_deployment_match(f) }, { res, mode => distilled.json_body<CancelServicePipelineDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +295,7 @@ pub fn create_component(req: CreateComponentInput) -> CreateComponentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateComponent", method: "Proton/CreateComponent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "manifest", "serviceSpec", "templateFile"], ["deploymentStatusMessage", "description", "serviceSpec"], []) }
     match move distilled.execute(op, to, call, { f => create_component_match(f) }, { res, mode => distilled.json_body<CreateComponentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +360,7 @@ pub fn create_environment(req: CreateEnvironmentInput) -> CreateEnvironmentOutpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateEnvironment", method: "Proton/CreateEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "spec"], ["deploymentStatusMessage", "description", "spec"], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +416,7 @@ pub fn create_environment_account_connection(req: CreateEnvironmentAccountConnec
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateEnvironmentAccountConnection", method: "Proton/CreateEnvironmentAccountConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_account_connection_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentAccountConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +474,7 @@ pub fn create_environment_template(req: CreateEnvironmentTemplateInput) -> Creat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateEnvironmentTemplate", method: "Proton/CreateEnvironmentTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "displayName"], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => create_environment_template_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +525,7 @@ pub fn create_environment_template_version(req: CreateEnvironmentTemplateVersion
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateEnvironmentTemplateVersion", method: "Proton/CreateEnvironmentTemplateVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], ["description", "schema", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => create_environment_template_version_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentTemplateVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +584,7 @@ pub fn create_repository(req: CreateRepositoryInput) -> CreateRepositoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateRepository", method: "Proton/CreateRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_repository_match(f) }, { res, mode => distilled.json_body<CreateRepositoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +639,7 @@ pub fn create_service(req: CreateServiceInput) -> CreateServiceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateService", method: "Proton/CreateService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "spec"], ["deploymentStatusMessage", "description", "spec", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => create_service_match(f) }, { res, mode => distilled.json_body<CreateServiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +689,7 @@ pub fn create_service_instance(req: CreateServiceInstanceInput) -> CreateService
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateServiceInstance", method: "Proton/CreateServiceInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["spec"], ["deploymentStatusMessage", "spec"], []) }
     match move distilled.execute(op, to, call, { f => create_service_instance_match(f) }, { res, mode => distilled.json_body<CreateServiceInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +735,7 @@ pub fn create_service_sync_config(req: CreateServiceSyncConfigInput) -> CreateSe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateServiceSyncConfig", method: "Proton/CreateServiceSyncConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_sync_config_match(f) }, { res, mode => distilled.json_body<CreateServiceSyncConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +788,7 @@ pub fn create_service_template(req: CreateServiceTemplateInput) -> CreateService
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateServiceTemplate", method: "Proton/CreateServiceTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "displayName"], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => create_service_template_match(f) }, { res, mode => distilled.json_body<CreateServiceTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +841,7 @@ pub fn create_service_template_version(req: CreateServiceTemplateVersionInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateServiceTemplateVersion", method: "Proton/CreateServiceTemplateVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], ["description", "schema", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => create_service_template_version_match(f) }, { res, mode => distilled.json_body<CreateServiceTemplateVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -880,6 +896,7 @@ pub fn create_template_sync_config(req: CreateTemplateSyncConfigInput) -> Create
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.CreateTemplateSyncConfig", method: "Proton/CreateTemplateSyncConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_template_sync_config_match(f) }, { res, mode => distilled.json_body<CreateTemplateSyncConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +940,7 @@ pub fn delete_component(req: DeleteComponentInput) -> DeleteComponentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteComponent", method: "Proton/DeleteComponent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "description", "serviceSpec"], []) }
     match move distilled.execute(op, to, call, { f => delete_component_match(f) }, { res, mode => distilled.json_body<DeleteComponentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +981,7 @@ pub fn delete_deployment(req: DeleteDeploymentInput) -> DeleteDeploymentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteDeployment", method: "Proton/DeleteDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "serviceSpec", "spec", "templateFile"], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_match(f) }, { res, mode => distilled.json_body<DeleteDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1022,7 @@ pub fn delete_environment(req: DeleteEnvironmentInput) -> DeleteEnvironmentOutpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteEnvironment", method: "Proton/DeleteEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "description", "spec"], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { res, mode => distilled.json_body<DeleteEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1051,6 +1071,7 @@ pub fn delete_environment_account_connection(req: DeleteEnvironmentAccountConnec
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteEnvironmentAccountConnection", method: "Proton/DeleteEnvironmentAccountConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_account_connection_match(f) }, { res, mode => distilled.json_body<DeleteEnvironmentAccountConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1093,6 +1114,7 @@ pub fn delete_environment_template(req: DeleteEnvironmentTemplateInput) -> Delet
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteEnvironmentTemplate", method: "Proton/DeleteEnvironmentTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_template_match(f) }, { res, mode => distilled.json_body<DeleteEnvironmentTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1143,6 +1165,7 @@ pub fn delete_environment_template_version(req: DeleteEnvironmentTemplateVersion
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteEnvironmentTemplateVersion", method: "Proton/DeleteEnvironmentTemplateVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "schema", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_template_version_match(f) }, { res, mode => distilled.json_body<DeleteEnvironmentTemplateVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1208,7 @@ pub fn delete_repository(req: DeleteRepositoryInput) -> DeleteRepositoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteRepository", method: "Proton/DeleteRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_match(f) }, { res, mode => distilled.json_body<DeleteRepositoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1230,6 +1254,7 @@ pub fn delete_service(req: DeleteServiceInput) -> DeleteServiceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteService", method: "Proton/DeleteService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "description", "spec", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { res, mode => distilled.json_body<DeleteServiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1271,6 +1296,7 @@ pub fn delete_service_sync_config(req: DeleteServiceSyncConfigInput) -> DeleteSe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteServiceSyncConfig", method: "Proton/DeleteServiceSyncConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_sync_config_match(f) }, { res, mode => distilled.json_body<DeleteServiceSyncConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1313,6 +1339,7 @@ pub fn delete_service_template(req: DeleteServiceTemplateInput) -> DeleteService
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteServiceTemplate", method: "Proton/DeleteServiceTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => delete_service_template_match(f) }, { res, mode => distilled.json_body<DeleteServiceTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1363,6 +1390,7 @@ pub fn delete_service_template_version(req: DeleteServiceTemplateVersionInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteServiceTemplateVersion", method: "Proton/DeleteServiceTemplateVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "schema", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => delete_service_template_version_match(f) }, { res, mode => distilled.json_body<DeleteServiceTemplateVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1405,6 +1433,7 @@ pub fn delete_template_sync_config(req: DeleteTemplateSyncConfigInput) -> Delete
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.DeleteTemplateSyncConfig", method: "Proton/DeleteTemplateSyncConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_sync_config_match(f) }, { res, mode => distilled.json_body<DeleteTemplateSyncConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1469,7 @@ pub fn get_account_settings(req: GetAccountSettingsInput) -> GetAccountSettingsO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetAccountSettings", method: "Proton/GetAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_settings_match(f) }, { res, mode => distilled.json_body<GetAccountSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1481,6 +1511,7 @@ pub fn get_component(req: GetComponentInput) -> GetComponentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetComponent", method: "Proton/GetComponent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "description", "serviceSpec"], []) }
     match move distilled.execute(op, to, call, { f => get_component_match(f) }, { res, mode => distilled.json_body<GetComponentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1555,7 @@ pub fn get_deployment(req: GetDeploymentInput) -> GetDeploymentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetDeployment", method: "Proton/GetDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "serviceSpec", "spec", "templateFile"], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1563,6 +1595,7 @@ pub fn get_environment(req: GetEnvironmentInput) -> GetEnvironmentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetEnvironment", method: "Proton/GetEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "description", "spec"], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<GetEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1605,6 +1638,7 @@ pub fn get_environment_account_connection(req: GetEnvironmentAccountConnectionIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetEnvironmentAccountConnection", method: "Proton/GetEnvironmentAccountConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_account_connection_match(f) }, { res, mode => distilled.json_body<GetEnvironmentAccountConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1644,6 +1678,7 @@ pub fn get_environment_template(req: GetEnvironmentTemplateInput) -> GetEnvironm
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetEnvironmentTemplate", method: "Proton/GetEnvironmentTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => get_environment_template_match(f) }, { res, mode => distilled.json_body<GetEnvironmentTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1685,6 +1720,7 @@ pub fn get_environment_template_version(req: GetEnvironmentTemplateVersionInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetEnvironmentTemplateVersion", method: "Proton/GetEnvironmentTemplateVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "schema", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => get_environment_template_version_match(f) }, { res, mode => distilled.json_body<GetEnvironmentTemplateVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1725,6 +1761,7 @@ pub fn get_repository(req: GetRepositoryInput) -> GetRepositoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetRepository", method: "Proton/GetRepository", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_match(f) }, { res, mode => distilled.json_body<GetRepositoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1774,6 +1811,7 @@ pub fn get_repository_sync_status(req: GetRepositorySyncStatusInput) -> GetRepos
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetRepositorySyncStatus", method: "Proton/GetRepositorySyncStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_sync_status_match(f) }, { res, mode => distilled.json_body<GetRepositorySyncStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1819,6 +1857,7 @@ pub fn get_resources_summary(req: GetResourcesSummaryInput) -> GetResourcesSumma
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetResourcesSummary", method: "Proton/GetResourcesSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resources_summary_match(f) }, { res, mode => distilled.json_body<GetResourcesSummaryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1896,7 @@ pub fn get_service(req: GetServiceInput) -> GetServiceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetService", method: "Proton/GetService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "description", "spec", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => get_service_match(f) }, { res, mode => distilled.json_body<GetServiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1898,6 +1938,7 @@ pub fn get_service_instance(req: GetServiceInstanceInput) -> GetServiceInstanceO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetServiceInstance", method: "Proton/GetServiceInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "spec"], []) }
     match move distilled.execute(op, to, call, { f => get_service_instance_match(f) }, { res, mode => distilled.json_body<GetServiceInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1938,6 +1979,7 @@ pub fn get_service_instance_sync_status(req: GetServiceInstanceSyncStatusInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetServiceInstanceSyncStatus", method: "Proton/GetServiceInstanceSyncStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_instance_sync_status_match(f) }, { res, mode => distilled.json_body<GetServiceInstanceSyncStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2020,7 @@ pub fn get_service_sync_blocker_summary(req: GetServiceSyncBlockerSummaryInput) 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetServiceSyncBlockerSummary", method: "Proton/GetServiceSyncBlockerSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_sync_blocker_summary_match(f) }, { res, mode => distilled.json_body<GetServiceSyncBlockerSummaryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2017,6 +2060,7 @@ pub fn get_service_sync_config(req: GetServiceSyncConfigInput) -> GetServiceSync
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetServiceSyncConfig", method: "Proton/GetServiceSyncConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_sync_config_match(f) }, { res, mode => distilled.json_body<GetServiceSyncConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2056,6 +2100,7 @@ pub fn get_service_template(req: GetServiceTemplateInput) -> GetServiceTemplateO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetServiceTemplate", method: "Proton/GetServiceTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => get_service_template_match(f) }, { res, mode => distilled.json_body<GetServiceTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2097,6 +2142,7 @@ pub fn get_service_template_version(req: GetServiceTemplateVersionInput) -> GetS
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetServiceTemplateVersion", method: "Proton/GetServiceTemplateVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "schema", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => get_service_template_version_match(f) }, { res, mode => distilled.json_body<GetServiceTemplateVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2137,6 +2183,7 @@ pub fn get_template_sync_config(req: GetTemplateSyncConfigInput) -> GetTemplateS
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetTemplateSyncConfig", method: "Proton/GetTemplateSyncConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_sync_config_match(f) }, { res, mode => distilled.json_body<GetTemplateSyncConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2178,6 +2225,7 @@ pub fn get_template_sync_status(req: GetTemplateSyncStatusInput) -> GetTemplateS
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.GetTemplateSyncStatus", method: "Proton/GetTemplateSyncStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_sync_status_match(f) }, { res, mode => distilled.json_body<GetTemplateSyncStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2222,6 +2270,7 @@ pub fn list_component_outputs(req: ListComponentOutputsInput) -> ListComponentOu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListComponentOutputs", method: "Proton/ListComponentOutputs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["outputs"], []) }
     match move distilled.execute(op, to, call, { f => list_component_outputs_match(f) }, { res, mode => distilled.json_body<ListComponentOutputsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2299,6 +2348,7 @@ pub fn list_component_provisioned_resources(req: ListComponentProvisionedResourc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListComponentProvisionedResources", method: "Proton/ListComponentProvisionedResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_component_provisioned_resources_match(f) }, { res, mode => distilled.json_body<ListComponentProvisionedResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2378,6 +2428,7 @@ pub fn list_components(req: ListComponentsInput) -> ListComponentsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListComponents", method: "Proton/ListComponents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage"], []) }
     match move distilled.execute(op, to, call, { f => list_components_match(f) }, { res, mode => distilled.json_body<ListComponentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2456,6 +2507,7 @@ pub fn list_deployments(req: ListDeploymentsInput) -> ListDeploymentsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListDeployments", method: "Proton/ListDeployments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_match(f) }, { res, mode => distilled.json_body<ListDeploymentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2534,6 +2586,7 @@ pub fn list_environment_account_connections(req: ListEnvironmentAccountConnectio
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListEnvironmentAccountConnections", method: "Proton/ListEnvironmentAccountConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_account_connections_match(f) }, { res, mode => distilled.json_body<ListEnvironmentAccountConnectionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2608,6 +2661,7 @@ pub fn list_environment_outputs(req: ListEnvironmentOutputsInput) -> ListEnviron
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListEnvironmentOutputs", method: "Proton/ListEnvironmentOutputs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["outputs"], []) }
     match move distilled.execute(op, to, call, { f => list_environment_outputs_match(f) }, { res, mode => distilled.json_body<ListEnvironmentOutputsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2682,6 +2736,7 @@ pub fn list_environment_provisioned_resources(req: ListEnvironmentProvisionedRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListEnvironmentProvisionedResources", method: "Proton/ListEnvironmentProvisionedResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_provisioned_resources_match(f) }, { res, mode => distilled.json_body<ListEnvironmentProvisionedResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2757,6 +2812,7 @@ pub fn list_environments(req: ListEnvironmentsInput) -> ListEnvironmentsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListEnvironments", method: "Proton/ListEnvironments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage", "description"], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2830,6 +2886,7 @@ pub fn list_environment_templates(req: ListEnvironmentTemplatesInput) -> ListEnv
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListEnvironmentTemplates", method: "Proton/ListEnvironmentTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => list_environment_templates_match(f) }, { res, mode => distilled.json_body<ListEnvironmentTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2905,6 +2962,7 @@ pub fn list_environment_template_versions(req: ListEnvironmentTemplateVersionsIn
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListEnvironmentTemplateVersions", method: "Proton/ListEnvironmentTemplateVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => list_environment_template_versions_match(f) }, { res, mode => distilled.json_body<ListEnvironmentTemplateVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2979,6 +3037,7 @@ pub fn list_repositories(req: ListRepositoriesInput) -> ListRepositoriesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListRepositories", method: "Proton/ListRepositories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repositories_match(f) }, { res, mode => distilled.json_body<ListRepositoriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3054,6 +3113,7 @@ pub fn list_repository_sync_definitions(req: ListRepositorySyncDefinitionsInput)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListRepositorySyncDefinitions", method: "Proton/ListRepositorySyncDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repository_sync_definitions_match(f) }, { res, mode => distilled.json_body<ListRepositorySyncDefinitionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3129,6 +3189,7 @@ pub fn list_service_instance_outputs(req: ListServiceInstanceOutputsInput) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListServiceInstanceOutputs", method: "Proton/ListServiceInstanceOutputs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["outputs"], []) }
     match move distilled.execute(op, to, call, { f => list_service_instance_outputs_match(f) }, { res, mode => distilled.json_body<ListServiceInstanceOutputsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3204,6 +3265,7 @@ pub fn list_service_instance_provisioned_resources(req: ListServiceInstanceProvi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListServiceInstanceProvisionedResources", method: "Proton/ListServiceInstanceProvisionedResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_instance_provisioned_resources_match(f) }, { res, mode => distilled.json_body<ListServiceInstanceProvisionedResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3283,6 +3345,7 @@ pub fn list_service_instances(req: ListServiceInstancesInput) -> ListServiceInst
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListServiceInstances", method: "Proton/ListServiceInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["deploymentStatusMessage"], []) }
     match move distilled.execute(op, to, call, { f => list_service_instances_match(f) }, { res, mode => distilled.json_body<ListServiceInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3358,6 +3421,7 @@ pub fn list_service_pipeline_outputs(req: ListServicePipelineOutputsInput) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListServicePipelineOutputs", method: "Proton/ListServicePipelineOutputs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["outputs"], []) }
     match move distilled.execute(op, to, call, { f => list_service_pipeline_outputs_match(f) }, { res, mode => distilled.json_body<ListServicePipelineOutputsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3432,6 +3496,7 @@ pub fn list_service_pipeline_provisioned_resources(req: ListServicePipelineProvi
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListServicePipelineProvisionedResources", method: "Proton/ListServicePipelineProvisionedResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_pipeline_provisioned_resources_match(f) }, { res, mode => distilled.json_body<ListServicePipelineProvisionedResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3505,6 +3570,7 @@ pub fn list_services(req: ListServicesInput) -> ListServicesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListServices", method: "Proton/ListServices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => distilled.json_body<ListServicesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3577,6 +3643,7 @@ pub fn list_service_templates(req: ListServiceTemplatesInput) -> ListServiceTemp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListServiceTemplates", method: "Proton/ListServiceTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => list_service_templates_match(f) }, { res, mode => distilled.json_body<ListServiceTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3652,6 +3719,7 @@ pub fn list_service_template_versions(req: ListServiceTemplateVersionsInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListServiceTemplateVersions", method: "Proton/ListServiceTemplateVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => list_service_template_versions_match(f) }, { res, mode => distilled.json_body<ListServiceTemplateVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3729,6 +3797,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.ListTagsForResource", method: "Proton/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3811,6 +3880,7 @@ pub fn notify_resource_deployment_status_change(req: NotifyResourceDeploymentSta
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.NotifyResourceDeploymentStatusChange", method: "Proton/NotifyResourceDeploymentStatusChange", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["outputs", "statusMessage"], [], []) }
     match move distilled.execute(op, to, call, { f => notify_resource_deployment_status_change_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3859,6 +3929,7 @@ pub fn reject_environment_account_connection(req: RejectEnvironmentAccountConnec
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.RejectEnvironmentAccountConnection", method: "Proton/RejectEnvironmentAccountConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_environment_account_connection_match(f) }, { res, mode => distilled.json_body<RejectEnvironmentAccountConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3904,6 +3975,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.TagResource", method: "Proton/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3949,6 +4021,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UntagResource", method: "Proton/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3993,6 +4066,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsInput) -> UpdateAccount
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateAccountSettings", method: "Proton/UpdateAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_settings_match(f) }, { res, mode => distilled.json_body<UpdateAccountSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4047,6 +4121,7 @@ pub fn update_component(req: UpdateComponentInput) -> UpdateComponentOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateComponent", method: "Proton/UpdateComponent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "serviceSpec", "templateFile"], ["deploymentStatusMessage", "description", "serviceSpec"], []) }
     match move distilled.execute(op, to, call, { f => update_component_match(f) }, { res, mode => distilled.json_body<UpdateComponentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4132,6 +4207,7 @@ pub fn update_environment(req: UpdateEnvironmentInput) -> UpdateEnvironmentOutpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateEnvironment", method: "Proton/UpdateEnvironment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "spec"], ["deploymentStatusMessage", "description", "spec"], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4179,6 +4255,7 @@ pub fn update_environment_account_connection(req: UpdateEnvironmentAccountConnec
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateEnvironmentAccountConnection", method: "Proton/UpdateEnvironmentAccountConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_account_connection_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentAccountConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4222,6 +4299,7 @@ pub fn update_environment_template(req: UpdateEnvironmentTemplateInput) -> Updat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateEnvironmentTemplate", method: "Proton/UpdateEnvironmentTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "displayName"], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => update_environment_template_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4267,6 +4345,7 @@ pub fn update_environment_template_version(req: UpdateEnvironmentTemplateVersion
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateEnvironmentTemplateVersion", method: "Proton/UpdateEnvironmentTemplateVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], ["description", "schema", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => update_environment_template_version_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentTemplateVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4318,6 +4397,7 @@ pub fn update_service(req: UpdateServiceInput) -> UpdateServiceOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateService", method: "Proton/UpdateService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "spec"], ["deploymentStatusMessage", "description", "spec", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<UpdateServiceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4372,6 +4452,7 @@ pub fn update_service_instance(req: UpdateServiceInstanceInput) -> UpdateService
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateServiceInstance", method: "Proton/UpdateServiceInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["spec"], ["deploymentStatusMessage", "spec"], []) }
     match move distilled.execute(op, to, call, { f => update_service_instance_match(f) }, { res, mode => distilled.json_body<UpdateServiceInstanceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4430,6 +4511,7 @@ pub fn update_service_pipeline(req: UpdateServicePipelineInput) -> UpdateService
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateServicePipeline", method: "Proton/UpdateServicePipeline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["spec"], ["deploymentStatusMessage", "spec"], []) }
     match move distilled.execute(op, to, call, { f => update_service_pipeline_match(f) }, { res, mode => distilled.json_body<UpdateServicePipelineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4472,6 +4554,7 @@ pub fn update_service_sync_blocker(req: UpdateServiceSyncBlockerInput) -> Update
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateServiceSyncBlocker", method: "Proton/UpdateServiceSyncBlocker", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_sync_blocker_match(f) }, { res, mode => distilled.json_body<UpdateServiceSyncBlockerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4517,6 +4600,7 @@ pub fn update_service_sync_config(req: UpdateServiceSyncConfigInput) -> UpdateSe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateServiceSyncConfig", method: "Proton/UpdateServiceSyncConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_sync_config_match(f) }, { res, mode => distilled.json_body<UpdateServiceSyncConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4560,6 +4644,7 @@ pub fn update_service_template(req: UpdateServiceTemplateInput) -> UpdateService
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateServiceTemplate", method: "Proton/UpdateServiceTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description", "displayName"], ["description", "displayName"], []) }
     match move distilled.execute(op, to, call, { f => update_service_template_match(f) }, { res, mode => distilled.json_body<UpdateServiceTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4607,6 +4692,7 @@ pub fn update_service_template_version(req: UpdateServiceTemplateVersionInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateServiceTemplateVersion", method: "Proton/UpdateServiceTemplateVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], ["description", "schema", "statusMessage"], []) }
     match move distilled.execute(op, to, call, { f => update_service_template_version_match(f) }, { res, mode => distilled.json_body<UpdateServiceTemplateVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4656,6 +4742,7 @@ pub fn update_template_sync_config(req: UpdateTemplateSyncConfigInput) -> Update
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Proton.UpdateTemplateSyncConfig", method: "Proton/UpdateTemplateSyncConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_sync_config_match(f) }, { res, mode => distilled.json_body<UpdateTemplateSyncConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

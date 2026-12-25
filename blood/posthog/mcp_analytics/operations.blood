@@ -25,6 +25,7 @@ pub fn create_mcp_analytics_custom_harness(req: CreateMcpAnalyticsCustomHarnessR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpAnalyticsCustomHarness", method: "McpAnalytics/CreateMcpAnalyticsCustomHarness", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/custom_harnesses/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPCustomHarness>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_mcp_analytics_feedback(req: CreateMcpAnalyticsFeedbackRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpAnalyticsFeedback", method: "McpAnalytics/CreateMcpAnalyticsFeedback", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/feedback/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPAnalyticsSubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn create_mcp_analytics_missing_capability(req: CreateMcpAnalyticsMissingCap
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpAnalyticsMissingCapability", method: "McpAnalytics/CreateMcpAnalyticsMissingCapability", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/missing_capabilities/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPAnalyticsSubmission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn create_mcp_analytics_missing_capability_issue(req: CreateMcpAnalyticsMiss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMcpAnalyticsMissingCapabilityIssue", method: "McpAnalytics/CreateMcpAnalyticsMissingCapabilityIssue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/missing_capabilities/create_issue/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mcp_analytics_missing_capability_issue_match(f) }, { res, mode => distilled.json_body<MCPMissingCapabilityIssue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +151,7 @@ pub fn generate_mcp_analytics_session_intent(req: GenerateMcpAnalyticsSessionInt
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.GenerateMcpAnalyticsSessionIntent", method: "McpAnalytics/GenerateMcpAnalyticsSessionIntent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/sessions/{id}/generate_intent/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPSessionIntent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -165,6 +170,7 @@ pub fn get_mcp_analytics_custom_harness(req: GetMcpAnalyticsCustomHarnessRequest
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpAnalyticsCustomHarness", method: "McpAnalytics/GetMcpAnalyticsCustomHarness", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/custom_harnesses/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPCustomHarness>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -185,6 +191,7 @@ pub fn get_mcp_analytics_intent_cluster(req: GetMcpAnalyticsIntentClusterRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpAnalyticsIntentCluster", method: "McpAnalytics/GetMcpAnalyticsIntentCluster", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/intent_clusters/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("tool", distilled.told(req.tool))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<MCPIntentClusterSnapshot>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -203,6 +210,7 @@ pub fn get_mcp_analytics_wrapped(req: GetMcpAnalyticsWrappedRequest) -> MCPWrapp
     target.push("/mcp_analytics/wrapped/current/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMcpAnalyticsWrapped", method: "McpAnalytics/GetMcpAnalyticsWrapped", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/wrapped/current/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPWrappedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -219,6 +227,7 @@ pub fn list_mcp_analytics_custom_harnesses(req: ListMcpAnalyticsCustomHarnessesR
     target.push("/mcp_analytics/custom_harnesses/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpAnalyticsCustomHarnesses", method: "McpAnalytics/ListMcpAnalyticsCustomHarnesses", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/custom_harnesses/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<MCPCustomHarness>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -241,6 +250,7 @@ pub fn list_mcp_analytics_feedback(req: ListMcpAnalyticsFeedbackRequest) -> Pagi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpAnalyticsFeedback", method: "McpAnalytics/ListMcpAnalyticsFeedback", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/feedback/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPAnalyticsSubmissionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -263,6 +273,7 @@ pub fn list_mcp_analytics_missing_capabilities(req: ListMcpAnalyticsMissingCapab
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpAnalyticsMissingCapabilities", method: "McpAnalytics/ListMcpAnalyticsMissingCapabilities", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/missing_capabilities/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPAnalyticsSubmissionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -310,6 +321,7 @@ pub fn list_mcp_analytics_sessions(req: ListMcpAnalyticsSessionsRequest) -> Pagi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMcpAnalyticsSessions", method: "McpAnalytics/ListMcpAnalyticsSessions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/sessions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("feedback_only", distilled.told(req.feedback_only)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("has_errors", distilled.told(req.has_errors)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("properties", distilled.told(req.properties)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPSessionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -328,6 +340,7 @@ pub fn mcp_analytics_custom_harnesses_destroy(req: McpAnalyticsCustomHarnessesDe
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.McpAnalyticsCustomHarnessesDestroy", method: "McpAnalytics/McpAnalyticsCustomHarnessesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/custom_harnesses/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -345,6 +358,7 @@ pub fn mcp_analytics_intent_clusters_recompute(req: McpAnalyticsIntentClustersRe
     target.push("/mcp_analytics/intent_clusters/recompute/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.McpAnalyticsIntentClustersRecompute", method: "McpAnalytics/McpAnalyticsIntentClustersRecompute", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/intent_clusters/recompute/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -373,6 +387,7 @@ pub fn mcp_analytics_sessions_activity_overview(req: McpAnalyticsSessionsActivit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.McpAnalyticsSessionsActivityOverview", method: "McpAnalytics/McpAnalyticsSessionsActivityOverview", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/sessions/activity_overview/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("properties", distilled.told(req.properties)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPActivityOverview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -393,6 +408,7 @@ pub fn mcp_analytics_sessions_intent_digest(req: McpAnalyticsSessionsIntentDiges
     target.push("/mcp_analytics/sessions/intent_digest/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.McpAnalyticsSessionsIntentDigest", method: "McpAnalytics/McpAnalyticsSessionsIntentDigest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/sessions/intent_digest/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPIntentDigest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -430,6 +446,7 @@ pub fn mcp_analytics_sessions_tool_calls(req: McpAnalyticsSessionsToolCallsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.McpAnalyticsSessionsToolCalls", method: "McpAnalytics/McpAnalyticsSessionsToolCalls", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/sessions/{id}/tool_calls/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("filter_test_accounts", distilled.told(req.filter_test_accounts)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("properties", distilled.told(req.properties))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedMCPToolCallList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -456,6 +473,7 @@ pub fn update_mcp_analytics_custom_harness(req: UpdateMcpAnalyticsCustomHarnessR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpAnalyticsCustomHarness", method: "McpAnalytics/UpdateMcpAnalyticsCustomHarness", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/custom_harnesses/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPCustomHarness>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -482,6 +500,7 @@ pub fn update_mcp_analytics_custom_harnesses_partial(req: UpdateMcpAnalyticsCust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateMcpAnalyticsCustomHarnessesPartial", method: "McpAnalytics/UpdateMcpAnalyticsCustomHarnessesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/mcp_analytics/custom_harnesses/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<MCPCustomHarness>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

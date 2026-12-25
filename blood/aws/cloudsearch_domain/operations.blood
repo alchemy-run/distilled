@@ -77,6 +77,7 @@ pub fn search(req: SearchRequest) -> SearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearchDomain.Search", method: "CloudSearchDomain/Search", system: "aws-api", attributes: [("url.template", .Str("/2013-01-01/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("expr", distilled.told(req.expr)), ("facet", distilled.told(req.facet)), ("fq", distilled.told(req.filter_query)), ("highlight", distilled.told(req.highlight)), ("partial", distilled.told(req.partial)), ("q", distilled.to_value(req.query)), ("q.options", distilled.told(req.query_options)), ("q.parser", distilled.told(req.query_parser)), ("return", distilled.told(req.r#return)), ("size", distilled.told(req.size)), ("sort", distilled.told(req.sort)), ("start", distilled.told(req.start)), ("stats", distilled.told(req.stats))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_match(f) }, { res, mode => distilled.json_body<SearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +118,7 @@ pub fn suggest(req: SuggestRequest) -> SuggestResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearchDomain.Suggest", method: "CloudSearchDomain/Suggest", system: "aws-api", attributes: [("url.template", .Str("/2013-01-01/suggest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.query)), ("suggester", distilled.to_value(req.suggester)), ("size", distilled.told(req.size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suggest_match(f) }, { res, mode => distilled.json_body<SuggestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +166,7 @@ pub fn upload_documents(req: UploadDocumentsRequest) -> UploadDocumentsResponse
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearchDomain.UploadDocuments", method: "CloudSearchDomain/UploadDocuments", system: "aws-api", attributes: [("url.template", .Str("/2013-01-01/documents/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_documents_match(f) }, { res, mode => distilled.json_body<UploadDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

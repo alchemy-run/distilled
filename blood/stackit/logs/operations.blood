@@ -39,6 +39,7 @@ pub fn create_access_policy(req: CreateAccessPolicyRequest) -> AccessPolicy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-policies")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateAccessPolicy", method: "Logs/CreateAccessPolicy", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_policy_match(f) }, { res, mode => distilled.json_body<AccessPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_access_token(req: CreateAccessTokenRequest) -> AccessToken
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-tokens")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateAccessToken", method: "Logs/CreateAccessToken", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => create_access_token_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn create_logs_instance(req: CreateLogsInstanceRequest) -> LogsInstance
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateLogsInstance", method: "Logs/CreateLogsInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_logs_instance_match(f) }, { res, mode => distilled.json_body<LogsInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn delete_access_policy(req: DeleteAccessPolicyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-policies/{pId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.p_id", .Str(req.p_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteAccessPolicy", method: "Logs/DeleteAccessPolicy", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("pId", distilled.to_value(req.p_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn delete_access_token(req: DeleteAccessTokenRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-tokens/{tId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.t_id", .Str(req.t_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteAccessToken", method: "Logs/DeleteAccessToken", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("tId", distilled.to_value(req.t_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +234,7 @@ pub fn delete_all_access_policies(req: DeleteAllAccessPoliciesRequest) -> Access
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-policies")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteAllAccessPolicies", method: "Logs/DeleteAllAccessPolicies", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_all_access_policies_match(f) }, { res, mode => distilled.json_body<AccessPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +269,7 @@ pub fn delete_all_access_tokens(req: DeleteAllAccessTokensRequest) -> AccessToke
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-tokens")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteAllAccessTokens", method: "Logs/DeleteAllAccessTokens", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => delete_all_access_tokens_match(f) }, { res, mode => distilled.json_body<AccessTokenList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +304,7 @@ pub fn delete_all_expired_access_tokens(req: DeleteAllExpiredAccessTokensRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-tokens/expired")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteAllExpiredAccessTokens", method: "Logs/DeleteAllExpiredAccessTokens", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => delete_all_expired_access_tokens_match(f) }, { res, mode => distilled.json_body<AccessTokenList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +338,7 @@ pub fn delete_logs_instance(req: DeleteLogsInstanceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteLogsInstance", method: "Logs/DeleteLogsInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_logs_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +374,7 @@ pub fn get_access_policy(req: GetAccessPolicyRequest) -> AccessPolicy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-policies/{pId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.p_id", .Str(req.p_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetAccessPolicy", method: "Logs/GetAccessPolicy", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("pId", distilled.to_value(req.p_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_policy_match(f) }, { res, mode => distilled.json_body<AccessPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +410,7 @@ pub fn get_access_token(req: GetAccessTokenRequest) -> AccessToken
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-tokens/{tId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.t_id", .Str(req.t_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetAccessToken", method: "Logs/GetAccessToken", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("tId", distilled.to_value(req.t_id))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => get_access_token_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +443,7 @@ pub fn get_logs_instance(req: GetLogsInstanceRequest) -> LogsInstance
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetLogsInstance", method: "Logs/GetLogsInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logs_instance_match(f) }, { res, mode => distilled.json_body<LogsInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +477,7 @@ pub fn list_access_policies(req: ListAccessPoliciesRequest) -> AccessPolicyList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-policies")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListAccessPolicies", method: "Logs/ListAccessPolicies", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_policies_match(f) }, { res, mode => distilled.json_body<AccessPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +512,7 @@ pub fn list_access_tokens(req: ListAccessTokensRequest) -> AccessTokenList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-tokens")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListAccessTokens", method: "Logs/ListAccessTokens", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => list_access_tokens_match(f) }, { res, mode => distilled.json_body<AccessTokenList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +543,7 @@ pub fn list_logs_instances(req: ListLogsInstancesRequest) -> LogsInstancesList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListLogsInstances", method: "Logs/ListLogsInstances", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_logs_instances_match(f) }, { res, mode => distilled.json_body<LogsInstancesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +585,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> AccessPolicy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-policies/{pId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.p_id", .Str(req.p_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateAccessPolicy", method: "Logs/UpdateAccessPolicy", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("pId", distilled.to_value(req.p_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_policy_match(f) }, { res, mode => distilled.json_body<AccessPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +629,7 @@ pub fn update_access_token(req: UpdateAccessTokenRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}/access-tokens/{tId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone())), ("stackit.t_id", .Str(req.t_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateAccessToken", method: "Logs/UpdateAccessToken", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id)), ("tId", distilled.to_value(req.t_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -656,6 +673,7 @@ pub fn update_logs_instance(req: UpdateLogsInstanceRequest) -> LogsInstance
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/instances/{instanceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.instance_id", .Str(req.instance_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateLogsInstance", method: "Logs/UpdateLogsInstance", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logs_instance_match(f) }, { res, mode => distilled.json_body<LogsInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

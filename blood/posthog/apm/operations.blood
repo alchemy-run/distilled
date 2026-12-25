@@ -30,6 +30,7 @@ pub fn list_apm_dependencies(req: ListApmDependenciesRequest) -> DependenciesRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListApmDependencies", method: "Apm/ListApmDependencies", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/apm/dependencies/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("environment", distilled.told(req.environment)), ("service", distilled.told(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DependenciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn list_apm_deployments(req: ListApmDeploymentsRequest) -> DeploymentsRespon
     distilled.push_query(mut target, "service", req.r#service)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListApmDeployments", method: "Apm/ListApmDeployments", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/apm/deployments/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("environment", distilled.told(req.environment)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn list_apm_endpoints(req: ListApmEndpointsRequest) -> EndpointsHealthRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListApmEndpoints", method: "Apm/ListApmEndpoints", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/apm/endpoints/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("environment", distilled.told(req.environment)), ("service", distilled.told(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EndpointsHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn list_apm_endpoint_time_spent(req: ListApmEndpointTimeSpentRequest) -> End
     distilled.push_query(mut target, "service", req.r#service)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListApmEndpointTimeSpent", method: "Apm/ListApmEndpointTimeSpent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/apm/endpoint_time_spent/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("endpoint", distilled.to_value(req.endpoint)), ("environment", distilled.told(req.environment)), ("service", distilled.to_value(req.r#service))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EndpointTimeSpentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn list_apm_service_map(req: ListApmServiceMapRequest) -> ServiceMapResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListApmServiceMap", method: "Apm/ListApmServiceMap", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/apm/service_map/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("environment", distilled.told(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ServiceMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -165,6 +170,7 @@ pub fn list_apm_services(req: ListApmServicesRequest) -> ServicesHealthResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListApmServices", method: "Apm/ListApmServices", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/apm/services/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("environment", distilled.told(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ServicesHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -189,6 +195,7 @@ pub fn list_apm_usage(req: ListApmUsageRequest) -> ServiceUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListApmUsage", method: "Apm/ListApmUsage", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/apm/usage/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ServiceUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

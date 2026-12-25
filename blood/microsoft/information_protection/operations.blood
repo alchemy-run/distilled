@@ -27,6 +27,7 @@ pub fn create_results(req: CreateResultsRequest) -> CreateResultsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateResults", method: "InformationProtection/CreateResults", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/{threatAssessmentRequestId}/results")), ("microsoft_graph.threat_assessment_request_id", .Str(req.threat_assessment_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threatAssessmentRequestId", distilled.to_value(req.threat_assessment_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_threat_assessment_requests(req: CreateThreatAssessmentRequestsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateThreatAssessmentRequests", method: "InformationProtection/CreateThreatAssessmentRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateThreatAssessmentRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn delete_results(req: DeleteResultsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteResults", method: "InformationProtection/DeleteResults", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/{threatAssessmentRequestId}/results/{threatAssessmentResultId}")), ("microsoft_graph.threat_assessment_request_id", .Str(req.threat_assessment_request_id.clone())), ("microsoft_graph.threat_assessment_result_id", .Str(req.threat_assessment_result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threatAssessmentRequestId", distilled.to_value(req.threat_assessment_request_id)), ("threatAssessmentResultId", distilled.to_value(req.threat_assessment_result_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn delete_threat_assessment_requests(req: DeleteThreatAssessmentRequestsRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteThreatAssessmentRequests", method: "InformationProtection/DeleteThreatAssessmentRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/{threatAssessmentRequestId}")), ("microsoft_graph.threat_assessment_request_id", .Str(req.threat_assessment_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threatAssessmentRequestId", distilled.to_value(req.threat_assessment_request_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn get_bitlocker(req: GetBitlockerRequest) -> GetBitlockerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBitlocker", method: "InformationProtection/GetBitlocker", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/bitlocker"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBitlockerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -140,6 +145,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "InformationProtection/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/bitlocker/recoveryKeys/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -164,6 +170,7 @@ pub fn get_information_protection(req: GetInformationProtectionRequest) -> Infor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetInformationProtection", method: "InformationProtection/GetInformationProtection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<InformationProtection2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -194,6 +201,7 @@ pub fn get_recovery_keys(req: GetRecoveryKeysRequest) -> GetRecoveryKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRecoveryKeys", method: "InformationProtection/GetRecoveryKeys", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/bitlocker/recoveryKeys/{bitlockerRecoveryKeyId}")), ("microsoft_graph.bitlocker_recovery_key_id", .Str(req.bitlocker_recovery_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("bitlockerRecoveryKeyId", distilled.to_value(req.bitlocker_recovery_key_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRecoveryKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -223,6 +231,7 @@ pub fn get_results(req: GetResultsRequest) -> GetResultsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetResults", method: "InformationProtection/GetResults", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/{threatAssessmentRequestId}/results/{threatAssessmentResultId}")), ("microsoft_graph.threat_assessment_request_id", .Str(req.threat_assessment_request_id.clone())), ("microsoft_graph.threat_assessment_result_id", .Str(req.threat_assessment_result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threatAssessmentRequestId", distilled.to_value(req.threat_assessment_request_id)), ("threatAssessmentResultId", distilled.to_value(req.threat_assessment_result_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -245,6 +254,7 @@ pub fn get_results_count(req: GetResultsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetResultsCount", method: "InformationProtection/GetResultsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/{threatAssessmentRequestId}/results/$$count")), ("microsoft_graph.threat_assessment_request_id", .Str(req.threat_assessment_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threatAssessmentRequestId", distilled.to_value(req.threat_assessment_request_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -271,6 +281,7 @@ pub fn get_threat_assessment_requests(req: GetThreatAssessmentRequestsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetThreatAssessmentRequests", method: "InformationProtection/GetThreatAssessmentRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/{threatAssessmentRequestId}")), ("microsoft_graph.threat_assessment_request_id", .Str(req.threat_assessment_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threatAssessmentRequestId", distilled.to_value(req.threat_assessment_request_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetThreatAssessmentRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -291,6 +302,7 @@ pub fn get_threat_assessment_requests_count(req: GetThreatAssessmentRequestsCoun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetThreatAssessmentRequestsCount", method: "InformationProtection/GetThreatAssessmentRequestsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -340,6 +352,7 @@ pub fn list_recovery_keys(req: ListRecoveryKeysRequest) -> ListRecoveryKeysRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRecoveryKeys", method: "InformationProtection/ListRecoveryKeys", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/bitlocker/recoveryKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRecoveryKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -423,6 +436,7 @@ pub fn list_results(req: ListResultsRequest) -> ListResultsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListResults", method: "InformationProtection/ListResults", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/{threatAssessmentRequestId}/results")), ("microsoft_graph.threat_assessment_request_id", .Str(req.threat_assessment_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threatAssessmentRequestId", distilled.to_value(req.threat_assessment_request_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -503,6 +517,7 @@ pub fn list_threat_assessment_requests(req: ListThreatAssessmentRequestsRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListThreatAssessmentRequests", method: "InformationProtection/ListThreatAssessmentRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListThreatAssessmentRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -557,6 +572,7 @@ pub fn update_information_protection(req: UpdateInformationProtectionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateInformationProtection", method: "InformationProtection/UpdateInformationProtection", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<InformationProtection2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -584,6 +600,7 @@ pub fn update_results(req: UpdateResultsRequest) -> UpdateResultsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateResults", method: "InformationProtection/UpdateResults", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/{threatAssessmentRequestId}/results/{threatAssessmentResultId}")), ("microsoft_graph.threat_assessment_request_id", .Str(req.threat_assessment_request_id.clone())), ("microsoft_graph.threat_assessment_result_id", .Str(req.threat_assessment_result_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threatAssessmentRequestId", distilled.to_value(req.threat_assessment_request_id)), ("threatAssessmentResultId", distilled.to_value(req.threat_assessment_result_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -613,6 +630,7 @@ pub fn update_threat_assessment_requests(req: UpdateThreatAssessmentRequestsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateThreatAssessmentRequests", method: "InformationProtection/UpdateThreatAssessmentRequests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/informationProtection/threatAssessmentRequests/{threatAssessmentRequestId}")), ("microsoft_graph.threat_assessment_request_id", .Str(req.threat_assessment_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("threatAssessmentRequestId", distilled.to_value(req.threat_assessment_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateThreatAssessmentRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

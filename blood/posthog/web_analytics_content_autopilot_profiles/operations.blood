@@ -27,6 +27,7 @@ pub fn create_web_analytics_content_autopilot_profile(req: CreateWebAnalyticsCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWebAnalyticsContentAutopilotProfile", method: "WebAnalyticsContentAutopilotProfiles/CreateWebAnalyticsContentAutopilotProfile", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_profiles/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotSiteProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn get_web_analytics_content_autopilot_profile(req: GetWebAnalyticsContentAu
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWebAnalyticsContentAutopilotProfile", method: "WebAnalyticsContentAutopilotProfiles/GetWebAnalyticsContentAutopilotProfile", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_profiles/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotSiteProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn list_web_analytics_content_autopilot_profiles(req: ListWebAnalyticsConten
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWebAnalyticsContentAutopilotProfiles", method: "WebAnalyticsContentAutopilotProfiles/ListWebAnalyticsContentAutopilotProfiles", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_profiles/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedContentAutopilotSiteProfileList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn update_web_analytics_content_autopilot_profiles_partial(req: UpdateWebAna
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWebAnalyticsContentAutopilotProfilesPartial", method: "WebAnalyticsContentAutopilotProfiles/UpdateWebAnalyticsContentAutopilotProfilesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_profiles/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ContentAutopilotSiteProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn web_analytics_content_autopilot_profiles_destroy(req: WebAnalyticsContent
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.WebAnalyticsContentAutopilotProfilesDestroy", method: "WebAnalyticsContentAutopilotProfiles/WebAnalyticsContentAutopilotProfilesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_analytics_content_autopilot_profiles/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

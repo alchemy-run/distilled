@@ -49,6 +49,7 @@ pub fn create_account_association(req: CreateAccountAssociationRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateAccountAssociation", method: "IoTManagedIntegrations/CreateAccountAssociation", system: "aws-api", attributes: [("url.template", .Str("/account-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], ["OAuthAuthorizationUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_account_association_match(f) }, { res, mode => distilled.json_body<CreateAccountAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +100,7 @@ pub fn create_cloud_connector(req: CreateCloudConnectorRequest) -> CreateCloudCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateCloudConnector", method: "IoTManagedIntegrations/CreateCloudConnector", system: "aws-api", attributes: [("url.template", .Str("/cloud-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_connector_match(f) }, { res, mode => distilled.json_body<CreateCloudConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +155,7 @@ pub fn create_connector_destination(req: CreateConnectorDestinationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateConnectorDestination", method: "IoTManagedIntegrations/CreateConnectorDestination", system: "aws-api", attributes: [("url.template", .Str("/connector-destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connector_destination_match(f) }, { res, mode => distilled.json_body<CreateConnectorDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +208,7 @@ pub fn create_credential_locker(req: CreateCredentialLockerRequest) -> CreateCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateCredentialLocker", method: "IoTManagedIntegrations/CreateCredentialLocker", system: "aws-api", attributes: [("url.template", .Str("/credential-lockers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Name", "Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_credential_locker_match(f) }, { res, mode => distilled.json_body<CreateCredentialLockerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +262,7 @@ pub fn create_destination(req: CreateDestinationRequest) -> CreateDestinationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateDestination", method: "IoTManagedIntegrations/CreateDestination", system: "aws-api", attributes: [("url.template", .Str("/destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_destination_match(f) }, { res, mode => distilled.json_body<CreateDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +311,7 @@ pub fn create_event_log_configuration(req: CreateEventLogConfigurationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateEventLogConfiguration", method: "IoTManagedIntegrations/CreateEventLogConfiguration", system: "aws-api", attributes: [("url.template", .Str("/event-log-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_log_configuration_match(f) }, { res, mode => distilled.json_body<CreateEventLogConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +379,7 @@ pub fn create_managed_thing(req: CreateManagedThingRequest) -> CreateManagedThin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateManagedThing", method: "IoTManagedIntegrations/CreateManagedThing", system: "aws-api", attributes: [("url.template", .Str("/managed-things"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AuthenticationMaterial", "Brand", "Classification", "Model", "Owner", "SerialNumber", "Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_managed_thing_match(f) }, { res, mode => distilled.json_body<CreateManagedThingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +430,7 @@ pub fn create_notification_configuration(req: CreateNotificationConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateNotificationConfiguration", method: "IoTManagedIntegrations/CreateNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_configuration_match(f) }, { res, mode => distilled.json_body<CreateNotificationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +489,7 @@ pub fn create_ota_task(req: CreateOtaTaskRequest) -> CreateOtaTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateOtaTask", method: "IoTManagedIntegrations/CreateOtaTask", system: "aws-api", attributes: [("url.template", .Str("/ota-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_ota_task_match(f) }, { res, mode => distilled.json_body<CreateOtaTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +538,7 @@ pub fn create_ota_task_configuration(req: CreateOtaTaskConfigurationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateOtaTaskConfiguration", method: "IoTManagedIntegrations/CreateOtaTaskConfiguration", system: "aws-api", attributes: [("url.template", .Str("/ota-task-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_ota_task_configuration_match(f) }, { res, mode => distilled.json_body<CreateOtaTaskConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +595,7 @@ pub fn create_provisioning_profile(req: CreateProvisioningProfileRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.CreateProvisioningProfile", method: "IoTManagedIntegrations/CreateProvisioningProfile", system: "aws-api", attributes: [("url.template", .Str("/provisioning-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CaCertificate", "ClaimCertificate", "Tags"], ["ClaimCertificate", "ClaimCertificatePrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => create_provisioning_profile_match(f) }, { res, mode => distilled.json_body<CreateProvisioningProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -630,6 +641,7 @@ pub fn delete_account_association(req: DeleteAccountAssociationRequest) -> ()
     distilled.push_label(mut target, "AccountAssociationId", req.account_association_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteAccountAssociation", method: "IoTManagedIntegrations/DeleteAccountAssociation", system: "aws-api", attributes: [("url.template", .Str("/account-associations/{AccountAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountAssociationId", distilled.to_value(req.account_association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +682,7 @@ pub fn delete_cloud_connector(req: DeleteCloudConnectorRequest) -> ()
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteCloudConnector", method: "IoTManagedIntegrations/DeleteCloudConnector", system: "aws-api", attributes: [("url.template", .Str("/cloud-connectors/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +723,7 @@ pub fn delete_connector_destination(req: DeleteConnectorDestinationRequest) -> (
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteConnectorDestination", method: "IoTManagedIntegrations/DeleteConnectorDestination", system: "aws-api", attributes: [("url.template", .Str("/connector-destinations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connector_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +764,7 @@ pub fn delete_credential_locker(req: DeleteCredentialLockerRequest) -> ()
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteCredentialLocker", method: "IoTManagedIntegrations/DeleteCredentialLocker", system: "aws-api", attributes: [("url.template", .Str("/credential-lockers/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_credential_locker_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +803,7 @@ pub fn delete_destination(req: DeleteDestinationRequest) -> ()
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteDestination", method: "IoTManagedIntegrations/DeleteDestination", system: "aws-api", attributes: [("url.template", .Str("/destinations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -825,6 +841,7 @@ pub fn delete_event_log_configuration(req: DeleteEventLogConfigurationRequest) -
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteEventLogConfiguration", method: "IoTManagedIntegrations/DeleteEventLogConfiguration", system: "aws-api", attributes: [("url.template", .Str("/event-log-configurations/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_log_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +890,7 @@ pub fn delete_managed_thing(req: DeleteManagedThingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteManagedThing", method: "IoTManagedIntegrations/DeleteManagedThing", system: "aws-api", attributes: [("url.template", .Str("/managed-things/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("Force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_managed_thing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +931,7 @@ pub fn delete_notification_configuration(req: DeleteNotificationConfigurationReq
     distilled.push_label(mut target, "EventType", req.event_type.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteNotificationConfiguration", method: "IoTManagedIntegrations/DeleteNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations/{EventType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EventType", distilled.to_value(req.event_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +971,7 @@ pub fn delete_ota_task(req: DeleteOtaTaskRequest) -> ()
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteOtaTask", method: "IoTManagedIntegrations/DeleteOtaTask", system: "aws-api", attributes: [("url.template", .Str("/ota-tasks/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ota_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1010,7 @@ pub fn delete_ota_task_configuration(req: DeleteOtaTaskConfigurationRequest) -> 
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteOtaTaskConfiguration", method: "IoTManagedIntegrations/DeleteOtaTaskConfiguration", system: "aws-api", attributes: [("url.template", .Str("/ota-task-configurations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ota_task_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1054,7 @@ pub fn delete_provisioning_profile(req: DeleteProvisioningProfileRequest) -> ()
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeleteProvisioningProfile", method: "IoTManagedIntegrations/DeleteProvisioningProfile", system: "aws-api", attributes: [("url.template", .Str("/provisioning-profiles/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_provisioning_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1081,6 +1103,7 @@ pub fn deregister_account_association(req: DeregisterAccountAssociationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.DeregisterAccountAssociation", method: "IoTManagedIntegrations/DeregisterAccountAssociation", system: "aws-api", attributes: [("url.template", .Str("/managed-thing-associations/deregister"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_account_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1145,7 @@ pub fn get_account_association(req: GetAccountAssociationRequest) -> GetAccountA
     distilled.push_label(mut target, "AccountAssociationId", req.account_association_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetAccountAssociation", method: "IoTManagedIntegrations/GetAccountAssociation", system: "aws-api", attributes: [("url.template", .Str("/account-associations/{AccountAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountAssociationId", distilled.to_value(req.account_association_id))], [], ["OAuthAuthorizationUrl", "Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_account_association_match(f) }, { res, mode => distilled.json_body<GetAccountAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1184,7 @@ pub fn get_cloud_connector(req: GetCloudConnectorRequest) -> GetCloudConnectorRe
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetCloudConnector", method: "IoTManagedIntegrations/GetCloudConnector", system: "aws-api", attributes: [("url.template", .Str("/cloud-connectors/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_connector_match(f) }, { res, mode => distilled.json_body<GetCloudConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1222,7 @@ pub fn get_connector_destination(req: GetConnectorDestinationRequest) -> GetConn
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetConnectorDestination", method: "IoTManagedIntegrations/GetConnectorDestination", system: "aws-api", attributes: [("url.template", .Str("/connector-destinations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connector_destination_match(f) }, { res, mode => distilled.json_body<GetConnectorDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1262,7 @@ pub fn get_credential_locker(req: GetCredentialLockerRequest) -> GetCredentialLo
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetCredentialLocker", method: "IoTManagedIntegrations/GetCredentialLocker", system: "aws-api", attributes: [("url.template", .Str("/credential-lockers/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], ["Name", "Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_credential_locker_match(f) }, { res, mode => distilled.json_body<GetCredentialLockerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1277,6 +1304,7 @@ pub fn get_custom_endpoint(req: GetCustomEndpointRequest) -> GetCustomEndpointRe
     let target: str = "/custom-endpoint"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetCustomEndpoint", method: "IoTManagedIntegrations/GetCustomEndpoint", system: "aws-api", attributes: [("url.template", .Str("/custom-endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_endpoint_match(f) }, { res, mode => distilled.json_body<GetCustomEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1350,7 @@ pub fn get_default_encryption_configuration(req: GetDefaultEncryptionConfigurati
     let target: str = "/configuration/account/encryption"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetDefaultEncryptionConfiguration", method: "IoTManagedIntegrations/GetDefaultEncryptionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/account/encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_encryption_configuration_match(f) }, { res, mode => distilled.json_body<GetDefaultEncryptionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1390,7 @@ pub fn get_destination(req: GetDestinationRequest) -> GetDestinationResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetDestination", method: "IoTManagedIntegrations/GetDestination", system: "aws-api", attributes: [("url.template", .Str("/destinations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_destination_match(f) }, { res, mode => distilled.json_body<GetDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1402,6 +1432,7 @@ pub fn get_device_discovery(req: GetDeviceDiscoveryRequest) -> GetDeviceDiscover
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetDeviceDiscovery", method: "IoTManagedIntegrations/GetDeviceDiscovery", system: "aws-api", attributes: [("url.template", .Str("/device-discoveries/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_device_discovery_match(f) }, { res, mode => distilled.json_body<GetDeviceDiscoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1472,7 @@ pub fn get_event_log_configuration(req: GetEventLogConfigurationRequest) -> GetE
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetEventLogConfiguration", method: "IoTManagedIntegrations/GetEventLogConfiguration", system: "aws-api", attributes: [("url.template", .Str("/event-log-configurations/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_log_configuration_match(f) }, { res, mode => distilled.json_body<GetEventLogConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1511,7 @@ pub fn get_hub_configuration(req: GetHubConfigurationRequest) -> GetHubConfigura
     let target: str = "/hub-configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetHubConfiguration", method: "IoTManagedIntegrations/GetHubConfiguration", system: "aws-api", attributes: [("url.template", .Str("/hub-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hub_configuration_match(f) }, { res, mode => distilled.json_body<GetHubConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1521,6 +1554,7 @@ pub fn get_managed_thing(req: GetManagedThingRequest) -> GetManagedThingResponse
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetManagedThing", method: "IoTManagedIntegrations/GetManagedThing", system: "aws-api", attributes: [("url.template", .Str("/managed-things/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], ["Brand", "Classification", "ConnectorDeviceId", "DeviceSpecificKey", "InternationalArticleNumber", "MacAddress", "Model", "Owner", "SerialNumber", "Tags", "UniversalProductCode"], []) }
     match move distilled.execute(op, to, call, { f => get_managed_thing_match(f) }, { res, mode => distilled.json_body<GetManagedThingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1564,6 +1598,7 @@ pub fn get_managed_thing_capabilities(req: GetManagedThingCapabilitiesRequest) -
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetManagedThingCapabilities", method: "IoTManagedIntegrations/GetManagedThingCapabilities", system: "aws-api", attributes: [("url.template", .Str("/managed-things-capabilities/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_thing_capabilities_match(f) }, { res, mode => distilled.json_body<GetManagedThingCapabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1607,6 +1642,7 @@ pub fn get_managed_thing_certificate(req: GetManagedThingCertificateRequest) -> 
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetManagedThingCertificate", method: "IoTManagedIntegrations/GetManagedThingCertificate", system: "aws-api", attributes: [("url.template", .Str("/managed-things-certificate/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_thing_certificate_match(f) }, { res, mode => distilled.json_body<GetManagedThingCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1650,6 +1686,7 @@ pub fn get_managed_thing_connectivity_data(req: GetManagedThingConnectivityDataR
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetManagedThingConnectivityData", method: "IoTManagedIntegrations/GetManagedThingConnectivityData", system: "aws-api", attributes: [("url.template", .Str("/managed-things-connectivity-data/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_thing_connectivity_data_match(f) }, { res, mode => distilled.json_body<GetManagedThingConnectivityDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1697,6 +1734,7 @@ pub fn get_managed_thing_meta_data(req: GetManagedThingMetaDataRequest) -> GetMa
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetManagedThingMetaData", method: "IoTManagedIntegrations/GetManagedThingMetaData", system: "aws-api", attributes: [("url.template", .Str("/managed-things-metadata/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_thing_meta_data_match(f) }, { res, mode => distilled.json_body<GetManagedThingMetaDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1740,6 +1778,7 @@ pub fn get_managed_thing_state(req: GetManagedThingStateRequest) -> GetManagedTh
     distilled.push_label(mut target, "ManagedThingId", req.managed_thing_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetManagedThingState", method: "IoTManagedIntegrations/GetManagedThingState", system: "aws-api", attributes: [("url.template", .Str("/managed-thing-states/{ManagedThingId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagedThingId", distilled.to_value(req.managed_thing_id))], [], ["properties"], []) }
     match move distilled.execute(op, to, call, { f => get_managed_thing_state_match(f) }, { res, mode => distilled.json_body<GetManagedThingStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1779,6 +1818,7 @@ pub fn get_notification_configuration(req: GetNotificationConfigurationRequest) 
     distilled.push_label(mut target, "EventType", req.event_type.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetNotificationConfiguration", method: "IoTManagedIntegrations/GetNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations/{EventType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EventType", distilled.to_value(req.event_type))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_notification_configuration_match(f) }, { res, mode => distilled.json_body<GetNotificationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1816,6 +1856,7 @@ pub fn get_ota_task(req: GetOtaTaskRequest) -> GetOtaTaskResponse
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetOtaTask", method: "IoTManagedIntegrations/GetOtaTask", system: "aws-api", attributes: [("url.template", .Str("/ota-tasks/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_ota_task_match(f) }, { res, mode => distilled.json_body<GetOtaTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1853,6 +1894,7 @@ pub fn get_ota_task_configuration(req: GetOtaTaskConfigurationRequest) -> GetOta
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetOtaTaskConfiguration", method: "IoTManagedIntegrations/GetOtaTaskConfiguration", system: "aws-api", attributes: [("url.template", .Str("/ota-task-configurations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => get_ota_task_configuration_match(f) }, { res, mode => distilled.json_body<GetOtaTaskConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1894,6 +1936,7 @@ pub fn get_provisioning_profile(req: GetProvisioningProfileRequest) -> GetProvis
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetProvisioningProfile", method: "IoTManagedIntegrations/GetProvisioningProfile", system: "aws-api", attributes: [("url.template", .Str("/provisioning-profiles/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], ["ClaimCertificate", "Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_provisioning_profile_match(f) }, { res, mode => distilled.json_body<GetProvisioningProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1933,6 +1976,7 @@ pub fn get_runtime_log_configuration(req: GetRuntimeLogConfigurationRequest) -> 
     distilled.push_label(mut target, "ManagedThingId", req.managed_thing_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetRuntimeLogConfiguration", method: "IoTManagedIntegrations/GetRuntimeLogConfiguration", system: "aws-api", attributes: [("url.template", .Str("/runtime-log-configurations/{ManagedThingId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagedThingId", distilled.to_value(req.managed_thing_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_runtime_log_configuration_match(f) }, { res, mode => distilled.json_body<GetRuntimeLogConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1979,6 +2023,7 @@ pub fn get_schema_version(req: GetSchemaVersionRequest) -> GetSchemaVersionRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.GetSchemaVersion", method: "IoTManagedIntegrations/GetSchemaVersion", system: "aws-api", attributes: [("url.template", .Str("/schema-versions/{Type}/{SchemaVersionedId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Type", distilled.to_value(req.r#type)), ("SchemaVersionedId", distilled.to_value(req.schema_versioned_id)), ("Format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_version_match(f) }, { res, mode => distilled.json_body<GetSchemaVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2026,6 +2071,7 @@ pub fn list_account_associations(req: ListAccountAssociationsRequest) -> ListAcc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListAccountAssociations", method: "IoTManagedIntegrations/ListAccountAssociations", system: "aws-api", attributes: [("url.template", .Str("/account-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectorDestinationId", distilled.told(req.connector_destination_id)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_associations_match(f) }, { res, mode => distilled.json_body<ListAccountAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2107,6 +2153,7 @@ pub fn list_cloud_connectors(req: ListCloudConnectorsRequest) -> ListCloudConnec
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListCloudConnectors", method: "IoTManagedIntegrations/ListCloudConnectors", system: "aws-api", attributes: [("url.template", .Str("/cloud-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Type", distilled.told(req.r#type)), ("LambdaArn", distilled.told(req.lambda_arn)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cloud_connectors_match(f) }, { res, mode => distilled.json_body<ListCloudConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2183,6 +2230,7 @@ pub fn list_connector_destinations(req: ListConnectorDestinationsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListConnectorDestinations", method: "IoTManagedIntegrations/ListConnectorDestinations", system: "aws-api", attributes: [("url.template", .Str("/connector-destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CloudConnectorId", distilled.told(req.cloud_connector_id)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connector_destinations_match(f) }, { res, mode => distilled.json_body<ListConnectorDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2258,6 +2306,7 @@ pub fn list_credential_lockers(req: ListCredentialLockersRequest) -> ListCredent
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListCredentialLockers", method: "IoTManagedIntegrations/ListCredentialLockers", system: "aws-api", attributes: [("url.template", .Str("/credential-lockers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => list_credential_lockers_match(f) }, { res, mode => distilled.json_body<ListCredentialLockersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2332,6 +2381,7 @@ pub fn list_destinations(req: ListDestinationsRequest) -> ListDestinationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListDestinations", method: "IoTManagedIntegrations/ListDestinations", system: "aws-api", attributes: [("url.template", .Str("/destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_destinations_match(f) }, { res, mode => distilled.json_body<ListDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2415,6 +2465,7 @@ pub fn list_device_discoveries(req: ListDeviceDiscoveriesRequest) -> ListDeviceD
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListDeviceDiscoveries", method: "IoTManagedIntegrations/ListDeviceDiscoveries", system: "aws-api", attributes: [("url.template", .Str("/device-discoveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("TypeFilter", distilled.told(req.type_filter)), ("StatusFilter", distilled.told(req.status_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_device_discoveries_match(f) }, { res, mode => distilled.json_body<ListDeviceDiscoveriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2498,6 +2549,7 @@ pub fn list_discovered_devices(req: ListDiscoveredDevicesRequest) -> ListDiscove
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListDiscoveredDevices", method: "IoTManagedIntegrations/ListDiscoveredDevices", system: "aws-api", attributes: [("url.template", .Str("/device-discoveries/{Identifier}/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], ["AuthenticationMaterial", "Brand", "ConnectorDeviceId", "Model"], []) }
     match move distilled.execute(op, to, call, { f => list_discovered_devices_match(f) }, { res, mode => distilled.json_body<ListDiscoveredDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2574,6 +2626,7 @@ pub fn list_event_log_configurations(req: ListEventLogConfigurationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListEventLogConfigurations", method: "IoTManagedIntegrations/ListEventLogConfigurations", system: "aws-api", attributes: [("url.template", .Str("/event-log-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_log_configurations_match(f) }, { res, mode => distilled.json_body<ListEventLogConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2653,6 +2706,7 @@ pub fn list_managed_thing_account_associations(req: ListManagedThingAccountAssoc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListManagedThingAccountAssociations", method: "IoTManagedIntegrations/ListManagedThingAccountAssociations", system: "aws-api", attributes: [("url.template", .Str("/managed-thing-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagedThingId", distilled.told(req.managed_thing_id)), ("AccountAssociationId", distilled.told(req.account_association_id)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_thing_account_associations_match(f) }, { res, mode => distilled.json_body<ListManagedThingAccountAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2757,6 +2811,7 @@ pub fn list_managed_things(req: ListManagedThingsRequest) -> ListManagedThingsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListManagedThings", method: "IoTManagedIntegrations/ListManagedThings", system: "aws-api", attributes: [("url.template", .Str("/managed-things"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OwnerFilter", distilled.told_secret(req.owner_filter is .Some(_))), ("CredentialLockerFilter", distilled.told(req.credential_locker_filter)), ("RoleFilter", distilled.told(req.role_filter)), ("ParentControllerIdentifierFilter", distilled.told(req.parent_controller_identifier_filter)), ("ConnectorPolicyIdFilter", distilled.told(req.connector_policy_id_filter)), ("ConnectorDestinationIdFilter", distilled.told(req.connector_destination_id_filter)), ("ConnectorDeviceIdFilter", distilled.told_secret(req.connector_device_id_filter is .Some(_))), ("SerialNumberFilter", distilled.told_secret(req.serial_number_filter is .Some(_))), ("ProvisioningStatusFilter", distilled.told(req.provisioning_status_filter)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], ["ConnectorDeviceIdFilter", "OwnerFilter", "SerialNumberFilter"], ["Brand", "Classification", "ConnectorDeviceId", "Model", "Owner", "SerialNumber"], []) }
     match move distilled.execute(op, to, call, { f => list_managed_things_match(f) }, { res, mode => distilled.json_body<ListManagedThingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2845,6 +2900,7 @@ pub fn list_managed_thing_schemas(req: ListManagedThingSchemasRequest) -> ListMa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListManagedThingSchemas", method: "IoTManagedIntegrations/ListManagedThingSchemas", system: "aws-api", attributes: [("url.template", .Str("/managed-thing-schemas/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("EndpointIdFilter", distilled.told(req.endpoint_id_filter)), ("CapabilityIdFilter", distilled.told(req.capability_id_filter)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_thing_schemas_match(f) }, { res, mode => distilled.json_body<ListManagedThingSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2921,6 +2977,7 @@ pub fn list_notification_configurations(req: ListNotificationConfigurationsReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListNotificationConfigurations", method: "IoTManagedIntegrations/ListNotificationConfigurations", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_configurations_match(f) }, { res, mode => distilled.json_body<ListNotificationConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2994,6 +3051,7 @@ pub fn list_ota_task_configurations(req: ListOtaTaskConfigurationsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListOtaTaskConfigurations", method: "IoTManagedIntegrations/ListOtaTaskConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ota-task-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], ["Name"], []) }
     match move distilled.execute(op, to, call, { f => list_ota_task_configurations_match(f) }, { res, mode => distilled.json_body<ListOtaTaskConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3071,6 +3129,7 @@ pub fn list_ota_task_executions(req: ListOtaTaskExecutionsRequest) -> ListOtaTas
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListOtaTaskExecutions", method: "IoTManagedIntegrations/ListOtaTaskExecutions", system: "aws-api", attributes: [("url.template", .Str("/ota-tasks/{Identifier}/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ota_task_executions_match(f) }, { res, mode => distilled.json_body<ListOtaTaskExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3147,6 +3206,7 @@ pub fn list_ota_tasks(req: ListOtaTasksRequest) -> ListOtaTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListOtaTasks", method: "IoTManagedIntegrations/ListOtaTasks", system: "aws-api", attributes: [("url.template", .Str("/ota-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ota_tasks_match(f) }, { res, mode => distilled.json_body<ListOtaTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3225,6 +3285,7 @@ pub fn list_provisioning_profiles(req: ListProvisioningProfilesRequest) -> ListP
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListProvisioningProfiles", method: "IoTManagedIntegrations/ListProvisioningProfiles", system: "aws-api", attributes: [("url.template", .Str("/provisioning-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_provisioning_profiles_match(f) }, { res, mode => distilled.json_body<ListProvisioningProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3317,6 +3378,7 @@ pub fn list_schema_versions(req: ListSchemaVersionsRequest) -> ListSchemaVersion
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListSchemaVersions", method: "IoTManagedIntegrations/ListSchemaVersions", system: "aws-api", attributes: [("url.template", .Str("/schema-versions/{Type}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Type", distilled.to_value(req.r#type)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("SchemaIdFilter", distilled.told(req.schema_id)), ("NamespaceFilter", distilled.told(req.r#namespace)), ("VisibilityFilter", distilled.told(req.visibility)), ("SemanticVersionFilter", distilled.told(req.semantic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_versions_match(f) }, { res, mode => distilled.json_body<ListSchemaVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3387,6 +3449,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ListTagsForResource", method: "IoTManagedIntegrations/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3436,6 +3499,7 @@ pub fn put_default_encryption_configuration(req: PutDefaultEncryptionConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.PutDefaultEncryptionConfiguration", method: "IoTManagedIntegrations/PutDefaultEncryptionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/account/encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_default_encryption_configuration_match(f) }, { res, mode => distilled.json_body<PutDefaultEncryptionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3482,6 +3546,7 @@ pub fn put_hub_configuration(req: PutHubConfigurationRequest) -> PutHubConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.PutHubConfiguration", method: "IoTManagedIntegrations/PutHubConfiguration", system: "aws-api", attributes: [("url.template", .Str("/hub-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_hub_configuration_match(f) }, { res, mode => distilled.json_body<PutHubConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3526,6 +3591,7 @@ pub fn put_runtime_log_configuration(req: PutRuntimeLogConfigurationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.PutRuntimeLogConfiguration", method: "IoTManagedIntegrations/PutRuntimeLogConfiguration", system: "aws-api", attributes: [("url.template", .Str("/runtime-log-configurations/{ManagedThingId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagedThingId", distilled.to_value(req.managed_thing_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_runtime_log_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3573,6 +3639,7 @@ pub fn register_account_association(req: RegisterAccountAssociationRequest) -> R
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.RegisterAccountAssociation", method: "IoTManagedIntegrations/RegisterAccountAssociation", system: "aws-api", attributes: [("url.template", .Str("/managed-thing-associations/register"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_account_association_match(f) }, { res, mode => distilled.json_body<RegisterAccountAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3616,6 +3683,7 @@ pub fn register_custom_endpoint(req: RegisterCustomEndpointRequest) -> RegisterC
     let target: str = "/custom-endpoint"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.RegisterCustomEndpoint", method: "IoTManagedIntegrations/RegisterCustomEndpoint", system: "aws-api", attributes: [("url.template", .Str("/custom-endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_custom_endpoint_match(f) }, { res, mode => distilled.json_body<RegisterCustomEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3655,6 +3723,7 @@ pub fn reset_runtime_log_configuration(req: ResetRuntimeLogConfigurationRequest)
     distilled.push_label(mut target, "ManagedThingId", req.managed_thing_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.ResetRuntimeLogConfiguration", method: "IoTManagedIntegrations/ResetRuntimeLogConfiguration", system: "aws-api", attributes: [("url.template", .Str("/runtime-log-configurations/{ManagedThingId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagedThingId", distilled.to_value(req.managed_thing_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_runtime_log_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3710,6 +3779,7 @@ pub fn send_connector_event(req: SendConnectorEventRequest) -> SendConnectorEven
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.SendConnectorEvent", method: "IoTManagedIntegrations/SendConnectorEvent", system: "aws-api", attributes: [("url.template", .Str("/connector-event/{ConnectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectorId", distilled.to_value(req.connector_id))], ["ConnectorDeviceId", "Message", "UserId", "attributes", "commands", "events"], [], []) }
     match move distilled.execute(op, to, call, { f => send_connector_event_match(f) }, { res, mode => distilled.json_body<SendConnectorEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3760,6 +3830,7 @@ pub fn send_managed_thing_command(req: SendManagedThingCommandRequest) -> SendMa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.SendManagedThingCommand", method: "IoTManagedIntegrations/SendManagedThingCommand", system: "aws-api", attributes: [("url.template", .Str("/managed-things-command/{ManagedThingId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagedThingId", distilled.to_value(req.managed_thing_id))], ["parameters"], [], []) }
     match move distilled.execute(op, to, call, { f => send_managed_thing_command_match(f) }, { res, mode => distilled.json_body<SendManagedThingCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3805,6 +3876,7 @@ pub fn start_account_association_refresh(req: StartAccountAssociationRefreshRequ
     target.push("/refresh")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.StartAccountAssociationRefresh", method: "IoTManagedIntegrations/StartAccountAssociationRefresh", system: "aws-api", attributes: [("url.template", .Str("/account-associations/{AccountAssociationId}/refresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountAssociationId", distilled.to_value(req.account_association_id))], [], ["OAuthAuthorizationUrl"], []) }
     match move distilled.execute(op, to, call, { f => start_account_association_refresh_match(f) }, { res, mode => distilled.json_body<StartAccountAssociationRefreshResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3868,6 +3940,7 @@ pub fn start_device_discovery(req: StartDeviceDiscoveryRequest) -> StartDeviceDi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.StartDeviceDiscovery", method: "IoTManagedIntegrations/StartDeviceDiscovery", system: "aws-api", attributes: [("url.template", .Str("/device-discoveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AuthenticationMaterial", "ConnectorDeviceIdList", "Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => start_device_discovery_match(f) }, { res, mode => distilled.json_body<StartDeviceDiscoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3914,6 +3987,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.TagResource", method: "IoTManagedIntegrations/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3952,6 +4026,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.UntagResource", method: "IoTManagedIntegrations/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4000,6 +4075,7 @@ pub fn update_account_association(req: UpdateAccountAssociationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.UpdateAccountAssociation", method: "IoTManagedIntegrations/UpdateAccountAssociation", system: "aws-api", attributes: [("url.template", .Str("/account-associations/{AccountAssociationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccountAssociationId", distilled.to_value(req.account_association_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4048,6 +4124,7 @@ pub fn update_cloud_connector(req: UpdateCloudConnectorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.UpdateCloudConnector", method: "IoTManagedIntegrations/UpdateCloudConnector", system: "aws-api", attributes: [("url.template", .Str("/cloud-connectors/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_connector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4096,6 +4173,7 @@ pub fn update_connector_destination(req: UpdateConnectorDestinationRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.UpdateConnectorDestination", method: "IoTManagedIntegrations/UpdateConnectorDestination", system: "aws-api", attributes: [("url.template", .Str("/connector-destinations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connector_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4142,6 +4220,7 @@ pub fn update_destination(req: UpdateDestinationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.UpdateDestination", method: "IoTManagedIntegrations/UpdateDestination", system: "aws-api", attributes: [("url.template", .Str("/destinations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4185,6 +4264,7 @@ pub fn update_event_log_configuration(req: UpdateEventLogConfigurationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.UpdateEventLogConfiguration", method: "IoTManagedIntegrations/UpdateEventLogConfiguration", system: "aws-api", attributes: [("url.template", .Str("/event-log-configurations/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_log_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4246,6 +4326,7 @@ pub fn update_managed_thing(req: UpdateManagedThingRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.UpdateManagedThing", method: "IoTManagedIntegrations/UpdateManagedThing", system: "aws-api", attributes: [("url.template", .Str("/managed-things/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], ["Brand", "Classification", "Model", "Owner", "SerialNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => update_managed_thing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4292,6 +4373,7 @@ pub fn update_notification_configuration(req: UpdateNotificationConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.UpdateNotificationConfiguration", method: "IoTManagedIntegrations/UpdateNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations/{EventType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EventType", distilled.to_value(req.event_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4336,6 +4418,7 @@ pub fn update_ota_task(req: UpdateOtaTaskRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTManagedIntegrations.UpdateOtaTask", method: "IoTManagedIntegrations/UpdateOtaTask", system: "aws-api", attributes: [("url.template", .Str("/ota-tasks/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ota_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

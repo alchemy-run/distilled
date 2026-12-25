@@ -30,6 +30,7 @@ pub fn attach_flexible_ip(req: AttachFlexibleIPRequest) -> AttachFlexibleIPsResp
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AttachFlexibleIP", method: "FlexibleIpV1alpha1/AttachFlexibleIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<AttachFlexibleIPsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn create_flexible_ip(req: CreateFlexibleIPRequest) -> FlexibleIP
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateFlexibleIP", method: "FlexibleIpV1alpha1/CreateFlexibleIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<FlexibleIP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn delete_flexible_ip(req: DeleteFlexibleIPRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteFlexibleIP", method: "FlexibleIpV1alpha1/DeleteFlexibleIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("fip_id", distilled.to_value(req.fip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn delete_mac_addr(req: DeleteMACAddrRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteMACAddr", method: "FlexibleIpV1alpha1/DeleteMACAddr", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("fip_id", distilled.to_value(req.fip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn detach_flexible_ip(req: DetachFlexibleIPRequest) -> DetachFlexibleIPsResp
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DetachFlexibleIP", method: "FlexibleIpV1alpha1/DetachFlexibleIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DetachFlexibleIPsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn duplicate_mac_addr(req: DuplicateMACAddrRequest) -> FlexibleIP
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DuplicateMACAddr", method: "FlexibleIpV1alpha1/DuplicateMACAddr", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("fip_id", distilled.to_value(req.fip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<FlexibleIP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -198,6 +204,7 @@ pub fn generate_mac_addr(req: GenerateMACAddrRequest) -> FlexibleIP
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GenerateMACAddr", method: "FlexibleIpV1alpha1/GenerateMACAddr", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("fip_id", distilled.to_value(req.fip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<FlexibleIP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -222,6 +229,7 @@ pub fn get_flexible_ip(req: GetFlexibleIPRequest) -> FlexibleIP
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetFlexibleIP", method: "FlexibleIpV1alpha1/GetFlexibleIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("fip_id", distilled.to_value(req.fip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<FlexibleIP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -267,6 +275,7 @@ pub fn list_flexible_i_ps(req: ListFlexibleIPsRequest) -> ListFlexibleIPsRespons
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListFlexibleIPs", method: "FlexibleIpV1alpha1/ListFlexibleIPs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("tags", distilled.told(req.tags)), ("status", distilled.told(req.status)), ("server_ids", distilled.told(req.server_ids)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListFlexibleIPsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -331,6 +340,7 @@ pub fn move_mac_addr(req: MoveMACAddrRequest) -> FlexibleIP
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.MoveMACAddr", method: "FlexibleIpV1alpha1/MoveMACAddr", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("fip_id", distilled.to_value(req.fip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<FlexibleIP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -362,6 +372,7 @@ pub fn update_flexible_ip(req: UpdateFlexibleIPRequest) -> FlexibleIP
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateFlexibleIP", method: "FlexibleIpV1alpha1/UpdateFlexibleIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("fip_id", distilled.to_value(req.fip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<FlexibleIP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

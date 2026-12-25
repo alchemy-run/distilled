@@ -24,6 +24,7 @@ pub fn get_user_home_settings(req: GetUserHomeSettingsRequest) -> PinnedSceneTab
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetUserHomeSettings", method: "UserHomeSettings/GetUserHomeSettings", system: "posthog-api", attributes: [("url.template", .Str("/api/user_home_settings/{uuid}/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_home_settings_match(f) }, { res, mode => distilled.json_body<PinnedSceneTabs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn update_user_home_settings_partial(req: UpdateUserHomeSettingsPartialReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateUserHomeSettingsPartial", method: "UserHomeSettings/UpdateUserHomeSettingsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/user_home_settings/{uuid}/")), ("posthog.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_home_settings_partial_match(f) }, { res, mode => distilled.json_body<PinnedSceneTabs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

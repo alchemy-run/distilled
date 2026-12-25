@@ -41,6 +41,7 @@ pub fn complete_table_migration(req: CompleteTableMigrationRequest) -> ()
     distilled.push_query(mut target, "tableARN", req.table_arn)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.CompleteTableMigration", method: "S3Tables/CompleteTableMigration", system: "aws-api", attributes: [("url.template", .Str("/complete-table-migration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableARN", distilled.to_value(req.table_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_table_migration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_namespace(req: CreateNamespaceRequest) -> CreateNamespaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.CreateNamespace", method: "S3Tables/CreateNamespace", system: "aws-api", attributes: [("url.template", .Str("/namespaces/{tableBucketARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_namespace_match(f) }, { res, mode => distilled.json_body<CreateNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +165,7 @@ pub fn create_table(req: CreateTableRequest) -> CreateTableResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.CreateTable", method: "S3Tables/CreateTable", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_table_match(f) }, { res, mode => distilled.json_body<CreateTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +224,7 @@ pub fn create_table_bucket(req: CreateTableBucketRequest) -> CreateTableBucketRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.CreateTableBucket", method: "S3Tables/CreateTableBucket", system: "aws-api", attributes: [("url.template", .Str("/buckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_table_bucket_match(f) }, { res, mode => distilled.json_body<CreateTableBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +271,7 @@ pub fn delete_namespace(req: DeleteNamespaceRequest) -> ()
     distilled.push_label(mut target, "namespace", req.r#namespace)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteNamespace", method: "S3Tables/DeleteNamespace", system: "aws-api", attributes: [("url.template", .Str("/namespaces/{tableBucketARN}/{namespace}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_namespace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +319,7 @@ pub fn delete_storage_lens_configuration(req: DeleteStorageLensConfigurationRequ
     distilled.push_label(mut target, "storageLensId", req.storage_lens_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteStorageLensConfiguration", method: "S3Tables/DeleteStorageLensConfiguration", system: "aws-api", attributes: [("url.template", .Str("/storagelens/{storageLensId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("storageLensId", distilled.to_value(req.storage_lens_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storage_lens_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +371,7 @@ pub fn delete_table(req: DeleteTableRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteTable", method: "S3Tables/DeleteTable", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("versionToken", distilled.told(req.version_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +416,7 @@ pub fn delete_table_bucket(req: DeleteTableBucketRequest) -> ()
     distilled.push_label(mut target, "tableBucketARN", req.table_bucket_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteTableBucket", method: "S3Tables/DeleteTableBucket", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_bucket_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +460,7 @@ pub fn delete_table_bucket_encryption(req: DeleteTableBucketEncryptionRequest) -
     target.push("/encryption")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteTableBucketEncryption", method: "S3Tables/DeleteTableBucketEncryption", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_bucket_encryption_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +504,7 @@ pub fn delete_table_bucket_metrics_configuration(req: DeleteTableBucketMetricsCo
     target.push("/metrics")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteTableBucketMetricsConfiguration", method: "S3Tables/DeleteTableBucketMetricsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_bucket_metrics_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +550,7 @@ pub fn delete_table_bucket_policy(req: DeleteTableBucketPolicyRequest) -> ()
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteTableBucketPolicy", method: "S3Tables/DeleteTableBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_bucket_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +598,7 @@ pub fn delete_table_bucket_replication(req: DeleteTableBucketReplicationRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteTableBucketReplication", method: "S3Tables/DeleteTableBucketReplication", system: "aws-api", attributes: [("url.template", .Str("/table-bucket-replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("versionToken", distilled.told(req.version_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_bucket_replication_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +649,7 @@ pub fn delete_table_policy(req: DeleteTablePolicyRequest) -> ()
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteTablePolicy", method: "S3Tables/DeleteTablePolicy", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +694,7 @@ pub fn delete_table_replication(req: DeleteTableReplicationRequest) -> ()
     distilled.push_query(mut target, "versionToken", req.version_token)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DeleteTableReplication", method: "S3Tables/DeleteTableReplication", system: "aws-api", attributes: [("url.template", .Str("/table-replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn)), ("versionToken", distilled.to_value(req.version_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_replication_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -736,6 +750,7 @@ pub fn disassociate_table_replication(req: DisassociateTableReplicationRequest) 
     distilled.push_query(mut target, "tableArn", req.table_arn)
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.DisassociateTableReplication", method: "S3Tables/DisassociateTableReplication", system: "aws-api", attributes: [("url.template", .Str("/table-replication/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_table_replication_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +804,7 @@ pub fn get_channel(req: GetChannelRequest) -> GetChannelResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetChannel", method: "S3Tables/GetChannel", system: "aws-api", attributes: [("url.template", .Str("/tables/channel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn)), ("channelId", distilled.told(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_channel_match(f) }, { res, mode => distilled.json_body<GetChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -835,6 +851,7 @@ pub fn get_namespace(req: GetNamespaceRequest) -> GetNamespaceResponse
     distilled.push_label(mut target, "namespace", req.r#namespace)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetNamespace", method: "S3Tables/GetNamespace", system: "aws-api", attributes: [("url.template", .Str("/namespaces/{tableBucketARN}/{namespace}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_namespace_match(f) }, { res, mode => distilled.json_body<GetNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +904,7 @@ pub fn get_storage_lens_configuration(req: GetStorageLensConfigurationRequest) -
     distilled.push_label(mut target, "storageLensId", req.storage_lens_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetStorageLensConfiguration", method: "S3Tables/GetStorageLensConfiguration", system: "aws-api", attributes: [("url.template", .Str("/storagelens/{storageLensId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("storageLensId", distilled.to_value(req.storage_lens_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_lens_configuration_match(f) }, { res, mode => distilled.json_body<GetStorageLensConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +960,7 @@ pub fn get_table(req: GetTableRequest) -> GetTableResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTable", method: "S3Tables/GetTable", system: "aws-api", attributes: [("url.template", .Str("/get-table"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.told(req.table_bucket_arn)), ("namespace", distilled.told(req.r#namespace)), ("name", distilled.told(req.name)), ("tableArn", distilled.told(req.table_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_match(f) }, { res, mode => distilled.json_body<GetTableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1006,7 @@ pub fn get_table_bucket(req: GetTableBucketRequest) -> GetTableBucketResponse
     distilled.push_label(mut target, "tableBucketARN", req.table_bucket_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableBucket", method: "S3Tables/GetTableBucket", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_bucket_match(f) }, { res, mode => distilled.json_body<GetTableBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1049,7 @@ pub fn get_table_bucket_encryption(req: GetTableBucketEncryptionRequest) -> GetT
     target.push("/encryption")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableBucketEncryption", method: "S3Tables/GetTableBucketEncryption", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_bucket_encryption_match(f) }, { res, mode => distilled.json_body<GetTableBucketEncryptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1095,7 @@ pub fn get_table_bucket_logging(req: GetTableBucketLoggingRequest) -> GetTableBu
     target.push("/logging")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableBucketLogging", method: "S3Tables/GetTableBucketLogging", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/logging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_bucket_logging_match(f) }, { res, mode => distilled.json_body<GetTableBucketLoggingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1143,7 @@ pub fn get_table_bucket_maintenance_configuration(req: GetTableBucketMaintenance
     target.push("/maintenance")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableBucketMaintenanceConfiguration", method: "S3Tables/GetTableBucketMaintenanceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/maintenance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_bucket_maintenance_configuration_match(f) }, { res, mode => distilled.json_body<GetTableBucketMaintenanceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1164,6 +1187,7 @@ pub fn get_table_bucket_metrics_configuration(req: GetTableBucketMetricsConfigur
     target.push("/metrics")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableBucketMetricsConfiguration", method: "S3Tables/GetTableBucketMetricsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_bucket_metrics_configuration_match(f) }, { res, mode => distilled.json_body<GetTableBucketMetricsConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1233,7 @@ pub fn get_table_bucket_policy(req: GetTableBucketPolicyRequest) -> GetTableBuck
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableBucketPolicy", method: "S3Tables/GetTableBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_bucket_policy_match(f) }, { res, mode => distilled.json_body<GetTableBucketPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1253,6 +1278,7 @@ pub fn get_table_bucket_replication(req: GetTableBucketReplicationRequest) -> Ge
     distilled.push_query(mut target, "tableBucketARN", req.table_bucket_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableBucketReplication", method: "S3Tables/GetTableBucketReplication", system: "aws-api", attributes: [("url.template", .Str("/table-bucket-replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_bucket_replication_match(f) }, { res, mode => distilled.json_body<GetTableBucketReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1323,7 @@ pub fn get_table_bucket_storage_class(req: GetTableBucketStorageClassRequest) ->
     target.push("/storage-class")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableBucketStorageClass", method: "S3Tables/GetTableBucketStorageClass", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/storage-class"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_bucket_storage_class_match(f) }, { res, mode => distilled.json_body<GetTableBucketStorageClassResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1342,6 +1369,7 @@ pub fn get_table_encryption(req: GetTableEncryptionRequest) -> GetTableEncryptio
     target.push("/encryption")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableEncryption", method: "S3Tables/GetTableEncryption", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_encryption_match(f) }, { res, mode => distilled.json_body<GetTableEncryptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1393,6 +1421,7 @@ pub fn get_table_maintenance_configuration(req: GetTableMaintenanceConfiguration
     target.push("/maintenance")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableMaintenanceConfiguration", method: "S3Tables/GetTableMaintenanceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/maintenance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_maintenance_configuration_match(f) }, { res, mode => distilled.json_body<GetTableMaintenanceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1472,7 @@ pub fn get_table_maintenance_job_status(req: GetTableMaintenanceJobStatusRequest
     target.push("/maintenance-job-status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableMaintenanceJobStatus", method: "S3Tables/GetTableMaintenanceJobStatus", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/maintenance-job-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_maintenance_job_status_match(f) }, { res, mode => distilled.json_body<GetTableMaintenanceJobStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1490,6 +1520,7 @@ pub fn get_table_metadata_location(req: GetTableMetadataLocationRequest) -> GetT
     target.push("/metadata-location")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableMetadataLocation", method: "S3Tables/GetTableMetadataLocation", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/metadata-location"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_metadata_location_match(f) }, { res, mode => distilled.json_body<GetTableMetadataLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1538,6 +1569,7 @@ pub fn get_table_migration(req: GetTableMigrationRequest) -> GetTableMigrationRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableMigration", method: "S3Tables/GetTableMigration", system: "aws-api", attributes: [("url.template", .Str("/get-table-migration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("migrationId", distilled.told(req.migration_id)), ("tableARN", distilled.told(req.table_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_migration_match(f) }, { res, mode => distilled.json_body<GetTableMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1587,6 +1619,7 @@ pub fn get_table_policy(req: GetTablePolicyRequest) -> GetTablePolicyResponse
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTablePolicy", method: "S3Tables/GetTablePolicy", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_policy_match(f) }, { res, mode => distilled.json_body<GetTablePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1632,6 +1665,7 @@ pub fn get_table_record_expiration_configuration(req: GetTableRecordExpirationCo
     distilled.push_query(mut target, "tableArn", req.table_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableRecordExpirationConfiguration", method: "S3Tables/GetTableRecordExpirationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/table-record-expiration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_record_expiration_configuration_match(f) }, { res, mode => distilled.json_body<GetTableRecordExpirationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1676,6 +1710,7 @@ pub fn get_table_record_expiration_job_status(req: GetTableRecordExpirationJobSt
     distilled.push_query(mut target, "tableArn", req.table_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableRecordExpirationJobStatus", method: "S3Tables/GetTableRecordExpirationJobStatus", system: "aws-api", attributes: [("url.template", .Str("/table-record-expiration-job-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_record_expiration_job_status_match(f) }, { res, mode => distilled.json_body<GetTableRecordExpirationJobStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1718,6 +1753,7 @@ pub fn get_table_replication(req: GetTableReplicationRequest) -> GetTableReplica
     distilled.push_query(mut target, "tableArn", req.table_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableReplication", method: "S3Tables/GetTableReplication", system: "aws-api", attributes: [("url.template", .Str("/table-replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_replication_match(f) }, { res, mode => distilled.json_body<GetTableReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1762,6 +1798,7 @@ pub fn get_table_replication_status(req: GetTableReplicationStatusRequest) -> Ge
     distilled.push_query(mut target, "tableArn", req.table_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableReplicationStatus", method: "S3Tables/GetTableReplicationStatus", system: "aws-api", attributes: [("url.template", .Str("/replication-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_replication_status_match(f) }, { res, mode => distilled.json_body<GetTableReplicationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1808,6 +1845,7 @@ pub fn get_table_storage_class(req: GetTableStorageClassRequest) -> GetTableStor
     target.push("/storage-class")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.GetTableStorageClass", method: "S3Tables/GetTableStorageClass", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/storage-class"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_storage_class_match(f) }, { res, mode => distilled.json_body<GetTableStorageClassResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1861,6 +1899,7 @@ pub fn list_namespaces(req: ListNamespacesRequest) -> ListNamespacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.ListNamespaces", method: "S3Tables/ListNamespaces", system: "aws-api", attributes: [("url.template", .Str("/namespaces/{tableBucketARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("prefix", distilled.told(req.prefix)), ("continuationToken", distilled.told(req.continuation_token)), ("maxNamespaces", distilled.told(req.max_namespaces))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_namespaces_match(f) }, { res, mode => distilled.json_body<ListNamespacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1947,6 +1986,7 @@ pub fn list_storage_lens_configurations(req: ListStorageLensConfigurationsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.ListStorageLensConfigurations", method: "S3Tables/ListStorageLensConfigurations", system: "aws-api", attributes: [("url.template", .Str("/storagelens"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_storage_lens_configurations_match(f) }, { res, mode => distilled.json_body<ListStorageLensConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2036,6 +2076,7 @@ pub fn list_table_buckets(req: ListTableBucketsRequest) -> ListTableBucketsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.ListTableBuckets", method: "S3Tables/ListTableBuckets", system: "aws-api", attributes: [("url.template", .Str("/buckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("prefix", distilled.told(req.prefix)), ("continuationToken", distilled.told(req.continuation_token)), ("maxBuckets", distilled.told(req.max_buckets)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_table_buckets_match(f) }, { res, mode => distilled.json_body<ListTableBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2142,6 +2183,7 @@ pub fn list_table_migrations(req: ListTableMigrationsRequest) -> ListTableMigrat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.ListTableMigrations", method: "S3Tables/ListTableMigrations", system: "aws-api", attributes: [("url.template", .Str("/list-table-migrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.told(req.table_bucket_arn)), ("namespace", distilled.told(req.r#namespace)), ("name", distilled.told(req.name)), ("tableARN", distilled.told(req.table_arn)), ("state", distilled.told(req.state)), ("hasValidPlan", distilled.told(req.has_valid_plan)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_table_migrations_match(f) }, { res, mode => distilled.json_body<ListTableMigrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2232,6 +2274,7 @@ pub fn list_tables(req: ListTablesRequest) -> ListTablesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.ListTables", method: "S3Tables/ListTables", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.told(req.r#namespace)), ("prefix", distilled.told(req.prefix)), ("continuationToken", distilled.told(req.continuation_token)), ("maxTables", distilled.told(req.max_tables))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tables_match(f) }, { res, mode => distilled.json_body<ListTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2312,6 +2355,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.ListTagsForResource", method: "S3Tables/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tag/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2386,6 +2430,7 @@ pub fn put_rows(req: PutRowsRequest) -> PutRowsResponse
     distilled.push_checksum(mut headers, content, true)
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutRows", method: "S3Tables/PutRows", system: "aws-api", attributes: [("url.template", .Str("/tables/rows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn)), ("channelId", distilled.told(req.channel_id)), ("x-amz-payload-format", distilled.to_value(req.payload_format)), ("x-amz-sdk-checksum-algorithm", distilled.told(req.checksum_algorithm))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_rows_match(f) }, { res, mode => distilled.json_body<PutRowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2460,6 +2505,7 @@ pub fn put_storage_lens_configuration(req: PutStorageLensConfigurationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutStorageLensConfiguration", method: "S3Tables/PutStorageLensConfiguration", system: "aws-api", attributes: [("url.template", .Str("/storagelens/{storageLensId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("storageLensId", distilled.to_value(req.storage_lens_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_storage_lens_configuration_match(f) }, { res, mode => distilled.json_body<PutStorageLensConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2513,6 +2559,7 @@ pub fn put_table_bucket_encryption(req: PutTableBucketEncryptionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableBucketEncryption", method: "S3Tables/PutTableBucketEncryption", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_bucket_encryption_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2567,6 +2614,7 @@ pub fn put_table_bucket_logging(req: PutTableBucketLoggingRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableBucketLogging", method: "S3Tables/PutTableBucketLogging", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/logging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_bucket_logging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2621,6 +2669,7 @@ pub fn put_table_bucket_maintenance_configuration(req: PutTableBucketMaintenance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableBucketMaintenanceConfiguration", method: "S3Tables/PutTableBucketMaintenanceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/maintenance/{type}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_bucket_maintenance_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2664,6 +2713,7 @@ pub fn put_table_bucket_metrics_configuration(req: PutTableBucketMetricsConfigur
     target.push("/metrics")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableBucketMetricsConfiguration", method: "S3Tables/PutTableBucketMetricsConfiguration", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_bucket_metrics_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2716,6 +2766,7 @@ pub fn put_table_bucket_policy(req: PutTableBucketPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableBucketPolicy", method: "S3Tables/PutTableBucketPolicy", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_bucket_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2780,6 +2831,7 @@ pub fn put_table_bucket_replication(req: PutTableBucketReplicationRequest) -> Pu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableBucketReplication", method: "S3Tables/PutTableBucketReplication", system: "aws-api", attributes: [("url.template", .Str("/table-bucket-replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("versionToken", distilled.told(req.version_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_bucket_replication_match(f) }, { res, mode => distilled.json_body<PutTableBucketReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2832,6 +2884,7 @@ pub fn put_table_bucket_storage_class(req: PutTableBucketStorageClassRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableBucketStorageClass", method: "S3Tables/PutTableBucketStorageClass", system: "aws-api", attributes: [("url.template", .Str("/buckets/{tableBucketARN}/storage-class"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_bucket_storage_class_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2890,6 +2943,7 @@ pub fn put_table_maintenance_configuration(req: PutTableMaintenanceConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableMaintenanceConfiguration", method: "S3Tables/PutTableMaintenanceConfiguration", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/maintenance/{type}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_maintenance_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2946,6 +3000,7 @@ pub fn put_table_policy(req: PutTablePolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTablePolicy", method: "S3Tables/PutTablePolicy", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2997,6 +3052,7 @@ pub fn put_table_record_expiration_configuration(req: PutTableRecordExpirationCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableRecordExpirationConfiguration", method: "S3Tables/PutTableRecordExpirationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/table-record-expiration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_record_expiration_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3059,6 +3115,7 @@ pub fn put_table_replication(req: PutTableReplicationRequest) -> PutTableReplica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.PutTableReplication", method: "S3Tables/PutTableReplication", system: "aws-api", attributes: [("url.template", .Str("/table-replication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableArn", distilled.to_value(req.table_arn)), ("versionToken", distilled.told(req.version_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_table_replication_match(f) }, { res, mode => distilled.json_body<PutTableReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3117,6 +3174,7 @@ pub fn rename_table(req: RenameTableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.RenameTable", method: "S3Tables/RenameTable", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/rename"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3194,6 +3252,7 @@ pub fn start_table_migration(req: StartTableMigrationRequest) -> StartTableMigra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.StartTableMigration", method: "S3Tables/StartTableMigration", system: "aws-api", attributes: [("url.template", .Str("/start-table-migration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_table_migration_match(f) }, { res, mode => distilled.json_body<StartTableMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3259,6 +3318,7 @@ pub fn sync_table_migration(req: SyncTableMigrationRequest) -> SyncTableMigratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.SyncTableMigration", method: "S3Tables/SyncTableMigration", system: "aws-api", attributes: [("url.template", .Str("/sync-table-migration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => sync_table_migration_match(f) }, { res, mode => distilled.json_body<SyncTableMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3313,6 +3373,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.TagResource", method: "S3Tables/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tag/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3359,6 +3420,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.UntagResource", method: "S3Tables/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tag/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3416,6 +3478,7 @@ pub fn update_table_metadata_location(req: UpdateTableMetadataLocationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.UpdateTableMetadataLocation", method: "S3Tables/UpdateTableMetadataLocation", system: "aws-api", attributes: [("url.template", .Str("/tables/{tableBucketARN}/{namespace}/{name}/metadata-location"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableBucketARN", distilled.to_value(req.table_bucket_arn)), ("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_table_metadata_location_match(f) }, { res, mode => distilled.json_body<UpdateTableMetadataLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3483,6 +3546,7 @@ pub fn update_table_migration(req: UpdateTableMigrationRequest) -> UpdateTableMi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "S3Tables.UpdateTableMigration", method: "S3Tables/UpdateTableMigration", system: "aws-api", attributes: [("url.template", .Str("/update-table-migration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tableARN", distilled.told(req.table_arn)), ("migrationId", distilled.told(req.migration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_table_migration_match(f) }, { res, mode => distilled.json_body<UpdateTableMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

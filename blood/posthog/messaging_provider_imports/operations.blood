@@ -36,6 +36,7 @@ pub fn create_messaging_provider_import(req: CreateMessagingProviderImportReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingProviderImport", method: "MessagingProviderImports/CreateMessagingProviderImport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_provider_imports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_messaging_provider_import_match(f) }, { res, mode => distilled.json_body<ProviderImportRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn create_messaging_provider_imports_domain_setup_check(req: CreateMessaging
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateMessagingProviderImportsDomainSetupCheck", method: "MessagingProviderImports/CreateMessagingProviderImportsDomainSetupCheck", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_provider_imports/domain_setup_check/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_messaging_provider_imports_domain_setup_check_match(f) }, { res, mode => distilled.json_body<DomainSetupCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn get_messaging_provider_import(req: GetMessagingProviderImportRequest) -> 
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetMessagingProviderImport", method: "MessagingProviderImports/GetMessagingProviderImport", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_provider_imports/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ProviderImportRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -115,6 +118,7 @@ pub fn list_messaging_provider_imports(req: ListMessagingProviderImportsRequest)
     target.push("/messaging_provider_imports/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMessagingProviderImports", method: "MessagingProviderImports/ListMessagingProviderImports", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_provider_imports/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ProviderImportRun>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -134,6 +138,7 @@ pub fn list_messaging_provider_imports_providers(req: ListMessagingProviderImpor
     target.push("/messaging_provider_imports/providers/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListMessagingProviderImportsProviders", method: "MessagingProviderImports/ListMessagingProviderImportsProviders", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/messaging_provider_imports/providers/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ImportProviderOption>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

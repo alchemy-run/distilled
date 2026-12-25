@@ -36,6 +36,7 @@ pub fn claim_domain_ownership(req: ClaimDomainOwnershipRequest) -> ClaimDomainOw
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.ClaimDomainOwnership", method: "Domains/ClaimDomainOwnership", system: "vercel-api", attributes: [("url.template", .Str("/v9/domains/{domain}/claim")), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => claim_domain_ownership_match(f) }, { res, mode => distilled.json_body<ClaimDomainOwnershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn create_or_transfer_domain(req: CreateOrTransferDomainRequest) -> CreateOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateOrTransferDomain", method: "Domains/CreateOrTransferDomain", system: "vercel-api", attributes: [("url.template", .Str("/v7/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_or_transfer_domain_match(f) }, { res, mode => distilled.json_body<CreateOrTransferDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteDomain", method: "Domains/DeleteDomain", system: "vercel-api", attributes: [("url.template", .Str("/v6/domains/{domain}")), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDomain", method: "Domains/GetDomain", system: "vercel-api", attributes: [("url.template", .Str("/v5/domains/{domain}")), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn get_domain_config(req: GetDomainConfigRequest) -> GetDomainConfigResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDomainConfig", method: "Domains/GetDomainConfig", system: "vercel-api", attributes: [("url.template", .Str("/v6/domains/{domain}/config")), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("projectIdOrName", distilled.told(req.project_id_or_name)), ("strict", distilled.told(req.strict)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_config_match(f) }, { res, mode => distilled.json_body<GetDomainConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +243,7 @@ pub fn get_domain_project_domains(req: GetDomainProjectDomainsRequest) -> GetDom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDomainProjectDomains", method: "Domains/GetDomainProjectDomains", system: "vercel-api", attributes: [("url.template", .Str("/v1/domains/{domain}/project-domains")), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_project_domains_match(f) }, { res, mode => distilled.json_body<GetDomainProjectDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +286,7 @@ pub fn get_domains(req: GetDomainsRequest) -> GetDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDomains", method: "Domains/GetDomains", system: "vercel-api", attributes: [("url.template", .Str("/v5/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domains_match(f) }, { res, mode => distilled.json_body<GetDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +325,7 @@ pub fn get_domain_verification_record(req: GetDomainVerificationRecordRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetDomainVerificationRecord", method: "Domains/GetDomainVerificationRecord", system: "vercel-api", attributes: [("url.template", .Str("/v9/domains/{domain}/verification")), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_verification_record_match(f) }, { res, mode => distilled.json_body<GetDomainVerificationRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +368,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponseBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateDomain", method: "Domains/UpdateDomain", system: "vercel-api", attributes: [("url.template", .Str("/v3/domains/{domain}")), ("vercel.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => update_domain_match(f) }, { res, mode => distilled.json_body<UpdateDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -32,6 +32,7 @@ pub fn bulk_delete_secrets(req: BulkDeleteSecretsRequest) -> Option<std.json.Val
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteSecrets", method: "SecretsStore/BulkDeleteSecrets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores/{store_id}/secrets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("store_id", distilled.to_value(req.store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_delete_secrets_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn create_secret(req: CreateSecretRequest) -> Option<Vec<SecretObject>>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSecret", method: "SecretsStore/CreateSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores/{store_id}/secrets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("store_id", distilled.to_value(req.store_id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_secret_match(f) }, { res, mode => distilled.json_body<Option<Vec<SecretObject>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn create_store(req: CreateStoreRequest) -> CreateStoreResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateStore", method: "SecretsStore/CreateStore", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_store_match(f) }, { res, mode => distilled.json_body<CreateStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +136,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "secret_id", req.secret_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSecret", method: "SecretsStore/DeleteSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.store_id", .Str(req.store_id.clone())), ("cloudflare.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("store_id", distilled.to_value(req.store_id)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_secret_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +173,7 @@ pub fn delete_store(req: DeleteStoreRequest) -> Option<std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteStore", method: "SecretsStore/DeleteStore", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores/{store_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("store_id", distilled.to_value(req.store_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_store_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +218,7 @@ pub fn duplicate_secret(req: DuplicateSecretRequest) -> DuplicateSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DuplicateSecret", method: "SecretsStore/DuplicateSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}/duplicate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.store_id", .Str(req.store_id.clone())), ("cloudflare.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("store_id", distilled.to_value(req.store_id)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_secret_match(f) }, { res, mode => distilled.json_body<DuplicateSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +263,7 @@ pub fn edit_secret(req: EditSecretRequest) -> EditSecretResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSecret", method: "SecretsStore/EditSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.store_id", .Str(req.store_id.clone())), ("cloudflare.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("store_id", distilled.to_value(req.store_id)), ("secret_id", distilled.to_value(req.secret_id))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => edit_secret_match(f) }, { res, mode => distilled.json_body<EditSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +291,7 @@ pub fn get_quota(req: GetQuotaRequest) -> GetQuotaResponse
     target.push("/secrets_store/quota")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetQuota", method: "SecretsStore/GetQuota", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/quota")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_quota_match(f) }, { res, mode => distilled.json_body<GetQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +322,7 @@ pub fn get_secret(req: GetSecretRequest) -> GetSecretResponse
     distilled.push_label(mut target, "secret_id", req.secret_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSecret", method: "SecretsStore/GetSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores/{store_id}/secrets/{secret_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.store_id", .Str(req.store_id.clone())), ("cloudflare.secret_id", .Str(req.secret_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("store_id", distilled.to_value(req.store_id)), ("secret_id", distilled.to_value(req.secret_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_secret_match(f) }, { res, mode => distilled.json_body<GetSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +346,7 @@ pub fn get_store(req: GetStoreRequest) -> GetStoreResponse
     distilled.push_label(mut target, "store_id", req.store_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetStore", method: "SecretsStore/GetStore", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores/{store_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("store_id", distilled.to_value(req.store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -385,6 +395,7 @@ priv fn list_secrets_linked(req: ListSecretsRequest) -> (Option<Vec<SecretObject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSecrets", method: "SecretsStore/ListSecrets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores/{store_id}/secrets")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.store_id", .Str(req.store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("store_id", distilled.to_value(req.store_id)), ("direction", distilled.told(req.direction)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("search", distilled.told(req.search)), ("order", distilled.told(req.order)), ("scopes", distilled.told(req.scopes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_secrets_match(f) }, { res, mode => list_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +481,7 @@ priv fn list_stores_linked(req: ListStoresRequest) -> (Option<Vec<StoreObject>>,
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListStores", method: "SecretsStore/ListStores", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/secrets_store/stores")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("direction", distilled.told(req.direction)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stores_match(f) }, { res, mode => list_stores_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

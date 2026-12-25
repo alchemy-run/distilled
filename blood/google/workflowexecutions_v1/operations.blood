@@ -33,6 +33,7 @@ pub fn cancel_projects_locations_workflows_executions(req: CancelProjectsLocatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workflowexecutions.CancelProjectsLocationsWorkflowsExecutions", method: "workflowexecutions/CancelProjectsLocationsWorkflowsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_workflows_executions_match(f) }, { res, mode => distilled.json_body<Execution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn create_projects_locations_workflows_executions(req: CreateProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workflowexecutions.CreateProjectsLocationsWorkflowsExecutions", method: "workflowexecutions/CreateProjectsLocationsWorkflowsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+parent}/executions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_workflows_executions_match(f) }, { res, mode => distilled.json_body<Execution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn delete_execution_history_projects_locations_workflows_executions(req: Del
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workflowexecutions.DeleteExecutionHistoryProjectsLocationsWorkflowsExecutions", method: "workflowexecutions/DeleteExecutionHistoryProjectsLocationsWorkflowsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+name}:deleteExecutionHistory")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_execution_history_projects_locations_workflows_executions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn export_data_projects_locations_workflows_executions(req: ExportDataProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workflowexecutions.ExportDataProjectsLocationsWorkflowsExecutions", method: "workflowexecutions/ExportDataProjectsLocationsWorkflowsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+name}:exportData")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_data_projects_locations_workflows_executions_match(f) }, { res, mode => distilled.json_body<ExportDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +193,7 @@ pub fn get_projects_locations_workflows_executions(req: GetProjectsLocationsWork
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workflowexecutions.GetProjectsLocationsWorkflowsExecutions", method: "workflowexecutions/GetProjectsLocationsWorkflowsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_workflows_executions_match(f) }, { res, mode => distilled.json_body<Execution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +225,7 @@ pub fn get_projects_locations_workflows_executions_step_entries(req: GetProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workflowexecutions.GetProjectsLocationsWorkflowsExecutionsStepEntries", method: "workflowexecutions/GetProjectsLocationsWorkflowsExecutionsStepEntries", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_workflows_executions_step_entries_match(f) }, { res, mode => distilled.json_body<StepEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +272,7 @@ pub fn list_projects_locations_workflows_executions(req: ListProjectsLocationsWo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workflowexecutions.ListProjectsLocationsWorkflowsExecutions", method: "workflowexecutions/ListProjectsLocationsWorkflowsExecutions", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+parent}/executions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_workflows_executions_match(f) }, { res, mode => distilled.json_body<ListExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +325,7 @@ pub fn list_projects_locations_workflows_executions_callbacks(req: ListProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workflowexecutions.ListProjectsLocationsWorkflowsExecutionsCallbacks", method: "workflowexecutions/ListProjectsLocationsWorkflowsExecutionsCallbacks", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+parent}/callbacks")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_workflows_executions_callbacks_match(f) }, { res, mode => distilled.json_body<ListCallbacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +390,7 @@ pub fn list_projects_locations_workflows_executions_step_entries(req: ListProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Workflowexecutions.ListProjectsLocationsWorkflowsExecutionsStepEntries", method: "workflowexecutions/ListProjectsLocationsWorkflowsExecutionsStepEntries", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+parent}/stepEntries")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("view", distilled.told(req.r#view)), ("skip", distilled.told(req.skip)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_workflows_executions_step_entries_match(f) }, { res, mode => distilled.json_body<ListStepEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +448,7 @@ pub fn trigger_pubsub_execution_projects_locations_workflows(req: TriggerPubsubE
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Workflowexecutions.TriggerPubsubExecutionProjectsLocationsWorkflows", method: "workflowexecutions/TriggerPubsubExecutionProjectsLocationsWorkflows", system: "gcp-api", attributes: [("gcp.client.service", .Str("workflowexecutions")), ("url.template", .Str("v1/{+workflow}:triggerPubsubExecution")), ("gcp.workflow", .Str(req.workflow.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("workflow", distilled.to_value(req.workflow))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_pubsub_execution_projects_locations_workflows_match(f) }, { res, mode => distilled.json_body<Execution>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -48,6 +48,7 @@ pub fn associate_email_identity_certificate(req: AssociateEmailIdentityCertifica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.AssociateEmailIdentityCertificate", method: "SESv2/AssociateEmailIdentityCertificate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identity/certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_email_identity_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn batch_get_metric_data(req: BatchGetMetricDataRequest) -> BatchGetMetricDa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.BatchGetMetricData", method: "SESv2/BatchGetMetricData", system: "aws-api", attributes: [("url.template", .Str("/v2/email/metrics/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_metric_data_match(f) }, { res, mode => distilled.json_body<BatchGetMetricDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn cancel_export_job(req: CancelExportJobRequest) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CancelExportJob", method: "SESv2/CancelExportJob", system: "aws-api", attributes: [("url.template", .Str("/v2/email/export-jobs/{JobId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_export_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +177,7 @@ pub fn create_configuration_set(req: CreateConfigurationSetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateConfigurationSet", method: "SESv2/CreateConfigurationSet", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +225,7 @@ pub fn create_configuration_set_event_destination(req: CreateConfigurationSetEve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateConfigurationSetEventDestination", method: "SESv2/CreateConfigurationSetEventDestination", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_set_event_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn create_contact(req: CreateContactRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateContact", method: "SESv2/CreateContact", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists/{ContactListName}/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContactListName", distilled.to_value(req.contact_list_name))], ["AttributesData"], [], []) }
     match move distilled.execute(op, to, call, { f => create_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +312,7 @@ pub fn create_contact_list(req: CreateContactListRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateContactList", method: "SESv2/CreateContactList", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_contact_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +361,7 @@ pub fn create_custom_verification_email_template(req: CreateCustomVerificationEm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateCustomVerificationEmailTemplate", method: "SESv2/CreateCustomVerificationEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/custom-verification-email-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_verification_email_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +406,7 @@ pub fn create_dedicated_ip_pool(req: CreateDedicatedIpPoolRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateDedicatedIpPool", method: "SESv2/CreateDedicatedIpPool", system: "aws-api", attributes: [("url.template", .Str("/v2/email/dedicated-ip-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dedicated_ip_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +460,7 @@ pub fn create_deliverability_test_report(req: CreateDeliverabilityTestReportRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateDeliverabilityTestReport", method: "SESv2/CreateDeliverabilityTestReport", system: "aws-api", attributes: [("url.template", .Str("/v2/email/deliverability-dashboard/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deliverability_test_report_match(f) }, { res, mode => distilled.json_body<CreateDeliverabilityTestReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +536,7 @@ pub fn create_dns_setup_url(req: CreateDnsSetupUrlRequest) -> CreateDnsSetupUrlR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateDnsSetupUrl", method: "SESv2/CreateDnsSetupUrl", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/dns-setup-url"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], ["SetupUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_dns_setup_url_match(f) }, { res, mode => distilled.json_body<CreateDnsSetupUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +602,7 @@ pub fn create_email_identity(req: CreateEmailIdentityRequest) -> CreateEmailIden
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateEmailIdentity", method: "SESv2/CreateEmailIdentity", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["DomainSigningPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_email_identity_match(f) }, { res, mode => distilled.json_body<CreateEmailIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +652,7 @@ pub fn create_email_identity_policy(req: CreateEmailIdentityPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateEmailIdentityPolicy", method: "SESv2/CreateEmailIdentityPolicy", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/policies/{PolicyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity)), ("PolicyName", distilled.to_value(req.policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_email_identity_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +695,7 @@ pub fn create_email_template(req: CreateEmailTemplateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateEmailTemplate", method: "SESv2/CreateEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_email_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -727,6 +741,7 @@ pub fn create_export_job(req: CreateExportJobRequest) -> CreateExportJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateExportJob", method: "SESv2/CreateExportJob", system: "aws-api", attributes: [("url.template", .Str("/v2/email/export-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Destination", "FromEmailAddress", "Subject"], [], []) }
     match move distilled.execute(op, to, call, { f => create_export_job_match(f) }, { res, mode => distilled.json_body<CreateExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +778,7 @@ pub fn create_import_job(req: CreateImportJobRequest) -> CreateImportJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateImportJob", method: "SESv2/CreateImportJob", system: "aws-api", attributes: [("url.template", .Str("/v2/email/import-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_import_job_match(f) }, { res, mode => distilled.json_body<CreateImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +820,7 @@ pub fn create_multi_region_endpoint(req: CreateMultiRegionEndpointRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateMultiRegionEndpoint", method: "SESv2/CreateMultiRegionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v2/email/multi-region-endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_multi_region_endpoint_match(f) }, { res, mode => distilled.json_body<CreateMultiRegionEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +866,7 @@ pub fn create_tenant(req: CreateTenantRequest) -> CreateTenantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateTenant", method: "SESv2/CreateTenant", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tenants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tenant_match(f) }, { res, mode => distilled.json_body<CreateTenantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -891,6 +909,7 @@ pub fn create_tenant_resource_association(req: CreateTenantResourceAssociationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.CreateTenantResourceAssociation", method: "SESv2/CreateTenantResourceAssociation", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tenants/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tenant_resource_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +948,7 @@ pub fn delete_configuration_set(req: DeleteConfigurationSetRequest) -> ()
     distilled.push_label(mut target, "ConfigurationSetName", req.configuration_set_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteConfigurationSet", method: "SESv2/DeleteConfigurationSet", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +986,7 @@ pub fn delete_configuration_set_event_destination(req: DeleteConfigurationSetEve
     distilled.push_label(mut target, "EventDestinationName", req.event_destination_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteConfigurationSetEventDestination", method: "SESv2/DeleteConfigurationSetEventDestination", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name)), ("EventDestinationName", distilled.to_value(req.event_destination_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_set_event_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1020,7 @@ pub fn delete_contact(req: DeleteContactRequest) -> ()
     distilled.push_label(mut target, "EmailAddress", req.email_address)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteContact", method: "SESv2/DeleteContact", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContactListName", distilled.to_value(req.contact_list_name)), ("EmailAddress", distilled.to_value(req.email_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1055,7 @@ pub fn delete_contact_list(req: DeleteContactListRequest) -> ()
     distilled.push_label(mut target, "ContactListName", req.contact_list_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteContactList", method: "SESv2/DeleteContactList", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists/{ContactListName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContactListName", distilled.to_value(req.contact_list_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_contact_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1069,6 +1092,7 @@ pub fn delete_custom_verification_email_template(req: DeleteCustomVerificationEm
     distilled.push_label(mut target, "TemplateName", req.template_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteCustomVerificationEmailTemplate", method: "SESv2/DeleteCustomVerificationEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/custom-verification-email-templates/{TemplateName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_verification_email_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1102,6 +1126,7 @@ pub fn delete_dedicated_ip_pool(req: DeleteDedicatedIpPoolRequest) -> ()
     distilled.push_label(mut target, "PoolName", req.pool_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteDedicatedIpPool", method: "SESv2/DeleteDedicatedIpPool", system: "aws-api", attributes: [("url.template", .Str("/v2/email/dedicated-ip-pools/{PoolName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PoolName", distilled.to_value(req.pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dedicated_ip_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1136,6 +1161,7 @@ pub fn delete_email_identity(req: DeleteEmailIdentityRequest) -> ()
     distilled.push_label(mut target, "EmailIdentity", req.email_identity)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteEmailIdentity", method: "SESv2/DeleteEmailIdentity", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_email_identity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1177,6 +1203,7 @@ pub fn delete_email_identity_policy(req: DeleteEmailIdentityPolicyRequest) -> ()
     distilled.push_label(mut target, "PolicyName", req.policy_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteEmailIdentityPolicy", method: "SESv2/DeleteEmailIdentityPolicy", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/policies/{PolicyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity)), ("PolicyName", distilled.to_value(req.policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_email_identity_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1236,7 @@ pub fn delete_email_template(req: DeleteEmailTemplateRequest) -> ()
     distilled.push_label(mut target, "TemplateName", req.template_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteEmailTemplate", method: "SESv2/DeleteEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/templates/{TemplateName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_email_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1272,7 @@ pub fn delete_multi_region_endpoint(req: DeleteMultiRegionEndpointRequest) -> De
     distilled.push_label(mut target, "EndpointName", req.endpoint_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteMultiRegionEndpoint", method: "SESv2/DeleteMultiRegionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v2/email/multi-region-endpoints/{EndpointName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EndpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_multi_region_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteMultiRegionEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1311,7 @@ pub fn delete_suppressed_destination(req: DeleteSuppressedDestinationRequest) ->
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteSuppressedDestination", method: "SESv2/DeleteSuppressedDestination", system: "aws-api", attributes: [("url.template", .Str("/v2/email/suppression/addresses/{EmailAddress}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailAddress", distilled.to_value(req.email_address)), ("TenantName", distilled.told(req.tenant_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_suppressed_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1349,7 @@ pub fn delete_tenant(req: DeleteTenantRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteTenant", method: "SESv2/DeleteTenant", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tenants/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tenant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1359,6 +1390,7 @@ pub fn delete_tenant_resource_association(req: DeleteTenantResourceAssociationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DeleteTenantResourceAssociation", method: "SESv2/DeleteTenantResourceAssociation", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tenants/resources/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tenant_resource_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1402,6 +1434,7 @@ pub fn disassociate_email_identity_certificate(req: DisassociateEmailIdentityCer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.DisassociateEmailIdentityCertificate", method: "SESv2/DisassociateEmailIdentityCertificate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identity/certificates/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_email_identity_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1431,6 +1464,7 @@ pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     let target: str = "/v2/email/account"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetAccount", method: "SESv2/GetAccount", system: "aws-api", attributes: [("url.template", .Str("/v2/email/account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AdditionalContactEmailAddresses", "UseCaseDescription", "WebsiteURL"], []) }
     match move distilled.execute(op, to, call, { f => get_account_match(f) }, { res, mode => distilled.json_body<GetAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1495,7 @@ pub fn get_blacklist_reports(req: GetBlacklistReportsRequest) -> GetBlacklistRep
     for item in req.blacklist_item_names { distilled.push_query(mut target, "BlacklistItemNames", item) }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetBlacklistReports", method: "SESv2/GetBlacklistReports", system: "aws-api", attributes: [("url.template", .Str("/v2/email/deliverability-dashboard/blacklist-report"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BlacklistItemNames", distilled.to_value(req.blacklist_item_names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_blacklist_reports_match(f) }, { res, mode => distilled.json_body<GetBlacklistReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1497,6 +1532,7 @@ pub fn get_configuration_set(req: GetConfigurationSetRequest) -> GetConfiguratio
     distilled.push_label(mut target, "ConfigurationSetName", req.configuration_set_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetConfigurationSet", method: "SESv2/GetConfigurationSet", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_set_match(f) }, { res, mode => distilled.json_body<GetConfigurationSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1533,6 +1569,7 @@ pub fn get_configuration_set_event_destinations(req: GetConfigurationSetEventDes
     target.push("/event-destinations")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetConfigurationSetEventDestinations", method: "SESv2/GetConfigurationSetEventDestinations", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_set_event_destinations_match(f) }, { res, mode => distilled.json_body<GetConfigurationSetEventDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1566,6 +1603,7 @@ pub fn get_contact(req: GetContactRequest) -> GetContactResponse
     distilled.push_label(mut target, "EmailAddress", req.email_address)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetContact", method: "SESv2/GetContact", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContactListName", distilled.to_value(req.contact_list_name)), ("EmailAddress", distilled.to_value(req.email_address))], [], ["AttributesData"], []) }
     match move distilled.execute(op, to, call, { f => get_contact_match(f) }, { res, mode => distilled.json_body<GetContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1598,6 +1636,7 @@ pub fn get_contact_list(req: GetContactListRequest) -> GetContactListResponse
     distilled.push_label(mut target, "ContactListName", req.contact_list_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetContactList", method: "SESv2/GetContactList", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists/{ContactListName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContactListName", distilled.to_value(req.contact_list_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contact_list_match(f) }, { res, mode => distilled.json_body<GetContactListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1633,6 +1672,7 @@ pub fn get_custom_verification_email_template(req: GetCustomVerificationEmailTem
     distilled.push_label(mut target, "TemplateName", req.template_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetCustomVerificationEmailTemplate", method: "SESv2/GetCustomVerificationEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/custom-verification-email-templates/{TemplateName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_verification_email_template_match(f) }, { res, mode => distilled.json_body<GetCustomVerificationEmailTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1706,7 @@ pub fn get_dedicated_ip(req: GetDedicatedIpRequest) -> GetDedicatedIpResponse
     distilled.push_label(mut target, "Ip", req.ip)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetDedicatedIp", method: "SESv2/GetDedicatedIp", system: "aws-api", attributes: [("url.template", .Str("/v2/email/dedicated-ips/{Ip}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dedicated_ip_match(f) }, { res, mode => distilled.json_body<GetDedicatedIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1697,6 +1738,7 @@ pub fn get_dedicated_ip_pool(req: GetDedicatedIpPoolRequest) -> GetDedicatedIpPo
     distilled.push_label(mut target, "PoolName", req.pool_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetDedicatedIpPool", method: "SESv2/GetDedicatedIpPool", system: "aws-api", attributes: [("url.template", .Str("/v2/email/dedicated-ip-pools/{PoolName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PoolName", distilled.to_value(req.pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dedicated_ip_pool_match(f) }, { res, mode => distilled.json_body<GetDedicatedIpPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1737,6 +1779,7 @@ pub fn get_dedicated_ips(req: GetDedicatedIpsRequest) -> GetDedicatedIpsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetDedicatedIps", method: "SESv2/GetDedicatedIps", system: "aws-api", attributes: [("url.template", .Str("/v2/email/dedicated-ips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PoolName", distilled.told(req.pool_name)), ("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dedicated_ips_match(f) }, { res, mode => distilled.json_body<GetDedicatedIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1788,6 +1831,7 @@ pub fn get_deliverability_dashboard_options(req: GetDeliverabilityDashboardOptio
     let target: str = "/v2/email/deliverability-dashboard"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetDeliverabilityDashboardOptions", method: "SESv2/GetDeliverabilityDashboardOptions", system: "aws-api", attributes: [("url.template", .Str("/v2/email/deliverability-dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deliverability_dashboard_options_match(f) }, { res, mode => distilled.json_body<GetDeliverabilityDashboardOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1819,6 +1863,7 @@ pub fn get_deliverability_test_report(req: GetDeliverabilityTestReportRequest) -
     distilled.push_label(mut target, "ReportId", req.report_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetDeliverabilityTestReport", method: "SESv2/GetDeliverabilityTestReport", system: "aws-api", attributes: [("url.template", .Str("/v2/email/deliverability-dashboard/test-reports/{ReportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deliverability_test_report_match(f) }, { res, mode => distilled.json_body<GetDeliverabilityTestReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1852,6 +1897,7 @@ pub fn get_domain_deliverability_campaign(req: GetDomainDeliverabilityCampaignRe
     distilled.push_label(mut target, "CampaignId", req.campaign_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetDomainDeliverabilityCampaign", method: "SESv2/GetDomainDeliverabilityCampaign", system: "aws-api", attributes: [("url.template", .Str("/v2/email/deliverability-dashboard/campaigns/{CampaignId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CampaignId", distilled.to_value(req.campaign_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_deliverability_campaign_match(f) }, { res, mode => distilled.json_body<GetDomainDeliverabilityCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1885,6 +1931,7 @@ pub fn get_domain_statistics_report(req: GetDomainStatisticsReportRequest) -> Ge
     distilled.push_query(mut target, "EndDate", req.end_date)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetDomainStatisticsReport", method: "SESv2/GetDomainStatisticsReport", system: "aws-api", attributes: [("url.template", .Str("/v2/email/deliverability-dashboard/statistics-report/{Domain}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Domain", distilled.to_value(req.domain)), ("StartDate", distilled.to_value(req.start_date)), ("EndDate", distilled.to_value(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_statistics_report_match(f) }, { res, mode => distilled.json_body<GetDomainStatisticsReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1967,7 @@ pub fn get_email_address_insights(req: GetEmailAddressInsightsRequest) -> GetEma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetEmailAddressInsights", method: "SESv2/GetEmailAddressInsights", system: "aws-api", attributes: [("url.template", .Str("/v2/email/email-address-insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_address_insights_match(f) }, { res, mode => distilled.json_body<GetEmailAddressInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1952,6 +2000,7 @@ pub fn get_email_identity(req: GetEmailIdentityRequest) -> GetEmailIdentityRespo
     distilled.push_label(mut target, "EmailIdentity", req.email_identity)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetEmailIdentity", method: "SESv2/GetEmailIdentity", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_identity_match(f) }, { res, mode => distilled.json_body<GetEmailIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1991,6 +2040,7 @@ pub fn get_email_identity_policies(req: GetEmailIdentityPoliciesRequest) -> GetE
     target.push("/policies")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetEmailIdentityPolicies", method: "SESv2/GetEmailIdentityPolicies", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_identity_policies_match(f) }, { res, mode => distilled.json_body<GetEmailIdentityPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2024,6 +2074,7 @@ pub fn get_email_template(req: GetEmailTemplateRequest) -> GetEmailTemplateRespo
     distilled.push_label(mut target, "TemplateName", req.template_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetEmailTemplate", method: "SESv2/GetEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/templates/{TemplateName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_template_match(f) }, { res, mode => distilled.json_body<GetEmailTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2057,6 +2108,7 @@ pub fn get_export_job(req: GetExportJobRequest) -> GetExportJobResponse
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetExportJob", method: "SESv2/GetExportJob", system: "aws-api", attributes: [("url.template", .Str("/v2/email/export-jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("JobId", distilled.to_value(req.job_id))], [], ["Destination", "FromEmailAddress", "Subject"], []) }
     match move distilled.execute(op, to, call, { f => get_export_job_match(f) }, { res, mode => distilled.json_body<GetExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2091,6 +2143,7 @@ pub fn get_health(req: GetHealthRequest) -> GetHealthResponse
     let target: str = "/v2/email/vdm/health"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetHealth", method: "SESv2/GetHealth", system: "aws-api", attributes: [("url.template", .Str("/v2/email/vdm/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_health_match(f) }, { res, mode => distilled.json_body<GetHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2123,6 +2176,7 @@ pub fn get_import_job(req: GetImportJobRequest) -> GetImportJobResponse
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetImportJob", method: "SESv2/GetImportJob", system: "aws-api", attributes: [("url.template", .Str("/v2/email/import-jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_import_job_match(f) }, { res, mode => distilled.json_body<GetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2156,6 +2210,7 @@ pub fn get_message_insights(req: GetMessageInsightsRequest) -> GetMessageInsight
     distilled.push_label(mut target, "MessageId", req.message_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetMessageInsights", method: "SESv2/GetMessageInsights", system: "aws-api", attributes: [("url.template", .Str("/v2/email/insights/{MessageId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MessageId", distilled.to_value(req.message_id))], [], ["Destination", "FromEmailAddress", "Subject"], []) }
     match move distilled.execute(op, to, call, { f => get_message_insights_match(f) }, { res, mode => distilled.json_body<GetMessageInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2189,6 +2244,7 @@ pub fn get_multi_region_endpoint(req: GetMultiRegionEndpointRequest) -> GetMulti
     distilled.push_label(mut target, "EndpointName", req.endpoint_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetMultiRegionEndpoint", method: "SESv2/GetMultiRegionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v2/email/multi-region-endpoints/{EndpointName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EndpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_multi_region_endpoint_match(f) }, { res, mode => distilled.json_body<GetMultiRegionEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2223,6 +2279,7 @@ pub fn get_recommendation(req: GetRecommendationRequest) -> GetRecommendationRes
     distilled.push_label(mut target, "RecommendationId", req.recommendation_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetRecommendation", method: "SESv2/GetRecommendation", system: "aws-api", attributes: [("url.template", .Str("/v2/email/vdm/recommendations/{RecommendationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommendation_match(f) }, { res, mode => distilled.json_body<GetRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2262,6 +2319,7 @@ pub fn get_reputation_entity(req: GetReputationEntityRequest) -> GetReputationEn
     distilled.push_label(mut target, "ReputationEntityReference", req.reputation_entity_reference)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetReputationEntity", method: "SESv2/GetReputationEntity", system: "aws-api", attributes: [("url.template", .Str("/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReputationEntityReference", distilled.to_value(req.reputation_entity_reference)), ("ReputationEntityType", distilled.to_value(req.reputation_entity_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reputation_entity_match(f) }, { res, mode => distilled.json_body<GetReputationEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2299,6 +2357,7 @@ pub fn get_suppressed_destination(req: GetSuppressedDestinationRequest) -> GetSu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetSuppressedDestination", method: "SESv2/GetSuppressedDestination", system: "aws-api", attributes: [("url.template", .Str("/v2/email/suppression/addresses/{EmailAddress}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailAddress", distilled.to_value(req.email_address)), ("TenantName", distilled.told(req.tenant_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_suppressed_destination_match(f) }, { res, mode => distilled.json_body<GetSuppressedDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2336,6 +2395,7 @@ pub fn get_tenant(req: GetTenantRequest) -> GetTenantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.GetTenant", method: "SESv2/GetTenant", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tenants/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tenant_match(f) }, { res, mode => distilled.json_body<GetTenantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2376,6 +2436,7 @@ pub fn list_configuration_sets(req: ListConfigurationSetsRequest) -> ListConfigu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListConfigurationSets", method: "SESv2/ListConfigurationSets", system: "aws-api", attributes: [("url.template", .Str("/v2/email/list-configuration-sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configuration_sets_match(f) }, { res, mode => distilled.json_body<ListConfigurationSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2427,6 +2488,7 @@ pub fn list_contact_lists(req: ListContactListsRequest) -> ListContactListsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListContactLists", method: "SESv2/ListContactLists", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PageSize", distilled.told(req.page_size)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contact_lists_match(f) }, { res, mode => distilled.json_body<ListContactListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2483,6 +2545,7 @@ pub fn list_contacts(req: ListContactsRequest) -> ListContactsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListContacts", method: "SESv2/ListContacts", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists/{ContactListName}/contacts/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContactListName", distilled.to_value(req.contact_list_name))], ["Value", "Values"], ["AttributesData"], []) }
     match move distilled.execute(op, to, call, { f => list_contacts_match(f) }, { res, mode => distilled.json_body<ListContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2538,6 +2601,7 @@ pub fn list_custom_verification_email_templates(req: ListCustomVerificationEmail
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListCustomVerificationEmailTemplates", method: "SESv2/ListCustomVerificationEmailTemplates", system: "aws-api", attributes: [("url.template", .Str("/v2/email/custom-verification-email-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_verification_email_templates_match(f) }, { res, mode => distilled.json_body<ListCustomVerificationEmailTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2588,6 +2652,7 @@ pub fn list_dedicated_ip_pools(req: ListDedicatedIpPoolsRequest) -> ListDedicate
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListDedicatedIpPools", method: "SESv2/ListDedicatedIpPools", system: "aws-api", attributes: [("url.template", .Str("/v2/email/dedicated-ip-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dedicated_ip_pools_match(f) }, { res, mode => distilled.json_body<ListDedicatedIpPoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2641,6 +2706,7 @@ pub fn list_deliverability_test_reports(req: ListDeliverabilityTestReportsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListDeliverabilityTestReports", method: "SESv2/ListDeliverabilityTestReports", system: "aws-api", attributes: [("url.template", .Str("/v2/email/deliverability-dashboard/test-reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deliverability_test_reports_match(f) }, { res, mode => distilled.json_body<ListDeliverabilityTestReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2699,6 +2765,7 @@ pub fn list_domain_deliverability_campaigns(req: ListDomainDeliverabilityCampaig
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListDomainDeliverabilityCampaigns", method: "SESv2/ListDomainDeliverabilityCampaigns", system: "aws-api", attributes: [("url.template", .Str("/v2/email/deliverability-dashboard/domains/{SubscribedDomain}/campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("StartDate", distilled.to_value(req.start_date)), ("EndDate", distilled.to_value(req.end_date)), ("SubscribedDomain", distilled.to_value(req.subscribed_domain)), ("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_deliverability_campaigns_match(f) }, { res, mode => distilled.json_body<ListDomainDeliverabilityCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2754,6 +2821,7 @@ pub fn list_email_identities(req: ListEmailIdentitiesRequest) -> ListEmailIdenti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListEmailIdentities", method: "SESv2/ListEmailIdentities", system: "aws-api", attributes: [("url.template", .Str("/v2/email/list-identities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_email_identities_match(f) }, { res, mode => distilled.json_body<ListEmailIdentitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2814,6 +2882,7 @@ pub fn list_email_identity_certificates(req: ListEmailIdentityCertificatesReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListEmailIdentityCertificates", method: "SESv2/ListEmailIdentityCertificates", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identity/certificates/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_email_identity_certificates_match(f) }, { res, mode => distilled.json_body<ListEmailIdentityCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2883,6 +2952,7 @@ pub fn list_email_templates(req: ListEmailTemplatesRequest) -> ListEmailTemplate
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListEmailTemplates", method: "SESv2/ListEmailTemplates", system: "aws-api", attributes: [("url.template", .Str("/v2/email/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_email_templates_match(f) }, { res, mode => distilled.json_body<ListEmailTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2935,6 +3005,7 @@ pub fn list_export_jobs(req: ListExportJobsRequest) -> ListExportJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListExportJobs", method: "SESv2/ListExportJobs", system: "aws-api", attributes: [("url.template", .Str("/v2/email/list-export-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_export_jobs_match(f) }, { res, mode => distilled.json_body<ListExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2986,6 +3057,7 @@ pub fn list_import_jobs(req: ListImportJobsRequest) -> ListImportJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListImportJobs", method: "SESv2/ListImportJobs", system: "aws-api", attributes: [("url.template", .Str("/v2/email/import-jobs/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_import_jobs_match(f) }, { res, mode => distilled.json_body<ListImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3037,6 +3109,7 @@ pub fn list_multi_region_endpoints(req: ListMultiRegionEndpointsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListMultiRegionEndpoints", method: "SESv2/ListMultiRegionEndpoints", system: "aws-api", attributes: [("url.template", .Str("/v2/email/multi-region-endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_multi_region_endpoints_match(f) }, { res, mode => distilled.json_body<ListMultiRegionEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3115,6 +3188,7 @@ pub fn list_recommendation_events(req: ListRecommendationEventsRequest) -> ListR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListRecommendationEvents", method: "SESv2/ListRecommendationEvents", system: "aws-api", attributes: [("url.template", .Str("/v2/email/vdm/recommendations/{RecommendationId}/events/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecommendationId", distilled.to_value(req.recommendation_id))], [], ["Metadata"], []) }
     match move distilled.execute(op, to, call, { f => list_recommendation_events_match(f) }, { res, mode => distilled.json_body<ListRecommendationEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3189,6 +3263,7 @@ pub fn list_recommendations(req: ListRecommendationsRequest) -> ListRecommendati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListRecommendations", method: "SESv2/ListRecommendations", system: "aws-api", attributes: [("url.template", .Str("/v2/email/vdm/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendations_match(f) }, { res, mode => distilled.json_body<ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3245,6 +3320,7 @@ pub fn list_reputation_entities(req: ListReputationEntitiesRequest) -> ListReput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListReputationEntities", method: "SESv2/ListReputationEntities", system: "aws-api", attributes: [("url.template", .Str("/v2/email/reputation/entities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reputation_entities_match(f) }, { res, mode => distilled.json_body<ListReputationEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3319,6 +3395,7 @@ pub fn list_resource_tenants(req: ListResourceTenantsRequest) -> ListResourceTen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListResourceTenants", method: "SESv2/ListResourceTenants", system: "aws-api", attributes: [("url.template", .Str("/v2/email/resources/tenants/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_tenants_match(f) }, { res, mode => distilled.json_body<ListResourceTenantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3404,6 +3481,7 @@ pub fn list_suppressed_destinations(req: ListSuppressedDestinationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListSuppressedDestinations", method: "SESv2/ListSuppressedDestinations", system: "aws-api", attributes: [("url.template", .Str("/v2/email/suppression/addresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TenantName", distilled.told(req.tenant_name)), ("Reason", distilled.told(req.reasons)), ("StartDate", distilled.told(req.start_date)), ("EndDate", distilled.told(req.end_date)), ("NextToken", distilled.told(req.next_token)), ("PageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_suppressed_destinations_match(f) }, { res, mode => distilled.json_body<ListSuppressedDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3456,6 +3534,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "ResourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListTagsForResource", method: "SESv2/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3497,6 +3576,7 @@ pub fn list_tenant_resources(req: ListTenantResourcesRequest) -> ListTenantResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListTenantResources", method: "SESv2/ListTenantResources", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tenants/resources/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tenant_resources_match(f) }, { res, mode => distilled.json_body<ListTenantResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3569,6 +3649,7 @@ pub fn list_tenants(req: ListTenantsRequest) -> ListTenantsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.ListTenants", method: "SESv2/ListTenants", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tenants/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tenants_match(f) }, { res, mode => distilled.json_body<ListTenantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3636,6 +3717,7 @@ pub fn put_account_dedicated_ip_warmup_attributes(req: PutAccountDedicatedIpWarm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutAccountDedicatedIpWarmupAttributes", method: "SESv2/PutAccountDedicatedIpWarmupAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/account/dedicated-ips/warmup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_dedicated_ip_warmup_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3673,6 +3755,7 @@ pub fn put_account_delivery_attributes(req: PutAccountDeliveryAttributesRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutAccountDeliveryAttributes", method: "SESv2/PutAccountDeliveryAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/account/delivery"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_delivery_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3713,6 +3796,7 @@ pub fn put_account_details(req: PutAccountDetailsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutAccountDetails", method: "SESv2/PutAccountDetails", system: "aws-api", attributes: [("url.template", .Str("/v2/email/account/details"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AdditionalContactEmailAddresses", "UseCaseDescription", "WebsiteURL"], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_details_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3749,6 +3833,7 @@ pub fn put_account_pricing_attributes(req: PutAccountPricingAttributesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutAccountPricingAttributes", method: "SESv2/PutAccountPricingAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/account/pricing-attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_pricing_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3783,6 +3868,7 @@ pub fn put_account_sending_attributes(req: PutAccountSendingAttributesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutAccountSendingAttributes", method: "SESv2/PutAccountSendingAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/account/sending"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_sending_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3817,6 +3903,7 @@ pub fn put_account_suppression_attributes(req: PutAccountSuppressionAttributesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutAccountSuppressionAttributes", method: "SESv2/PutAccountSuppressionAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/account/suppression"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_suppression_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3851,6 +3938,7 @@ pub fn put_account_vdm_attributes(req: PutAccountVdmAttributesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutAccountVdmAttributes", method: "SESv2/PutAccountVdmAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/account/vdm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_vdm_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3890,6 +3978,7 @@ pub fn put_configuration_set_archiving_options(req: PutConfigurationSetArchiving
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutConfigurationSetArchivingOptions", method: "SESv2/PutConfigurationSetArchivingOptions", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/archiving-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_archiving_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3933,6 +4022,7 @@ pub fn put_configuration_set_delivery_options(req: PutConfigurationSetDeliveryOp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutConfigurationSetDeliveryOptions", method: "SESv2/PutConfigurationSetDeliveryOptions", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/delivery-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_delivery_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3972,6 +4062,7 @@ pub fn put_configuration_set_reputation_options(req: PutConfigurationSetReputati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutConfigurationSetReputationOptions", method: "SESv2/PutConfigurationSetReputationOptions", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/reputation-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_reputation_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4011,6 +4102,7 @@ pub fn put_configuration_set_sending_options(req: PutConfigurationSetSendingOpti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutConfigurationSetSendingOptions", method: "SESv2/PutConfigurationSetSendingOptions", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/sending"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_sending_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4053,6 +4145,7 @@ pub fn put_configuration_set_suppression_options(req: PutConfigurationSetSuppres
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutConfigurationSetSuppressionOptions", method: "SESv2/PutConfigurationSetSuppressionOptions", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/suppression-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_suppression_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4093,6 +4186,7 @@ pub fn put_configuration_set_tracking_options(req: PutConfigurationSetTrackingOp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutConfigurationSetTrackingOptions", method: "SESv2/PutConfigurationSetTrackingOptions", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/tracking-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_tracking_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4132,6 +4226,7 @@ pub fn put_configuration_set_vdm_options(req: PutConfigurationSetVdmOptionsReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutConfigurationSetVdmOptions", method: "SESv2/PutConfigurationSetVdmOptions", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/vdm-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_configuration_set_vdm_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4173,6 +4268,7 @@ pub fn put_dedicated_ip_in_pool(req: PutDedicatedIpInPoolRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutDedicatedIpInPool", method: "SESv2/PutDedicatedIpInPool", system: "aws-api", attributes: [("url.template", .Str("/v2/email/dedicated-ips/{Ip}/pool"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dedicated_ip_in_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4215,6 +4311,7 @@ pub fn put_dedicated_ip_pool_scaling_attributes(req: PutDedicatedIpPoolScalingAt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutDedicatedIpPoolScalingAttributes", method: "SESv2/PutDedicatedIpPoolScalingAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/dedicated-ip-pools/{PoolName}/scaling"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PoolName", distilled.to_value(req.pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dedicated_ip_pool_scaling_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4254,6 +4351,7 @@ pub fn put_dedicated_ip_warmup_attributes(req: PutDedicatedIpWarmupAttributesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutDedicatedIpWarmupAttributes", method: "SESv2/PutDedicatedIpWarmupAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/dedicated-ips/{Ip}/warmup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dedicated_ip_warmup_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4298,6 +4396,7 @@ pub fn put_deliverability_dashboard_option(req: PutDeliverabilityDashboardOption
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutDeliverabilityDashboardOption", method: "SESv2/PutDeliverabilityDashboardOption", system: "aws-api", attributes: [("url.template", .Str("/v2/email/deliverability-dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_deliverability_dashboard_option_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4338,6 +4437,7 @@ pub fn put_email_identity_configuration_set_attributes(req: PutEmailIdentityConf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutEmailIdentityConfigurationSetAttributes", method: "SESv2/PutEmailIdentityConfigurationSetAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/configuration-set"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_email_identity_configuration_set_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4376,6 +4476,7 @@ pub fn put_email_identity_dkim_attributes(req: PutEmailIdentityDkimAttributesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutEmailIdentityDkimAttributes", method: "SESv2/PutEmailIdentityDkimAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/dkim"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_email_identity_dkim_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4421,6 +4522,7 @@ pub fn put_email_identity_dkim_signing_attributes(req: PutEmailIdentityDkimSigni
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutEmailIdentityDkimSigningAttributes", method: "SESv2/PutEmailIdentityDkimSigningAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/dkim/signing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], ["DomainSigningPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => put_email_identity_dkim_signing_attributes_match(f) }, { res, mode => distilled.json_body<PutEmailIdentityDkimSigningAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4466,6 +4568,7 @@ pub fn put_email_identity_feedback_attributes(req: PutEmailIdentityFeedbackAttri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutEmailIdentityFeedbackAttributes", method: "SESv2/PutEmailIdentityFeedbackAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_email_identity_feedback_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4506,6 +4609,7 @@ pub fn put_email_identity_mail_from_attributes(req: PutEmailIdentityMailFromAttr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutEmailIdentityMailFromAttributes", method: "SESv2/PutEmailIdentityMailFromAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/mail-from"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_email_identity_mail_from_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4546,6 +4650,7 @@ pub fn put_suppressed_destination(req: PutSuppressedDestinationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutSuppressedDestination", method: "SESv2/PutSuppressedDestination", system: "aws-api", attributes: [("url.template", .Str("/v2/email/suppression/addresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_suppressed_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4588,6 +4693,7 @@ pub fn put_tenant_suppression_attributes(req: PutTenantSuppressionAttributesRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.PutTenantSuppressionAttributes", method: "SESv2/PutTenantSuppressionAttributes", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tenant/suppression"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_tenant_suppression_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4645,6 +4751,7 @@ pub fn send_bulk_email(req: SendBulkEmailRequest) -> SendBulkEmailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.SendBulkEmail", method: "SESv2/SendBulkEmail", system: "aws-api", attributes: [("url.template", .Str("/v2/email/outbound-bulk-emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_bulk_email_match(f) }, { res, mode => distilled.json_body<SendBulkEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4700,6 +4807,7 @@ pub fn send_custom_verification_email(req: SendCustomVerificationEmailRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.SendCustomVerificationEmail", method: "SESv2/SendCustomVerificationEmail", system: "aws-api", attributes: [("url.template", .Str("/v2/email/outbound-custom-verification-emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_custom_verification_email_match(f) }, { res, mode => distilled.json_body<SendCustomVerificationEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4771,6 +4879,7 @@ pub fn send_email(req: SendEmailRequest) -> SendEmailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.SendEmail", method: "SESv2/SendEmail", system: "aws-api", attributes: [("url.template", .Str("/v2/email/outbound-emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_email_match(f) }, { res, mode => distilled.json_body<SendEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4823,6 +4932,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.TagResource", method: "SESv2/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4863,6 +4973,7 @@ pub fn test_render_email_template(req: TestRenderEmailTemplateRequest) -> TestRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.TestRenderEmailTemplate", method: "SESv2/TestRenderEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/templates/{TemplateName}/render"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_render_email_template_match(f) }, { res, mode => distilled.json_body<TestRenderEmailTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4897,6 +5008,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "TagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UntagResource", method: "SESv2/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v2/email/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("TagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4939,6 +5051,7 @@ pub fn update_configuration_set(req: UpdateConfigurationSetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateConfigurationSet", method: "SESv2/UpdateConfigurationSet", system: "aws-api", attributes: [("url.template", .Str("/v2/email/update-configuration-sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4982,6 +5095,7 @@ pub fn update_configuration_set_event_destination(req: UpdateConfigurationSetEve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateConfigurationSetEventDestination", method: "SESv2/UpdateConfigurationSetEventDestination", system: "aws-api", attributes: [("url.template", .Str("/v2/email/configuration-sets/{ConfigurationSetName}/event-destinations/{EventDestinationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationSetName", distilled.to_value(req.configuration_set_name)), ("EventDestinationName", distilled.to_value(req.event_destination_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_set_event_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5028,6 +5142,7 @@ pub fn update_contact(req: UpdateContactRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateContact", method: "SESv2/UpdateContact", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists/{ContactListName}/contacts/{EmailAddress}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContactListName", distilled.to_value(req.contact_list_name)), ("EmailAddress", distilled.to_value(req.email_address))], ["AttributesData"], [], []) }
     match move distilled.execute(op, to, call, { f => update_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5075,6 +5190,7 @@ pub fn update_contact_list(req: UpdateContactListRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateContactList", method: "SESv2/UpdateContactList", system: "aws-api", attributes: [("url.template", .Str("/v2/email/contact-lists/{ContactListName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContactListName", distilled.to_value(req.contact_list_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_contact_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5121,6 +5237,7 @@ pub fn update_custom_verification_email_template(req: UpdateCustomVerificationEm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateCustomVerificationEmailTemplate", method: "SESv2/UpdateCustomVerificationEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/custom-verification-email-templates/{TemplateName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_verification_email_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5167,6 +5284,7 @@ pub fn update_email_identity_policy(req: UpdateEmailIdentityPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateEmailIdentityPolicy", method: "SESv2/UpdateEmailIdentityPolicy", system: "aws-api", attributes: [("url.template", .Str("/v2/email/identities/{EmailIdentity}/policies/{PolicyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EmailIdentity", distilled.to_value(req.email_identity)), ("PolicyName", distilled.to_value(req.policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_email_identity_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5207,6 +5325,7 @@ pub fn update_email_template(req: UpdateEmailTemplateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateEmailTemplate", method: "SESv2/UpdateEmailTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/email/templates/{TemplateName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TemplateName", distilled.to_value(req.template_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_email_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5259,6 +5378,7 @@ pub fn update_recommendation(req: UpdateRecommendationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateRecommendation", method: "SESv2/UpdateRecommendation", system: "aws-api", attributes: [("url.template", .Str("/v2/email/vdm/recommendations/{RecommendationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RecommendationId", distilled.to_value(req.recommendation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recommendation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5309,6 +5429,7 @@ pub fn update_reputation_entity_customer_managed_status(req: UpdateReputationEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateReputationEntityCustomerManagedStatus", method: "SESv2/UpdateReputationEntityCustomerManagedStatus", system: "aws-api", attributes: [("url.template", .Str("/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/customer-managed-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReputationEntityType", distilled.to_value(req.reputation_entity_type)), ("ReputationEntityReference", distilled.to_value(req.reputation_entity_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reputation_entity_customer_managed_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5352,6 +5473,7 @@ pub fn update_reputation_entity_policy(req: UpdateReputationEntityPolicyRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SESv2.UpdateReputationEntityPolicy", method: "SESv2/UpdateReputationEntityPolicy", system: "aws-api", attributes: [("url.template", .Str("/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ReputationEntityType", distilled.to_value(req.reputation_entity_type)), ("ReputationEntityReference", distilled.to_value(req.reputation_entity_reference))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reputation_entity_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

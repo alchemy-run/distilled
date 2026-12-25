@@ -24,6 +24,7 @@ pub fn abort_workflow(req: AbortWorkflowRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagesync.AbortWorkflow", method: "Storagesync/AbortWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/workflows/{workflowId}/abort")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn check_storage_sync_service_name_availability(req: CheckStorageSyncService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.CheckStorageSyncServiceNameAvailability", method: "Storagesync/CheckStorageSyncServiceNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageSync/locations/{locationName}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn cloud_endpoints_afs_share_metadata_certificate_public_keys(req: CloudEndp
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.CloudEndpointsAfsShareMetadataCertificatePublicKeys", method: "Storagesync/CloudEndpointsAfsShareMetadataCertificatePublicKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}/afsShareMetadataCertificatePublicKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CloudEndpointAfsShareMetadataCertificatePublicKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -120,6 +123,7 @@ pub fn cloud_endpoints_post_restore(req: CloudEndpointsPostRestoreRequest) -> Cl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.CloudEndpointsPostRestore", method: "Storagesync/CloudEndpointsPostRestore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}/postrestore")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cloud_endpoints_post_restore_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +162,7 @@ pub fn cloud_endpoints_pre_backup(req: CloudEndpointsPreBackupRequest) -> CloudE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.CloudEndpointsPreBackup", method: "Storagesync/CloudEndpointsPreBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}/prebackup")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cloud_endpoints_pre_backup_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn cloud_endpoints_restoreheartbeat(req: CloudEndpointsRestoreheartbeatReque
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagesync.CloudEndpointsRestoreheartbeat", method: "Storagesync/CloudEndpointsRestoreheartbeat", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}/restoreheartbeat")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -222,6 +228,7 @@ pub fn create_cloud_endpoint(req: CreateCloudEndpointRequest) -> CreateCloudEndp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.CreateCloudEndpoint", method: "Storagesync/CreateCloudEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_cloud_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -260,6 +267,7 @@ pub fn create_private_endpoint_connection(req: CreatePrivateEndpointConnectionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.CreatePrivateEndpointConnection", method: "Storagesync/CreatePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -297,6 +305,7 @@ pub fn create_registered_server(req: CreateRegisteredServerRequest) -> CreateReg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.CreateRegisteredServer", method: "Storagesync/CreateRegisteredServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/registeredServers/{serverId}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("serverId", distilled.to_value(req.server_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_registered_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -336,6 +345,7 @@ pub fn create_server_endpoint(req: CreateServerEndpointRequest) -> CreateServerE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.CreateServerEndpoint", method: "Storagesync/CreateServerEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/serverEndpoints/{serverEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.server_endpoint_name", .Str(req.server_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("serverEndpointName", distilled.to_value(req.server_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_server_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -374,6 +384,7 @@ pub fn create_storage_sync_service(req: CreateStorageSyncServiceRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.CreateStorageSyncService", method: "Storagesync/CreateStorageSyncService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_storage_sync_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -402,6 +413,7 @@ pub fn create_sync_group(req: CreateSyncGroupRequest) -> CreateSyncGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.CreateSyncGroup", method: "Storagesync/CreateSyncGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSyncGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -434,6 +446,7 @@ pub fn delete_cloud_endpoint(req: DeleteCloudEndpointRequest) -> DeleteCloudEndp
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagesync.DeleteCloudEndpoint", method: "Storagesync/DeleteCloudEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cloud_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -464,6 +477,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagesync.DeletePrivateEndpointConnection", method: "Storagesync/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -493,6 +507,7 @@ pub fn delete_registered_server(req: DeleteRegisteredServerRequest) -> DeleteReg
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagesync.DeleteRegisteredServer", method: "Storagesync/DeleteRegisteredServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/registeredServers/{serverId}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("serverId", distilled.to_value(req.server_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_registered_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -524,6 +539,7 @@ pub fn delete_server_endpoint(req: DeleteServerEndpointRequest) -> DeleteServerE
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagesync.DeleteServerEndpoint", method: "Storagesync/DeleteServerEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/serverEndpoints/{serverEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.server_endpoint_name", .Str(req.server_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("serverEndpointName", distilled.to_value(req.server_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_server_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -552,6 +568,7 @@ pub fn delete_storage_sync_service(req: DeleteStorageSyncServiceRequest) -> Dele
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagesync.DeleteStorageSyncService", method: "Storagesync/DeleteStorageSyncService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_storage_sync_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -574,6 +591,7 @@ pub fn delete_sync_group(req: DeleteSyncGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagesync.DeleteSyncGroup", method: "Storagesync/DeleteSyncGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -598,6 +616,7 @@ pub fn get_cloud_endpoint(req: GetCloudEndpointRequest) -> GetCloudEndpointRespo
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.GetCloudEndpoint", method: "Storagesync/GetCloudEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCloudEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -622,6 +641,7 @@ pub fn get_operation_status(req: GetOperationStatusRequest) -> OperationStatus
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.GetOperationStatus", method: "Storagesync/GetOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/locations/{locationName}/workflows/{workflowId}/operations/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location_name", .Str(req.location_name.clone())), ("azure.workflow_id", .Str(req.workflow_id.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("locationName", distilled.to_value(req.location_name)), ("workflowId", distilled.to_value(req.workflow_id)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -644,6 +664,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.GetPrivateEndpointConnection", method: "Storagesync/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -666,6 +687,7 @@ pub fn get_registered_server(req: GetRegisteredServerRequest) -> GetRegisteredSe
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.GetRegisteredServer", method: "Storagesync/GetRegisteredServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/registeredServers/{serverId}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRegisteredServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -690,6 +712,7 @@ pub fn get_server_endpoint(req: GetServerEndpointRequest) -> GetServerEndpointRe
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.GetServerEndpoint", method: "Storagesync/GetServerEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/serverEndpoints/{serverEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.server_endpoint_name", .Str(req.server_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("serverEndpointName", distilled.to_value(req.server_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServerEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -710,6 +733,7 @@ pub fn get_storage_sync_service(req: GetStorageSyncServiceRequest) -> GetStorage
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.GetStorageSyncService", method: "Storagesync/GetStorageSyncService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStorageSyncServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -732,6 +756,7 @@ pub fn get_sync_group(req: GetSyncGroupRequest) -> GetSyncGroupResponse
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.GetSyncGroup", method: "Storagesync/GetSyncGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSyncGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -754,6 +779,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.GetWorkflow", method: "Storagesync/GetWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/workflows/{workflowId}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -778,6 +804,7 @@ pub fn list_cloud_endpoint_by_sync_group(req: ListCloudEndpointBySyncGroupReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-12-01")? }
     let op = described(distilled.Operation { name: "Storagesync.ListCloudEndpointBySyncGroup", method: "Storagesync/ListCloudEndpointBySyncGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CloudEndpointArray>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -828,6 +855,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationEntityListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-12-01")? }
     let op = described(distilled.Operation { name: "Storagesync.ListOperations", method: "Storagesync/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.StorageSync/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationEntityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -884,6 +912,7 @@ pub fn list_private_endpoint_connection_by_storage_sync_service(req: ListPrivate
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-12-01")? }
     let op = described(distilled.Operation { name: "Storagesync.ListPrivateEndpointConnectionByStorageSyncService", method: "Storagesync/ListPrivateEndpointConnectionByStorageSyncService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -939,6 +968,7 @@ pub fn list_private_link_resource_by_storage_sync_service(req: ListPrivateLinkRe
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.ListPrivateLinkResourceByStorageSyncService", method: "Storagesync/ListPrivateLinkResourceByStorageSyncService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListPrivateLinkResourceByStorageSyncServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -961,6 +991,7 @@ pub fn list_registered_server_by_storage_sync_service(req: ListRegisteredServerB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-12-01")? }
     let op = described(distilled.Operation { name: "Storagesync.ListRegisteredServerByStorageSyncService", method: "Storagesync/ListRegisteredServerByStorageSyncService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/registeredServers")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegisteredServerArray>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1026,6 +1057,7 @@ pub fn list_server_endpoint_by_sync_group(req: ListServerEndpointBySyncGroupRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-12-01")? }
     let op = described(distilled.Operation { name: "Storagesync.ListServerEndpointBySyncGroup", method: "Storagesync/ListServerEndpointBySyncGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/serverEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_server_endpoint_by_sync_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1080,6 +1112,7 @@ pub fn list_storage_sync_service_by_resource_group(req: ListStorageSyncServiceBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-12-01")? }
     let op = described(distilled.Operation { name: "Storagesync.ListStorageSyncServiceByResourceGroup", method: "Storagesync/ListStorageSyncServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageSyncServiceArray>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1132,6 +1165,7 @@ pub fn list_storage_sync_service_by_subscription(req: ListStorageSyncServiceBySu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-12-01")? }
     let op = described(distilled.Operation { name: "Storagesync.ListStorageSyncServiceBySubscription", method: "Storagesync/ListStorageSyncServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageSync/storageSyncServices")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageSyncServiceArray>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1188,6 +1222,7 @@ pub fn list_sync_group_by_storage_sync_service(req: ListSyncGroupByStorageSyncSe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-12-01")? }
     let op = described(distilled.Operation { name: "Storagesync.ListSyncGroupByStorageSyncService", method: "Storagesync/ListSyncGroupByStorageSyncService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SyncGroupArray>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1244,6 +1279,7 @@ pub fn list_workflow_by_storage_sync_service(req: ListWorkflowByStorageSyncServi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-12-01")? }
     let op = described(distilled.Operation { name: "Storagesync.ListWorkflowByStorageSyncService", method: "Storagesync/ListWorkflowByStorageSyncService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/workflows")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowArray>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1298,6 +1334,7 @@ pub fn location_operation_status2(req: LocationOperationStatusRequest) -> Locati
     distilled.push_query(mut target, "api-version", "2025-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagesync.LocationOperationStatus2", method: "Storagesync/LocationOperationStatus2", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageSync/locations/{locationName}/operations/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_name", .Str(req.location_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationName", distilled.to_value(req.location_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LocationOperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1337,6 +1374,7 @@ pub fn post_cloud_endpoint_backup(req: PostCloudEndpointBackupRequest) -> PostBa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.PostCloudEndpointBackup", method: "Storagesync/PostCloudEndpointBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}/postbackup")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => post_cloud_endpoint_backup_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1383,6 +1421,7 @@ pub fn restore_cloud_endpoints_pre(req: RestoreCloudEndpointsPreRequest) -> Rest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.RestoreCloudEndpointsPre", method: "Storagesync/RestoreCloudEndpointsPre", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}/prerestore")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restore_cloud_endpoints_pre_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1422,6 +1461,7 @@ pub fn server_endpoints_recall_action(req: ServerEndpointsRecallActionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.ServerEndpointsRecallAction", method: "Storagesync/ServerEndpointsRecallAction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/serverEndpoints/{serverEndpointName}/recallAction")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.server_endpoint_name", .Str(req.server_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("serverEndpointName", distilled.to_value(req.server_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => server_endpoints_recall_action_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1463,6 +1503,7 @@ pub fn trigger_cloud_endpoint_change_detection(req: TriggerCloudEndpointChangeDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.TriggerCloudEndpointChangeDetection", method: "Storagesync/TriggerCloudEndpointChangeDetection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}/triggerChangeDetection")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => trigger_cloud_endpoint_change_detection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1499,6 +1540,7 @@ pub fn trigger_registered_server_rollover(req: TriggerRegisteredServerRolloverRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.TriggerRegisteredServerRollover", method: "Storagesync/TriggerRegisteredServerRollover", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/registeredServers/{serverId}/triggerRollover")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("serverId", distilled.to_value(req.server_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => trigger_registered_server_rollover_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1538,6 +1580,7 @@ pub fn update_cloud_endpoint(req: UpdateCloudEndpointRequest) -> UpdateCloudEndp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.UpdateCloudEndpoint", method: "Storagesync/UpdateCloudEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/cloudEndpoints/{cloudEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.cloud_endpoint_name", .Str(req.cloud_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("cloudEndpointName", distilled.to_value(req.cloud_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_cloud_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1575,6 +1618,7 @@ pub fn update_registered_server(req: UpdateRegisteredServerRequest) -> UpdateReg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.UpdateRegisteredServer", method: "Storagesync/UpdateRegisteredServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/registeredServers/{serverId}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("serverId", distilled.to_value(req.server_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_registered_server_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1614,6 +1658,7 @@ pub fn update_server_endpoint(req: UpdateServerEndpointRequest) -> UpdateServerE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.UpdateServerEndpoint", method: "Storagesync/UpdateServerEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}/syncGroups/{syncGroupName}/serverEndpoints/{serverEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone())), ("azure.sync_group_name", .Str(req.sync_group_name.clone())), ("azure.server_endpoint_name", .Str(req.server_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name)), ("syncGroupName", distilled.to_value(req.sync_group_name)), ("serverEndpointName", distilled.to_value(req.server_endpoint_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_server_endpoint_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1651,6 +1696,7 @@ pub fn update_storage_sync_service(req: UpdateStorageSyncServiceRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagesync.UpdateStorageSyncService", method: "Storagesync/UpdateStorageSyncService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageSync/storageSyncServices/{storageSyncServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageSync")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.storage_sync_service_name", .Str(req.storage_sync_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("storageSyncServiceName", distilled.to_value(req.storage_sync_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_storage_sync_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

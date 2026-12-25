@@ -42,6 +42,7 @@ pub fn create_batch_synthese(req: CreateBatchSyntheseRequest) -> CreateBatchSynt
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechBatchTextToSpeech.CreateBatchSynthese", method: "CognitiveservicesSpeechBatchTextToSpeech/CreateBatchSynthese", system: "azure-api", attributes: [("url.template", .Str("/batchsyntheses/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("Operation-Id", distilled.told(req.operation_id))], [], [], [("operation-location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_batch_synthese_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn delete_batch_synthese(req: DeleteBatchSyntheseRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechBatchTextToSpeech.DeleteBatchSynthese", method: "CognitiveservicesSpeechBatchTextToSpeech/DeleteBatchSynthese", system: "azure-api", attributes: [("url.template", .Str("/batchsyntheses/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn get_batch_synthese(req: GetBatchSyntheseRequest) -> BatchSynthesis
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechBatchTextToSpeech.GetBatchSynthese", method: "CognitiveservicesSpeechBatchTextToSpeech/GetBatchSynthese", system: "azure-api", attributes: [("url.template", .Str("/batchsyntheses/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BatchSynthesis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn get_operation(req: GetOperationRequest) -> Operation
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechBatchTextToSpeech.GetOperation", method: "CognitiveservicesSpeechBatchTextToSpeech/GetOperation", system: "azure-api", attributes: [("url.template", .Str("/operations/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn list_batch_syntheses(req: ListBatchSynthesesRequest) -> PaginatedBatchSyn
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "CognitiveservicesSpeechBatchTextToSpeech.ListBatchSyntheses", method: "CognitiveservicesSpeechBatchTextToSpeech/ListBatchSyntheses", system: "azure-api", attributes: [("url.template", .Str("/batchsyntheses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PaginatedBatchSynthesis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

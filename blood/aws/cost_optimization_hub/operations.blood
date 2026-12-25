@@ -31,6 +31,7 @@ pub fn get_preferences(req: GetPreferencesRequest) -> GetPreferencesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostOptimizationHub.GetPreferences", method: "CostOptimizationHub/GetPreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_preferences_match(f) }, { res, mode => distilled.json_body<GetPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn get_recommendation(req: GetRecommendationRequest) -> GetRecommendationRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostOptimizationHub.GetRecommendation", method: "CostOptimizationHub/GetRecommendation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommendation_match(f) }, { res, mode => distilled.json_body<GetRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn list_efficiency_metrics(req: ListEfficiencyMetricsRequest) -> ListEfficie
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostOptimizationHub.ListEfficiencyMetrics", method: "CostOptimizationHub/ListEfficiencyMetrics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_efficiency_metrics_match(f) }, { res, mode => distilled.json_body<ListEfficiencyMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +199,7 @@ pub fn list_enrollment_statuses(req: ListEnrollmentStatusesRequest) -> ListEnrol
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostOptimizationHub.ListEnrollmentStatuses", method: "CostOptimizationHub/ListEnrollmentStatuses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_enrollment_statuses_match(f) }, { res, mode => distilled.json_body<ListEnrollmentStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +275,7 @@ pub fn list_recommendations(req: ListRecommendationsRequest) -> ListRecommendati
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostOptimizationHub.ListRecommendations", method: "CostOptimizationHub/ListRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendations_match(f) }, { res, mode => distilled.json_body<ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +354,7 @@ pub fn list_recommendation_summaries(req: ListRecommendationSummariesRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostOptimizationHub.ListRecommendationSummaries", method: "CostOptimizationHub/ListRecommendationSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendation_summaries_match(f) }, { res, mode => distilled.json_body<ListRecommendationSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +432,7 @@ pub fn update_enrollment_status(req: UpdateEnrollmentStatusRequest) -> UpdateEnr
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostOptimizationHub.UpdateEnrollmentStatus", method: "CostOptimizationHub/UpdateEnrollmentStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_enrollment_status_match(f) }, { res, mode => distilled.json_body<UpdateEnrollmentStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +474,7 @@ pub fn update_preferences(req: UpdatePreferencesRequest) -> UpdatePreferencesRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CostOptimizationHub.UpdatePreferences", method: "CostOptimizationHub/UpdatePreferences", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_preferences_match(f) }, { res, mode => distilled.json_body<UpdatePreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

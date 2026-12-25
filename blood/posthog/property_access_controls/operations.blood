@@ -27,6 +27,7 @@ pub fn create_property_access_control(req: CreatePropertyAccessControlRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreatePropertyAccessControl", method: "PropertyAccessControls/CreatePropertyAccessControl", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_access_controls/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PropertyAccessControlRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn get_property_access_control(req: GetPropertyAccessControlRequest) -> Prop
     distilled.push_query(mut target, "property_definition_id", req.property_definition_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetPropertyAccessControl", method: "PropertyAccessControls/GetPropertyAccessControl", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_access_controls/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("property_definition_id", distilled.to_value(req.property_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PropertyAccessControlState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn property_access_controls_destroy(req: PropertyAccessControlsDestroyReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.PropertyAccessControlsDestroy", method: "PropertyAccessControls/PropertyAccessControlsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/property_access_controls/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("organization_member", distilled.told(req.organization_member)), ("property_definition_id", distilled.to_value(req.property_definition_id)), ("role", distilled.told(req.role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

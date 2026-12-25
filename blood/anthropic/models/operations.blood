@@ -24,6 +24,7 @@ pub fn get_model(req: GetModelRequest) -> ModelInfo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetModel", method: "Models/GetModel", system: "anthropic-api", attributes: [("url.template", .Str("/v1/models/{model_id}")), ("anthropic.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("model_id", distilled.to_value(req.model_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ModelInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn list_models(req: ListModelsRequest) -> ListResponseModelInfo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListModels", method: "Models/ListModels", system: "anthropic-api", attributes: [("url.template", .Str("/v1/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("before_id", distilled.told(req.before_id)), ("after_id", distilled.told(req.after_id)), ("limit", distilled.told(req.limit)), ("lifecycle[]", distilled.told(req.lifecycle_)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListResponseModelInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

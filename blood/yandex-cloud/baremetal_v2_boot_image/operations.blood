@@ -25,6 +25,7 @@ pub fn create_boot_image(req: CreateBootImageRequest) -> CreateBootImageResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateBootImage", method: "BootImageService/CreateBootImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/bootImages")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateBootImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_boot_image(req: DeleteBootImageRequest) -> DeleteBootImageResponse
     distilled.push_label(mut target, "bootImageId", req.boot_image_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteBootImage", method: "BootImageService/DeleteBootImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/bootImages/{bootImageId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.boot_image_id", .Str(req.boot_image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("bootImageId", distilled.to_value(req.boot_image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteBootImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn get_boot_image(req: GetBootImageRequest) -> GetBootImageResponse
     distilled.push_label(mut target, "bootImageId", req.boot_image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetBootImage", method: "BootImageService/GetBootImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/bootImages/{bootImageId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.boot_image_id", .Str(req.boot_image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("bootImageId", distilled.to_value(req.boot_image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBootImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn list_boot_image_operations(req: ListBootImageOperationsRequest) -> ListBo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBootImageOperations", method: "BootImageService/ListBootImageOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/bootImages/{bootImageId}/operations")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.boot_image_id", .Str(req.boot_image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("bootImageId", distilled.to_value(req.boot_image_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBootImageOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -157,6 +161,7 @@ pub fn list_boot_images(req: ListBootImagesRequest) -> ListBootImagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBootImages", method: "BootImageService/ListBootImages", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/bootImages")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBootImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn batch_delete_documents_projects_locations_processors_dataset(req: BatchDe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.BatchDeleteDocumentsProjectsLocationsProcessorsDataset", method: "documentai/BatchDeleteDocumentsProjectsLocationsProcessorsDataset", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+dataset}:batchDeleteDocuments")), ("gcp.dataset", .Str(req.dataset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataset", distilled.to_value(req.dataset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_documents_projects_locations_processors_dataset_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn batch_process_projects_locations_processors(req: BatchProcessProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.BatchProcessProjectsLocationsProcessors", method: "documentai/BatchProcessProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}:batchProcess")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(1.50) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_process_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn batch_process_projects_locations_processors_processor_versions(req: Batch
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.BatchProcessProjectsLocationsProcessorsProcessorVersions", method: "documentai/BatchProcessProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}:batchProcess")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(1.50) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_process_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Documentai.CancelProjectsLocationsOperations", method: "documentai/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn create_projects_locations_processors(req: CreateProjectsLocationsProcesso
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.CreateProjectsLocationsProcessors", method: "documentai/CreateProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/processors")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3Processor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +266,7 @@ pub fn create_projects_locations_schemas(req: CreateProjectsLocationsSchemasRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.CreateProjectsLocationsSchemas", method: "documentai/CreateProjectsLocationsSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/schemas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_schemas_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3NextSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +310,7 @@ pub fn create_projects_locations_schemas_schema_versions(req: CreateProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.CreateProjectsLocationsSchemasSchemaVersions", method: "documentai/CreateProjectsLocationsSchemasSchemaVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/schemaVersions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_schemas_schema_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3SchemaVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +344,7 @@ pub fn delete_projects_locations_processors(req: DeleteProjectsLocationsProcesso
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Documentai.DeleteProjectsLocationsProcessors", method: "documentai/DeleteProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +377,7 @@ pub fn delete_projects_locations_processors_processor_versions(req: DeleteProjec
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Documentai.DeleteProjectsLocationsProcessorsProcessorVersions", method: "documentai/DeleteProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn delete_projects_locations_schemas(req: DeleteProjectsLocationsSchemasRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Documentai.DeleteProjectsLocationsSchemas", method: "documentai/DeleteProjectsLocationsSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schemas_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +446,7 @@ pub fn delete_projects_locations_schemas_schema_versions(req: DeleteProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Documentai.DeleteProjectsLocationsSchemasSchemaVersions", method: "documentai/DeleteProjectsLocationsSchemasSchemaVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schemas_schema_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +485,7 @@ pub fn deploy_projects_locations_processors_processor_versions(req: DeployProjec
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.DeployProjectsLocationsProcessorsProcessorVersions", method: "documentai/DeployProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}:deploy")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +524,7 @@ pub fn disable_projects_locations_processors(req: DisableProjectsLocationsProces
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.DisableProjectsLocationsProcessors", method: "documentai/DisableProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}:disable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +563,7 @@ pub fn enable_projects_locations_processors(req: EnableProjectsLocationsProcesso
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.EnableProjectsLocationsProcessors", method: "documentai/EnableProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}:enable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +603,7 @@ pub fn evaluate_processor_version_projects_locations_processors_processor_versio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.EvaluateProcessorVersionProjectsLocationsProcessorsProcessorVersions", method: "documentai/EvaluateProcessorVersionProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+processorVersion}:evaluateProcessorVersion")), ("gcp.processor_version", .Str(req.processor_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("processorVersion", distilled.to_value(req.processor_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => evaluate_processor_version_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +636,7 @@ pub fn fetch_processor_types_projects_locations(req: FetchProcessorTypesProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.FetchProcessorTypesProjectsLocations", method: "documentai/FetchProcessorTypesProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}:fetchProcessorTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_processor_types_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3FetchProcessorTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +679,7 @@ pub fn generate_projects_locations_schemas_schema_versions(req: GenerateProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.GenerateProjectsLocationsSchemasSchemaVersions", method: "documentai/GenerateProjectsLocationsSchemasSchemaVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/schemaVersions:generate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_projects_locations_schemas_schema_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3GenerateSchemaVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +713,7 @@ pub fn get_dataset_schema_projects_locations_processors_dataset(req: GetDatasetS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetDatasetSchemaProjectsLocationsProcessorsDataset", method: "documentai/GetDatasetSchemaProjectsLocationsProcessorsDataset", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("visibleFieldsOnly", distilled.told(req.visible_fields_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dataset_schema_projects_locations_processors_dataset_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3DatasetSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +770,7 @@ pub fn get_document_projects_locations_processors_dataset(req: GetDocumentProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetDocumentProjectsLocationsProcessorsDataset", method: "documentai/GetDocumentProjectsLocationsProcessorsDataset", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+dataset}:getDocument")), ("gcp.dataset", .Str(req.dataset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("documentId.gcsManagedDocId.gcsUri", distilled.told(req.document_id_gcs_managed_doc_id_gcs_uri)), ("documentId.revisionRef.revisionCase", distilled.told(req.document_id_revision_ref_revision_case)), ("dataset", distilled.to_value(req.dataset)), ("documentId.gcsManagedDocId.cwDocId", distilled.told(req.document_id_gcs_managed_doc_id_cw_doc_id)), ("documentId.revisionRef.latestProcessorVersion", distilled.told(req.document_id_revision_ref_latest_processor_version)), ("pageRange.end", distilled.told(req.page_range_end)), ("documentId.revisionRef.revisionId", distilled.told(req.document_id_revision_ref_revision_id)), ("documentId.unmanagedDocId.docId", distilled.told(req.document_id_unmanaged_doc_id_doc_id)), ("readMask", distilled.told(req.read_mask)), ("pageRange.start", distilled.told(req.page_range_start))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_document_projects_locations_processors_dataset_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3GetDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -780,6 +799,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> GoogleCloudLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetProjectsLocations", method: "documentai/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +829,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetProjectsLocationsOperations", method: "documentai/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +858,7 @@ pub fn get_projects_locations_processors(req: GetProjectsLocationsProcessorsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetProjectsLocationsProcessors", method: "documentai/GetProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3Processor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +887,7 @@ pub fn get_projects_locations_processors_processor_versions(req: GetProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetProjectsLocationsProcessorsProcessorVersions", method: "documentai/GetProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ProcessorVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -893,6 +916,7 @@ pub fn get_projects_locations_processors_processor_versions_evaluations(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetProjectsLocationsProcessorsProcessorVersionsEvaluations", method: "documentai/GetProjectsLocationsProcessorsProcessorVersionsEvaluations", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_processors_processor_versions_evaluations_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3Evaluation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +945,7 @@ pub fn get_projects_locations_processor_types(req: GetProjectsLocationsProcessor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetProjectsLocationsProcessorTypes", method: "documentai/GetProjectsLocationsProcessorTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_processor_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ProcessorType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -949,6 +974,7 @@ pub fn get_projects_locations_schemas(req: GetProjectsLocationsSchemasRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetProjectsLocationsSchemas", method: "documentai/GetProjectsLocationsSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schemas_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3NextSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +1003,7 @@ pub fn get_projects_locations_schemas_schema_versions(req: GetProjectsLocationsS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.GetProjectsLocationsSchemasSchemaVersions", method: "documentai/GetProjectsLocationsSchemasSchemaVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schemas_schema_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3SchemaVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1014,6 +1041,7 @@ pub fn import_documents_projects_locations_processors_dataset(req: ImportDocumen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.ImportDocumentsProjectsLocationsProcessorsDataset", method: "documentai/ImportDocumentsProjectsLocationsProcessorsDataset", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+dataset}:importDocuments")), ("gcp.dataset", .Str(req.dataset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataset", distilled.to_value(req.dataset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_documents_projects_locations_processors_dataset_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1082,7 @@ pub fn import_processor_version_projects_locations_processors_processor_versions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.ImportProcessorVersionProjectsLocationsProcessorsProcessorVersions", method: "documentai/ImportProcessorVersionProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/processorVersions:importProcessorVersion")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_processor_version_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1126,7 @@ pub fn list_documents_projects_locations_processors_dataset(req: ListDocumentsPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.ListDocumentsProjectsLocationsProcessorsDataset", method: "documentai/ListDocumentsProjectsLocationsProcessorsDataset", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+dataset}:listDocuments")), ("gcp.dataset", .Str(req.dataset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataset", distilled.to_value(req.dataset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_documents_projects_locations_processors_dataset_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ListDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1148,6 +1178,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> GoogleCloud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.ListProjectsLocations", method: "documentai/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1236,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.ListProjectsLocationsOperations", method: "documentai/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1288,7 @@ pub fn list_projects_locations_processors(req: ListProjectsLocationsProcessorsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.ListProjectsLocationsProcessors", method: "documentai/ListProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/processors")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ListProcessorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1307,6 +1340,7 @@ pub fn list_projects_locations_processors_processor_versions(req: ListProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.ListProjectsLocationsProcessorsProcessorVersions", method: "documentai/ListProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/processorVersions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ListProcessorVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1392,7 @@ pub fn list_projects_locations_processors_processor_versions_evaluations(req: Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.ListProjectsLocationsProcessorsProcessorVersionsEvaluations", method: "documentai/ListProjectsLocationsProcessorsProcessorVersionsEvaluations", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/evaluations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_processors_processor_versions_evaluations_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ListEvaluationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1409,6 +1444,7 @@ pub fn list_projects_locations_processor_types(req: ListProjectsLocationsProcess
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.ListProjectsLocationsProcessorTypes", method: "documentai/ListProjectsLocationsProcessorTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/processorTypes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_processor_types_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ListProcessorTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1460,6 +1496,7 @@ pub fn list_projects_locations_schemas(req: ListProjectsLocationsSchemasRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.ListProjectsLocationsSchemas", method: "documentai/ListProjectsLocationsSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/schemas")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schemas_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ListSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1511,6 +1548,7 @@ pub fn list_projects_locations_schemas_schema_versions(req: ListProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Documentai.ListProjectsLocationsSchemasSchemaVersions", method: "documentai/ListProjectsLocationsSchemasSchemaVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/schemaVersions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schemas_schema_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ListSchemaVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1569,6 +1607,7 @@ pub fn patch_projects_locations_schemas(req: PatchProjectsLocationsSchemasReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.PatchProjectsLocationsSchemas", method: "documentai/PatchProjectsLocationsSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_schemas_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3NextSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1613,6 +1652,7 @@ pub fn patch_projects_locations_schemas_schema_versions(req: PatchProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.PatchProjectsLocationsSchemasSchemaVersions", method: "documentai/PatchProjectsLocationsSchemasSchemaVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_schemas_schema_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3SchemaVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1660,6 +1700,7 @@ pub fn process_projects_locations_processors(req: ProcessProjectsLocationsProces
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.ProcessProjectsLocationsProcessors", method: "documentai/ProcessProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}:process")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(90000), factor: .Some(9.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => process_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ProcessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1707,6 +1748,7 @@ pub fn process_projects_locations_processors_processor_versions(req: ProcessProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.ProcessProjectsLocationsProcessorsProcessorVersions", method: "documentai/ProcessProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}:process")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(90000), factor: .Some(9.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => process_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3ProcessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1751,6 +1793,7 @@ pub fn review_document_projects_locations_processors_human_review_config(req: Re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.ReviewDocumentProjectsLocationsProcessorsHumanReviewConfig", method: "documentai/ReviewDocumentProjectsLocationsProcessorsHumanReviewConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+humanReviewConfig}:reviewDocument")), ("gcp.human_review_config", .Str(req.human_review_config.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(5), base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(1.50) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("humanReviewConfig", distilled.to_value(req.human_review_config))], [], [], []) }
     match move distilled.execute(op, to, call, { f => review_document_projects_locations_processors_human_review_config_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1791,6 +1834,7 @@ pub fn set_default_processor_version_projects_locations_processors(req: SetDefau
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.SetDefaultProcessorVersionProjectsLocationsProcessors", method: "documentai/SetDefaultProcessorVersionProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+processor}:setDefaultProcessorVersion")), ("gcp.processor", .Str(req.processor.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("processor", distilled.to_value(req.processor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_processor_version_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1880,7 @@ pub fn train_projects_locations_processors_processor_versions(req: TrainProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.TrainProjectsLocationsProcessorsProcessorVersions", method: "documentai/TrainProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+parent}/processorVersions:train")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => train_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1874,6 +1919,7 @@ pub fn undeploy_projects_locations_processors_processor_versions(req: UndeployPr
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.UndeployProjectsLocationsProcessorsProcessorVersions", method: "documentai/UndeployProjectsLocationsProcessorsProcessorVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}:undeploy")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undeploy_projects_locations_processors_processor_versions_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1923,6 +1969,7 @@ pub fn update_dataset_projects_locations_processors(req: UpdateDatasetProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.UpdateDatasetProjectsLocationsProcessors", method: "documentai/UpdateDatasetProjectsLocationsProcessors", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_projects_locations_processors_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1966,6 +2013,7 @@ pub fn update_dataset_schema_projects_locations_processors_dataset(req: UpdateDa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Documentai.UpdateDatasetSchemaProjectsLocationsProcessorsDataset", method: "documentai/UpdateDatasetSchemaProjectsLocationsProcessorsDataset", system: "gcp-api", attributes: [("gcp.client.service", .Str("documentai")), ("url.template", .Str("v1beta3/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_schema_projects_locations_processors_dataset_match(f) }, { res, mode => distilled.json_body<GoogleCloudDocumentaiV1beta3DatasetSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

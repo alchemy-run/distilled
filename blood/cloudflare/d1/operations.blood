@@ -33,6 +33,7 @@ pub fn create_d1(req: CreateD1Request) -> CreateD1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateD1", method: "D1/CreateD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_d1_match(f) }, { res, mode => distilled.json_body<CreateD1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn create_d1_raw(req: CreateD1RawRequest) -> Option<Vec<RawResultResponse>>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateD1Raw", method: "D1/CreateD1Raw", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}/raw")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<RawResultResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -89,6 +91,7 @@ pub fn delete_d1(req: DeleteD1Request) -> Option<std.json.Value>
     distilled.push_label(mut target, "database_id", req.database_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteD1", method: "D1/DeleteD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_d1_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn edit_d1(req: EditD1Request) -> EditD1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditD1", method: "D1/EditD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_d1_match(f) }, { res, mode => distilled.json_body<EditD1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +169,7 @@ pub fn export_d1(req: ExportD1Request) -> ExportD1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ExportD1", method: "D1/ExportD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}/export")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_d1_match(f) }, { res, mode => distilled.json_body<ExportD1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +204,7 @@ pub fn get_d1(req: GetD1Request) -> GetD1Response
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetD1", method: "D1/GetD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_d1_match(f) }, { res, mode => distilled.json_body<GetD1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +241,7 @@ pub fn get_time_travel_bookmark(req: GetTimeTravelBookmarkRequest) -> GetTimeTra
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTimeTravelBookmark", method: "D1/GetTimeTravelBookmark", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}/time_travel/bookmark")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id)), ("timestamp", distilled.told(req.timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_time_travel_bookmark_match(f) }, { res, mode => distilled.json_body<GetTimeTravelBookmarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +282,7 @@ pub fn import_d1(req: ImportD1Request) -> ImportD1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ImportD1", method: "D1/ImportD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}/import")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_d1_match(f) }, { res, mode => distilled.json_body<ImportD1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +320,7 @@ priv fn list_d1_linked(req: ListD1Request) -> (Option<Vec<DatabaseResponse>>, Op
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListD1", method: "D1/ListD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("name", distilled.told(req.name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_d1_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -379,6 +388,7 @@ pub fn query_d1(req: QueryD1Request) -> Option<Vec<QueryResultResponse>>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.QueryD1", method: "D1/QueryD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}/query")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<QueryResultResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -412,6 +422,7 @@ pub fn restore_time_travel(req: RestoreTimeTravelRequest) -> RestoreTimeTravelRe
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.RestoreTimeTravel", method: "D1/RestoreTimeTravel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}/time_travel/restore")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id)), ("bookmark", distilled.told(req.bookmark)), ("timestamp", distilled.told(req.timestamp))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_time_travel_match(f) }, { res, mode => distilled.json_body<RestoreTimeTravelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +459,7 @@ pub fn undelete_d1(req: UndeleteD1Request) -> UndeleteD1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UndeleteD1", method: "D1/UndeleteD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}/undelete")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UndeleteD1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -478,6 +490,7 @@ pub fn update_d1(req: UpdateD1Request) -> UpdateD1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateD1", method: "D1/UpdateD1", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/d1/database/{database_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.database_id", .Str(req.database_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("database_id", distilled.to_value(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_d1_match(f) }, { res, mode => distilled.json_body<UpdateD1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

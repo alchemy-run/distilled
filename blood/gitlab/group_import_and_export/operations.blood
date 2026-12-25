@@ -17,6 +17,7 @@ pub fn create_group_export(req: CreateGroupExportRequest) -> ()
     target.push("/export")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupExport", method: "GitLabGroupImportAndExport/CreateGroupExport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/export")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn create_group_export_relation(req: CreateGroupExportRelationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupExportRelation", method: "GitLabGroupImportAndExport/CreateGroupExportRelation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/export_relations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn create_groups_import(req: CreateGroupsImportRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupsImport", method: "GitLabGroupImportAndExport/CreateGroupsImport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn create_groups_import_authorize(req: CreateGroupsImportAuthorizeRequest) -
     let target: str = "/api/v4/groups/import/authorize"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupsImportAuthorize", method: "GitLabGroupImportAndExport/CreateGroupsImportAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/import/authorize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn get_group_export_download(req: GetGroupExportDownloadRequest, f: ([u8]) -
     target.push("/export/download")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupExportDownload", method: "GitLabGroupImportAndExport/GetGroupExportDownload", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/export/download")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -138,6 +143,7 @@ pub fn get_group_export_relations_download(req: GetGroupExportRelationsDownloadR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupExportRelationsDownload", method: "GitLabGroupImportAndExport/GetGroupExportRelationsDownload", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/export_relations/download")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("relation", distilled.to_value(req.relation)), ("batched", distilled.told(req.batched)), ("batch_number", distilled.told(req.batch_number))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn get_group_export_relations_status(req: GetGroupExportRelationsStatusReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupExportRelationsStatus", method: "GitLabGroupImportAndExport/GetGroupExportRelationsStatus", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/export_relations/status")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("relation", distilled.told(req.relation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<GetGroupExportRelationsStatusResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

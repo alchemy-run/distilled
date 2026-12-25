@@ -102,6 +102,7 @@ pub fn create_orbit_context(req: CreateOrbitContextRequest) -> APIEntitiesOrbitC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateOrbitContext", method: "GitLabOrbit/CreateOrbitContext", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/orbit/context"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesOrbitContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -125,6 +126,7 @@ pub fn create_orbit_query(req: CreateOrbitQueryRequest) -> OrbitQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateOrbitQuery", method: "GitLabOrbit/CreateOrbitQuery", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/orbit/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<OrbitQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -145,6 +147,7 @@ pub fn get_orbit_skill(req: GetOrbitSkillRequest) -> APIEntitiesOrbitSkill
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetOrbitSkill", method: "GitLabOrbit/GetOrbitSkill", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/orbit/skills/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesOrbitSkill>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -174,6 +177,7 @@ pub fn get_orbit_skill_by_path(req: GetOrbitSkillByPathRequest) -> ()
     distilled.push_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetOrbitSkillByPath", method: "GitLabOrbit/GetOrbitSkillByPath", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/orbit/skills/{name}/{path}")), ("gitlab.name", .Str(req.name.clone())), ("gitlab.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -192,6 +196,7 @@ pub fn get_orbit_skills(req: GetOrbitSkillsRequest) -> APIEntitiesOrbitSkillColl
     let target: str = "/api/v4/orbit/skills"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetOrbitSkills", method: "GitLabOrbit/GetOrbitSkills", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/orbit/skills"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesOrbitSkillCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -222,6 +227,7 @@ pub fn update_orbit_query(req: UpdateOrbitQueryRequest) -> OrbitQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateOrbitQuery", method: "GitLabOrbit/UpdateOrbitQuery", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/orbit/query/{name}")), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<OrbitQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

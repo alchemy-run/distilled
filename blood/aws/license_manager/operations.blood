@@ -42,6 +42,7 @@ pub fn accept_grant(req: AcceptGrantRequest) -> AcceptGrantResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.AcceptGrant", method: "LicenseManager/AcceptGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_grant_match(f) }, { res, mode => distilled.json_body<AcceptGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn check_in_license(req: CheckInLicenseRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CheckInLicense", method: "LicenseManager/CheckInLicense", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_in_license_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +154,7 @@ pub fn checkout_borrow_license(req: CheckoutBorrowLicenseRequest) -> CheckoutBor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CheckoutBorrowLicense", method: "LicenseManager/CheckoutBorrowLicense", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => checkout_borrow_license_match(f) }, { res, mode => distilled.json_body<CheckoutBorrowLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +219,7 @@ pub fn checkout_license(req: CheckoutLicenseRequest) -> CheckoutLicenseResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CheckoutLicense", method: "LicenseManager/CheckoutLicense", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => checkout_license_match(f) }, { res, mode => distilled.json_body<CheckoutLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +296,7 @@ pub fn create_grant(req: CreateGrantRequest) -> CreateGrantResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateGrant", method: "LicenseManager/CreateGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_grant_match(f) }, { res, mode => distilled.json_body<CreateGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +355,7 @@ pub fn create_grant_version(req: CreateGrantVersionRequest) -> CreateGrantVersio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateGrantVersion", method: "LicenseManager/CreateGrantVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_grant_version_match(f) }, { res, mode => distilled.json_body<CreateGrantVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +415,7 @@ pub fn create_license(req: CreateLicenseRequest) -> CreateLicenseResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateLicense", method: "LicenseManager/CreateLicense", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_license_match(f) }, { res, mode => distilled.json_body<CreateLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +469,7 @@ pub fn create_license_asset_group(req: CreateLicenseAssetGroupRequest) -> Create
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateLicenseAssetGroup", method: "LicenseManager/CreateLicenseAssetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_license_asset_group_match(f) }, { res, mode => distilled.json_body<CreateLicenseAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +520,7 @@ pub fn create_license_asset_ruleset(req: CreateLicenseAssetRulesetRequest) -> Cr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateLicenseAssetRuleset", method: "LicenseManager/CreateLicenseAssetRuleset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_license_asset_ruleset_match(f) }, { res, mode => distilled.json_body<CreateLicenseAssetRulesetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -573,6 +582,7 @@ pub fn create_license_configuration(req: CreateLicenseConfigurationRequest) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateLicenseConfiguration", method: "LicenseManager/CreateLicenseConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_license_configuration_match(f) }, { res, mode => distilled.json_body<CreateLicenseConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +631,7 @@ pub fn create_license_conversion_task_for_resource(req: CreateLicenseConversionT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateLicenseConversionTaskForResource", method: "LicenseManager/CreateLicenseConversionTaskForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_license_conversion_task_for_resource_match(f) }, { res, mode => distilled.json_body<CreateLicenseConversionTaskForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +688,7 @@ pub fn create_license_manager_report_generator(req: CreateLicenseManagerReportGe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateLicenseManagerReportGenerator", method: "LicenseManager/CreateLicenseManagerReportGenerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_license_manager_report_generator_match(f) }, { res, mode => distilled.json_body<CreateLicenseManagerReportGeneratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +751,7 @@ pub fn create_license_version(req: CreateLicenseVersionRequest) -> CreateLicense
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateLicenseVersion", method: "LicenseManager/CreateLicenseVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_license_version_match(f) }, { res, mode => distilled.json_body<CreateLicenseVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +809,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.CreateToken", method: "LicenseManager/CreateToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Token"], []) }
     match move distilled.execute(op, to, call, { f => create_token_match(f) }, { res, mode => distilled.json_body<CreateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +862,7 @@ pub fn delete_grant(req: DeleteGrantRequest) -> DeleteGrantResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.DeleteGrant", method: "LicenseManager/DeleteGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_grant_match(f) }, { res, mode => distilled.json_body<DeleteGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +913,7 @@ pub fn delete_license(req: DeleteLicenseRequest) -> DeleteLicenseResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.DeleteLicense", method: "LicenseManager/DeleteLicense", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_license_match(f) }, { res, mode => distilled.json_body<DeleteLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +962,7 @@ pub fn delete_license_asset_group(req: DeleteLicenseAssetGroupRequest) -> Delete
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.DeleteLicenseAssetGroup", method: "LicenseManager/DeleteLicenseAssetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_license_asset_group_match(f) }, { res, mode => distilled.json_body<DeleteLicenseAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1009,7 @@ pub fn delete_license_asset_ruleset(req: DeleteLicenseAssetRulesetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.DeleteLicenseAssetRuleset", method: "LicenseManager/DeleteLicenseAssetRuleset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_license_asset_ruleset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1039,6 +1057,7 @@ pub fn delete_license_configuration(req: DeleteLicenseConfigurationRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.DeleteLicenseConfiguration", method: "LicenseManager/DeleteLicenseConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_license_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1091,6 +1110,7 @@ pub fn delete_license_manager_report_generator(req: DeleteLicenseManagerReportGe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.DeleteLicenseManagerReportGenerator", method: "LicenseManager/DeleteLicenseManagerReportGenerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_license_manager_report_generator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1140,6 +1160,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.DeleteToken", method: "LicenseManager/DeleteToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1190,6 +1211,7 @@ pub fn extend_license_consumption(req: ExtendLicenseConsumptionRequest) -> Exten
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ExtendLicenseConsumption", method: "LicenseManager/ExtendLicenseConsumption", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => extend_license_consumption_match(f) }, { res, mode => distilled.json_body<ExtendLicenseConsumptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1261,7 @@ pub fn get_access_token(req: GetAccessTokenRequest) -> GetAccessTokenResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetAccessToken", method: "LicenseManager/GetAccessToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Token"], ["AccessToken"], []) }
     match move distilled.execute(op, to, call, { f => get_access_token_match(f) }, { res, mode => distilled.json_body<GetAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1290,6 +1313,7 @@ pub fn get_grant(req: GetGrantRequest) -> GetGrantResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetGrant", method: "LicenseManager/GetGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_grant_match(f) }, { res, mode => distilled.json_body<GetGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1341,6 +1365,7 @@ pub fn get_license(req: GetLicenseRequest) -> GetLicenseResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetLicense", method: "LicenseManager/GetLicense", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_match(f) }, { res, mode => distilled.json_body<GetLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1388,6 +1413,7 @@ pub fn get_license_asset_group(req: GetLicenseAssetGroupRequest) -> GetLicenseAs
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetLicenseAssetGroup", method: "LicenseManager/GetLicenseAssetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_asset_group_match(f) }, { res, mode => distilled.json_body<GetLicenseAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1434,6 +1460,7 @@ pub fn get_license_asset_ruleset(req: GetLicenseAssetRulesetRequest) -> GetLicen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetLicenseAssetRuleset", method: "LicenseManager/GetLicenseAssetRuleset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_asset_ruleset_match(f) }, { res, mode => distilled.json_body<GetLicenseAssetRulesetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1480,6 +1507,7 @@ pub fn get_license_configuration(req: GetLicenseConfigurationRequest) -> GetLice
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetLicenseConfiguration", method: "LicenseManager/GetLicenseConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_configuration_match(f) }, { res, mode => distilled.json_body<GetLicenseConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1525,6 +1553,7 @@ pub fn get_license_conversion_task(req: GetLicenseConversionTaskRequest) -> GetL
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetLicenseConversionTask", method: "LicenseManager/GetLicenseConversionTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_conversion_task_match(f) }, { res, mode => distilled.json_body<GetLicenseConversionTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1574,6 +1603,7 @@ pub fn get_license_manager_report_generator(req: GetLicenseManagerReportGenerato
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetLicenseManagerReportGenerator", method: "LicenseManager/GetLicenseManagerReportGenerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_manager_report_generator_match(f) }, { res, mode => distilled.json_body<GetLicenseManagerReportGeneratorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1622,6 +1652,7 @@ pub fn get_license_usage(req: GetLicenseUsageRequest) -> GetLicenseUsageResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetLicenseUsage", method: "LicenseManager/GetLicenseUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_usage_match(f) }, { res, mode => distilled.json_body<GetLicenseUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1660,6 +1691,7 @@ pub fn get_service_settings(req: GetServiceSettingsRequest) -> GetServiceSetting
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.GetServiceSettings", method: "LicenseManager/GetServiceSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_settings_match(f) }, { res, mode => distilled.json_body<GetServiceSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1707,6 +1739,7 @@ pub fn list_assets_for_license_asset_group(req: ListAssetsForLicenseAssetGroupRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListAssetsForLicenseAssetGroup", method: "LicenseManager/ListAssetsForLicenseAssetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assets_for_license_asset_group_match(f) }, { res, mode => distilled.json_body<ListAssetsForLicenseAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1758,6 +1791,7 @@ pub fn list_associations_for_license_configuration(req: ListAssociationsForLicen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListAssociationsForLicenseConfiguration", method: "LicenseManager/ListAssociationsForLicenseConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associations_for_license_configuration_match(f) }, { res, mode => distilled.json_body<ListAssociationsForLicenseConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1809,6 +1843,7 @@ pub fn list_distributed_grants(req: ListDistributedGrantsRequest) -> ListDistrib
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListDistributedGrants", method: "LicenseManager/ListDistributedGrants", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distributed_grants_match(f) }, { res, mode => distilled.json_body<ListDistributedGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1892,7 @@ pub fn list_failures_for_license_configuration_operations(req: ListFailuresForLi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListFailuresForLicenseConfigurationOperations", method: "LicenseManager/ListFailuresForLicenseConfigurationOperations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_failures_for_license_configuration_operations_match(f) }, { res, mode => distilled.json_body<ListFailuresForLicenseConfigurationOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1904,6 +1940,7 @@ pub fn list_license_asset_groups(req: ListLicenseAssetGroupsRequest) -> ListLice
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListLicenseAssetGroups", method: "LicenseManager/ListLicenseAssetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_asset_groups_match(f) }, { res, mode => distilled.json_body<ListLicenseAssetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +1990,7 @@ pub fn list_license_asset_rulesets(req: ListLicenseAssetRulesetsRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListLicenseAssetRulesets", method: "LicenseManager/ListLicenseAssetRulesets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_asset_rulesets_match(f) }, { res, mode => distilled.json_body<ListLicenseAssetRulesetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2003,6 +2041,7 @@ pub fn list_license_configurations(req: ListLicenseConfigurationsRequest) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListLicenseConfigurations", method: "LicenseManager/ListLicenseConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_configurations_match(f) }, { res, mode => distilled.json_body<ListLicenseConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2053,6 +2092,7 @@ pub fn list_license_configurations_for_organization(req: ListLicenseConfiguratio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListLicenseConfigurationsForOrganization", method: "LicenseManager/ListLicenseConfigurationsForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_configurations_for_organization_match(f) }, { res, mode => distilled.json_body<ListLicenseConfigurationsForOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2100,6 +2140,7 @@ pub fn list_license_conversion_tasks(req: ListLicenseConversionTasksRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListLicenseConversionTasks", method: "LicenseManager/ListLicenseConversionTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_conversion_tasks_match(f) }, { res, mode => distilled.json_body<ListLicenseConversionTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2151,6 +2192,7 @@ pub fn list_license_manager_report_generators(req: ListLicenseManagerReportGener
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListLicenseManagerReportGenerators", method: "LicenseManager/ListLicenseManagerReportGenerators", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_manager_report_generators_match(f) }, { res, mode => distilled.json_body<ListLicenseManagerReportGeneratorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2202,6 +2244,7 @@ pub fn list_licenses(req: ListLicensesRequest) -> ListLicensesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListLicenses", method: "LicenseManager/ListLicenses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_licenses_match(f) }, { res, mode => distilled.json_body<ListLicensesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2249,6 +2292,7 @@ pub fn list_license_specifications_for_resource(req: ListLicenseSpecificationsFo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListLicenseSpecificationsForResource", method: "LicenseManager/ListLicenseSpecificationsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_specifications_for_resource_match(f) }, { res, mode => distilled.json_body<ListLicenseSpecificationsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2295,6 +2339,7 @@ pub fn list_license_versions(req: ListLicenseVersionsRequest) -> ListLicenseVers
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListLicenseVersions", method: "LicenseManager/ListLicenseVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_versions_match(f) }, { res, mode => distilled.json_body<ListLicenseVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2347,6 +2392,7 @@ pub fn list_received_grants(req: ListReceivedGrantsRequest) -> ListReceivedGrant
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListReceivedGrants", method: "LicenseManager/ListReceivedGrants", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_received_grants_match(f) }, { res, mode => distilled.json_body<ListReceivedGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2399,6 +2445,7 @@ pub fn list_received_grants_for_organization(req: ListReceivedGrantsForOrganizat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListReceivedGrantsForOrganization", method: "LicenseManager/ListReceivedGrantsForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_received_grants_for_organization_match(f) }, { res, mode => distilled.json_body<ListReceivedGrantsForOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2451,6 +2498,7 @@ pub fn list_received_licenses(req: ListReceivedLicensesRequest) -> ListReceivedL
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListReceivedLicenses", method: "LicenseManager/ListReceivedLicenses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_received_licenses_match(f) }, { res, mode => distilled.json_body<ListReceivedLicensesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2502,6 +2550,7 @@ pub fn list_received_licenses_for_organization(req: ListReceivedLicensesForOrgan
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListReceivedLicensesForOrganization", method: "LicenseManager/ListReceivedLicensesForOrganization", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_received_licenses_for_organization_match(f) }, { res, mode => distilled.json_body<ListReceivedLicensesForOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2554,6 +2603,7 @@ pub fn list_resource_inventory(req: ListResourceInventoryRequest) -> ListResourc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListResourceInventory", method: "LicenseManager/ListResourceInventory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_inventory_match(f) }, { res, mode => distilled.json_body<ListResourceInventoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2604,6 +2654,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListTagsForResource", method: "LicenseManager/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2651,6 +2702,7 @@ pub fn list_tokens(req: ListTokensRequest) -> ListTokensResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListTokens", method: "LicenseManager/ListTokens", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tokens_match(f) }, { res, mode => distilled.json_body<ListTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2702,6 +2754,7 @@ pub fn list_usage_for_license_configuration(req: ListUsageForLicenseConfiguratio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.ListUsageForLicenseConfiguration", method: "LicenseManager/ListUsageForLicenseConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_usage_for_license_configuration_match(f) }, { res, mode => distilled.json_body<ListUsageForLicenseConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2750,6 +2803,7 @@ pub fn reject_grant(req: RejectGrantRequest) -> RejectGrantResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.RejectGrant", method: "LicenseManager/RejectGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_grant_match(f) }, { res, mode => distilled.json_body<RejectGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2800,6 +2854,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.TagResource", method: "LicenseManager/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2847,6 +2902,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.UntagResource", method: "LicenseManager/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2900,6 +2956,7 @@ pub fn update_license_asset_group(req: UpdateLicenseAssetGroupRequest) -> Update
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.UpdateLicenseAssetGroup", method: "LicenseManager/UpdateLicenseAssetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_license_asset_group_match(f) }, { res, mode => distilled.json_body<UpdateLicenseAssetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2950,6 +3007,7 @@ pub fn update_license_asset_ruleset(req: UpdateLicenseAssetRulesetRequest) -> Up
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.UpdateLicenseAssetRuleset", method: "LicenseManager/UpdateLicenseAssetRuleset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_license_asset_ruleset_match(f) }, { res, mode => distilled.json_body<UpdateLicenseAssetRulesetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3008,6 +3066,7 @@ pub fn update_license_configuration(req: UpdateLicenseConfigurationRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.UpdateLicenseConfiguration", method: "LicenseManager/UpdateLicenseConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_license_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3067,6 +3126,7 @@ pub fn update_license_manager_report_generator(req: UpdateLicenseManagerReportGe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.UpdateLicenseManagerReportGenerator", method: "LicenseManager/UpdateLicenseManagerReportGenerator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_license_manager_report_generator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3124,6 +3184,7 @@ pub fn update_license_specifications_for_resource(req: UpdateLicenseSpecificatio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.UpdateLicenseSpecificationsForResource", method: "LicenseManager/UpdateLicenseSpecificationsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_license_specifications_for_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3177,6 +3238,7 @@ pub fn update_service_settings(req: UpdateServiceSettingsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LicenseManager.UpdateServiceSettings", method: "LicenseManager/UpdateServiceSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

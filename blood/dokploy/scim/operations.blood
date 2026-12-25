@@ -26,6 +26,7 @@ pub fn delete_scim_provider(req: DeleteScimProviderRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteScimProvider", method: "Scim/DeleteScimProvider", system: "dokploy-api", attributes: [("url.template", .Str("/scim.deleteProvider"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scim_provider_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn generate_scim_token(req: GenerateScimTokenRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.GenerateScimToken", method: "Scim/GenerateScimToken", system: "dokploy-api", attributes: [("url.template", .Str("/scim.generateToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_scim_token_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +81,7 @@ pub fn list_scim_providers(req: ListScimProvidersRequest) -> std.json.Value
     let target: str = "/scim.listProviders"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListScimProviders", method: "Scim/ListScimProviders", system: "dokploy-api", attributes: [("url.template", .Str("/scim.listProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_scim_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -17,6 +17,7 @@ pub fn create_integrations_jira_forge_installation_forge_token(req: CreateIntegr
     let target: str = "/api/v4/integrations/jira_forge/installation/forge_token"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateIntegrationsJiraForgeInstallationForgeToken", method: "GitLabJiraForgeInstallation/CreateIntegrationsJiraForgeInstallationForgeToken", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/integrations/jira_forge/installation/forge_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBasicSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn delete_integrations_jira_forge_installation(req: DeleteIntegrationsJiraFo
     let target: str = "/api/v4/integrations/jira_forge/installation"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteIntegrationsJiraForgeInstallation", method: "GitLabJiraForgeInstallation/DeleteIntegrationsJiraForgeInstallation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/integrations/jira_forge/installation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBasicSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn put_integrations_jira_forge_installation(req: PutIntegrationsJiraForgeIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutIntegrationsJiraForgeInstallation", method: "GitLabJiraForgeInstallation/PutIntegrationsJiraForgeInstallation", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/integrations/jira_forge/installation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBasicSuccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

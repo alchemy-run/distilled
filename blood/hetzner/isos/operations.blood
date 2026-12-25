@@ -18,6 +18,7 @@ pub fn get_iso(req: GetIsoRequest) -> GetIsoResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/isos/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetIso", method: "Isos/GetIso", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetIsoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn list_isos(req: ListIsosRequest) -> ListIsosResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListIsos", method: "Isos/ListIsos", system: "hetzner-api", attributes: [("url.template", .Str("/isos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("architecture", distilled.told(req.architecture)), ("include_architecture_wildcard", distilled.told(req.include_architecture_wildcard)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListIsosResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

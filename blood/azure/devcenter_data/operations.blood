@@ -43,6 +43,7 @@ pub fn capture_dev_box_snapshot(req: CaptureDevBoxSnapshotRequest) -> CaptureDev
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.CaptureDevBoxSnapshot", method: "DevcenterData/CaptureDevBoxSnapshot", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}:captureSnapshot")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => capture_dev_box_snapshot_match(f) }, { res, mode => capture_dev_box_snapshot_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn create_dev_box_customization_group(req: CreateDevBoxCustomizationGroupReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.CreateDevBoxCustomizationGroup", method: "DevcenterData/CreateDevBoxCustomizationGroup", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/customizationGroups/{customizationGroupName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone())), ("azure.customization_group_name", .Str(req.customization_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("customizationGroupName", distilled.to_value(req.customization_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dev_box_customization_group_match(f) }, { res, mode => distilled.json_body<CustomizationGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn create_dev_box_dev_box(req: CreateDevBoxDevBoxRequest) -> CreateDevBoxDev
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.CreateDevBoxDevBox", method: "DevcenterData/CreateDevBoxDevBox", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name))], [], [], [("Location", "location"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => create_dev_box_dev_box_match(f) }, { res, mode => create_dev_box_dev_box_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +195,7 @@ pub fn delete_dev_box_dev_box(req: DeleteDevBoxDevBoxRequest) -> DeleteDevBoxDev
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DevcenterData.DeleteDevBoxDevBox", method: "DevcenterData/DeleteDevBoxDevBox", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name))], [], [], [("Location", "location"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => delete_dev_box_dev_box_match(f) }, { res, mode => delete_dev_box_dev_box_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +246,7 @@ pub fn delete_environment_environment(req: DeleteEnvironmentEnvironmentRequest) 
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DevcenterData.DeleteEnvironmentEnvironment", method: "DevcenterData/DeleteEnvironmentEnvironment", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name)), ("force", distilled.told(req.force))], [], [], [("Location", "location"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => delete_environment_environment_match(f) }, { res, mode => delete_environment_environment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +293,7 @@ pub fn dev_boxes_delay_action(req: DevBoxesDelayActionRequest) -> DevBoxAction
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.DevBoxesDelayAction", method: "DevcenterData/DevBoxesDelayAction", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/actions/{actionName}:delay")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("actionName", distilled.to_value(req.action_name)), ("until", distilled.to_value(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_boxes_delay_action_match(f) }, { res, mode => distilled.json_body<DevBoxAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +340,7 @@ pub fn dev_boxes_delay_actions(req: DevBoxesDelayActionsRequest) -> PagedDevBoxA
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.DevBoxesDelayActions", method: "DevcenterData/DevBoxesDelayActions", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/actions:delay")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("until", distilled.to_value(req.until)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_boxes_delay_actions_match(f) }, { res, mode => distilled.json_body<PagedDevBoxActionDelayResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +425,7 @@ pub fn dev_boxes_repair_dev_box(req: DevBoxesRepairDevBoxRequest) -> DevBoxesRep
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.DevBoxesRepairDevBox", method: "DevcenterData/DevBoxesRepairDevBox", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}:repair")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => dev_boxes_repair_dev_box_match(f) }, { res, mode => dev_boxes_repair_dev_box_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +471,7 @@ pub fn dev_boxes_skip_action(req: DevBoxesSkipActionRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.DevBoxesSkipAction", method: "DevcenterData/DevBoxesSkipAction", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/actions/{actionName}:skip")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dev_boxes_skip_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -521,6 +530,7 @@ pub fn environments_create_or_replace_environment(req: EnvironmentsCreateOrRepla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.EnvironmentsCreateOrReplaceEnvironment", method: "DevcenterData/EnvironmentsCreateOrReplaceEnvironment", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => environments_create_or_replace_environment_match(f) }, { res, mode => environments_create_or_replace_environment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +576,7 @@ pub fn environments_delay_action(req: EnvironmentsDelayActionRequest) -> Environ
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.EnvironmentsDelayAction", method: "DevcenterData/EnvironmentsDelayAction", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}/actions/{actionName}:delay")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name)), ("actionName", distilled.to_value(req.action_name)), ("until", distilled.to_value(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => environments_delay_action_match(f) }, { res, mode => distilled.json_body<EnvironmentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +621,7 @@ pub fn environments_skip_action(req: EnvironmentsSkipActionRequest) -> ()
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.EnvironmentsSkipAction", method: "DevcenterData/EnvironmentsSkipAction", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}/actions/{actionName}:skip")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => environments_skip_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +665,7 @@ pub fn get_dev_box_action(req: GetDevBoxActionRequest) -> DevBoxAction
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxAction", method: "DevcenterData/GetDevBoxAction", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/actions/{actionName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_action_match(f) }, { res, mode => distilled.json_body<DevBoxAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -697,6 +710,7 @@ pub fn get_dev_box_customization_group(req: GetDevBoxCustomizationGroupRequest) 
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxCustomizationGroup", method: "DevcenterData/GetDevBoxCustomizationGroup", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/customizationGroups/{customizationGroupName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone())), ("azure.customization_group_name", .Str(req.customization_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("customizationGroupName", distilled.to_value(req.customization_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_customization_group_match(f) }, { res, mode => distilled.json_body<CustomizationGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +753,7 @@ pub fn get_dev_box_customization_task_definitions(req: GetDevBoxCustomizationTas
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxCustomizationTaskDefinitions", method: "DevcenterData/GetDevBoxCustomizationTaskDefinitions", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/catalogs/{catalogName}/customizationTasks/{taskName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_customization_task_definitions_match(f) }, { res, mode => distilled.json_body<CustomizationTaskDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +799,7 @@ pub fn get_dev_box_customization_task_log(req: GetDevBoxCustomizationTaskLogRequ
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxCustomizationTaskLog", method: "DevcenterData/GetDevBoxCustomizationTaskLog", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/customizationGroups/{customizationGroupName}/logs/{customizationTaskId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone())), ("azure.customization_group_name", .Str(req.customization_group_name.clone())), ("azure.customization_task_id", .Str(req.customization_task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("customizationGroupName", distilled.to_value(req.customization_group_name)), ("customizationTaskId", distilled.to_value(req.customization_task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_customization_task_log_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +840,7 @@ pub fn get_dev_box_dev_box_by_user(req: GetDevBoxDevBoxByUserRequest) -> DevBox
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxDevBoxByUser", method: "DevcenterData/GetDevBoxDevBoxByUser", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_dev_box_by_user_match(f) }, { res, mode => distilled.json_body<DevBox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +880,7 @@ pub fn get_dev_box_imaging_task_log(req: GetDevBoxImagingTaskLogRequest) -> str
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxImagingTaskLog", method: "DevcenterData/GetDevBoxImagingTaskLog", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/imageBuildLogs/{imageBuildLogId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.image_build_log_id", .Str(req.image_build_log_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("imageBuildLogId", distilled.to_value(req.image_build_log_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_imaging_task_log_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -907,6 +925,7 @@ pub fn get_dev_box_operation(req: GetDevBoxOperationRequest) -> DevBoxOperation
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxOperation", method: "DevcenterData/GetDevBoxOperation", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/operations/{operationId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_operation_match(f) }, { res, mode => distilled.json_body<DevBoxOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +965,7 @@ pub fn get_dev_box_pool(req: GetDevBoxPoolRequest) -> Pool
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxPool", method: "DevcenterData/GetDevBoxPool", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/pools/{poolName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.pool_name", .Str(req.pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("poolName", distilled.to_value(req.pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_pool_match(f) }, { res, mode => distilled.json_body<Pool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1007,7 @@ pub fn get_dev_box_remote_connection(req: GetDevBoxRemoteConnectionRequest) -> R
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxRemoteConnection", method: "DevcenterData/GetDevBoxRemoteConnection", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/remoteConnection")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name))], [], ["cloudPcConnectionUrl", "rdpConnectionUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_remote_connection_match(f) }, { res, mode => distilled.json_body<RemoteConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1049,7 @@ pub fn get_dev_box_schedule_by_pool(req: GetDevBoxScheduleByPoolRequest) -> Sche
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxScheduleByPool", method: "DevcenterData/GetDevBoxScheduleByPool", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/pools/{poolName}/schedules/{scheduleName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.pool_name", .Str(req.pool_name.clone())), ("azure.schedule_name", .Str(req.schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("poolName", distilled.to_value(req.pool_name)), ("scheduleName", distilled.to_value(req.schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_schedule_by_pool_match(f) }, { res, mode => distilled.json_body<Schedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1072,6 +1094,7 @@ pub fn get_dev_box_snapshot(req: GetDevBoxSnapshotRequest) -> DevBoxSnapshot
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevBoxSnapshot", method: "DevcenterData/GetDevBoxSnapshot", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/snapshots/{snapshotId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone())), ("azure.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_box_snapshot_match(f) }, { res, mode => distilled.json_body<DevBoxSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1109,6 +1132,7 @@ pub fn get_dev_center_project(req: GetDevCenterProjectRequest) -> Project
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevCenterProject", method: "DevcenterData/GetDevCenterProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_center_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1148,6 +1172,7 @@ pub fn get_dev_center_project_abilities(req: GetDevCenterProjectAbilitiesRequest
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetDevCenterProjectAbilities", method: "DevcenterData/GetDevCenterProjectAbilities", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/abilities")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dev_center_project_abilities_match(f) }, { res, mode => distilled.json_body<ProjectAbilities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1190,6 +1215,7 @@ pub fn get_environment_action(req: GetEnvironmentActionRequest) -> EnvironmentAc
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetEnvironmentAction", method: "DevcenterData/GetEnvironmentAction", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}/actions/{actionName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_action_match(f) }, { res, mode => distilled.json_body<EnvironmentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1228,6 +1254,7 @@ pub fn get_environment_catalog(req: GetEnvironmentCatalogRequest) -> Catalog
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetEnvironmentCatalog", method: "DevcenterData/GetEnvironmentCatalog", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/catalogs/{catalogName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_catalog_match(f) }, { res, mode => distilled.json_body<Catalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1295,7 @@ pub fn get_environment_environment_by_user(req: GetEnvironmentEnvironmentByUserR
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetEnvironmentEnvironmentByUser", method: "DevcenterData/GetEnvironmentEnvironmentByUser", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_environment_by_user_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1336,7 @@ pub fn get_environment_environment_definition(req: GetEnvironmentEnvironmentDefi
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetEnvironmentEnvironmentDefinition", method: "DevcenterData/GetEnvironmentEnvironmentDefinition", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/catalogs/{catalogName}/environmentDefinitions/{definitionName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone())), ("azure.definition_name", .Str(req.definition_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("definitionName", distilled.to_value(req.definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_environment_definition_match(f) }, { res, mode => distilled.json_body<EnvironmentDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1352,6 +1381,7 @@ pub fn get_environment_environment_type_abilities(req: GetEnvironmentEnvironment
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetEnvironmentEnvironmentTypeAbilities", method: "DevcenterData/GetEnvironmentEnvironmentTypeAbilities", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/environmentTypes/{environmentTypeName}/users/{userId}/abilities")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.environment_type_name", .Str(req.environment_type_name.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("environmentTypeName", distilled.to_value(req.environment_type_name)), ("userId", distilled.to_value(req.user_id)), ("top", distilled.told(req.top))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_environment_type_abilities_match(f) }, { res, mode => distilled.json_body<EnvironmentTypeAbilities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1390,6 +1420,7 @@ pub fn get_environment_environment_types(req: GetEnvironmentEnvironmentTypesRequ
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetEnvironmentEnvironmentTypes", method: "DevcenterData/GetEnvironmentEnvironmentTypes", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/environmentTypes/{environmentTypeName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.environment_type_name", .Str(req.environment_type_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("environmentTypeName", distilled.to_value(req.environment_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_environment_types_match(f) }, { res, mode => distilled.json_body<EnvironmentType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1433,6 +1464,7 @@ pub fn get_environment_logs_by_operation(req: GetEnvironmentLogsByOperationReque
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetEnvironmentLogsByOperation", method: "DevcenterData/GetEnvironmentLogsByOperation", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}/operations/{operationId}/logs")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_logs_by_operation_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1507,7 @@ pub fn get_environment_operation(req: GetEnvironmentOperationRequest) -> Environ
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetEnvironmentOperation", method: "DevcenterData/GetEnvironmentOperation", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}/operations/{operationId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_operation_match(f) }, { res, mode => distilled.json_body<EnvironmentOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1516,6 +1549,7 @@ pub fn get_environment_outputs(req: GetEnvironmentOutputsRequest) -> Environment
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetEnvironmentOutputs", method: "DevcenterData/GetEnvironmentOutputs", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}/outputs")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_outputs_match(f) }, { res, mode => distilled.json_body<EnvironmentOutputs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1555,6 +1589,7 @@ pub fn get_operation_status(req: GetOperationStatusRequest) -> OperationStatus
     distilled.push_query(mut target, "api-version", "2025-02-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DevcenterData.GetOperationStatus", method: "DevcenterData/GetOperationStatus", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/operationstatuses/{operationId}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operation_status_match(f) }, { res, mode => distilled.json_body<OperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1598,6 +1633,7 @@ pub fn list_dev_box_actions(req: ListDevBoxActionsRequest) -> PagedDevBoxAction
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxActions", method: "DevcenterData/ListDevBoxActions", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/actions")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_actions_match(f) }, { res, mode => distilled.json_body<PagedDevBoxAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1668,6 +1704,7 @@ pub fn list_dev_box_all_dev_boxes(req: ListDevBoxAllDevBoxesRequest) -> PagedDev
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxAllDevBoxes", method: "DevcenterData/ListDevBoxAllDevBoxes", system: "azure-api", attributes: [("url.template", .Str("/devboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_all_dev_boxes_match(f) }, { res, mode => distilled.json_body<PagedDevBox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1740,6 +1777,7 @@ pub fn list_dev_box_all_dev_boxes_by_user(req: ListDevBoxAllDevBoxesByUserReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxAllDevBoxesByUser", method: "DevcenterData/ListDevBoxAllDevBoxesByUser", system: "azure-api", attributes: [("url.template", .Str("/users/{userId}/devboxes")), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("userId", distilled.to_value(req.user_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_all_dev_boxes_by_user_match(f) }, { res, mode => distilled.json_body<PagedDevBox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1858,7 @@ pub fn list_dev_box_customization_groups(req: ListDevBoxCustomizationGroupsReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxCustomizationGroups", method: "DevcenterData/ListDevBoxCustomizationGroups", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/customizationGroups")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("include", distilled.told(req.include)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_customization_groups_match(f) }, { res, mode => distilled.json_body<PagedCustomizationGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1892,6 +1931,7 @@ pub fn list_dev_box_customization_task_definitions_by_project(req: ListDevBoxCus
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxCustomizationTaskDefinitionsByProject", method: "DevcenterData/ListDevBoxCustomizationTaskDefinitionsByProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/customizationTasks")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_customization_task_definitions_by_project_match(f) }, { res, mode => distilled.json_body<PagedCustomizationTaskDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1966,6 +2006,7 @@ pub fn list_dev_box_dev_boxes_by_user(req: ListDevBoxDevBoxesByUserRequest) -> P
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxDevBoxesByUser", method: "DevcenterData/ListDevBoxDevBoxesByUser", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_dev_boxes_by_user_match(f) }, { res, mode => distilled.json_body<PagedDevBox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2042,6 +2083,7 @@ pub fn list_dev_box_operations(req: ListDevBoxOperationsRequest) -> PagedDevBoxO
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxOperations", method: "DevcenterData/ListDevBoxOperations", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/operations")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_operations_match(f) }, { res, mode => distilled.json_body<PagedDevBoxOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2156,7 @@ pub fn list_dev_box_pools(req: ListDevBoxPoolsRequest) -> PagedPool
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxPools", method: "DevcenterData/ListDevBoxPools", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/pools")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_pools_match(f) }, { res, mode => distilled.json_body<PagedPool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2188,6 +2231,7 @@ pub fn list_dev_box_schedules_by_pool(req: ListDevBoxSchedulesByPoolRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxSchedulesByPool", method: "DevcenterData/ListDevBoxSchedulesByPool", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/pools/{poolName}/schedules")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.pool_name", .Str(req.pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("poolName", distilled.to_value(req.pool_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_schedules_by_pool_match(f) }, { res, mode => distilled.json_body<PagedSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2260,6 +2304,7 @@ pub fn list_dev_box_schedules_by_project(req: ListDevBoxSchedulesByProjectReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxSchedulesByProject", method: "DevcenterData/ListDevBoxSchedulesByProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/schedules")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_schedules_by_project_match(f) }, { res, mode => distilled.json_body<PagedSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2336,6 +2381,7 @@ pub fn list_dev_box_snapshots(req: ListDevBoxSnapshotsRequest) -> PagedDevBoxSna
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevBoxSnapshots", method: "DevcenterData/ListDevBoxSnapshots", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}/snapshots")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_box_snapshots_match(f) }, { res, mode => distilled.json_body<PagedDevBoxSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2406,6 +2452,7 @@ pub fn list_dev_center_projects(req: ListDevCenterProjectsRequest) -> PagedProje
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListDevCenterProjects", method: "DevcenterData/ListDevCenterProjects", system: "azure-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dev_center_projects_match(f) }, { res, mode => distilled.json_body<PagedProject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2482,6 +2529,7 @@ pub fn list_environment_actions(req: ListEnvironmentActionsRequest) -> PagedEnvi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListEnvironmentActions", method: "DevcenterData/ListEnvironmentActions", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}/actions")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_actions_match(f) }, { res, mode => distilled.json_body<PagedEnvironmentAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2554,6 +2602,7 @@ pub fn list_environment_catalogs_by_project(req: ListEnvironmentCatalogsByProjec
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListEnvironmentCatalogsByProject", method: "DevcenterData/ListEnvironmentCatalogsByProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/catalogs")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_catalogs_by_project_match(f) }, { res, mode => distilled.json_body<PagedCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2628,6 +2677,7 @@ pub fn list_environment_environment_definitions_by_catalog(req: ListEnvironmentE
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListEnvironmentEnvironmentDefinitionsByCatalog", method: "DevcenterData/ListEnvironmentEnvironmentDefinitionsByCatalog", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/catalogs/{catalogName}/environmentDefinitions")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("catalogName", distilled.to_value(req.catalog_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_environment_definitions_by_catalog_match(f) }, { res, mode => distilled.json_body<PagedEnvironmentDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2700,6 +2750,7 @@ pub fn list_environment_environment_definitions_by_project(req: ListEnvironmentE
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListEnvironmentEnvironmentDefinitionsByProject", method: "DevcenterData/ListEnvironmentEnvironmentDefinitionsByProject", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/environmentDefinitions")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_environment_definitions_by_project_match(f) }, { res, mode => distilled.json_body<PagedEnvironmentDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2772,6 +2823,7 @@ pub fn list_environment_environments(req: ListEnvironmentEnvironmentsRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListEnvironmentEnvironments", method: "DevcenterData/ListEnvironmentEnvironments", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/environments")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_environments_match(f) }, { res, mode => distilled.json_body<PagedEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2846,6 +2898,7 @@ pub fn list_environment_environments_by_user(req: ListEnvironmentEnvironmentsByU
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListEnvironmentEnvironmentsByUser", method: "DevcenterData/ListEnvironmentEnvironmentsByUser", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_environments_by_user_match(f) }, { res, mode => distilled.json_body<PagedEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2918,6 +2971,7 @@ pub fn list_environment_environment_types(req: ListEnvironmentEnvironmentTypesRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListEnvironmentEnvironmentTypes", method: "DevcenterData/ListEnvironmentEnvironmentTypes", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/environmentTypes")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_environment_types_match(f) }, { res, mode => distilled.json_body<PagedEnvironmentType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2994,6 +3048,7 @@ pub fn list_environment_operations(req: ListEnvironmentOperationsRequest) -> Pag
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-02-01")? }
     let op = described(distilled.Operation { name: "DevcenterData.ListEnvironmentOperations", method: "DevcenterData/ListEnvironmentOperations", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}/operations")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_operations_match(f) }, { res, mode => distilled.json_body<PagedEnvironmentOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3076,6 +3131,7 @@ pub fn patch_environment_environment(req: PatchEnvironmentEnvironmentRequest) ->
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.PatchEnvironmentEnvironment", method: "DevcenterData/PatchEnvironmentEnvironment", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/environments/{environmentName}")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_environment_environment_match(f) }, { res, mode => distilled.json_body<Environment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3124,6 +3180,7 @@ pub fn restart_dev_box_dev_box(req: RestartDevBoxDevBoxRequest) -> RestartDevBox
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.RestartDevBoxDevBox", method: "DevcenterData/RestartDevBoxDevBox", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}:restart")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => restart_dev_box_dev_box_match(f) }, { res, mode => restart_dev_box_dev_box_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3173,6 +3230,7 @@ pub fn restore_dev_box_snapshot(req: RestoreDevBoxSnapshotRequest) -> RestoreDev
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.RestoreDevBoxSnapshot", method: "DevcenterData/RestoreDevBoxSnapshot", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}:restoreSnapshot")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => restore_dev_box_snapshot_match(f) }, { res, mode => restore_dev_box_snapshot_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3221,6 +3279,7 @@ pub fn start_dev_box_dev_box(req: StartDevBoxDevBoxRequest) -> StartDevBoxDevBox
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.StartDevBoxDevBox", method: "DevcenterData/StartDevBoxDevBox", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}:start")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => start_dev_box_dev_box_match(f) }, { res, mode => start_dev_box_dev_box_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3272,6 +3331,7 @@ pub fn stop_dev_box_dev_box(req: StopDevBoxDevBoxRequest) -> StopDevBoxDevBoxRes
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.StopDevBoxDevBox", method: "DevcenterData/StopDevBoxDevBox", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/users/{userId}/devboxes/{devBoxName}:stop")), ("azure.project_name", .Str(req.project_name.clone())), ("azure.user_id", .Str(req.user_id.clone())), ("azure.dev_box_name", .Str(req.dev_box_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name)), ("userId", distilled.to_value(req.user_id)), ("devBoxName", distilled.to_value(req.dev_box_name)), ("hibernate", distilled.told(req.hibernate))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => stop_dev_box_dev_box_match(f) }, { res, mode => stop_dev_box_dev_box_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3322,6 +3382,7 @@ pub fn validate_dev_box_customization_tasks_action(req: ValidateDevBoxCustomizat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DevcenterData.ValidateDevBoxCustomizationTasksAction", method: "DevcenterData/ValidateDevBoxCustomizationTasksAction", system: "azure-api", attributes: [("url.template", .Str("/projects/{projectName}/customizationTasks:validateGroup")), ("azure.project_name", .Str(req.project_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectName", distilled.to_value(req.project_name))], [], [], [("Location", "location"), ("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => validate_dev_box_customization_tasks_action_match(f) }, { res, mode => validate_dev_box_customization_tasks_action_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

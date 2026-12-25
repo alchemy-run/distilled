@@ -30,6 +30,7 @@ pub fn accept_device_invite(req: AcceptDeviceInviteRequest) -> AcceptDeviceInvit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.AcceptDeviceInvite", method: "Tailscale/AcceptDeviceInvite", system: "tailscale-api", attributes: [("url.template", .Str("/device-invites/-/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["invite"], [], []) }
     match move distilled.execute(op, to, call, { f => accept_device_invite_match(f) }, { res, mode => distilled.json_body<AcceptDeviceInviteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn approve_user(req: ApproveUserRequest) -> ()
     target.push("/approve")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tailscale.ApproveUser", method: "Tailscale/ApproveUser", system: "tailscale-api", attributes: [("url.template", .Str("/users/{userId}/approve")), ("tailscale.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn authorize_device(req: AuthorizeDeviceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.AuthorizeDevice", method: "Tailscale/AuthorizeDevice", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/authorized")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn batch_update_custom_device_posture_attributes(req: BatchUpdateCustomDevic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.BatchUpdateCustomDevicePostureAttributes", method: "Tailscale/BatchUpdateCustomDevicePostureAttributes", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/device-attributes")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_custom_device_posture_attributes_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +181,7 @@ pub fn create_device_invites(req: CreateDeviceInvitesRequest) -> Vec<DeviceInvit
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.CreateDeviceInvites", method: "Tailscale/CreateDeviceInvites", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/device-invites")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], ["inviteUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_device_invites_match(f) }, { res, mode => distilled.json_body<Vec<DeviceInvite>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn create_key(req: CreateKeyRequest) -> Key
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.CreateKey", method: "Tailscale/CreateKey", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/keys")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => create_key_match(f) }, { res, mode => distilled.json_body<Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -274,6 +280,7 @@ pub fn create_o_auth_app(req: CreateOAuthAppRequest) -> OAuthApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.CreateOAuthApp", method: "Tailscale/CreateOAuthApp", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/oauth-apps")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => create_o_auth_app_match(f) }, { res, mode => distilled.json_body<OAuthApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,7 +298,7 @@ pub fn create_o_auth_app(req: CreateOAuthAppRequest) -> OAuthApp
 pub fn create_o_auth_token(req: CreateOAuthTokenRequest) -> OAuthTokenResponse
     needs { distilled.Runtime, tailscale.Credentials }
     fails { tailscale.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = distilled.anonymous(tailscale.endpoint()?)
+    let to = distilled.anonymous(tailscale.endpoint_unsigned())
     let target: str = "/oauth/token"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -308,6 +315,7 @@ pub fn create_o_auth_token(req: CreateOAuthTokenRequest) -> OAuthTokenResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Tailscale.CreateOAuthToken", method: "Tailscale/CreateOAuthToken", system: "tailscale-api", attributes: [("url.template", .Str("/oauth/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => tailscale.api_match(f) }, { res, mode => distilled.json_body<OAuthTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tailscale.api_error(found.id, failure)
@@ -343,6 +351,7 @@ pub fn create_posture_integration(req: CreatePostureIntegrationRequest) -> Postu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.CreatePostureIntegration", method: "Tailscale/CreatePostureIntegration", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/posture/integrations")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_posture_integration_match(f) }, { res, mode => distilled.json_body<PostureIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +389,7 @@ pub fn create_user_invites(req: CreateUserInvitesRequest) -> Vec<UserInvite>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.CreateUserInvites", method: "Tailscale/CreateUserInvites", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/user-invites")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], ["inviteUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_user_invites_match(f) }, { res, mode => distilled.json_body<Vec<UserInvite>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +427,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> Webhook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.CreateWebhook", method: "Tailscale/CreateWebhook", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/webhooks")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], ["endpointUrl"], ["endpointUrl", "secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -453,6 +464,7 @@ pub fn delete_custom_device_posture_attributes(req: DeleteCustomDevicePostureAtt
     distilled.push_label(mut target, "attributeKey", req.attribute_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteCustomDevicePostureAttributes", method: "Tailscale/DeleteCustomDevicePostureAttributes", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/attributes/{attributeKey}")), ("tailscale.device_id", .Str(req.device_id.clone())), ("tailscale.attribute_key", .Str(req.attribute_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id)), ("attributeKey", distilled.to_value(req.attribute_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_device_posture_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +493,7 @@ pub fn delete_device(req: DeleteDeviceRequest) -> ()
     distilled.push_label(mut target, "deviceId", req.device_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteDevice", method: "Tailscale/DeleteDevice", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +519,7 @@ pub fn delete_device_invite(req: DeleteDeviceInviteRequest) -> ()
     distilled.push_label(mut target, "deviceInviteId", req.device_invite_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteDeviceInvite", method: "Tailscale/DeleteDeviceInvite", system: "tailscale-api", attributes: [("url.template", .Str("/device-invites/{deviceInviteId}")), ("tailscale.device_invite_id", .Str(req.device_invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceInviteId", distilled.to_value(req.device_invite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_device_invite_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +551,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> ()
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteKey", method: "Tailscale/DeleteKey", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/keys/{keyId}")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +582,7 @@ pub fn delete_o_auth_app(req: DeleteOAuthAppRequest) -> ()
     distilled.push_label(mut target, "appId", req.app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteOAuthApp", method: "Tailscale/DeleteOAuthApp", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/oauth-apps/{appId}")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_o_auth_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +611,7 @@ pub fn delete_posture_integration(req: DeletePostureIntegrationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeletePostureIntegration", method: "Tailscale/DeletePostureIntegration", system: "tailscale-api", attributes: [("url.template", .Str("/posture/integrations/{id}")), ("tailscale.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_posture_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -625,6 +642,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> ()
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteService", method: "Tailscale/DeleteService", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/services/{serviceName}")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +675,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     target.push("/delete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteUser", method: "Tailscale/DeleteUser", system: "tailscale-api", attributes: [("url.template", .Str("/users/{userId}/delete")), ("tailscale.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +704,7 @@ pub fn delete_user_invite(req: DeleteUserInviteRequest) -> ()
     distilled.push_label(mut target, "userInviteId", req.user_invite_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteUserInvite", method: "Tailscale/DeleteUserInvite", system: "tailscale-api", attributes: [("url.template", .Str("/user-invites/{userInviteId}")), ("tailscale.user_invite_id", .Str(req.user_invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userInviteId", distilled.to_value(req.user_invite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_invite_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -711,6 +731,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     distilled.push_label(mut target, "endpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteWebhook", method: "Tailscale/DeleteWebhook", system: "tailscale-api", attributes: [("url.template", .Str("/webhooks/{endpointId}")), ("tailscale.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +769,7 @@ pub fn disable_log_streaming(req: DisableLogStreamingRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/tailnet/{tailnet}/logging/{logType}/stream")), ("tailscale.tailnet", .Str(req.tailnet.clone()))]
     distilled.set_fact(mut facts, "tailscale.log_type", .Str(req.log_type.to_str()))
     let op = described(distilled.Operation { name: "Tailscale.DisableLogStreaming", method: "Tailscale/DisableLogStreaming", system: "tailscale-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("logType", distilled.to_value(req.log_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_log_streaming_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,7 +787,7 @@ pub fn disable_log_streaming(req: DisableLogStreamingRequest) -> ()
 pub fn exchange_o_auth_token(req: ExchangeOAuthTokenRequest) -> OAuthTokenResponse
     needs { distilled.Runtime, tailscale.Credentials }
     fails { tailscale.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = distilled.anonymous(tailscale.endpoint()?)
+    let to = distilled.anonymous(tailscale.endpoint_unsigned())
     let target: str = "/oauth/token-exchange"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -778,6 +800,7 @@ pub fn exchange_o_auth_token(req: ExchangeOAuthTokenRequest) -> OAuthTokenRespon
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Tailscale.ExchangeOAuthToken", method: "Tailscale/ExchangeOAuthToken", system: "tailscale-api", attributes: [("url.template", .Str("/oauth/token-exchange"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["jwt"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => tailscale.api_match(f) }, { res, mode => distilled.json_body<OAuthTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tailscale.api_error(found.id, failure)
@@ -802,6 +825,7 @@ pub fn expire_device_key(req: ExpireDeviceKeyRequest) -> ()
     target.push("/expire")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tailscale.ExpireDeviceKey", method: "Tailscale/ExpireDeviceKey", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/expire")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => expire_device_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +861,7 @@ pub fn get_aws_external_id(req: GetAwsExternalIdRequest) -> AwsExternalId
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.GetAwsExternalId", method: "Tailscale/GetAwsExternalId", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/aws-external-id")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aws_external_id_match(f) }, { res, mode => distilled.json_body<AwsExternalId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +890,7 @@ pub fn get_contacts(req: GetContactsRequest) -> GetContactsResponse
     target.push("/contacts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetContacts", method: "Tailscale/GetContacts", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/contacts")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contacts_match(f) }, { res, mode => distilled.json_body<GetContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +921,7 @@ pub fn get_device(req: GetDeviceRequest) -> Device
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetDevice", method: "Tailscale/GetDevice", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_match(f) }, { res, mode => distilled.json_body<Device>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +948,7 @@ pub fn get_device_invite(req: GetDeviceInviteRequest) -> DeviceInvite
     distilled.push_label(mut target, "deviceInviteId", req.device_invite_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetDeviceInvite", method: "Tailscale/GetDeviceInvite", system: "tailscale-api", attributes: [("url.template", .Str("/device-invites/{deviceInviteId}")), ("tailscale.device_invite_id", .Str(req.device_invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceInviteId", distilled.to_value(req.device_invite_id))], [], ["inviteUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_device_invite_match(f) }, { res, mode => distilled.json_body<DeviceInvite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -949,6 +977,7 @@ pub fn get_device_posture_attributes(req: GetDevicePostureAttributesRequest) -> 
     target.push("/attributes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetDevicePostureAttributes", method: "Tailscale/GetDevicePostureAttributes", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/attributes")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_posture_attributes_match(f) }, { res, mode => distilled.json_body<DevicePostureAttributes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +1005,7 @@ pub fn get_dns_configuration(req: GetDnsConfigurationRequest) -> DnsConfiguratio
     target.push("/dns/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetDnsConfiguration", method: "Tailscale/GetDnsConfiguration", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/configuration")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_configuration_match(f) }, { res, mode => distilled.json_body<DnsConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1032,7 @@ pub fn get_dns_preferences(req: GetDnsPreferencesRequest) -> DnsPreferences
     target.push("/dns/preferences")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetDnsPreferences", method: "Tailscale/GetDnsPreferences", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/preferences")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_preferences_match(f) }, { res, mode => distilled.json_body<DnsPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1065,7 @@ pub fn get_key(req: GetKeyRequest) -> Key
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetKey", method: "Tailscale/GetKey", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/keys/{keyId}")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("keyId", distilled.to_value(req.key_id))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => get_key_match(f) }, { res, mode => distilled.json_body<Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1069,6 +1101,7 @@ pub fn get_log_streaming_configuration(req: GetLogStreamingConfigurationRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/tailnet/{tailnet}/logging/{logType}/stream")), ("tailscale.tailnet", .Str(req.tailnet.clone()))]
     distilled.set_fact(mut facts, "tailscale.log_type", .Str(req.log_type.to_str()))
     let op = described(distilled.Operation { name: "Tailscale.GetLogStreamingConfiguration", method: "Tailscale/GetLogStreamingConfiguration", system: "tailscale-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("logType", distilled.to_value(req.log_type))], [], ["gcsCredentials"], []) }
     match move distilled.execute(op, to, call, { f => get_log_streaming_configuration_match(f) }, { res, mode => distilled.json_body<LogstreamEndpointConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1105,6 +1138,7 @@ pub fn get_log_streaming_status(req: GetLogStreamingStatusRequest) -> LogstreamE
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/tailnet/{tailnet}/logging/{logType}/stream/status")), ("tailscale.tailnet", .Str(req.tailnet.clone()))]
     distilled.set_fact(mut facts, "tailscale.log_type", .Str(req.log_type.to_str()))
     let op = described(distilled.Operation { name: "Tailscale.GetLogStreamingStatus", method: "Tailscale/GetLogStreamingStatus", system: "tailscale-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("logType", distilled.to_value(req.log_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_log_streaming_status_match(f) }, { res, mode => distilled.json_body<LogstreamEndpointPublishingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1135,6 +1169,7 @@ pub fn get_o_auth_app(req: GetOAuthAppRequest) -> OAuthApp
     distilled.push_label(mut target, "appId", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetOAuthApp", method: "Tailscale/GetOAuthApp", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/oauth-apps/{appId}")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("appId", distilled.to_value(req.app_id))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_o_auth_app_match(f) }, { res, mode => distilled.json_body<OAuthApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1220,7 @@ pub fn get_policy_file(req: GetPolicyFileRequest) -> GetPolicyFileResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Tailscale.GetPolicyFile", method: "Tailscale/GetPolicyFile", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/acl")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("details", distilled.told(req.details)), ("Accept", distilled.told(req.accept))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_policy_file_match(f) }, { res, mode => get_policy_file_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1248,7 @@ pub fn get_posture_integration(req: GetPostureIntegrationRequest) -> PostureInte
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetPostureIntegration", method: "Tailscale/GetPostureIntegration", system: "tailscale-api", attributes: [("url.template", .Str("/posture/integrations/{id}")), ("tailscale.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_posture_integration_match(f) }, { res, mode => distilled.json_body<PostureIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1238,6 +1275,7 @@ pub fn get_posture_integrations(req: GetPostureIntegrationsRequest) -> GetPostur
     target.push("/posture/integrations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetPostureIntegrations", method: "Tailscale/GetPostureIntegrations", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/posture/integrations")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_posture_integrations_match(f) }, { res, mode => distilled.json_body<GetPostureIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1306,7 @@ pub fn get_service(req: GetServiceRequest) -> VIPServiceInfo
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetService", method: "Tailscale/GetService", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/services/{serviceName}")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_match(f) }, { res, mode => distilled.json_body<VIPServiceInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1306,6 +1345,7 @@ pub fn get_service_device_approval(req: GetServiceDeviceApprovalRequest) -> VIPS
     target.push("/approved")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetServiceDeviceApproval", method: "Tailscale/GetServiceDeviceApproval", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/services/{serviceName}/device/{deviceId}/approved")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.service_name", .Str(req.service_name.clone())), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("serviceName", distilled.to_value(req.service_name)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_device_approval_match(f) }, { res, mode => distilled.json_body<VIPServiceApproval>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1337,6 +1377,7 @@ pub fn get_split_dns(req: GetSplitDnsRequest) -> Map<str, Option<Vec<str>>>
     target.push("/dns/split-dns")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetSplitDns", method: "Tailscale/GetSplitDns", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/split-dns")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_split_dns_match(f) }, { res, mode => distilled.json_body<Map<str, Option<Vec<str>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1369,6 +1410,7 @@ pub fn get_tailnet_settings(req: GetTailnetSettingsRequest) -> TailnetSettings
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetTailnetSettings", method: "Tailscale/GetTailnetSettings", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/settings")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tailnet_settings_match(f) }, { res, mode => distilled.json_body<TailnetSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1396,6 +1438,7 @@ pub fn get_user(req: GetUserRequest) -> User
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetUser", method: "Tailscale/GetUser", system: "tailscale-api", attributes: [("url.template", .Str("/users/{userId}")), ("tailscale.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1421,6 +1464,7 @@ pub fn get_user_invite(req: GetUserInviteRequest) -> UserInvite
     distilled.push_label(mut target, "userInviteId", req.user_invite_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetUserInvite", method: "Tailscale/GetUserInvite", system: "tailscale-api", attributes: [("url.template", .Str("/user-invites/{userInviteId}")), ("tailscale.user_invite_id", .Str(req.user_invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userInviteId", distilled.to_value(req.user_invite_id))], [], ["inviteUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_user_invite_match(f) }, { res, mode => distilled.json_body<UserInvite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1446,6 +1490,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> Webhook
     distilled.push_label(mut target, "endpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.GetWebhook", method: "Tailscale/GetWebhook", system: "tailscale-api", attributes: [("url.template", .Str("/webhooks/{endpointId}")), ("tailscale.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], ["endpointUrl", "secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1487,6 +1532,7 @@ pub fn list_configuration_audit_logs(req: ListConfigurationAuditLogsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListConfigurationAuditLogs", method: "Tailscale/ListConfigurationAuditLogs", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/logging/configuration")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("actor", distilled.told(req.actor)), ("target", distilled.told(req.target)), ("event", distilled.told(req.event))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configuration_audit_logs_match(f) }, { res, mode => distilled.json_body<ListConfigurationAuditLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1515,6 +1561,7 @@ pub fn list_device_invites(req: ListDeviceInvitesRequest) -> Vec<DeviceInvite>
     target.push("/device-invites")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListDeviceInvites", method: "Tailscale/ListDeviceInvites", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/device-invites")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], ["inviteUrl"], []) }
     match move distilled.execute(op, to, call, { f => list_device_invites_match(f) }, { res, mode => distilled.json_body<Vec<DeviceInvite>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1547,6 +1594,7 @@ pub fn list_device_routes(req: ListDeviceRoutesRequest) -> DeviceRoutes
     target.push("/routes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListDeviceRoutes", method: "Tailscale/ListDeviceRoutes", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/routes")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_device_routes_match(f) }, { res, mode => distilled.json_body<DeviceRoutes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1573,6 +1621,7 @@ pub fn list_dns_nameservers(req: ListDnsNameserversRequest) -> ListDnsNameserver
     target.push("/dns/nameservers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListDnsNameservers", method: "Tailscale/ListDnsNameservers", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/nameservers")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_nameservers_match(f) }, { res, mode => distilled.json_body<ListDnsNameserversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1649,7 @@ pub fn list_dns_search_paths(req: ListDnsSearchPathsRequest) -> DnsSearchPaths
     target.push("/dns/searchpaths")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListDnsSearchPaths", method: "Tailscale/ListDnsSearchPaths", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/searchpaths")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_search_paths_match(f) }, { res, mode => distilled.json_body<DnsSearchPaths>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1635,6 +1685,7 @@ pub fn list_network_flow_logs(req: ListNetworkFlowLogsRequest) -> ListNetworkFlo
     distilled.push_query(mut target, "end", req.end)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListNetworkFlowLogs", method: "Tailscale/ListNetworkFlowLogs", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/logging/network")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_flow_logs_match(f) }, { res, mode => distilled.json_body<ListNetworkFlowLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1717,7 @@ pub fn list_o_auth_apps(req: ListOAuthAppsRequest) -> ListOAuthAppsResponse
     target.push("/oauth-apps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListOAuthApps", method: "Tailscale/ListOAuthApps", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/oauth-apps")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => list_o_auth_apps_match(f) }, { res, mode => distilled.json_body<ListOAuthAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1699,6 +1751,7 @@ pub fn list_service_hosts(req: ListServiceHostsRequest) -> ListServiceHostsRespo
     target.push("/devices")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListServiceHosts", method: "Tailscale/ListServiceHosts", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/services/{serviceName}/devices")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_hosts_match(f) }, { res, mode => distilled.json_body<ListServiceHostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1731,6 +1784,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     target.push("/services")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListServices", method: "Tailscale/ListServices", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/services")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1762,6 +1816,7 @@ pub fn list_tailnet_devices(req: ListTailnetDevicesRequest) -> ListTailnetDevice
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListTailnetDevices", method: "Tailscale/ListTailnetDevices", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/devices")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tailnet_devices_match(f) }, { res, mode => distilled.json_body<ListTailnetDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1798,6 +1853,7 @@ pub fn list_tailnet_keys(req: ListTailnetKeysRequest) -> ListTailnetKeysResponse
     distilled.push_query(mut target, "all", "${req.r#all}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListTailnetKeys", method: "Tailscale/ListTailnetKeys", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/keys")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("all", distilled.to_value(req.r#all))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => list_tailnet_keys_match(f) }, { res, mode => distilled.json_body<ListTailnetKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1824,6 +1880,7 @@ pub fn list_user_invites(req: ListUserInvitesRequest) -> Vec<UserInvite>
     target.push("/user-invites")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListUserInvites", method: "Tailscale/ListUserInvites", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/user-invites")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], ["inviteUrl"], []) }
     match move distilled.execute(op, to, call, { f => list_user_invites_match(f) }, { res, mode => distilled.json_body<Vec<UserInvite>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1858,6 +1915,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListUsers", method: "Tailscale/ListUsers", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/users")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("type", distilled.told(req.r#type)), ("role", distilled.told(req.role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1888,6 +1946,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> ListWebhooksResponse
     target.push("/webhooks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListWebhooks", method: "Tailscale/ListWebhooks", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/webhooks")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], ["endpointUrl", "secret"], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<ListWebhooksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1926,6 +1985,7 @@ pub fn preview_rule_matches(req: PreviewRuleMatchesRequest) -> PreviewRuleMatche
     headers.push(("Content-Type", "application/hujson"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Tailscale.PreviewRuleMatches", method: "Tailscale/PreviewRuleMatches", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/acl/preview")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("type", distilled.to_value(req.r#type)), ("previewFor", distilled.to_value(req.preview_for))], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_rule_matches_match(f) }, { res, mode => distilled.json_body<PreviewRuleMatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1961,6 +2021,7 @@ pub fn resend_contact_verification_email(req: ResendContactVerificationEmailRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/tailnet/{tailnet}/contacts/{contactType}/resend-verification-email")), ("tailscale.tailnet", .Str(req.tailnet.clone()))]
     distilled.set_fact(mut facts, "tailscale.contact_type", .Str(req.contact_type.to_str()))
     let op = described(distilled.Operation { name: "Tailscale.ResendContactVerificationEmail", method: "Tailscale/ResendContactVerificationEmail", system: "tailscale-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("contactType", distilled.to_value(req.contact_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_contact_verification_email_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1995,6 +2056,7 @@ pub fn resend_device_invite(req: ResendDeviceInviteRequest) -> ()
     target.push("/resend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tailscale.ResendDeviceInvite", method: "Tailscale/ResendDeviceInvite", system: "tailscale-api", attributes: [("url.template", .Str("/device-invites/{deviceInviteId}/resend")), ("tailscale.device_invite_id", .Str(req.device_invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceInviteId", distilled.to_value(req.device_invite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_device_invite_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2025,6 +2087,7 @@ pub fn resend_user_invite(req: ResendUserInviteRequest) -> ()
     target.push("/resend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tailscale.ResendUserInvite", method: "Tailscale/ResendUserInvite", system: "tailscale-api", attributes: [("url.template", .Str("/user-invites/{userInviteId}/resend")), ("tailscale.user_invite_id", .Str(req.user_invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userInviteId", distilled.to_value(req.user_invite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_user_invite_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2053,6 +2116,7 @@ pub fn restore_user(req: RestoreUserRequest) -> ()
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tailscale.RestoreUser", method: "Tailscale/RestoreUser", system: "tailscale-api", attributes: [("url.template", .Str("/users/{userId}/restore")), ("tailscale.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2084,6 +2148,7 @@ pub fn rotate_webhook_secret(req: RotateWebhookSecretRequest) -> Webhook
     target.push("/rotate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tailscale.RotateWebhookSecret", method: "Tailscale/RotateWebhookSecret", system: "tailscale-api", attributes: [("url.template", .Str("/webhooks/{endpointId}/rotate")), ("tailscale.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], ["endpointUrl", "secret"], []) }
     match move distilled.execute(op, to, call, { f => rotate_webhook_secret_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2126,6 +2191,7 @@ pub fn set_custom_device_posture_attributes(req: SetCustomDevicePostureAttribute
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetCustomDevicePostureAttributes", method: "Tailscale/SetCustomDevicePostureAttributes", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/attributes/{attributeKey}")), ("tailscale.device_id", .Str(req.device_id.clone())), ("tailscale.attribute_key", .Str(req.attribute_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id)), ("attributeKey", distilled.to_value(req.attribute_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_custom_device_posture_attributes_match(f) }, { res, mode => distilled.json_body<DevicePostureAttributes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2165,6 +2231,7 @@ pub fn set_device_ip(req: SetDeviceIpRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetDeviceIp", method: "Tailscale/SetDeviceIp", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/ip")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_device_ip_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2203,6 +2270,7 @@ pub fn set_device_name(req: SetDeviceNameRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetDeviceName", method: "Tailscale/SetDeviceName", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/name")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_device_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2243,6 +2311,7 @@ pub fn set_device_routes(req: SetDeviceRoutesRequest) -> DeviceRoutes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetDeviceRoutes", method: "Tailscale/SetDeviceRoutes", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/routes")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_device_routes_match(f) }, { res, mode => distilled.json_body<DeviceRoutes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2282,6 +2351,7 @@ pub fn set_device_tags(req: SetDeviceTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetDeviceTags", method: "Tailscale/SetDeviceTags", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/tags")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_device_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2322,6 +2392,7 @@ pub fn set_dns_configuration(req: SetDnsConfigurationRequest) -> DnsConfiguratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetDnsConfiguration", method: "Tailscale/SetDnsConfiguration", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/configuration")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_dns_configuration_match(f) }, { res, mode => distilled.json_body<DnsConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2358,6 +2429,7 @@ pub fn set_dns_nameservers(req: SetDnsNameserversRequest) -> SetDnsNameserversRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetDnsNameservers", method: "Tailscale/SetDnsNameservers", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/nameservers")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_dns_nameservers_match(f) }, { res, mode => distilled.json_body<SetDnsNameserversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2395,6 +2467,7 @@ pub fn set_dns_preferences(req: SetDnsPreferencesRequest) -> DnsPreferences
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetDnsPreferences", method: "Tailscale/SetDnsPreferences", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/preferences")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_dns_preferences_match(f) }, { res, mode => distilled.json_body<DnsPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2427,6 +2500,7 @@ pub fn set_dns_search_paths(req: SetDnsSearchPathsRequest) -> DnsSearchPaths
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetDnsSearchPaths", method: "Tailscale/SetDnsSearchPaths", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/searchpaths")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_dns_search_paths_match(f) }, { res, mode => distilled.json_body<DnsSearchPaths>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2469,6 +2543,7 @@ pub fn set_key(req: SetKeyRequest) -> Key
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetKey", method: "Tailscale/SetKey", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/keys/{keyId}")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("keyId", distilled.to_value(req.key_id))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => set_key_match(f) }, { res, mode => distilled.json_body<Key>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2530,6 +2605,7 @@ pub fn set_log_streaming_configuration(req: SetLogStreamingConfigurationRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/tailnet/{tailnet}/logging/{logType}/stream")), ("tailscale.tailnet", .Str(req.tailnet.clone()))]
     distilled.set_fact(mut facts, "tailscale.log_type", .Str(req.log_type.to_str()))
     let op = described(distilled.Operation { name: "Tailscale.SetLogStreamingConfiguration", method: "Tailscale/SetLogStreamingConfiguration", system: "tailscale-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("logType", distilled.to_value(req.log_type))], ["gcsCredentials", "s3SecretAccessKey", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => set_log_streaming_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2661,7 @@ pub fn set_policy_file(req: SetPolicyFileRequest) -> SetPolicyFileResponse
     headers.push(("Content-Type", "application/hujson"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetPolicyFile", method: "Tailscale/SetPolicyFile", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/acl")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("Accept", distilled.told(req.accept)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => set_policy_file_match(f) }, { res, mode => set_policy_file_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2621,6 +2698,7 @@ pub fn set_split_dns(req: SetSplitDnsRequest) -> Map<str, Option<Vec<str>>>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.SetSplitDns", method: "Tailscale/SetSplitDns", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/split-dns")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_split_dns_match(f) }, { res, mode => distilled.json_body<Map<str, Option<Vec<str>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2650,6 +2728,7 @@ pub fn suspend_user(req: SuspendUserRequest) -> ()
     target.push("/suspend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tailscale.SuspendUser", method: "Tailscale/SuspendUser", system: "tailscale-api", attributes: [("url.template", .Str("/users/{userId}/suspend")), ("tailscale.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2681,6 +2760,7 @@ pub fn test_webhook(req: TestWebhookRequest) -> ()
     target.push("/test")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tailscale.TestWebhook", method: "Tailscale/TestWebhook", system: "tailscale-api", attributes: [("url.template", .Str("/webhooks/{endpointId}/test")), ("tailscale.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2720,6 +2800,7 @@ pub fn update_contact(req: UpdateContactRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/tailnet/{tailnet}/contacts/{contactType}")), ("tailscale.tailnet", .Str(req.tailnet.clone()))]
     distilled.set_fact(mut facts, "tailscale.contact_type", .Str(req.contact_type.to_str()))
     let op = described(distilled.Operation { name: "Tailscale.UpdateContact", method: "Tailscale/UpdateContact", system: "tailscale-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("contactType", distilled.to_value(req.contact_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2755,6 +2836,7 @@ pub fn update_device_key(req: UpdateDeviceKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.UpdateDeviceKey", method: "Tailscale/UpdateDeviceKey", system: "tailscale-api", attributes: [("url.template", .Str("/device/{deviceId}/key")), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_device_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2795,6 +2877,7 @@ pub fn update_o_auth_app(req: UpdateOAuthAppRequest) -> OAuthApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.UpdateOAuthApp", method: "Tailscale/UpdateOAuthApp", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/oauth-apps/{appId}")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("appId", distilled.to_value(req.app_id))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => update_o_auth_app_match(f) }, { res, mode => distilled.json_body<OAuthApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2834,6 +2917,7 @@ pub fn update_posture_integration(req: UpdatePostureIntegrationRequest) -> Postu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.UpdatePostureIntegration", method: "Tailscale/UpdatePostureIntegration", system: "tailscale-api", attributes: [("url.template", .Str("/posture/integrations/{id}")), ("tailscale.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["clientSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_posture_integration_match(f) }, { res, mode => distilled.json_body<PostureIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2878,6 +2962,7 @@ pub fn update_service(req: UpdateServiceRequest) -> VIPServiceInfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.UpdateService", method: "Tailscale/UpdateService", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/services/{serviceName}")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<VIPServiceInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2921,6 +3006,7 @@ pub fn update_service_device_approval(req: UpdateServiceDeviceApprovalRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.UpdateServiceDeviceApproval", method: "Tailscale/UpdateServiceDeviceApproval", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/services/{serviceName}/device/{deviceId}/approved")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.service_name", .Str(req.service_name.clone())), ("tailscale.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("serviceName", distilled.to_value(req.service_name)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_device_approval_match(f) }, { res, mode => distilled.json_body<VIPServiceApproval>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2958,6 +3044,7 @@ pub fn update_split_dns(req: UpdateSplitDnsRequest) -> Map<str, Option<Vec<str>>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.UpdateSplitDns", method: "Tailscale/UpdateSplitDns", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/dns/split-dns")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_split_dns_match(f) }, { res, mode => distilled.json_body<Map<str, Option<Vec<str>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3010,6 +3097,7 @@ pub fn update_tailnet_settings(req: UpdateTailnetSettingsRequest) -> Option<Tail
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.UpdateTailnetSettings", method: "Tailscale/UpdateTailnetSettings", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/settings")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tailnet_settings_match(f) }, { res, mode => distilled.json_body<Option<TailnetSettings>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3047,6 +3135,7 @@ pub fn update_user_role(req: UpdateUserRoleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.UpdateUserRole", method: "Tailscale/UpdateUserRole", system: "tailscale-api", attributes: [("url.template", .Str("/users/{userId}/role")), ("tailscale.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3080,6 +3169,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> Webhook
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.UpdateWebhook", method: "Tailscale/UpdateWebhook", system: "tailscale-api", attributes: [("url.template", .Str("/webhooks/{endpointId}")), ("tailscale.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.to_value(req.endpoint_id))], [], ["endpointUrl", "secret"], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<Webhook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3122,6 +3212,7 @@ pub fn validate_and_test_policy_file(req: ValidateAndTestPolicyFileRequest) -> V
     headers.push(("Content-Type", "application/hujson"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Tailscale.ValidateAndTestPolicyFile", method: "Tailscale/ValidateAndTestPolicyFile", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/acl/validate")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_and_test_policy_file_match(f) }, { res, mode => distilled.json_body<ValidateAndTestPolicyFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3161,6 +3252,7 @@ pub fn validate_aws_external_id(req: ValidateAwsExternalIdRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.ValidateAwsExternalId", method: "Tailscale/ValidateAwsExternalId", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}/aws-external-id/{id}/validate-aws-trust-policy")), ("tailscale.tailnet", .Str(req.tailnet.clone())), ("tailscale.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_aws_external_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

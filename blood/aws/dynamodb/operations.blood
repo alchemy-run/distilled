@@ -45,6 +45,7 @@ pub fn batch_execute_statement(req: BatchExecuteStatementInput) -> BatchExecuteS
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.BatchExecuteStatement", method: "DynamoDB/BatchExecuteStatement", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("BatchExecuteStatement"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => batch_execute_statement_match(f) }, { res, mode => distilled.json_body<BatchExecuteStatementOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -131,6 +132,7 @@ pub fn batch_get_item(req: BatchGetItemInput) -> BatchGetItemOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("BatchGetItem"))]
     distilled.push_fact(mut facts, "aws.dynamodb.table_names", distilled.to_value(req.request_items), "", .Keys)
     let op = described(distilled.Operation { name: "DynamoDB.BatchGetItem", method: "DynamoDB/BatchGetItem", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => batch_get_item_match(f) }, { res, mode => distilled.json_body<BatchGetItemOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -241,6 +243,7 @@ pub fn batch_write_item(req: BatchWriteItemInput) -> BatchWriteItemOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("BatchWriteItem"))]
     distilled.push_fact(mut facts, "aws.dynamodb.table_names", distilled.to_value(req.request_items), "", .Keys)
     let op = described(distilled.Operation { name: "DynamoDB.BatchWriteItem", method: "DynamoDB/BatchWriteItem", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => batch_write_item_match(f) }, { res, mode => distilled.json_body<BatchWriteItemOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -290,6 +293,7 @@ pub fn cancel_bulk_operation(req: CancelBulkOperationInput) -> CancelBulkOperati
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.CancelBulkOperation", method: "DynamoDB/CancelBulkOperation", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("CancelBulkOperation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_bulk_operation_match(f) }, { res, mode => distilled.json_body<CancelBulkOperationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +350,7 @@ pub fn create_backup(req: CreateBackupInput) -> CreateBackupOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("CreateBackup")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.CreateBackup", method: "DynamoDB/CreateBackup", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backup_match(f) }, { res, mode => distilled.json_body<CreateBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +424,7 @@ pub fn create_global_table(req: CreateGlobalTableInput) -> CreateGlobalTableOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.CreateGlobalTable", method: "DynamoDB/CreateGlobalTable", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("CreateGlobalTable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_global_table_match(f) }, { res, mode => distilled.json_body<CreateGlobalTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -489,6 +495,7 @@ pub fn create_table(req: CreateTableInput) -> CreateTableOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("CreateTable")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.CreateTable", method: "DynamoDB/CreateTable", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_table_match(f) }, { res, mode => distilled.json_body<CreateTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +537,7 @@ pub fn delete_backup(req: DeleteBackupInput) -> DeleteBackupOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DeleteBackup", method: "DynamoDB/DeleteBackup", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DeleteBackup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_match(f) }, { res, mode => distilled.json_body<DeleteBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +604,7 @@ pub fn delete_item(req: DeleteItemInput) -> DeleteItemOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DeleteItem")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.DeleteItem", method: "DynamoDB/DeleteItem", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => delete_item_match(f) }, { res, mode => distilled.json_body<DeleteItemOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -662,6 +671,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyInput) -> DeleteResourceP
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DeleteResourcePolicy", method: "DynamoDB/DeleteResourcePolicy", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DeleteResourcePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { res, mode => distilled.json_body<DeleteResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -720,6 +730,7 @@ pub fn delete_table(req: DeleteTableInput) -> DeleteTableOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DeleteTable")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.DeleteTable", method: "DynamoDB/DeleteTable", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_table_match(f) }, { res, mode => distilled.json_body<DeleteTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +771,7 @@ pub fn describe_backup(req: DescribeBackupInput) -> DescribeBackupOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DescribeBackup", method: "DynamoDB/DescribeBackup", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeBackup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_backup_match(f) }, { res, mode => distilled.json_body<DescribeBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +808,7 @@ pub fn describe_bulk_operation(req: DescribeBulkOperationInput) -> DescribeBulkO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DescribeBulkOperation", method: "DynamoDB/DescribeBulkOperation", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeBulkOperation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bulk_operation_match(f) }, { res, mode => distilled.json_body<DescribeBulkOperationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +855,7 @@ pub fn describe_continuous_backups(req: DescribeContinuousBackupsInput) -> Descr
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeContinuousBackups")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.DescribeContinuousBackups", method: "DynamoDB/DescribeContinuousBackups", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_continuous_backups_match(f) }, { res, mode => distilled.json_body<DescribeContinuousBackupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +899,7 @@ pub fn describe_contributor_insights(req: DescribeContributorInsightsInput) -> D
         distilled.set_fact(mut facts, "aws.dynamodb.index_name", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "DynamoDB.DescribeContributorInsights", method: "DynamoDB/DescribeContributorInsights", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_contributor_insights_match(f) }, { res, mode => distilled.json_body<DescribeContributorInsightsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +925,7 @@ pub fn describe_endpoints(req: DescribeEndpointsRequest) -> DescribeEndpointsRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DescribeEndpoints", method: "DynamoDB/DescribeEndpoints", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeEndpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -942,6 +958,7 @@ pub fn describe_export(req: DescribeExportInput) -> DescribeExportOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DescribeExport", method: "DynamoDB/DescribeExport", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeExport"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_export_match(f) }, { res, mode => distilled.json_body<DescribeExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1007,7 @@ pub fn describe_global_table(req: DescribeGlobalTableInput) -> DescribeGlobalTab
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DescribeGlobalTable", method: "DynamoDB/DescribeGlobalTable", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeGlobalTable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_global_table_match(f) }, { res, mode => distilled.json_body<DescribeGlobalTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1056,7 @@ pub fn describe_global_table_settings(req: DescribeGlobalTableSettingsInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DescribeGlobalTableSettings", method: "DynamoDB/DescribeGlobalTableSettings", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeGlobalTableSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_global_table_settings_match(f) }, { res, mode => distilled.json_body<DescribeGlobalTableSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1092,7 @@ pub fn describe_import(req: DescribeImportInput) -> DescribeImportOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DescribeImport", method: "DynamoDB/DescribeImport", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeImport"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_import_match(f) }, { res, mode => distilled.json_body<DescribeImportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1110,6 +1130,7 @@ pub fn describe_kinesis_streaming_destination(req: DescribeKinesisStreamingDesti
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeKinesisStreamingDestination")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.DescribeKinesisStreamingDestination", method: "DynamoDB/DescribeKinesisStreamingDestination", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_kinesis_streaming_destination_match(f) }, { res, mode => distilled.json_body<DescribeKinesisStreamingDestinationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1194,7 @@ pub fn describe_limits(req: DescribeLimitsInput) -> DescribeLimitsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.DescribeLimits", method: "DynamoDB/DescribeLimits", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeLimits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_limits_match(f) }, { res, mode => distilled.json_body<DescribeLimitsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1217,6 +1239,7 @@ pub fn describe_table(req: DescribeTableInput) -> DescribeTableOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeTable")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.DescribeTable", method: "DynamoDB/DescribeTable", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_table_match(f) }, { res, mode => distilled.json_body<DescribeTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1255,6 +1278,7 @@ pub fn describe_table_replica_auto_scaling(req: DescribeTableReplicaAutoScalingI
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeTableReplicaAutoScaling")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.DescribeTableReplicaAutoScaling", method: "DynamoDB/DescribeTableReplicaAutoScaling", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_table_replica_auto_scaling_match(f) }, { res, mode => distilled.json_body<DescribeTableReplicaAutoScalingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1293,6 +1317,7 @@ pub fn describe_time_to_live(req: DescribeTimeToLiveInput) -> DescribeTimeToLive
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DescribeTimeToLive")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.DescribeTimeToLive", method: "DynamoDB/DescribeTimeToLive", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_time_to_live_match(f) }, { res, mode => distilled.json_body<DescribeTimeToLiveOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1337,6 +1362,7 @@ pub fn disable_kinesis_streaming_destination(req: KinesisStreamingDestinationInp
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("DisableKinesisStreamingDestination")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.DisableKinesisStreamingDestination", method: "DynamoDB/DisableKinesisStreamingDestination", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_kinesis_streaming_destination_match(f) }, { res, mode => distilled.json_body<KinesisStreamingDestinationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1385,6 +1411,7 @@ pub fn enable_kinesis_streaming_destination(req: KinesisStreamingDestinationInpu
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("EnableKinesisStreamingDestination")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.EnableKinesisStreamingDestination", method: "DynamoDB/EnableKinesisStreamingDestination", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_kinesis_streaming_destination_match(f) }, { res, mode => distilled.json_body<KinesisStreamingDestinationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1479,7 @@ pub fn execute_statement(req: ExecuteStatementInput) -> ExecuteStatementOutput
         distilled.set_fact(mut facts, "aws.dynamodb.limit", .Int(v))
     }
     let op = described(distilled.Operation { name: "DynamoDB.ExecuteStatement", method: "DynamoDB/ExecuteStatement", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => execute_statement_match(f) }, { res, mode => distilled.json_body<ExecuteStatementOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -1514,6 +1542,7 @@ pub fn execute_transaction(req: ExecuteTransactionInput) -> ExecuteTransactionOu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.ExecuteTransaction", method: "DynamoDB/ExecuteTransaction", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("ExecuteTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => execute_transaction_match(f) }, { res, mode => distilled.json_body<ExecuteTransactionOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -1578,6 +1607,7 @@ pub fn export_table_to_point_in_time(req: ExportTableToPointInTimeInput) -> Expo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.ExportTableToPointInTime", method: "DynamoDB/ExportTableToPointInTime", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("ExportTableToPointInTime"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_table_to_point_in_time_match(f) }, { res, mode => distilled.json_body<ExportTableToPointInTimeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1645,6 +1675,7 @@ pub fn get_item(req: GetItemInput) -> GetItemOutput
         distilled.set_fact(mut facts, "aws.dynamodb.projection", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "DynamoDB.GetItem", method: "DynamoDB/GetItem", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => get_item_match(f) }, { res, mode => distilled.json_body<GetItemOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -1713,6 +1744,7 @@ pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.GetResourcePolicy", method: "DynamoDB/GetResourcePolicy", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("GetResourcePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1755,6 +1787,7 @@ pub fn import_table(req: ImportTableInput) -> ImportTableOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.ImportTable", method: "DynamoDB/ImportTable", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("ImportTable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_table_match(f) }, { res, mode => distilled.json_body<ImportTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1817,6 +1850,7 @@ pub fn list_backups(req: ListBackupsInput) -> ListBackupsOutput
         distilled.set_fact(mut facts, "aws.dynamodb.limit", .Int(v))
     }
     let op = described(distilled.Operation { name: "DynamoDB.ListBackups", method: "DynamoDB/ListBackups", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1852,6 +1886,7 @@ pub fn list_bulk_operations(req: ListBulkOperationsInput) -> ListBulkOperationsO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.ListBulkOperations", method: "DynamoDB/ListBulkOperations", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("ListBulkOperations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bulk_operations_match(f) }, { res, mode => distilled.json_body<ListBulkOperationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1967,7 @@ pub fn list_contributor_insights(req: ListContributorInsightsInput) -> ListContr
         distilled.set_fact(mut facts, "db.namespace", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "DynamoDB.ListContributorInsights", method: "DynamoDB/ListContributorInsights", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contributor_insights_match(f) }, { res, mode => distilled.json_body<ListContributorInsightsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1988,6 +2024,7 @@ pub fn list_exports(req: ListExportsInput) -> ListExportsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.ListExports", method: "DynamoDB/ListExports", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("ListExports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_exports_match(f) }, { res, mode => distilled.json_body<ListExportsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2054,6 +2091,7 @@ pub fn list_global_tables(req: ListGlobalTablesInput) -> ListGlobalTablesOutput
         distilled.set_fact(mut facts, "aws.dynamodb.limit", .Int(v))
     }
     let op = described(distilled.Operation { name: "DynamoDB.ListGlobalTables", method: "DynamoDB/ListGlobalTables", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_global_tables_match(f) }, { res, mode => distilled.json_body<ListGlobalTablesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2092,6 +2130,7 @@ pub fn list_imports(req: ListImportsInput) -> ListImportsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.ListImports", method: "DynamoDB/ListImports", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("ListImports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_imports_match(f) }, { res, mode => distilled.json_body<ListImportsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2150,6 +2189,7 @@ pub fn list_tables(req: ListTablesInput) -> ListTablesOutput
         distilled.set_fact(mut facts, "aws.dynamodb.limit", .Int(v))
     }
     let op = described(distilled.Operation { name: "DynamoDB.ListTables", method: "DynamoDB/ListTables", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tables_match(f) }, { res, mode => distilled.json_body<ListTablesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2224,6 +2264,7 @@ pub fn list_tags_of_resource(req: ListTagsOfResourceInput) -> ListTagsOfResource
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.ListTagsOfResource", method: "DynamoDB/ListTagsOfResource", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("ListTagsOfResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_of_resource_match(f) }, { res, mode => distilled.json_body<ListTagsOfResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2300,6 +2341,7 @@ pub fn put_item(req: PutItemInput) -> PutItemOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("PutItem")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.PutItem", method: "DynamoDB/PutItem", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => put_item_match(f) }, { res, mode => distilled.json_body<PutItemOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -2369,6 +2411,7 @@ pub fn put_resource_policy(req: PutResourcePolicyInput) -> PutResourcePolicyOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.PutResourcePolicy", method: "DynamoDB/PutResourcePolicy", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("PutResourcePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2489,6 +2532,7 @@ pub fn query(req: QueryInput) -> QueryOutput
         distilled.set_fact(mut facts, "aws.dynamodb.projection", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "DynamoDB.Query", method: "DynamoDB/Query", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => query_match(f) }, { res, mode => distilled.json_body<QueryOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.count is .Some(v) {
@@ -2593,6 +2637,7 @@ pub fn restore_table_from_backup(req: RestoreTableFromBackupInput) -> RestoreTab
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.RestoreTableFromBackup", method: "DynamoDB/RestoreTableFromBackup", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("RestoreTableFromBackup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_table_from_backup_match(f) }, { res, mode => distilled.json_body<RestoreTableFromBackupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2665,6 +2710,7 @@ pub fn restore_table_to_point_in_time(req: RestoreTableToPointInTimeInput) -> Re
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.RestoreTableToPointInTime", method: "DynamoDB/RestoreTableToPointInTime", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("RestoreTableToPointInTime"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_table_to_point_in_time_match(f) }, { res, mode => distilled.json_body<RestoreTableToPointInTimeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2784,6 +2830,7 @@ pub fn scan(req: ScanInput) -> ScanOutput
         distilled.set_fact(mut facts, "aws.dynamodb.consistent_read", .Bool(v))
     }
     let op = described(distilled.Operation { name: "DynamoDB.Scan", method: "DynamoDB/Scan", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => scan_match(f) }, { res, mode => distilled.json_body<ScanOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.count is .Some(v) {
@@ -2894,6 +2941,7 @@ pub fn search_vectors(req: SearchVectorsInput) -> SearchVectorsOutput
         distilled.set_fact(mut facts, "aws.dynamodb.projection", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "DynamoDB.SearchVectors", method: "DynamoDB/SearchVectors", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => search_vectors_match(f) }, { res, mode => distilled.json_body<SearchVectorsOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -2949,6 +2997,7 @@ pub fn start_bulk_put_items(req: StartBulkPutItemsInput) -> StartBulkPutItemsOut
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("StartBulkPutItems")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.StartBulkPutItems", method: "DynamoDB/StartBulkPutItems", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_bulk_put_items_match(f) }, { res, mode => distilled.json_body<StartBulkPutItemsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3004,6 +3053,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.TagResource", method: "DynamoDB/TagResource", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3058,6 +3108,7 @@ pub fn transact_get_items(req: TransactGetItemsInput) -> TransactGetItemsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.TransactGetItems", method: "DynamoDB/TransactGetItems", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("TransactGetItems"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => transact_get_items_match(f) }, { res, mode => distilled.json_body<TransactGetItemsOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -3146,6 +3197,7 @@ pub fn transact_write_items(req: TransactWriteItemsInput) -> TransactWriteItemsO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.TransactWriteItems", method: "DynamoDB/TransactWriteItems", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("TransactWriteItems"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => transact_write_items_match(f) }, { res, mode => distilled.json_body<TransactWriteItemsOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -3210,6 +3262,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.UntagResource", method: "DynamoDB/UntagResource", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3262,6 +3315,7 @@ pub fn update_continuous_backups(req: UpdateContinuousBackupsInput) -> UpdateCon
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("UpdateContinuousBackups")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.UpdateContinuousBackups", method: "DynamoDB/UpdateContinuousBackups", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_continuous_backups_match(f) }, { res, mode => distilled.json_body<UpdateContinuousBackupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3312,6 +3366,7 @@ pub fn update_contributor_insights(req: UpdateContributorInsightsInput) -> Updat
         distilled.set_fact(mut facts, "aws.dynamodb.index_name", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "DynamoDB.UpdateContributorInsights", method: "DynamoDB/UpdateContributorInsights", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_contributor_insights_match(f) }, { res, mode => distilled.json_body<UpdateContributorInsightsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3376,6 +3431,7 @@ pub fn update_global_table(req: UpdateGlobalTableInput) -> UpdateGlobalTableOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.UpdateGlobalTable", method: "DynamoDB/UpdateGlobalTable", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("UpdateGlobalTable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_global_table_match(f) }, { res, mode => distilled.json_body<UpdateGlobalTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3436,6 +3492,7 @@ pub fn update_global_table_settings(req: UpdateGlobalTableSettingsInput) -> Upda
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDB.UpdateGlobalTableSettings", method: "DynamoDB/UpdateGlobalTableSettings", system: "aws-api", attributes: [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("UpdateGlobalTableSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_global_table_settings_match(f) }, { res, mode => distilled.json_body<UpdateGlobalTableSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3504,6 +3561,7 @@ pub fn update_item(req: UpdateItemInput) -> UpdateItemOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("UpdateItem")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.UpdateItem", method: "DynamoDB/UpdateItem", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute_noting(op, to, call, { f => update_item_match(f) }, { res, mode => distilled.json_body<UpdateItemOutput>(res, mode) }, { trace, value =>
         let facts: Vec<(str, distilled.Attr)> = []
         if value.consumed_capacity is .Some(v) {
@@ -3560,6 +3618,7 @@ pub fn update_kinesis_streaming_destination(req: UpdateKinesisStreamingDestinati
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("UpdateKinesisStreamingDestination")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.UpdateKinesisStreamingDestination", method: "DynamoDB/UpdateKinesisStreamingDestination", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_kinesis_streaming_destination_match(f) }, { res, mode => distilled.json_body<UpdateKinesisStreamingDestinationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3645,6 +3704,7 @@ pub fn update_table(req: UpdateTableInput) -> UpdateTableOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("UpdateTable")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.UpdateTable", method: "DynamoDB/UpdateTable", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_table_match(f) }, { res, mode => distilled.json_body<UpdateTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3690,6 +3750,7 @@ pub fn update_table_replica_auto_scaling(req: UpdateTableReplicaAutoScalingInput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("UpdateTableReplicaAutoScaling")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.UpdateTableReplicaAutoScaling", method: "DynamoDB/UpdateTableReplicaAutoScaling", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_table_replica_auto_scaling_match(f) }, { res, mode => distilled.json_body<UpdateTableReplicaAutoScalingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3750,6 +3811,7 @@ pub fn update_time_to_live(req: UpdateTimeToLiveInput) -> UpdateTimeToLiveOutput
     let facts: Vec<(str, distilled.Attr)> = [("db.system.name", .Str("aws.dynamodb")), ("db.operation.name", .Str("UpdateTimeToLive")), ("db.namespace", .Str(req.table_name.clone()))]
     distilled.set_fact(mut facts, "aws.dynamodb.table_names", .Strs([req.table_name.clone()]))
     let op = described(distilled.Operation { name: "DynamoDB.UpdateTimeToLive", method: "DynamoDB/UpdateTimeToLive", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_time_to_live_match(f) }, { res, mode => distilled.json_body<UpdateTimeToLiveOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

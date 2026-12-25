@@ -37,6 +37,7 @@ pub fn create_users_ssh_public_keys(req: CreateUsersSshPublicKeysRequest) -> Ssh
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Oslogin.CreateUsersSshPublicKeys", method: "oslogin/CreateUsersSshPublicKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+parent}/sshPublicKeys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_ssh_public_keys_match(f) }, { res, mode => distilled.json_body<SshPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn delete_users_projects(req: DeleteUsersProjectsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Oslogin.DeleteUsersProjects", method: "oslogin/DeleteUsersProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("operatingSystemType", distilled.told(req.operating_system_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +106,7 @@ pub fn delete_users_ssh_public_keys(req: DeleteUsersSshPublicKeysRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Oslogin.DeleteUsersSshPublicKeys", method: "oslogin/DeleteUsersSshPublicKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_ssh_public_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +151,7 @@ pub fn get_login_profile_users(req: GetLoginProfileUsersRequest) -> LoginProfile
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Oslogin.GetLoginProfileUsers", method: "oslogin/GetLoginProfileUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+name}/loginProfile")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("projectId", distilled.told(req.project_id)), ("systemId", distilled.told(req.system_id)), ("name", distilled.to_value(req.name)), ("operatingSystemType", distilled.told(req.operating_system_type))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => get_login_profile_users_match(f) }, { res, mode => distilled.json_body<LoginProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +180,7 @@ pub fn get_users_ssh_public_keys(req: GetUsersSshPublicKeysRequest) -> SshPublic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Oslogin.GetUsersSshPublicKeys", method: "oslogin/GetUsersSshPublicKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_ssh_public_keys_match(f) }, { res, mode => distilled.json_body<SshPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +231,7 @@ pub fn import_ssh_public_key_users(req: ImportSshPublicKeyUsersRequest) -> Impor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Oslogin.ImportSshPublicKeyUsers", method: "oslogin/ImportSshPublicKeyUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+parent}:importSshPublicKey")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("regions", distilled.told(req.regions)), ("projectId", distilled.told(req.project_id)), ("parent", distilled.to_value(req.parent))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => import_ssh_public_key_users_match(f) }, { res, mode => distilled.json_body<ImportSshPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +276,7 @@ pub fn patch_users_ssh_public_keys(req: PatchUsersSshPublicKeysRequest) -> SshPu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Oslogin.PatchUsersSshPublicKeys", method: "oslogin/PatchUsersSshPublicKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_ssh_public_keys_match(f) }, { res, mode => distilled.json_body<SshPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +315,7 @@ pub fn provision_posix_account_users_projects(req: ProvisionPosixAccountUsersPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Oslogin.ProvisionPosixAccountUsersProjects", method: "oslogin/ProvisionPosixAccountUsersProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => provision_posix_account_users_projects_match(f) }, { res, mode => distilled.json_body<PosixAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +360,7 @@ pub fn sign_ssh_public_key_projects_locations(req: SignSshPublicKeyProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Oslogin.SignSshPublicKeyProjectsLocations", method: "oslogin/SignSshPublicKeyProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+parent}:signSshPublicKey")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_ssh_public_key_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudOsloginControlplaneRegionalV1alphaSignSshPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +401,7 @@ pub fn sign_ssh_public_key_users_projects_locations(req: SignSshPublicKeyUsersPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Oslogin.SignSshPublicKeyUsersProjectsLocations", method: "oslogin/SignSshPublicKeyUsersProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+parent}:signSshPublicKey")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_ssh_public_key_users_projects_locations_match(f) }, { res, mode => distilled.json_body<SignSshPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +442,7 @@ pub fn sign_ssh_public_key_users_projects_zones(req: SignSshPublicKeyUsersProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Oslogin.SignSshPublicKeyUsersProjectsZones", method: "oslogin/SignSshPublicKeyUsersProjectsZones", system: "gcp-api", attributes: [("gcp.client.service", .Str("oslogin")), ("url.template", .Str("v1alpha/{+parent}:signSshPublicKey")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_ssh_public_key_users_projects_zones_match(f) }, { res, mode => distilled.json_body<SignSshPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -38,6 +38,7 @@ pub fn add_listener_certificates(req: AddListenerCertificatesInput) -> AddListen
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.AddListenerCertificates", method: "ElasticLoadBalancingv2/AddListenerCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_listener_certificates_match(f) }, { res, mode => aws.xml_body<AddListenerCertificatesOutput>(res, ["AddListenerCertificatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn add_tags(req: AddTagsInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.AddTags", method: "ElasticLoadBalancingv2/AddTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn add_trust_store_revocations(req: AddTrustStoreRevocationsInput) -> AddTru
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.AddTrustStoreRevocations", method: "ElasticLoadBalancingv2/AddTrustStoreRevocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_trust_store_revocations_match(f) }, { res, mode => aws.xml_body<AddTrustStoreRevocationsOutput>(res, ["AddTrustStoreRevocationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +214,7 @@ pub fn create_listener(req: CreateListenerInput) -> CreateListenerOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.CreateListener", method: "ElasticLoadBalancingv2/CreateListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientSecret"], ["ClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => create_listener_match(f) }, { res, mode => aws.xml_body<CreateListenerOutput>(res, ["CreateListenerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +305,7 @@ pub fn create_load_balancer(req: CreateLoadBalancerInput) -> CreateLoadBalancerO
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.CreateLoadBalancer", method: "ElasticLoadBalancingv2/CreateLoadBalancer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_load_balancer_match(f) }, { res, mode => aws.xml_body<CreateLoadBalancerOutput>(res, ["CreateLoadBalancerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +388,7 @@ pub fn create_rule(req: CreateRuleInput) -> CreateRuleOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.CreateRule", method: "ElasticLoadBalancingv2/CreateRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientSecret"], ["ClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => create_rule_match(f) }, { res, mode => aws.xml_body<CreateRuleOutput>(res, ["CreateRuleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -457,6 +463,7 @@ pub fn create_target_group(req: CreateTargetGroupInput) -> CreateTargetGroupOutp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.CreateTargetGroup", method: "ElasticLoadBalancingv2/CreateTargetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_target_group_match(f) }, { res, mode => aws.xml_body<CreateTargetGroupOutput>(res, ["CreateTargetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +513,7 @@ pub fn create_trust_store(req: CreateTrustStoreInput) -> CreateTrustStoreOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.CreateTrustStore", method: "ElasticLoadBalancingv2/CreateTrustStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trust_store_match(f) }, { res, mode => aws.xml_body<CreateTrustStoreOutput>(res, ["CreateTrustStoreResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +550,7 @@ pub fn delete_listener(req: DeleteListenerInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DeleteListener", method: "ElasticLoadBalancingv2/DeleteListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_listener_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +589,7 @@ pub fn delete_load_balancer(req: DeleteLoadBalancerInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DeleteLoadBalancer", method: "ElasticLoadBalancingv2/DeleteLoadBalancer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +622,7 @@ pub fn delete_rule(req: DeleteRuleInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DeleteRule", method: "ElasticLoadBalancingv2/DeleteRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +657,7 @@ pub fn delete_shared_trust_store_association(req: DeleteSharedTrustStoreAssociat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DeleteSharedTrustStoreAssociation", method: "ElasticLoadBalancingv2/DeleteSharedTrustStoreAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_shared_trust_store_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +691,7 @@ pub fn delete_target_group(req: DeleteTargetGroupInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DeleteTargetGroup", method: "ElasticLoadBalancingv2/DeleteTargetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_target_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +722,7 @@ pub fn delete_trust_store(req: DeleteTrustStoreInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DeleteTrustStore", method: "ElasticLoadBalancingv2/DeleteTrustStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trust_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +768,7 @@ pub fn deregister_targets(req: DeregisterTargetsInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DeregisterTargets", method: "ElasticLoadBalancingv2/DeregisterTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_targets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +800,7 @@ pub fn describe_account_limits(req: DescribeAccountLimitsInput) -> DescribeAccou
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeAccountLimits", method: "ElasticLoadBalancingv2/DescribeAccountLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeAccountLimitsOutput>(res, ["DescribeAccountLimitsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -848,6 +864,7 @@ pub fn describe_capacity_reservation(req: DescribeCapacityReservationInput) -> D
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeCapacityReservation", method: "ElasticLoadBalancingv2/DescribeCapacityReservation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_capacity_reservation_match(f) }, { res, mode => aws.xml_body<DescribeCapacityReservationOutput>(res, ["DescribeCapacityReservationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +893,7 @@ pub fn describe_listener_attributes(req: DescribeListenerAttributesInput) -> Des
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeListenerAttributes", method: "ElasticLoadBalancingv2/DescribeListenerAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_listener_attributes_match(f) }, { res, mode => aws.xml_body<DescribeListenerAttributesOutput>(res, ["DescribeListenerAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +931,7 @@ pub fn describe_listener_certificates(req: DescribeListenerCertificatesInput) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeListenerCertificates", method: "ElasticLoadBalancingv2/DescribeListenerCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_listener_certificates_match(f) }, { res, mode => aws.xml_body<DescribeListenerCertificatesOutput>(res, ["DescribeListenerCertificatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1007,7 @@ pub fn describe_listeners(req: DescribeListenersInput) -> DescribeListenersOutpu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeListeners", method: "ElasticLoadBalancingv2/DescribeListeners", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => describe_listeners_match(f) }, { res, mode => aws.xml_body<DescribeListenersOutput>(res, ["DescribeListenersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1063,6 +1083,7 @@ pub fn describe_load_balancer_attributes(req: DescribeLoadBalancerAttributesInpu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeLoadBalancerAttributes", method: "ElasticLoadBalancingv2/DescribeLoadBalancerAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_load_balancer_attributes_match(f) }, { res, mode => aws.xml_body<DescribeLoadBalancerAttributesOutput>(res, ["DescribeLoadBalancerAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1115,7 @@ pub fn describe_load_balancers(req: DescribeLoadBalancersInput) -> DescribeLoadB
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeLoadBalancers", method: "ElasticLoadBalancingv2/DescribeLoadBalancers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_load_balancers_match(f) }, { res, mode => aws.xml_body<DescribeLoadBalancersOutput>(res, ["DescribeLoadBalancersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1190,7 @@ pub fn describe_rules(req: DescribeRulesInput) -> DescribeRulesOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeRules", method: "ElasticLoadBalancingv2/DescribeRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => describe_rules_match(f) }, { res, mode => aws.xml_body<DescribeRulesOutput>(res, ["DescribeRulesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1267,7 @@ pub fn describe_ssl_policies(req: DescribeSSLPoliciesInput) -> DescribeSSLPolici
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeSSLPolicies", method: "ElasticLoadBalancingv2/DescribeSSLPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ssl_policies_match(f) }, { res, mode => aws.xml_body<DescribeSSLPoliciesOutput>(res, ["DescribeSSLPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1282,6 +1306,7 @@ pub fn describe_tags(req: DescribeTagsInput) -> DescribeTagsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeTags", method: "ElasticLoadBalancingv2/DescribeTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tags_match(f) }, { res, mode => aws.xml_body<DescribeTagsOutput>(res, ["DescribeTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1346,7 @@ pub fn describe_target_group_attributes(req: DescribeTargetGroupAttributesInput)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeTargetGroupAttributes", method: "ElasticLoadBalancingv2/DescribeTargetGroupAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_target_group_attributes_match(f) }, { res, mode => aws.xml_body<DescribeTargetGroupAttributesOutput>(res, ["DescribeTargetGroupAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1384,7 @@ pub fn describe_target_groups(req: DescribeTargetGroupsInput) -> DescribeTargetG
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeTargetGroups", method: "ElasticLoadBalancingv2/DescribeTargetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_target_groups_match(f) }, { res, mode => aws.xml_body<DescribeTargetGroupsOutput>(res, ["DescribeTargetGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1431,6 +1458,7 @@ pub fn describe_target_health(req: DescribeTargetHealthInput) -> DescribeTargetH
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeTargetHealth", method: "ElasticLoadBalancingv2/DescribeTargetHealth", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_target_health_match(f) }, { res, mode => aws.xml_body<DescribeTargetHealthOutput>(res, ["DescribeTargetHealthResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1491,7 @@ pub fn describe_trust_store_associations(req: DescribeTrustStoreAssociationsInpu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeTrustStoreAssociations", method: "ElasticLoadBalancingv2/DescribeTrustStoreAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trust_store_associations_match(f) }, { res, mode => aws.xml_body<DescribeTrustStoreAssociationsOutput>(res, ["DescribeTrustStoreAssociationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1534,6 +1563,7 @@ pub fn describe_trust_store_revocations(req: DescribeTrustStoreRevocationsInput)
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeTrustStoreRevocations", method: "ElasticLoadBalancingv2/DescribeTrustStoreRevocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trust_store_revocations_match(f) }, { res, mode => aws.xml_body<DescribeTrustStoreRevocationsOutput>(res, ["DescribeTrustStoreRevocationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1604,6 +1634,7 @@ pub fn describe_trust_stores(req: DescribeTrustStoresInput) -> DescribeTrustStor
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.DescribeTrustStores", method: "ElasticLoadBalancingv2/DescribeTrustStores", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trust_stores_match(f) }, { res, mode => aws.xml_body<DescribeTrustStoresOutput>(res, ["DescribeTrustStoresResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1670,6 +1701,7 @@ pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.GetResourcePolicy", method: "ElasticLoadBalancingv2/GetResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => aws.xml_body<GetResourcePolicyOutput>(res, ["GetResourcePolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1699,6 +1731,7 @@ pub fn get_trust_store_ca_certificates_bundle(req: GetTrustStoreCaCertificatesBu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.GetTrustStoreCaCertificatesBundle", method: "ElasticLoadBalancingv2/GetTrustStoreCaCertificatesBundle", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trust_store_ca_certificates_bundle_match(f) }, { res, mode => aws.xml_body<GetTrustStoreCaCertificatesBundleOutput>(res, ["GetTrustStoreCaCertificatesBundleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1731,6 +1764,7 @@ pub fn get_trust_store_revocation_content(req: GetTrustStoreRevocationContentInp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.GetTrustStoreRevocationContent", method: "ElasticLoadBalancingv2/GetTrustStoreRevocationContent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trust_store_revocation_content_match(f) }, { res, mode => aws.xml_body<GetTrustStoreRevocationContentOutput>(res, ["GetTrustStoreRevocationContentResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1812,7 @@ pub fn modify_capacity_reservation(req: ModifyCapacityReservationInput) -> Modif
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.ModifyCapacityReservation", method: "ElasticLoadBalancingv2/ModifyCapacityReservation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_capacity_reservation_match(f) }, { res, mode => aws.xml_body<ModifyCapacityReservationOutput>(res, ["ModifyCapacityReservationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1815,6 +1850,7 @@ pub fn modify_ip_pools(req: ModifyIpPoolsInput) -> ModifyIpPoolsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.ModifyIpPools", method: "ElasticLoadBalancingv2/ModifyIpPools", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_ip_pools_match(f) }, { res, mode => aws.xml_body<ModifyIpPoolsOutput>(res, ["ModifyIpPoolsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1892,6 +1928,7 @@ pub fn modify_listener(req: ModifyListenerInput) -> ModifyListenerOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.ModifyListener", method: "ElasticLoadBalancingv2/ModifyListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientSecret"], ["ClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => modify_listener_match(f) }, { res, mode => aws.xml_body<ModifyListenerOutput>(res, ["ModifyListenerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1941,6 +1978,7 @@ pub fn modify_listener_attributes(req: ModifyListenerAttributesInput) -> ModifyL
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.ModifyListenerAttributes", method: "ElasticLoadBalancingv2/ModifyListenerAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_listener_attributes_match(f) }, { res, mode => aws.xml_body<ModifyListenerAttributesOutput>(res, ["ModifyListenerAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1976,6 +2014,7 @@ pub fn modify_load_balancer_attributes(req: ModifyLoadBalancerAttributesInput) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.ModifyLoadBalancerAttributes", method: "ElasticLoadBalancingv2/ModifyLoadBalancerAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_load_balancer_attributes_match(f) }, { res, mode => aws.xml_body<ModifyLoadBalancerAttributesOutput>(res, ["ModifyLoadBalancerAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2032,6 +2071,7 @@ pub fn modify_rule(req: ModifyRuleInput) -> ModifyRuleOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.ModifyRule", method: "ElasticLoadBalancingv2/ModifyRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ClientSecret"], ["ClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => modify_rule_match(f) }, { res, mode => aws.xml_body<ModifyRuleOutput>(res, ["ModifyRuleResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2122,7 @@ pub fn modify_target_group(req: ModifyTargetGroupInput) -> ModifyTargetGroupOutp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.ModifyTargetGroup", method: "ElasticLoadBalancingv2/ModifyTargetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_target_group_match(f) }, { res, mode => aws.xml_body<ModifyTargetGroupOutput>(res, ["ModifyTargetGroupResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2155,7 @@ pub fn modify_target_group_attributes(req: ModifyTargetGroupAttributesInput) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.ModifyTargetGroupAttributes", method: "ElasticLoadBalancingv2/ModifyTargetGroupAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_target_group_attributes_match(f) }, { res, mode => aws.xml_body<ModifyTargetGroupAttributesOutput>(res, ["ModifyTargetGroupAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2150,6 +2192,7 @@ pub fn modify_trust_store(req: ModifyTrustStoreInput) -> ModifyTrustStoreOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.ModifyTrustStore", method: "ElasticLoadBalancingv2/ModifyTrustStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_trust_store_match(f) }, { res, mode => aws.xml_body<ModifyTrustStoreOutput>(res, ["ModifyTrustStoreResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2198,6 +2241,7 @@ pub fn register_targets(req: RegisterTargetsInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.RegisterTargets", method: "ElasticLoadBalancingv2/RegisterTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_targets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2233,6 +2277,7 @@ pub fn remove_listener_certificates(req: RemoveListenerCertificatesInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.RemoveListenerCertificates", method: "ElasticLoadBalancingv2/RemoveListenerCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_listener_certificates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2275,6 +2320,7 @@ pub fn remove_tags(req: RemoveTagsInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.RemoveTags", method: "ElasticLoadBalancingv2/RemoveTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2311,6 +2357,7 @@ pub fn remove_trust_store_revocations(req: RemoveTrustStoreRevocationsInput) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.RemoveTrustStoreRevocations", method: "ElasticLoadBalancingv2/RemoveTrustStoreRevocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_trust_store_revocations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2345,6 +2392,7 @@ pub fn set_ip_address_type(req: SetIpAddressTypeInput) -> SetIpAddressTypeOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.SetIpAddressType", method: "ElasticLoadBalancingv2/SetIpAddressType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_ip_address_type_match(f) }, { res, mode => aws.xml_body<SetIpAddressTypeOutput>(res, ["SetIpAddressTypeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2381,6 +2429,7 @@ pub fn set_rule_priorities(req: SetRulePrioritiesInput) -> SetRulePrioritiesOutp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.SetRulePriorities", method: "ElasticLoadBalancingv2/SetRulePriorities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ClientSecret"], []) }
     match move distilled.execute(op, to, call, { f => set_rule_priorities_match(f) }, { res, mode => aws.xml_body<SetRulePrioritiesOutput>(res, ["SetRulePrioritiesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2421,6 +2470,7 @@ pub fn set_security_groups(req: SetSecurityGroupsInput) -> SetSecurityGroupsOutp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.SetSecurityGroups", method: "ElasticLoadBalancingv2/SetSecurityGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_security_groups_match(f) }, { res, mode => aws.xml_body<SetSecurityGroupsOutput>(res, ["SetSecurityGroupsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2469,6 +2519,7 @@ pub fn set_subnets(req: SetSubnetsInput) -> SetSubnetsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancingv2.SetSubnets", method: "ElasticLoadBalancingv2/SetSubnets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_subnets_match(f) }, { res, mode => aws.xml_body<SetSubnetsOutput>(res, ["SetSubnetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

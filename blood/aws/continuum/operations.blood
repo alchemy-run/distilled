@@ -49,6 +49,7 @@ pub fn associate_collector(req: AssociateCollectorInput) -> AssociateCollectorOu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.AssociateCollector", method: "Continuum/AssociateCollector", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/collectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_collector_match(f) }, { res, mode => distilled.json_body<AssociateCollectorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +97,7 @@ pub fn batch_delete_pentests(req: BatchDeletePentestsInput) -> BatchDeletePentes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.BatchDeletePentests", method: "Continuum/BatchDeletePentests", system: "aws-api", attributes: [("url.template", .Str("/pentests:batch-delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["mfaForwardingAddress", "trustedCaCertificates", "value"], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_pentests_match(f) }, { res, mode => distilled.json_body<BatchDeletePentestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +142,7 @@ pub fn batch_get_pentest_findings(req: BatchGetPentestFindingsInput) -> BatchGet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.BatchGetPentestFindings", method: "Continuum/BatchGetPentestFindings", system: "aws-api", attributes: [("url.template", .Str("/pentest-findings:batch-get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["alignmentRationale", "attackScript", "codeDiffLink", "customerNote", "description", "instructions", "reasoning", "remediationCode", "scriptUrl", "value"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_pentest_findings_match(f) }, { res, mode => distilled.json_body<BatchGetPentestFindingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn batch_get_pentest_jobs(req: BatchGetPentestJobsInput) -> BatchGetPentestJ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.BatchGetPentestJobs", method: "Continuum/BatchGetPentestJobs", system: "aws-api", attributes: [("url.template", .Str("/pentest-jobs:batch-get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["context", "mfaForwardingAddress", "overview", "trustedCaCertificates", "value"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_pentest_jobs_match(f) }, { res, mode => distilled.json_body<BatchGetPentestJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +228,7 @@ pub fn batch_get_pentest_job_tasks(req: BatchGetPentestJobTasksInput) -> BatchGe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.BatchGetPentestJobTasks", method: "Continuum/BatchGetPentestJobTasks", system: "aws-api", attributes: [("url.template", .Str("/pentest-job-tasks:batch-get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_pentest_job_tasks_match(f) }, { res, mode => distilled.json_body<BatchGetPentestJobTasksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn batch_get_pentests(req: BatchGetPentestsInput) -> BatchGetPentestsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.BatchGetPentests", method: "Continuum/BatchGetPentests", system: "aws-api", attributes: [("url.template", .Str("/pentests:batch-get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["mfaForwardingAddress", "trustedCaCertificates", "value"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_pentests_match(f) }, { res, mode => distilled.json_body<BatchGetPentestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +314,7 @@ pub fn batch_get_pentest_threat_model_runs(req: BatchGetPentestThreatModelRunsIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.BatchGetPentestThreatModelRuns", method: "Continuum/BatchGetPentestThreatModelRuns", system: "aws-api", attributes: [("url.template", .Str("/pentest-threat-model-runs:batch-get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["systemOverview"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_pentest_threat_model_runs_match(f) }, { res, mode => distilled.json_body<BatchGetPentestThreatModelRunsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +357,7 @@ pub fn batch_get_pentest_threats(req: BatchGetPentestThreatsInput) -> BatchGetPe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.BatchGetPentestThreats", method: "Continuum/BatchGetPentestThreats", system: "aws-api", attributes: [("url.template", .Str("/pentest-threats:batch-get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["impactedAssets", "path", "prerequisites", "recommendation", "statement", "threatAction", "threatImpact", "threatSource"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_pentest_threats_match(f) }, { res, mode => distilled.json_body<BatchGetPentestThreatsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -391,6 +399,7 @@ pub fn batch_get_target_domains(req: BatchGetTargetDomainsInput) -> BatchGetTarg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.BatchGetTargetDomains", method: "Continuum/BatchGetTargetDomains", system: "aws-api", attributes: [("url.template", .Str("/target-domains:batch-get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_target_domains_match(f) }, { res, mode => distilled.json_body<BatchGetTargetDomainsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +454,7 @@ pub fn create_code_finding(req: CreateCodeFindingInput) -> CreateCodeFindingOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreateCodeFinding", method: "Continuum/CreateCodeFinding", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-findings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_code_finding_match(f) }, { res, mode => distilled.json_body<CreateCodeFindingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +513,7 @@ pub fn create_code_scan(req: CreateCodeScanInput) -> CreateCodeScanOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreateCodeScan", method: "Continuum/CreateCodeScan", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-scans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_code_scan_match(f) }, { res, mode => distilled.json_body<CreateCodeScanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +565,7 @@ pub fn create_collector(req: CreateCollectorInput) -> CreateCollectorOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreateCollector", method: "Continuum/CreateCollector", system: "aws-api", attributes: [("url.template", .Str("/collectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["externalId"], [], []) }
     match move distilled.execute(op, to, call, { f => create_collector_match(f) }, { res, mode => distilled.json_body<CreateCollectorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -604,6 +616,7 @@ pub fn create_environment(req: CreateEnvironmentInput) -> CreateEnvironmentOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreateEnvironment", method: "Continuum/CreateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +680,7 @@ pub fn create_integration(req: CreateIntegrationInput) -> CreateIntegrationOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreateIntegration", method: "Continuum/CreateIntegration", system: "aws-api", attributes: [("url.template", .Str("/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken", "authorizationCode", "externalId", "redirectUrl", "state"], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => distilled.json_body<CreateIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +727,7 @@ pub fn create_package_decision(req: CreatePackageDecisionRequest) -> CreatePacka
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreatePackageDecision", method: "Continuum/CreatePackageDecision", system: "aws-api", attributes: [("url.template", .Str("/supplychain/package-decisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_package_decision_match(f) }, { res, mode => distilled.json_body<CreatePackageDecisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +784,7 @@ pub fn create_pentest(req: CreatePentestInput) -> CreatePentestOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreatePentest", method: "Continuum/CreatePentest", system: "aws-api", attributes: [("url.template", .Str("/pentests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["mfaForwardingAddress", "trustedCaCertificates", "value"], ["mfaForwardingAddress", "trustedCaCertificates", "value"], []) }
     match move distilled.execute(op, to, call, { f => create_pentest_match(f) }, { res, mode => distilled.json_body<CreatePentestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +832,7 @@ pub fn create_supply_chain_policy(req: CreateSupplyChainPolicyRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreateSupplyChainPolicy", method: "Continuum/CreateSupplyChainPolicy", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_supply_chain_policy_match(f) }, { res, mode => distilled.json_body<CreateSupplyChainPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -864,6 +881,7 @@ pub fn create_supply_chain_policy_exception(req: CreateSupplyChainPolicyExceptio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreateSupplyChainPolicyException", method: "Continuum/CreateSupplyChainPolicyException", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policy-exceptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_supply_chain_policy_exception_match(f) }, { res, mode => distilled.json_body<CreateSupplyChainPolicyExceptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +928,7 @@ pub fn create_target_domain(req: CreateTargetDomainInput) -> CreateTargetDomainO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.CreateTargetDomain", method: "Continuum/CreateTargetDomain", system: "aws-api", attributes: [("url.template", .Str("/target-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_target_domain_match(f) }, { res, mode => distilled.json_body<CreateTargetDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -951,6 +970,7 @@ pub fn delete_collector(req: DeleteCollectorInput) -> ()
     distilled.push_label(mut target, "collectorId", req.collector_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.DeleteCollector", method: "Continuum/DeleteCollector", system: "aws-api", attributes: [("url.template", .Str("/collectors/{collectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectorId", distilled.to_value(req.collector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1010,7 @@ pub fn delete_environment(req: DeleteEnvironmentInput) -> ()
     distilled.push_label(mut target, "environmentId", req.environment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.DeleteEnvironment", method: "Continuum/DeleteEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1054,7 @@ pub fn delete_integration(req: DeleteIntegrationInput) -> ()
     distilled.push_label(mut target, "integrationId", req.integration_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.DeleteIntegration", method: "Continuum/DeleteIntegration", system: "aws-api", attributes: [("url.template", .Str("/integrations/{integrationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationId", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1092,7 @@ pub fn delete_supply_chain_policy(req: DeleteSupplyChainPolicyRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.DeleteSupplyChainPolicy", method: "Continuum/DeleteSupplyChainPolicy", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policies/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_supply_chain_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1106,6 +1129,7 @@ pub fn delete_supply_chain_policy_exception(req: DeleteSupplyChainPolicyExceptio
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.DeleteSupplyChainPolicyException", method: "Continuum/DeleteSupplyChainPolicyException", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policy-exceptions/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_supply_chain_policy_exception_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1168,7 @@ pub fn delete_target_domain(req: DeleteTargetDomainInput) -> DeleteTargetDomainO
     distilled.push_label(mut target, "targetDomainId", req.target_domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.DeleteTargetDomain", method: "Continuum/DeleteTargetDomain", system: "aws-api", attributes: [("url.template", .Str("/target-domains/{targetDomainId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetDomainId", distilled.to_value(req.target_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_target_domain_match(f) }, { res, mode => distilled.json_body<DeleteTargetDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1192,6 +1217,7 @@ pub fn disassociate_collector(req: DisassociateCollectorInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.DisassociateCollector", method: "Continuum/DisassociateCollector", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/collectors/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_collector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1230,6 +1256,7 @@ pub fn get_code_finding(req: GetCodeFindingInput) -> GetCodeFindingOutput
     distilled.push_label(mut target, "findingId", req.finding_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetCodeFinding", method: "Continuum/GetCodeFinding", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-findings/{findingId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("findingId", distilled.to_value(req.finding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_code_finding_match(f) }, { res, mode => distilled.json_body<GetCodeFindingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1295,7 @@ pub fn get_code_issue(req: GetCodeIssueInput) -> GetCodeIssueOutput
     distilled.push_label(mut target, "issueId", req.issue_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetCodeIssue", method: "Continuum/GetCodeIssue", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-issues/{issueId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("issueId", distilled.to_value(req.issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_code_issue_match(f) }, { res, mode => distilled.json_body<GetCodeIssueOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1336,7 @@ pub fn get_code_issue_artifact(req: GetCodeIssueArtifactInput) -> GetCodeIssueAr
     distilled.push_label(mut target, "artifactId", req.artifact_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetCodeIssueArtifact", method: "Continuum/GetCodeIssueArtifact", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-issues/{issueId}/artifacts/{artifactId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("issueId", distilled.to_value(req.issue_id)), ("artifactId", distilled.to_value(req.artifact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_code_issue_artifact_match(f) }, { res, mode => distilled.json_body<GetCodeIssueArtifactOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1375,7 @@ pub fn get_code_scan(req: GetCodeScanInput) -> GetCodeScanOutput
     distilled.push_label(mut target, "scanRunId", req.scan_run_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetCodeScan", method: "Continuum/GetCodeScan", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-scans/{scanRunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("scanRunId", distilled.to_value(req.scan_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_code_scan_match(f) }, { res, mode => distilled.json_body<GetCodeScanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1382,6 +1412,7 @@ pub fn get_collector(req: GetCollectorInput) -> GetCollectorOutput
     distilled.push_label(mut target, "collectorId", req.collector_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetCollector", method: "Continuum/GetCollector", system: "aws-api", attributes: [("url.template", .Str("/collectors/{collectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectorId", distilled.to_value(req.collector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collector_match(f) }, { res, mode => distilled.json_body<GetCollectorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1461,7 @@ pub fn get_collector_data_access_authorization(req: GetCollectorDataAccessAuthor
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetCollectorDataAccessAuthorization", method: "Continuum/GetCollectorDataAccessAuthorization", system: "aws-api", attributes: [("url.template", .Str("/collectors/{collectorId}/data-access-authorization"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id)), ("collectorId", distilled.to_value(req.collector_id)), ("environmentArn", distilled.told(req.environment_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collector_data_access_authorization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1465,6 +1497,7 @@ pub fn get_environment(req: GetEnvironmentInput) -> GetEnvironmentOutput
     distilled.push_label(mut target, "environmentId", req.environment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetEnvironment", method: "Continuum/GetEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<GetEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1501,6 +1534,7 @@ pub fn get_integration(req: GetIntegrationInput) -> GetIntegrationOutput
     distilled.push_label(mut target, "integrationId", req.integration_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetIntegration", method: "Continuum/GetIntegration", system: "aws-api", attributes: [("url.template", .Str("/integrations/{integrationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationId", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_match(f) }, { res, mode => distilled.json_body<GetIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1540,6 +1574,7 @@ pub fn get_package_decision(req: GetPackageDecisionRequest) -> GetPackageDecisio
     distilled.push_label(mut target, "decisionId", req.decision_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetPackageDecision", method: "Continuum/GetPackageDecision", system: "aws-api", attributes: [("url.template", .Str("/supplychain/package-decisions/{decisionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("decisionId", distilled.to_value(req.decision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_decision_match(f) }, { res, mode => distilled.json_body<GetPackageDecisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1611,7 @@ pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutp
     distilled.push_query(mut target, "arn", req.arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetResourcePolicy", method: "Continuum/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], ["policy"], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1650,7 @@ pub fn get_supply_chain_managed_policy(req: GetSupplyChainManagedPolicyRequest) 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetSupplyChainManagedPolicy", method: "Continuum/GetSupplyChainManagedPolicy", system: "aws-api", attributes: [("url.template", .Str("/supplychain/managed-policies/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supply_chain_managed_policy_match(f) }, { res, mode => distilled.json_body<GetSupplyChainManagedPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1651,6 +1688,7 @@ pub fn get_supply_chain_policy(req: GetSupplyChainPolicyRequest) -> GetSupplyCha
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetSupplyChainPolicy", method: "Continuum/GetSupplyChainPolicy", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policies/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supply_chain_policy_match(f) }, { res, mode => distilled.json_body<GetSupplyChainPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1689,6 +1727,7 @@ pub fn get_supply_chain_policy_exception(req: GetSupplyChainPolicyExceptionReque
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetSupplyChainPolicyException", method: "Continuum/GetSupplyChainPolicyException", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policy-exceptions/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_supply_chain_policy_exception_match(f) }, { res, mode => distilled.json_body<GetSupplyChainPolicyExceptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1728,6 +1767,7 @@ pub fn get_vulnerability(req: GetVulnerabilityRequest) -> GetVulnerabilityRespon
     distilled.push_label(mut target, "vulnerabilityId", req.vulnerability_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.GetVulnerability", method: "Continuum/GetVulnerability", system: "aws-api", attributes: [("url.template", .Str("/supplychain/vulnerabilities/{vulnerabilityId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vulnerabilityId", distilled.to_value(req.vulnerability_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vulnerability_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1775,6 +1815,7 @@ pub fn list_associated_collectors(req: ListAssociatedCollectorsInput) -> ListAss
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListAssociatedCollectors", method: "Continuum/ListAssociatedCollectors", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/collectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_collectors_match(f) }, { res, mode => distilled.json_body<ListAssociatedCollectorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1854,6 +1895,7 @@ pub fn list_associated_environments(req: ListAssociatedEnvironmentsInput) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListAssociatedEnvironments", method: "Continuum/ListAssociatedEnvironments", system: "aws-api", attributes: [("url.template", .Str("/collectors/{collectorId}/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectorId", distilled.to_value(req.collector_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_environments_match(f) }, { res, mode => distilled.json_body<ListAssociatedEnvironmentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1931,6 +1973,7 @@ pub fn list_code_findings(req: ListCodeFindingsInput) -> ListCodeFindingsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListCodeFindings", method: "Continuum/ListCodeFindings", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-findings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_findings_match(f) }, { res, mode => distilled.json_body<ListCodeFindingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2014,6 +2057,7 @@ pub fn list_code_issue_artifacts(req: ListCodeIssueArtifactsInput) -> ListCodeIs
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListCodeIssueArtifacts", method: "Continuum/ListCodeIssueArtifacts", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-issues/{issueId}/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("issueId", distilled.to_value(req.issue_id)), ("artifactType", distilled.told(req.artifact_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_issue_artifacts_match(f) }, { res, mode => distilled.json_body<ListCodeIssueArtifactsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2091,6 +2135,7 @@ pub fn list_code_issues(req: ListCodeIssuesInput) -> ListCodeIssuesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListCodeIssues", method: "Continuum/ListCodeIssues", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-issues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_issues_match(f) }, { res, mode => distilled.json_body<ListCodeIssuesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2168,6 +2213,7 @@ pub fn list_code_scans(req: ListCodeScansInput) -> ListCodeScansOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListCodeScans", method: "Continuum/ListCodeScans", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}/code-scans"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_code_scans_match(f) }, { res, mode => distilled.json_body<ListCodeScansOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2237,6 +2283,7 @@ pub fn list_collectors(req: ListCollectorsInput) -> ListCollectorsOutput
     let target: str = "/collectors"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListCollectors", method: "Continuum/ListCollectors", system: "aws-api", attributes: [("url.template", .Str("/collectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collectors_match(f) }, { res, mode => distilled.json_body<ListCollectorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2282,6 +2329,7 @@ pub fn list_decision_evidence(req: ListDecisionEvidenceRequest) -> ListDecisionE
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListDecisionEvidence", method: "Continuum/ListDecisionEvidence", system: "aws-api", attributes: [("url.template", .Str("/supplychain/package-decisions/{decisionId}/evidence"))] })
+    if distilled.Telemetry.verbose() { op.tell([("decisionId", distilled.to_value(req.decision_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_decision_evidence_match(f) }, { res, mode => distilled.json_body<ListDecisionEvidenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2355,6 +2403,7 @@ pub fn list_environments(req: ListEnvironmentsInput) -> ListEnvironmentsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListEnvironments", method: "Continuum/ListEnvironments", system: "aws-api", attributes: [("url.template", .Str("/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2427,6 +2476,7 @@ pub fn list_integrations(req: ListIntegrationsInput) -> ListIntegrationsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListIntegrations", method: "Continuum/ListIntegrations", system: "aws-api", attributes: [("url.template", .Str("/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integrations_match(f) }, { res, mode => distilled.json_body<ListIntegrationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2508,6 +2558,7 @@ pub fn list_package_decisions(req: ListPackageDecisionsRequest) -> ListPackageDe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPackageDecisions", method: "Continuum/ListPackageDecisions", system: "aws-api", attributes: [("url.template", .Str("/supplychain/package-decisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("completedAfter", distilled.told(req.completed_after)), ("completedBefore", distilled.told(req.completed_before)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_package_decisions_match(f) }, { res, mode => distilled.json_body<ListPackageDecisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2586,6 +2637,7 @@ pub fn list_pentest_actor_messages(req: ListPentestActorMessagesInput) -> ListPe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPentestActorMessages", method: "Continuum/ListPentestActorMessages", system: "aws-api", attributes: [("url.template", .Str("/pentests/{pentestId}/actor-messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("pentestId", distilled.to_value(req.pentest_id)), ("actorIdentifier", distilled.to_value(req.actor_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["body", "sender", "subject"], []) }
     match move distilled.execute(op, to, call, { f => list_pentest_actor_messages_match(f) }, { res, mode => distilled.json_body<ListPentestActorMessagesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2667,6 +2719,7 @@ pub fn list_pentest_discovered_endpoints(req: ListPentestDiscoveredEndpointsInpu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPentestDiscoveredEndpoints", method: "Continuum/ListPentestDiscoveredEndpoints", system: "aws-api", attributes: [("url.template", .Str("/pentest-discovered-endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("pentestJobId", distilled.to_value(req.pentest_job_id)), ("environmentId", distilled.to_value(req.environment_id)), ("prefix", distilled.told(req.prefix)), ("nextToken", distilled.told(req.next_token))], [], ["evidence"], []) }
     match move distilled.execute(op, to, call, { f => list_pentest_discovered_endpoints_match(f) }, { res, mode => distilled.json_body<ListPentestDiscoveredEndpointsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2762,6 +2815,7 @@ pub fn list_pentest_findings(req: ListPentestFindingsInput) -> ListPentestFindin
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPentestFindings", method: "Continuum/ListPentestFindings", system: "aws-api", attributes: [("url.template", .Str("/pentest-findings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("pentestJobId", distilled.told(req.pentest_job_id)), ("environmentId", distilled.to_value(req.environment_id)), ("nextToken", distilled.told(req.next_token)), ("riskLevel", distilled.told(req.risk_level)), ("status", distilled.told(req.status)), ("confidence", distilled.told(req.confidence)), ("name", distilled.told(req.name)), ("riskType", distilled.told(req.risk_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pentest_findings_match(f) }, { res, mode => distilled.json_body<ListPentestFindingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2844,6 +2898,7 @@ pub fn list_pentest_integrated_resources(req: ListPentestIntegratedResourcesInpu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPentestIntegratedResources", method: "Continuum/ListPentestIntegratedResources", system: "aws-api", attributes: [("url.template", .Str("/pentest-integrated-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("integrationId", distilled.told(req.integration_id)), ("resourceType", distilled.told(req.resource_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pentest_integrated_resources_match(f) }, { res, mode => distilled.json_body<ListPentestIntegratedResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2924,6 +2979,7 @@ pub fn list_pentest_jobs(req: ListPentestJobsInput) -> ListPentestJobsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPentestJobs", method: "Continuum/ListPentestJobs", system: "aws-api", attributes: [("url.template", .Str("/pentest-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("pentestId", distilled.to_value(req.pentest_id)), ("environmentId", distilled.to_value(req.environment_id)), ("nextToken", distilled.told(req.next_token)), ("jobType", distilled.told(req.job_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pentest_jobs_match(f) }, { res, mode => distilled.json_body<ListPentestJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3008,6 +3064,7 @@ pub fn list_pentest_job_tasks(req: ListPentestJobTasksInput) -> ListPentestJobTa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPentestJobTasks", method: "Continuum/ListPentestJobTasks", system: "aws-api", attributes: [("url.template", .Str("/pentest-jobs/{pentestJobId}/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id)), ("maxResults", distilled.told(req.max_results)), ("pentestJobId", distilled.to_value(req.pentest_job_id)), ("stepName", distilled.told(req.step_name)), ("categoryName", distilled.told(req.category_name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pentest_job_tasks_match(f) }, { res, mode => distilled.json_body<ListPentestJobTasksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3084,6 +3141,7 @@ pub fn list_pentests(req: ListPentestsInput) -> ListPentestsOutput
     distilled.push_query(mut target, "environmentId", req.environment_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPentests", method: "Continuum/ListPentests", system: "aws-api", attributes: [("url.template", .Str("/pentests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pentests_match(f) }, { res, mode => distilled.json_body<ListPentestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3161,6 +3219,7 @@ pub fn list_pentest_threat_model_runs(req: ListPentestThreatModelRunsInput) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPentestThreatModelRuns", method: "Continuum/ListPentestThreatModelRuns", system: "aws-api", attributes: [("url.template", .Str("/pentest-threat-model-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pentestId", distilled.to_value(req.pentest_id)), ("environmentId", distilled.to_value(req.environment_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pentest_threat_model_runs_match(f) }, { res, mode => distilled.json_body<ListPentestThreatModelRunsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3238,6 +3297,7 @@ pub fn list_pentest_threats(req: ListPentestThreatsInput) -> ListPentestThreatsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListPentestThreats", method: "Continuum/ListPentestThreats", system: "aws-api", attributes: [("url.template", .Str("/pentest-threats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pentestThreatModelRunId", distilled.to_value(req.pentest_threat_model_run_id)), ("environmentId", distilled.to_value(req.environment_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["statement"], []) }
     match move distilled.execute(op, to, call, { f => list_pentest_threats_match(f) }, { res, mode => distilled.json_body<ListPentestThreatsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3315,6 +3375,7 @@ pub fn list_supply_chain_policies(req: ListSupplyChainPoliciesRequest) -> ListSu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListSupplyChainPolicies", method: "Continuum/ListSupplyChainPolicies", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyType", distilled.told(req.policy_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_supply_chain_policies_match(f) }, { res, mode => distilled.json_body<ListSupplyChainPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3387,6 +3448,7 @@ pub fn list_supply_chain_policy_exceptions(req: ListSupplyChainPolicyExceptionsR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListSupplyChainPolicyExceptions", method: "Continuum/ListSupplyChainPolicyExceptions", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policy-exceptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_supply_chain_policy_exceptions_match(f) }, { res, mode => distilled.json_body<ListSupplyChainPolicyExceptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3456,6 +3518,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListTagsForResource", method: "Continuum/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3495,6 +3558,7 @@ pub fn list_target_domains(req: ListTargetDomainsInput) -> ListTargetDomainsOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.ListTargetDomains", method: "Continuum/ListTargetDomains", system: "aws-api", attributes: [("url.template", .Str("/target-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_target_domains_match(f) }, { res, mode => distilled.json_body<ListTargetDomainsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3573,6 +3637,7 @@ pub fn put_resource_policy(req: PutResourcePolicyInput) -> PutResourcePolicyOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.PutResourcePolicy", method: "Continuum/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resourcepolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["policy"], ["policy"], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3621,6 +3686,7 @@ pub fn start_integration_authorization(req: StartIntegrationAuthorizationInput) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.StartIntegrationAuthorization", method: "Continuum/StartIntegrationAuthorization", system: "aws-api", attributes: [("url.template", .Str("/integration-authorizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["state"], []) }
     match move distilled.execute(op, to, call, { f => start_integration_authorization_match(f) }, { res, mode => distilled.json_body<StartIntegrationAuthorizationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3669,6 +3735,7 @@ pub fn start_pentest_code_remediation(req: StartPentestCodeRemediationInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.StartPentestCodeRemediation", method: "Continuum/StartPentestCodeRemediation", system: "aws-api", attributes: [("url.template", .Str("/pentest-code-remediations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_pentest_code_remediation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3720,6 +3787,7 @@ pub fn start_pentest_job(req: StartPentestJobInput) -> StartPentestJobOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.StartPentestJob", method: "Continuum/StartPentestJob", system: "aws-api", attributes: [("url.template", .Str("/pentests/{pentestId}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pentestId", distilled.to_value(req.pentest_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_pentest_job_match(f) }, { res, mode => distilled.json_body<StartPentestJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3769,6 +3837,7 @@ pub fn start_pentest_threat_model_run(req: StartPentestThreatModelRunInput) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.StartPentestThreatModelRun", method: "Continuum/StartPentestThreatModelRun", system: "aws-api", attributes: [("url.template", .Str("/pentests/{pentestId}/threat-model-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pentestId", distilled.to_value(req.pentest_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_pentest_threat_model_run_match(f) }, { res, mode => distilled.json_body<StartPentestThreatModelRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3816,6 +3885,7 @@ pub fn stop_pentest_job(req: StopPentestJobInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.StopPentestJob", method: "Continuum/StopPentestJob", system: "aws-api", attributes: [("url.template", .Str("/pentest-jobs/{pentestJobId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pentestJobId", distilled.to_value(req.pentest_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_pentest_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3862,6 +3932,7 @@ pub fn stop_pentest_threat_model_run(req: StopPentestThreatModelRunInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.StopPentestThreatModelRun", method: "Continuum/StopPentestThreatModelRun", system: "aws-api", attributes: [("url.template", .Str("/pentest-threat-model-runs/{pentestThreatModelRunId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pentestThreatModelRunId", distilled.to_value(req.pentest_threat_model_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_pentest_threat_model_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3906,6 +3977,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.TagResource", method: "Continuum/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3943,6 +4015,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UntagResource", method: "Continuum/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3989,6 +4062,7 @@ pub fn update_collector(req: UpdateCollectorInput) -> UpdateCollectorOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UpdateCollector", method: "Continuum/UpdateCollector", system: "aws-api", attributes: [("url.template", .Str("/collectors/{collectorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collectorId", distilled.to_value(req.collector_id))], ["externalId"], [], []) }
     match move distilled.execute(op, to, call, { f => update_collector_match(f) }, { res, mode => distilled.json_body<UpdateCollectorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4037,6 +4111,7 @@ pub fn update_environment(req: UpdateEnvironmentInput) -> UpdateEnvironmentOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UpdateEnvironment", method: "Continuum/UpdateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4088,6 +4163,7 @@ pub fn update_integration(req: UpdateIntegrationInput) -> UpdateIntegrationOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UpdateIntegration", method: "Continuum/UpdateIntegration", system: "aws-api", attributes: [("url.template", .Str("/integrations/{integrationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("integrationId", distilled.to_value(req.integration_id))], ["externalId"], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_match(f) }, { res, mode => distilled.json_body<UpdateIntegrationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4145,6 +4221,7 @@ pub fn update_pentest(req: UpdatePentestInput) -> UpdatePentestOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UpdatePentest", method: "Continuum/UpdatePentest", system: "aws-api", attributes: [("url.template", .Str("/pentests/{pentestId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pentestId", distilled.to_value(req.pentest_id))], ["mfaForwardingAddress", "trustedCaCertificates", "value"], ["mfaForwardingAddress", "trustedCaCertificates", "value"], []) }
     match move distilled.execute(op, to, call, { f => update_pentest_match(f) }, { res, mode => distilled.json_body<UpdatePentestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4199,6 +4276,7 @@ pub fn update_pentest_finding(req: UpdatePentestFindingInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UpdatePentestFinding", method: "Continuum/UpdatePentestFinding", system: "aws-api", attributes: [("url.template", .Str("/pentest-findings/{findingId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("findingId", distilled.to_value(req.finding_id))], ["attackScript", "customerNote", "description", "reasoning"], [], []) }
     match move distilled.execute(op, to, call, { f => update_pentest_finding_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4245,6 +4323,7 @@ pub fn update_pentest_integrated_resources(req: UpdatePentestIntegratedResources
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UpdatePentestIntegratedResources", method: "Continuum/UpdatePentestIntegratedResources", system: "aws-api", attributes: [("url.template", .Str("/pentest-integrated-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pentest_integrated_resources_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4293,6 +4372,7 @@ pub fn update_supply_chain_policy(req: UpdateSupplyChainPolicyRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UpdateSupplyChainPolicy", method: "Continuum/UpdateSupplyChainPolicy", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policies/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_supply_chain_policy_match(f) }, { res, mode => distilled.json_body<UpdateSupplyChainPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4341,6 +4421,7 @@ pub fn update_supply_chain_policy_exception(req: UpdateSupplyChainPolicyExceptio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UpdateSupplyChainPolicyException", method: "Continuum/UpdateSupplyChainPolicyException", system: "aws-api", attributes: [("url.template", .Str("/supplychain/policy-exceptions/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_supply_chain_policy_exception_match(f) }, { res, mode => distilled.json_body<UpdateSupplyChainPolicyExceptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4386,6 +4467,7 @@ pub fn update_target_domain(req: UpdateTargetDomainInput) -> UpdateTargetDomainO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.UpdateTargetDomain", method: "Continuum/UpdateTargetDomain", system: "aws-api", attributes: [("url.template", .Str("/target-domains/{targetDomainId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetDomainId", distilled.to_value(req.target_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_target_domain_match(f) }, { res, mode => distilled.json_body<UpdateTargetDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4430,6 +4512,7 @@ pub fn verify_target_domain(req: VerifyTargetDomainInput) -> VerifyTargetDomainO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Continuum.VerifyTargetDomain", method: "Continuum/VerifyTargetDomain", system: "aws-api", attributes: [("url.template", .Str("/target-domains/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_target_domain_match(f) }, { res, mode => distilled.json_body<VerifyTargetDomainOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

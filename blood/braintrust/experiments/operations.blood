@@ -43,6 +43,7 @@ pub fn create_experiment(req: CreateExperimentRequest) -> Experiment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateExperiment", method: "Experiments/CreateExperiment", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experiment_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn create_experiment_feedback(req: CreateExperimentFeedbackRequest) -> Feedb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateExperimentFeedback", method: "Experiments/CreateExperimentFeedback", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment/{experiment_id}/feedback")), ("braintrust.experiment_id", .Str(req.experiment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_id", distilled.to_value(req.experiment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experiment_feedback_match(f) }, { res, mode => distilled.json_body<FeedbackResponseSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn create_experiment_fetch(req: CreateExperimentFetchRequest) -> FetchExperi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateExperimentFetch", method: "Experiments/CreateExperimentFetch", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment/{experiment_id}/fetch")), ("braintrust.experiment_id", .Str(req.experiment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_id", distilled.to_value(req.experiment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experiment_fetch_match(f) }, { res, mode => distilled.json_body<FetchExperimentEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn create_experiment_insert(req: CreateExperimentInsertRequest) -> InsertEve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateExperimentInsert", method: "Experiments/CreateExperimentInsert", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment/{experiment_id}/insert")), ("braintrust.experiment_id", .Str(req.experiment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_id", distilled.to_value(req.experiment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experiment_insert_match(f) }, { res, mode => distilled.json_body<InsertEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +212,7 @@ pub fn delete_experiment(req: DeleteExperimentRequest) -> Experiment
     distilled.push_label(mut target, "experiment_id", req.experiment_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteExperiment", method: "Experiments/DeleteExperiment", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment/{experiment_id}")), ("braintrust.experiment_id", .Str(req.experiment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_id", distilled.to_value(req.experiment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_experiment_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +266,7 @@ pub fn get_experiment(req: GetExperimentRequest) -> GetExperimentResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetExperiment", method: "Experiments/GetExperiment", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("experiment_name", distilled.told(req.experiment_name)), ("project_name", distilled.told(req.project_name)), ("project_id", distilled.told(req.project_id)), ("metadata", distilled.told(req.metadata)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_match(f) }, { res, mode => distilled.json_body<GetExperimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +327,7 @@ pub fn get_experiment_by_experiment_id(req: GetExperimentByExperimentIdRequest) 
     distilled.push_label(mut target, "experiment_id", req.experiment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetExperimentByExperimentId", method: "Experiments/GetExperimentByExperimentId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment/{experiment_id}")), ("braintrust.experiment_id", .Str(req.experiment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_id", distilled.to_value(req.experiment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_by_experiment_id_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +369,7 @@ pub fn get_experiment_fetch(req: GetExperimentFetchRequest) -> FetchExperimentEv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetExperimentFetch", method: "Experiments/GetExperimentFetch", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment/{experiment_id}/fetch")), ("braintrust.experiment_id", .Str(req.experiment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_id", distilled.to_value(req.experiment_id)), ("limit", distilled.told(req.limit)), ("max_xact_id", distilled.told(req.max_xact_id)), ("max_root_span_id", distilled.told(req.max_root_span_id)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_fetch_match(f) }, { res, mode => distilled.json_body<FetchExperimentEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +407,7 @@ pub fn get_experiment_summarize(req: GetExperimentSummarizeRequest) -> Summarize
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetExperimentSummarize", method: "Experiments/GetExperimentSummarize", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment/{experiment_id}/summarize")), ("braintrust.experiment_id", .Str(req.experiment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_id", distilled.to_value(req.experiment_id)), ("summarize_scores", distilled.told(req.summarize_scores)), ("comparison_experiment_id", distilled.told(req.comparison_experiment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_summarize_match(f) }, { res, mode => distilled.json_body<SummarizeExperimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +453,7 @@ pub fn update_experiment(req: UpdateExperimentRequest) -> Experiment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateExperiment", method: "Experiments/UpdateExperiment", system: "braintrust-api", attributes: [("url.template", .Str("/v1/experiment/{experiment_id}")), ("braintrust.experiment_id", .Str(req.experiment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("experiment_id", distilled.to_value(req.experiment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experiment_match(f) }, { res, mode => distilled.json_body<Experiment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

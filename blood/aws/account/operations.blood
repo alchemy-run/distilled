@@ -43,6 +43,7 @@ pub fn accept_primary_email_update(req: AcceptPrimaryEmailUpdateRequest) -> Acce
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.AcceptPrimaryEmailUpdate", method: "Account/AcceptPrimaryEmailUpdate", system: "aws-api", attributes: [("url.template", .Str("/acceptPrimaryEmailUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Otp", "PrimaryEmail", "RequesterComment"], [], []) }
     match move distilled.execute(op, to, call, { f => accept_primary_email_update_match(f) }, { res, mode => distilled.json_body<AcceptPrimaryEmailUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn delete_alternate_contact(req: DeleteAlternateContactRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.DeleteAlternateContact", method: "Account/DeleteAlternateContact", system: "aws-api", attributes: [("url.template", .Str("/deleteAlternateContact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alternate_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn delete_mpa_configuration(req: DeleteMpaConfigurationRequest) -> DeleteMpa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.DeleteMpaConfiguration", method: "Account/DeleteMpaConfiguration", system: "aws-api", attributes: [("url.template", .Str("/deleteMpaConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["RequesterComment"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mpa_configuration_match(f) }, { res, mode => distilled.json_body<DeleteMpaConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn disable_region(req: DisableRegionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.DisableRegion", method: "Account/DisableRegion", system: "aws-api", attributes: [("url.template", .Str("/disableRegion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_region_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn enable_region(req: EnableRegionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.EnableRegion", method: "Account/EnableRegion", system: "aws-api", attributes: [("url.template", .Str("/enableRegion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_region_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +275,7 @@ pub fn get_account_information(req: GetAccountInformationRequest) -> GetAccountI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.GetAccountInformation", method: "Account/GetAccountInformation", system: "aws-api", attributes: [("url.template", .Str("/getAccountInformation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AccountName"], []) }
     match move distilled.execute(op, to, call, { f => get_account_information_match(f) }, { res, mode => distilled.json_body<GetAccountInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +326,7 @@ pub fn get_alternate_contact(req: GetAlternateContactRequest) -> GetAlternateCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.GetAlternateContact", method: "Account/GetAlternateContact", system: "aws-api", attributes: [("url.template", .Str("/getAlternateContact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["EmailAddress", "Name", "PhoneNumber", "Title"], []) }
     match move distilled.execute(op, to, call, { f => get_alternate_contact_match(f) }, { res, mode => distilled.json_body<GetAlternateContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +372,7 @@ pub fn get_contact_information(req: GetContactInformationRequest) -> GetContactI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.GetContactInformation", method: "Account/GetContactInformation", system: "aws-api", attributes: [("url.template", .Str("/getContactInformation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AddressLine1", "AddressLine2", "AddressLine3", "City", "CompanyName", "CountryCode", "DistrictOrCounty", "FullName", "PhoneNumber", "PostalCode", "StateOrRegion", "WebsiteUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_contact_information_match(f) }, { res, mode => distilled.json_body<GetContactInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +419,7 @@ pub fn get_gov_cloud_account_information(req: GetGovCloudAccountInformationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.GetGovCloudAccountInformation", method: "Account/GetGovCloudAccountInformation", system: "aws-api", attributes: [("url.template", .Str("/getGovCloudAccountInformation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gov_cloud_account_information_match(f) }, { res, mode => distilled.json_body<GetGovCloudAccountInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +455,7 @@ pub fn get_mpa_configuration(req: GetMpaConfigurationRequest) -> GetMpaConfigura
     let target: str = "/getMpaConfiguration"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Account.GetMpaConfiguration", method: "Account/GetMpaConfiguration", system: "aws-api", attributes: [("url.template", .Str("/getMpaConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mpa_configuration_match(f) }, { res, mode => distilled.json_body<GetMpaConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +496,7 @@ pub fn get_primary_email(req: GetPrimaryEmailRequest) -> GetPrimaryEmailResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.GetPrimaryEmail", method: "Account/GetPrimaryEmail", system: "aws-api", attributes: [("url.template", .Str("/getPrimaryEmail"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PrimaryEmail"], []) }
     match move distilled.execute(op, to, call, { f => get_primary_email_match(f) }, { res, mode => distilled.json_body<GetPrimaryEmailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +542,7 @@ pub fn get_primary_email_update_status(req: GetPrimaryEmailUpdateStatusRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.GetPrimaryEmailUpdateStatus", method: "Account/GetPrimaryEmailUpdateStatus", system: "aws-api", attributes: [("url.template", .Str("/getPrimaryEmailUpdateStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_primary_email_update_status_match(f) }, { res, mode => distilled.json_body<GetPrimaryEmailUpdateStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +584,7 @@ pub fn get_region_opt_status(req: GetRegionOptStatusRequest) -> GetRegionOptStat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.GetRegionOptStatus", method: "Account/GetRegionOptStatus", system: "aws-api", attributes: [("url.template", .Str("/getRegionOptStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_region_opt_status_match(f) }, { res, mode => distilled.json_body<GetRegionOptStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -615,6 +628,7 @@ pub fn list_regions(req: ListRegionsRequest) -> ListRegionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.ListRegions", method: "Account/ListRegions", system: "aws-api", attributes: [("url.template", .Str("/listRegions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_regions_match(f) }, { res, mode => distilled.json_body<ListRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +704,7 @@ pub fn put_account_name(req: PutAccountNameRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.PutAccountName", method: "Account/PutAccountName", system: "aws-api", attributes: [("url.template", .Str("/putAccountName"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AccountName"], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +757,7 @@ pub fn put_alternate_contact(req: PutAlternateContactRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.PutAlternateContact", method: "Account/PutAlternateContact", system: "aws-api", attributes: [("url.template", .Str("/putAlternateContact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["EmailAddress", "Name", "PhoneNumber", "Title"], [], []) }
     match move distilled.execute(op, to, call, { f => put_alternate_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +803,7 @@ pub fn put_contact_information(req: PutContactInformationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.PutContactInformation", method: "Account/PutContactInformation", system: "aws-api", attributes: [("url.template", .Str("/putContactInformation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AddressLine1", "AddressLine2", "AddressLine3", "City", "CompanyName", "CountryCode", "DistrictOrCounty", "FullName", "PhoneNumber", "PostalCode", "StateOrRegion", "WebsiteUrl"], [], []) }
     match move distilled.execute(op, to, call, { f => put_contact_information_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +856,7 @@ pub fn put_mpa_configuration(req: PutMpaConfigurationRequest) -> PutMpaConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.PutMpaConfiguration", method: "Account/PutMpaConfiguration", system: "aws-api", attributes: [("url.template", .Str("/putMpaConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["RequesterComment"], [], []) }
     match move distilled.execute(op, to, call, { f => put_mpa_configuration_match(f) }, { res, mode => distilled.json_body<PutMpaConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -891,6 +909,7 @@ pub fn send_phone_number_verification(req: SendPhoneNumberVerificationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.SendPhoneNumberVerification", method: "Account/SendPhoneNumberVerification", system: "aws-api", attributes: [("url.template", .Str("/sendPhoneNumberVerification"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_phone_number_verification_match(f) }, { res, mode => distilled.json_body<SendPhoneNumberVerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -937,6 +956,7 @@ pub fn start_primary_email_update(req: StartPrimaryEmailUpdateRequest) -> StartP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.StartPrimaryEmailUpdate", method: "Account/StartPrimaryEmailUpdate", system: "aws-api", attributes: [("url.template", .Str("/startPrimaryEmailUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PrimaryEmail"], [], []) }
     match move distilled.execute(op, to, call, { f => start_primary_email_update_match(f) }, { res, mode => distilled.json_body<StartPrimaryEmailUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -993,6 +1013,7 @@ pub fn verify_phone_number(req: VerifyPhoneNumberRequest) -> VerifyPhoneNumberRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Account.VerifyPhoneNumber", method: "Account/VerifyPhoneNumber", system: "aws-api", attributes: [("url.template", .Str("/verifyPhoneNumber"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Otp"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_phone_number_match(f) }, { res, mode => distilled.json_body<VerifyPhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

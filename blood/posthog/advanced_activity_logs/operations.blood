@@ -40,6 +40,7 @@ pub fn advanced_activity_logs_export_create(req: AdvancedActivityLogsExportCreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.AdvancedActivityLogsExportCreate", method: "AdvancedActivityLogs/AdvancedActivityLogsExportCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/advanced_activity_logs/export/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => advanced_activity_logs_export_create_match(f) }, { res, mode => distilled.json_body<ActivityLog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn get_advanced_activity_logs_available_filter(req: GetAdvancedActivityLogsA
     target.push("/advanced_activity_logs/available_filters/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAdvancedActivityLogsAvailableFilter", method: "AdvancedActivityLogs/GetAdvancedActivityLogsAvailableFilter", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/advanced_activity_logs/available_filters/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advanced_activity_logs_available_filter_match(f) }, { res, mode => distilled.json_body<AvailableFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +157,7 @@ pub fn list_advanced_activity_logs(req: ListAdvancedActivityLogsRequest) -> Pagi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAdvancedActivityLogs", method: "AdvancedActivityLogs/ListAdvancedActivityLogs", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/advanced_activity_logs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("activities", distilled.told(req.activities)), ("clients", distilled.told(req.clients)), ("cursor", distilled.told(req.cursor)), ("detail_filters", distilled.told(req.detail_filters)), ("end_date", distilled.told(req.end_date)), ("follow", distilled.told(req.follow)), ("hogql_filter", distilled.told(req.hogql_filter)), ("include_values", distilled.told(req.include_values)), ("ip_addresses", distilled.told(req.ip_addresses)), ("is_system", distilled.told(req.is_system)), ("item_ids", distilled.told(req.item_ids)), ("ordering", distilled.told(req.ordering)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("schema", distilled.told(req.schema)), ("scopes", distilled.told(req.scopes)), ("search_text", distilled.told(req.search_text)), ("start_date", distilled.told(req.start_date)), ("team_ids", distilled.told(req.team_ids)), ("users", distilled.told(req.users)), ("was_impersonated", distilled.told(req.was_impersonated))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advanced_activity_logs_match(f) }, { res, mode => distilled.json_body<PaginatedActivityLogList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

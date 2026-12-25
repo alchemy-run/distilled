@@ -20,6 +20,7 @@ pub fn get_organization_sandbox_telemetry_trace(req: GetOrganizationSandboxTelem
     distilled.push_label(mut target, "traceId", req.trace_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetOrganizationSandboxTelemetryTrace", method: "Telemetry/GetOrganizationSandboxTelemetryTrace", system: "daytona-api", attributes: [("url.template", .Str("/organization/{organizationId}/sandbox/{sandboxId}/telemetry/traces/{traceId}")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.sandbox_id", .Str(req.sandbox_id.clone())), ("daytona.trace_id", .Str(req.trace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("sandboxId", distilled.to_value(req.sandbox_id)), ("traceId", distilled.to_value(req.trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<ModelsSpan>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn list_organization_sandbox_telemetry_logs(req: ListOrganizationSandboxTele
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationSandboxTelemetryLogs", method: "Telemetry/ListOrganizationSandboxTelemetryLogs", system: "daytona-api", attributes: [("url.template", .Str("/organization/{organizationId}/sandbox/{sandboxId}/telemetry/logs")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("sandboxId", distilled.to_value(req.sandbox_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("severity", distilled.told(req.severity)), ("search", distilled.told(req.search)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<ModelsLogEntry>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn list_organization_sandbox_telemetry_metrics(req: ListOrganizationSandboxT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationSandboxTelemetryMetrics", method: "Telemetry/ListOrganizationSandboxTelemetryMetrics", system: "daytona-api", attributes: [("url.template", .Str("/organization/{organizationId}/sandbox/{sandboxId}/telemetry/metrics")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("sandboxId", distilled.to_value(req.sandbox_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("metricNames", distilled.told(req.metric_names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<ModelsMetricPoint>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn list_organization_sandbox_telemetry_traces(req: ListOrganizationSandboxTe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationSandboxTelemetryTraces", method: "Telemetry/ListOrganizationSandboxTelemetryTraces", system: "daytona-api", attributes: [("url.template", .Str("/organization/{organizationId}/sandbox/{sandboxId}/telemetry/traces")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("sandboxId", distilled.to_value(req.sandbox_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<ModelsTraceSummary>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

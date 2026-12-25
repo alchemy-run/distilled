@@ -30,6 +30,7 @@ pub fn delete_web_pub_sub_chat_service_client_message(req: DeleteWebPubSubChatSe
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "WebpubsubChat.DeleteWebPubSubChatServiceClientMessage", method: "WebpubsubChat/DeleteWebPubSubChatServiceClientMessage", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/conversations/{conversationId}/messages/{messageId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.conversation_id", .Str(req.conversation_id.clone())), ("azure.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("conversationId", distilled.to_value(req.conversation_id)), ("messageId", distilled.to_value(req.message_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn delete_web_pub_sub_chat_service_client_role(req: DeleteWebPubSubChatServi
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "WebpubsubChat.DeleteWebPubSubChatServiceClientRole", method: "WebpubsubChat/DeleteWebPubSubChatServiceClientRole", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/roles/{roleName}")), ("azure.hub", .Str(req.hub.clone())), ("azure.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roleName", distilled.to_value(req.role_name)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn delete_web_pub_sub_chat_service_client_room(req: DeleteWebPubSubChatServi
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "WebpubsubChat.DeleteWebPubSubChatServiceClientRoom", method: "WebpubsubChat/DeleteWebPubSubChatServiceClientRoom", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn delete_web_pub_sub_chat_service_client_room_member(req: DeleteWebPubSubCh
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "WebpubsubChat.DeleteWebPubSubChatServiceClientRoomMember", method: "WebpubsubChat/DeleteWebPubSubChatServiceClientRoomMember", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}/members/{userId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("userId", distilled.to_value(req.user_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -142,6 +146,7 @@ pub fn delete_web_pub_sub_chat_service_client_topic(req: DeleteWebPubSubChatServ
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "WebpubsubChat.DeleteWebPubSubChatServiceClientTopic", method: "WebpubsubChat/DeleteWebPubSubChatServiceClientTopic", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}/topics/{topicId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone())), ("azure.topic_id", .Str(req.topic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("topicId", distilled.to_value(req.topic_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -169,6 +174,7 @@ pub fn delete_web_pub_sub_chat_service_client_user(req: DeleteWebPubSubChatServi
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "WebpubsubChat.DeleteWebPubSubChatServiceClientUser", method: "WebpubsubChat/DeleteWebPubSubChatServiceClientUser", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/users/{userId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -189,6 +195,7 @@ pub fn get_web_pub_sub_chat_service_client_conversation(req: GetWebPubSubChatSer
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "WebpubsubChat.GetWebPubSubChatServiceClientConversation", method: "WebpubsubChat/GetWebPubSubChatServiceClientConversation", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/conversations/{conversationId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("conversationId", distilled.to_value(req.conversation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ChatConversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -209,6 +216,7 @@ pub fn get_web_pub_sub_chat_service_client_role(req: GetWebPubSubChatServiceClie
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "WebpubsubChat.GetWebPubSubChatServiceClientRole", method: "WebpubsubChat/GetWebPubSubChatServiceClientRole", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/roles/{roleName}")), ("azure.hub", .Str(req.hub.clone())), ("azure.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roleName", distilled.to_value(req.role_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ChatRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -229,6 +237,7 @@ pub fn get_web_pub_sub_chat_service_client_room(req: GetWebPubSubChatServiceClie
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "WebpubsubChat.GetWebPubSubChatServiceClientRoom", method: "WebpubsubChat/GetWebPubSubChatServiceClientRoom", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ChatRoom>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -251,6 +260,7 @@ pub fn get_web_pub_sub_chat_service_client_topic(req: GetWebPubSubChatServiceCli
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "WebpubsubChat.GetWebPubSubChatServiceClientTopic", method: "WebpubsubChat/GetWebPubSubChatServiceClientTopic", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}/topics/{topicId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone())), ("azure.topic_id", .Str(req.topic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("topicId", distilled.to_value(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ChatTopic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -272,6 +282,7 @@ pub fn get_web_pub_sub_chat_service_client_user(req: GetWebPubSubChatServiceClie
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "WebpubsubChat.GetWebPubSubChatServiceClientUser", method: "WebpubsubChat/GetWebPubSubChatServiceClientUser", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/users/{userId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HumanChatUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -305,6 +316,7 @@ pub fn list_web_pub_sub_chat_service_client_messages(req: ListWebPubSubChatServi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "WebpubsubChat.ListWebPubSubChatServiceClientMessages", method: "WebpubsubChat/ListWebPubSubChatServiceClientMessages", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/conversations/{conversationId}/messages")), ("azure.hub", .Str(req.hub.clone())), ("azure.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("conversationId", distilled.to_value(req.conversation_id)), ("latestMessageId", distilled.told(req.latest_message_id)), ("earliestMessageId", distilled.told(req.earliest_message_id)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedChatMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -365,6 +377,7 @@ pub fn list_web_pub_sub_chat_service_client_roles(req: ListWebPubSubChatServiceC
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "WebpubsubChat.ListWebPubSubChatServiceClientRoles", method: "WebpubsubChat/ListWebPubSubChatServiceClientRoles", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/roles")), ("azure.hub", .Str(req.hub.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("maxpagesize", distilled.told(req.maxpagesize)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedChatRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -427,6 +440,7 @@ pub fn list_web_pub_sub_chat_service_client_room_members(req: ListWebPubSubChatS
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "WebpubsubChat.ListWebPubSubChatServiceClientRoomMembers", method: "WebpubsubChat/ListWebPubSubChatServiceClientRoomMembers", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}/members")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("maxpagesize", distilled.told(req.maxpagesize)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedChatRoomMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -487,6 +501,7 @@ pub fn list_web_pub_sub_chat_service_client_rooms(req: ListWebPubSubChatServiceC
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "WebpubsubChat.ListWebPubSubChatServiceClientRooms", method: "WebpubsubChat/ListWebPubSubChatServiceClientRooms", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms")), ("azure.hub", .Str(req.hub.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("maxpagesize", distilled.told(req.maxpagesize)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedChatRoom>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -549,6 +564,7 @@ pub fn list_web_pub_sub_chat_service_client_rooms_for_user(req: ListWebPubSubCha
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "WebpubsubChat.ListWebPubSubChatServiceClientRoomsForUser", method: "WebpubsubChat/ListWebPubSubChatServiceClientRoomsForUser", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/users/{userId}/rooms")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id)), ("maxpagesize", distilled.told(req.maxpagesize)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedChatUserRoom>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -611,6 +627,7 @@ pub fn list_web_pub_sub_chat_service_client_topics(req: ListWebPubSubChatService
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "WebpubsubChat.ListWebPubSubChatServiceClientTopics", method: "WebpubsubChat/ListWebPubSubChatServiceClientTopics", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}/topics")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("maxpagesize", distilled.told(req.maxpagesize)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedChatTopic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -671,6 +688,7 @@ pub fn list_web_pub_sub_chat_service_client_users(req: ListWebPubSubChatServiceC
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "WebpubsubChat.ListWebPubSubChatServiceClientUsers", method: "WebpubsubChat/ListWebPubSubChatServiceClientUsers", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/users")), ("azure.hub", .Str(req.hub.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("maxpagesize", distilled.told(req.maxpagesize)), ("continuationToken", distilled.told(req.continuation_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedChatUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -748,6 +766,7 @@ pub fn update_web_pub_sub_chat_service_client_message(req: UpdateWebPubSubChatSe
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubChat.UpdateWebPubSubChatServiceClientMessage", method: "WebpubsubChat/UpdateWebPubSubChatServiceClientMessage", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/conversations/{conversationId}/messages/{messageId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.conversation_id", .Str(req.conversation_id.clone())), ("azure.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("conversationId", distilled.to_value(req.conversation_id)), ("messageId", distilled.to_value(req.message_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_web_pub_sub_chat_service_client_message_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -791,6 +810,7 @@ pub fn update_web_pub_sub_chat_service_client_topic(req: UpdateWebPubSubChatServ
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubChat.UpdateWebPubSubChatServiceClientTopic", method: "WebpubsubChat/UpdateWebPubSubChatServiceClientTopic", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}/topics/{topicId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone())), ("azure.topic_id", .Str(req.topic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("topicId", distilled.to_value(req.topic_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_web_pub_sub_chat_service_client_topic_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -831,6 +851,7 @@ pub fn web_pub_sub_chat_service_client_create_or_replace_role(req: WebPubSubChat
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubChat.WebPubSubChatServiceClientCreateOrReplaceRole", method: "WebpubsubChat/WebPubSubChatServiceClientCreateOrReplaceRole", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/roles/{roleName}")), ("azure.hub", .Str(req.hub.clone())), ("azure.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roleName", distilled.to_value(req.role_name)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => web_pub_sub_chat_service_client_create_or_replace_role_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -871,6 +892,7 @@ pub fn web_pub_sub_chat_service_client_create_or_replace_room(req: WebPubSubChat
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubChat.WebPubSubChatServiceClientCreateOrReplaceRoom", method: "WebpubsubChat/WebPubSubChatServiceClientCreateOrReplaceRoom", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => web_pub_sub_chat_service_client_create_or_replace_room_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -913,6 +935,7 @@ pub fn web_pub_sub_chat_service_client_create_or_replace_room_member(req: WebPub
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubChat.WebPubSubChatServiceClientCreateOrReplaceRoomMember", method: "WebpubsubChat/WebPubSubChatServiceClientCreateOrReplaceRoomMember", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}/members/{userId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("userId", distilled.to_value(req.user_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => web_pub_sub_chat_service_client_create_or_replace_room_member_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -956,6 +979,7 @@ pub fn web_pub_sub_chat_service_client_create_or_replace_topic(req: WebPubSubCha
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubChat.WebPubSubChatServiceClientCreateOrReplaceTopic", method: "WebpubsubChat/WebPubSubChatServiceClientCreateOrReplaceTopic", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/rooms/{roomId}/topics/{topicId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.room_id", .Str(req.room_id.clone())), ("azure.topic_id", .Str(req.topic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("roomId", distilled.to_value(req.room_id)), ("topicId", distilled.to_value(req.topic_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => web_pub_sub_chat_service_client_create_or_replace_topic_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -987,6 +1011,7 @@ pub fn web_pub_sub_chat_service_client_create_or_replace_user(req: WebPubSubChat
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "WebpubsubChat.WebPubSubChatServiceClientCreateOrReplaceUser", method: "WebpubsubChat/WebPubSubChatServiceClientCreateOrReplaceUser", system: "azure-api", attributes: [("url.template", .Str("/api/hubs/{hub}/chat/users/{userId}")), ("azure.hub", .Str(req.hub.clone())), ("azure.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("hub", distilled.to_value(req.hub)), ("userId", distilled.to_value(req.user_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HumanChatUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

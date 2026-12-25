@@ -23,6 +23,7 @@ pub fn get_deployed(req: GetDeployedRequest) -> DeployedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetDeployed", method: "Relayer/GetDeployed", system: "polymarket-api", attributes: [("url.template", .Str("/deployed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<DeployedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn get_nonce(req: GetNonceRequest) -> NonceResponse
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetNonce", method: "Relayer/GetNonce", system: "polymarket-api", attributes: [("url.template", .Str("/nonce"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<NonceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_relay_payload(req: GetRelayPayloadRequest) -> RelayPayloadResponse
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.GetRelayPayload", method: "Relayer/GetRelayPayload", system: "polymarket-api", attributes: [("url.template", .Str("/relay-payload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("address", distilled.to_value(req.address)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<RelayPayloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -72,6 +75,7 @@ pub fn list_relayer_keys(req: ListRelayerKeysRequest) -> Vec<RelayerApiKey>
     let target: str = "/relayer/api/keys"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.ListRelayerKeys", method: "Relayer/ListRelayerKeys", system: "polymarket-api", attributes: [("url.template", .Str("/relayer/api/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<RelayerApiKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -90,6 +94,7 @@ pub fn list_transaction(req: ListTransactionRequest) -> Vec<RelayerTransaction>
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.ListTransaction", method: "Relayer/ListTransaction", system: "polymarket-api", attributes: [("url.template", .Str("/transaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<RelayerTransaction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -108,6 +113,7 @@ pub fn list_transactions(req: ListTransactionsRequest) -> Vec<RelayerTransaction
     let target: str = "/transactions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Polymarket.ListTransactions", method: "Relayer/ListTransactions", system: "polymarket-api", attributes: [("url.template", .Str("/transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<Vec<RelayerTransaction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)
@@ -141,6 +147,7 @@ pub fn submit(req: SubmitRequest) -> SubmitResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Polymarket.Submit", method: "Relayer/Submit", system: "polymarket-api", attributes: [("url.template", .Str("/submit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => polymarket.api_match(f) }, { res, mode => distilled.json_body<SubmitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail polymarket.api_error(found.id, failure)

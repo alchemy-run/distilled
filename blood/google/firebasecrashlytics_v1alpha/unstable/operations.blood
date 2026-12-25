@@ -37,6 +37,7 @@ pub fn batch_get_projects_apps_events(req: BatchGetProjectsAppsEventsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.BatchGetProjectsAppsEvents", method: "firebasecrashlytics/BatchGetProjectsAppsEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+parent}/events:batchGet")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("readMask", distilled.told(req.read_mask)), ("names", distilled.told(req.names)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_apps_events_match(f) }, { res, mode => distilled.json_body<BatchGetEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn batch_update_projects_apps_issues(req: BatchUpdateProjectsAppsIssuesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.BatchUpdateProjectsAppsIssues", method: "firebasecrashlytics/BatchUpdateProjectsAppsIssues", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+parent}/issues:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_projects_apps_issues_match(f) }, { res, mode => distilled.json_body<BatchUpdateIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn create_projects_apps_issues_notes(req: CreateProjectsAppsIssuesNotesReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.CreateProjectsAppsIssuesNotes", method: "firebasecrashlytics/CreateProjectsAppsIssuesNotes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+parent}/notes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_apps_issues_notes_match(f) }, { res, mode => distilled.json_body<Note>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +155,7 @@ pub fn delete_crash_reports_projects_apps_users(req: DeleteCrashReportsProjectsA
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.DeleteCrashReportsProjectsAppsUsers", method: "firebasecrashlytics/DeleteCrashReportsProjectsAppsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_crash_reports_projects_apps_users_match(f) }, { res, mode => distilled.json_body<DeleteUserCrashReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +188,7 @@ pub fn delete_projects_apps_issues_notes(req: DeleteProjectsAppsIssuesNotesReque
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.DeleteProjectsAppsIssuesNotes", method: "firebasecrashlytics/DeleteProjectsAppsIssuesNotes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_apps_issues_notes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +231,7 @@ pub fn generate_alert_policy_projects_apps(req: GenerateAlertPolicyProjectsAppsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.GenerateAlertPolicyProjectsApps", method: "firebasecrashlytics/GenerateAlertPolicyProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+name}:generateAlertPolicy")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_alert_policy_projects_apps_match(f) }, { res, mode => distilled.json_body<GenerateAlertPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +262,7 @@ pub fn get_profiling_manager_config_projects_apps(req: GetProfilingManagerConfig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.GetProfilingManagerConfigProjectsApps", method: "firebasecrashlytics/GetProfilingManagerConfigProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_profiling_manager_config_projects_apps_match(f) }, { res, mode => distilled.json_body<ProfilingManagerConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +291,7 @@ pub fn get_projects_apps_issues(req: GetProjectsAppsIssuesRequest) -> Issue
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.GetProjectsAppsIssues", method: "firebasecrashlytics/GetProjectsAppsIssues", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_issues_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +388,7 @@ pub fn get_projects_apps_reports(req: GetProjectsAppsReportsRequest) -> Report
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.GetProjectsAppsReports", method: "firebasecrashlytics/GetProjectsAppsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter.issue.state", distilled.told(req.filter_issue_state)), ("filter.issue.signals", distilled.told(req.filter_issue_signals)), ("filter.issue.content", distilled.told(req.filter_issue_content)), ("view", distilled.told(req.r#view)), ("filter.device.displayNames", distilled.told(req.filter_device_display_names)), ("filterExpression", distilled.told(req.filter_expression)), ("filter.device.formFactors", distilled.told(req.filter_device_form_factors)), ("pageSize", distilled.told(req.page_size)), ("filter.version.displayNames", distilled.told(req.filter_version_display_names)), ("filter.operatingSystem.displayNames", distilled.told(req.filter_operating_system_display_names)), ("filter.interval.endTime", distilled.told(req.filter_interval_end_time)), ("granularity", distilled.told(req.granularity)), ("filter.interval.startTime", distilled.told(req.filter_interval_start_time)), ("filter.browser.displayNames", distilled.told(req.filter_browser_display_names)), ("metricsMode", distilled.told(req.metrics_mode)), ("filter.issue.states", distilled.told(req.filter_issue_states)), ("pageToken", distilled.told(req.page_token)), ("filter.issue.errorTypes", distilled.told(req.filter_issue_error_types)), ("name", distilled.to_value(req.name)), ("filter.issue.variantId", distilled.told(req.filter_issue_variant_id)), ("filter.issue.id", distilled.told(req.filter_issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_reports_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +497,7 @@ pub fn list_projects_apps_events(req: ListProjectsAppsEventsRequest) -> ListEven
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.ListProjectsAppsEvents", method: "firebasecrashlytics/ListProjectsAppsEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+parent}/events")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter.interval.endTime", distilled.told(req.filter_interval_end_time)), ("filter.operatingSystem.displayNames", distilled.told(req.filter_operating_system_display_names)), ("pageSize", distilled.told(req.page_size)), ("readMask", distilled.told(req.read_mask)), ("pageToken", distilled.told(req.page_token)), ("filter.issue.states", distilled.told(req.filter_issue_states)), ("filter.issue.variantId", distilled.told(req.filter_issue_variant_id)), ("filterExpression", distilled.told(req.filter_expression)), ("filter.device.formFactors", distilled.told(req.filter_device_form_factors)), ("filter.interval.startTime", distilled.told(req.filter_interval_start_time)), ("parent", distilled.to_value(req.parent)), ("filter.issue.signals", distilled.told(req.filter_issue_signals)), ("filter.issue.content", distilled.told(req.filter_issue_content)), ("filter.version.displayNames", distilled.told(req.filter_version_display_names)), ("filter.issue.errorTypes", distilled.told(req.filter_issue_error_types)), ("filter.issue.state", distilled.told(req.filter_issue_state)), ("filter.device.displayNames", distilled.told(req.filter_device_display_names)), ("filter.browser.displayNames", distilled.told(req.filter_browser_display_names)), ("filter.issue.id", distilled.told(req.filter_issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_apps_events_match(f) }, { res, mode => distilled.json_body<ListEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +549,7 @@ pub fn list_projects_apps_issues_notes(req: ListProjectsAppsIssuesNotesRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.ListProjectsAppsIssuesNotes", method: "firebasecrashlytics/ListProjectsAppsIssuesNotes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+parent}/notes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_apps_issues_notes_match(f) }, { res, mode => distilled.json_body<ListNotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +598,7 @@ pub fn list_projects_apps_reports(req: ListProjectsAppsReportsRequest) -> ListRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.ListProjectsAppsReports", method: "firebasecrashlytics/ListProjectsAppsReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+parent}/reports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_apps_reports_match(f) }, { res, mode => distilled.json_body<ListReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +652,7 @@ pub fn patch_projects_apps_issues(req: PatchProjectsAppsIssuesRequest) -> Issue
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.PatchProjectsAppsIssues", method: "firebasecrashlytics/PatchProjectsAppsIssues", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_apps_issues_match(f) }, { res, mode => distilled.json_body<Issue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +695,7 @@ pub fn update_profiling_manager_config_projects_apps(req: UpdateProfilingManager
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasecrashlytics.UpdateProfilingManagerConfigProjectsApps", method: "firebasecrashlytics/UpdateProfilingManagerConfigProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasecrashlytics")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profiling_manager_config_projects_apps_match(f) }, { res, mode => distilled.json_body<ProfilingManagerConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

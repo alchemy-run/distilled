@@ -51,6 +51,7 @@ pub fn create_abuse_report(req: CreateAbuseReportRequest) -> CreateAbuseReportRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AbuseSignal.CreateAbuseReport", method: "AbuseSignal/CreateAbuseReport", system: "aws-api", attributes: [("url.template", .Str("/v1/abuse"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["report"], [], []) }
     match move distilled.execute(op, to, call, { f => create_abuse_report_match(f) }, { res, mode => distilled.json_body<CreateAbuseReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn get_abuse_report_status(req: GetAbuseReportStatusRequest) -> GetAbuseRepo
     distilled.push_label(mut target, "reportId", req.report_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AbuseSignal.GetAbuseReportStatus", method: "AbuseSignal/GetAbuseReportStatus", system: "aws-api", attributes: [("url.template", .Str("/v1/abuse/{reportId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_abuse_report_status_match(f) }, { res, mode => distilled.json_body<GetAbuseReportStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn list_abuse_report_statuses(req: ListAbuseReportStatusesRequest) -> ListAb
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AbuseSignal.ListAbuseReportStatuses", method: "AbuseSignal/ListAbuseReportStatuses", system: "aws-api", attributes: [("url.template", .Str("/v1/abusestatuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("correlationId", distilled.told(req.correlation_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_abuse_report_statuses_match(f) }, { res, mode => distilled.json_body<ListAbuseReportStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

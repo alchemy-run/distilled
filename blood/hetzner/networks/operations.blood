@@ -30,6 +30,7 @@ pub fn create_network(req: CreateNetworkRequest) -> CreateNetworkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.CreateNetwork", method: "Networks/CreateNetwork", system: "hetzner-api", attributes: [("url.template", .Str("/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<CreateNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_network(req: DeleteNetworkRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/networks/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DeleteNetwork", method: "Networks/DeleteNetwork", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn get_network(req: GetNetworkRequest) -> GetNetworkResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/networks/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetNetwork", method: "Networks/GetNetwork", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn list_network_members(req: ListNetworkMembersRequest) -> ListNetworkMember
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/networks/{id}/members"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ListNetworkMembers", method: "Networks/ListNetworkMembers", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("type", distilled.told(req.r#type)), ("subnet", distilled.told(req.subnet)), ("status", distilled.told(req.status)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListNetworkMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -166,6 +170,7 @@ pub fn list_networks(req: ListNetworksRequest) -> ListNetworksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListNetworks", method: "Networks/ListNetworks", system: "hetzner-api", attributes: [("url.template", .Str("/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sort", distilled.told(req.sort)), ("name", distilled.told(req.name)), ("label_selector", distilled.told(req.label_selector)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -226,6 +231,7 @@ pub fn update_network(req: UpdateNetworkRequest) -> UpdateNetworkResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/networks/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UpdateNetwork", method: "Networks/UpdateNetwork", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

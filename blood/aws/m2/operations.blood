@@ -43,6 +43,7 @@ pub fn cancel_batch_job_execution(req: CancelBatchJobExecutionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.CancelBatchJobExecution", method: "m2/CancelBatchJobExecution", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/batch-job-executions/{executionId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_batch_job_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.CreateApplication", method: "m2/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +151,7 @@ pub fn create_data_set_export_task(req: CreateDataSetExportTaskRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.CreateDataSetExportTask", method: "m2/CreateDataSetExportTask", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataset-export-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_set_export_task_match(f) }, { res, mode => distilled.json_body<CreateDataSetExportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +204,7 @@ pub fn create_data_set_import_task(req: CreateDataSetImportTaskRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.CreateDataSetImportTask", method: "m2/CreateDataSetImportTask", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataset-import-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_set_import_task_match(f) }, { res, mode => distilled.json_body<CreateDataSetImportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +258,7 @@ pub fn create_deployment(req: CreateDeploymentRequest) -> CreateDeploymentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.CreateDeployment", method: "m2/CreateDeployment", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deployment_match(f) }, { res, mode => distilled.json_body<CreateDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +320,7 @@ pub fn create_environment(req: CreateEnvironmentRequest) -> CreateEnvironmentRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.CreateEnvironment", method: "m2/CreateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_environment_match(f) }, { res, mode => distilled.json_body<CreateEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +359,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "applicationId", req.application_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.DeleteApplication", method: "m2/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +404,7 @@ pub fn delete_application_from_environment(req: DeleteApplicationFromEnvironment
     distilled.push_label(mut target, "environmentId", req.environment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.DeleteApplicationFromEnvironment", method: "m2/DeleteApplicationFromEnvironment", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/environment/{environmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_from_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +444,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> ()
     distilled.push_label(mut target, "environmentId", req.environment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.DeleteEnvironment", method: "m2/DeleteEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +482,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_label(mut target, "applicationId", req.application_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.GetApplication", method: "m2/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +522,7 @@ pub fn get_application_version(req: GetApplicationVersionRequest) -> GetApplicat
     distilled.push_label(mut target, "applicationVersion", "${req.application_version}")?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.GetApplicationVersion", method: "m2/GetApplicationVersion", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/versions/{applicationVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("applicationVersion", distilled.to_value(req.application_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_version_match(f) }, { res, mode => distilled.json_body<GetApplicationVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -551,6 +562,7 @@ pub fn get_batch_job_execution(req: GetBatchJobExecutionRequest) -> GetBatchJobE
     distilled.push_label(mut target, "executionId", req.execution_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.GetBatchJobExecution", method: "m2/GetBatchJobExecution", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/batch-job-executions/{executionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_job_execution_match(f) }, { res, mode => distilled.json_body<GetBatchJobExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +608,7 @@ pub fn get_data_set_details(req: GetDataSetDetailsRequest) -> GetDataSetDetailsR
     distilled.push_label(mut target, "dataSetName", req.data_set_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.GetDataSetDetails", method: "m2/GetDataSetDetails", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/datasets/{dataSetName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("dataSetName", distilled.to_value(req.data_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_set_details_match(f) }, { res, mode => distilled.json_body<GetDataSetDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +652,7 @@ pub fn get_data_set_export_task(req: GetDataSetExportTaskRequest) -> GetDataSetE
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.GetDataSetExportTask", method: "m2/GetDataSetExportTask", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataset-export-tasks/{taskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_set_export_task_match(f) }, { res, mode => distilled.json_body<GetDataSetExportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +693,7 @@ pub fn get_data_set_import_task(req: GetDataSetImportTaskRequest) -> GetDataSetI
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.GetDataSetImportTask", method: "m2/GetDataSetImportTask", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataset-import-tasks/{taskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_set_import_task_match(f) }, { res, mode => distilled.json_body<GetDataSetImportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +733,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> GetDeploymentResponse
     distilled.push_label(mut target, "deploymentId", req.deployment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.GetDeployment", method: "m2/GetDeployment", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/deployments/{deploymentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("deploymentId", distilled.to_value(req.deployment_id)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_match(f) }, { res, mode => distilled.json_body<GetDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -755,6 +771,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> GetEnvironmentResponse
     distilled.push_label(mut target, "environmentId", req.environment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.GetEnvironment", method: "m2/GetEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_environment_match(f) }, { res, mode => distilled.json_body<GetEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +804,7 @@ pub fn get_signed_bluinsights_url(req: GetSignedBluinsightsUrlRequest) -> GetSig
     let target: str = "/signed-bi-url"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.GetSignedBluinsightsUrl", method: "m2/GetSignedBluinsightsUrl", system: "aws-api", attributes: [("url.template", .Str("/signed-bi-url"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_signed_bluinsights_url_match(f) }, { res, mode => distilled.json_body<GetSignedBluinsightsUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -833,6 +851,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListApplications", method: "m2/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("names", distilled.told(req.names)), ("environmentId", distilled.told(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +929,7 @@ pub fn list_application_versions(req: ListApplicationVersionsRequest) -> ListApp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListApplicationVersions", method: "m2/ListApplicationVersions", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_versions_match(f) }, { res, mode => distilled.json_body<ListApplicationVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -993,6 +1013,7 @@ pub fn list_batch_job_definitions(req: ListBatchJobDefinitionsRequest) -> ListBa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListBatchJobDefinitions", method: "m2/ListBatchJobDefinitions", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/batch-job-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("applicationId", distilled.to_value(req.application_id)), ("prefix", distilled.told(req.prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batch_job_definitions_match(f) }, { res, mode => distilled.json_body<ListBatchJobDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1107,7 @@ pub fn list_batch_job_executions(req: ListBatchJobExecutionsRequest) -> ListBatc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListBatchJobExecutions", method: "m2/ListBatchJobExecutions", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/batch-job-executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("applicationId", distilled.to_value(req.application_id)), ("executionIds", distilled.told(req.execution_ids)), ("jobName", distilled.told(req.job_name)), ("status", distilled.told(req.status)), ("startedAfter", distilled.told(req.started_after)), ("startedBefore", distilled.told(req.started_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batch_job_executions_match(f) }, { res, mode => distilled.json_body<ListBatchJobExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1166,6 +1188,7 @@ pub fn list_batch_job_restart_points(req: ListBatchJobRestartPointsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListBatchJobRestartPoints", method: "m2/ListBatchJobRestartPoints", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/batch-job-executions/{executionId}/steps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("executionId", distilled.to_value(req.execution_id)), ("authSecretsManagerArn", distilled.told(req.auth_secrets_manager_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_batch_job_restart_points_match(f) }, { res, mode => distilled.json_body<ListBatchJobRestartPointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1211,6 +1234,7 @@ pub fn list_data_set_export_history(req: ListDataSetExportHistoryRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListDataSetExportHistory", method: "m2/ListDataSetExportHistory", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataset-export-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_set_export_history_match(f) }, { res, mode => distilled.json_body<ListDataSetExportHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1313,7 @@ pub fn list_data_set_import_history(req: ListDataSetImportHistoryRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListDataSetImportHistory", method: "m2/ListDataSetImportHistory", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/dataset-import-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_set_import_history_match(f) }, { res, mode => distilled.json_body<ListDataSetImportHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1383,6 +1408,7 @@ pub fn list_data_sets(req: ListDataSetsRequest) -> ListDataSetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListDataSets", method: "m2/ListDataSets", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("prefix", distilled.told(req.prefix)), ("nameFilter", distilled.told(req.name_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_sets_match(f) }, { res, mode => distilled.json_body<ListDataSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1466,6 +1492,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> ListDeploymentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListDeployments", method: "m2/ListDeployments", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deployments_match(f) }, { res, mode => distilled.json_body<ListDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1543,6 +1570,7 @@ pub fn list_engine_versions(req: ListEngineVersionsRequest) -> ListEngineVersion
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListEngineVersions", method: "m2/ListEngineVersions", system: "aws-api", attributes: [("url.template", .Str("/engine-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("engineType", distilled.told(req.engine_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_engine_versions_match(f) }, { res, mode => distilled.json_body<ListEngineVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1622,6 +1650,7 @@ pub fn list_environments(req: ListEnvironmentsRequest) -> ListEnvironmentsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListEnvironments", method: "m2/ListEnvironments", system: "aws-api", attributes: [("url.template", .Str("/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("names", distilled.told(req.names)), ("engineType", distilled.told(req.engine_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environments_match(f) }, { res, mode => distilled.json_body<ListEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1692,6 +1721,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.ListTagsForResource", method: "m2/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1732,6 +1762,7 @@ pub fn start_application(req: StartApplicationRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.StartApplication", method: "m2/StartApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1782,6 +1813,7 @@ pub fn start_batch_job(req: StartBatchJobRequest) -> StartBatchJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.StartBatchJob", method: "m2/StartBatchJob", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/batch-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_batch_job_match(f) }, { res, mode => distilled.json_body<StartBatchJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1829,6 +1861,7 @@ pub fn stop_application(req: StopApplicationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.StopApplication", method: "m2/StopApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1875,6 +1908,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.TagResource", method: "m2/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1914,6 +1948,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "m2.UntagResource", method: "m2/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1961,6 +1996,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.UpdateApplication", method: "m2/UpdateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<UpdateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2014,6 +2050,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> UpdateEnvironmentRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "m2.UpdateEnvironment", method: "m2/UpdateEnvironment", system: "aws-api", attributes: [("url.template", .Str("/environments/{environmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("environmentId", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_match(f) }, { res, mode => distilled.json_body<UpdateEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

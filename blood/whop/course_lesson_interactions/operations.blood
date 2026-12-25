@@ -25,6 +25,7 @@ pub fn get_course_lesson_interaction(req: GetCourseLessonInteractionRequest) -> 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetCourseLessonInteraction", method: "CourseLessonInteractions/GetCourseLessonInteraction", system: "whop-api", attributes: [("url.template", .Str("/course_lesson_interactions/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_course_lesson_interaction_match(f) }, { res, mode => distilled.json_body<CourseLessonInteraction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn list_course_lesson_interaction(req: ListCourseLessonInteractionRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListCourseLessonInteraction", method: "CourseLessonInteractions/ListCourseLessonInteraction", system: "whop-api", attributes: [("url.template", .Str("/course_lesson_interactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("first", distilled.told(req.first)), ("last", distilled.told(req.last)), ("user_id", distilled.told(req.user_id)), ("lesson_id", distilled.told(req.lesson_id)), ("course_id", distilled.told(req.course_id)), ("completed", distilled.told(req.completed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_course_lesson_interaction_match(f) }, { res, mode => distilled.json_body<ListCourseLessonInteractionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -39,6 +39,7 @@ pub fn activate_kms_signing_key(req: ActivateKmsSigningKeyRequest) -> ActivateKm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ActivateKmsSigningKey", method: "Kms/ActivateKmsSigningKey", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers/{issuerId}/keys/{keyId}/activate")), ("vercel.issuer_id", .Str(req.issuer_id.clone())), ("vercel.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id)), ("keyId", distilled.to_value(req.key_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_kms_signing_key_match(f) }, { res, mode => distilled.json_body<ActivateKmsSigningKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn create_kms_issuer(req: CreateKmsIssuerRequest) -> CreateKmsIssuerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateKmsIssuer", method: "Kms/CreateKmsIssuer", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_kms_issuer_match(f) }, { res, mode => distilled.json_body<CreateKmsIssuerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn create_kms_issuer_policy(req: CreateKmsIssuerPolicyRequest) -> CreateKmsI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateKmsIssuerPolicy", method: "Kms/CreateKmsIssuerPolicy", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers/{issuerId}/policies")), ("vercel.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_kms_issuer_policy_match(f) }, { res, mode => distilled.json_body<CreateKmsIssuerPolicyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +184,7 @@ pub fn create_kms_signing_key(req: CreateKmsSigningKeyRequest) -> CreateKmsSigni
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateKmsSigningKey", method: "Kms/CreateKmsSigningKey", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers/{issuerId}/keys")), ("vercel.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_kms_signing_key_match(f) }, { res, mode => distilled.json_body<CreateKmsSigningKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +220,7 @@ pub fn delete_kms_issuer(req: DeleteKmsIssuerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteKmsIssuer", method: "Kms/DeleteKmsIssuer", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers/{issuerId}")), ("vercel.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_kms_issuer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +262,7 @@ pub fn delete_kms_issuer_policy(req: DeleteKmsIssuerPolicyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/kms/issuers/{issuerId}/policies/{kind}/{policyKey}")), ("vercel.issuer_id", .Str(req.issuer_id.clone())), ("vercel.policy_key", .Str(req.policy_key.clone()))]
     distilled.set_fact(mut facts, "vercel.kind", .Str(req.kind.to_str()))
     let op = described(distilled.Operation { name: "Vercel.DeleteKmsIssuerPolicy", method: "Kms/DeleteKmsIssuerPolicy", system: "vercel-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id)), ("kind", distilled.to_value(req.kind)), ("policyKey", distilled.to_value(req.policy_key)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_kms_issuer_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +299,7 @@ pub fn get_kms_issuer(req: GetKmsIssuerRequest) -> GetKmsIssuerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetKmsIssuer", method: "Kms/GetKmsIssuer", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers/{issuerId}")), ("vercel.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_kms_issuer_match(f) }, { res, mode => distilled.json_body<GetKmsIssuerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +339,7 @@ pub fn list_kms_issuers(req: ListKmsIssuersRequest) -> ListKmsIssuersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListKmsIssuers", method: "Kms/ListKmsIssuers", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("next", distilled.told(req.next)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_kms_issuers_match(f) }, { res, mode => distilled.json_body<ListKmsIssuersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +377,7 @@ pub fn revoke_kms_signing_key(req: RevokeKmsSigningKeyRequest) -> RevokeKmsSigni
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.RevokeKmsSigningKey", method: "Kms/RevokeKmsSigningKey", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers/{issuerId}/keys/{keyId}/revoke")), ("vercel.issuer_id", .Str(req.issuer_id.clone())), ("vercel.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id)), ("keyId", distilled.to_value(req.key_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_kms_signing_key_match(f) }, { res, mode => distilled.json_body<RevokeKmsSigningKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +417,7 @@ pub fn sign_kms_message(req: SignKmsMessageRequest) -> SignKmsMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.SignKmsMessage", method: "Kms/SignKmsMessage", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers/{issuerId}/sign/message")), ("vercel.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_kms_message_match(f) }, { res, mode => distilled.json_body<SignKmsMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +457,7 @@ pub fn sign_kms_token(req: SignKmsTokenRequest) -> SignKmsTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.SignKmsToken", method: "Kms/SignKmsToken", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers/{issuerId}/sign/token")), ("vercel.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => sign_kms_token_match(f) }, { res, mode => distilled.json_body<SignKmsTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +499,7 @@ pub fn update_kms_issuer(req: UpdateKmsIssuerRequest) -> UpdateKmsIssuerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateKmsIssuer", method: "Kms/UpdateKmsIssuer", system: "vercel-api", attributes: [("url.template", .Str("/v1/kms/issuers/{issuerId}")), ("vercel.issuer_id", .Str(req.issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_kms_issuer_match(f) }, { res, mode => distilled.json_body<UpdateKmsIssuerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +551,7 @@ pub fn update_kms_issuer_policy(req: UpdateKmsIssuerPolicyRequest) -> UpdateKmsI
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/kms/issuers/{issuerId}/policies/{kind}/{policyKey}")), ("vercel.issuer_id", .Str(req.issuer_id.clone())), ("vercel.policy_key", .Str(req.policy_key.clone()))]
     distilled.set_fact(mut facts, "vercel.kind", .Str(req.kind.to_str()))
     let op = described(distilled.Operation { name: "Vercel.UpdateKmsIssuerPolicy", method: "Kms/UpdateKmsIssuerPolicy", system: "vercel-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("issuerId", distilled.to_value(req.issuer_id)), ("kind", distilled.to_value(req.kind)), ("policyKey", distilled.to_value(req.policy_key)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_kms_issuer_policy_match(f) }, { res, mode => distilled.json_body<UpdateKmsIssuerPolicyResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

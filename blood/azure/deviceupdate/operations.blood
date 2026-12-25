@@ -25,6 +25,7 @@ pub fn check_name_availability(req: CheckNameAvailabilityRequest) -> CheckNameAv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deviceupdate.CheckNameAvailability", method: "Deviceupdate/CheckNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceUpdate/checknameavailability")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceupdate.CreateAccount", method: "Deviceupdate/CreateAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceupdate.CreateInstance", method: "Deviceupdate/CreateInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/instances/{instanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("instanceName", distilled.to_value(req.instance_name))], ["connectionString"], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn delete_account(req: DeleteAccountRequest) -> DeleteAccountResponse
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceupdate.DeleteAccount", method: "Deviceupdate/DeleteAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_account_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> DeleteInstanceResponse
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceupdate.DeleteInstance", method: "Deviceupdate/DeleteInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/instances/{instanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("instanceName", distilled.to_value(req.instance_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -166,6 +171,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceupdate.DeletePrivateEndpointConnection", method: "Deviceupdate/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -195,6 +201,7 @@ pub fn delete_private_endpoint_connection_proxy(req: DeletePrivateEndpointConnec
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deviceupdate.DeletePrivateEndpointConnectionProxy", method: "Deviceupdate/DeletePrivateEndpointConnectionProxy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnectionProxies/{privateEndpointConnectionProxyId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_proxy_id", .Str(req.private_endpoint_connection_proxy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionProxyId", distilled.to_value(req.private_endpoint_connection_proxy_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_proxy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -215,6 +222,7 @@ pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceupdate.GetAccount", method: "Deviceupdate/GetAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -237,6 +245,7 @@ pub fn get_instance(req: GetInstanceRequest) -> GetInstanceResponse
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceupdate.GetInstance", method: "Deviceupdate/GetInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/instances/{instanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("instanceName", distilled.to_value(req.instance_name))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -259,6 +268,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceupdate.GetPrivateEndpointConnection", method: "Deviceupdate/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -282,6 +292,7 @@ pub fn get_private_endpoint_connection_proxy(req: GetPrivateEndpointConnectionPr
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceupdate.GetPrivateEndpointConnectionProxy", method: "Deviceupdate/GetPrivateEndpointConnectionProxy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnectionProxies/{privateEndpointConnectionProxyId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_proxy_id", .Str(req.private_endpoint_connection_proxy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionProxyId", distilled.to_value(req.private_endpoint_connection_proxy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionProxyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -304,6 +315,7 @@ pub fn get_private_link_resource(req: GetPrivateLinkResourceRequest) -> GetPriva
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceupdate.GetPrivateLinkResource", method: "Deviceupdate/GetPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateLinkResources/{groupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateLinkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -324,6 +336,7 @@ pub fn list_account_by_resource_group(req: ListAccountByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-07-01")? }
     let op = described(distilled.Operation { name: "Deviceupdate.ListAccountByResourceGroup", method: "Deviceupdate/ListAccountByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -376,6 +389,7 @@ pub fn list_account_by_subscription(req: ListAccountBySubscriptionRequest) -> Ac
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-07-01")? }
     let op = described(distilled.Operation { name: "Deviceupdate.ListAccountBySubscription", method: "Deviceupdate/ListAccountBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DeviceUpdate/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -432,6 +446,7 @@ pub fn list_instance_by_account(req: ListInstanceByAccountRequest) -> InstanceLi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-07-01")? }
     let op = described(distilled.Operation { name: "Deviceupdate.ListInstanceByAccount", method: "Deviceupdate/ListInstanceByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/instances")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("nextLink", distilled.told(req.next_link))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InstanceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -482,6 +497,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-07-01")? }
     let op = described(distilled.Operation { name: "Deviceupdate.ListOperations", method: "Deviceupdate/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DeviceUpdate/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -537,6 +553,7 @@ pub fn list_private_endpoint_connection_by_account(req: ListPrivateEndpointConne
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceupdate.ListPrivateEndpointConnectionByAccount", method: "Deviceupdate/ListPrivateEndpointConnectionByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListPrivateEndpointConnectionByAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -558,6 +575,7 @@ pub fn list_private_endpoint_connection_proxy_by_account(req: ListPrivateEndpoin
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceupdate.ListPrivateEndpointConnectionProxyByAccount", method: "Deviceupdate/ListPrivateEndpointConnectionProxyByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnectionProxies")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionProxyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -579,6 +597,7 @@ pub fn list_private_link_resource_by_account(req: ListPrivateLinkResourceByAccou
     distilled.push_query(mut target, "api-version", "2023-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deviceupdate.ListPrivateLinkResourceByAccount", method: "Deviceupdate/ListPrivateLinkResourceByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -610,6 +629,7 @@ pub fn private_endpoint_connection_proxies_create_or_update(req: PrivateEndpoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceupdate.PrivateEndpointConnectionProxiesCreateOrUpdate", method: "Deviceupdate/PrivateEndpointConnectionProxiesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnectionProxies/{privateEndpointConnectionProxyId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_proxy_id", .Str(req.private_endpoint_connection_proxy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionProxyId", distilled.to_value(req.private_endpoint_connection_proxy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionProxiesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -639,6 +659,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Deviceupdate.PrivateEndpointConnectionsCreateOrUpdate", method: "Deviceupdate/PrivateEndpointConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -667,6 +688,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceupdate.UpdateAccount", method: "Deviceupdate/UpdateAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -695,6 +717,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> UpdateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Deviceupdate.UpdateInstance", method: "Deviceupdate/UpdateInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/instances/{instanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.instance_name", .Str(req.instance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("instanceName", distilled.to_value(req.instance_name))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -729,6 +752,7 @@ pub fn update_private_endpoint_connection_proxy_private_endpoint_properties(req:
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deviceupdate.UpdatePrivateEndpointConnectionProxyPrivateEndpointProperties", method: "Deviceupdate/UpdatePrivateEndpointConnectionProxyPrivateEndpointProperties", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnectionProxies/{privateEndpointConnectionProxyId}/updatePrivateEndpointProperties")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_proxy_id", .Str(req.private_endpoint_connection_proxy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionProxyId", distilled.to_value(req.private_endpoint_connection_proxy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -760,6 +784,7 @@ pub fn validate_private_endpoint_connection_proxy(req: ValidatePrivateEndpointCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deviceupdate.ValidatePrivateEndpointConnectionProxy", method: "Deviceupdate/ValidatePrivateEndpointConnectionProxy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DeviceUpdate/accounts/{accountName}/privateEndpointConnectionProxies/{privateEndpointConnectionProxyId}/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.DeviceUpdate")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.private_endpoint_connection_proxy_id", .Str(req.private_endpoint_connection_proxy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("privateEndpointConnectionProxyId", distilled.to_value(req.private_endpoint_connection_proxy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

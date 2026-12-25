@@ -49,6 +49,7 @@ pub fn create_activity(req: CreateActivityInput) -> CreateActivityOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.CreateActivity", method: "SFN/CreateActivity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_activity_match(f) }, { res, mode => distilled.json_body<CreateActivityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +131,7 @@ pub fn create_state_machine(req: CreateStateMachineInput) -> CreateStateMachineO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.CreateStateMachine", method: "SFN/CreateStateMachine", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["definition", "versionDescription"], [], []) }
     match move distilled.execute(op, to, call, { f => create_state_machine_match(f) }, { res, mode => distilled.json_body<CreateStateMachineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +206,7 @@ pub fn create_state_machine_alias(req: CreateStateMachineAliasInput) -> CreateSt
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.CreateStateMachineAlias", method: "SFN/CreateStateMachineAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_state_machine_alias_match(f) }, { res, mode => distilled.json_body<CreateStateMachineAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +244,7 @@ pub fn delete_activity(req: DeleteActivityInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DeleteActivity", method: "SFN/DeleteActivity", system: "aws-api", attributes: [("aws.step_functions.activity.arn", .Str(req.activity_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_activity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +297,7 @@ pub fn delete_state_machine(req: DeleteStateMachineInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DeleteStateMachine", method: "SFN/DeleteStateMachine", system: "aws-api", attributes: [("aws.step_functions.state_machine.arn", .Str(req.state_machine_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_state_machine_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +340,7 @@ pub fn delete_state_machine_alias(req: DeleteStateMachineAliasInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DeleteStateMachineAlias", method: "SFN/DeleteStateMachineAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_state_machine_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +387,7 @@ pub fn delete_state_machine_version(req: DeleteStateMachineVersionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DeleteStateMachineVersion", method: "SFN/DeleteStateMachineVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_state_machine_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +423,7 @@ pub fn describe_activity(req: DescribeActivityInput) -> DescribeActivityOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DescribeActivity", method: "SFN/DescribeActivity", system: "aws-api", attributes: [("aws.step_functions.activity.arn", .Str(req.activity_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_activity_match(f) }, { res, mode => distilled.json_body<DescribeActivityOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +472,7 @@ pub fn describe_execution(req: DescribeExecutionInput) -> DescribeExecutionOutpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DescribeExecution", method: "SFN/DescribeExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["cause", "error", "input", "output", "redriveStatusReason"], []) }
     match move distilled.execute(op, to, call, { f => describe_execution_match(f) }, { res, mode => distilled.json_body<DescribeExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +514,7 @@ pub fn describe_map_run(req: DescribeMapRunInput) -> DescribeMapRunOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DescribeMapRun", method: "SFN/DescribeMapRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_map_run_match(f) }, { res, mode => distilled.json_body<DescribeMapRunOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +571,7 @@ pub fn describe_state_machine(req: DescribeStateMachineInput) -> DescribeStateMa
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DescribeStateMachine", method: "SFN/DescribeStateMachine", system: "aws-api", attributes: [("aws.step_functions.state_machine.arn", .Str(req.state_machine_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["definition", "description", "variableReferences"], []) }
     match move distilled.execute(op, to, call, { f => describe_state_machine_match(f) }, { res, mode => distilled.json_body<DescribeStateMachineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +613,7 @@ pub fn describe_state_machine_alias(req: DescribeStateMachineAliasInput) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DescribeStateMachineAlias", method: "SFN/DescribeStateMachineAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => describe_state_machine_alias_match(f) }, { res, mode => distilled.json_body<DescribeStateMachineAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +657,7 @@ pub fn describe_state_machine_for_execution(req: DescribeStateMachineForExecutio
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.DescribeStateMachineForExecution", method: "SFN/DescribeStateMachineForExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["definition", "variableReferences"], []) }
     match move distilled.execute(op, to, call, { f => describe_state_machine_for_execution_match(f) }, { res, mode => distilled.json_body<DescribeStateMachineForExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -697,6 +710,7 @@ pub fn get_activity_task(req: GetActivityTaskInput) -> GetActivityTaskOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.GetActivityTask", method: "SFN/GetActivityTask", system: "aws-api", attributes: [("aws.step_functions.activity.arn", .Str(req.activity_arn.clone()))], retry: distilled.RetryOverride { long_poll: .Some(true) } })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["input", "taskToken"], []) }
     match move distilled.execute(op, to, call, { f => get_activity_task_match(f) }, { res, mode => distilled.json_body<GetActivityTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -750,6 +764,7 @@ pub fn get_execution_history(req: GetExecutionHistoryInput) -> GetExecutionHisto
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.GetExecutionHistory", method: "SFN/GetExecutionHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["assignedVariables", "cause", "error", "input", "location", "output", "parameters"], []) }
     match move distilled.execute(op, to, call, { f => get_execution_history_match(f) }, { res, mode => distilled.json_body<GetExecutionHistoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +842,7 @@ pub fn list_activities(req: ListActivitiesInput) -> ListActivitiesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.ListActivities", method: "SFN/ListActivities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_activities_match(f) }, { res, mode => distilled.json_body<ListActivitiesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +941,7 @@ pub fn list_executions(req: ListExecutionsInput) -> ListExecutionsOutput
         distilled.set_fact(mut facts, "aws.step_functions.state_machine.arn", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "SFN.ListExecutions", method: "SFN/ListExecutions", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_executions_match(f) }, { res, mode => distilled.json_body<ListExecutionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1001,6 +1018,7 @@ pub fn list_map_runs(req: ListMapRunsInput) -> ListMapRunsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.ListMapRuns", method: "SFN/ListMapRuns", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_map_runs_match(f) }, { res, mode => distilled.json_body<ListMapRunsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1105,7 @@ pub fn list_state_machine_aliases(req: ListStateMachineAliasesInput) -> ListStat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.ListStateMachineAliases", method: "SFN/ListStateMachineAliases", system: "aws-api", attributes: [("aws.step_functions.state_machine.arn", .Str(req.state_machine_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_state_machine_aliases_match(f) }, { res, mode => distilled.json_body<ListStateMachineAliasesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1148,7 @@ pub fn list_state_machines(req: ListStateMachinesInput) -> ListStateMachinesOutp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.ListStateMachines", method: "SFN/ListStateMachines", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_state_machines_match(f) }, { res, mode => distilled.json_body<ListStateMachinesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1207,6 +1227,7 @@ pub fn list_state_machine_versions(req: ListStateMachineVersionsInput) -> ListSt
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.ListStateMachineVersions", method: "SFN/ListStateMachineVersions", system: "aws-api", attributes: [("aws.step_functions.state_machine.arn", .Str(req.state_machine_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_state_machine_versions_match(f) }, { res, mode => distilled.json_body<ListStateMachineVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1242,6 +1263,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.ListTagsForResource", method: "SFN/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1295,6 +1317,7 @@ pub fn publish_state_machine_version(req: PublishStateMachineVersionInput) -> Pu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.PublishStateMachineVersion", method: "SFN/PublishStateMachineVersion", system: "aws-api", attributes: [("aws.step_functions.state_machine.arn", .Str(req.state_machine_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => publish_state_machine_version_match(f) }, { res, mode => distilled.json_body<PublishStateMachineVersionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1372,6 +1395,7 @@ pub fn redrive_execution(req: RedriveExecutionInput) -> RedriveExecutionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.RedriveExecution", method: "SFN/RedriveExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => redrive_execution_match(f) }, { res, mode => distilled.json_body<RedriveExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1422,6 +1446,7 @@ pub fn send_task_failure(req: SendTaskFailureInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.SendTaskFailure", method: "SFN/SendTaskFailure", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["cause", "error", "taskToken"], [], []) }
     match move distilled.execute(op, to, call, { f => send_task_failure_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1477,6 +1502,7 @@ pub fn send_task_heartbeat(req: SendTaskHeartbeatInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.SendTaskHeartbeat", method: "SFN/SendTaskHeartbeat", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["taskToken"], [], []) }
     match move distilled.execute(op, to, call, { f => send_task_heartbeat_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1522,6 +1548,7 @@ pub fn send_task_success(req: SendTaskSuccessInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.SendTaskSuccess", method: "SFN/SendTaskSuccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["output", "taskToken"], [], []) }
     match move distilled.execute(op, to, call, { f => send_task_success_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1599,6 +1626,7 @@ pub fn start_execution(req: StartExecutionInput) -> StartExecutionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.StartExecution", method: "SFN/StartExecution", system: "aws-api", attributes: [("aws.step_functions.state_machine.arn", .Str(req.state_machine_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["input"], [], []) }
     match move distilled.execute(op, to, call, { f => start_execution_match(f) }, { res, mode => distilled.json_body<StartExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1659,6 +1687,7 @@ pub fn start_sync_execution(req: StartSyncExecutionInput) -> StartSyncExecutionO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.StartSyncExecution", method: "SFN/StartSyncExecution", system: "aws-api", attributes: [("aws.step_functions.state_machine.arn", .Str(req.state_machine_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["input"], ["cause", "error", "input", "output"], []) }
     match move distilled.execute(op, to, call, { f => start_sync_execution_match(f) }, { res, mode => distilled.json_body<StartSyncExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1738,7 @@ pub fn stop_execution(req: StopExecutionInput) -> StopExecutionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.StopExecution", method: "SFN/StopExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["cause", "error"], [], []) }
     match move distilled.execute(op, to, call, { f => stop_execution_match(f) }, { res, mode => distilled.json_body<StopExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1755,6 +1785,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.TagResource", method: "SFN/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1840,6 +1871,7 @@ pub fn test_state(req: TestStateInput) -> TestStateOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.TestState", method: "SFN/TestState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["cause", "context", "definition", "error", "errorCausedByState", "input", "mapItemReaderData", "result", "stateName", "variables"], ["cause", "error", "inspectionData", "output"], []) }
     match move distilled.execute(op, to, call, { f => test_state_match(f) }, { res, mode => distilled.json_body<TestStateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1876,6 +1908,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.UntagResource", method: "SFN/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1914,6 +1947,7 @@ pub fn update_map_run(req: UpdateMapRunInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.UpdateMapRun", method: "SFN/UpdateMapRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_map_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2000,6 +2034,7 @@ pub fn update_state_machine(req: UpdateStateMachineInput) -> UpdateStateMachineO
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.UpdateStateMachine", method: "SFN/UpdateStateMachine", system: "aws-api", attributes: [("aws.step_functions.state_machine.arn", .Str(req.state_machine_arn.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["definition", "versionDescription"], [], []) }
     match move distilled.execute(op, to, call, { f => update_state_machine_match(f) }, { res, mode => distilled.json_body<UpdateStateMachineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2063,6 +2098,7 @@ pub fn update_state_machine_alias(req: UpdateStateMachineAliasInput) -> UpdateSt
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.UpdateStateMachineAlias", method: "SFN/UpdateStateMachineAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_state_machine_alias_match(f) }, { res, mode => distilled.json_body<UpdateStateMachineAliasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2120,6 +2156,7 @@ pub fn validate_state_machine_definition(req: ValidateStateMachineDefinitionInpu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SFN.ValidateStateMachineDefinition", method: "SFN/ValidateStateMachineDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["definition"], ["code", "location", "message"], []) }
     match move distilled.execute(op, to, call, { f => validate_state_machine_definition_match(f) }, { res, mode => distilled.json_body<ValidateStateMachineDefinitionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

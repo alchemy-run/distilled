@@ -35,6 +35,7 @@ pub fn create_detection(req: CreateDetectionRequest) -> CreateDetectionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDetection", method: "LeakedCredentialChecks/CreateDetection", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/leaked-credential-checks/detections")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_detection_match(f) }, { res, mode => distilled.json_body<CreateDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn delete_detection(req: DeleteDetectionRequest) -> Option<DeleteDetectionRe
     distilled.push_label(mut target, "detection_id", req.detection_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDetection", method: "LeakedCredentialChecks/DeleteDetection", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/leaked-credential-checks/detections/{detection_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.detection_id", .Str(req.detection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("detection_id", distilled.to_value(req.detection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_detection_match(f) }, { res, mode => distilled.json_body<Option<DeleteDetectionResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn get_detection(req: GetDetectionRequest) -> GetDetectionResponse
     distilled.push_label(mut target, "detection_id", req.detection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDetection", method: "LeakedCredentialChecks/GetDetection", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/leaked-credential-checks/detections/{detection_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.detection_id", .Str(req.detection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("detection_id", distilled.to_value(req.detection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_detection_match(f) }, { res, mode => distilled.json_body<GetDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +128,7 @@ pub fn get_leaked_credential_check(req: GetLeakedCredentialCheckRequest) -> GetL
     target.push("/leaked-credential-checks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLeakedCredentialCheck", method: "LeakedCredentialChecks/GetLeakedCredentialCheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/leaked-credential-checks")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_leaked_credential_check_match(f) }, { res, mode => distilled.json_body<GetLeakedCredentialCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +156,7 @@ pub fn list_detections(req: ListDetectionsRequest) -> Option<Vec<CustomDetection
     target.push("/leaked-credential-checks/detections")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDetections", method: "LeakedCredentialChecks/ListDetections", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/leaked-credential-checks/detections")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_detections_match(f) }, { res, mode => distilled.json_body<Option<Vec<CustomDetection>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +195,7 @@ pub fn update_detection(req: UpdateDetectionRequest) -> UpdateDetectionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateDetection", method: "LeakedCredentialChecks/UpdateDetection", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/leaked-credential-checks/detections/{detection_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.detection_id", .Str(req.detection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("detection_id", distilled.to_value(req.detection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_detection_match(f) }, { res, mode => distilled.json_body<UpdateDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +232,7 @@ pub fn update_leaked_credential_check(req: UpdateLeakedCredentialCheckRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLeakedCredentialCheck", method: "LeakedCredentialChecks/UpdateLeakedCredentialCheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/leaked-credential-checks")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_leaked_credential_check_match(f) }, { res, mode => distilled.json_body<UpdateLeakedCredentialCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

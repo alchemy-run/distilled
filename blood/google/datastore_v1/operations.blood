@@ -41,6 +41,7 @@ pub fn allocate_ids_projects(req: AllocateIdsProjectsRequest) -> AllocateIdsResp
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Datastore.AllocateIdsProjects", method: "datastore/AllocateIdsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:allocateIds")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("x-goog-request-params", distilled.told(req.request_params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => allocate_ids_projects_match(f) }, { res, mode => distilled.json_body<AllocateIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn begin_transaction_projects(req: BeginTransactionProjectsRequest) -> Begin
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Datastore.BeginTransactionProjects", method: "datastore/BeginTransactionProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:beginTransaction")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("x-goog-request-params", distilled.told(req.request_params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => begin_transaction_projects_match(f) }, { res, mode => distilled.json_body<BeginTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn cancel_projects_operations(req: CancelProjectsOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datastore.CancelProjectsOperations", method: "datastore/CancelProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +176,7 @@ pub fn commit_projects(req: CommitProjectsRequest) -> CommitResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Datastore.CommitProjects", method: "datastore/CommitProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:commit")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("x-goog-request-params", distilled.told(req.request_params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_projects_match(f) }, { res, mode => distilled.json_body<CommitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +225,7 @@ pub fn create_projects_indexes(req: CreateProjectsIndexesRequest) -> GoogleLongr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.CreateProjectsIndexes", method: "datastore/CreateProjectsIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}/indexes")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_indexes_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +265,7 @@ pub fn delete_projects_indexes(req: DeleteProjectsIndexesRequest) -> GoogleLongr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datastore.DeleteProjectsIndexes", method: "datastore/DeleteProjectsIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}/indexes/{indexId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.index_id", .Str(req.index_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_indexes_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +300,7 @@ pub fn delete_projects_operations(req: DeleteProjectsOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datastore.DeleteProjectsOperations", method: "datastore/DeleteProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +347,7 @@ pub fn export_projects(req: ExportProjectsRequest) -> GoogleLongrunningOperation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.ExportProjects", method: "datastore/ExportProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:export")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_projects_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +380,7 @@ pub fn get_projects_indexes(req: GetProjectsIndexesRequest) -> GoogleDatastoreAd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datastore.GetProjectsIndexes", method: "datastore/GetProjectsIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}/indexes/{indexId}")), ("gcp.index_id", .Str(req.index_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("indexId", distilled.to_value(req.index_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_indexes_match(f) }, { res, mode => distilled.json_body<GoogleDatastoreAdminV1Index>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +410,7 @@ pub fn get_projects_operations(req: GetProjectsOperationsRequest) -> GoogleLongr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datastore.GetProjectsOperations", method: "datastore/GetProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +453,7 @@ pub fn import_projects(req: ImportProjectsRequest) -> GoogleLongrunningOperation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datastore.ImportProjects", method: "datastore/ImportProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:import")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +495,7 @@ pub fn list_projects_indexes(req: ListProjectsIndexesRequest) -> GoogleDatastore
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datastore.ListProjectsIndexes", method: "datastore/ListProjectsIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}/indexes")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("projectId", distilled.to_value(req.project_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_indexes_match(f) }, { res, mode => distilled.json_body<GoogleDatastoreAdminV1ListIndexesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +554,7 @@ pub fn list_projects_operations(req: ListProjectsOperationsRequest) -> GoogleLon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datastore.ListProjectsOperations", method: "datastore/ListProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +616,7 @@ pub fn lookup_projects(req: LookupProjectsRequest) -> LookupResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Datastore.LookupProjects", method: "datastore/LookupProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:lookup")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("x-goog-request-params", distilled.told(req.request_params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_projects_match(f) }, { res, mode => distilled.json_body<LookupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -648,6 +662,7 @@ pub fn reserve_ids_projects(req: ReserveIdsProjectsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Datastore.ReserveIdsProjects", method: "datastore/ReserveIdsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:reserveIds")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("x-goog-request-params", distilled.told(req.request_params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reserve_ids_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +708,7 @@ pub fn rollback_projects(req: RollbackProjectsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Datastore.RollbackProjects", method: "datastore/RollbackProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:rollback")), ("gcp.project_id", .Str(req.project_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("x-goog-request-params", distilled.told(req.request_params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +758,7 @@ pub fn run_aggregation_query_projects(req: RunAggregationQueryProjectsRequest) -
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Datastore.RunAggregationQueryProjects", method: "datastore/RunAggregationQueryProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:runAggregationQuery")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("x-goog-request-params", distilled.told(req.request_params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_aggregation_query_projects_match(f) }, { res, mode => distilled.json_body<RunAggregationQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +809,7 @@ pub fn run_query_projects(req: RunQueryProjectsRequest) -> RunQueryResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Datastore.RunQueryProjects", method: "datastore/RunQueryProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("datastore")), ("url.template", .Str("v1/projects/{projectId}:runQuery")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("x-goog-request-params", distilled.told(req.request_params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_query_projects_match(f) }, { res, mode => distilled.json_body<RunQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

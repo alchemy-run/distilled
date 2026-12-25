@@ -44,6 +44,7 @@ pub fn create_offline_projects_profiles(req: CreateOfflineProjectsProfilesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudprofiler.CreateOfflineProjectsProfiles", method: "cloudprofiler/CreateOfflineProjectsProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudprofiler")), ("url.template", .Str("v2/{+parent}/profiles:createOffline")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_offline_projects_profiles_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_projects_profiles(req: CreateProjectsProfilesRequest) -> Profile
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudprofiler.CreateProjectsProfiles", method: "cloudprofiler/CreateProjectsProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudprofiler")), ("url.template", .Str("v2/{+parent}/profiles")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_profiles_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn list_projects_profiles(req: ListProjectsProfilesRequest) -> ListProfilesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudprofiler.ListProjectsProfiles", method: "cloudprofiler/ListProjectsProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudprofiler")), ("url.template", .Str("v2/{+parent}/profiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_profiles_match(f) }, { res, mode => distilled.json_body<ListProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +198,7 @@ pub fn patch_projects_profiles(req: PatchProjectsProfilesRequest) -> Profile
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudprofiler.PatchProjectsProfiles", method: "cloudprofiler/PatchProjectsProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudprofiler")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_profiles_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

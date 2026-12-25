@@ -22,6 +22,7 @@ pub fn test_api(req: TestApiRequest) -> TestApiResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.TestApi", method: "Api/TestApi", system: "slack-api", attributes: [("url.template", .Str("/api.test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<TestApiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

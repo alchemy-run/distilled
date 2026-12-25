@@ -34,6 +34,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateToken", method: "ModelServing/CreateToken", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/tokens")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_token_match(f) }, { res, mode => distilled.json_body<CreateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> MessageResponse
     distilled.push_label(mut target, "tId", req.t_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteToken", method: "ModelServing/DeleteToken", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/tokens/{tId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.t_id", .Str(req.t_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("tId", distilled.to_value(req.t_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_token_match(f) }, { res, mode => distilled.json_body<MessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn get_chat_model(req: GetChatModelRequest) -> GetChatModelResponse
     distilled.push_label(mut target, "modelId", req.model_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetChatModel", method: "ModelServing/GetChatModel", system: "stackit-api", attributes: [("url.template", .Str("/v1/regions/{regionId}/chat/models/{modelId}")), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("regionId", distilled.to_value(req.region_id)), ("modelId", distilled.to_value(req.model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chat_model_match(f) }, { res, mode => distilled.json_body<GetChatModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn get_embedding_model(req: GetEmbeddingModelRequest) -> GetEmbeddingsModelR
     distilled.push_label(mut target, "modelId", req.model_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetEmbeddingModel", method: "ModelServing/GetEmbeddingModel", system: "stackit-api", attributes: [("url.template", .Str("/v1/regions/{regionId}/embedding/models/{modelId}")), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("regionId", distilled.to_value(req.region_id)), ("modelId", distilled.to_value(req.model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_embedding_model_match(f) }, { res, mode => distilled.json_body<GetEmbeddingsModelResp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +146,7 @@ pub fn get_token(req: GetTokenRequest) -> GetTokenResponse
     distilled.push_label(mut target, "tId", req.t_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetToken", method: "ModelServing/GetToken", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/tokens/{tId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.t_id", .Str(req.t_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("tId", distilled.to_value(req.t_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_token_match(f) }, { res, mode => distilled.json_body<GetTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +172,7 @@ pub fn list_models(req: ListModelsRequest) -> ListModelsResponse
     target.push("/models")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListModels", method: "ModelServing/ListModels", system: "stackit-api", attributes: [("url.template", .Str("/v1/regions/{regionId}/models")), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_models_match(f) }, { res, mode => distilled.json_body<ListModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +203,7 @@ pub fn list_tokens(req: ListTokensRequest) -> ListTokenResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListTokens", method: "ModelServing/ListTokens", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/tokens")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tokens_match(f) }, { res, mode => distilled.json_body<ListTokenResp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +240,7 @@ pub fn partial_update_token(req: PartialUpdateTokenRequest) -> UpdateTokenRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateToken", method: "ModelServing/PartialUpdateToken", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/tokens/{tId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region_id", .Str(req.region_id.clone())), ("stackit.t_id", .Str(req.t_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("tId", distilled.to_value(req.t_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_token_match(f) }, { res, mode => distilled.json_body<UpdateTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

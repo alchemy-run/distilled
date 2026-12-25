@@ -26,6 +26,7 @@ pub fn archive_affiliate(req: ArchiveAffiliateRequest) -> bool
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Whop.ArchiveAffiliate", method: "Affiliates/ArchiveAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates/{id}/archive")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_affiliate_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -63,6 +64,7 @@ pub fn create_affiliate(req: CreateAffiliateRequest) -> Affiliate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateAffiliate", method: "Affiliates/CreateAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_affiliate_match(f) }, { res, mode => distilled.json_body<Affiliate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn create_override_affiliate(req: CreateOverrideAffiliateRequest) -> CreateO
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateOverrideAffiliate", method: "Affiliates/CreateOverrideAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates/{id}/overrides")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_override_affiliate_match(f) }, { res, mode => distilled.json_body<CreateOverrideAffiliateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +131,7 @@ pub fn delete_override_affiliate(req: DeleteOverrideAffiliateRequest) -> bool
     distilled.push_label(mut target, "override_id", req.override_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteOverrideAffiliate", method: "Affiliates/DeleteOverrideAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates/{id}/overrides/{override_id}")), ("whop.id", .Str(req.id.clone())), ("whop.override_id", .Str(req.override_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("override_id", distilled.to_value(req.override_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_override_affiliate_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +162,7 @@ pub fn get_affiliate(req: GetAffiliateRequest) -> Affiliate
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetAffiliate", method: "Affiliates/GetAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_affiliate_match(f) }, { res, mode => distilled.json_body<Affiliate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +195,7 @@ pub fn get_override_affiliate(req: GetOverrideAffiliateRequest) -> GetOverrideAf
     distilled.push_label(mut target, "override_id", req.override_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetOverrideAffiliate", method: "Affiliates/GetOverrideAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates/{id}/overrides/{override_id}")), ("whop.id", .Str(req.id.clone())), ("whop.override_id", .Str(req.override_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("override_id", distilled.to_value(req.override_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_override_affiliate_match(f) }, { res, mode => distilled.json_body<GetOverrideAffiliateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +250,7 @@ pub fn list_affiliate(req: ListAffiliateRequest) -> ListAffiliateResponse
     distilled.push_query(mut target, "account_id", req.account_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListAffiliate", method: "Affiliates/ListAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("first", distilled.told(req.first)), ("last", distilled.told(req.last)), ("direction", distilled.told(req.direction)), ("order", distilled.told(req.order)), ("query", distilled.told(req.query)), ("status", distilled.told(req.status)), ("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_affiliate_match(f) }, { res, mode => distilled.json_body<ListAffiliateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +331,7 @@ pub fn list_overrides_affiliate(req: ListOverridesAffiliateRequest) -> ListOverr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListOverridesAffiliate", method: "Affiliates/ListOverridesAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates/{id}/overrides")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("first", distilled.told(req.first)), ("last", distilled.told(req.last)), ("override_type", distilled.told(req.override_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_overrides_affiliate_match(f) }, { res, mode => distilled.json_body<ListOverridesAffiliateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +396,7 @@ pub fn unarchive_affiliate(req: UnarchiveAffiliateRequest) -> bool
     target.push("/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Whop.UnarchiveAffiliate", method: "Affiliates/UnarchiveAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates/{id}/unarchive")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unarchive_affiliate_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +438,7 @@ pub fn update_override_affiliate(req: UpdateOverrideAffiliateRequest) -> UpdateO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateOverrideAffiliate", method: "Affiliates/UpdateOverrideAffiliate", system: "whop-api", attributes: [("url.template", .Str("/affiliates/{id}/overrides/{override_id}")), ("whop.id", .Str(req.id.clone())), ("whop.override_id", .Str(req.override_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("override_id", distilled.to_value(req.override_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_override_affiliate_match(f) }, { res, mode => distilled.json_body<UpdateOverrideAffiliateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

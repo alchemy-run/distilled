@@ -21,6 +21,7 @@ pub fn create_account(req: CreateAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateAccount", method: "SmsV1/CreateAccount", system: "ticketco-api", attributes: [("url.template", .Str("/communications/v1/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn get_account(req: GetAccountRequest) -> ()
     distilled.push_label(mut target, "account_uuid", req.account_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetAccount", method: "SmsV1/GetAccount", system: "ticketco-api", attributes: [("url.template", .Str("/communications/v1/{account_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +68,7 @@ pub fn send_message(req: SendMessageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.SendMessage", method: "SmsV1/SendMessage", system: "ticketco-api", attributes: [("url.template", .Str("/communications/v1/{account_uuid}/messages")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ticketco.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ticketco.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn update_account(req: UpdateAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateAccount", method: "SmsV1/UpdateAccount", system: "ticketco-api", attributes: [("url.template", .Str("/communications/v1/{account_uuid}")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +124,7 @@ pub fn validate_phone_number(req: ValidatePhoneNumberRequest) -> PhoneValidation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.ValidatePhoneNumber", method: "SmsV1/ValidatePhoneNumber", system: "ticketco-api", attributes: [("url.template", .Str("/communications/v1/phone-validations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_phone_number_match(f) }, { res, mode => distilled.json_body<PhoneValidation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

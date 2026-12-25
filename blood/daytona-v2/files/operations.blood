@@ -28,6 +28,7 @@ pub fn create_folder(req: CreateFolderRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateFolder", method: "Files/CreateFolder", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/folder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("mode", distilled.told(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_folder_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn delete_file(req: DeleteFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteFile", method: "Files/DeleteFile", system: "daytona-v2-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("recursive", distilled.told(req.recursive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn download_file(req: DownloadFileRequest, f: ([u8]) -> () fails E) -> http.
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "DaytonaV2.DownloadFile", method: "Files/DownloadFile", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/download"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("depth", distilled.told(req.depth))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_file_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -131,6 +134,7 @@ pub fn find_in_files(req: FindInFilesRequest) -> FindResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.FindInFiles", method: "Files/FindInFiles", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/find"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("pattern", distilled.told(req.pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_in_files_match(f) }, { res, mode => distilled.json_body<FindResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +167,7 @@ pub fn get_file_info(req: GetFileInfoRequest) -> FileInfo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetFileInfo", method: "Files/GetFileInfo", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("depth", distilled.told(req.depth))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_info_match(f) }, { res, mode => distilled.json_body<FileInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +202,7 @@ pub fn list_files(req: ListFilesRequest) -> Vec<FileInfo>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListFiles", method: "Files/ListFiles", system: "daytona-v2-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("depth", distilled.told(req.depth))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_files_match(f) }, { res, mode => distilled.json_body<Vec<FileInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +235,7 @@ pub fn move_file(req: MoveFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.MoveFile", method: "Files/MoveFile", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/move"))] })
+    if distilled.Telemetry.verbose() { op.tell([("source", distilled.told(req.source)), ("destination", distilled.told(req.destination))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +272,7 @@ pub fn replace_in_files(req: ReplaceInFilesRequest) -> Vec<ReplaceResult>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.ReplaceInFiles", method: "Files/ReplaceInFiles", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/replace"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_in_files_match(f) }, { res, mode => distilled.json_body<Vec<ReplaceResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +307,7 @@ pub fn search_files(req: SearchFilesRequest) -> SearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.SearchFiles", method: "Files/SearchFiles", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("pattern", distilled.told(req.pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_files_match(f) }, { res, mode => distilled.json_body<SearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +347,7 @@ pub fn set_permissions(req: SetPermissionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.SetPermissions", method: "Files/SetPermissions", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("mode", distilled.told(req.mode)), ("owner", distilled.told(req.owner)), ("group", distilled.told(req.group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -385,6 +395,7 @@ pub fn upload_file(req: UploadFileRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.UploadFile", method: "Files/UploadFile", system: "daytona-v2-api", attributes: [("url.template", .Str("/files/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path)), ("atomic", distilled.told(req.atomic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_file_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -45,6 +45,7 @@ pub fn associate_firewall_rule_group(req: AssociateFirewallRuleGroupRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.AssociateFirewallRuleGroup", method: "Route53Resolver/AssociateFirewallRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_firewall_rule_group_match(f) }, { res, mode => distilled.json_body<AssociateFirewallRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +95,7 @@ pub fn associate_resolver_endpoint_ip_address(req: AssociateResolverEndpointIpAd
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.AssociateResolverEndpointIpAddress", method: "Route53Resolver/AssociateResolverEndpointIpAddress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_resolver_endpoint_ip_address_match(f) }, { res, mode => distilled.json_body<AssociateResolverEndpointIpAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn associate_resolver_query_log_config(req: AssociateResolverQueryLogConfigR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.AssociateResolverQueryLogConfig", method: "Route53Resolver/AssociateResolverQueryLogConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_resolver_query_log_config_match(f) }, { res, mode => distilled.json_body<AssociateResolverQueryLogConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +203,7 @@ pub fn associate_resolver_rule(req: AssociateResolverRuleRequest) -> AssociateRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.AssociateResolverRule", method: "Route53Resolver/AssociateResolverRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_resolver_rule_match(f) }, { res, mode => distilled.json_body<AssociateResolverRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +247,7 @@ pub fn batch_create_firewall_rule(req: BatchCreateFirewallRuleRequest) -> BatchC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.BatchCreateFirewallRule", method: "Route53Resolver/BatchCreateFirewallRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_firewall_rule_match(f) }, { res, mode => distilled.json_body<BatchCreateFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +288,7 @@ pub fn batch_delete_firewall_rule(req: BatchDeleteFirewallRuleRequest) -> BatchD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.BatchDeleteFirewallRule", method: "Route53Resolver/BatchDeleteFirewallRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_firewall_rule_match(f) }, { res, mode => distilled.json_body<BatchDeleteFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +328,7 @@ pub fn batch_update_firewall_rule(req: BatchUpdateFirewallRuleRequest) -> BatchU
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.BatchUpdateFirewallRule", method: "Route53Resolver/BatchUpdateFirewallRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_firewall_rule_match(f) }, { res, mode => distilled.json_body<BatchUpdateFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +372,7 @@ pub fn create_firewall_domain_list(req: CreateFirewallDomainListRequest) -> Crea
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.CreateFirewallDomainList", method: "Route53Resolver/CreateFirewallDomainList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_firewall_domain_list_match(f) }, { res, mode => distilled.json_body<CreateFirewallDomainListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +446,7 @@ pub fn create_firewall_rule(req: CreateFirewallRuleRequest) -> CreateFirewallRul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.CreateFirewallRule", method: "Route53Resolver/CreateFirewallRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_firewall_rule_match(f) }, { res, mode => distilled.json_body<CreateFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -481,6 +490,7 @@ pub fn create_firewall_rule_group(req: CreateFirewallRuleGroupRequest) -> Create
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.CreateFirewallRuleGroup", method: "Route53Resolver/CreateFirewallRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_firewall_rule_group_match(f) }, { res, mode => distilled.json_body<CreateFirewallRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +540,7 @@ pub fn create_outpost_resolver(req: CreateOutpostResolverRequest) -> CreateOutpo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.CreateOutpostResolver", method: "Route53Resolver/CreateOutpostResolver", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_outpost_resolver_match(f) }, { res, mode => distilled.json_body<CreateOutpostResolverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +600,7 @@ pub fn create_resolver_endpoint(req: CreateResolverEndpointRequest) -> CreateRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.CreateResolverEndpoint", method: "Route53Resolver/CreateResolverEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resolver_endpoint_match(f) }, { res, mode => distilled.json_body<CreateResolverEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +657,7 @@ pub fn create_resolver_query_log_config(req: CreateResolverQueryLogConfigRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.CreateResolverQueryLogConfig", method: "Route53Resolver/CreateResolverQueryLogConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resolver_query_log_config_match(f) }, { res, mode => distilled.json_body<CreateResolverQueryLogConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +713,7 @@ pub fn create_resolver_rule(req: CreateResolverRuleRequest) -> CreateResolverRul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.CreateResolverRule", method: "Route53Resolver/CreateResolverRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resolver_rule_match(f) }, { res, mode => distilled.json_body<CreateResolverRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +757,7 @@ pub fn delete_firewall_domain_list(req: DeleteFirewallDomainListRequest) -> Dele
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DeleteFirewallDomainList", method: "Route53Resolver/DeleteFirewallDomainList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_firewall_domain_list_match(f) }, { res, mode => distilled.json_body<DeleteFirewallDomainListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +807,7 @@ pub fn delete_firewall_rule(req: DeleteFirewallRuleRequest) -> DeleteFirewallRul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DeleteFirewallRule", method: "Route53Resolver/DeleteFirewallRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_firewall_rule_match(f) }, { res, mode => distilled.json_body<DeleteFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +848,7 @@ pub fn delete_firewall_rule_group(req: DeleteFirewallRuleGroupRequest) -> Delete
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DeleteFirewallRuleGroup", method: "Route53Resolver/DeleteFirewallRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_firewall_rule_group_match(f) }, { res, mode => distilled.json_body<DeleteFirewallRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +893,7 @@ pub fn delete_outpost_resolver(req: DeleteOutpostResolverRequest) -> DeleteOutpo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DeleteOutpostResolver", method: "Route53Resolver/DeleteOutpostResolver", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_outpost_resolver_match(f) }, { res, mode => distilled.json_body<DeleteOutpostResolverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +939,7 @@ pub fn delete_resolver_endpoint(req: DeleteResolverEndpointRequest) -> DeleteRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DeleteResolverEndpoint", method: "Route53Resolver/DeleteResolverEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resolver_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteResolverEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -973,6 +992,7 @@ pub fn delete_resolver_query_log_config(req: DeleteResolverQueryLogConfigRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DeleteResolverQueryLogConfig", method: "Route53Resolver/DeleteResolverQueryLogConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resolver_query_log_config_match(f) }, { res, mode => distilled.json_body<DeleteResolverQueryLogConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1037,7 @@ pub fn delete_resolver_rule(req: DeleteResolverRuleRequest) -> DeleteResolverRul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DeleteResolverRule", method: "Route53Resolver/DeleteResolverRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resolver_rule_match(f) }, { res, mode => distilled.json_body<DeleteResolverRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1081,7 @@ pub fn disassociate_firewall_rule_group(req: DisassociateFirewallRuleGroupReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DisassociateFirewallRuleGroup", method: "Route53Resolver/DisassociateFirewallRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_firewall_rule_group_match(f) }, { res, mode => distilled.json_body<DisassociateFirewallRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1107,6 +1129,7 @@ pub fn disassociate_resolver_endpoint_ip_address(req: DisassociateResolverEndpoi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DisassociateResolverEndpointIpAddress", method: "Route53Resolver/DisassociateResolverEndpointIpAddress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_resolver_endpoint_ip_address_match(f) }, { res, mode => distilled.json_body<DisassociateResolverEndpointIpAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1155,6 +1178,7 @@ pub fn disassociate_resolver_query_log_config(req: DisassociateResolverQueryLogC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DisassociateResolverQueryLogConfig", method: "Route53Resolver/DisassociateResolverQueryLogConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_resolver_query_log_config_match(f) }, { res, mode => distilled.json_body<DisassociateResolverQueryLogConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1223,7 @@ pub fn disassociate_resolver_rule(req: DisassociateResolverRuleRequest) -> Disas
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.DisassociateResolverRule", method: "Route53Resolver/DisassociateResolverRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_resolver_rule_match(f) }, { res, mode => distilled.json_body<DisassociateResolverRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1265,7 @@ pub fn get_firewall_config(req: GetFirewallConfigRequest) -> GetFirewallConfigRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetFirewallConfig", method: "Route53Resolver/GetFirewallConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_firewall_config_match(f) }, { res, mode => distilled.json_body<GetFirewallConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1304,7 @@ pub fn get_firewall_domain_list(req: GetFirewallDomainListRequest) -> GetFirewal
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetFirewallDomainList", method: "Route53Resolver/GetFirewallDomainList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_firewall_domain_list_match(f) }, { res, mode => distilled.json_body<GetFirewallDomainListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1315,6 +1342,7 @@ pub fn get_firewall_rule_group(req: GetFirewallRuleGroupRequest) -> GetFirewallR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetFirewallRuleGroup", method: "Route53Resolver/GetFirewallRuleGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_firewall_rule_group_match(f) }, { res, mode => distilled.json_body<GetFirewallRuleGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1354,6 +1382,7 @@ pub fn get_firewall_rule_group_association(req: GetFirewallRuleGroupAssociationR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetFirewallRuleGroupAssociation", method: "Route53Resolver/GetFirewallRuleGroupAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_firewall_rule_group_association_match(f) }, { res, mode => distilled.json_body<GetFirewallRuleGroupAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1394,6 +1423,7 @@ pub fn get_firewall_rule_group_policy(req: GetFirewallRuleGroupPolicyRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetFirewallRuleGroupPolicy", method: "Route53Resolver/GetFirewallRuleGroupPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_firewall_rule_group_policy_match(f) }, { res, mode => distilled.json_body<GetFirewallRuleGroupPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1434,6 +1464,7 @@ pub fn get_outpost_resolver(req: GetOutpostResolverRequest) -> GetOutpostResolve
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetOutpostResolver", method: "Route53Resolver/GetOutpostResolver", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_outpost_resolver_match(f) }, { res, mode => distilled.json_body<GetOutpostResolverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1506,7 @@ pub fn get_resolver_config(req: GetResolverConfigRequest) -> GetResolverConfigRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetResolverConfig", method: "Route53Resolver/GetResolverConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolver_config_match(f) }, { res, mode => distilled.json_body<GetResolverConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1516,6 +1548,7 @@ pub fn get_resolver_dnssec_config(req: GetResolverDnssecConfigRequest) -> GetRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetResolverDnssecConfig", method: "Route53Resolver/GetResolverDnssecConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolver_dnssec_config_match(f) }, { res, mode => distilled.json_body<GetResolverDnssecConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1557,6 +1590,7 @@ pub fn get_resolver_endpoint(req: GetResolverEndpointRequest) -> GetResolverEndp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetResolverEndpoint", method: "Route53Resolver/GetResolverEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolver_endpoint_match(f) }, { res, mode => distilled.json_body<GetResolverEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1599,6 +1633,7 @@ pub fn get_resolver_query_log_config(req: GetResolverQueryLogConfigRequest) -> G
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetResolverQueryLogConfig", method: "Route53Resolver/GetResolverQueryLogConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolver_query_log_config_match(f) }, { res, mode => distilled.json_body<GetResolverQueryLogConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1677,7 @@ pub fn get_resolver_query_log_config_association(req: GetResolverQueryLogConfigA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetResolverQueryLogConfigAssociation", method: "Route53Resolver/GetResolverQueryLogConfigAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolver_query_log_config_association_match(f) }, { res, mode => distilled.json_body<GetResolverQueryLogConfigAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1684,6 +1720,7 @@ pub fn get_resolver_query_log_config_policy(req: GetResolverQueryLogConfigPolicy
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetResolverQueryLogConfigPolicy", method: "Route53Resolver/GetResolverQueryLogConfigPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolver_query_log_config_policy_match(f) }, { res, mode => distilled.json_body<GetResolverQueryLogConfigPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1725,6 +1762,7 @@ pub fn get_resolver_rule(req: GetResolverRuleRequest) -> GetResolverRuleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetResolverRule", method: "Route53Resolver/GetResolverRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolver_rule_match(f) }, { res, mode => distilled.json_body<GetResolverRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1767,6 +1805,7 @@ pub fn get_resolver_rule_association(req: GetResolverRuleAssociationRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetResolverRuleAssociation", method: "Route53Resolver/GetResolverRuleAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolver_rule_association_match(f) }, { res, mode => distilled.json_body<GetResolverRuleAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1807,6 +1846,7 @@ pub fn get_resolver_rule_policy(req: GetResolverRulePolicyRequest) -> GetResolve
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.GetResolverRulePolicy", method: "Route53Resolver/GetResolverRulePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resolver_rule_policy_match(f) }, { res, mode => distilled.json_body<GetResolverRulePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1856,6 +1896,7 @@ pub fn import_firewall_domains(req: ImportFirewallDomainsRequest) -> ImportFirew
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ImportFirewallDomains", method: "Route53Resolver/ImportFirewallDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_firewall_domains_match(f) }, { res, mode => distilled.json_body<ImportFirewallDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1899,6 +1940,7 @@ pub fn list_firewall_configs(req: ListFirewallConfigsRequest) -> ListFirewallCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListFirewallConfigs", method: "Route53Resolver/ListFirewallConfigs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_configs_match(f) }, { res, mode => distilled.json_body<ListFirewallConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1974,6 +2016,7 @@ pub fn list_firewall_domain_lists(req: ListFirewallDomainListsRequest) -> ListFi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListFirewallDomainLists", method: "Route53Resolver/ListFirewallDomainLists", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_domain_lists_match(f) }, { res, mode => distilled.json_body<ListFirewallDomainListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2050,6 +2093,7 @@ pub fn list_firewall_domains(req: ListFirewallDomainsRequest) -> ListFirewallDom
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListFirewallDomains", method: "Route53Resolver/ListFirewallDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_domains_match(f) }, { res, mode => distilled.json_body<ListFirewallDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2137,6 +2181,7 @@ pub fn list_firewall_rule_domains(req: ListFirewallRuleDomainsRequest) -> ListFi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListFirewallRuleDomains", method: "Route53Resolver/ListFirewallRuleDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_rule_domains_match(f) }, { res, mode => distilled.json_body<ListFirewallRuleDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2216,6 +2261,7 @@ pub fn list_firewall_rule_group_associations(req: ListFirewallRuleGroupAssociati
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListFirewallRuleGroupAssociations", method: "Route53Resolver/ListFirewallRuleGroupAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_rule_group_associations_match(f) }, { res, mode => distilled.json_body<ListFirewallRuleGroupAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2290,6 +2336,7 @@ pub fn list_firewall_rule_groups(req: ListFirewallRuleGroupsRequest) -> ListFire
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListFirewallRuleGroups", method: "Route53Resolver/ListFirewallRuleGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_rule_groups_match(f) }, { res, mode => distilled.json_body<ListFirewallRuleGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2371,6 +2418,7 @@ pub fn list_firewall_rules(req: ListFirewallRulesRequest) -> ListFirewallRulesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListFirewallRules", method: "Route53Resolver/ListFirewallRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_rules_match(f) }, { res, mode => distilled.json_body<ListFirewallRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2456,6 +2504,7 @@ pub fn list_firewall_rule_types(req: ListFirewallRuleTypesRequest) -> ListFirewa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListFirewallRuleTypes", method: "Route53Resolver/ListFirewallRuleTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_firewall_rule_types_match(f) }, { res, mode => distilled.json_body<ListFirewallRuleTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2531,6 +2580,7 @@ pub fn list_outpost_resolvers(req: ListOutpostResolversRequest) -> ListOutpostRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListOutpostResolvers", method: "Route53Resolver/ListOutpostResolvers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_outpost_resolvers_match(f) }, { res, mode => distilled.json_body<ListOutpostResolversResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2608,6 +2658,7 @@ pub fn list_resolver_configs(req: ListResolverConfigsRequest) -> ListResolverCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListResolverConfigs", method: "Route53Resolver/ListResolverConfigs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolver_configs_match(f) }, { res, mode => distilled.json_body<ListResolverConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2687,6 +2738,7 @@ pub fn list_resolver_dnssec_configs(req: ListResolverDnssecConfigsRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListResolverDnssecConfigs", method: "Route53Resolver/ListResolverDnssecConfigs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolver_dnssec_configs_match(f) }, { res, mode => distilled.json_body<ListResolverDnssecConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2764,6 +2816,7 @@ pub fn list_resolver_endpoint_ip_addresses(req: ListResolverEndpointIpAddressesR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListResolverEndpointIpAddresses", method: "Route53Resolver/ListResolverEndpointIpAddresses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolver_endpoint_ip_addresses_match(f) }, { res, mode => distilled.json_body<ListResolverEndpointIpAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2842,6 +2895,7 @@ pub fn list_resolver_endpoints(req: ListResolverEndpointsRequest) -> ListResolve
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListResolverEndpoints", method: "Route53Resolver/ListResolverEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolver_endpoints_match(f) }, { res, mode => distilled.json_body<ListResolverEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2922,6 +2976,7 @@ pub fn list_resolver_query_log_config_associations(req: ListResolverQueryLogConf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListResolverQueryLogConfigAssociations", method: "Route53Resolver/ListResolverQueryLogConfigAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolver_query_log_config_associations_match(f) }, { res, mode => distilled.json_body<ListResolverQueryLogConfigAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3003,6 +3058,7 @@ pub fn list_resolver_query_log_configs(req: ListResolverQueryLogConfigsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListResolverQueryLogConfigs", method: "Route53Resolver/ListResolverQueryLogConfigs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolver_query_log_configs_match(f) }, { res, mode => distilled.json_body<ListResolverQueryLogConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3081,6 +3137,7 @@ pub fn list_resolver_rule_associations(req: ListResolverRuleAssociationsRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListResolverRuleAssociations", method: "Route53Resolver/ListResolverRuleAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolver_rule_associations_match(f) }, { res, mode => distilled.json_body<ListResolverRuleAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3158,6 +3215,7 @@ pub fn list_resolver_rules(req: ListResolverRulesRequest) -> ListResolverRulesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListResolverRules", method: "Route53Resolver/ListResolverRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolver_rules_match(f) }, { res, mode => distilled.json_body<ListResolverRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3236,6 +3294,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.ListTagsForResource", method: "Route53Resolver/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3314,6 +3373,7 @@ pub fn put_firewall_rule_group_policy(req: PutFirewallRuleGroupPolicyRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.PutFirewallRuleGroupPolicy", method: "Route53Resolver/PutFirewallRuleGroupPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_firewall_rule_group_policy_match(f) }, { res, mode => distilled.json_body<PutFirewallRuleGroupPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3357,6 +3417,7 @@ pub fn put_resolver_query_log_config_policy(req: PutResolverQueryLogConfigPolicy
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.PutResolverQueryLogConfigPolicy", method: "Route53Resolver/PutResolverQueryLogConfigPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resolver_query_log_config_policy_match(f) }, { res, mode => distilled.json_body<PutResolverQueryLogConfigPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3400,6 +3461,7 @@ pub fn put_resolver_rule_policy(req: PutResolverRulePolicyRequest) -> PutResolve
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.PutResolverRulePolicy", method: "Route53Resolver/PutResolverRulePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resolver_rule_policy_match(f) }, { res, mode => distilled.json_body<PutResolverRulePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3443,6 +3505,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.TagResource", method: "Route53Resolver/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3487,6 +3550,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UntagResource", method: "Route53Resolver/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3529,6 +3593,7 @@ pub fn update_firewall_config(req: UpdateFirewallConfigRequest) -> UpdateFirewal
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UpdateFirewallConfig", method: "Route53Resolver/UpdateFirewallConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_config_match(f) }, { res, mode => distilled.json_body<UpdateFirewallConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3583,6 +3648,7 @@ pub fn update_firewall_domains(req: UpdateFirewallDomainsRequest) -> UpdateFirew
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UpdateFirewallDomains", method: "Route53Resolver/UpdateFirewallDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_domains_match(f) }, { res, mode => distilled.json_body<UpdateFirewallDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3643,6 +3709,7 @@ pub fn update_firewall_rule(req: UpdateFirewallRuleRequest) -> UpdateFirewallRul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UpdateFirewallRule", method: "Route53Resolver/UpdateFirewallRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_rule_match(f) }, { res, mode => distilled.json_body<UpdateFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3688,6 +3755,7 @@ pub fn update_firewall_rule_group_association(req: UpdateFirewallRuleGroupAssoci
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UpdateFirewallRuleGroupAssociation", method: "Route53Resolver/UpdateFirewallRuleGroupAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_rule_group_association_match(f) }, { res, mode => distilled.json_body<UpdateFirewallRuleGroupAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3736,6 +3804,7 @@ pub fn update_outpost_resolver(req: UpdateOutpostResolverRequest) -> UpdateOutpo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UpdateOutpostResolver", method: "Route53Resolver/UpdateOutpostResolver", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_outpost_resolver_match(f) }, { res, mode => distilled.json_body<UpdateOutpostResolverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3783,6 +3852,7 @@ pub fn update_resolver_config(req: UpdateResolverConfigRequest) -> UpdateResolve
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UpdateResolverConfig", method: "Route53Resolver/UpdateResolverConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resolver_config_match(f) }, { res, mode => distilled.json_body<UpdateResolverConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3829,6 +3899,7 @@ pub fn update_resolver_dnssec_config(req: UpdateResolverDnssecConfigRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UpdateResolverDnssecConfig", method: "Route53Resolver/UpdateResolverDnssecConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resolver_dnssec_config_match(f) }, { res, mode => distilled.json_body<UpdateResolverDnssecConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3879,6 +3950,7 @@ pub fn update_resolver_endpoint(req: UpdateResolverEndpointRequest) -> UpdateRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UpdateResolverEndpoint", method: "Route53Resolver/UpdateResolverEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resolver_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateResolverEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3925,6 +3997,7 @@ pub fn update_resolver_rule(req: UpdateResolverRuleRequest) -> UpdateResolverRul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Route53Resolver.UpdateResolverRule", method: "Route53Resolver/UpdateResolverRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resolver_rule_match(f) }, { res, mode => distilled.json_body<UpdateResolverRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

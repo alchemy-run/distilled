@@ -36,6 +36,7 @@ pub fn create_early_access_feature(req: CreateEarlyAccessFeatureRequest) -> Earl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEarlyAccessFeature", method: "EarlyAccessFeature/CreateEarlyAccessFeature", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/early_access_feature/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_early_access_feature_match(f) }, { res, mode => distilled.json_body<EarlyAccessFeatureSerializerCreateOnlyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn early_access_feature_destroy(req: EarlyAccessFeatureDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.EarlyAccessFeatureDestroy", method: "EarlyAccessFeature/EarlyAccessFeatureDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/early_access_feature/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => early_access_feature_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn get_early_access_feature(req: GetEarlyAccessFeatureRequest) -> EarlyAcces
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEarlyAccessFeature", method: "EarlyAccessFeature/GetEarlyAccessFeature", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/early_access_feature/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_early_access_feature_match(f) }, { res, mode => distilled.json_body<EarlyAccessFeature2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +138,7 @@ pub fn list_early_access_feature(req: ListEarlyAccessFeatureRequest) -> Paginate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListEarlyAccessFeature", method: "EarlyAccessFeature/ListEarlyAccessFeature", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/early_access_feature/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by_id", distilled.told(req.created_by_id)), ("ids", distilled.told(req.ids)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order", distilled.told(req.order)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_early_access_feature_match(f) }, { res, mode => distilled.json_body<PaginatedEarlyAccessFeatureList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn update_early_access_feature(req: UpdateEarlyAccessFeatureRequest) -> Earl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEarlyAccessFeature", method: "EarlyAccessFeature/UpdateEarlyAccessFeature", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/early_access_feature/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_early_access_feature_match(f) }, { res, mode => distilled.json_body<EarlyAccessFeature2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +218,7 @@ pub fn update_early_access_feature_partial(req: UpdateEarlyAccessFeaturePartialR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEarlyAccessFeaturePartial", method: "EarlyAccessFeature/UpdateEarlyAccessFeaturePartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/early_access_feature/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_early_access_feature_partial_match(f) }, { res, mode => distilled.json_body<EarlyAccessFeature2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

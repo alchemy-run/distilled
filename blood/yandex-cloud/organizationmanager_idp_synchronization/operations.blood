@@ -31,6 +31,7 @@ pub fn create_synchronization_settings(req: CreateSynchronizationSettingsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateSynchronizationSettings", method: "SynchronizationService/CreateSynchronizationSettings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["enablePasswordWriteback", "passwordAttribute"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateSynchronizationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn delete_synchronization_settings(req: DeleteSynchronizationSettingsRequest
     distilled.push_label(mut target, "subjectContainerId", req.subject_container_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteSynchronizationSettings", method: "SynchronizationService/DeleteSynchronizationSettings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-settings/{subjectContainerId}")), ("yandex_cloud.subject_container_id", .Str(req.subject_container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjectContainerId", distilled.to_value(req.subject_container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteSynchronizationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn get_replication_token(req: GetReplicationTokenRequest) -> GetReplicationT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetReplicationToken", method: "SynchronizationService/GetReplicationToken", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/replication-token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjectContainerId", distilled.told(req.subject_container_id)), ("sessionType", distilled.told(req.session_type))], [], ["replicationToken"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetReplicationTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn get_synchronization_settings(req: GetSynchronizationSettingsRequest) -> G
     distilled.push_label(mut target, "subjectContainerId", req.subject_container_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSynchronizationSettings", method: "SynchronizationService/GetSynchronizationSettings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-settings/{subjectContainerId}")), ("yandex_cloud.subject_container_id", .Str(req.subject_container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjectContainerId", distilled.to_value(req.subject_container_id))], [], ["enablePasswordWriteback", "passwordAttribute"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSynchronizationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -98,6 +102,7 @@ pub fn list_supported_attributes(req: ListSupportedAttributesRequest) -> ListSup
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSupportedAttributes", method: "SynchronizationService/ListSupportedAttributes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-supported-attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("flavor", distilled.told(req.flavor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSupportedAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -118,6 +123,7 @@ pub fn reset_replication_token(req: ResetReplicationTokenRequest) -> ResetReplic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ResetReplicationToken", method: "SynchronizationService/ResetReplicationToken", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-settings:resetReplicationToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResetReplicationTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -140,6 +146,7 @@ pub fn set_replication_token(req: SetReplicationTokenRequest) -> SetReplicationT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetReplicationToken", method: "SynchronizationService/SetReplicationToken", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-settings:setReplicationToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["replicationToken"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetReplicationTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -171,6 +178,7 @@ pub fn update_synchronization_settings(req: UpdateSynchronizationSettingsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateSynchronizationSettings", method: "SynchronizationService/UpdateSynchronizationSettings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/synchronization-settings/{subjectContainerId}")), ("yandex_cloud.subject_container_id", .Str(req.subject_container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subjectContainerId", distilled.to_value(req.subject_container_id))], ["enablePasswordWriteback", "passwordAttribute"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateSynchronizationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

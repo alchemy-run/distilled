@@ -45,6 +45,7 @@ pub fn create_job_artifact(req: CreateJobArtifactRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/jobs/{id}/artifacts"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateJobArtifact", method: "GitLabJobs/CreateJobArtifact", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -71,6 +72,7 @@ pub fn create_job_artifacts_authorize(req: CreateJobArtifactsAuthorizeRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/jobs/{id}/artifacts/authorize"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateJobArtifactsAuthorize", method: "GitLabJobs/CreateJobArtifactsAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -95,6 +97,7 @@ pub fn create_jobs_request(req: CreateJobsRequestRequest) -> APIEntitiesCiJobReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateJobsRequest", method: "GitLabJobs/CreateJobsRequest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/jobs/request"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["job_scoped_runner_token", "password", "token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiJobRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn get_job_artifacts(req: GetJobArtifactsRequest, f: ([u8]) -> () fails E) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/jobs/{id}/artifacts"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetJobArtifacts", method: "GitLabJobs/GetJobArtifacts", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("token", distilled.told_secret(req.token is .Some(_))), ("direct_download", distilled.told(req.direct_download)), ("download_mode", distilled.told(req.download_mode))], ["token"], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -145,6 +149,7 @@ pub fn get_job_runtime_environment_key(req: GetJobRuntimeEnvironmentKeyRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/jobs/{id}/runtime_environment_key"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetJobRuntimeEnvironmentKey", method: "GitLabJobs/GetJobRuntimeEnvironmentKey", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("token", distilled.told_secret(req.token is .Some(_)))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRuntimeEnvironmentKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -175,6 +180,7 @@ pub fn put_job(req: PutJobRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/jobs/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutJob", method: "GitLabJobs/PutJob", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -201,6 +207,7 @@ pub fn update_job_trace(req: UpdateJobTraceRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/jobs/{id}/trace"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateJobTrace", method: "GitLabJobs/UpdateJobTrace", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

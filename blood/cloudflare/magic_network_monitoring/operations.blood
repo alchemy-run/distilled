@@ -33,6 +33,7 @@ pub fn create_config(req: CreateConfigRequest) -> CreateConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateConfig", method: "MagicNetworkMonitoring/CreateConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_config_match(f) }, { res, mode => distilled.json_body<CreateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRule", method: "MagicNetworkMonitoring/CreateRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_match(f) }, { res, mode => distilled.json_body<CreateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn create_rule_bulk(req: CreateRuleBulkRequest) -> Option<Vec<Option<MnmRule
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRuleBulk", method: "MagicNetworkMonitoring/CreateRuleBulk", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/rules/bulk")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Option<MnmRule>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -119,6 +122,7 @@ pub fn create_vpc_flow_token(req: CreateVpcFlowTokenRequest) -> Option<str>
     target.push("/mnm/vpc-flows/token")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVpcFlowToken", method: "MagicNetworkMonitoring/CreateVpcFlowToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/vpc-flows/token")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn delete_config(req: DeleteConfigRequest) -> DeleteConfigResponse
     target.push("/mnm/config")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteConfig", method: "MagicNetworkMonitoring/DeleteConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_config_match(f) }, { res, mode => distilled.json_body<DeleteConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +173,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> DeleteRuleResponse
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRule", method: "MagicNetworkMonitoring/DeleteRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { res, mode => distilled.json_body<DeleteRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +204,7 @@ pub fn edit_config(req: EditConfigRequest) -> EditConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditConfig", method: "MagicNetworkMonitoring/EditConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -236,6 +243,7 @@ pub fn edit_rule(req: EditRuleRequest) -> EditRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditRule", method: "MagicNetworkMonitoring/EditRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_rule_match(f) }, { res, mode => distilled.json_body<EditRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +266,7 @@ pub fn edit_rule_advertisement(req: EditRuleAdvertisementRequest) -> EditRuleAdv
     target.push("/advertisement")
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Cloudflare.EditRuleAdvertisement", method: "MagicNetworkMonitoring/EditRuleAdvertisement", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/rules/{rule_id}/advertisement")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditRuleAdvertisementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -279,6 +288,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     target.push("/mnm/config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConfig", method: "MagicNetworkMonitoring/GetConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_match(f) }, { res, mode => distilled.json_body<GetConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +309,7 @@ pub fn get_config_full(req: GetConfigFullRequest) -> GetConfigFullResponse
     target.push("/mnm/config/full")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConfigFull", method: "MagicNetworkMonitoring/GetConfigFull", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/config/full")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetConfigFullResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -322,6 +333,7 @@ pub fn get_rule(req: GetRuleRequest) -> GetRuleResponse
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRule", method: "MagicNetworkMonitoring/GetRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_match(f) }, { res, mode => distilled.json_body<GetRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +359,7 @@ pub fn list_rules(req: ListRulesRequest) -> Option<Vec<Option<MnmRule>>>
     target.push("/mnm/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRules", method: "MagicNetworkMonitoring/ListRules", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<Option<Vec<Option<MnmRule>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +395,7 @@ pub fn update_config(req: UpdateConfigRequest) -> UpdateConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateConfig", method: "MagicNetworkMonitoring/UpdateConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_match(f) }, { res, mode => distilled.json_body<UpdateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +431,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRule", method: "MagicNetworkMonitoring/UpdateRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -437,6 +452,7 @@ pub fn update_rule_bulk(req: UpdateRuleBulkRequest) -> Option<Vec<Option<MnmRule
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRuleBulk", method: "MagicNetworkMonitoring/UpdateRuleBulk", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/mnm/rules/bulk")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Option<MnmRule>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

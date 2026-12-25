@@ -33,6 +33,7 @@ pub fn create_file_system_shortcut(req: CreateFileSystemShortcutRequest) -> File
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFileSystemShortcut", method: "FileSystemShortcut/CreateFileSystemShortcut", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system_shortcut/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_file_system_shortcut_match(f) }, { res, mode => distilled.json_body<FileSystemShortcut2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn create_file_system_shortcut_reorder(req: CreateFileSystemShortcutReorderR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFileSystemShortcutReorder", method: "FileSystemShortcut/CreateFileSystemShortcutReorder", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system_shortcut/reorder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedFileSystemShortcutList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn file_system_shortcut_bulk_update_create(req: FileSystemShortcutBulkUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FileSystemShortcutBulkUpdateCreate", method: "FileSystemShortcut/FileSystemShortcutBulkUpdateCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system_shortcut/bulk_update/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<FileSystemShortcut2>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn file_system_shortcut_destroy(req: FileSystemShortcutDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.FileSystemShortcutDestroy", method: "FileSystemShortcut/FileSystemShortcutDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system_shortcut/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => file_system_shortcut_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +139,7 @@ pub fn get_file_system_shortcut(req: GetFileSystemShortcutRequest) -> FileSystem
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetFileSystemShortcut", method: "FileSystemShortcut/GetFileSystemShortcut", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system_shortcut/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_file_system_shortcut_match(f) }, { res, mode => distilled.json_body<FileSystemShortcut2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +172,7 @@ pub fn list_file_system_shortcut(req: ListFileSystemShortcutRequest) -> Paginate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFileSystemShortcut", method: "FileSystemShortcut/ListFileSystemShortcut", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system_shortcut/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_file_system_shortcut_match(f) }, { res, mode => distilled.json_body<PaginatedFileSystemShortcutList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +212,7 @@ pub fn update_file_system_shortcut(req: UpdateFileSystemShortcutRequest) -> File
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateFileSystemShortcut", method: "FileSystemShortcut/UpdateFileSystemShortcut", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system_shortcut/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_system_shortcut_match(f) }, { res, mode => distilled.json_body<FileSystemShortcut2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +252,7 @@ pub fn update_file_system_shortcut_partial(req: UpdateFileSystemShortcutPartialR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateFileSystemShortcutPartial", method: "FileSystemShortcut/UpdateFileSystemShortcutPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/file_system_shortcut/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_system_shortcut_partial_match(f) }, { res, mode => distilled.json_body<FileSystemShortcut2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

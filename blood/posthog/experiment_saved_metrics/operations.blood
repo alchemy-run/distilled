@@ -32,6 +32,7 @@ pub fn create_experiment_saved_metrics(req: CreateExperimentSavedMetricsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateExperimentSavedMetrics", method: "ExperimentSavedMetrics/CreateExperimentSavedMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/experiment_saved_metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_experiment_saved_metrics_match(f) }, { res, mode => distilled.json_body<ExperimentSavedMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn experiment_saved_metrics_destroy(req: ExperimentSavedMetricsDestroyReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/experiment_saved_metrics/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.ExperimentSavedMetricsDestroy", method: "ExperimentSavedMetrics/ExperimentSavedMetricsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => experiment_saved_metrics_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn get_experiment_saved_metrics(req: GetExperimentSavedMetricsRequest) -> Ex
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/experiment_saved_metrics/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetExperimentSavedMetrics", method: "ExperimentSavedMetrics/GetExperimentSavedMetrics", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_experiment_saved_metrics_match(f) }, { res, mode => distilled.json_body<ExperimentSavedMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn list_experiment_saved_metrics(req: ListExperimentSavedMetricsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListExperimentSavedMetrics", method: "ExperimentSavedMetrics/ListExperimentSavedMetrics", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/experiment_saved_metrics/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by_id", distilled.told(req.created_by_id)), ("event", distilled.told(req.event)), ("limit", distilled.told(req.limit)), ("metric_type", distilled.told(req.metric_type)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_experiment_saved_metrics_match(f) }, { res, mode => distilled.json_body<PaginatedExperimentSavedMetricList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +182,7 @@ pub fn update_experiment_saved_metrics(req: UpdateExperimentSavedMetricsRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/experiment_saved_metrics/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateExperimentSavedMetrics", method: "ExperimentSavedMetrics/UpdateExperimentSavedMetrics", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experiment_saved_metrics_match(f) }, { res, mode => distilled.json_body<ExperimentSavedMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +223,7 @@ pub fn update_experiment_saved_metrics_partial(req: UpdateExperimentSavedMetrics
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/experiment_saved_metrics/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateExperimentSavedMetricsPartial", method: "ExperimentSavedMetrics/UpdateExperimentSavedMetricsPartial", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_experiment_saved_metrics_partial_match(f) }, { res, mode => distilled.json_body<ExperimentSavedMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

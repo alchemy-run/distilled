@@ -22,6 +22,7 @@ pub fn cancel_batch(req: CancelBatchRequest) -> Batch
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.CancelBatch", method: "CognitiveservicesOpenaiAuthoring/CancelBatch", system: "azure-api", attributes: [("url.template", .Str("/batches/{batchId}/cancel")), ("azure.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("batchId", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn cancel_fine_tuning(req: CancelFineTuningRequest) -> FineTuningJob
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.CancelFineTuning", method: "CognitiveservicesOpenaiAuthoring/CancelFineTuning", system: "azure-api", attributes: [("url.template", .Str("/fine_tuning/jobs/{fineTuningJobId}/cancel")), ("azure.fine_tuning_job_id", .Str(req.fine_tuning_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fineTuningJobId", distilled.to_value(req.fine_tuning_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FineTuningJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn cancel_upload_file(req: CancelUploadFileRequest) -> UploadResource
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.CancelUploadFile", method: "CognitiveservicesOpenaiAuthoring/CancelUploadFile", system: "azure-api", attributes: [("url.template", .Str("/uploads/{uploadId}/cancel")), ("azure.upload_id", .Str(req.upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("uploadId", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UploadResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn complete_upload_file(req: CompleteUploadFileRequest) -> UploadResource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.CompleteUploadFile", method: "CognitiveservicesOpenaiAuthoring/CompleteUploadFile", system: "azure-api", attributes: [("url.template", .Str("/uploads/{uploadId}/complete")), ("azure.upload_id", .Str(req.upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("uploadId", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UploadResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn create_batch(req: CreateBatchRequest) -> Batch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.CreateBatch", method: "CognitiveservicesOpenaiAuthoring/CreateBatch", system: "azure-api", attributes: [("url.template", .Str("/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn create_fine_tuning(req: CreateFineTuningRequest) -> CreateFineTuningRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.CreateFineTuning", method: "CognitiveservicesOpenaiAuthoring/CreateFineTuning", system: "azure-api", attributes: [("url.template", .Str("/fine_tuning/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_fine_tuning_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -182,6 +188,7 @@ pub fn delete_file(req: DeleteFileRequest) -> FileDelete
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.DeleteFile", method: "CognitiveservicesOpenaiAuthoring/DeleteFile", system: "azure-api", attributes: [("url.template", .Str("/files/{fileId}")), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FileDelete>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -201,6 +208,7 @@ pub fn delete_fine_tuning(req: DeleteFineTuningRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.DeleteFineTuning", method: "CognitiveservicesOpenaiAuthoring/DeleteFineTuning", system: "azure-api", attributes: [("url.template", .Str("/fine_tuning/jobs/{fineTuningJobId}")), ("azure.fine_tuning_job_id", .Str(req.fine_tuning_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fineTuningJobId", distilled.to_value(req.fine_tuning_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -220,6 +228,7 @@ pub fn get_batch(req: GetBatchRequest) -> Batch
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.GetBatch", method: "CognitiveservicesOpenaiAuthoring/GetBatch", system: "azure-api", attributes: [("url.template", .Str("/batches/{batchId}")), ("azure.batch_id", .Str(req.batch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("batchId", distilled.to_value(req.batch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -240,6 +249,7 @@ pub fn get_file(req: GetFileRequest) -> File
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.GetFile", method: "CognitiveservicesOpenaiAuthoring/GetFile", system: "azure-api", attributes: [("url.template", .Str("/files/{fileId}")), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -261,6 +271,7 @@ pub fn get_file_content(req: GetFileContentRequest) -> std.json.Value
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.GetFileContent", method: "CognitiveservicesOpenaiAuthoring/GetFileContent", system: "azure-api", attributes: [("url.template", .Str("/files/{fileId}/content")), ("azure.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -283,6 +294,7 @@ pub fn get_fine_tuning(req: GetFineTuningRequest) -> FineTuningJob
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.GetFineTuning", method: "CognitiveservicesOpenaiAuthoring/GetFineTuning", system: "azure-api", attributes: [("url.template", .Str("/fine_tuning/jobs/{fineTuningJobId}")), ("azure.fine_tuning_job_id", .Str(req.fine_tuning_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fineTuningJobId", distilled.to_value(req.fine_tuning_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FineTuningJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -310,6 +322,7 @@ pub fn get_fine_tuning_checkpoints(req: GetFineTuningCheckpointsRequest) -> Fine
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.GetFineTuningCheckpoints", method: "CognitiveservicesOpenaiAuthoring/GetFineTuningCheckpoints", system: "azure-api", attributes: [("url.template", .Str("/fine_tuning/jobs/{fineTuningJobId}/checkpoints")), ("azure.fine_tuning_job_id", .Str(req.fine_tuning_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fineTuningJobId", distilled.to_value(req.fine_tuning_job_id)), ("after", distilled.told(req.after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FineTuningJobCheckpointList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -337,6 +350,7 @@ pub fn get_fine_tuning_events(req: GetFineTuningEventsRequest) -> FineTuningJobE
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.GetFineTuningEvents", method: "CognitiveservicesOpenaiAuthoring/GetFineTuningEvents", system: "azure-api", attributes: [("url.template", .Str("/fine_tuning/jobs/{fineTuningJobId}/events")), ("azure.fine_tuning_job_id", .Str(req.fine_tuning_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("fineTuningJobId", distilled.to_value(req.fine_tuning_job_id)), ("after", distilled.told(req.after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FineTuningJobEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -356,6 +370,7 @@ pub fn get_model(req: GetModelRequest) -> Model
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.GetModel", method: "CognitiveservicesOpenaiAuthoring/GetModel", system: "azure-api", attributes: [("url.template", .Str("/models/{modelId}")), ("azure.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelId", distilled.to_value(req.model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Model>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -389,6 +404,7 @@ pub fn import_file(req: ImportFileRequest) -> ImportFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.ImportFile", method: "CognitiveservicesOpenaiAuthoring/ImportFile", system: "azure-api", attributes: [("url.template", .Str("/files/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => import_file_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -413,6 +429,7 @@ pub fn list_batch(req: ListBatchRequest) -> BatchesList
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.ListBatch", method: "CognitiveservicesOpenaiAuthoring/ListBatch", system: "azure-api", attributes: [("url.template", .Str("/batches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("after", distilled.told(req.after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BatchesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -437,6 +454,7 @@ pub fn list_files(req: ListFilesRequest) -> FileList
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.ListFiles", method: "CognitiveservicesOpenaiAuthoring/ListFiles", system: "azure-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("purpose", distilled.told(req.purpose))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FileList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -464,6 +482,7 @@ pub fn list_fine_tuning(req: ListFineTuningRequest) -> FineTuningJobList
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.ListFineTuning", method: "CognitiveservicesOpenaiAuthoring/ListFineTuning", system: "azure-api", attributes: [("url.template", .Str("/fine_tuning/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("after", distilled.told(req.after)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FineTuningJobList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -484,6 +503,7 @@ pub fn list_models(req: ListModelsRequest) -> ModelList
     distilled.push_query(mut target, "api-version", "2024-10-21")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.ListModels", method: "CognitiveservicesOpenaiAuthoring/ListModels", system: "azure-api", attributes: [("url.template", .Str("/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ModelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -521,6 +541,7 @@ pub fn start_upload_file(req: StartUploadFileRequest) -> StartUploadFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.StartUploadFile", method: "CognitiveservicesOpenaiAuthoring/StartUploadFile", system: "azure-api", attributes: [("url.template", .Str("/uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_upload_file_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -554,6 +575,7 @@ pub fn upload_file(req: UploadFileRequest) -> UploadFileResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.UploadFile", method: "CognitiveservicesOpenaiAuthoring/UploadFile", system: "azure-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => upload_file_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -582,6 +604,7 @@ pub fn upload_file_part(req: UploadFilePartRequest) -> UploadPartResource
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiAuthoring.UploadFilePart", method: "CognitiveservicesOpenaiAuthoring/UploadFilePart", system: "azure-api", attributes: [("url.template", .Str("/uploads/{uploadId}/parts")), ("azure.upload_id", .Str(req.upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("uploadId", distilled.to_value(req.upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UploadPartResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

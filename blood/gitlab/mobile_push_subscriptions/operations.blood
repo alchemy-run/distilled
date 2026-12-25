@@ -42,6 +42,7 @@ pub fn create_user_push_subscription(req: CreateUserPushSubscriptionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateUserPushSubscription", method: "GitLabMobilePushSubscriptions/CreateUserPushSubscription", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/push_subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["device_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMobilePushSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -69,6 +70,7 @@ pub fn delete_user_push_subscriptions(req: DeleteUserPushSubscriptionsRequest) -
     distilled.push_query(mut target, "device_token", "${req.device_token.expose()}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteUserPushSubscriptions", method: "GitLabMobilePushSubscriptions/DeleteUserPushSubscriptions", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/push_subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("device_token", distilled.told_secret(true))], ["device_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

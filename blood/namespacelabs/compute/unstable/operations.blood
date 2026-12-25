@@ -36,6 +36,7 @@ pub fn create_ingress(req: CreateIngressRequest) -> CreateIngressResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateIngress", method: "ComputeService/CreateIngress", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/CreateIngress"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ingress_match(f) }, { res, mode => distilled.json_body<CreateIngressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +119,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateInstance", method: "ComputeService/CreateInstance", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/CreateInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["basicAuthPasswordSecretRef", "passwordSecretRef"], ["clientKeyData", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<CreateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +163,7 @@ pub fn delete_ingress(req: DeleteIngressRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DeleteIngress", method: "ComputeService/DeleteIngress", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/DeleteIngress"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ingress_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +205,7 @@ pub fn describe_instance(req: DescribeInstanceRequest) -> DescribeInstanceRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DescribeInstance", method: "ComputeService/DescribeInstance", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/DescribeInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["clientKeyData", "sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_match(f) }, { res, mode => distilled.json_body<DescribeInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +248,7 @@ pub fn destroy_instance(req: DestroyInstanceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DestroyInstance", method: "ComputeService/DestroyInstance", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/DestroyInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => destroy_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +293,7 @@ pub fn extend_instance(req: ExtendInstanceRequest) -> ExtendInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ExtendInstance", method: "ComputeService/ExtendInstance", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/ExtendInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => extend_instance_match(f) }, { res, mode => distilled.json_body<ExtendInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +340,7 @@ pub fn get_instance_metrics(req: GetInstanceMetricsRequest) -> GetInstanceMetric
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetInstanceMetrics", method: "ComputeService/GetInstanceMetrics", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/GetInstanceMetrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_metrics_match(f) }, { res, mode => distilled.json_body<GetInstanceMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +383,7 @@ pub fn get_kubernetes_config(req: GetKubernetesConfigRequest) -> GetKubernetesCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetKubernetesConfig", method: "ComputeService/GetKubernetesConfig", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/GetKubernetesConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["kubeconfig"], []) }
     match move distilled.execute(op, to, call, { f => get_kubernetes_config_match(f) }, { res, mode => distilled.json_body<GetKubernetesConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +420,7 @@ pub fn get_network_configuration(req: GetNetworkConfigurationRequest) -> GetNetw
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetNetworkConfiguration", method: "ComputeService/GetNetworkConfiguration", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/GetNetworkConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_configuration_match(f) }, { res, mode => distilled.json_body<GetNetworkConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +465,7 @@ pub fn get_remote_desktop_config(req: GetRemoteDesktopConfigRequest) -> GetRemot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetRemoteDesktopConfig", method: "ComputeService/GetRemoteDesktopConfig", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/GetRemoteDesktopConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_remote_desktop_config_match(f) }, { res, mode => distilled.json_body<GetRemoteDesktopConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +509,7 @@ pub fn get_ssh_config(req: GetSSHConfigRequest) -> GetSSHConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetSSHConfig", method: "ComputeService/GetSSHConfig", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/GetSSHConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["sshPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => get_ssh_config_match(f) }, { res, mode => distilled.json_body<GetSSHConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +554,7 @@ pub fn get_vnc_config(req: GetVNCConfigRequest) -> GetVNCConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetVNCConfig", method: "ComputeService/GetVNCConfig", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/GetVNCConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_vnc_config_match(f) }, { res, mode => distilled.json_body<GetVNCConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +599,7 @@ pub fn list_ingresses(req: ListIngressesRequest) -> ListIngressesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListIngresses", method: "ComputeService/ListIngresses", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/ListIngresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ingresses_match(f) }, { res, mode => distilled.json_body<ListIngressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -630,6 +643,7 @@ pub fn list_instance_notifications(req: ListInstanceNotificationsRequest) -> Lis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListInstanceNotifications", method: "ComputeService/ListInstanceNotifications", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/ListInstanceNotifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_notifications_match(f) }, { res, mode => distilled.json_body<ListInstanceNotificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +689,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListInstances", method: "ComputeService/ListInstances", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/ListInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -756,6 +771,7 @@ pub fn release_unique_tag(req: ReleaseUniqueTagRequest) -> ReleaseUniqueTagRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ReleaseUniqueTag", method: "ComputeService/ReleaseUniqueTag", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/ReleaseUniqueTag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_unique_tag_match(f) }, { res, mode => distilled.json_body<ReleaseUniqueTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +814,7 @@ pub fn start_containers(req: StartContainersRequest) -> StartContainersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.StartContainers", method: "ComputeService/StartContainers", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/StartContainers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_containers_match(f) }, { res, mode => distilled.json_body<StartContainersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +867,7 @@ pub fn update_instance_annotations(req: UpdateInstanceAnnotationsRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateInstanceAnnotations", method: "ComputeService/UpdateInstanceAnnotations", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/UpdateInstanceAnnotations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_annotations_match(f) }, { res, mode => distilled.json_body<UpdateInstanceAnnotationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -896,6 +914,7 @@ pub fn wait_instance_sync(req: WaitInstanceSyncRequest) -> WaitInstanceSyncRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.WaitInstanceSync", method: "ComputeService/WaitInstanceSync", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.compute.v1beta.ComputeService/WaitInstanceSync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => wait_instance_sync_match(f) }, { res, mode => distilled.json_body<WaitInstanceSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

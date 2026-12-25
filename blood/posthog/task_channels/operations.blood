@@ -30,6 +30,7 @@ pub fn create_task_channel(req: CreateTaskChannelRequest) -> ChannelDTO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTaskChannel", method: "TaskChannels/CreateTaskChannel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_task_channels_feed(req: CreateTaskChannelsFeedRequest) -> ChannelF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTaskChannelsFeed", method: "TaskChannels/CreateTaskChannelsFeed", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{channel_id}/feed/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("channel_id", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelFeedMessageDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn create_task_channels_onboarding_session(req: CreateTaskChannelsOnboarding
     target.push("/task_channels/onboarding_session/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateTaskChannelsOnboardingSession", method: "TaskChannels/CreateTaskChannelsOnboardingSession", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/onboarding_session/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_task_channels_onboarding_session_match(f) }, { res, mode => distilled.json_body<OnboardingSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn create_task_channels_onboarding_session_test(req: CreateTaskChannelsOnboa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTaskChannelsOnboardingSessionTest", method: "TaskChannels/CreateTaskChannelsOnboardingSessionTest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/onboarding_session_test/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<OnboardingSessionTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -133,6 +137,7 @@ pub fn create_task_channels_provision_default(req: CreateTaskChannelsProvisionDe
     target.push("/task_channels/provision_defaults/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateTaskChannelsProvisionDefault", method: "TaskChannels/CreateTaskChannelsProvisionDefault", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/provision_defaults/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ProvisionedChannels>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -167,6 +172,7 @@ pub fn create_task_channels_setup(req: CreateTaskChannelsSetupRequest) -> SpaceS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTaskChannelsSetup", method: "TaskChannels/CreateTaskChannelsSetup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/setup/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_task_channels_setup_match(f) }, { res, mode => distilled.json_body<SpaceSetupStartedDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +200,7 @@ pub fn create_task_channels_star(req: CreateTaskChannelsStarRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTaskChannelsStar", method: "TaskChannels/CreateTaskChannelsStar", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/star/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -211,6 +218,7 @@ pub fn create_task_channels_teaching_canvas_test(req: CreateTaskChannelsTeaching
     target.push("/task_channels/teaching_canvas_test/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateTaskChannelsTeachingCanvasTest", method: "TaskChannels/CreateTaskChannelsTeachingCanvasTest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/teaching_canvas_test/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TeachingCanvas>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -229,6 +237,7 @@ pub fn get_task_channel(req: GetTaskChannelRequest) -> ChannelDTO
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTaskChannel", method: "TaskChannels/GetTaskChannel", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -247,6 +256,7 @@ pub fn get_task_channels_context_generation(req: GetTaskChannelsContextGeneratio
     target.push("/context_generation/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTaskChannelsContextGeneration", method: "TaskChannels/GetTaskChannelsContextGeneration", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/context_generation/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelContextGeneration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -265,6 +275,7 @@ pub fn get_task_channels_contributor(req: GetTaskChannelsContributorRequest) -> 
     target.push("/task_channels/contributors/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTaskChannelsContributor", method: "TaskChannels/GetTaskChannelsContributor", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/contributors/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<ChannelContributorsDTO>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -285,6 +296,7 @@ pub fn get_task_channels_instruction(req: GetTaskChannelsInstructionRequest) -> 
     target.push("/instructions/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTaskChannelsInstruction", method: "TaskChannels/GetTaskChannelsInstruction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/instructions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelInstructionsDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -303,6 +315,7 @@ pub fn get_task_channels_instructions_version(req: GetTaskChannelsInstructionsVe
     target.push("/instructions/versions/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTaskChannelsInstructionsVersion", method: "TaskChannels/GetTaskChannelsInstructionsVersion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/instructions/versions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedChannelInstructionsDTOList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -322,6 +335,7 @@ pub fn get_task_channels_member(req: GetTaskChannelsMemberRequest) -> Vec<TaskUs
     target.push("/members/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTaskChannelsMember", method: "TaskChannels/GetTaskChannelsMember", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/members/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<TaskUserBasicInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -348,6 +362,7 @@ pub fn list_task_channels(req: ListTaskChannelsRequest) -> ChannelListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListTaskChannels", method: "TaskChannels/ListTaskChannels", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -372,6 +387,7 @@ pub fn list_task_channels_feed(req: ListTaskChannelsFeedRequest) -> PaginatedCha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListTaskChannelsFeed", method: "TaskChannels/ListTaskChannelsFeed", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{channel_id}/feed/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("channel_id", distilled.to_value(req.channel_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedChannelFeedMessageDTOList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -395,6 +411,7 @@ pub fn task_channels_destroy(req: TaskChannelsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.TaskChannelsDestroy", method: "TaskChannels/TaskChannelsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => task_channels_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +433,7 @@ pub fn task_channels_instructions_destroy(req: TaskChannelsInstructionsDestroyRe
     target.push("/instructions/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.TaskChannelsInstructionsDestroy", method: "TaskChannels/TaskChannelsInstructionsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/instructions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -440,6 +458,7 @@ pub fn update_task_channels_context_generation(req: UpdateTaskChannelsContextGen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTaskChannelsContextGeneration", method: "TaskChannels/UpdateTaskChannelsContextGeneration", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/context_generation/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelContextGeneration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -467,6 +486,7 @@ pub fn update_task_channels_instruction(req: UpdateTaskChannelsInstructionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTaskChannelsInstruction", method: "TaskChannels/UpdateTaskChannelsInstruction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/instructions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelInstructionsDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -494,6 +514,7 @@ pub fn update_task_channels_instructions_partial(req: UpdateTaskChannelsInstruct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTaskChannelsInstructionsPartial", method: "TaskChannels/UpdateTaskChannelsInstructionsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/instructions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelInstructionsDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -519,6 +540,7 @@ pub fn update_task_channels_member(req: UpdateTaskChannelsMemberRequest) -> Vec<
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTaskChannelsMember", method: "TaskChannels/UpdateTaskChannelsMember", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/members/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<TaskUserBasicInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -547,6 +569,7 @@ pub fn update_task_channels_partial(req: UpdateTaskChannelsPartialRequest) -> Ch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTaskChannelsPartial", method: "TaskChannels/UpdateTaskChannelsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_channels/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ChannelDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

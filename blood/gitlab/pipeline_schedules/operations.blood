@@ -28,6 +28,7 @@ pub fn create_project_pipeline_schedule(req: CreateProjectPipelineScheduleReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPipelineSchedule", method: "GitLabPipelineSchedules/CreateProjectPipelineSchedule", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiPipelineScheduleDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_project_pipeline_schedule_play(req: CreateProjectPipelineScheduleP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/play")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPipelineSchedulePlay", method: "GitLabPipelineSchedules/CreateProjectPipelineSchedulePlay", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn create_project_pipeline_schedule_take_ownership(req: CreateProjectPipelin
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/take_ownership")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPipelineScheduleTakeOwnership", method: "GitLabPipelineSchedules/CreateProjectPipelineScheduleTakeOwnership", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiPipelineScheduleDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn create_project_pipeline_schedule_variable(req: CreateProjectPipelineSched
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/variables")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPipelineScheduleVariable", method: "GitLabPipelineSchedules/CreateProjectPipelineScheduleVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn delete_project_pipeline_schedule(req: DeleteProjectPipelineScheduleReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectPipelineSchedule", method: "GitLabPipelineSchedules/DeleteProjectPipelineSchedule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn delete_project_pipeline_schedule_variable(req: DeleteProjectPipelineSched
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectPipelineScheduleVariable", method: "GitLabPipelineSchedules/DeleteProjectPipelineScheduleVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn get_project_pipeline_schedule(req: GetProjectPipelineScheduleRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPipelineSchedule", method: "GitLabPipelineSchedules/GetProjectPipelineSchedule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiPipelineScheduleDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -211,6 +218,7 @@ priv fn get_project_pipeline_schedule_pipelines_linked(req: GetProjectPipelineSc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/pipelines")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPipelineSchedulePipelines", method: "GitLabPipelineSchedules/GetProjectPipelineSchedulePipelines", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("scope", distilled.told(req.r#scope)), ("status", distilled.told(req.status)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_pipeline_schedule_pipelines_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -282,6 +290,7 @@ priv fn get_project_pipeline_schedules_linked(req: GetProjectPipelineSchedulesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPipelineSchedules", method: "GitLabPipelineSchedules/GetProjectPipelineSchedules", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_pipeline_schedules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -346,6 +355,7 @@ pub fn get_project_pipeline_schedule_variable(req: GetProjectPipelineScheduleVar
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPipelineScheduleVariable", method: "GitLabPipelineSchedules/GetProjectPipelineScheduleVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -377,6 +387,7 @@ pub fn put_project_pipeline_schedule(req: PutProjectPipelineScheduleRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPipelineSchedule", method: "GitLabPipelineSchedules/PutProjectPipelineSchedule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiPipelineScheduleDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -405,6 +416,7 @@ pub fn put_project_pipeline_schedule_variable(req: PutProjectPipelineScheduleVar
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/variables/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))]
     distilled.set_fact(mut facts, "gitlab.pipeline_schedule_id", .Int(req.pipeline_schedule_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPipelineScheduleVariable", method: "GitLabPipelineSchedules/PutProjectPipelineScheduleVariable", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pipeline_schedule_id", distilled.to_value(req.pipeline_schedule_id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -36,6 +36,7 @@ pub fn generate_reusable_widget(req: GenerateReusableWidgetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.GenerateReusableWidget", method: "NotebookWidgets/GenerateReusableWidget", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/generate/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_reusable_widget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn get_reusable_widget(req: GetReusableWidgetRequest) -> ReusableWidgetDetai
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetReusableWidget", method: "NotebookWidgets/GetReusableWidget", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reusable_widget_match(f) }, { res, mode => distilled.json_body<ReusableWidgetDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn list_reusable_widgets(req: ListReusableWidgetsRequest) -> ReusableWidgetP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListReusableWidgets", method: "NotebookWidgets/ListReusableWidgets", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ReusableWidgetPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -122,6 +125,7 @@ pub fn restore_reusable_widget(req: RestoreReusableWidgetRequest) -> ReusableWid
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.RestoreReusableWidget", method: "NotebookWidgets/RestoreReusableWidget", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/restore/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_reusable_widget_match(f) }, { res, mode => distilled.json_body<ReusableWidgetDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +158,7 @@ pub fn reusable_widgets_demo_frame(req: ReusableWidgetsDemoFrameRequest) -> Widg
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ReusableWidgetsDemoFrame", method: "NotebookWidgets/ReusableWidgetsDemoFrame", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/frames/{frame_name}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.frame_name", .Str(req.frame_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("frame_name", distilled.to_value(req.frame_name)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reusable_widgets_demo_frame_match(f) }, { res, mode => distilled.json_body<WidgetFrame>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +192,7 @@ pub fn reusable_widgets_discard_version(req: ReusableWidgetsDiscardVersionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ReusableWidgetsDiscardVersion", method: "NotebookWidgets/ReusableWidgetsDiscardVersion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/discard-version/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reusable_widgets_discard_version_match(f) }, { res, mode => distilled.json_body<ReusableWidgetDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +228,7 @@ pub fn reusable_widgets_save_version(req: ReusableWidgetsSaveVersionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ReusableWidgetsSaveVersion", method: "NotebookWidgets/ReusableWidgetsSaveVersion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/save-version/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reusable_widgets_save_version_match(f) }, { res, mode => distilled.json_body<ReusableWidgetDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +260,7 @@ pub fn reusable_widgets_source(req: ReusableWidgetsSourceRequest) -> WidgetSourc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ReusableWidgetsSource", method: "NotebookWidgets/ReusableWidgetsSource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/source/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("version_id", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reusable_widgets_source_match(f) }, { res, mode => distilled.json_body<WidgetSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +288,7 @@ pub fn reusable_widgets_status(req: ReusableWidgetsStatusRequest) -> WidgetStatu
     target.push("/status/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ReusableWidgetsStatus", method: "NotebookWidgets/ReusableWidgetsStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/status/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reusable_widgets_status_match(f) }, { res, mode => distilled.json_body<WidgetStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +322,7 @@ pub fn reusable_widgets_versions(req: ReusableWidgetsVersionsRequest) -> Reusabl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ReusableWidgetsVersions", method: "NotebookWidgets/ReusableWidgetsVersions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/versions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reusable_widgets_versions_match(f) }, { res, mode => distilled.json_body<ReusableWidgetVersionPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +359,7 @@ pub fn update_reusable_widget_demo_data(req: UpdateReusableWidgetDemoDataRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateReusableWidgetDemoData", method: "NotebookWidgets/UpdateReusableWidgetDemoData", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/notebook_widgets/{id}/demo-data/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reusable_widget_demo_data_match(f) }, { res, mode => distilled.json_body<WidgetFrame>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

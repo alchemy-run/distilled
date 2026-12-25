@@ -37,6 +37,7 @@ pub fn create_pages(req: CreatePagesRequest) -> GoogleFactcheckingFactchecktools
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Factchecktools.CreatePages", method: "factchecktools/CreatePages", system: "gcp-api", attributes: [("gcp.client.service", .Str("factchecktools")), ("url.template", .Str("v1alpha1/pages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pages_match(f) }, { res, mode => distilled.json_body<GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn delete_pages(req: DeletePagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Factchecktools.DeletePages", method: "factchecktools/DeletePages", system: "gcp-api", attributes: [("gcp.client.service", .Str("factchecktools")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn get_pages(req: GetPagesRequest) -> GoogleFactcheckingFactchecktoolsV1alph
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Factchecktools.GetPages", method: "factchecktools/GetPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("factchecktools")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pages_match(f) }, { res, mode => distilled.json_body<GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn image_search_claims(req: ImageSearchClaimsRequest) -> GoogleFactcheckingF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Factchecktools.ImageSearchClaims", method: "factchecktools/ImageSearchClaims", system: "gcp-api", attributes: [("gcp.client.service", .Str("factchecktools")), ("url.template", .Str("v1alpha1/claims:imageSearch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("pageToken", distilled.told(req.page_token)), ("imageUri", distilled.told(req.image_uri)), ("offset", distilled.told(req.offset)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => image_search_claims_match(f) }, { res, mode => distilled.json_body<GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimImageSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn list_pages(req: ListPagesRequest) -> GoogleFactcheckingFactchecktoolsV1al
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Factchecktools.ListPages", method: "factchecktools/ListPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("factchecktools")), ("url.template", .Str("v1alpha1/pages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("url", distilled.told(req.url)), ("offset", distilled.told(req.offset)), ("pageToken", distilled.told(req.page_token)), ("organization", distilled.told(req.organization)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pages_match(f) }, { res, mode => distilled.json_body<GoogleFactcheckingFactchecktoolsV1alpha1ListClaimReviewMarkupPagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +268,7 @@ pub fn search_claims(req: SearchClaimsRequest) -> GoogleFactcheckingFactchecktoo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Factchecktools.SearchClaims", method: "factchecktools/SearchClaims", system: "gcp-api", attributes: [("gcp.client.service", .Str("factchecktools")), ("url.template", .Str("v1alpha1/claims:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxAgeDays", distilled.told(req.max_age_days)), ("pageSize", distilled.told(req.page_size)), ("languageCode", distilled.told(req.language_code)), ("pageToken", distilled.told(req.page_token)), ("query", distilled.told(req.query)), ("offset", distilled.told(req.offset)), ("reviewPublisherSiteFilter", distilled.told(req.review_publisher_site_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_claims_match(f) }, { res, mode => distilled.json_body<GoogleFactcheckingFactchecktoolsV1alpha1FactCheckedClaimSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +327,7 @@ pub fn update_pages(req: UpdatePagesRequest) -> GoogleFactcheckingFactchecktools
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Factchecktools.UpdatePages", method: "factchecktools/UpdatePages", system: "gcp-api", attributes: [("gcp.client.service", .Str("factchecktools")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pages_match(f) }, { res, mode => distilled.json_body<GoogleFactcheckingFactchecktoolsV1alpha1ClaimReviewMarkupPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

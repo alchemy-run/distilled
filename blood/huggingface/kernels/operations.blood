@@ -22,6 +22,7 @@ pub fn approve_kernel_access(req: ApproveKernelAccessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ApproveKernelAccess", method: "Kernels/ApproveKernelAccess", system: "huggingface-api", attributes: [("url.template", .Str("/api/kernels/access-request/approve"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn duplicate_xet_files(req: DuplicateXetFilesRequest) -> DuplicateXetFilesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.DuplicateXetFiles", method: "Kernels/DuplicateXetFiles", system: "huggingface-api", attributes: [("url.template", .Str("/api/kernels/{namespace}/{repo}/lfs-files/duplicate")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<DuplicateXetFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn get_kernel(req: GetKernelRequest) -> GetKernelResponse
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetKernel", method: "Kernels/GetKernel", system: "huggingface-api", attributes: [("url.template", .Str("/api/kernels/{namespace}/{repo}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetKernelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -85,6 +88,7 @@ pub fn get_kernel_revision(req: GetKernelRevisionRequest) -> GetKernelRevisionRe
     distilled.push_label(mut target, "rev", req.rev)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetKernelRevision", method: "Kernels/GetKernelRevision", system: "huggingface-api", attributes: [("url.template", .Str("/api/kernels/{namespace}/{repo}/revision/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetKernelRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -103,6 +107,7 @@ pub fn get_security_status(req: GetSecurityStatusRequest) -> GetSecurityStatusRe
     target.push("/scan")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetSecurityStatus", method: "Kernels/GetSecurityStatus", system: "huggingface-api", attributes: [("url.template", .Str("/api/kernels/{namespace}/{repo}/scan")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetSecurityStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -153,6 +158,7 @@ pub fn list_kernels(req: ListKernelsRequest) -> Vec<ListKernelsResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListKernels", method: "Kernels/ListKernels", system: "huggingface-api", attributes: [("url.template", .Str("/api/kernels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("author", distilled.told(req.author)), ("id", distilled.told(req.id)), ("arxivIds", distilled.told(req.arxiv_ids)), ("filter", distilled.told(req.filter)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("full", distilled.told(req.full)), ("gated", distilled.told(req.gated)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListKernelsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -180,6 +186,7 @@ pub fn list_likers(req: ListLikersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListLikers", method: "Kernels/ListLikers", system: "huggingface-api", attributes: [("url.template", .Str("/api/kernels/{namespace}/{repo}/likers")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

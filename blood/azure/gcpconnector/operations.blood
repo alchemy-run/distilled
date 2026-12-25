@@ -38,6 +38,7 @@ pub fn big_query_datasets_create_or_replace(req: BigQueryDatasetsCreateOrReplace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.BigQueryDatasetsCreateOrReplace", method: "Gcpconnector/BigQueryDatasetsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/bigQueryDatasets/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => big_query_datasets_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +76,7 @@ pub fn cloud_functions_create_or_replace(req: CloudFunctionsCreateOrReplaceReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.CloudFunctionsCreateOrReplace", method: "Gcpconnector/CloudFunctionsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/cloudFunctions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], ["secret", "sourceToken"], ["secret", "sourceToken"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cloud_functions_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -107,6 +109,7 @@ pub fn compute_instances_create_or_replace(req: ComputeInstancesCreateOrReplaceR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.ComputeInstancesCreateOrReplace", method: "Gcpconnector/ComputeInstancesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.GcpConnector/computeInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], ["rawKey", "rsaEncryptedKey", "sha256"], ["rawKey", "rsaEncryptedKey", "sha256"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => compute_instances_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +142,7 @@ pub fn container_clusters_create_or_replace(req: ContainerClustersCreateOrReplac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.ContainerClustersCreateOrReplace", method: "Gcpconnector/ContainerClustersCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.GcpConnector/containerClusters/default")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], ["clientKey", "password"], ["clientKey", "password"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => container_clusters_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -166,6 +170,7 @@ pub fn delete_big_query_dataset(req: DeleteBigQueryDatasetRequest) -> DeleteBigQ
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gcpconnector.DeleteBigQueryDataset", method: "Gcpconnector/DeleteBigQueryDataset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/bigQueryDatasets/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_big_query_dataset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -193,6 +198,7 @@ pub fn delete_cloud_function(req: DeleteCloudFunctionRequest) -> DeleteCloudFunc
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gcpconnector.DeleteCloudFunction", method: "Gcpconnector/DeleteCloudFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/cloudFunctions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cloud_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -217,6 +223,7 @@ pub fn delete_compute_instance(req: DeleteComputeInstanceRequest) -> DeleteCompu
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gcpconnector.DeleteComputeInstance", method: "Gcpconnector/DeleteComputeInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.GcpConnector/computeInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_compute_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -241,6 +248,7 @@ pub fn delete_container_cluster(req: DeleteContainerClusterRequest) -> DeleteCon
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gcpconnector.DeleteContainerCluster", method: "Gcpconnector/DeleteContainerCluster", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.GcpConnector/containerClusters/default")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_container_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -268,6 +276,7 @@ pub fn delete_sql_admin_instance(req: DeleteSQLAdminInstanceRequest) -> DeleteSQ
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gcpconnector.DeleteSQLAdminInstance", method: "Gcpconnector/DeleteSQLAdminInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/sqlAdminInstances/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sql_admin_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -295,6 +304,7 @@ pub fn delete_storage_bucket(req: DeleteStorageBucketRequest) -> DeleteStorageBu
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gcpconnector.DeleteStorageBucket", method: "Gcpconnector/DeleteStorageBucket", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/storageBuckets/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_storage_bucket_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +325,7 @@ pub fn get_big_query_dataset(req: GetBigQueryDatasetRequest) -> GetBigQueryDatas
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gcpconnector.GetBigQueryDataset", method: "Gcpconnector/GetBigQueryDataset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/bigQueryDatasets/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBigQueryDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -335,6 +346,7 @@ pub fn get_cloud_function(req: GetCloudFunctionRequest) -> GetCloudFunctionRespo
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gcpconnector.GetCloudFunction", method: "Gcpconnector/GetCloudFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/cloudFunctions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], ["secret", "sourceToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCloudFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -352,6 +364,7 @@ pub fn get_compute_instance(req: GetComputeInstanceRequest) -> GetComputeInstanc
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gcpconnector.GetComputeInstance", method: "Gcpconnector/GetComputeInstance", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.GcpConnector/computeInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], ["rawKey", "rsaEncryptedKey", "sha256"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetComputeInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -369,6 +382,7 @@ pub fn get_container_cluster(req: GetContainerClusterRequest) -> GetContainerClu
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gcpconnector.GetContainerCluster", method: "Gcpconnector/GetContainerCluster", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.GcpConnector/containerClusters/default")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri))], [], ["clientKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetContainerClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -389,6 +403,7 @@ pub fn get_sql_admin_instance(req: GetSQLAdminInstanceRequest) -> GetSQLAdminIns
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gcpconnector.GetSQLAdminInstance", method: "Gcpconnector/GetSQLAdminInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/sqlAdminInstances/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], ["clientKey", "password", "rootPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSQLAdminInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -409,6 +424,7 @@ pub fn get_storage_bucket(req: GetStorageBucketRequest) -> GetStorageBucketRespo
     distilled.push_query(mut target, "api-version", "2027-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gcpconnector.GetStorageBucket", method: "Gcpconnector/GetStorageBucket", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/storageBuckets/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStorageBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -429,6 +445,7 @@ pub fn list_big_query_dataset_by_resource_group(req: ListBigQueryDatasetByResour
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListBigQueryDatasetByResourceGroup", method: "Gcpconnector/ListBigQueryDatasetByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/bigQueryDatasets")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BigQueryDatasetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -481,6 +498,7 @@ pub fn list_big_query_dataset_by_subscription(req: ListBigQueryDatasetBySubscrip
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListBigQueryDatasetBySubscription", method: "Gcpconnector/ListBigQueryDatasetBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.GcpConnector/bigQueryDatasets")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BigQueryDatasetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -535,6 +553,7 @@ pub fn list_cloud_function_by_resource_group(req: ListCloudFunctionByResourceGro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListCloudFunctionByResourceGroup", method: "Gcpconnector/ListCloudFunctionByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/cloudFunctions")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["secret", "sourceToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CloudFunctionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -587,6 +606,7 @@ pub fn list_cloud_function_by_subscription(req: ListCloudFunctionBySubscriptionR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListCloudFunctionBySubscription", method: "Gcpconnector/ListCloudFunctionBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.GcpConnector/cloudFunctions")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["secret", "sourceToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CloudFunctionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -639,6 +659,7 @@ pub fn list_compute_instances(req: ListComputeInstancesRequest) -> ComputeInstan
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListComputeInstances", method: "Gcpconnector/ListComputeInstances", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.GcpConnector/computeInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], ["rawKey", "rsaEncryptedKey", "sha256"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComputeInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -691,6 +712,7 @@ pub fn list_container_clusters(req: ListContainerClustersRequest) -> ContainerCl
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListContainerClusters", method: "Gcpconnector/ListContainerClusters", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.GcpConnector/containerClusters")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], ["clientKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainerClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -741,6 +763,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListOperations", method: "Gcpconnector/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.GcpConnector/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -795,6 +818,7 @@ pub fn list_sql_admin_instance_by_resource_group(req: ListSQLAdminInstanceByReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListSQLAdminInstanceByResourceGroup", method: "Gcpconnector/ListSQLAdminInstanceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/sqlAdminInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["clientKey", "password", "rootPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SQLAdminInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -847,6 +871,7 @@ pub fn list_sql_admin_instance_by_subscription(req: ListSQLAdminInstanceBySubscr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListSQLAdminInstanceBySubscription", method: "Gcpconnector/ListSQLAdminInstanceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.GcpConnector/sqlAdminInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["clientKey", "password", "rootPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SQLAdminInstanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -901,6 +926,7 @@ pub fn list_storage_bucket_by_resource_group(req: ListStorageBucketByResourceGro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListStorageBucketByResourceGroup", method: "Gcpconnector/ListStorageBucketByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/storageBuckets")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageBucketListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -953,6 +979,7 @@ pub fn list_storage_bucket_by_subscription(req: ListStorageBucketBySubscriptionR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2027-01-01")? }
     let op = described(distilled.Operation { name: "Gcpconnector.ListStorageBucketBySubscription", method: "Gcpconnector/ListStorageBucketBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.GcpConnector/storageBuckets")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageBucketListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1024,6 +1051,7 @@ pub fn sql_admin_instances_create_or_replace(req: SQLAdminInstancesCreateOrRepla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.SQLAdminInstancesCreateOrReplace", method: "Gcpconnector/SQLAdminInstancesCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/sqlAdminInstances/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], ["clientKey", "password", "rootPassword"], ["clientKey", "password", "rootPassword"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => sql_admin_instances_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1061,6 +1089,7 @@ pub fn storage_buckets_create_or_replace(req: StorageBucketsCreateOrReplaceReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.StorageBucketsCreateOrReplace", method: "Gcpconnector/StorageBucketsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/storageBuckets/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => storage_buckets_create_or_replace_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1095,6 +1124,7 @@ pub fn update_big_query_dataset(req: UpdateBigQueryDatasetRequest) -> UpdateBigQ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.UpdateBigQueryDataset", method: "Gcpconnector/UpdateBigQueryDataset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/bigQueryDatasets/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_big_query_dataset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1129,6 +1159,7 @@ pub fn update_cloud_function(req: UpdateCloudFunctionRequest) -> UpdateCloudFunc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.UpdateCloudFunction", method: "Gcpconnector/UpdateCloudFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/cloudFunctions/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], ["secret", "sourceToken"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_cloud_function_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1163,6 +1194,7 @@ pub fn update_sql_admin_instance(req: UpdateSQLAdminInstanceRequest) -> UpdateSQ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.UpdateSQLAdminInstance", method: "Gcpconnector/UpdateSQLAdminInstance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/sqlAdminInstances/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], ["clientKey", "password", "rootPassword"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_sql_admin_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1197,6 +1229,7 @@ pub fn update_storage_bucket(req: UpdateStorageBucketRequest) -> UpdateStorageBu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gcpconnector.UpdateStorageBucket", method: "Gcpconnector/UpdateStorageBucket", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.GcpConnector/storageBuckets/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.GcpConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_storage_bucket_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

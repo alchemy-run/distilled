@@ -58,6 +58,7 @@ pub fn create_project_packages_pypi(req: CreateProjectPackagesPypiRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesPypi", method: "GitLabPackagesPypi/CreateProjectPackagesPypi", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/pypi")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -74,6 +75,7 @@ pub fn create_project_packages_pypi_authorize(req: CreateProjectPackagesPypiAuth
     target.push("/packages/pypi/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesPypiAuthorize", method: "GitLabPackagesPypi/CreateProjectPackagesPypiAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/pypi/authorize")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -95,6 +97,7 @@ pub fn get_api_v4_groups_id_dash_packages_pypi_files_sha256_file_identifier(req:
     distilled.push_label(mut target, "file_identifier", req.file_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesPypiFilesSha256FileIdentifier", method: "GitLabPackagesPypi/GetApiV4GroupsIdDashPackagesPypiFilesSha256FileIdentifier", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/pypi/files/{sha256}/{file_identifier}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.sha256", .Str(req.sha256.clone())), ("gitlab.file_identifier", .Str(req.file_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sha256", distilled.to_value(req.sha256)), ("file_identifier", distilled.to_value(req.file_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn get_api_v4_groups_id_dash_packages_pypi_simple(req: GetApiV4GroupsIdDashP
     target.push("/-/packages/pypi/simple")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesPypiSimple", method: "GitLabPackagesPypi/GetApiV4GroupsIdDashPackagesPypiSimple", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/pypi/simple")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn get_api_v4_groups_id_dash_packages_pypi_simple_package_name(req: GetApiV4
     distilled.push_label(mut target, "package_name", req.package_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesPypiSimplePackageName", method: "GitLabPackagesPypi/GetApiV4GroupsIdDashPackagesPypiSimplePackageName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/pypi/simple/{package_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -151,6 +156,7 @@ pub fn get_project_packages_pypi_file(req: GetProjectPackagesPypiFileRequest) ->
     distilled.push_label(mut target, "file_identifier", req.file_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesPypiFile", method: "GitLabPackagesPypi/GetProjectPackagesPypiFile", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/pypi/files/{sha256}/{file_identifier}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.sha256", .Str(req.sha256.clone())), ("gitlab.file_identifier", .Str(req.file_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sha256", distilled.to_value(req.sha256)), ("file_identifier", distilled.to_value(req.file_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -167,6 +173,7 @@ pub fn get_project_packages_pypi_simple(req: GetProjectPackagesPypiSimpleRequest
     target.push("/packages/pypi/simple")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesPypiSimple", method: "GitLabPackagesPypi/GetProjectPackagesPypiSimple", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/pypi/simple")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn get_project_packages_pypi_simple_package_name(req: GetProjectPackagesPypi
     distilled.push_label(mut target, "package_name", req.package_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesPypiSimplePackageName", method: "GitLabPackagesPypi/GetProjectPackagesPypiSimplePackageName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/pypi/simple/{package_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

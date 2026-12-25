@@ -26,6 +26,7 @@ pub fn disable_project_workflow(req: DisableProjectWorkflowRequest) -> Workflow
     target.push("/disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.DisableProjectWorkflow", method: "Workflows/DisableProjectWorkflow", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/workflows/{id}/disable")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Workflow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn enable_project_workflow(req: EnableProjectWorkflowRequest) -> Workflow
     target.push("/enable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.EnableProjectWorkflow", method: "Workflows/EnableProjectWorkflow", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/workflows/{id}/enable")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Workflow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn get_project_workflow(req: GetProjectWorkflowRequest) -> Workflow
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectWorkflow", method: "Workflows/GetProjectWorkflow", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/workflows/{id}")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone())), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<Workflow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -103,6 +106,7 @@ pub fn list_project_workflows(req: ListProjectWorkflowsRequest) -> ConfigPageWor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListProjectWorkflows", method: "Workflows/ListProjectWorkflows", system: "entire-api", attributes: [("url.template", .Str("/api/v1/{host}/{project}/workflows")), ("entire.host", .Str(req.host.clone())), ("entire.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("project", distilled.to_value(req.project)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("repository_id", distilled.told(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ConfigPageWorkflow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

@@ -30,6 +30,7 @@ pub fn create_data_color_theme(req: CreateDataColorThemeRequest) -> DataColorThe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDataColorTheme", method: "DataColorThemes/CreateDataColorTheme", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_color_themes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_color_theme_match(f) }, { res, mode => distilled.json_body<DataColorTheme>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn data_color_themes_destroy(req: DataColorThemesDestroyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/data_color_themes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DataColorThemesDestroy", method: "DataColorThemes/DataColorThemesDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => data_color_themes_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +91,7 @@ pub fn get_data_color_theme(req: GetDataColorThemeRequest) -> DataColorTheme
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/data_color_themes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetDataColorTheme", method: "DataColorThemes/GetDataColorTheme", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_color_theme_match(f) }, { res, mode => distilled.json_body<DataColorTheme>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +118,7 @@ pub fn list_data_color_themes(req: ListDataColorThemesRequest) -> Vec<DataColorT
     target.push("/data_color_themes/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDataColorThemes", method: "DataColorThemes/ListDataColorThemes", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/data_color_themes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_color_themes_match(f) }, { res, mode => distilled.json_body<Vec<DataColorTheme>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +157,7 @@ pub fn update_data_color_theme(req: UpdateDataColorThemeRequest) -> DataColorThe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/data_color_themes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateDataColorTheme", method: "DataColorThemes/UpdateDataColorTheme", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_color_theme_match(f) }, { res, mode => distilled.json_body<DataColorTheme>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +196,7 @@ pub fn update_data_color_themes_partial(req: UpdateDataColorThemesPartialRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/data_color_themes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateDataColorThemesPartial", method: "DataColorThemes/UpdateDataColorThemesPartial", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_color_themes_partial_match(f) }, { res, mode => distilled.json_body<DataColorTheme>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

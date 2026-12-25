@@ -18,6 +18,7 @@ pub fn delete_group_saml(req: DeleteGroupSamlRequest) -> APIEntitiesIdentityDeta
     distilled.push_label(mut target, "uid", req.uid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupSaml", method: "GitLabProviderIdentities/DeleteGroupSaml", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/saml/{uid}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIdentityDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn delete_group_scim(req: DeleteGroupScimRequest) -> APIEntitiesIdentityDeta
     distilled.push_label(mut target, "uid", req.uid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupScim", method: "GitLabProviderIdentities/DeleteGroupScim", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/scim/{uid}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIdentityDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_group_saml(req: GetGroupSamlRequest) -> APIEntitiesIdentityDetail
     distilled.push_label(mut target, "uid", req.uid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupSaml", method: "GitLabProviderIdentities/GetGroupSaml", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/saml/{uid}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIdentityDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -68,6 +71,7 @@ pub fn get_group_saml_identities(req: GetGroupSamlIdentitiesRequest) -> Vec<APIE
     target.push("/saml/identities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupSamlIdentities", method: "GitLabProviderIdentities/GetGroupSamlIdentities", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/saml/identities")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesIdentityDetail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -85,6 +89,7 @@ pub fn get_group_scim(req: GetGroupScimRequest) -> APIEntitiesIdentityDetail
     distilled.push_label(mut target, "uid", req.uid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupScim", method: "GitLabProviderIdentities/GetGroupScim", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/scim/{uid}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIdentityDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -101,6 +106,7 @@ pub fn get_group_scim_identities(req: GetGroupScimIdentitiesRequest) -> Vec<APIE
     target.push("/scim/identities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupScimIdentities", method: "GitLabProviderIdentities/GetGroupScimIdentities", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/scim/identities")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesIdentityDetail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -125,6 +131,7 @@ pub fn update_group_saml(req: UpdateGroupSamlRequest) -> APIEntitiesIdentityDeta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateGroupSaml", method: "GitLabProviderIdentities/UpdateGroupSaml", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/saml/{uid}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIdentityDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -149,6 +156,7 @@ pub fn update_group_scim(req: UpdateGroupScimRequest) -> APIEntitiesIdentityDeta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.UpdateGroupScim", method: "GitLabProviderIdentities/UpdateGroupScim", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/scim/{uid}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIdentityDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

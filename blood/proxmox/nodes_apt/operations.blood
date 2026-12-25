@@ -17,6 +17,7 @@ pub fn get_nodes_by_node_apt(req: GetNodesByNodeAptRequest) -> Vec<GetNodesByNod
     target.push("/apt")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeApt", method: "NodesApt/GetNodesByNodeApt", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeAptResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn get_nodes_by_node_apt_changelog(req: GetNodesByNodeAptChangelogRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAptChangelog", method: "NodesApt/GetNodesByNodeAptChangelog", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/changelog")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn get_nodes_by_node_apt_history(req: GetNodesByNodeAptHistoryRequest) -> Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAptHistory", method: "NodesApt/GetNodesByNodeAptHistory", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/history")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("node", distilled.to_value(req.node)), ("package", distilled.told(req.package)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeAptHistoryResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn get_nodes_by_node_apt_installed_changelog(req: GetNodesByNodeAptInstalled
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAptInstalledChangelog", method: "NodesApt/GetNodesByNodeAptInstalledChangelog", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/installed-changelog")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("node", distilled.to_value(req.node)), ("since-version", distilled.told(req.since_version)), ("to-version", distilled.told(req.to_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeAptInstalledChangelogResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -104,6 +108,7 @@ pub fn get_nodes_by_node_apt_repositories(req: GetNodesByNodeAptRepositoriesRequ
     target.push("/apt/repositories")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAptRepositories", method: "NodesApt/GetNodesByNodeAptRepositories", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/repositories")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeAptRepositoriesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -127,6 +132,7 @@ pub fn get_nodes_by_node_apt_termlog(req: GetNodesByNodeAptTermlogRequest) -> st
     distilled.push_query(mut target, "start-time", "${req.start_time}")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAptTermlog", method: "NodesApt/GetNodesByNodeAptTermlog", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/termlog")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("format", distilled.told(req.format)), ("node", distilled.to_value(req.node)), ("start-index", distilled.told(req.start_index)), ("start-time", distilled.to_value(req.start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -147,6 +153,7 @@ pub fn get_nodes_by_node_apt_transaction_changelogs(req: GetNodesByNodeAptTransa
     distilled.push_query(mut target, "start-time", "${req.start_time}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAptTransactionChangelogs", method: "NodesApt/GetNodesByNodeAptTransactionChangelogs", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/transaction-changelogs")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("start-index", distilled.told(req.start_index)), ("start-time", distilled.to_value(req.start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeAptTransactionChangelogsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -163,6 +170,7 @@ pub fn get_nodes_by_node_apt_update(req: GetNodesByNodeAptUpdateRequest) -> Vec<
     target.push("/apt/update")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAptUpdate", method: "NodesApt/GetNodesByNodeAptUpdate", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/update")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeAptUpdateResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -179,6 +187,7 @@ pub fn get_nodes_by_node_apt_update_changelogs(req: GetNodesByNodeAptUpdateChang
     target.push("/apt/update-changelogs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAptUpdateChangelogs", method: "NodesApt/GetNodesByNodeAptUpdateChangelogs", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/update-changelogs")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeAptUpdateChangelogsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -195,6 +204,7 @@ pub fn get_nodes_by_node_apt_versions(req: GetNodesByNodeAptVersionsRequest) -> 
     target.push("/apt/versions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeAptVersions", method: "NodesApt/GetNodesByNodeAptVersions", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/versions")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeAptVersionsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -222,6 +232,7 @@ pub fn post_nodes_by_node_apt_repositories(req: PostNodesByNodeAptRepositoriesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeAptRepositories", method: "NodesApt/PostNodesByNodeAptRepositories", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/repositories")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -249,6 +260,7 @@ pub fn post_nodes_by_node_apt_update(req: PostNodesByNodeAptUpdateRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeAptUpdate", method: "NodesApt/PostNodesByNodeAptUpdate", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/update")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -272,6 +284,7 @@ pub fn put_nodes_by_node_apt_repositories(req: PutNodesByNodeAptRepositoriesRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeAptRepositories", method: "NodesApt/PutNodesByNodeAptRepositories", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/apt/repositories")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

@@ -41,6 +41,7 @@ pub fn create_encoder_configuration(req: CreateEncoderConfigurationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.CreateEncoderConfiguration", method: "IVSRealTime/CreateEncoderConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateEncoderConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_encoder_configuration_match(f) }, { res, mode => distilled.json_body<CreateEncoderConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn create_ingest_configuration(req: CreateIngestConfigurationRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.CreateIngestConfiguration", method: "IVSRealTime/CreateIngestConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateIngestConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["streamKey"], [("Access-Control-Allow-Origin", "access-control-allow-origin"), ("Access-Control-Expose-Headers", "access-control-expose-headers"), ("Cache-Control", "cache-control"), ("Content-Security-Policy", "content-security-policy"), ("Strict-Transport-Security", "strict-transport-security"), ("X-Content-Type-Options", "x-content-type-options"), ("X-Frame-Options", "x-frame-options")]) }
     match move distilled.execute(op, to, call, { f => create_ingest_configuration_match(f) }, { res, mode => create_ingest_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_participant_token(req: CreateParticipantTokenRequest) -> CreatePar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.CreateParticipantToken", method: "IVSRealTime/CreateParticipantToken", system: "aws-api", attributes: [("url.template", .Str("/CreateParticipantToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_participant_token_match(f) }, { res, mode => distilled.json_body<CreateParticipantTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn create_stage(req: CreateStageRequest) -> CreateStageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.CreateStage", method: "IVSRealTime/CreateStage", system: "aws-api", attributes: [("url.template", .Str("/CreateStage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_stage_match(f) }, { res, mode => distilled.json_body<CreateStageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +242,7 @@ pub fn create_storage_configuration(req: CreateStorageConfigurationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.CreateStorageConfiguration", method: "IVSRealTime/CreateStorageConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateStorageConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_storage_configuration_match(f) }, { res, mode => distilled.json_body<CreateStorageConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn delete_encoder_configuration(req: DeleteEncoderConfigurationRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.DeleteEncoderConfiguration", method: "IVSRealTime/DeleteEncoderConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteEncoderConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_encoder_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +335,7 @@ pub fn delete_ingest_configuration(req: DeleteIngestConfigurationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.DeleteIngestConfiguration", method: "IVSRealTime/DeleteIngestConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteIngestConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ingest_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +377,7 @@ pub fn delete_public_key(req: DeletePublicKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.DeletePublicKey", method: "IVSRealTime/DeletePublicKey", system: "aws-api", attributes: [("url.template", .Str("/DeletePublicKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_public_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -413,6 +421,7 @@ pub fn delete_stage(req: DeleteStageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.DeleteStage", method: "IVSRealTime/DeleteStage", system: "aws-api", attributes: [("url.template", .Str("/DeleteStage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stage_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +471,7 @@ pub fn delete_storage_configuration(req: DeleteStorageConfigurationRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.DeleteStorageConfiguration", method: "IVSRealTime/DeleteStorageConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteStorageConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storage_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +515,7 @@ pub fn disconnect_participant(req: DisconnectParticipantRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.DisconnectParticipant", method: "IVSRealTime/DisconnectParticipant", system: "aws-api", attributes: [("url.template", .Str("/DisconnectParticipant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_participant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +559,7 @@ pub fn get_composition(req: GetCompositionRequest) -> GetCompositionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.GetComposition", method: "IVSRealTime/GetComposition", system: "aws-api", attributes: [("url.template", .Str("/GetComposition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_composition_match(f) }, { res, mode => distilled.json_body<GetCompositionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -593,6 +605,7 @@ pub fn get_encoder_configuration(req: GetEncoderConfigurationRequest) -> GetEnco
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.GetEncoderConfiguration", method: "IVSRealTime/GetEncoderConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetEncoderConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_encoder_configuration_match(f) }, { res, mode => distilled.json_body<GetEncoderConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +645,7 @@ pub fn get_ingest_configuration(req: GetIngestConfigurationRequest) -> GetIngest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.GetIngestConfiguration", method: "IVSRealTime/GetIngestConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetIngestConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["streamKey"], []) }
     match move distilled.execute(op, to, call, { f => get_ingest_configuration_match(f) }, { res, mode => distilled.json_body<GetIngestConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +684,7 @@ pub fn get_participant(req: GetParticipantRequest) -> GetParticipantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.GetParticipant", method: "IVSRealTime/GetParticipant", system: "aws-api", attributes: [("url.template", .Str("/GetParticipant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_participant_match(f) }, { res, mode => distilled.json_body<GetParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +721,7 @@ pub fn get_public_key(req: GetPublicKeyRequest) -> GetPublicKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.GetPublicKey", method: "IVSRealTime/GetPublicKey", system: "aws-api", attributes: [("url.template", .Str("/GetPublicKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_public_key_match(f) }, { res, mode => distilled.json_body<GetPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +759,7 @@ pub fn get_stage(req: GetStageRequest) -> GetStageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.GetStage", method: "IVSRealTime/GetStage", system: "aws-api", attributes: [("url.template", .Str("/GetStage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stage_match(f) }, { res, mode => distilled.json_body<GetStageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -781,6 +798,7 @@ pub fn get_stage_session(req: GetStageSessionRequest) -> GetStageSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.GetStageSession", method: "IVSRealTime/GetStageSession", system: "aws-api", attributes: [("url.template", .Str("/GetStageSession"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stage_session_match(f) }, { res, mode => distilled.json_body<GetStageSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +841,7 @@ pub fn get_storage_configuration(req: GetStorageConfigurationRequest) -> GetStor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.GetStorageConfiguration", method: "IVSRealTime/GetStorageConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetStorageConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_storage_configuration_match(f) }, { res, mode => distilled.json_body<GetStorageConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +885,7 @@ pub fn import_public_key(req: ImportPublicKeyRequest) -> ImportPublicKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ImportPublicKey", method: "IVSRealTime/ImportPublicKey", system: "aws-api", attributes: [("url.template", .Str("/ImportPublicKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_public_key_match(f) }, { res, mode => distilled.json_body<ImportPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +932,7 @@ pub fn list_compositions(req: ListCompositionsRequest) -> ListCompositionsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListCompositions", method: "IVSRealTime/ListCompositions", system: "aws-api", attributes: [("url.template", .Str("/ListCompositions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_compositions_match(f) }, { res, mode => distilled.json_body<ListCompositionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +993,7 @@ pub fn list_encoder_configurations(req: ListEncoderConfigurationsRequest) -> Lis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListEncoderConfigurations", method: "IVSRealTime/ListEncoderConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ListEncoderConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_encoder_configurations_match(f) }, { res, mode => distilled.json_body<ListEncoderConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1050,7 @@ pub fn list_ingest_configurations(req: ListIngestConfigurationsRequest) -> ListI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListIngestConfigurations", method: "IVSRealTime/ListIngestConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ListIngestConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ingest_configurations_match(f) }, { res, mode => distilled.json_body<ListIngestConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1099,6 +1122,7 @@ pub fn list_participant_events(req: ListParticipantEventsRequest) -> ListPartici
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListParticipantEvents", method: "IVSRealTime/ListParticipantEvents", system: "aws-api", attributes: [("url.template", .Str("/ListParticipantEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_participant_events_match(f) }, { res, mode => distilled.json_body<ListParticipantEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1151,6 +1175,7 @@ pub fn list_participant_replicas(req: ListParticipantReplicasRequest) -> ListPar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListParticipantReplicas", method: "IVSRealTime/ListParticipantReplicas", system: "aws-api", attributes: [("url.template", .Str("/ListParticipantReplicas"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_participant_replicas_match(f) }, { res, mode => distilled.json_body<ListParticipantReplicasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1250,7 @@ pub fn list_participants(req: ListParticipantsRequest) -> ListParticipantsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListParticipants", method: "IVSRealTime/ListParticipants", system: "aws-api", attributes: [("url.template", .Str("/ListParticipants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_participants_match(f) }, { res, mode => distilled.json_body<ListParticipantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1276,6 +1302,7 @@ pub fn list_public_keys(req: ListPublicKeysRequest) -> ListPublicKeysResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListPublicKeys", method: "IVSRealTime/ListPublicKeys", system: "aws-api", attributes: [("url.template", .Str("/ListPublicKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_public_keys_match(f) }, { res, mode => distilled.json_body<ListPublicKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1348,6 +1375,7 @@ pub fn list_stages(req: ListStagesRequest) -> ListStagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListStages", method: "IVSRealTime/ListStages", system: "aws-api", attributes: [("url.template", .Str("/ListStages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stages_match(f) }, { res, mode => distilled.json_body<ListStagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1429,7 @@ pub fn list_stage_sessions(req: ListStageSessionsRequest) -> ListStageSessionsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListStageSessions", method: "IVSRealTime/ListStageSessions", system: "aws-api", attributes: [("url.template", .Str("/ListStageSessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stage_sessions_match(f) }, { res, mode => distilled.json_body<ListStageSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1458,6 +1487,7 @@ pub fn list_storage_configurations(req: ListStorageConfigurationsRequest) -> Lis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListStorageConfigurations", method: "IVSRealTime/ListStorageConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ListStorageConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_storage_configurations_match(f) }, { res, mode => distilled.json_body<ListStorageConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1538,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.ListTagsForResource", method: "IVSRealTime/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1546,6 +1577,7 @@ pub fn revoke_connection_token(req: RevokeConnectionTokenRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.RevokeConnectionToken", method: "IVSRealTime/RevokeConnectionToken", system: "aws-api", attributes: [("url.template", .Str("/RevokeConnectionToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_connection_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1632,7 @@ pub fn start_composition(req: StartCompositionRequest) -> StartCompositionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.StartComposition", method: "IVSRealTime/StartComposition", system: "aws-api", attributes: [("url.template", .Str("/StartComposition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_composition_match(f) }, { res, mode => distilled.json_body<StartCompositionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1662,6 +1695,7 @@ pub fn start_participant_replication(req: StartParticipantReplicationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.StartParticipantReplication", method: "IVSRealTime/StartParticipantReplication", system: "aws-api", attributes: [("url.template", .Str("/StartParticipantReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Access-Control-Allow-Origin", "access-control-allow-origin"), ("Access-Control-Expose-Headers", "access-control-expose-headers"), ("Cache-Control", "cache-control"), ("Content-Security-Policy", "content-security-policy"), ("Strict-Transport-Security", "strict-transport-security"), ("X-Content-Type-Options", "x-content-type-options"), ("X-Frame-Options", "x-frame-options")]) }
     match move distilled.execute(op, to, call, { f => start_participant_replication_match(f) }, { res, mode => start_participant_replication_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1743,7 @@ pub fn stop_composition(req: StopCompositionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.StopComposition", method: "IVSRealTime/StopComposition", system: "aws-api", attributes: [("url.template", .Str("/StopComposition"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_composition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1764,6 +1799,7 @@ pub fn stop_participant_replication(req: StopParticipantReplicationRequest) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.StopParticipantReplication", method: "IVSRealTime/StopParticipantReplication", system: "aws-api", attributes: [("url.template", .Str("/StopParticipantReplication"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Access-Control-Allow-Origin", "access-control-allow-origin"), ("Access-Control-Expose-Headers", "access-control-expose-headers"), ("Cache-Control", "cache-control"), ("Content-Security-Policy", "content-security-policy"), ("Strict-Transport-Security", "strict-transport-security"), ("X-Content-Type-Options", "x-content-type-options"), ("X-Frame-Options", "x-frame-options")]) }
     match move distilled.execute(op, to, call, { f => stop_participant_replication_match(f) }, { res, mode => stop_participant_replication_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1803,6 +1839,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.TagResource", method: "IVSRealTime/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1874,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.UntagResource", method: "IVSRealTime/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1892,6 +1930,7 @@ pub fn update_ingest_configuration(req: UpdateIngestConfigurationRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.UpdateIngestConfiguration", method: "IVSRealTime/UpdateIngestConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateIngestConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["streamKey"], [("Access-Control-Allow-Origin", "access-control-allow-origin"), ("Access-Control-Expose-Headers", "access-control-expose-headers"), ("Cache-Control", "cache-control"), ("Content-Security-Policy", "content-security-policy"), ("Strict-Transport-Security", "strict-transport-security"), ("X-Content-Type-Options", "x-content-type-options"), ("X-Frame-Options", "x-frame-options")]) }
     match move distilled.execute(op, to, call, { f => update_ingest_configuration_match(f) }, { res, mode => update_ingest_configuration_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1937,6 +1976,7 @@ pub fn update_stage(req: UpdateStageRequest) -> UpdateStageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IVSRealTime.UpdateStage", method: "IVSRealTime/UpdateStage", system: "aws-api", attributes: [("url.template", .Str("/UpdateStage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stage_match(f) }, { res, mode => distilled.json_body<UpdateStageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

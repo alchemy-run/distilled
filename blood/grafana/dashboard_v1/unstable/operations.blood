@@ -33,6 +33,7 @@ pub fn hybrid_search_dashboards(req: HybridSearchDashboardsRequest) -> HybridSea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.HybridSearchDashboards", method: "GrafanaDashboardV1/HybridSearchDashboards", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v1/namespaces/{namespace}/dashboards/search/hybrid")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<HybridSearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn list_dashboard_trash(req: ListDashboardTrashRequest) -> TrashResults
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ListDashboardTrash", method: "GrafanaDashboardV1/ListDashboardTrash", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v1/namespaces/{namespace}/dashboards/trash")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<TrashResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -126,6 +128,7 @@ pub fn search_dashboards(req: SearchDashboardsRequest) -> SearchResults
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.SearchDashboards", method: "GrafanaDashboardV1/SearchDashboards", system: "grafana-api", attributes: [("url.template", .Str("/apis/dashboard.grafana.app/v1/namespaces/{namespace}/dashboards/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)

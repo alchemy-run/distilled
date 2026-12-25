@@ -39,6 +39,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateCluster", method: "KafkaV1alpha1/CreateCluster", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -69,6 +70,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> Endpoint
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateEndpoint", method: "KafkaV1alpha1/CreateEndpoint", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Endpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteCluster", method: "KafkaV1alpha1/DeleteCluster", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -117,6 +120,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteEndpoint", method: "KafkaV1alpha1/DeleteEndpoint", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("endpoint_id", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn get_cluster(req: GetClusterRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetCluster", method: "KafkaV1alpha1/GetCluster", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -167,6 +172,7 @@ pub fn get_cluster_certificate_authority(req: GetClusterCertificateAuthorityRequ
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetClusterCertificateAuthority", method: "KafkaV1alpha1/GetClusterCertificateAuthority", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -193,6 +199,7 @@ pub fn get_cluster_certificate_authority_raw(req: GetClusterCertificateAuthority
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetClusterCertificateAuthorityRaw", method: "KafkaV1alpha1/GetClusterCertificateAuthorityRaw", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => scaleway.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -239,6 +246,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ListClustersResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListClusters", method: "KafkaV1alpha1/ListClusters", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("tags", distilled.told(req.tags)), ("name", distilled.told(req.name)), ("order_by", distilled.told(req.order_by)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -303,6 +311,7 @@ pub fn list_node_types(req: ListNodeTypesRequest) -> ListNodeTypesResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListNodeTypes", method: "KafkaV1alpha1/ListNodeTypes", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("include_disabled_types", distilled.told(req.include_disabled_types)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListNodeTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -372,6 +381,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListUsers", method: "KafkaV1alpha1/ListUsers", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("cluster_id", distilled.to_value(req.cluster_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -436,6 +446,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListVersions", method: "KafkaV1alpha1/ListVersions", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("version", distilled.told(req.version)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -495,6 +506,7 @@ pub fn renew_cluster_certificate_authority(req: RenewClusterCertificateAuthority
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.RenewClusterCertificateAuthority", method: "KafkaV1alpha1/RenewClusterCertificateAuthority", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -526,6 +538,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> Cluster
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateCluster", method: "KafkaV1alpha1/UpdateCluster", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("cluster_id", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -556,6 +569,7 @@ pub fn update_user(req: UpdateUserRequest) -> User
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateUser", method: "KafkaV1alpha1/UpdateUser", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("cluster_id", distilled.to_value(req.cluster_id)), ("username", distilled.to_value(req.username))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

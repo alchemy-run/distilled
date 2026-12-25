@@ -39,6 +39,7 @@ pub fn add_domain(req: AddDomainRequest) -> DomainClaim
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.AddDomain", method: "Sproutboat/AddDomain", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_domain_match(f) }, { res, mode => distilled.json_body<DomainClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn cancel_build(req: CancelBuildRequest) -> Build
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sproutboat.CancelBuild", method: "Sproutboat/CancelBuild", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/builds/{id}")), ("sproutboat.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_build_match(f) }, { res, mode => distilled.json_body<Build>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +167,7 @@ pub fn create_build(req: CreateBuildRequest) -> Build
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.CreateBuild", method: "Sproutboat/CreateBuild", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/builds")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_build_match(f) }, { res, mode => distilled.json_body<Build>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +224,7 @@ pub fn delete_app(req: DeleteAppRequest) -> DeleteAppResponse
     distilled.push_label(mut target, "project", req.project)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sproutboat.DeleteApp", method: "Sproutboat/DeleteApp", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<DeleteAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +254,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     distilled.push_label(mut target, "host", req.host)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sproutboat.DeleteDomain", method: "Sproutboat/DeleteDomain", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/domains/{host}")), ("sproutboat.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +295,7 @@ pub fn delete_r2_object(req: DeleteR2ObjectRequest) -> DeleteR2ObjectResponse
     distilled.push_query(mut target, "key", req.key)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sproutboat.DeleteR2Object", method: "Sproutboat/DeleteR2Object", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/r2/{bucket}/objects")), ("sproutboat.project", .Str(req.project.clone())), ("sproutboat.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("bucket", distilled.to_value(req.bucket)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_r2_object_match(f) }, { res, mode => distilled.json_body<DeleteR2ObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +336,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> SecretWritten
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sproutboat.DeleteSecret", method: "Sproutboat/DeleteSecret", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/secrets/{name}")), ("sproutboat.project", .Str(req.project.clone())), ("sproutboat.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_secret_match(f) }, { res, mode => distilled.json_body<SecretWritten>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +375,7 @@ pub fn find_missing_assets(req: FindMissingAssetsRequest) -> MissingList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.FindMissingAssets", method: "Sproutboat/FindMissingAssets", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/assets/missing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_missing_assets_match(f) }, { res, mode => distilled.json_body<MissingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +415,7 @@ pub fn find_missing_sources(req: FindMissingSourcesRequest) -> MissingList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.FindMissingSources", method: "Sproutboat/FindMissingSources", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/sources/missing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_missing_sources_match(f) }, { res, mode => distilled.json_body<MissingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +449,7 @@ pub fn get_app(req: GetAppRequest) -> App
     distilled.push_label(mut target, "project", req.project)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetApp", method: "Sproutboat/GetApp", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +485,7 @@ pub fn get_app_events(req: GetAppEventsRequest) -> GetAppEventsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetAppEvents", method: "Sproutboat/GetAppEvents", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/events")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_events_match(f) }, { res, mode => distilled.json_body<GetAppEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +533,7 @@ pub fn get_app_logs(req: GetAppLogsRequest) -> GetAppLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetAppLogs", method: "Sproutboat/GetAppLogs", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/logs")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("lines", distilled.told(req.lines))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_logs_match(f) }, { res, mode => distilled.json_body<GetAppLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +578,7 @@ pub fn get_app_metrics(req: GetAppMetricsRequest) -> AppMetrics
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetAppMetrics", method: "Sproutboat/GetAppMetrics", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/metrics")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("range", distilled.told(req.range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_metrics_match(f) }, { res, mode => distilled.json_body<AppMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +611,7 @@ pub fn get_asset_manifest(req: GetAssetManifestRequest) -> AssetManifest
     distilled.push_label(mut target, "sha256", req.sha256)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetAssetManifest", method: "Sproutboat/GetAssetManifest", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/assets/manifests/{sha256}")), ("sproutboat.sha256", .Str(req.sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sha256", distilled.to_value(req.sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_manifest_match(f) }, { res, mode => distilled.json_body<AssetManifest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +642,7 @@ pub fn get_build(req: GetBuildRequest) -> Build
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetBuild", method: "Sproutboat/GetBuild", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/builds/{id}")), ("sproutboat.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_build_match(f) }, { res, mode => distilled.json_body<Build>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +677,7 @@ pub fn get_domain_status(req: GetDomainStatusRequest) -> GetDomainStatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetDomainStatus", method: "Sproutboat/GetDomainStatus", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/domains/{host}/status")), ("sproutboat.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("refresh", distilled.told(req.refresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_status_match(f) }, { res, mode => distilled.json_body<GetDomainStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +697,7 @@ pub fn get_health(req: GetHealthRequest) -> GetHealthResponse
     let target: str = "/v1/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetHealth", method: "Sproutboat/GetHealth", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => sproutboat.api_match(f) }, { res, mode => distilled.json_body<GetHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail sproutboat.api_error(found.id, failure)
@@ -704,6 +721,7 @@ pub fn get_limits(req: GetLimitsRequest) -> GetLimitsResponse
     let target: str = "/v1/limits"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetLimits", method: "Sproutboat/GetLimits", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_limits_match(f) }, { res, mode => distilled.json_body<GetLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +763,7 @@ pub fn get_r2_object(req: GetR2ObjectRequest, f: ([u8]) -> () fails E) -> http.C
     distilled.push_query(mut target, "key", req.key)
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Sproutboat.GetR2Object", method: "Sproutboat/GetR2Object", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/r2/{bucket}/objects")), ("sproutboat.project", .Str(req.project.clone())), ("sproutboat.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("bucket", distilled.to_value(req.bucket)), ("key", distilled.to_value(req.key))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_r2_object_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -779,6 +798,7 @@ pub fn get_whoami(req: GetWhoamiRequest) -> Whoami
     let target: str = "/v1/whoami"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.GetWhoami", method: "Sproutboat/GetWhoami", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/whoami"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_whoami_match(f) }, { res, mode => distilled.json_body<Whoami>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -867,6 +887,7 @@ pub fn list_app_invocations(req: ListAppInvocationsRequest) -> ListAppInvocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.ListAppInvocations", method: "Sproutboat/ListAppInvocations", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/invocations")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("lines", distilled.told(req.lines)), ("status", distilled.told(req.status)), ("method", distilled.told(req.method)), ("handler", distilled.told(req.handler)), ("path", distilled.told(req.path)), ("search", distilled.told(req.search)), ("level", distilled.told(req.level)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_invocations_match(f) }, { res, mode => distilled.json_body<ListAppInvocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +918,7 @@ pub fn list_apps(req: ListAppsRequest) -> ListAppsResponse
     let target: str = "/v1/apps"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.ListApps", method: "Sproutboat/ListApps", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<ListAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +952,7 @@ pub fn list_builds(req: ListBuildsRequest) -> ListBuildsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.ListBuilds", method: "Sproutboat/ListBuilds", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/builds")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_builds_match(f) }, { res, mode => distilled.json_body<ListBuildsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -956,6 +979,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     let target: str = "/v1/domains"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.ListDomains", method: "Sproutboat/ListDomains", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -984,6 +1008,7 @@ pub fn list_notices(req: ListNoticesRequest) -> ListNoticesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.ListNotices", method: "Sproutboat/ListNotices", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/notices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notices_match(f) }, { res, mode => distilled.json_body<ListNoticesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1036,7 @@ pub fn list_secrets(req: ListSecretsRequest) -> ListSecretsResponse
     target.push("/secrets")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.ListSecrets", method: "Sproutboat/ListSecrets", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/secrets")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_secrets_match(f) }, { res, mode => distilled.json_body<ListSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1057,6 +1083,7 @@ pub fn patch_routes(req: PatchRoutesRequest) -> PatchRoutesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.PatchRoutes", method: "Sproutboat/PatchRoutes", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/routes")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_routes_match(f) }, { res, mode => distilled.json_body<PatchRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1111,6 +1138,7 @@ pub fn patch_secrets(req: PatchSecretsRequest) -> PatchSecretsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.PatchSecrets", method: "Sproutboat/PatchSecrets", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/secrets")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], ["set"], [], []) }
     match move distilled.execute(op, to, call, { f => patch_secrets_match(f) }, { res, mode => distilled.json_body<PatchSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1195,6 +1223,7 @@ pub fn put_app(req: PutAppRequest) -> GenerationWritten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.PutApp", method: "Sproutboat/PutApp", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project))], ["secrets", "set"], [], []) }
     match move distilled.execute(op, to, call, { f => put_app_match(f) }, { res, mode => distilled.json_body<GenerationWritten>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1250,6 +1279,7 @@ pub fn put_asset_blob(req: PutAssetBlobRequest) -> Stored
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.PutAssetBlob", method: "Sproutboat/PutAssetBlob", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/assets/blobs/{sha256}")), ("sproutboat.sha256", .Str(req.sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sha256", distilled.to_value(req.sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_asset_blob_match(f) }, { res, mode => distilled.json_body<Stored>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1303,6 +1333,7 @@ pub fn put_asset_manifest(req: PutAssetManifestRequest) -> PutAssetManifestRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.PutAssetManifest", method: "Sproutboat/PutAssetManifest", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/assets/manifests/{sha256}")), ("sproutboat.sha256", .Str(req.sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sha256", distilled.to_value(req.sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_asset_manifest_match(f) }, { res, mode => distilled.json_body<PutAssetManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1357,6 +1388,7 @@ pub fn put_r2_object(req: PutR2ObjectRequest) -> PutR2ObjectResponse
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.PutR2Object", method: "Sproutboat/PutR2Object", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/r2/{bucket}/objects")), ("sproutboat.project", .Str(req.project.clone())), ("sproutboat.bucket", .Str(req.bucket.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("bucket", distilled.to_value(req.bucket)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_r2_object_match(f) }, { res, mode => distilled.json_body<PutR2ObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1413,6 +1445,7 @@ pub fn put_secret(req: PutSecretRequest) -> SecretWritten
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.PutSecret", method: "Sproutboat/PutSecret", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/secrets/{name}")), ("sproutboat.project", .Str(req.project.clone())), ("sproutboat.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("name", distilled.to_value(req.name))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => put_secret_match(f) }, { res, mode => distilled.json_body<SecretWritten>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1496,7 @@ pub fn put_source(req: PutSourceRequest) -> Stored
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.PutSource", method: "Sproutboat/PutSource", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/sources/{sha256}")), ("sproutboat.sha256", .Str(req.sha256.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sha256", distilled.to_value(req.sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_source_match(f) }, { res, mode => distilled.json_body<Stored>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1565,7 @@ pub fn query_d1(req: QueryD1Request) -> QueryD1Response
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sproutboat.QueryD1", method: "Sproutboat/QueryD1", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/d1/{binding}/query")), ("sproutboat.project", .Str(req.project.clone())), ("sproutboat.binding", .Str(req.binding.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("binding", distilled.to_value(req.binding))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_d1_match(f) }, { res, mode => distilled.json_body<QueryD1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1574,6 +1609,7 @@ pub fn revoke_self(req: RevokeSelfRequest) -> RevokeSelfResponse
     let target: str = "/v1/keys/self"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sproutboat.RevokeSelf", method: "Sproutboat/RevokeSelf", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/keys/self"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_self_match(f) }, { res, mode => distilled.json_body<RevokeSelfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1620,6 +1656,7 @@ pub fn stream_build_events(req: StreamBuildEventsRequest, f: (move BuildStreamEv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.StreamBuildEvents", method: "Sproutboat/StreamBuildEvents", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/builds/{id}/events")), ("sproutboat.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.stream<BuildStreamEvent>(op, to, call, { f => stream_build_events_match(f) }, .Sse(distilled.SseOptions { done: .Some("[DONE]"), last: ["done", "error"], envelope: true }), { move item => f(move item)? })? {
         .Done(_) => {}
         .Failed { failure, found } => match found.id {
@@ -1687,6 +1724,7 @@ pub fn tail_app(req: TailAppRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.TailApp", method: "Sproutboat/TailApp", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/tail")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("status", distilled.told(req.status)), ("method", distilled.told(req.method)), ("outcome", distilled.told(req.outcome)), ("sampling-rate", distilled.told(req.sampling_rate)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tail_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1751,6 +1789,7 @@ pub fn tail_app_invocations(req: TailAppInvocationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sproutboat.TailAppInvocations", method: "Sproutboat/TailAppInvocations", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/apps/{project}/invocations/tail")), ("sproutboat.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project", distilled.to_value(req.project)), ("status", distilled.told(req.status)), ("method", distilled.told(req.method)), ("handler", distilled.told(req.handler)), ("path", distilled.told(req.path)), ("search", distilled.told(req.search)), ("level", distilled.told(req.level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tail_app_invocations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1795,6 +1834,7 @@ pub fn verify_domain(req: VerifyDomainRequest) -> DomainClaim
     target.push("/verify")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sproutboat.VerifyDomain", method: "Sproutboat/VerifyDomain", system: "sproutboat-api", attributes: [("url.template", .Str("/v1/domains/{host}/verify")), ("sproutboat.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_domain_match(f) }, { res, mode => distilled.json_body<DomainClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

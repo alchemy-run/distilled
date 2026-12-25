@@ -32,6 +32,7 @@ pub fn change_org_membership(req: ChangeOrgMembershipRequest) -> ChangeOrgMember
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Npm.ChangeOrgMembership", method: "Org/ChangeOrgMembership", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/user")), ("npm.org_name", .Str(req.org_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_org_membership_match(f) }, { res, mode => distilled.json_body<ChangeOrgMembershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn delete_org_membership(req: DeleteOrgMembershipRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Npm.DeleteOrgMembership", method: "Org/DeleteOrgMembership", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/user")), ("npm.org_name", .Str(req.org_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_org_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_org_membership(req: GetOrgMembershipRequest) -> Map<str, str>
     target.push("/user")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetOrgMembership", method: "Org/GetOrgMembership", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/user")), ("npm.org_name", .Str(req.org_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)

@@ -32,6 +32,7 @@ pub fn migrate_dedibox_hosting(req: MigrateDediboxHostingRequest) -> Hosting
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.MigrateDediboxHosting", method: "WebhostingDediboxV1/MigrateDediboxHosting", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("domain", distilled.to_value(req.domain))], ["token"], ["one_time_password", "one_time_password_b64"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Hosting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

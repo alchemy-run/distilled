@@ -28,6 +28,7 @@ pub fn delete_file(req: DeleteFileRequest) -> StorageStatus
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bunny.DeleteFile", method: "Storage/DeleteFile", system: "bunny-api", attributes: [("url.template", .Str("/{storageZoneName}/{path+}")), ("bunny.storage_zone_name", .Str(req.storage_zone_name.clone())), ("bunny.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storageZoneName", distilled.to_value(req.storage_zone_name)), ("path", distilled.to_value(req.path)), ("allowRootDelete", distilled.told(req.allow_root_delete)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_match(f) }, { res, mode => distilled.json_body<StorageStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn download_file(req: DownloadFileRequest, f: ([u8]) -> () fails E) -> http.
     distilled.push_greedy_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Bunny.DownloadFile", method: "Storage/DownloadFile", system: "bunny-api", attributes: [("url.template", .Str("/{storageZoneName}/{path+}")), ("bunny.storage_zone_name", .Str(req.storage_zone_name.clone())), ("bunny.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storageZoneName", distilled.to_value(req.storage_zone_name)), ("path", distilled.to_value(req.path)), ("region", distilled.told(req.r#region))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => download_file_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -85,6 +87,7 @@ pub fn list_files(req: ListFilesRequest) -> Vec<StorageObject>
         distilled.set_fact(mut facts, "bunny.path", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "Bunny.ListFiles", method: "Storage/ListFiles", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("storageZoneName", distilled.to_value(req.storage_zone_name)), ("path", distilled.told(req.path)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<StorageObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn upload_file(req: UploadFileRequest) -> StorageStatus
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bunny.UploadFile", method: "Storage/UploadFile", system: "bunny-api", attributes: [("url.template", .Str("/{storageZoneName}/{path+}")), ("bunny.storage_zone_name", .Str(req.storage_zone_name.clone())), ("bunny.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storageZoneName", distilled.to_value(req.storage_zone_name)), ("path", distilled.to_value(req.path)), ("Checksum", distilled.told(req.checksum)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_file_match(f) }, { res, mode => distilled.json_body<StorageStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

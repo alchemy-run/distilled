@@ -38,6 +38,7 @@ pub fn create_harness_workspace(req: CreateHarnessWorkspaceRequest) -> CreateWor
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.CreateHarnessWorkspace", method: "DigitalOcean/CreateHarnessWorkspace", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/harness-runtime/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_harness_workspace_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn create_vpc_subnet(req: CreateVpcSubnetRequest) -> CreateVpcSubnetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.CreateVpcSubnet", method: "DigitalOcean/CreateVpcSubnet", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_subnet_match(f) }, { res, mode => distilled.json_body<CreateVpcSubnetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +114,7 @@ pub fn create_vpc_subnet_route(req: CreateVpcSubnetRouteRequest) -> CreateVpcSub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.CreateVpcSubnetRoute", method: "DigitalOcean/CreateVpcSubnetRoute", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone())), ("digitalocean.subnet_uuid", .Str(req.subnet_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("subnet_uuid", distilled.to_value(req.subnet_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_subnet_route_match(f) }, { res, mode => distilled.json_body<CreateVpcSubnetRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn delete_harness_workspace(req: DeleteHarnessWorkspaceRequest) -> ()
     distilled.push_label(mut target, "workspace_id", req.workspace_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DigitalOcean.DeleteHarnessWorkspace", method: "DigitalOcean/DeleteHarnessWorkspace", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/harness-runtime/workspaces/{workspace_id}")), ("digitalocean.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_harness_workspace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +174,7 @@ pub fn delete_vpc_subnet(req: DeleteVpcSubnetRequest) -> ()
     distilled.push_label(mut target, "subnet_uuid", req.subnet_uuid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DigitalOcean.DeleteVpcSubnet", method: "DigitalOcean/DeleteVpcSubnet", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone())), ("digitalocean.subnet_uuid", .Str(req.subnet_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("subnet_uuid", distilled.to_value(req.subnet_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_subnet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +204,7 @@ pub fn delete_vpc_subnet_route(req: DeleteVpcSubnetRouteRequest) -> ()
     distilled.push_label(mut target, "route_uuid", req.route_uuid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DigitalOcean.DeleteVpcSubnetRoute", method: "DigitalOcean/DeleteVpcSubnetRoute", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone())), ("digitalocean.subnet_uuid", .Str(req.subnet_uuid.clone())), ("digitalocean.route_uuid", .Str(req.route_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("subnet_uuid", distilled.to_value(req.subnet_uuid)), ("route_uuid", distilled.to_value(req.route_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_subnet_route_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +231,7 @@ pub fn get_harness_workspace(req: GetHarnessWorkspaceRequest) -> GetWorkspaceRes
     distilled.push_label(mut target, "workspace_id", req.workspace_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetHarnessWorkspace", method: "DigitalOcean/GetHarnessWorkspace", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/harness-runtime/workspaces/{workspace_id}")), ("digitalocean.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_harness_workspace_match(f) }, { res, mode => distilled.json_body<GetWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +259,7 @@ pub fn get_vpc_subnet(req: GetVpcSubnetRequest) -> GetVpcSubnetResponse
     distilled.push_label(mut target, "subnet_uuid", req.subnet_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetVpcSubnet", method: "DigitalOcean/GetVpcSubnet", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone())), ("digitalocean.subnet_uuid", .Str(req.subnet_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("subnet_uuid", distilled.to_value(req.subnet_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpc_subnet_match(f) }, { res, mode => distilled.json_body<GetVpcSubnetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +302,7 @@ pub fn list_catalog_group_skus(req: ListCatalogGroupSkusRequest) -> ListCatalogG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.ListCatalogGroupSkus", method: "DigitalOcean/ListCatalogGroupSkus", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/catalog/product-groups/{group_id}/skus")), ("digitalocean.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id)), ("filter", distilled.told(req.filter)), ("max_monthly_price", distilled.told(req.max_monthly_price)), ("skus", distilled.told(req.skus)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_group_skus_match(f) }, { res, mode => distilled.json_body<ListCatalogGroupSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +329,7 @@ pub fn list_catalog_product_groups(req: ListCatalogProductGroupsRequest) -> List
     let target: str = "/v2/catalog/product-groups"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.ListCatalogProductGroups", method: "DigitalOcean/ListCatalogProductGroups", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/catalog/product-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_product_groups_match(f) }, { res, mode => distilled.json_body<ListCatalogProductGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +355,7 @@ pub fn list_catalog_products(req: ListCatalogProductsRequest) -> ListCatalogProd
     distilled.push_query(mut target, "sku", req.sku)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.ListCatalogProducts", method: "DigitalOcean/ListCatalogProducts", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/catalog/products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sku", distilled.to_value(req.sku))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_products_match(f) }, { res, mode => distilled.json_body<ListCatalogProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +395,7 @@ pub fn list_catalog_skus(req: ListCatalogSkusRequest) -> ListCatalogSkusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.ListCatalogSkus", method: "DigitalOcean/ListCatalogSkus", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/catalog/skus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter", distilled.told(req.filter)), ("max_monthly_price", distilled.told(req.max_monthly_price)), ("skus", distilled.told(req.skus)), ("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_skus_match(f) }, { res, mode => distilled.json_body<ListCatalogSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +430,7 @@ pub fn list_harness_workspaces(req: ListHarnessWorkspacesRequest) -> ListWorkspa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.ListHarnessWorkspaces", method: "DigitalOcean/ListHarnessWorkspaces", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/harness-runtime/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_size", distilled.told(req.page_size)), ("page_token", distilled.told(req.page_token)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_harness_workspaces_match(f) }, { res, mode => distilled.json_body<ListWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +464,7 @@ pub fn list_vpc_routes(req: ListVpcRoutesRequest) -> ListVpcRoutesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.ListVpcRoutes", method: "DigitalOcean/ListVpcRoutes", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/routes")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_routes_match(f) }, { res, mode => distilled.json_body<ListVpcRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +538,7 @@ pub fn list_vpc_subnet_members(req: ListVpcSubnetMembersRequest) -> ListVpcSubne
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.ListVpcSubnetMembers", method: "DigitalOcean/ListVpcSubnetMembers", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/members")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone())), ("digitalocean.subnet_uuid", .Str(req.subnet_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("subnet_uuid", distilled.to_value(req.subnet_uuid)), ("resource_type", distilled.told(req.resource_type)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_subnet_members_match(f) }, { res, mode => distilled.json_body<ListVpcSubnetMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +607,7 @@ pub fn list_vpc_subnet_routes(req: ListVpcSubnetRoutesRequest) -> ListVpcSubnetR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.ListVpcSubnetRoutes", method: "DigitalOcean/ListVpcSubnetRoutes", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone())), ("digitalocean.subnet_uuid", .Str(req.subnet_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("subnet_uuid", distilled.to_value(req.subnet_uuid)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_subnet_routes_match(f) }, { res, mode => distilled.json_body<ListVpcSubnetRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +673,7 @@ pub fn list_vpc_subnets(req: ListVpcSubnetsRequest) -> ListVpcSubnetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.ListVpcSubnets", method: "DigitalOcean/ListVpcSubnets", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_subnets_match(f) }, { res, mode => distilled.json_body<ListVpcSubnetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +740,7 @@ pub fn update_vpc_subnet(req: UpdateVpcSubnetRequest) -> UpdateVpcSubnetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.UpdateVpcSubnet", method: "DigitalOcean/UpdateVpcSubnet", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone())), ("digitalocean.subnet_uuid", .Str(req.subnet_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("subnet_uuid", distilled.to_value(req.subnet_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpc_subnet_match(f) }, { res, mode => distilled.json_body<UpdateVpcSubnetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +779,7 @@ pub fn update_vpc_subnet_route(req: UpdateVpcSubnetRouteRequest) -> UpdateVpcSub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.UpdateVpcSubnetRoute", method: "DigitalOcean/UpdateVpcSubnetRoute", system: "digitalocean-api", attributes: [("url.template", .Str("/v2/vpcs/{vpc_uuid}/subnets/{subnet_uuid}/routes/{route_uuid}")), ("digitalocean.vpc_uuid", .Str(req.vpc_uuid.clone())), ("digitalocean.subnet_uuid", .Str(req.subnet_uuid.clone())), ("digitalocean.route_uuid", .Str(req.route_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vpc_uuid", distilled.to_value(req.vpc_uuid)), ("subnet_uuid", distilled.to_value(req.subnet_uuid)), ("route_uuid", distilled.to_value(req.route_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpc_subnet_route_match(f) }, { res, mode => distilled.json_body<UpdateVpcSubnetRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

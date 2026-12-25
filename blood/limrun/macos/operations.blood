@@ -28,6 +28,7 @@ pub fn add_trusted_ca_certificate(req: AddTrustedCaCertificateRequest) -> Truste
     headers.push(("Content-Type", "application/x-pem-file"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Limrun.AddTrustedCaCertificate", method: "LimrunMacos/AddTrustedCaCertificate", system: "limrun-api", attributes: [("url.template", .Str("/trusted-cas"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_trusted_ca_certificate_match(f) }, { res, mode => distilled.json_body<TrustedCaCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn cancel_exec(req: CancelExecRequest) -> Ok
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Limrun.CancelExec", method: "LimrunMacos/CancelExec", system: "limrun-api", attributes: [("url.template", .Str("/exec/{execId}/cancel")), ("limrun.exec_id", .Str(req.exec_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("execId", distilled.to_value(req.exec_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_exec_match(f) }, { res, mode => distilled.json_body<Ok>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn create_exec(req: CreateExecRequest) -> Exec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.CreateExec", method: "LimrunMacos/CreateExec", system: "limrun-api", attributes: [("url.template", .Str("/exec"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["envFromSecret", "fileFromSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_exec_match(f) }, { res, mode => distilled.json_body<Exec>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn delete_file(req: DeleteFileRequest) -> Ok
     distilled.push_query(mut target, "path", req.path)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.DeleteFile", method: "LimrunMacos/DeleteFile", system: "limrun-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_match(f) }, { res, mode => distilled.json_body<Ok>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +157,7 @@ pub fn get_exec_events(req: GetExecEventsRequest, f: ([u8]) -> () fails E) -> ht
     target.push("/events")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Limrun.GetExecEvents", method: "LimrunMacos/GetExecEvents", system: "limrun-api", attributes: [("url.template", .Str("/exec/{execId}/events")), ("limrun.exec_id", .Str(req.exec_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("execId", distilled.to_value(req.exec_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_exec_events_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -185,6 +190,7 @@ pub fn get_file(req: GetFileRequest, f: ([u8]) -> () fails E) -> http.ClientHead
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Limrun.GetFile", method: "LimrunMacos/GetFile", system: "limrun-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path)), ("archive", distilled.told(req.archive))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_file_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -211,6 +217,7 @@ pub fn get_snapshot_status(req: GetSnapshotStatusRequest) -> SnapshotStatus
     let target: str = "/snapshot"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetSnapshotStatus", method: "LimrunMacos/GetSnapshotStatus", system: "limrun-api", attributes: [("url.template", .Str("/snapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_status_match(f) }, { res, mode => distilled.json_body<SnapshotStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +243,7 @@ pub fn get_tunnel_status(req: GetTunnelStatusRequest) -> TunnelStatus
     let target: str = "/tunnel/status"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.GetTunnelStatus", method: "LimrunMacos/GetTunnelStatus", system: "limrun-api", attributes: [("url.template", .Str("/tunnel/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tunnel_status_match(f) }, { res, mode => distilled.json_body<TunnelStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +272,7 @@ pub fn list_files(req: ListFilesRequest) -> FileList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Limrun.ListFiles", method: "LimrunMacos/ListFiles", system: "limrun-api", attributes: [("url.template", .Str("/files/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_files_match(f) }, { res, mode => distilled.json_body<FileList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +304,7 @@ pub fn put_file(req: PutFileRequest) -> WrittenFile
     headers.push(("Content-Type", "application/octet-stream"))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Limrun.PutFile", method: "LimrunMacos/PutFile", system: "limrun-api", attributes: [("url.template", .Str("/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_file_match(f) }, { res, mode => distilled.json_body<WrittenFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +342,7 @@ pub fn restore_snapshot(req: RestoreSnapshotRequest) -> SnapshotStatus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Limrun.RestoreSnapshot", method: "LimrunMacos/RestoreSnapshot", system: "limrun-api", attributes: [("url.template", .Str("/snapshot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["encryptionKey"], [], []) }
     match move distilled.execute(op, to, call, { f => restore_snapshot_match(f) }, { res, mode => distilled.json_body<SnapshotStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +371,7 @@ pub fn stop_tunnel(req: StopTunnelRequest) -> ()
     distilled.push_label(mut target, "tunnelId", req.tunnel_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Limrun.StopTunnel", method: "LimrunMacos/StopTunnel", system: "limrun-api", attributes: [("url.template", .Str("/tunnel/{tunnelId}")), ("limrun.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tunnelId", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_tunnel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

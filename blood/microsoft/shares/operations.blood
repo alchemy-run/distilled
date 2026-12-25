@@ -23,6 +23,7 @@ pub fn add_copy(req: AddCopyRequest) -> Option<ContentType>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AddCopy", method: "Shares/AddCopy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/addCopy")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ContentType>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn add_copy_from_content_type_hub(req: AddCopyFromContentTypeHubRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AddCopyFromContentTypeHub", method: "Shares/AddCopyFromContentTypeHub", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/addCopyFromContentTypeHub")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ContentType>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn associate_with_hub_sites(req: AssociateWithHubSitesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AssociateWithHubSites", method: "Shares/AssociateWithHubSites", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/associateWithHubSites")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -103,6 +106,7 @@ pub fn copy_to_default_content_location(req: CopyToDefaultContentLocationRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CopyToDefaultContentLocation", method: "Shares/CopyToDefaultContentLocation", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/copyToDefaultContentLocation")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -129,6 +133,7 @@ pub fn create_column_links(req: CreateColumnLinksRequest) -> CreateColumnLinksRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateColumnLinks", method: "Shares/CreateColumnLinks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columnLinks")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateColumnLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn create_columns(req: CreateColumnsRequest) -> CreateColumnsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateColumns", method: "Shares/CreateColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/columns")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -220,6 +226,7 @@ pub fn create_content_types(req: CreateContentTypesRequest) -> CreateContentType
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateContentTypes", method: "Shares/CreateContentTypes", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateContentTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -276,6 +283,7 @@ pub fn create_content_types_columns(req: CreateContentTypesColumnsRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateContentTypesColumns", method: "Shares/CreateContentTypesColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columns")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateContentTypesColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -309,6 +317,7 @@ pub fn create_document_set_versions(req: CreateDocumentSetVersionsRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDocumentSetVersions", method: "Shares/CreateDocumentSetVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDocumentSetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -344,6 +353,7 @@ pub fn create_items(req: CreateItemsRequest) -> CreateItemsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateItems", method: "Shares/CreateItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -380,6 +390,7 @@ pub fn create_items_permissions(req: CreateItemsPermissionsRequest) -> CreateIte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateItemsPermissions", method: "Shares/CreateItemsPermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/permissions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateItemsPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -411,6 +422,7 @@ pub fn create_link(req: CreateLinkRequest) -> Option<Permission>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateLink", method: "Shares/CreateLink", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/createLink")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Permission>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -443,6 +455,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateOperations", method: "Shares/CreateOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/operations")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -477,6 +490,7 @@ pub fn create_permissions(req: CreatePermissionsRequest) -> CreatePermissionsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreatePermissions", method: "Shares/CreatePermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/permissions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreatePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -508,6 +522,7 @@ pub fn create_shared_drive_item(req: CreateSharedDriveItemRequest) -> CreateShar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateSharedDriveItem", method: "Shares/CreateSharedDriveItem", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateSharedDriveItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -548,6 +563,7 @@ pub fn create_subscriptions(req: CreateSubscriptionsRequest) -> CreateSubscripti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateSubscriptions", method: "Shares/CreateSubscriptions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/subscriptions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], ["webPushEncryptionSecret"], ["webPushEncryptionSecret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -576,6 +592,7 @@ pub fn create_versions(req: CreateVersionsRequest) -> CreateVersionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateVersions", method: "Shares/CreateVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -599,6 +616,7 @@ pub fn delete_column_links(req: DeleteColumnLinksRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteColumnLinks", method: "Shares/DeleteColumnLinks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columnLinks/{columnLinkId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone())), ("microsoft_graph.column_link_id", .Str(req.column_link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("columnLinkId", distilled.to_value(req.column_link_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -620,6 +638,7 @@ pub fn delete_columns(req: DeleteColumnsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteColumns", method: "Shares/DeleteColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/columns/{columnDefinitionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.column_definition_id", .Str(req.column_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("columnDefinitionId", distilled.to_value(req.column_definition_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -641,6 +660,7 @@ pub fn delete_content_types(req: DeleteContentTypesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteContentTypes", method: "Shares/DeleteContentTypes", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -664,6 +684,7 @@ pub fn delete_content_types_columns(req: DeleteContentTypesColumnsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteContentTypesColumns", method: "Shares/DeleteContentTypesColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columns/{columnDefinitionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone())), ("microsoft_graph.column_definition_id", .Str(req.column_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("columnDefinitionId", distilled.to_value(req.column_definition_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -687,6 +708,7 @@ pub fn delete_document_set_versions(req: DeleteDocumentSetVersionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDocumentSetVersions", method: "Shares/DeleteDocumentSetVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions/{documentSetVersionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.document_set_version_id", .Str(req.document_set_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("documentSetVersionId", distilled.to_value(req.document_set_version_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -711,6 +733,7 @@ pub fn delete_document_set_versions_fields(req: DeleteDocumentSetVersionsFieldsR
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDocumentSetVersionsFields", method: "Shares/DeleteDocumentSetVersionsFields", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions/{documentSetVersionId}/fields")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.document_set_version_id", .Str(req.document_set_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("documentSetVersionId", distilled.to_value(req.document_set_version_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -732,6 +755,7 @@ pub fn delete_drive_item_content(req: DeleteDriveItemContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDriveItemContent", method: "Shares/DeleteDriveItemContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/driveItem/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -754,6 +778,7 @@ pub fn delete_fields(req: DeleteFieldsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteFields", method: "Shares/DeleteFields", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/fields")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -775,6 +800,7 @@ pub fn delete_items(req: DeleteItemsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteItems", method: "Shares/DeleteItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -798,6 +824,7 @@ pub fn delete_items_content(req: DeleteItemsContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteItemsContent", method: "Shares/DeleteItemsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/items/{driveItemId}/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.drive_item_id", .Str(req.drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("driveItemId", distilled.to_value(req.drive_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -821,6 +848,7 @@ pub fn delete_items_drive_item_content(req: DeleteItemsDriveItemContentRequest) 
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteItemsDriveItemContent", method: "Shares/DeleteItemsDriveItemContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/driveItem/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -844,6 +872,7 @@ pub fn delete_items_permissions(req: DeleteItemsPermissionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteItemsPermissions", method: "Shares/DeleteItemsPermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/permissions/{permissionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("permissionId", distilled.to_value(req.permission_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -864,6 +893,7 @@ pub fn delete_list(req: DeleteListRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteList", method: "Shares/DeleteList", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -885,6 +915,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteOperations", method: "Shares/DeleteOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/operations/{richLongRunningOperationId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.rich_long_running_operation_id", .Str(req.rich_long_running_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("richLongRunningOperationId", distilled.to_value(req.rich_long_running_operation_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -905,6 +936,7 @@ pub fn delete_permission(req: DeletePermissionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePermission", method: "Shares/DeletePermission", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/permission")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -926,6 +958,7 @@ pub fn delete_permissions(req: DeletePermissionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePermissions", method: "Shares/DeletePermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/permissions/{permissionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("permissionId", distilled.to_value(req.permission_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -947,6 +980,7 @@ pub fn delete_root_content(req: DeleteRootContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRootContent", method: "Shares/DeleteRootContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/root/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -966,6 +1000,7 @@ pub fn delete_shared_drive_item(req: DeleteSharedDriveItemRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSharedDriveItem", method: "Shares/DeleteSharedDriveItem", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -987,6 +1022,7 @@ pub fn delete_subscriptions(req: DeleteSubscriptionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSubscriptions", method: "Shares/DeleteSubscriptions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/subscriptions/{subscriptionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1010,6 +1046,7 @@ pub fn delete_versions(req: DeleteVersionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteVersions", method: "Shares/DeleteVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions/{listItemVersionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.list_item_version_id", .Str(req.list_item_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("listItemVersionId", distilled.to_value(req.list_item_version_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1034,6 +1071,7 @@ pub fn delete_versions_fields(req: DeleteVersionsFieldsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteVersionsFields", method: "Shares/DeleteVersionsFields", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions/{listItemVersionId}/fields")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.list_item_version_id", .Str(req.list_item_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("listItemVersionId", distilled.to_value(req.list_item_version_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1091,6 +1129,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "Shares/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/delta()")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1174,6 +1213,7 @@ pub fn get_activities_by_interval(req: GetActivitiesByIntervalRequest) -> GetAct
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetActivitiesByInterval", method: "Shares/GetActivitiesByInterval", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/getActivitiesByInterval()")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetActivitiesByIntervalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1236,6 +1276,7 @@ pub fn get_analytics(req: GetAnalyticsRequest) -> GetAnalyticsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAnalytics", method: "Shares/GetAnalytics", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/analytics")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAnalyticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1264,6 +1305,7 @@ pub fn get_base(req: GetBaseRequest) -> GetBaseResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBase", method: "Shares/GetBase", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/base")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1294,6 +1336,7 @@ pub fn get_base_types(req: GetBaseTypesRequest) -> GetBaseTypesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBaseTypes", method: "Shares/GetBaseTypes", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/baseTypes/{contentTypeId1}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone())), ("microsoft_graph.content_type_id1", .Str(req.content_type_id1.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("contentTypeId1", distilled.to_value(req.content_type_id1)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBaseTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1318,6 +1361,7 @@ pub fn get_base_types_count(req: GetBaseTypesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBaseTypesCount", method: "Shares/GetBaseTypesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/baseTypes/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1347,6 +1391,7 @@ pub fn get_column_links(req: GetColumnLinksRequest) -> GetColumnLinksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetColumnLinks", method: "Shares/GetColumnLinks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columnLinks/{columnLinkId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone())), ("microsoft_graph.column_link_id", .Str(req.column_link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("columnLinkId", distilled.to_value(req.column_link_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetColumnLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1371,6 +1416,7 @@ pub fn get_column_links_count(req: GetColumnLinksCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetColumnLinksCount", method: "Shares/GetColumnLinksCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columnLinks/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1400,6 +1446,7 @@ pub fn get_column_positions(req: GetColumnPositionsRequest) -> GetColumnPosition
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetColumnPositions", method: "Shares/GetColumnPositions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columnPositions/{columnDefinitionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone())), ("microsoft_graph.column_definition_id", .Str(req.column_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("columnDefinitionId", distilled.to_value(req.column_definition_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetColumnPositionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1424,6 +1471,7 @@ pub fn get_column_positions_count(req: GetColumnPositionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetColumnPositionsCount", method: "Shares/GetColumnPositionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columnPositions/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1451,6 +1499,7 @@ pub fn get_columns(req: GetColumnsRequest) -> GetColumnsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetColumns", method: "Shares/GetColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/columns/{columnDefinitionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.column_definition_id", .Str(req.column_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("columnDefinitionId", distilled.to_value(req.column_definition_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1473,6 +1522,7 @@ pub fn get_columns_count(req: GetColumnsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetColumnsCount", method: "Shares/GetColumnsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/columns/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1503,6 +1553,7 @@ pub fn get_columns_source_column(req: GetColumnsSourceColumnRequest) -> GetColum
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetColumnsSourceColumn", method: "Shares/GetColumnsSourceColumn", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columns/{columnDefinitionId}/sourceColumn")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone())), ("microsoft_graph.column_definition_id", .Str(req.column_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("columnDefinitionId", distilled.to_value(req.column_definition_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetColumnsSourceColumnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1556,6 +1607,7 @@ pub fn get_compatible_hub_content_types(req: GetCompatibleHubContentTypesRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCompatibleHubContentTypes", method: "Shares/GetCompatibleHubContentTypes", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/getCompatibleHubContentTypes()")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetCompatibleHubContentTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1617,6 +1669,7 @@ pub fn get_content_types(req: GetContentTypesRequest) -> GetContentTypesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetContentTypes", method: "Shares/GetContentTypes", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetContentTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1646,6 +1699,7 @@ pub fn get_content_types_columns(req: GetContentTypesColumnsRequest) -> GetConte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetContentTypesColumns", method: "Shares/GetContentTypesColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columns/{columnDefinitionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone())), ("microsoft_graph.column_definition_id", .Str(req.column_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("columnDefinitionId", distilled.to_value(req.column_definition_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetContentTypesColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1670,6 +1724,7 @@ pub fn get_content_types_columns_count(req: GetContentTypesColumnsCountRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetContentTypesColumnsCount", method: "Shares/GetContentTypesColumnsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columns/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1692,6 +1747,7 @@ pub fn get_content_types_count(req: GetContentTypesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetContentTypesCount", method: "Shares/GetContentTypesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1712,6 +1768,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Shares/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1738,6 +1795,7 @@ pub fn get_created_by_user(req: GetCreatedByUserRequest) -> GetCreatedByUserResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCreatedByUser", method: "Shares/GetCreatedByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/createdByUser")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetCreatedByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1766,6 +1824,7 @@ pub fn get_created_by_user_mailbox_settings(req: GetCreatedByUserMailboxSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCreatedByUserMailboxSettings", method: "Shares/GetCreatedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/createdByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1788,6 +1847,7 @@ pub fn get_created_by_user_service_provisioning_errors_count(req: GetCreatedByUs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCreatedByUserServiceProvisioningErrorsCount", method: "Shares/GetCreatedByUserServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/createdByUser/serviceProvisioningErrors/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1818,6 +1878,7 @@ pub fn get_document_set_versions(req: GetDocumentSetVersionsRequest) -> GetDocum
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDocumentSetVersions", method: "Shares/GetDocumentSetVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions/{documentSetVersionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.document_set_version_id", .Str(req.document_set_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("documentSetVersionId", distilled.to_value(req.document_set_version_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDocumentSetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1842,6 +1903,7 @@ pub fn get_document_set_versions_count(req: GetDocumentSetVersionsCountRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDocumentSetVersionsCount", method: "Shares/GetDocumentSetVersionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1872,6 +1934,7 @@ pub fn get_document_set_versions_fields(req: GetDocumentSetVersionsFieldsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDocumentSetVersionsFields", method: "Shares/GetDocumentSetVersionsFields", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions/{documentSetVersionId}/fields")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.document_set_version_id", .Str(req.document_set_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("documentSetVersionId", distilled.to_value(req.document_set_version_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDocumentSetVersionsFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1899,6 +1962,7 @@ pub fn get_drive(req: GetDriveRequest) -> GetDriveResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDrive", method: "Shares/GetDrive", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/drive")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDriveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1927,6 +1991,7 @@ pub fn get_drive_item(req: GetDriveItemRequest) -> GetDriveItemResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDriveItem", method: "Shares/GetDriveItem", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/driveItem")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDriveItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1947,6 +2012,7 @@ pub fn get_drive_item_content(req: GetDriveItemContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDriveItemContent", method: "Shares/GetDriveItemContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/driveItem/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1975,6 +2041,7 @@ pub fn get_fields(req: GetFieldsRequest) -> GetFieldsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFields", method: "Shares/GetFields", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/fields")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2003,6 +2070,7 @@ pub fn get_items(req: GetItemsRequest) -> GetItemsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItems", method: "Shares/GetItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/items/{driveItemId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.drive_item_id", .Str(req.drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("driveItemId", distilled.to_value(req.drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2025,6 +2093,7 @@ pub fn get_items_content(req: GetItemsContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsContent", method: "Shares/GetItemsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/items/{driveItemId}/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.drive_item_id", .Str(req.drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("driveItemId", distilled.to_value(req.drive_item_id)), ("$$format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2047,6 +2116,7 @@ pub fn get_items_count(req: GetItemsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsCount", method: "Shares/GetItemsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/items/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2075,6 +2145,7 @@ pub fn get_items_created_by_user(req: GetItemsCreatedByUserRequest) -> GetItemsC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsCreatedByUser", method: "Shares/GetItemsCreatedByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/createdByUser")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetItemsCreatedByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2105,6 +2176,7 @@ pub fn get_items_created_by_user_mailbox_settings(req: GetItemsCreatedByUserMail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsCreatedByUserMailboxSettings", method: "Shares/GetItemsCreatedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/createdByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2129,6 +2201,7 @@ pub fn get_items_created_by_user_service_provisioning_errors_count(req: GetItems
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsCreatedByUserServiceProvisioningErrorsCount", method: "Shares/GetItemsCreatedByUserServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/createdByUser/serviceProvisioningErrors/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2158,6 +2231,7 @@ pub fn get_items_drive_item(req: GetItemsDriveItemRequest) -> GetItemsDriveItemR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsDriveItem", method: "Shares/GetItemsDriveItem", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/driveItem")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetItemsDriveItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2180,6 +2254,7 @@ pub fn get_items_drive_item_content(req: GetItemsDriveItemContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsDriveItemContent", method: "Shares/GetItemsDriveItemContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/driveItem/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2208,6 +2283,7 @@ pub fn get_items_last_modified_by_user(req: GetItemsLastModifiedByUserRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsLastModifiedByUser", method: "Shares/GetItemsLastModifiedByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/lastModifiedByUser")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetItemsLastModifiedByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2238,6 +2314,7 @@ pub fn get_items_last_modified_by_user_mailbox_settings(req: GetItemsLastModifie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsLastModifiedByUserMailboxSettings", method: "Shares/GetItemsLastModifiedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/lastModifiedByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2262,6 +2339,7 @@ pub fn get_items_last_modified_by_user_service_provisioning_errors_count(req: Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsLastModifiedByUserServiceProvisioningErrorsCount", method: "Shares/GetItemsLastModifiedByUserServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/lastModifiedByUser/serviceProvisioningErrors/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2291,6 +2369,7 @@ pub fn get_items_permissions(req: GetItemsPermissionsRequest) -> GetItemsPermiss
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsPermissions", method: "Shares/GetItemsPermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/permissions/{permissionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("permissionId", distilled.to_value(req.permission_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetItemsPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2315,6 +2394,7 @@ pub fn get_items_permissions_count(req: GetItemsPermissionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetItemsPermissionsCount", method: "Shares/GetItemsPermissionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/permissions/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2341,6 +2421,7 @@ pub fn get_last_modified_by_user(req: GetLastModifiedByUserRequest) -> GetLastMo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLastModifiedByUser", method: "Shares/GetLastModifiedByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/lastModifiedByUser")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLastModifiedByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2369,6 +2450,7 @@ pub fn get_last_modified_by_user_mailbox_settings(req: GetLastModifiedByUserMail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLastModifiedByUserMailboxSettings", method: "Shares/GetLastModifiedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/lastModifiedByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2391,6 +2473,7 @@ pub fn get_last_modified_by_user_service_provisioning_errors_count(req: GetLastM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLastModifiedByUserServiceProvisioningErrorsCount", method: "Shares/GetLastModifiedByUserServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/lastModifiedByUser/serviceProvisioningErrors/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2417,6 +2500,7 @@ pub fn get_list(req: GetListRequest) -> GetListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetList", method: "Shares/GetList", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2443,6 +2527,7 @@ pub fn get_list_created_by_user(req: GetListCreatedByUserRequest) -> GetListCrea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetListCreatedByUser", method: "Shares/GetListCreatedByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/createdByUser")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetListCreatedByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2469,6 +2554,7 @@ pub fn get_list_item(req: GetListItemRequest) -> GetListItemResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetListItem", method: "Shares/GetListItem", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/listItem")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetListItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2524,6 +2610,7 @@ pub fn get_list_item_activities_by_interval(req: GetListItemActivitiesByInterval
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetListItemActivitiesByInterval", method: "Shares/GetListItemActivitiesByInterval", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/getActivitiesByInterval(startDateTime='{startDateTime}',endDateTime='{endDateTime}',interval='{interval}')")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.start_date_time", .Str(req.start_date_time.clone())), ("microsoft_graph.end_date_time", .Str(req.end_date_time.clone())), ("microsoft_graph.interval", .Str(req.interval.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("startDateTime", distilled.to_value(req.start_date_time)), ("endDateTime", distilled.to_value(req.end_date_time)), ("interval", distilled.to_value(req.interval)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetListItemActivitiesByIntervalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2585,6 +2672,7 @@ pub fn get_list_items(req: GetListItemsRequest) -> GetListItemsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetListItems", method: "Shares/GetListItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetListItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2611,6 +2699,7 @@ pub fn get_list_last_modified_by_user(req: GetListLastModifiedByUserRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetListLastModifiedByUser", method: "Shares/GetListLastModifiedByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/lastModifiedByUser")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetListLastModifiedByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2639,6 +2728,7 @@ pub fn get_list_last_modified_by_user_mailbox_settings(req: GetListLastModifiedB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetListLastModifiedByUserMailboxSettings", method: "Shares/GetListLastModifiedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/lastModifiedByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2661,6 +2751,7 @@ pub fn get_list_last_modified_by_user_service_provisioning_errors_count(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetListLastModifiedByUserServiceProvisioningErrorsCount", method: "Shares/GetListLastModifiedByUserServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/lastModifiedByUser/serviceProvisioningErrors/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2689,6 +2780,7 @@ pub fn get_mailbox_settings(req: GetMailboxSettingsRequest) -> MailboxSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMailboxSettings", method: "Shares/GetMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/createdByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2716,6 +2808,7 @@ pub fn get_operations(req: GetOperationsRequest) -> GetOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOperations", method: "Shares/GetOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/operations/{richLongRunningOperationId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.rich_long_running_operation_id", .Str(req.rich_long_running_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("richLongRunningOperationId", distilled.to_value(req.rich_long_running_operation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2738,6 +2831,7 @@ pub fn get_operations_count(req: GetOperationsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOperationsCount", method: "Shares/GetOperationsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/operations/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2765,6 +2859,7 @@ pub fn get_permission(req: GetPermissionRequest) -> GetPermissionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPermission", method: "Shares/GetPermission", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/permission")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2792,6 +2887,7 @@ pub fn get_permissions(req: GetPermissionsRequest) -> GetPermissionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPermissions", method: "Shares/GetPermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/permissions/{permissionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("permissionId", distilled.to_value(req.permission_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2814,6 +2910,7 @@ pub fn get_permissions_count(req: GetPermissionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPermissionsCount", method: "Shares/GetPermissionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/permissions/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2841,6 +2938,7 @@ pub fn get_root(req: GetRootRequest) -> GetRootResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRoot", method: "Shares/GetRoot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/root")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRootResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2861,6 +2959,7 @@ pub fn get_root_content(req: GetRootContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRootContent", method: "Shares/GetRootContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/root/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2887,6 +2986,7 @@ pub fn get_service_provisioning_errors_count(req: GetServiceProvisioningErrorsCo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetServiceProvisioningErrorsCount", method: "Shares/GetServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/createdByUser/serviceProvisioningErrors/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2914,6 +3014,7 @@ pub fn get_shared_drive_item(req: GetSharedDriveItemRequest) -> GetSharedDriveIt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharedDriveItem", method: "Shares/GetSharedDriveItem", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSharedDriveItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2940,6 +3041,7 @@ pub fn get_site(req: GetSiteRequest) -> GetSiteResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSite", method: "Shares/GetSite", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/site")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2968,6 +3070,7 @@ pub fn get_source_column(req: GetSourceColumnRequest) -> GetSourceColumnResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSourceColumn", method: "Shares/GetSourceColumn", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/columns/{columnDefinitionId}/sourceColumn")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.column_definition_id", .Str(req.column_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("columnDefinitionId", distilled.to_value(req.column_definition_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSourceColumnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2995,6 +3098,7 @@ pub fn get_subscriptions(req: GetSubscriptionsRequest) -> GetSubscriptionsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSubscriptions", method: "Shares/GetSubscriptions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/subscriptions/{subscriptionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["webPushEncryptionSecret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3017,6 +3121,7 @@ pub fn get_subscriptions_count(req: GetSubscriptionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSubscriptionsCount", method: "Shares/GetSubscriptionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/subscriptions/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3034,6 +3139,7 @@ pub fn get_vapid_public_key(req: GetVapidPublicKeyRequest) -> GetVapidPublicKeyR
     target.push("/list/subscriptions/getVapidPublicKey()")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetVapidPublicKey", method: "Shares/GetVapidPublicKey", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/subscriptions/getVapidPublicKey()")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetVapidPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3063,6 +3169,7 @@ pub fn get_versions(req: GetVersionsRequest) -> GetVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetVersions", method: "Shares/GetVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions/{listItemVersionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.list_item_version_id", .Str(req.list_item_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("listItemVersionId", distilled.to_value(req.list_item_version_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3087,6 +3194,7 @@ pub fn get_versions_count(req: GetVersionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetVersionsCount", method: "Shares/GetVersionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions/$$count")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3117,6 +3225,7 @@ pub fn get_versions_fields(req: GetVersionsFieldsRequest) -> GetVersionsFieldsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetVersionsFields", method: "Shares/GetVersionsFields", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions/{listItemVersionId}/fields")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.list_item_version_id", .Str(req.list_item_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("listItemVersionId", distilled.to_value(req.list_item_version_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetVersionsFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3141,6 +3250,7 @@ pub fn grant(req: GrantRequest) -> GrantResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Grant", method: "Shares/Grant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/permission/grant")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3194,6 +3304,7 @@ pub fn is_published(req: IsPublishedRequest) -> IsPublishedResponse
     target.push("/isPublished()")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.IsPublished", method: "Shares/IsPublished", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/isPublished()")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<IsPublishedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3243,6 +3354,7 @@ pub fn items_delta(req: ItemsDeltaRequest) -> ItemsDeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ItemsDelta", method: "Shares/ItemsDelta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/delta(token='{token}')")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("token", distilled.to_value(req.token)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ItemsDeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3327,6 +3439,7 @@ pub fn list_base_types(req: ListBaseTypesRequest) -> ListBaseTypesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListBaseTypes", method: "Shares/ListBaseTypes", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/baseTypes")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListBaseTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3410,6 +3523,7 @@ pub fn list_column_links(req: ListColumnLinksRequest) -> ListColumnLinksResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListColumnLinks", method: "Shares/ListColumnLinks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columnLinks")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListColumnLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3493,6 +3607,7 @@ pub fn list_column_positions(req: ListColumnPositionsRequest) -> ListColumnPosit
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListColumnPositions", method: "Shares/ListColumnPositions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columnPositions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListColumnPositionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3574,6 +3689,7 @@ pub fn list_columns(req: ListColumnsRequest) -> ListColumnsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListColumns", method: "Shares/ListColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/columns")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3655,6 +3771,7 @@ pub fn list_content_types(req: ListContentTypesRequest) -> ListContentTypesRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListContentTypes", method: "Shares/ListContentTypes", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListContentTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3738,6 +3855,7 @@ pub fn list_content_types_columns(req: ListContentTypesColumnsRequest) -> ListCo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListContentTypesColumns", method: "Shares/ListContentTypesColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columns")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListContentTypesColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3821,6 +3939,7 @@ pub fn list_created_by_user_service_provisioning_errors(req: ListCreatedByUserSe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListCreatedByUserServiceProvisioningErrors", method: "Shares/ListCreatedByUserServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/createdByUser/serviceProvisioningErrors")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListCreatedByUserServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3905,6 +4024,7 @@ pub fn list_document_set_versions(req: ListDocumentSetVersionsRequest) -> ListDo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDocumentSetVersions", method: "Shares/ListDocumentSetVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDocumentSetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3987,6 +4107,7 @@ pub fn list_items(req: ListItemsRequest) -> ListItemsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListItems", method: "Shares/ListItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/items")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4072,6 +4193,7 @@ pub fn list_items_created_by_user_service_provisioning_errors(req: ListItemsCrea
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListItemsCreatedByUserServiceProvisioningErrors", method: "Shares/ListItemsCreatedByUserServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/createdByUser/serviceProvisioningErrors")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListItemsCreatedByUserServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4157,6 +4279,7 @@ pub fn list_items_last_modified_by_user_service_provisioning_errors(req: ListIte
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListItemsLastModifiedByUserServiceProvisioningErrors", method: "Shares/ListItemsLastModifiedByUserServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/lastModifiedByUser/serviceProvisioningErrors")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListItemsLastModifiedByUserServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4240,6 +4363,7 @@ pub fn list_items_permissions(req: ListItemsPermissionsRequest) -> ListItemsPerm
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListItemsPermissions", method: "Shares/ListItemsPermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/permissions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListItemsPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4323,6 +4447,7 @@ pub fn list_last_modified_by_user_service_provisioning_errors(req: ListLastModif
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListLastModifiedByUserServiceProvisioningErrors", method: "Shares/ListLastModifiedByUserServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/lastModifiedByUser/serviceProvisioningErrors")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListLastModifiedByUserServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4404,6 +4529,7 @@ pub fn list_list_items(req: ListListItemsRequest) -> ListListItemsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListListItems", method: "Shares/ListListItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListListItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4487,6 +4613,7 @@ pub fn list_list_last_modified_by_user_service_provisioning_errors(req: ListList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListListLastModifiedByUserServiceProvisioningErrors", method: "Shares/ListListLastModifiedByUserServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/lastModifiedByUser/serviceProvisioningErrors")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListListLastModifiedByUserServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4568,6 +4695,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOperations", method: "Shares/ListOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/operations")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4649,6 +4777,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListPermissions", method: "Shares/ListPermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/permissions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4732,6 +4861,7 @@ pub fn list_service_provisioning_errors(req: ListServiceProvisioningErrorsReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListServiceProvisioningErrors", method: "Shares/ListServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/createdByUser/serviceProvisioningErrors")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4813,6 +4943,7 @@ pub fn list_shared_drive_item(req: ListSharedDriveItemRequest) -> ListSharedDriv
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListSharedDriveItem", method: "Shares/ListSharedDriveItem", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListSharedDriveItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4894,6 +5025,7 @@ pub fn list_subscriptions(req: ListSubscriptionsRequest) -> ListSubscriptionsRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListSubscriptions", method: "Shares/ListSubscriptions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/subscriptions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], ["webPushEncryptionSecret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4977,6 +5109,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListVersions", method: "Shares/ListVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5037,6 +5170,7 @@ pub fn permission_grant(req: PermissionGrantRequest) -> PermissionGrantResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.PermissionGrant", method: "Shares/PermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/permissions/{permissionId}/grant")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("permissionId", distilled.to_value(req.permission_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<PermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5099,6 +5233,7 @@ pub fn permission_revoke_grants(req: PermissionRevokeGrantsRequest) -> Option<Pe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.PermissionRevokeGrants", method: "Shares/PermissionRevokeGrants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/permissions/{permissionId}/revokeGrants")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("permissionId", distilled.to_value(req.permission_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Permission>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5127,6 +5262,7 @@ pub fn permissions_permission_grant(req: PermissionsPermissionGrantRequest) -> P
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.PermissionsPermissionGrant", method: "Shares/PermissionsPermissionGrant", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/permissions/{permissionId}/grant")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("permissionId", distilled.to_value(req.permission_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<PermissionsPermissionGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5191,6 +5327,7 @@ pub fn permissions_permission_revoke_grants(req: PermissionsPermissionRevokeGran
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.PermissionsPermissionRevokeGrants", method: "Shares/PermissionsPermissionRevokeGrants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/permissions/{permissionId}/revokeGrants")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("permissionId", distilled.to_value(req.permission_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Permission>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5209,6 +5346,7 @@ pub fn publish(req: PublishRequest) -> ()
     target.push("/publish")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Publish", method: "Shares/Publish", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/publish")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5228,6 +5366,7 @@ pub fn reauthorize(req: ReauthorizeRequest) -> ()
     target.push("/reauthorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Reauthorize", method: "Shares/Reauthorize", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/subscriptions/{subscriptionId}/reauthorize")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5248,6 +5387,7 @@ pub fn restore(req: RestoreRequest) -> ()
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Restore", method: "Shares/Restore", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions/{documentSetVersionId}/restore")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.document_set_version_id", .Str(req.document_set_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("documentSetVersionId", distilled.to_value(req.document_set_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5270,6 +5410,7 @@ pub fn restore_version(req: RestoreVersionRequest) -> ()
     target.push("/restoreVersion")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RestoreVersion", method: "Shares/RestoreVersion", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions/{listItemVersionId}/restoreVersion")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.list_item_version_id", .Str(req.list_item_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("listItemVersionId", distilled.to_value(req.list_item_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5296,6 +5437,7 @@ pub fn revoke_grants(req: RevokeGrantsRequest) -> Option<Permission>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RevokeGrants", method: "Shares/RevokeGrants", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/permission/revokeGrants")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Permission>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5314,6 +5456,7 @@ pub fn unpublish(req: UnpublishRequest) -> ()
     target.push("/unpublish")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Unpublish", method: "Shares/Unpublish", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/unpublish")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5341,6 +5484,7 @@ pub fn update_column_links(req: UpdateColumnLinksRequest) -> UpdateColumnLinksRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateColumnLinks", method: "Shares/UpdateColumnLinks", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columnLinks/{columnLinkId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone())), ("microsoft_graph.column_link_id", .Str(req.column_link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("columnLinkId", distilled.to_value(req.column_link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateColumnLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5396,6 +5540,7 @@ pub fn update_columns(req: UpdateColumnsRequest) -> UpdateColumnsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateColumns", method: "Shares/UpdateColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/columns/{columnDefinitionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.column_definition_id", .Str(req.column_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("columnDefinitionId", distilled.to_value(req.column_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5434,6 +5579,7 @@ pub fn update_content_types(req: UpdateContentTypesRequest) -> UpdateContentType
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateContentTypes", method: "Shares/UpdateContentTypes", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateContentTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5491,6 +5637,7 @@ pub fn update_content_types_columns(req: UpdateContentTypesColumnsRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateContentTypesColumns", method: "Shares/UpdateContentTypesColumns", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/contentTypes/{contentTypeId}/columns/{columnDefinitionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.content_type_id", .Str(req.content_type_id.clone())), ("microsoft_graph.column_definition_id", .Str(req.column_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("contentTypeId", distilled.to_value(req.content_type_id)), ("columnDefinitionId", distilled.to_value(req.column_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateContentTypesColumnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5522,6 +5669,7 @@ pub fn update_created_by_user_mailbox_settings(req: UpdateCreatedByUserMailboxSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateCreatedByUserMailboxSettings", method: "Shares/UpdateCreatedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/createdByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5556,6 +5704,7 @@ pub fn update_document_set_versions(req: UpdateDocumentSetVersionsRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDocumentSetVersions", method: "Shares/UpdateDocumentSetVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions/{documentSetVersionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.document_set_version_id", .Str(req.document_set_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("documentSetVersionId", distilled.to_value(req.document_set_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDocumentSetVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5583,6 +5732,7 @@ pub fn update_document_set_versions_fields(req: UpdateDocumentSetVersionsFieldsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDocumentSetVersionsFields", method: "Shares/UpdateDocumentSetVersionsFields", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/documentSetVersions/{documentSetVersionId}/fields")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.document_set_version_id", .Str(req.document_set_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("documentSetVersionId", distilled.to_value(req.document_set_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDocumentSetVersionsFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5600,6 +5750,7 @@ pub fn update_drive_item_content(req: UpdateDriveItemContentRequest) -> UpdateDr
     target.push("/driveItem/content")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDriveItemContent", method: "Shares/UpdateDriveItemContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/driveItem/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDriveItemContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5625,6 +5776,7 @@ pub fn update_fields(req: UpdateFieldsRequest) -> UpdateFieldsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateFields", method: "Shares/UpdateFields", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/fields")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5661,6 +5813,7 @@ pub fn update_items(req: UpdateItemsRequest) -> UpdateItemsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateItems", method: "Shares/UpdateItems", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5680,6 +5833,7 @@ pub fn update_items_content(req: UpdateItemsContentRequest) -> UpdateItemsConten
     target.push("/content")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateItemsContent", method: "Shares/UpdateItemsContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/items/{driveItemId}/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.drive_item_id", .Str(req.drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("driveItemId", distilled.to_value(req.drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateItemsContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5713,6 +5867,7 @@ pub fn update_items_created_by_user_mailbox_settings(req: UpdateItemsCreatedByUs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateItemsCreatedByUserMailboxSettings", method: "Shares/UpdateItemsCreatedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/createdByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5732,6 +5887,7 @@ pub fn update_items_drive_item_content(req: UpdateItemsDriveItemContentRequest) 
     target.push("/driveItem/content")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateItemsDriveItemContent", method: "Shares/UpdateItemsDriveItemContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/driveItem/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateItemsDriveItemContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5765,6 +5921,7 @@ pub fn update_items_last_modified_by_user_mailbox_settings(req: UpdateItemsLastM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateItemsLastModifiedByUserMailboxSettings", method: "Shares/UpdateItemsLastModifiedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/lastModifiedByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5802,6 +5959,7 @@ pub fn update_items_permissions(req: UpdateItemsPermissionsRequest) -> UpdateIte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateItemsPermissions", method: "Shares/UpdateItemsPermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/permissions/{permissionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("permissionId", distilled.to_value(req.permission_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateItemsPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5833,6 +5991,7 @@ pub fn update_last_modified_by_user_mailbox_settings(req: UpdateLastModifiedByUs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLastModifiedByUserMailboxSettings", method: "Shares/UpdateLastModifiedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/lastModifiedByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5869,6 +6028,7 @@ pub fn update_list(req: UpdateListRequest) -> UpdateListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateList", method: "Shares/UpdateList", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5900,6 +6060,7 @@ pub fn update_list_last_modified_by_user_mailbox_settings(req: UpdateListLastMod
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateListLastModifiedByUserMailboxSettings", method: "Shares/UpdateListLastModifiedByUserMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/lastModifiedByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5931,6 +6092,7 @@ pub fn update_mailbox_settings(req: UpdateMailboxSettingsRequest) -> MailboxSett
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMailboxSettings", method: "Shares/UpdateMailboxSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/createdByUser/mailboxSettings")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<MailboxSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5964,6 +6126,7 @@ pub fn update_operations(req: UpdateOperationsRequest) -> UpdateOperationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateOperations", method: "Shares/UpdateOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/operations/{richLongRunningOperationId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.rich_long_running_operation_id", .Str(req.rich_long_running_operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("richLongRunningOperationId", distilled.to_value(req.rich_long_running_operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5998,6 +6161,7 @@ pub fn update_permission(req: UpdatePermissionRequest) -> UpdatePermissionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePermission", method: "Shares/UpdatePermission", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/permission")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -6033,6 +6197,7 @@ pub fn update_permissions(req: UpdatePermissionsRequest) -> UpdatePermissionsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePermissions", method: "Shares/UpdatePermissions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/permissions/{permissionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("permissionId", distilled.to_value(req.permission_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -6050,6 +6215,7 @@ pub fn update_root_content(req: UpdateRootContentRequest) -> UpdateRootContentRe
     target.push("/root/content")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateRootContent", method: "Shares/UpdateRootContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/root/content")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateRootContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -6082,6 +6248,7 @@ pub fn update_shared_drive_item(req: UpdateSharedDriveItemRequest) -> UpdateShar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSharedDriveItem", method: "Shares/UpdateSharedDriveItem", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSharedDriveItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -6123,6 +6290,7 @@ pub fn update_subscriptions(req: UpdateSubscriptionsRequest) -> UpdateSubscripti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSubscriptions", method: "Shares/UpdateSubscriptions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/subscriptions/{subscriptionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], ["webPushEncryptionSecret"], ["webPushEncryptionSecret"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -6152,6 +6320,7 @@ pub fn update_versions(req: UpdateVersionsRequest) -> UpdateVersionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateVersions", method: "Shares/UpdateVersions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions/{listItemVersionId}")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.list_item_version_id", .Str(req.list_item_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("listItemVersionId", distilled.to_value(req.list_item_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -6179,6 +6348,7 @@ pub fn update_versions_fields(req: UpdateVersionsFieldsRequest) -> UpdateVersion
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateVersionsFields", method: "Shares/UpdateVersionsFields", system: "microsoft-graph-api", attributes: [("url.template", .Str("/shares/{sharedDriveItemId}/list/items/{listItemId}/versions/{listItemVersionId}/fields")), ("microsoft_graph.shared_drive_item_id", .Str(req.shared_drive_item_id.clone())), ("microsoft_graph.list_item_id", .Str(req.list_item_id.clone())), ("microsoft_graph.list_item_version_id", .Str(req.list_item_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sharedDriveItemId", distilled.to_value(req.shared_drive_item_id)), ("listItemId", distilled.to_value(req.list_item_id)), ("listItemVersionId", distilled.to_value(req.list_item_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateVersionsFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

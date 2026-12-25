@@ -17,6 +17,7 @@ pub fn delete_nodes_by_node_subscription(req: DeleteNodesByNodeSubscriptionReque
     target.push("/subscription")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeSubscription", method: "NodesSubscription/DeleteNodesByNodeSubscription", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/subscription")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn get_nodes_by_node_subscription(req: GetNodesByNodeSubscriptionRequest) ->
     target.push("/subscription")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSubscription", method: "NodesSubscription/GetNodesByNodeSubscription", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/subscription")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeSubscriptionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn post_nodes_by_node_subscription(req: PostNodesByNodeSubscriptionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeSubscription", method: "NodesSubscription/PostNodesByNodeSubscription", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/subscription")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn put_nodes_by_node_subscription(req: PutNodesByNodeSubscriptionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeSubscription", method: "NodesSubscription/PutNodesByNodeSubscription", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/subscription")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

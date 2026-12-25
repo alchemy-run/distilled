@@ -23,6 +23,7 @@ pub fn get_userinfo(req: GetUserinfoRequest) -> Userinfo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Oauth2.GetUserinfo", method: "oauth2/GetUserinfo", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("oauth2/v2/userinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_userinfo_match(f) }, { res, mode => distilled.json_body<Userinfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -49,6 +50,7 @@ pub fn get_userinfo_v2_me(req: GetUserinfoV2MeRequest) -> Userinfo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Oauth2.GetUserinfoV2Me", method: "oauth2/GetUserinfoV2Me", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("userinfo/v2/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_userinfo_v2_me_match(f) }, { res, mode => distilled.json_body<Userinfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,7 +74,7 @@ priv fn token_match(f: distilled.Failure) -> distilled.Match {
 pub fn token(req: TokenRequest) -> TokenResponse
     needs { distilled.Runtime, google.Credentials }
     fails { NotFoundShape, Forbidden, BadRequest, Conflict, google.ApiError, http.ClientError, distilled.CredentialsError } {
-    let to = distilled.anonymous(google.endpoint_at("https://oauth2.googleapis.com")?)
+    let to = distilled.anonymous(google.endpoint_at_unsigned("https://oauth2.googleapis.com"))
     let target: str = "/token"
     let w = std.json.Writer.new()
     w.object { w =>
@@ -87,6 +89,7 @@ pub fn token(req: TokenRequest) -> TokenResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Oauth2.Token", method: "oauth2/Token", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["assertion", "client_secret", "refresh_token"], ["access_token", "id_token"], []) }
     match move distilled.execute(op, to, call, { f => token_match(f) }, { res, mode => distilled.json_body<TokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +123,7 @@ pub fn tokeninfo_(req: TokeninfoRequest) -> Tokeninfo
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Oauth2.Tokeninfo_", method: "oauth2/Tokeninfo_", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("oauth2/v2/tokeninfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("id_token", distilled.told_secret(req.id_token is .Some(_)))], ["id_token"], [], []) }
     match move distilled.execute(op, to, call, { f => tokeninfo__match(f) }, { res, mode => distilled.json_body<Tokeninfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

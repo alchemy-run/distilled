@@ -35,6 +35,7 @@ pub fn list_full_images(req: ListFullImagesRequest) -> ListFullImagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListFullImages", method: "MarketplaceConsoleV2/ListFullImages", system: "scaleway-api", attributes: [("url.template", .Str("/marketplace/v2/full-images"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("arch", distilled.told(req.arch)), ("category", distilled.told(req.category)), ("include_eol", distilled.to_value(req.include_eol)), ("zone", distilled.to_value(req.zone)), ("commercial_type", distilled.told(req.commercial_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListFullImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

@@ -41,6 +41,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.CreateApplication", method: "AccountAccess/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn create_entitlement(req: CreateEntitlementRequest) -> CreateEntitlementRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.CreateEntitlement", method: "AccountAccess/CreateEntitlement", system: "aws-api", attributes: [("url.template", .Str("/entitlements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_entitlement_match(f) }, { res, mode => distilled.json_body<CreateEntitlementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -133,6 +135,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "applicationArn", req.application_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.DeleteApplication", method: "AccountAccess/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationArn", distilled.to_value(req.application_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +178,7 @@ pub fn delete_entitlement(req: DeleteEntitlementRequest) -> ()
     distilled.push_query(mut target, "applicationArn", req.application_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.DeleteEntitlement", method: "AccountAccess/DeleteEntitlement", system: "aws-api", attributes: [("url.template", .Str("/entitlements/{entitlementId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationArn", distilled.to_value(req.application_arn)), ("entitlementId", distilled.to_value(req.entitlement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_entitlement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +218,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_label(mut target, "applicationArn", req.application_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.GetApplication", method: "AccountAccess/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{applicationArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationArn", distilled.to_value(req.application_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn get_entitlement(req: GetEntitlementRequest) -> GetEntitlementResponse
     distilled.push_query(mut target, "applicationArn", req.application_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.GetEntitlement", method: "AccountAccess/GetEntitlement", system: "aws-api", attributes: [("url.template", .Str("/entitlements/{entitlementId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationArn", distilled.to_value(req.application_arn)), ("entitlementId", distilled.to_value(req.entitlement_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_entitlement_match(f) }, { res, mode => distilled.json_body<GetEntitlementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +301,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.ListApplications", method: "AccountAccess/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/applications-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +382,7 @@ pub fn list_entitlements(req: ListEntitlementsRequest) -> ListEntitlementsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.ListEntitlements", method: "AccountAccess/ListEntitlements", system: "aws-api", attributes: [("url.template", .Str("/entitlements-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entitlements_match(f) }, { res, mode => distilled.json_body<ListEntitlementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +452,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.ListTagsForResource", method: "AccountAccess/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +493,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.TagResource", method: "AccountAccess/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +529,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AccountAccess.UntagResource", method: "AccountAccess/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

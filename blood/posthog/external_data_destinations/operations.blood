@@ -29,6 +29,7 @@ pub fn create_external_data_destination(req: CreateExternalDataDestinationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateExternalDataDestination", method: "ExternalDataDestinations/CreateExternalDataDestination", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ExternalDataDestinationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_external_data_destinations_test_connection(req: CreateExternalData
     target.push("/test_connection/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateExternalDataDestinationsTestConnection", method: "ExternalDataDestinations/CreateExternalDataDestinationsTestConnection", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/{id}/test_connection/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DestinationConnectionTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn external_data_destinations_add_sources_create(req: ExternalDataDestinatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ExternalDataDestinationsAddSourcesCreate", method: "ExternalDataDestinations/ExternalDataDestinationsAddSourcesCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/{id}/add_sources/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AddSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn external_data_destinations_connect_link_complete_create(req: ExternalData
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ExternalDataDestinationsConnectLinkCompleteCreate", method: "ExternalDataDestinations/ExternalDataDestinationsConnectLinkCompleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/connect_link_complete/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], ["connect_token"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DestinationConnectStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn external_data_destinations_connect_link_retrieve(req: ExternalDataDestina
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ExternalDataDestinationsConnectLinkRetrieve", method: "ExternalDataDestinations/ExternalDataDestinationsConnectLinkRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/connect_link/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("destination_type", distilled.to_value(req.destination_type)), ("integration_kind", distilled.told(req.integration_kind)), ("migration_item_id", distilled.told(req.migration_item_id))], [], ["connect_token"], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DestinationConnectLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -142,6 +147,7 @@ pub fn external_data_destinations_connect_link_status_retrieve(req: ExternalData
     distilled.push_query(mut target, "connect_token", "${req.connect_token.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ExternalDataDestinationsConnectLinkStatusRetrieve", method: "ExternalDataDestinations/ExternalDataDestinationsConnectLinkStatusRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/connect_link_status/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("connect_token", distilled.told_secret(true))], ["connect_token"], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DestinationConnectStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn external_data_destinations_destroy(req: ExternalDataDestinationsDestroyRe
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ExternalDataDestinationsDestroy", method: "ExternalDataDestinations/ExternalDataDestinationsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -182,6 +189,7 @@ pub fn get_external_data_destination(req: GetExternalDataDestinationRequest) -> 
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetExternalDataDestination", method: "ExternalDataDestinations/GetExternalDataDestination", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ExternalDataDestinationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -200,6 +208,7 @@ pub fn get_external_data_destinations_delivery_failure(req: GetExternalDataDesti
     target.push("/delivery_failures/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetExternalDataDestinationsDeliveryFailure", method: "ExternalDataDestinations/GetExternalDataDestinationsDeliveryFailure", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/{id}/delivery_failures/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DestinationDeliveryFailuresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -224,6 +233,7 @@ pub fn list_external_data_destinations(req: ListExternalDataDestinationsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListExternalDataDestinations", method: "ExternalDataDestinations/ListExternalDataDestinations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedExternalDataDestinationListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -254,6 +264,7 @@ pub fn update_external_data_destination(req: UpdateExternalDataDestinationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateExternalDataDestination", method: "ExternalDataDestinations/UpdateExternalDataDestination", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ExternalDataDestinationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -284,6 +295,7 @@ pub fn update_external_data_destinations_partial(req: UpdateExternalDataDestinat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateExternalDataDestinationsPartial", method: "ExternalDataDestinations/UpdateExternalDataDestinationsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/external_data_destinations/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ExternalDataDestinationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

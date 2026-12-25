@@ -32,6 +32,7 @@ pub fn create_view(req: CreateViewRequest) -> CreateViewResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.CreateView", method: "Views/CreateView", system: "notion-api", attributes: [("url.template", .Str("/v1/views"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<CreateViewResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_view_query(req: CreateViewQueryRequest) -> ViewQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.CreateViewQuery", method: "Views/CreateViewQuery", system: "notion-api", attributes: [("url.template", .Str("/v1/views/{view_id}/queries")), ("notion.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<ViewQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn delete_view(req: DeleteViewRequest) -> PartialDataSourceViewObjectRespons
     distilled.push_label(mut target, "view_id", req.view_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Notion.DeleteView", method: "Views/DeleteView", system: "notion-api", attributes: [("url.template", .Str("/v1/views/{view_id}")), ("notion.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<PartialDataSourceViewObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn delete_view_query(req: DeleteViewQueryRequest) -> DeletedViewQueryRespons
     distilled.push_label(mut target, "query_id", req.query_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Notion.DeleteViewQuery", method: "Views/DeleteViewQuery", system: "notion-api", attributes: [("url.template", .Str("/v1/views/{view_id}/queries/{query_id}")), ("notion.view_id", .Str(req.view_id.clone())), ("notion.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("view_id", distilled.to_value(req.view_id)), ("query_id", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<DeletedViewQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn get_view(req: GetViewRequest) -> GetViewResponseBody
     distilled.push_label(mut target, "view_id", req.view_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetView", method: "Views/GetView", system: "notion-api", attributes: [("url.template", .Str("/v1/views/{view_id}")), ("notion.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetViewResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -124,6 +129,7 @@ pub fn get_view_query_results(req: GetViewQueryResultsRequest) -> GetViewQueryRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetViewQueryResults", method: "Views/GetViewQueryResults", system: "notion-api", attributes: [("url.template", .Str("/v1/views/{view_id}/queries/{query_id}")), ("notion.view_id", .Str(req.view_id.clone())), ("notion.query_id", .Str(req.query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("view_id", distilled.to_value(req.view_id)), ("query_id", distilled.to_value(req.query_id)), ("start_cursor", distilled.told(req.start_cursor)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetViewQueryResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -184,6 +190,7 @@ pub fn list_views(req: ListViewsRequest) -> ListViewsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.ListViews", method: "Views/ListViews", system: "notion-api", attributes: [("url.template", .Str("/v1/views"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database_id", distilled.told(req.database_id)), ("data_source_id", distilled.told(req.data_source_id)), ("start_cursor", distilled.told(req.start_cursor)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<ListViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -243,6 +250,7 @@ pub fn update_view(req: UpdateViewRequest) -> UpdateViewResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdateView", method: "Views/UpdateView", system: "notion-api", attributes: [("url.template", .Str("/v1/views/{view_id}")), ("notion.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UpdateViewResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

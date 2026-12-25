@@ -30,6 +30,7 @@ pub fn post_cross_object_insert(req: PostCrossObjectInsertRequest) -> CrossObjec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PostCrossObjectInsert", method: "CrossObject/PostCrossObjectInsert", system: "braintrust-api", attributes: [("url.template", .Str("/v1/insert"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_cross_object_insert_match(f) }, { res, mode => distilled.json_body<CrossObjectInsertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -37,6 +37,7 @@ pub fn branch_logs2(req: BranchLogsRequest) -> BranchLogs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.BranchLogs2", method: "Xata/BranchLogs2", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/logs")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => branch_logs2_match(f) }, { res, mode => distilled.json_body<BranchLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn branch_metrics2(req: BranchMetricsRequest) -> BranchMetrics
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.BranchMetrics2", method: "Xata/BranchMetrics2", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/metrics")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => branch_metrics2_match(f) }, { res, mode => distilled.json_body<BranchMetrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn claim_organization_sso_domain(req: ClaimOrganizationSSODomainRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.ClaimOrganizationSSODomain", method: "Xata/ClaimOrganizationSSODomain", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/sso/domains")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => claim_organization_sso_domain_match(f) }, { res, mode => distilled.json_body<OrganizationSSODomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +145,7 @@ pub fn create_billing_checkout_session(req: CreateBillingCheckoutSessionRequest)
     target.push("/billing/checkout-session")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Xata.CreateBillingCheckoutSession", method: "Xata/CreateBillingCheckoutSession", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/billing/checkout-session")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_billing_checkout_session_match(f) }, { res, mode => distilled.json_body<BillingCheckoutSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +173,7 @@ pub fn create_billing_payment_method_session(req: CreateBillingPaymentMethodSess
     target.push("/billing/payment-method-session")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Xata.CreateBillingPaymentMethodSession", method: "Xata/CreateBillingPaymentMethodSession", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/billing/payment-method-session")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_billing_payment_method_session_match(f) }, { res, mode => distilled.json_body<BillingPaymentMethodSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +215,7 @@ pub fn create_branch(req: CreateBranchRequest) -> BranchShortMetadata
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.CreateBranch", method: "Xata/CreateBranch", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => create_branch_match(f) }, { res, mode => distilled.json_body<BranchShortMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +249,7 @@ pub fn create_github_app_installation(req: CreateGithubAppInstallationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.CreateGithubAppInstallation", method: "Xata/CreateGithubAppInstallation", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/githubapp/installations")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_github_app_installation_match(f) }, { res, mode => distilled.json_body<GithubInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +286,7 @@ pub fn create_github_repository(req: CreateGithubRepositoryRequest) -> GithubRep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.CreateGithubRepository", method: "Xata/CreateGithubRepository", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/githubapp/repository")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_github_repository_match(f) }, { res, mode => distilled.json_body<GithubRepository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +318,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.CreateOrganization", method: "Xata/CreateOrganization", system: "xata-api", attributes: [("url.template", .Str("/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +354,7 @@ pub fn create_organization_api_key(req: CreateOrganizationAPIKeyRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.CreateOrganizationAPIKey", method: "Xata/CreateOrganizationAPIKey", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/api-keys")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_organization_api_key_match(f) }, { res, mode => distilled.json_body<CreateOrganizationAPIKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +390,7 @@ pub fn create_organization_invitation(req: CreateOrganizationInvitationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.CreateOrganizationInvitation", method: "Xata/CreateOrganizationInvitation", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/invitations")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +435,7 @@ pub fn create_organization_sso_provider(req: CreateOrganizationSSOProviderReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.CreateOrganizationSSOProvider", method: "Xata/CreateOrganizationSSOProvider", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/sso/providers")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_sso_provider_match(f) }, { res, mode => distilled.json_body<OrganizationSSOProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +470,7 @@ pub fn create_project(req: CreateProjectRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.CreateProject", method: "Xata/CreateProject", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +503,7 @@ pub fn create_user_api_key(req: CreateUserAPIKeyRequest) -> CreateUserAPIKeyResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.CreateUserAPIKey", method: "Xata/CreateUserAPIKey", system: "xata-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_user_api_key_match(f) }, { res, mode => distilled.json_body<CreateUserAPIKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +533,7 @@ pub fn delete_branch(req: DeleteBranchRequest) -> ()
     distilled.push_label(mut target, "branchID", req.branch_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Xata.DeleteBranch", method: "Xata/DeleteBranch", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_branch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +564,7 @@ pub fn delete_github_repository(req: DeleteGithubRepositoryRequest) -> ()
     target.push("/githubapp/repository")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Xata.DeleteGithubRepository", method: "Xata/DeleteGithubRepository", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/githubapp/repository")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_github_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +600,7 @@ pub fn delete_installation(req: DeleteInstallationRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Xata.DeleteInstallation", method: "Xata/DeleteInstallation", system: "xata-api", attributes: [("url.template", .Str("/v1/installations/{installationId}")), ("xata.installation_id", .Str(req.installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("installationId", distilled.to_value(req.installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_installation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +628,7 @@ pub fn delete_organization(req: DeleteOrganizationRequest) -> ()
     distilled.push_label(mut target, "organizationID", req.organization_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Xata.DeleteOrganization", method: "Xata/DeleteOrganization", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +662,7 @@ pub fn delete_organization_api_keys(req: DeleteOrganizationAPIKeysRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Xata.DeleteOrganizationAPIKeys", method: "Xata/DeleteOrganizationAPIKeys", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/api-keys")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_api_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -672,6 +691,7 @@ pub fn delete_organization_invitation(req: DeleteOrganizationInvitationRequest) 
     distilled.push_label(mut target, "invitationID", req.invitation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Xata.DeleteOrganizationInvitation", method: "Xata/DeleteOrganizationInvitation", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/invitations/{invitationID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("invitationID", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +722,7 @@ pub fn delete_organization_sso_domain(req: DeleteOrganizationSSODomainRequest) -
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Xata.DeleteOrganizationSSODomain", method: "Xata/DeleteOrganizationSSODomain", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/sso/domains/{domain}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_sso_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +751,7 @@ pub fn delete_organization_sso_provider(req: DeleteOrganizationSSOProviderReques
     distilled.push_label(mut target, "providerAlias", req.provider_alias)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Xata.DeleteOrganizationSSOProvider", method: "Xata/DeleteOrganizationSSOProvider", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/sso/providers/{providerAlias}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.provider_alias", .Str(req.provider_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("providerAlias", distilled.to_value(req.provider_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_sso_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +779,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_label(mut target, "projectID", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Xata.DeleteProject", method: "Xata/DeleteProject", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +810,7 @@ pub fn delete_resource(req: DeleteResourceRequest) -> ()
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Xata.DeleteResource", method: "Xata/DeleteResource", system: "xata-api", attributes: [("url.template", .Str("/v1/installations/{installationId}/resources/{resourceId}")), ("xata.installation_id", .Str(req.installation_id.clone())), ("xata.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("installationId", distilled.to_value(req.installation_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -817,6 +841,7 @@ pub fn delete_user_api_keys(req: DeleteUserAPIKeysRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Xata.DeleteUserAPIKeys", method: "Xata/DeleteUserAPIKeys", system: "xata-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_api_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +872,7 @@ pub fn describe_branch(req: DescribeBranchRequest) -> BranchMetadata
     distilled.push_label(mut target, "branchID", req.branch_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.DescribeBranch", method: "Xata/DescribeBranch", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => describe_branch_match(f) }, { res, mode => distilled.json_body<BranchMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +902,7 @@ pub fn get_backup(req: GetBackupRequest) -> BackupMetadata
     distilled.push_label(mut target, "backupID", req.backup_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetBackup", method: "Xata/GetBackup", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/backups/{backupID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("backupID", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backup_match(f) }, { res, mode => distilled.json_body<BackupMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +929,7 @@ pub fn get_billing_customer(req: GetBillingCustomerRequest) -> BillingCustomerRe
     target.push("/billing/customer")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetBillingCustomer", method: "Xata/GetBillingCustomer", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/billing/customer")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_customer_match(f) }, { res, mode => distilled.json_body<BillingCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -935,6 +963,7 @@ pub fn get_billing_invoices(req: GetBillingInvoicesRequest) -> BillingInvoicesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetBillingInvoices", method: "Xata/GetBillingInvoices", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/billing/invoices")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_invoices_match(f) }, { res, mode => distilled.json_body<BillingInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +993,7 @@ pub fn get_billing_upcoming_invoice(req: GetBillingUpcomingInvoiceRequest) -> Bi
     target.push("/billing/invoices/upcoming")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetBillingUpcomingInvoice", method: "Xata/GetBillingUpcomingInvoice", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/billing/invoices/upcoming")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_billing_upcoming_invoice_match(f) }, { res, mode => distilled.json_body<BillingUpcomingInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1027,7 @@ pub fn get_branch_credentials(req: GetBranchCredentialsRequest) -> BranchCredent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetBranchCredentials", method: "Xata/GetBranchCredentials", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/credentials")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id)), ("username", distilled.told(req.username))], [], ["connectionString", "password"], []) }
     match move distilled.execute(op, to, call, { f => get_branch_credentials_match(f) }, { res, mode => distilled.json_body<BranchCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1060,7 @@ pub fn get_branch_postgres_config(req: GetBranchPostgresConfigRequest) -> Postgr
     target.push("/postgres-config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetBranchPostgresConfig", method: "Xata/GetBranchPostgresConfig", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/postgres-config")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_branch_postgres_config_match(f) }, { res, mode => distilled.json_body<PostgresConfigDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1090,7 @@ pub fn get_github_repository(req: GetGithubRepositoryRequest) -> GetGithubReposi
     target.push("/githubapp/repository")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetGithubRepository", method: "Xata/GetGithubRepository", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/githubapp/repository")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_github_repository_match(f) }, { res, mode => distilled.json_body<GetGithubRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1116,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_label(mut target, "organizationID", req.organization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetOrganization", method: "Xata/GetOrganization", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1147,7 @@ pub fn get_organization_invitation(req: GetOrganizationInvitationRequest) -> Org
     distilled.push_label(mut target, "invitationID", req.invitation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetOrganizationInvitation", method: "Xata/GetOrganizationInvitation", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/invitations/{invitationID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("invitationID", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_invitation_match(f) }, { res, mode => distilled.json_body<OrganizationInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1141,6 +1176,7 @@ pub fn get_organization_limits(req: GetOrganizationLimitsRequest) -> GetOrganiza
     target.push("/limits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetOrganizationLimits", method: "Xata/GetOrganizationLimits", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/limits")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_limits_match(f) }, { res, mode => distilled.json_body<GetOrganizationLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1166,6 +1202,7 @@ pub fn get_organization_membership_limits(req: GetOrganizationMembershipLimitsRe
     target.push("/membership-limits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetOrganizationMembershipLimits", method: "Xata/GetOrganizationMembershipLimits", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/membership-limits")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_membership_limits_match(f) }, { res, mode => distilled.json_body<OrganizationMembershipLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1191,6 +1228,7 @@ pub fn get_organizations_list(req: GetOrganizationsListRequest) -> GetOrganizati
     let target: str = "/organizations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetOrganizationsList", method: "Xata/GetOrganizationsList", system: "xata-api", attributes: [("url.template", .Str("/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_list_match(f) }, { res, mode => distilled.json_body<GetOrganizationsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1257,7 @@ pub fn get_organization_sso(req: GetOrganizationSSORequest) -> OrganizationSSO
     target.push("/sso")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetOrganizationSSO", method: "Xata/GetOrganizationSSO", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/sso")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_sso_match(f) }, { res, mode => distilled.json_body<OrganizationSSO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1246,6 +1285,7 @@ pub fn get_project(req: GetProjectRequest) -> Project
     distilled.push_label(mut target, "projectID", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetProject", method: "Xata/GetProject", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1269,6 +1309,7 @@ pub fn get_project_limits(req: GetProjectLimitsRequest) -> EffectiveProjectLimit
     target.push("/limits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetProjectLimits", method: "Xata/GetProjectLimits", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/limits")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => xata.api_match(f) }, { res, mode => distilled.json_body<EffectiveProjectLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail xata.api_error(found.id, failure)
@@ -1293,6 +1334,7 @@ pub fn get_resource(req: GetResourceRequest) -> Resource
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.GetResource", method: "Xata/GetResource", system: "xata-api", attributes: [("url.template", .Str("/v1/installations/{installationId}/resources/{resourceId}")), ("xata.installation_id", .Str(req.installation_id.clone())), ("xata.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("installationId", distilled.to_value(req.installation_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_match(f) }, { res, mode => distilled.json_body<Resource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1362,7 @@ pub fn github_webhook(req: GithubWebhookRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.GithubWebhook", method: "Xata/GithubWebhook", system: "xata-api", attributes: [("url.template", .Str("/webhooks/github"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1390,7 @@ pub fn list_backups(req: ListBackupsRequest) -> ListBackupsResponse
     target.push("/backups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListBackups", method: "Xata/ListBackups", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/backups")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backups_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1425,7 @@ pub fn list_billing_plans_for_product(req: ListBillingPlansForProductRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListBillingPlansForProduct", method: "Xata/ListBillingPlansForProduct", system: "xata-api", attributes: [("url.template", .Str("/v1/products/{productSlug}/plans")), ("xata.product_slug", .Str(req.product_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productSlug", distilled.to_value(req.product_slug)), ("metadata", distilled.told(req.metadata))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_plans_for_product_match(f) }, { res, mode => distilled.json_body<ListBillingPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1411,6 +1456,7 @@ pub fn list_branches(req: ListBranchesRequest) -> ListBranchesResponse
     target.push("/branches")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListBranches", method: "Xata/ListBranches", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_branches_match(f) }, { res, mode => distilled.json_body<ListBranchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1487,7 @@ pub fn list_extensions(req: ListExtensionsRequest) -> ListExtensionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListExtensions", method: "Xata/ListExtensions", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/extensions")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("image", distilled.to_value(req.image)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_extensions_match(f) }, { res, mode => distilled.json_body<ListExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1466,6 +1513,7 @@ pub fn list_github_app_installations(req: ListGithubAppInstallationsRequest) -> 
     target.push("/githubapp/installations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListGithubAppInstallations", method: "Xata/ListGithubAppInstallations", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/githubapp/installations")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_github_app_installations_match(f) }, { res, mode => distilled.json_body<ListGithubAppInstallationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1541,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListImages", method: "Xata/ListImages", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/images")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_images_match(f) }, { res, mode => distilled.json_body<ListImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1568,7 @@ pub fn list_instance_types(req: ListInstanceTypesRequest) -> ListInstanceTypesRe
     distilled.push_query(mut target, "region", req.r#region)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListInstanceTypes", method: "Xata/ListInstanceTypes", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/instanceTypes")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_types_match(f) }, { res, mode => distilled.json_body<ListInstanceTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1595,7 @@ pub fn list_organization_api_keys(req: ListOrganizationAPIKeysRequest) -> ListOr
     target.push("/api-keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListOrganizationAPIKeys", method: "Xata/ListOrganizationAPIKeys", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/api-keys")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_api_keys_match(f) }, { res, mode => distilled.json_body<ListOrganizationAPIKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1646,7 @@ pub fn list_organization_invitations(req: ListOrganizationInvitationsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListOrganizationInvitations", method: "Xata/ListOrganizationInvitations", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/invitations")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("status", distilled.told(req.status)), ("email", distilled.told(req.email)), ("first_name", distilled.told(req.first_name)), ("last_name", distilled.told(req.last_name)), ("search", distilled.told(req.search)), ("first", distilled.told(req.first)), ("max", distilled.told(req.max))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_invitations_match(f) }, { res, mode => distilled.json_body<ListOrganizationInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1668,7 @@ pub fn list_organization_members(req: ListOrganizationMembersRequest) -> ListOrg
     target.push("/members")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListOrganizationMembers", method: "Xata/ListOrganizationMembers", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/members")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => xata.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail xata.api_error(found.id, failure)
@@ -1639,6 +1692,7 @@ pub fn list_organization_roles(req: ListOrganizationRolesRequest) -> ListOrganiz
     target.push("/roles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListOrganizationRoles", method: "Xata/ListOrganizationRoles", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/roles")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_roles_match(f) }, { res, mode => distilled.json_body<ListOrganizationRolesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1665,6 +1719,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     target.push("/projects")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListProjects", method: "Xata/ListProjects", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1745,7 @@ pub fn list_regions(req: ListRegionsRequest) -> ListRegionsResponse
     target.push("/regions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListRegions", method: "Xata/ListRegions", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/regions")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_regions_match(f) }, { res, mode => distilled.json_body<ListRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1712,6 +1768,7 @@ pub fn list_user_api_keys(req: ListUserAPIKeysRequest) -> ListUserAPIKeysRespons
     let target: str = "/api-keys"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.ListUserAPIKeys", method: "Xata/ListUserAPIKeys", system: "xata-api", attributes: [("url.template", .Str("/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_api_keys_match(f) }, { res, mode => distilled.json_body<ListUserAPIKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1739,6 +1796,7 @@ pub fn orb_webhook(req: OrbWebhookRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.OrbWebhook", method: "Xata/OrbWebhook", system: "xata-api", attributes: [("url.template", .Str("/webhooks/orb"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => orb_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1780,6 +1838,7 @@ pub fn provision_resource(req: ProvisionResourceRequest) -> ProvisionedResource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.ProvisionResource", method: "Xata/ProvisionResource", system: "xata-api", attributes: [("url.template", .Str("/v1/installations/{installationId}/resources")), ("xata.installation_id", .Str(req.installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("installationId", distilled.to_value(req.installation_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => provision_resource_match(f) }, { res, mode => distilled.json_body<ProvisionedResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1828,6 +1887,7 @@ pub fn query(req: QueryRequest) -> QueryResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.Query", method: "Xata/Query", system: "xata-api", attributes: [("url.template", .Str("/sql"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_match(f) }, { res, mode => distilled.json_body<QueryResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1863,6 +1923,7 @@ pub fn register_marketplace(req: RegisterMarketplaceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.RegisterMarketplace", method: "Xata/RegisterMarketplace", system: "xata-api", attributes: [("url.template", .Str("/marketplace/register"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_marketplace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1890,6 +1951,7 @@ pub fn remove_organization_member(req: RemoveOrganizationMemberRequest) -> ()
     distilled.push_label(mut target, "userID", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Xata.RemoveOrganizationMember", method: "Xata/RemoveOrganizationMember", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/members/{userID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("userID", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_organization_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1921,6 +1983,7 @@ pub fn request_organization_deletion(req: RequestOrganizationDeletionRequest) ->
     target.push("/deletion-request")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Xata.RequestOrganizationDeletion", method: "Xata/RequestOrganizationDeletion", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/deletion-request")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_organization_deletion_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1951,6 +2014,7 @@ pub fn resend_organization_invitation(req: ResendOrganizationInvitationRequest) 
     target.push("/resend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Xata.ResendOrganizationInvitation", method: "Xata/ResendOrganizationInvitation", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/invitations/{invitationID}/resend")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("invitationID", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_organization_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1996,6 +2060,7 @@ pub fn restore_from_backup(req: RestoreFromBackupRequest) -> BranchShortMetadata
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.RestoreFromBackup", method: "Xata/RestoreFromBackup", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/restore")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => restore_from_backup_match(f) }, { res, mode => distilled.json_body<BranchShortMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2033,6 +2098,7 @@ pub fn rotate_branch_credentials(req: RotateBranchCredentialsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.RotateBranchCredentials", method: "Xata/RotateBranchCredentials", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/credentials/rotate")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rotate_branch_credentials_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2073,6 +2139,7 @@ pub fn send_mcp_request(req: SendMcpRequestRequest) -> JSONRPCResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.SendMcpRequest", method: "Xata/SendMcpRequest", system: "xata-api", attributes: [("url.template", .Str("/mcp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_mcp_request_match(f) }, { res, mode => distilled.json_body<JSONRPCResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2109,6 +2176,7 @@ pub fn set_organization_member_role(req: SetOrganizationMemberRoleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Xata.SetOrganizationMemberRole", method: "Xata/SetOrganizationMemberRole", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/members/{userID}/role")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("userID", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_organization_member_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2148,6 +2216,7 @@ pub fn set_organization_sso_provider_enforcement(req: SetOrganizationSSOProvider
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Xata.SetOrganizationSSOProviderEnforcement", method: "Xata/SetOrganizationSSOProviderEnforcement", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/sso/providers/{providerAlias}/enforcement")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.provider_alias", .Str(req.provider_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("providerAlias", distilled.to_value(req.provider_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_organization_sso_provider_enforcement_match(f) }, { res, mode => distilled.json_body<OrganizationSSOProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2176,6 +2245,7 @@ pub fn stripe_webhook(req: StripeWebhookRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Xata.StripeWebhook", method: "Xata/StripeWebhook", system: "xata-api", attributes: [("url.template", .Str("/webhooks/stripe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stripe_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2278,7 @@ pub fn update_billing_customer(req: UpdateBillingCustomerRequest) -> BillingCust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Xata.UpdateBillingCustomer", method: "Xata/UpdateBillingCustomer", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/billing/customer")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_billing_customer_match(f) }, { res, mode => distilled.json_body<BillingCustomerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2255,6 +2326,7 @@ pub fn update_branch(req: UpdateBranchRequest) -> BranchShortMetadata
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Xata.UpdateBranch", method: "Xata/UpdateBranch", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], ["connectionString"], []) }
     match move distilled.execute(op, to, call, { f => update_branch_match(f) }, { res, mode => distilled.json_body<BranchShortMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2289,6 +2361,7 @@ pub fn update_github_app_installation(req: UpdateGithubAppInstallationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Xata.UpdateGithubAppInstallation", method: "Xata/UpdateGithubAppInstallation", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/githubapp/installations/{githubInstallationID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.github_installation_id", .Str(req.github_installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("githubInstallationID", distilled.to_value(req.github_installation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_github_app_installation_match(f) }, { res, mode => distilled.json_body<GithubInstallation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2326,6 +2399,7 @@ pub fn update_github_repository(req: UpdateGithubRepositoryRequest) -> GithubRep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Xata.UpdateGithubRepository", method: "Xata/UpdateGithubRepository", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}/branches/{branchID}/githubapp/repository")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone())), ("xata.branch_id", .Str(req.branch_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id)), ("branchID", distilled.to_value(req.branch_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_github_repository_match(f) }, { res, mode => distilled.json_body<GithubRepository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2359,6 +2433,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Xata.UpdateOrganization", method: "Xata/UpdateOrganization", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}")), ("xata.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2400,6 +2475,7 @@ pub fn update_organization_sso_provider(req: UpdateOrganizationSSOProviderReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Xata.UpdateOrganizationSSOProvider", method: "Xata/UpdateOrganizationSSOProvider", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/sso/providers/{providerAlias}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.provider_alias", .Str(req.provider_alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("providerAlias", distilled.to_value(req.provider_alias))], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_sso_provider_match(f) }, { res, mode => distilled.json_body<OrganizationSSOProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2437,6 +2513,7 @@ pub fn update_project(req: UpdateProjectRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Xata.UpdateProject", method: "Xata/UpdateProject", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/projects/{projectID}")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("projectID", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2475,6 +2552,7 @@ pub fn upsert_installation(req: UpsertInstallationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Xata.UpsertInstallation", method: "Xata/UpsertInstallation", system: "xata-api", attributes: [("url.template", .Str("/v1/installations/{installationId}")), ("xata.installation_id", .Str(req.installation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("installationId", distilled.to_value(req.installation_id))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_installation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2508,6 +2586,7 @@ pub fn verify_organization_sso_domain(req: VerifyOrganizationSSODomainRequest) -
     target.push("/verify")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Xata.VerifyOrganizationSSODomain", method: "Xata/VerifyOrganizationSSODomain", system: "xata-api", attributes: [("url.template", .Str("/organizations/{organizationID}/sso/domains/{domain}/verify")), ("xata.organization_id", .Str(req.organization_id.clone())), ("xata.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationID", distilled.to_value(req.organization_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_organization_sso_domain_match(f) }, { res, mode => distilled.json_body<OrganizationSSODomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2536,6 +2615,7 @@ pub fn websocket(req: WebsocketRequest) -> ()
     let target: str = "/v2"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Xata.Websocket", method: "Xata/Websocket", system: "xata-api", attributes: [("url.template", .Str("/v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => websocket_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

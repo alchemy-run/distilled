@@ -20,6 +20,7 @@ pub fn get_editor_sync(req: GetEditorSyncRequest) -> EditorSyncDocumentJSON
     target.push("/sync")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetEditorSync", method: "TrailsInternal/GetEditorSync", system: "entire-api", attributes: [("url.template", .Str("/api/v1/editor-documents/{documentKey}/sync")), ("entire.document_key", .Str(req.document_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("documentKey", distilled.to_value(req.document_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<EditorSyncDocumentJSON>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn post_editor_update(req: PostEditorUpdateRequest) -> EditorSyncDocumentJSO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.PostEditorUpdate", method: "TrailsInternal/PostEditorUpdate", system: "entire-api", attributes: [("url.template", .Str("/api/v1/editor-documents/{documentKey}/updates")), ("entire.document_key", .Str(req.document_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("documentKey", distilled.to_value(req.document_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<EditorSyncDocumentJSON>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -94,6 +96,7 @@ pub fn put_editor_content(req: PutEditorContentRequest) -> EditorContentPutRespo
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.PutEditorContent", method: "TrailsInternal/PutEditorContent", system: "entire-api", attributes: [("url.template", .Str("/api/v1/editor-documents/{documentKey}/content")), ("entire.document_key", .Str(req.document_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("documentKey", distilled.to_value(req.document_key)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<EditorContentPutResponseJSON>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

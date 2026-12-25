@@ -52,6 +52,7 @@ pub fn create_network_connector(req: CreateNetworkConnectorRequest) -> CreateNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.CreateNetworkConnector", method: "LambdaCore/CreateNetworkConnector", system: "aws-api", attributes: [("url.template", .Str("/2026-04-04/network-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_connector_match(f) }, { res, mode => distilled.json_body<CreateNetworkConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn create_runtime(req: CreateRuntimeRequest) -> CreateRuntimeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.CreateRuntime", method: "LambdaCore/CreateRuntime", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_runtime_match(f) }, { res, mode => distilled.json_body<CreateRuntimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +153,7 @@ pub fn create_runtime_alias(req: CreateRuntimeAliasRequest) -> CreateRuntimeAlia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.CreateRuntimeAlias", method: "LambdaCore/CreateRuntimeAlias", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_runtime_alias_match(f) }, { res, mode => distilled.json_body<CreateRuntimeAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +207,7 @@ pub fn create_runtime_version(req: CreateRuntimeVersionRequest) -> CreateRuntime
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.CreateRuntimeVersion", method: "LambdaCore/CreateRuntimeVersion", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_runtime_version_match(f) }, { res, mode => distilled.json_body<CreateRuntimeVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +256,7 @@ pub fn delete_network_connector(req: DeleteNetworkConnectorRequest) -> DeleteNet
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.DeleteNetworkConnector", method: "LambdaCore/DeleteNetworkConnector", system: "aws-api", attributes: [("url.template", .Str("/2026-04-04/network-connectors/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_connector_match(f) }, { res, mode => distilled.json_body<DeleteNetworkConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +302,7 @@ pub fn delete_runtime(req: DeleteRuntimeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.DeleteRuntime", method: "LambdaCore/DeleteRuntime", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("x-amzn-runtime-recovery-window-in-days", distilled.told(req.recovery_window_in_days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_runtime_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +348,7 @@ pub fn delete_runtime_alias(req: DeleteRuntimeAliasRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.DeleteRuntimeAlias", method: "LambdaCore/DeleteRuntimeAlias", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/aliases/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("Name", distilled.to_value(req.name)), ("x-amzn-runtime-recovery-window-in-days", distilled.told(req.recovery_window_in_days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_runtime_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +394,7 @@ pub fn delete_runtime_version(req: DeleteRuntimeVersionRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.DeleteRuntimeVersion", method: "LambdaCore/DeleteRuntimeVersion", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/versions/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("Name", distilled.to_value(req.name)), ("x-amzn-runtime-recovery-window-in-days", distilled.told(req.recovery_window_in_days))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_runtime_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -428,6 +436,7 @@ pub fn get_network_connector(req: GetNetworkConnectorRequest) -> GetNetworkConne
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.GetNetworkConnector", method: "LambdaCore/GetNetworkConnector", system: "aws-api", attributes: [("url.template", .Str("/2026-04-04/network-connectors/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_connector_match(f) }, { res, mode => distilled.json_body<GetNetworkConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +471,7 @@ pub fn get_runtime(req: GetRuntimeRequest) -> GetRuntimeResponse
     distilled.push_label(mut target, "RuntimeName", req.runtime_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.GetRuntime", method: "LambdaCore/GetRuntime", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_runtime_match(f) }, { res, mode => distilled.json_body<GetRuntimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +508,7 @@ pub fn get_runtime_alias(req: GetRuntimeAliasRequest) -> GetRuntimeAliasResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.GetRuntimeAlias", method: "LambdaCore/GetRuntimeAlias", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/aliases/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_runtime_alias_match(f) }, { res, mode => distilled.json_body<GetRuntimeAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +545,7 @@ pub fn get_runtime_version(req: GetRuntimeVersionRequest) -> GetRuntimeVersionRe
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.GetRuntimeVersion", method: "LambdaCore/GetRuntimeVersion", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/versions/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_runtime_version_match(f) }, { res, mode => distilled.json_body<GetRuntimeVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +591,7 @@ pub fn list_network_connectors(req: ListNetworkConnectorsRequest) -> ListNetwork
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.ListNetworkConnectors", method: "LambdaCore/ListNetworkConnectors", system: "aws-api", attributes: [("url.template", .Str("/2026-04-04/network-connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("State", distilled.told(req.state)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_connectors_match(f) }, { res, mode => distilled.json_body<ListNetworkConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -663,6 +676,7 @@ pub fn list_network_connector_versions(req: ListNetworkConnectorVersionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.ListNetworkConnectorVersions", method: "LambdaCore/ListNetworkConnectorVersions", system: "aws-api", attributes: [("url.template", .Str("/2026-04-04/network-connectors/{Identifier}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("State", distilled.told(req.state)), ("Marker", distilled.told(req.marker)), ("MaxItems", distilled.told(req.max_items))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_connector_versions_match(f) }, { res, mode => distilled.json_body<ListNetworkConnectorVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +752,7 @@ pub fn list_runtime_aliases(req: ListRuntimeAliasesRequest) -> ListRuntimeAliase
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.ListRuntimeAliases", method: "LambdaCore/ListRuntimeAliases", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runtime_aliases_match(f) }, { res, mode => distilled.json_body<ListRuntimeAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +824,7 @@ pub fn list_runtimes(req: ListRuntimesRequest) -> ListRuntimesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.ListRuntimes", method: "LambdaCore/ListRuntimes", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runtimes_match(f) }, { res, mode => distilled.json_body<ListRuntimesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +899,7 @@ pub fn list_runtime_versions(req: ListRuntimeVersionsRequest) -> ListRuntimeVers
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.ListRuntimeVersions", method: "LambdaCore/ListRuntimeVersions", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_runtime_versions_match(f) }, { res, mode => distilled.json_body<ListRuntimeVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +983,7 @@ pub fn restore_runtime(req: RestoreRuntimeRequest) -> RestoreRuntimeResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.RestoreRuntime", method: "LambdaCore/RestoreRuntime", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("RuntimeVersion", distilled.told(req.runtime_version)), ("RuntimeAlias", distilled.told(req.runtime_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_runtime_match(f) }, { res, mode => distilled.json_body<RestoreRuntimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1042,7 @@ pub fn update_network_connector(req: UpdateNetworkConnectorRequest) -> UpdateNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.UpdateNetworkConnector", method: "LambdaCore/UpdateNetworkConnector", system: "aws-api", attributes: [("url.template", .Str("/2026-04-04/network-connectors/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_connector_match(f) }, { res, mode => distilled.json_body<UpdateNetworkConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1072,6 +1091,7 @@ pub fn update_runtime(req: UpdateRuntimeRequest) -> UpdateRuntimeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.UpdateRuntime", method: "LambdaCore/UpdateRuntime", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_runtime_match(f) }, { res, mode => distilled.json_body<UpdateRuntimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1140,7 @@ pub fn update_runtime_alias(req: UpdateRuntimeAliasRequest) -> UpdateRuntimeAlia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.UpdateRuntimeAlias", method: "LambdaCore/UpdateRuntimeAlias", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/aliases/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_runtime_alias_match(f) }, { res, mode => distilled.json_body<UpdateRuntimeAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1167,6 +1188,7 @@ pub fn update_runtime_version(req: UpdateRuntimeVersionRequest) -> UpdateRuntime
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaCore.UpdateRuntimeVersion", method: "LambdaCore/UpdateRuntimeVersion", system: "aws-api", attributes: [("url.template", .Str("/2026-10-01/runtimes/{RuntimeName}/versions/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RuntimeName", distilled.to_value(req.runtime_name)), ("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_runtime_version_match(f) }, { res, mode => distilled.json_body<UpdateRuntimeVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

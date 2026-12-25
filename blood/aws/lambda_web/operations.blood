@@ -49,6 +49,7 @@ pub fn create_web_function(req: CreateWebFunctionRequest) -> CreateWebFunctionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.CreateWebFunction", method: "LambdaWeb/CreateWebFunction", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["environmentVariables"], [], []) }
     match move distilled.execute(op, to, call, { f => create_web_function_match(f) }, { res, mode => distilled.json_body<CreateWebFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +112,7 @@ pub fn create_web_function_endpoint(req: CreateWebFunctionEndpointRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.CreateWebFunctionEndpoint", method: "LambdaWeb/CreateWebFunctionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_web_function_endpoint_match(f) }, { res, mode => distilled.json_body<CreateWebFunctionEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +170,7 @@ pub fn create_web_function_revision(req: CreateWebFunctionRevisionRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.CreateWebFunctionRevision", method: "LambdaWeb/CreateWebFunctionRevision", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name))], ["environmentVariables"], ["environmentVariables"], []) }
     match move distilled.execute(op, to, call, { f => create_web_function_revision_match(f) }, { res, mode => distilled.json_body<CreateWebFunctionRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +216,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.DeleteResourcePolicy", method: "LambdaWeb/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/resource-policy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("RevisionId", distilled.told(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +260,7 @@ pub fn delete_web_function(req: DeleteWebFunctionRequest) -> ()
     distilled.push_label(mut target, "functionName", req.function_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.DeleteWebFunction", method: "LambdaWeb/DeleteWebFunction", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_web_function_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +303,7 @@ pub fn delete_web_function_endpoint(req: DeleteWebFunctionEndpointRequest) -> ()
     distilled.push_label(mut target, "endpointName", req.endpoint_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.DeleteWebFunctionEndpoint", method: "LambdaWeb/DeleteWebFunctionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}/endpoints/{endpointName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_web_function_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +347,7 @@ pub fn delete_web_function_revision(req: DeleteWebFunctionRevisionRequest) -> ()
     distilled.push_label(mut target, "revisionId", req.revision_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.DeleteWebFunctionRevision", method: "LambdaWeb/DeleteWebFunctionRevision", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}/revisions/{revisionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name)), ("revisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_web_function_revision_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +386,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.GetResourcePolicy", method: "LambdaWeb/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/resource-policy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +420,7 @@ pub fn get_web_account_settings(req: GetWebAccountSettingsRequest) -> GetWebAcco
     let target: str = "/2025-03-07/web-account-settings"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.GetWebAccountSettings", method: "LambdaWeb/GetWebAccountSettings", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-account-settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_account_settings_match(f) }, { res, mode => distilled.json_body<GetWebAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +456,7 @@ pub fn get_web_function(req: GetWebFunctionRequest) -> GetWebFunctionResponse
     distilled.push_label(mut target, "functionName", req.function_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.GetWebFunction", method: "LambdaWeb/GetWebFunction", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_function_match(f) }, { res, mode => distilled.json_body<GetWebFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +497,7 @@ pub fn get_web_function_endpoint(req: GetWebFunctionEndpointRequest) -> GetWebFu
     distilled.push_label(mut target, "endpointName", req.endpoint_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.GetWebFunctionEndpoint", method: "LambdaWeb/GetWebFunctionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}/endpoints/{endpointName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_web_function_endpoint_match(f) }, { res, mode => distilled.json_body<GetWebFunctionEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +537,7 @@ pub fn get_web_function_revision(req: GetWebFunctionRevisionRequest) -> GetWebFu
     distilled.push_label(mut target, "revisionId", req.revision_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.GetWebFunctionRevision", method: "LambdaWeb/GetWebFunctionRevision", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}/revisions/{revisionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name)), ("revisionId", distilled.to_value(req.revision_id))], [], ["environmentVariables"], []) }
     match move distilled.execute(op, to, call, { f => get_web_function_revision_match(f) }, { res, mode => distilled.json_body<GetWebFunctionRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +575,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     distilled.push_label(mut target, "resource", req.resource)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.ListTags", method: "LambdaWeb/ListTags", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/tags/{resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +623,7 @@ pub fn list_web_function_endpoints(req: ListWebFunctionEndpointsRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.ListWebFunctionEndpoints", method: "LambdaWeb/ListWebFunctionEndpoints", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}/list-endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_web_function_endpoints_match(f) }, { res, mode => distilled.json_body<ListWebFunctionEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +705,7 @@ pub fn list_web_function_revisions(req: ListWebFunctionRevisionsRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.ListWebFunctionRevisions", method: "LambdaWeb/ListWebFunctionRevisions", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}/list-revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_web_function_revisions_match(f) }, { res, mode => distilled.json_body<ListWebFunctionRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +783,7 @@ pub fn list_web_functions(req: ListWebFunctionsRequest) -> ListWebFunctionsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.ListWebFunctions", method: "LambdaWeb/ListWebFunctions", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_web_functions_match(f) }, { res, mode => distilled.json_body<ListWebFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +866,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.PutResourcePolicy", method: "LambdaWeb/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/resource-policy/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +917,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.TagResource", method: "LambdaWeb/TagResource", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/tags/{resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +960,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.UntagResource", method: "LambdaWeb/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/tags/{resource}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource", distilled.to_value(req.resource)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -998,6 +1017,7 @@ pub fn update_web_function_endpoint(req: UpdateWebFunctionEndpointRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LambdaWeb.UpdateWebFunctionEndpoint", method: "LambdaWeb/UpdateWebFunctionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2025-03-07/web-functions/{functionName}/endpoints/{endpointName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("functionName", distilled.to_value(req.function_name)), ("endpointName", distilled.to_value(req.endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_web_function_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateWebFunctionEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

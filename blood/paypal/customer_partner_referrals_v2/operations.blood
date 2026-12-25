@@ -43,6 +43,7 @@ pub fn create_partner_referral(req: CreatePartnerReferralRequest) -> CreateRefer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.CreatePartnerReferral", method: "CustomerPartnerReferralsV2/CreatePartnerReferral", system: "paypal-api", attributes: [("url.template", .Str("/v2/customer/partner-referrals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ec_token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_partner_referral_match(f) }, { res, mode => distilled.json_body<CreateReferralDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn read_partner_referral(req: ReadPartnerReferralRequest) -> ReferralDataRes
     distilled.push_label(mut target, "partner_referral_id", req.partner_referral_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.ReadPartnerReferral", method: "CustomerPartnerReferralsV2/ReadPartnerReferral", system: "paypal-api", attributes: [("url.template", .Str("/v2/customer/partner-referrals/{partner_referral_id}")), ("paypal.partner_referral_id", .Str(req.partner_referral_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("partner_referral_id", distilled.to_value(req.partner_referral_id))], [], ["ec_token"], []) }
     match move distilled.execute(op, to, call, { f => read_partner_referral_match(f) }, { res, mode => distilled.json_body<ReferralDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

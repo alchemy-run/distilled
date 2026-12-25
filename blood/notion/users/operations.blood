@@ -15,6 +15,7 @@ pub fn get_self(req: GetSelfRequest) -> GetSelfResponse
     let target: str = "/v1/users/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetSelf", method: "Users/GetSelf", system: "notion-api", attributes: [("url.template", .Str("/v1/users/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetSelfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -30,6 +31,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetUser", method: "Users/GetUser", system: "notion-api", attributes: [("url.template", .Str("/v1/users/{user_id}")), ("notion.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -50,6 +52,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.ListUsers", method: "Users/ListUsers", system: "notion-api", attributes: [("url.template", .Str("/v1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start_cursor", distilled.told(req.start_cursor)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn cancel_reservation(req: CancelReservationRequest) -> CancelReservationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CancelReservation", method: "ReservationService/CancelReservation", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.compute.ReservationService/CancelReservation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_reservation_match(f) }, { res, mode => distilled.json_body<CancelReservationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn describe_reservation(req: DescribeReservationRequest) -> DescribeReservat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DescribeReservation", method: "ReservationService/DescribeReservation", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.compute.ReservationService/DescribeReservation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_reservation_match(f) }, { res, mode => distilled.json_body<DescribeReservationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn list_reservations(req: ListReservationsRequest) -> ListReservationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListReservations", method: "ReservationService/ListReservations", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.compute.ReservationService/ListReservations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reservations_match(f) }, { res, mode => distilled.json_body<ListReservationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn reserve_instance(req: ReserveInstanceRequest) -> ReserveInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ReserveInstance", method: "ReservationService/ReserveInstance", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.compute.ReservationService/ReserveInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["basicAuthPasswordSecretRef", "passwordSecretRef"], [], []) }
     match move distilled.execute(op, to, call, { f => reserve_instance_match(f) }, { res, mode => distilled.json_body<ReserveInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn update_reservation_deadline(req: UpdateReservationDeadlineRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateReservationDeadline", method: "ReservationService/UpdateReservationDeadline", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.experimental.compute.ReservationService/UpdateReservationDeadline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reservation_deadline_match(f) }, { res, mode => distilled.json_body<UpdateReservationDeadlineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

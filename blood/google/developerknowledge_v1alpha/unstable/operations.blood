@@ -33,6 +33,7 @@ pub fn answer_query_v1alpha(req: AnswerQueryV1alphaRequest) -> AnswerQueryRespon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Developerknowledge.AnswerQueryV1alpha", method: "developerknowledge/AnswerQueryV1alpha", system: "gcp-api", attributes: [("gcp.client.service", .Str("developerknowledge")), ("url.template", .Str("v1alpha:answerQuery"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => answer_query_v1alpha_match(f) }, { res, mode => distilled.json_body<AnswerQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn batch_get_documents(req: BatchGetDocumentsRequest) -> BatchGetDocumentsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Developerknowledge.BatchGetDocuments", method: "developerknowledge/BatchGetDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("developerknowledge")), ("url.template", .Str("v1alpha/documents:batchGet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_documents_match(f) }, { res, mode => distilled.json_body<BatchGetDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn get_documents(req: GetDocumentsRequest) -> Document
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Developerknowledge.GetDocuments", method: "developerknowledge/GetDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("developerknowledge")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documents_match(f) }, { res, mode => distilled.json_body<Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn search_document_chunks_documents(req: SearchDocumentChunksDocumentsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Developerknowledge.SearchDocumentChunksDocuments", method: "developerknowledge/SearchDocumentChunksDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("developerknowledge")), ("url.template", .Str("v1alpha/documents:searchDocumentChunks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_document_chunks_documents_match(f) }, { res, mode => distilled.json_body<SearchDocumentChunksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

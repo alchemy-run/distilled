@@ -26,6 +26,7 @@ pub fn add_group_member(req: AddGroupMemberRequest) -> Group
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.AddGroupMember", method: "IamV1alpha1/AddGroupMember", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/groups/{group_id}/add-member")), ("scaleway.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn add_group_members(req: AddGroupMembersRequest) -> Group
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.AddGroupMembers", method: "IamV1alpha1/AddGroupMembers", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/groups/{group_id}/add-members")), ("scaleway.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn add_saml_certificate(req: AddSamlCertificateRequest) -> SamlCertificate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.AddSamlCertificate", method: "IamV1alpha1/AddSamlCertificate", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/saml/{saml_id}/certificates")), ("scaleway.saml_id", .Str(req.saml_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("saml_id", distilled.to_value(req.saml_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SamlCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn check_permissions(req: CheckPermissionsRequest) -> CheckPermissionsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CheckPermissions", method: "IamV1alpha1/CheckPermissions", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/check-permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CheckPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -112,6 +116,7 @@ pub fn clone_policy(req: ClonePolicyRequest) -> Policy
     target.push("/clone")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.ClonePolicy", method: "IamV1alpha1/ClonePolicy", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/policies/{policy_id}/clone")), ("scaleway.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -140,6 +145,7 @@ pub fn create_api_key(req: CreateAPIKeyRequest) -> APIKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateAPIKey", method: "IamV1alpha1/CreateAPIKey", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<APIKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -164,6 +170,7 @@ pub fn create_application(req: CreateApplicationRequest) -> Application
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateApplication", method: "IamV1alpha1/CreateApplication", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -188,6 +195,7 @@ pub fn create_group(req: CreateGroupRequest) -> Group
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateGroup", method: "IamV1alpha1/CreateGroup", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -218,6 +226,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> Policy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreatePolicy", method: "IamV1alpha1/CreatePolicy", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -234,6 +243,7 @@ pub fn create_scim_token(req: CreateScimTokenRequest) -> CreateScimTokenResponse
     target.push("/tokens")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.CreateScimToken", method: "IamV1alpha1/CreateScimToken", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/scim/{scim_id}/tokens")), ("scaleway.scim_id", .Str(req.scim_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scim_id", distilled.to_value(req.scim_id))], [], ["bearer_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CreateScimTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -257,6 +267,7 @@ pub fn create_ssh_key(req: CreateSSHKeyRequest) -> SSHKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateSSHKey", method: "IamV1alpha1/CreateSSHKey", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/ssh-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -282,6 +293,7 @@ pub fn create_user(req: CreateUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateUser", method: "IamV1alpha1/CreateUser", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -298,6 +310,7 @@ pub fn create_user_mfaotp(req: CreateUserMFAOTPRequest) -> MFAOTP
     target.push("/mfa-otp")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.CreateUserMFAOTP", method: "IamV1alpha1/CreateUserMFAOTP", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/mfa-otp")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<MFAOTP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -314,6 +327,7 @@ pub fn delete_api_key(req: DeleteAPIKeyRequest) -> ()
     distilled.push_label(mut target, "access_key", req.access_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteAPIKey", method: "IamV1alpha1/DeleteAPIKey", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/api-keys/{access_key}")), ("scaleway.access_key", .Str(req.access_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_key", distilled.to_value(req.access_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -331,6 +345,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "application_id", req.application_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteApplication", method: "IamV1alpha1/DeleteApplication", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/applications/{application_id}")), ("scaleway.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -348,6 +363,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     distilled.push_label(mut target, "group_id", req.group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteGroup", method: "IamV1alpha1/DeleteGroup", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/groups/{group_id}")), ("scaleway.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -363,6 +379,7 @@ pub fn delete_jwt(req: DeleteJWTRequest) -> ()
     distilled.push_label(mut target, "jti", req.jti)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteJWT", method: "IamV1alpha1/DeleteJWT", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/jwts/{jti}")), ("scaleway.jti", .Str(req.jti.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("jti", distilled.to_value(req.jti))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -380,6 +397,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> ()
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeletePolicy", method: "IamV1alpha1/DeletePolicy", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/policies/{policy_id}")), ("scaleway.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -395,6 +413,7 @@ pub fn delete_saml(req: DeleteSamlRequest) -> ()
     distilled.push_label(mut target, "saml_id", req.saml_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteSaml", method: "IamV1alpha1/DeleteSaml", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/saml/{saml_id}")), ("scaleway.saml_id", .Str(req.saml_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("saml_id", distilled.to_value(req.saml_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -410,6 +429,7 @@ pub fn delete_saml_certificate(req: DeleteSamlCertificateRequest) -> ()
     distilled.push_label(mut target, "certificate_id", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteSamlCertificate", method: "IamV1alpha1/DeleteSamlCertificate", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/saml-certificates/{certificate_id}")), ("scaleway.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -425,6 +445,7 @@ pub fn delete_scim(req: DeleteScimRequest) -> ()
     distilled.push_label(mut target, "scim_id", req.scim_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteScim", method: "IamV1alpha1/DeleteScim", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/scim/{scim_id}")), ("scaleway.scim_id", .Str(req.scim_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scim_id", distilled.to_value(req.scim_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -440,6 +461,7 @@ pub fn delete_scim_token(req: DeleteScimTokenRequest) -> ()
     distilled.push_label(mut target, "token_id", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteScimToken", method: "IamV1alpha1/DeleteScimToken", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/scim-tokens/{token_id}")), ("scaleway.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("token_id", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -457,6 +479,7 @@ pub fn delete_ssh_key(req: DeleteSSHKeyRequest) -> ()
     distilled.push_label(mut target, "ssh_key_id", req.ssh_key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteSSHKey", method: "IamV1alpha1/DeleteSSHKey", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/ssh-keys/{ssh_key_id}")), ("scaleway.ssh_key_id", .Str(req.ssh_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ssh_key_id", distilled.to_value(req.ssh_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -475,6 +498,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteUser", method: "IamV1alpha1/DeleteUser", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -491,6 +515,7 @@ pub fn delete_user_mfaotp(req: DeleteUserMFAOTPRequest) -> ()
     target.push("/mfa-otp")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteUserMFAOTP", method: "IamV1alpha1/DeleteUserMFAOTP", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/mfa-otp")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -507,6 +532,7 @@ pub fn enable_organization_saml(req: EnableOrganizationSamlRequest) -> Saml
     target.push("/saml")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.EnableOrganizationSaml", method: "IamV1alpha1/EnableOrganizationSaml", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/organizations/{organization_id}/saml")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Saml>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -523,6 +549,7 @@ pub fn enable_organization_scim(req: EnableOrganizationScimRequest) -> Scim
     target.push("/scim")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.EnableOrganizationScim", method: "IamV1alpha1/EnableOrganizationScim", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/organizations/{organization_id}/scim")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Scim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -542,6 +569,7 @@ pub fn get_api_key(req: GetAPIKeyRequest) -> APIKey
     distilled.push_label(mut target, "access_key", req.access_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetAPIKey", method: "IamV1alpha1/GetAPIKey", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/api-keys/{access_key}")), ("scaleway.access_key", .Str(req.access_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_key", distilled.to_value(req.access_key))], [], ["secret_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<APIKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -559,6 +587,7 @@ pub fn get_application(req: GetApplicationRequest) -> Application
     distilled.push_label(mut target, "application_id", req.application_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetApplication", method: "IamV1alpha1/GetApplication", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/applications/{application_id}")), ("scaleway.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -575,6 +604,7 @@ pub fn get_group(req: GetGroupRequest) -> Group
     distilled.push_label(mut target, "group_id", req.group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetGroup", method: "IamV1alpha1/GetGroup", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/groups/{group_id}")), ("scaleway.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -590,6 +620,7 @@ pub fn get_jwt(req: GetJWTRequest) -> JWT
     distilled.push_label(mut target, "jti", req.jti)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetJWT", method: "IamV1alpha1/GetJWT", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/jwts/{jti}")), ("scaleway.jti", .Str(req.jti.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("jti", distilled.to_value(req.jti))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<JWT>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -607,6 +638,7 @@ pub fn get_log(req: GetLogRequest) -> Log
     distilled.push_label(mut target, "log_id", req.log_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetLog", method: "IamV1alpha1/GetLog", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/logs/{log_id}")), ("scaleway.log_id", .Str(req.log_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("log_id", distilled.to_value(req.log_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Log>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -622,6 +654,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_label(mut target, "organization_id", req.organization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetOrganization", method: "IamV1alpha1/GetOrganization", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/organizations/{organization_id}")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -638,6 +671,7 @@ pub fn get_organization_saml(req: GetOrganizationSamlRequest) -> Saml
     target.push("/saml")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetOrganizationSaml", method: "IamV1alpha1/GetOrganizationSaml", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/organizations/{organization_id}/saml")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Saml>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -654,6 +688,7 @@ pub fn get_organization_scim(req: GetOrganizationScimRequest) -> Scim
     target.push("/scim")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetOrganizationScim", method: "IamV1alpha1/GetOrganizationScim", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/organizations/{organization_id}/scim")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Scim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -671,6 +706,7 @@ pub fn get_organization_security_settings(req: GetOrganizationSecuritySettingsRe
     target.push("/security-settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetOrganizationSecuritySettings", method: "IamV1alpha1/GetOrganizationSecuritySettings", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/organizations/{organization_id}/security-settings")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<OrganizationSecuritySettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -688,6 +724,7 @@ pub fn get_policy(req: GetPolicyRequest) -> Policy
     distilled.push_label(mut target, "policy_id", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetPolicy", method: "IamV1alpha1/GetPolicy", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/policies/{policy_id}")), ("scaleway.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -706,6 +743,7 @@ pub fn get_quotum(req: GetQuotumRequest) -> Quotum
     distilled.push_query(mut target, "organization_id", req.organization_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetQuotum", method: "IamV1alpha1/GetQuotum", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/quota/{quotum_name}")), ("scaleway.quotum_name", .Str(req.quotum_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("quotum_name", distilled.to_value(req.quotum_name)), ("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Quotum>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -721,6 +759,7 @@ pub fn get_saml_certificate(req: GetSamlCertificateRequest) -> SamlCertificate
     distilled.push_label(mut target, "certificate_id", req.certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetSamlCertificate", method: "IamV1alpha1/GetSamlCertificate", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/saml-certificates/{certificate_id}")), ("scaleway.certificate_id", .Str(req.certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SamlCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -735,6 +774,7 @@ pub fn get_scim_token(req: GetScimTokenRequest) -> ScimToken
     distilled.push_label(mut target, "scim_token_id", req.scim_token_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetScimToken", method: "IamV1alpha1/GetScimToken", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/scim-tokens/{scim_token_id}")), ("scaleway.scim_token_id", .Str(req.scim_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scim_token_id", distilled.to_value(req.scim_token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScimToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -752,6 +792,7 @@ pub fn get_ssh_key(req: GetSSHKeyRequest) -> SSHKey
     distilled.push_label(mut target, "ssh_key_id", req.ssh_key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetSSHKey", method: "IamV1alpha1/GetSSHKey", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/ssh-keys/{ssh_key_id}")), ("scaleway.ssh_key_id", .Str(req.ssh_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ssh_key_id", distilled.to_value(req.ssh_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -769,6 +810,7 @@ pub fn get_user(req: GetUserRequest) -> User
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetUser", method: "IamV1alpha1/GetUser", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -784,6 +826,7 @@ pub fn get_user_connections(req: GetUserConnectionsRequest) -> GetUserConnection
     target.push("/connections")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetUserConnections", method: "IamV1alpha1/GetUserConnections", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/connections")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GetUserConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -799,6 +842,7 @@ pub fn initiate_user_connection(req: InitiateUserConnectionRequest) -> InitiateU
     target.push("/initiate-connection")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.InitiateUserConnection", method: "IamV1alpha1/InitiateUserConnection", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/initiate-connection")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<InitiateUserConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -820,6 +864,7 @@ pub fn join_user_connection(req: JoinUserConnectionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.JoinUserConnection", method: "IamV1alpha1/JoinUserConnection", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/join-connection")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -875,6 +920,7 @@ pub fn list_api_keys(req: ListAPIKeysRequest) -> ListAPIKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListAPIKeys", method: "IamV1alpha1/ListAPIKeys", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/api-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("organization_id", distilled.told(req.organization_id)), ("editable", distilled.told(req.editable)), ("expired", distilled.told(req.expired)), ("access_key", distilled.told(req.access_key)), ("description", distilled.told(req.description)), ("bearer_id", distilled.told(req.bearer_id)), ("bearer_type", distilled.told(req.bearer_type)), ("access_keys", distilled.told(req.access_keys)), ("application_id", distilled.told(req.application_id)), ("user_id", distilled.told(req.user_id))], [], ["secret_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListAPIKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -950,6 +996,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListApplications", method: "IamV1alpha1/ListApplications", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("name", distilled.told(req.name)), ("organization_id", distilled.told(req.organization_id)), ("editable", distilled.told(req.editable)), ("application_ids", distilled.told(req.application_ids)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1001,6 +1048,7 @@ pub fn list_grace_periods(req: ListGracePeriodsRequest) -> ListGracePeriodsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListGracePeriods", method: "IamV1alpha1/ListGracePeriods", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/grace-periods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListGracePeriodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1045,6 +1093,7 @@ pub fn list_groups(req: ListGroupsRequest) -> ListGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListGroups", method: "IamV1alpha1/ListGroups", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("organization_id", distilled.told(req.organization_id)), ("name", distilled.told(req.name)), ("application_ids", distilled.told(req.application_ids)), ("user_ids", distilled.told(req.user_ids)), ("group_ids", distilled.told(req.group_ids)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1108,6 +1157,7 @@ pub fn list_jw_ts(req: ListJWTsRequest) -> ListJWTsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListJWTs", method: "IamV1alpha1/ListJWTs", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/jwts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("audience_id", distilled.told(req.audience_id)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("expired", distilled.told(req.expired))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListJWTsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1184,6 +1234,7 @@ pub fn list_logs(req: ListLogsRequest) -> ListLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListLogs", method: "IamV1alpha1/ListLogs", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("organization_id", distilled.told(req.organization_id)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("action", distilled.told(req.action)), ("resource_type", distilled.told(req.resource_type)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1243,6 +1294,7 @@ pub fn list_permission_sets(req: ListPermissionSetsRequest) -> ListPermissionSet
     distilled.push_query(mut target, "organization_id", req.organization_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListPermissionSets", method: "IamV1alpha1/ListPermissionSets", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/permission-sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListPermissionSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1331,6 +1383,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> ListPoliciesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListPolicies", method: "IamV1alpha1/ListPolicies", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("organization_id", distilled.told(req.organization_id)), ("editable", distilled.told(req.editable)), ("user_ids", distilled.told(req.user_ids)), ("group_ids", distilled.told(req.group_ids)), ("application_ids", distilled.told(req.application_ids)), ("no_principal", distilled.told(req.no_principal)), ("policy_name", distilled.told(req.policy_name)), ("tag", distilled.told(req.tag)), ("policy_ids", distilled.told(req.policy_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1395,6 +1448,7 @@ pub fn list_quota(req: ListQuotaRequest) -> ListQuotaResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListQuota", method: "IamV1alpha1/ListQuota", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/quota"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("organization_id", distilled.to_value(req.organization_id)), ("quotum_names", distilled.told(req.quotum_names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1454,6 +1508,7 @@ pub fn list_rules(req: ListRulesRequest) -> ListRulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListRules", method: "IamV1alpha1/ListRules", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policy_id", distilled.told(req.policy_id)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1504,6 +1559,7 @@ pub fn list_saml_certificates(req: ListSamlCertificatesRequest) -> ListSamlCerti
     target.push("/certificates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListSamlCertificates", method: "IamV1alpha1/ListSamlCertificates", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/saml/{saml_id}/certificates")), ("scaleway.saml_id", .Str(req.saml_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("saml_id", distilled.to_value(req.saml_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSamlCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1529,6 +1585,7 @@ pub fn list_scim_tokens(req: ListScimTokensRequest) -> ListScimTokensResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListScimTokens", method: "IamV1alpha1/ListScimTokens", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/scim/{scim_id}/tokens")), ("scaleway.scim_id", .Str(req.scim_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scim_id", distilled.to_value(req.scim_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListScimTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1600,6 +1657,7 @@ pub fn list_ssh_keys(req: ListSSHKeysRequest) -> ListSSHKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListSSHKeys", method: "IamV1alpha1/ListSSHKeys", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/ssh-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("organization_id", distilled.told(req.organization_id)), ("name", distilled.told(req.name)), ("project_id", distilled.told(req.project_id)), ("disabled", distilled.told(req.disabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSSHKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1675,6 +1733,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListUsers", method: "IamV1alpha1/ListUsers", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("organization_id", distilled.told(req.organization_id)), ("user_ids", distilled.told(req.user_ids)), ("mfa", distilled.told(req.mfa)), ("tag", distilled.told(req.tag)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1726,6 +1785,7 @@ pub fn lock_user(req: LockUserRequest) -> User
     target.push("/lock")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.LockUser", method: "IamV1alpha1/LockUser", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/lock")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1753,6 +1813,7 @@ pub fn remove_group_member(req: RemoveGroupMemberRequest) -> Group
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.RemoveGroupMember", method: "IamV1alpha1/RemoveGroupMember", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/groups/{group_id}/remove-member")), ("scaleway.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1774,6 +1835,7 @@ pub fn remove_user_connection(req: RemoveUserConnectionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.RemoveUserConnection", method: "IamV1alpha1/RemoveUserConnection", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/remove-connection")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1799,6 +1861,7 @@ pub fn set_group_members(req: SetGroupMembersRequest) -> Group
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.SetGroupMembers", method: "IamV1alpha1/SetGroupMembers", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/groups/{group_id}/members")), ("scaleway.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1822,6 +1885,7 @@ pub fn set_organization_alias(req: SetOrganizationAliasRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.SetOrganizationAlias", method: "IamV1alpha1/SetOrganizationAlias", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/organizations/{organization_id}/alias")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1847,6 +1911,7 @@ pub fn set_rules(req: SetRulesRequest) -> SetRulesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.SetRules", method: "IamV1alpha1/SetRules", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1863,6 +1928,7 @@ pub fn unlock_user(req: UnlockUserRequest) -> User
     target.push("/unlock")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.UnlockUser", method: "IamV1alpha1/UnlockUser", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/unlock")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1887,6 +1953,7 @@ pub fn update_api_key(req: UpdateAPIKeyRequest) -> APIKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateAPIKey", method: "IamV1alpha1/UpdateAPIKey", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/api-keys/{access_key}")), ("scaleway.access_key", .Str(req.access_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_key", distilled.to_value(req.access_key))], [], ["secret_key"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<APIKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1911,6 +1978,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> Application
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateApplication", method: "IamV1alpha1/UpdateApplication", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/applications/{application_id}")), ("scaleway.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1934,6 +2002,7 @@ pub fn update_group(req: UpdateGroupRequest) -> Group
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateGroup", method: "IamV1alpha1/UpdateGroup", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/groups/{group_id}")), ("scaleway.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_id", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1959,6 +2028,7 @@ pub fn update_organization_login_methods(req: UpdateOrganizationLoginMethodsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateOrganizationLoginMethods", method: "IamV1alpha1/UpdateOrganizationLoginMethods", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/organizations/{organization_id}/login-methods")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1985,6 +2055,7 @@ pub fn update_organization_security_settings(req: UpdateOrganizationSecuritySett
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateOrganizationSecuritySettings", method: "IamV1alpha1/UpdateOrganizationSecuritySettings", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/organizations/{organization_id}/security-settings")), ("scaleway.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<OrganizationSecuritySettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2013,6 +2084,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> Policy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdatePolicy", method: "IamV1alpha1/UpdatePolicy", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/policies/{policy_id}")), ("scaleway.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2035,6 +2107,7 @@ pub fn update_saml(req: UpdateSamlRequest) -> Saml
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateSaml", method: "IamV1alpha1/UpdateSaml", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/saml/{saml_id}")), ("scaleway.saml_id", .Str(req.saml_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("saml_id", distilled.to_value(req.saml_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Saml>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2057,6 +2130,7 @@ pub fn update_ssh_key(req: UpdateSSHKeyRequest) -> SSHKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateSSHKey", method: "IamV1alpha1/UpdateSSHKey", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/ssh-keys/{ssh_key_id}")), ("scaleway.ssh_key_id", .Str(req.ssh_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ssh_key_id", distilled.to_value(req.ssh_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SSHKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2083,6 +2157,7 @@ pub fn update_user(req: UpdateUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateUser", method: "IamV1alpha1/UpdateUser", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2105,6 +2180,7 @@ pub fn update_user_password(req: UpdateUserPasswordRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateUserPassword", method: "IamV1alpha1/UpdateUserPassword", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/update-password")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2127,6 +2203,7 @@ pub fn update_user_username(req: UpdateUserUsernameRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateUserUsername", method: "IamV1alpha1/UpdateUserUsername", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/update-username")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2149,6 +2226,7 @@ pub fn validate_user_mfaotp(req: ValidateUserMFAOTPRequest) -> ValidateUserMFAOT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.ValidateUserMFAOTP", method: "IamV1alpha1/ValidateUserMFAOTP", system: "scaleway-api", attributes: [("url.template", .Str("/iam/v1alpha1/users/{user_id}/validate-mfa-otp")), ("scaleway.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], ["one_time_password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ValidateUserMFAOTPResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

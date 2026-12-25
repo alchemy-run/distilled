@@ -24,6 +24,7 @@ pub fn download_and_install_app(req: DownloadAndInstallAppRequest) -> DownloadAn
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DownloadAndInstallApp", method: "Service/DownloadAndInstallApp", system: "technitium-api", attributes: [("url.template", .Str("/api/apps/downloadAndInstall"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<DownloadAndInstallAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn download_and_update_app(req: DownloadAndUpdateAppRequest) -> DownloadAndU
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DownloadAndUpdateApp", method: "Service/DownloadAndUpdateApp", system: "technitium-api", attributes: [("url.template", .Str("/api/apps/downloadAndUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<DownloadAndUpdateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn get_app_config(req: GetAppConfigRequest) -> GetAppConfigResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetAppConfig", method: "Service/GetAppConfig", system: "technitium-api", attributes: [("url.template", .Str("/api/apps/config/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetAppConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn list_apps(req: ListAppsRequest) -> ListAppsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListApps", method: "Service/ListApps", system: "technitium-api", attributes: [("url.template", .Str("/api/apps/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn list_store_apps(req: ListStoreAppsRequest) -> ListStoreAppsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListStoreApps", method: "Service/ListStoreApps", system: "technitium-api", attributes: [("url.template", .Str("/api/apps/listStoreApps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListStoreAppsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -136,6 +141,7 @@ pub fn set_app_config(req: SetAppConfigRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetAppConfig", method: "Service/SetAppConfig", system: "technitium-api", attributes: [("url.template", .Str("/api/apps/config/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -158,6 +164,7 @@ pub fn uninstall_app(req: UninstallAppRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.UninstallApp", method: "Service/UninstallApp", system: "technitium-api", attributes: [("url.template", .Str("/api/apps/uninstall"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)

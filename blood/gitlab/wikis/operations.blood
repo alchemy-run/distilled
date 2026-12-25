@@ -27,6 +27,7 @@ pub fn create_group_wikis(req: CreateGroupWikisRequest) -> APIEntitiesWikiPage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupWikis", method: "GitLabWikis/CreateGroupWikis", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/wikis")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWikiPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn create_group_wikis_attachment(req: CreateGroupWikisAttachmentRequest) -> 
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupWikisAttachment", method: "GitLabWikis/CreateGroupWikisAttachment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/wikis/attachments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWikiAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn create_project_wikis(req: CreateProjectWikisRequest) -> APIEntitiesWikiPa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectWikis", method: "GitLabWikis/CreateProjectWikis", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/wikis")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWikiPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn create_project_wikis_attachment(req: CreateProjectWikisAttachmentRequest)
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectWikisAttachment", method: "GitLabWikis/CreateProjectWikisAttachment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/wikis/attachments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWikiAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -126,6 +130,7 @@ pub fn delete_group_wikis(req: DeleteGroupWikisRequest) -> ()
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupWikis", method: "GitLabWikis/DeleteGroupWikis", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/wikis/{slug}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -143,6 +148,7 @@ pub fn delete_project_wikis(req: DeleteProjectWikisRequest) -> ()
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectWikis", method: "GitLabWikis/DeleteProjectWikis", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/wikis/{slug}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn get_group_wikis(req: GetGroupWikisRequest) -> Vec<APIEntitiesWikiPageBasi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupWikis", method: "GitLabWikis/GetGroupWikis", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/wikis")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("with_content", distilled.told(req.with_content))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWikiPageBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -185,6 +192,7 @@ pub fn get_group_wikis_by_slug(req: GetGroupWikisBySlugRequest) -> APIEntitiesWi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupWikisBySlug", method: "GitLabWikis/GetGroupWikisBySlug", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/wikis/{slug}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug)), ("version", distilled.told(req.version)), ("render_html", distilled.told(req.render_html))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWikiPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -204,6 +212,7 @@ pub fn get_project_wikis(req: GetProjectWikisRequest) -> Vec<APIEntitiesWikiPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectWikis", method: "GitLabWikis/GetProjectWikis", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/wikis")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("with_content", distilled.told(req.with_content))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesWikiPageBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -227,6 +236,7 @@ pub fn get_project_wikis_by_slug(req: GetProjectWikisBySlugRequest) -> APIEntiti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectWikisBySlug", method: "GitLabWikis/GetProjectWikisBySlug", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/wikis/{slug}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug)), ("version", distilled.told(req.version)), ("render_html", distilled.told(req.render_html))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWikiPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -254,6 +264,7 @@ pub fn put_group_wikis(req: PutGroupWikisRequest) -> APIEntitiesWikiPage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupWikis", method: "GitLabWikis/PutGroupWikis", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/wikis/{slug}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWikiPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -281,6 +292,7 @@ pub fn put_project_wikis(req: PutProjectWikisRequest) -> APIEntitiesWikiPage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectWikis", method: "GitLabWikis/PutProjectWikis", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/wikis/{slug}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesWikiPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

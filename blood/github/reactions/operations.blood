@@ -31,6 +31,7 @@ pub fn create_for_commit_comment(req: CreateForCommitCommentRequest) -> Reaction
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/comments/{comment_id}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.CreateForCommitComment", method: "Reactions/CreateForCommitComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn create_for_issue(req: CreateForIssueRequest) -> Reaction
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.CreateForIssue", method: "Reactions/CreateForIssue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -91,6 +93,7 @@ pub fn create_for_issue_comment(req: CreateForIssueCommentRequest) -> Reaction
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{comment_id}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.CreateForIssueComment", method: "Reactions/CreateForIssueComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -122,6 +125,7 @@ pub fn create_for_pull_request_review_comment(req: CreateForPullRequestReviewCom
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.CreateForPullRequestReviewComment", method: "Reactions/CreateForPullRequestReviewComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -152,6 +156,7 @@ pub fn create_for_release(req: CreateForReleaseRequest) -> Reaction
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/releases/{release_id}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.release_id", .Int(req.release_id))
     let op = described(distilled.Operation { name: "GitHub.CreateForRelease", method: "Reactions/CreateForRelease", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("release_id", distilled.to_value(req.release_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -179,6 +184,7 @@ pub fn delete_for_commit_comment(req: DeleteForCommitCommentRequest) -> ()
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     distilled.set_fact(mut facts, "github.reaction_id", .Int(req.reaction_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteForCommitComment", method: "Reactions/DeleteForCommitComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id)), ("reaction_id", distilled.to_value(req.reaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -205,6 +211,7 @@ pub fn delete_for_issue(req: DeleteForIssueRequest) -> ()
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     distilled.set_fact(mut facts, "github.reaction_id", .Int(req.reaction_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteForIssue", method: "Reactions/DeleteForIssue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("reaction_id", distilled.to_value(req.reaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -233,6 +240,7 @@ pub fn delete_for_issue_comment(req: DeleteForIssueCommentRequest) -> ()
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     distilled.set_fact(mut facts, "github.reaction_id", .Int(req.reaction_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteForIssueComment", method: "Reactions/DeleteForIssueComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id)), ("reaction_id", distilled.to_value(req.reaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -261,6 +269,7 @@ pub fn delete_for_pull_request_comment(req: DeleteForPullRequestCommentRequest) 
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     distilled.set_fact(mut facts, "github.reaction_id", .Int(req.reaction_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteForPullRequestComment", method: "Reactions/DeleteForPullRequestComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id)), ("reaction_id", distilled.to_value(req.reaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -287,6 +296,7 @@ pub fn delete_for_release(req: DeleteForReleaseRequest) -> ()
     distilled.set_fact(mut facts, "github.release_id", .Int(req.release_id))
     distilled.set_fact(mut facts, "github.reaction_id", .Int(req.reaction_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteForRelease", method: "Reactions/DeleteForRelease", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("release_id", distilled.to_value(req.release_id)), ("reaction_id", distilled.to_value(req.reaction_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -322,6 +332,7 @@ priv fn list_for_commit_comment_linked(req: ListForCommitCommentRequest) -> (Vec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/comments/{comment_id}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.ListForCommitComment", method: "Reactions/ListForCommitComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id)), ("content", distilled.told(req.content)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_commit_comment_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -399,6 +410,7 @@ priv fn list_for_issue_linked(req: ListForIssueRequest) -> (Vec<Reaction>, Optio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/{issue_number}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.issue_number", .Int(req.issue_number))
     let op = described(distilled.Operation { name: "GitHub.ListForIssue", method: "Reactions/ListForIssue", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("issue_number", distilled.to_value(req.issue_number)), ("content", distilled.told(req.content)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_issue_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -476,6 +488,7 @@ priv fn list_for_issue_comment_linked(req: ListForIssueCommentRequest) -> (Vec<R
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/issues/comments/{comment_id}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.ListForIssueComment", method: "Reactions/ListForIssueComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id)), ("content", distilled.told(req.content)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_issue_comment_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -553,6 +566,7 @@ priv fn list_for_pull_request_review_comment_linked(req: ListForPullRequestRevie
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/pulls/comments/{comment_id}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.comment_id", .Int(req.comment_id))
     let op = described(distilled.Operation { name: "GitHub.ListForPullRequestReviewComment", method: "Reactions/ListForPullRequestReviewComment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("comment_id", distilled.to_value(req.comment_id)), ("content", distilled.told(req.content)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_pull_request_review_comment_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -630,6 +644,7 @@ priv fn list_for_release_linked(req: ListForReleaseRequest) -> (Vec<Reaction>, O
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/releases/{release_id}/reactions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.release_id", .Int(req.release_id))
     let op = described(distilled.Operation { name: "GitHub.ListForRelease", method: "Reactions/ListForRelease", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("release_id", distilled.to_value(req.release_id)), ("content", distilled.told(req.content)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_release_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

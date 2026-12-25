@@ -37,6 +37,7 @@ pub fn bulk_edit_pools(req: BulkEditPoolsRequest) -> Option<Vec<LoadBalancingPoo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkEditPools", method: "LoadBalancers/BulkEditPools", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<LoadBalancingPool>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -78,6 +79,7 @@ pub fn create_load_balancer_for_account(req: CreateLoadBalancerForAccountRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateLoadBalancerForAccount", method: "LoadBalancers/CreateLoadBalancerForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateLoadBalancerForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -125,6 +127,7 @@ pub fn create_load_balancer_for_zone(req: CreateLoadBalancerForZoneRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateLoadBalancerForZone", method: "LoadBalancers/CreateLoadBalancerForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/load_balancers")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_load_balancer_for_zone_match(f) }, { res, mode => distilled.json_body<CreateLoadBalancerForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateMonitor", method: "LoadBalancers/CreateMonitor", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitors")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monitor_match(f) }, { res, mode => distilled.json_body<CreateMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn create_monitor_group(req: CreateMonitorGroupRequest) -> CreateMonitorGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateMonitorGroup", method: "LoadBalancers/CreateMonitorGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitor_groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monitor_group_match(f) }, { res, mode => distilled.json_body<CreateMonitorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +254,7 @@ pub fn create_monitor_preview(req: CreateMonitorPreviewRequest) -> CreateMonitor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateMonitorPreview", method: "LoadBalancers/CreateMonitorPreview", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitors/{monitor_id}/preview")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_id", .Str(req.monitor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_id", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateMonitorPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -292,6 +298,7 @@ pub fn create_pool(req: CreatePoolRequest) -> CreatePoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePool", method: "LoadBalancers/CreatePool", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pool_match(f) }, { res, mode => distilled.json_body<CreatePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +343,7 @@ pub fn create_pool_health(req: CreatePoolHealthRequest) -> CreatePoolHealthRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePoolHealth", method: "LoadBalancers/CreatePoolHealth", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools/{pool_id}/preview")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pool_id", distilled.to_value(req.pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePoolHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -353,6 +361,7 @@ pub fn delete_load_balancer_for_account(req: DeleteLoadBalancerForAccountRequest
     distilled.push_label(mut target, "load_balancer_id", req.load_balancer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteLoadBalancerForAccount", method: "LoadBalancers/DeleteLoadBalancerForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/{load_balancer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("load_balancer_id", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteLoadBalancerForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -376,6 +385,7 @@ pub fn delete_load_balancer_for_zone(req: DeleteLoadBalancerForZoneRequest) -> D
     distilled.push_label(mut target, "load_balancer_id", req.load_balancer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteLoadBalancerForZone", method: "LoadBalancers/DeleteLoadBalancerForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/load_balancers/{load_balancer_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("load_balancer_id", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_for_zone_match(f) }, { res, mode => distilled.json_body<DeleteLoadBalancerForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +414,7 @@ pub fn delete_monitor(req: DeleteMonitorRequest) -> DeleteMonitorResponse
     distilled.push_label(mut target, "monitor_id", req.monitor_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteMonitor", method: "LoadBalancers/DeleteMonitor", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitors/{monitor_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_id", .Str(req.monitor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_id", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitor_match(f) }, { res, mode => distilled.json_body<DeleteMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +444,7 @@ pub fn delete_monitor_group(req: DeleteMonitorGroupRequest) -> DeleteMonitorGrou
     distilled.push_label(mut target, "monitor_group_id", req.monitor_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteMonitorGroup", method: "LoadBalancers/DeleteMonitorGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitor_groups/{monitor_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_group_id", .Str(req.monitor_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_group_id", distilled.to_value(req.monitor_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitor_group_match(f) }, { res, mode => distilled.json_body<DeleteMonitorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +474,7 @@ pub fn delete_pool(req: DeletePoolRequest) -> DeletePoolResponse
     distilled.push_label(mut target, "pool_id", req.pool_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePool", method: "LoadBalancers/DeletePool", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools/{pool_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pool_id", distilled.to_value(req.pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pool_match(f) }, { res, mode => distilled.json_body<DeletePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +523,7 @@ pub fn edit_load_balancer_for_account(req: EditLoadBalancerForAccountRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditLoadBalancerForAccount", method: "LoadBalancers/EditLoadBalancerForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/{load_balancer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("load_balancer_id", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditLoadBalancerForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -553,6 +567,7 @@ pub fn edit_load_balancer_for_zone(req: EditLoadBalancerForZoneRequest) -> EditL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditLoadBalancerForZone", method: "LoadBalancers/EditLoadBalancerForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/load_balancers/{load_balancer_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("load_balancer_id", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditLoadBalancerForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -591,6 +606,7 @@ pub fn edit_monitor(req: EditMonitorRequest) -> EditMonitorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditMonitor", method: "LoadBalancers/EditMonitor", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitors/{monitor_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_id", .Str(req.monitor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_id", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -616,6 +632,7 @@ pub fn edit_monitor_group(req: EditMonitorGroupRequest) -> EditMonitorGroupRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditMonitorGroup", method: "LoadBalancers/EditMonitorGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitor_groups/{monitor_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_group_id", .Str(req.monitor_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_group_id", distilled.to_value(req.monitor_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditMonitorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -654,6 +671,7 @@ pub fn edit_pool(req: EditPoolRequest) -> EditPoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditPool", method: "LoadBalancers/EditPool", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools/{pool_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pool_id", distilled.to_value(req.pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -671,6 +689,7 @@ pub fn get_load_balancer_for_account(req: GetLoadBalancerForAccountRequest) -> G
     distilled.push_label(mut target, "load_balancer_id", req.load_balancer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLoadBalancerForAccount", method: "LoadBalancers/GetLoadBalancerForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/{load_balancer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("load_balancer_id", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetLoadBalancerForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -694,6 +713,7 @@ pub fn get_load_balancer_for_zone(req: GetLoadBalancerForZoneRequest) -> GetLoad
     distilled.push_label(mut target, "load_balancer_id", req.load_balancer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetLoadBalancerForZone", method: "LoadBalancers/GetLoadBalancerForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/load_balancers/{load_balancer_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("load_balancer_id", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_load_balancer_for_zone_match(f) }, { res, mode => distilled.json_body<GetLoadBalancerForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +741,7 @@ pub fn get_monitor(req: GetMonitorRequest) -> GetMonitorResponse
     distilled.push_label(mut target, "monitor_id", req.monitor_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetMonitor", method: "LoadBalancers/GetMonitor", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitors/{monitor_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_id", .Str(req.monitor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_id", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_match(f) }, { res, mode => distilled.json_body<GetMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +769,7 @@ pub fn get_monitor_group(req: GetMonitorGroupRequest) -> GetMonitorGroupResponse
     distilled.push_label(mut target, "monitor_group_id", req.monitor_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetMonitorGroup", method: "LoadBalancers/GetMonitorGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitor_groups/{monitor_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_group_id", .Str(req.monitor_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_group_id", distilled.to_value(req.monitor_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_group_match(f) }, { res, mode => distilled.json_body<GetMonitorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +797,7 @@ pub fn get_pool(req: GetPoolRequest) -> GetPoolResponse
     distilled.push_label(mut target, "pool_id", req.pool_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPool", method: "LoadBalancers/GetPool", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools/{pool_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pool_id", distilled.to_value(req.pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pool_match(f) }, { res, mode => distilled.json_body<GetPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +820,7 @@ pub fn get_pool_health(req: GetPoolHealthRequest) -> GetPoolHealthResponse
     target.push("/health")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPoolHealth", method: "LoadBalancers/GetPoolHealth", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools/{pool_id}/health")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pool_id", distilled.to_value(req.pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPoolHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -814,6 +838,7 @@ pub fn get_preview(req: GetPreviewRequest) -> Option<Map<str, PreviewResultValue
     distilled.push_label(mut target, "preview_id", req.preview_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPreview", method: "LoadBalancers/GetPreview", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/preview/{preview_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("preview_id", distilled.to_value(req.preview_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, PreviewResultValue>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -833,6 +858,7 @@ pub fn get_region(req: GetRegionRequest) -> Option<std.json.Value>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/accounts/{account_id}/load_balancers/regions/{region_id}")), ("cloudflare.account_id", .Str(req.account_id.clone()))]
     distilled.set_fact(mut facts, "cloudflare.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetRegion", method: "LoadBalancers/GetRegion", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("region_id", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -849,6 +875,7 @@ pub fn list_account_usage(req: ListAccountUsageRequest) -> ListAccountUsageRespo
     target.push("/load_balancers/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAccountUsage", method: "LoadBalancers/ListAccountUsage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/usage")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListAccountUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -881,6 +908,7 @@ priv fn list_load_balancers_for_account_linked(req: ListLoadBalancersForAccountR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLoadBalancersForAccount", method: "LoadBalancers/ListLoadBalancersForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_load_balancers_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -950,6 +978,7 @@ pub fn list_load_balancers_for_zone(req: ListLoadBalancersForZoneRequest) -> Opt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListLoadBalancersForZone", method: "LoadBalancers/ListLoadBalancersForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/load_balancers")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<LoadBalancer>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -969,6 +998,7 @@ pub fn list_monitor_group_references(req: ListMonitorGroupReferencesRequest) -> 
     target.push("/references")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMonitorGroupReferences", method: "LoadBalancers/ListMonitorGroupReferences", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitor_groups/{monitor_group_id}/references")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_group_id", .Str(req.monitor_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_group_id", distilled.to_value(req.monitor_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListMonitorGroupReferencesResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -997,6 +1027,7 @@ pub fn list_monitor_groups(req: ListMonitorGroupsRequest) -> Option<Vec<MonitorG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMonitorGroups", method: "LoadBalancers/ListMonitorGroups", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitor_groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<MonitorGroup>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1015,6 +1046,7 @@ pub fn list_monitor_references(req: ListMonitorReferencesRequest) -> Option<Vec<
     target.push("/references")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMonitorReferences", method: "LoadBalancers/ListMonitorReferences", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitors/{monitor_id}/references")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_id", .Str(req.monitor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_id", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListMonitorReferencesResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1043,6 +1075,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> Option<Vec<LoadBalancingMonito
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMonitors", method: "LoadBalancers/ListMonitors", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitors")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<LoadBalancingMonitor>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1061,6 +1094,7 @@ pub fn list_pool_references(req: ListPoolReferencesRequest) -> Option<Vec<ListPo
     target.push("/references")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPoolReferences", method: "LoadBalancers/ListPoolReferences", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools/{pool_id}/references")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pool_id", distilled.to_value(req.pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListPoolReferencesResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1092,6 +1126,7 @@ pub fn list_pools(req: ListPoolsRequest) -> Option<Vec<LoadBalancingPool>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPools", method: "LoadBalancers/ListPools", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("monitor", distilled.told(req.monitor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<LoadBalancingPool>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1117,6 +1152,7 @@ pub fn list_regions(req: ListRegionsRequest) -> Option<std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRegions", method: "LoadBalancers/ListRegions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/regions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subdivision_code", distilled.told(req.subdivision_code)), ("subdivision_code_a2", distilled.told(req.subdivision_code_a2)), ("country_code_a2", distilled.told(req.country_code_a2))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1149,6 +1185,7 @@ priv fn list_searches_linked(req: ListSearchesRequest) -> (ListSearchesResponse,
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSearches", method: "LoadBalancers/ListSearches", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/search")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("query", distilled.told(req.query)), ("references", distilled.told(req.references)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_searches_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1214,6 +1251,7 @@ pub fn update_load_balancer_for_account(req: UpdateLoadBalancerForAccountRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLoadBalancerForAccount", method: "LoadBalancers/UpdateLoadBalancerForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/{load_balancer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("load_balancer_id", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateLoadBalancerForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1263,6 +1301,7 @@ pub fn update_load_balancer_for_zone(req: UpdateLoadBalancerForZoneRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateLoadBalancerForZone", method: "LoadBalancers/UpdateLoadBalancerForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/load_balancers/{load_balancer_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.load_balancer_id", .Str(req.load_balancer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("load_balancer_id", distilled.to_value(req.load_balancer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_load_balancer_for_zone_match(f) }, { res, mode => distilled.json_body<UpdateLoadBalancerForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1313,6 +1352,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> UpdateMonitorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateMonitor", method: "LoadBalancers/UpdateMonitor", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitors/{monitor_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_id", .Str(req.monitor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_id", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitor_match(f) }, { res, mode => distilled.json_body<UpdateMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1349,6 +1389,7 @@ pub fn update_monitor_group(req: UpdateMonitorGroupRequest) -> UpdateMonitorGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateMonitorGroup", method: "LoadBalancers/UpdateMonitorGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/monitor_groups/{monitor_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.monitor_group_id", .Str(req.monitor_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("monitor_group_id", distilled.to_value(req.monitor_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitor_group_match(f) }, { res, mode => distilled.json_body<UpdateMonitorGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1399,6 +1440,7 @@ pub fn update_pool(req: UpdatePoolRequest) -> UpdatePoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePool", method: "LoadBalancers/UpdatePool", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/load_balancers/pools/{pool_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pool_id", .Str(req.pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pool_id", distilled.to_value(req.pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pool_match(f) }, { res, mode => distilled.json_body<UpdatePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

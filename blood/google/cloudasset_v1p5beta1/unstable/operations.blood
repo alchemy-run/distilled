@@ -41,6 +41,7 @@ pub fn list_assets(req: ListAssetsRequest) -> ListAssetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudasset.ListAssets", method: "cloudasset/ListAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudasset")), ("url.template", .Str("v1p5beta1/{+parent}/assets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("contentType", distilled.told(req.content_type)), ("assetTypes", distilled.told(req.asset_types)), ("pageSize", distilled.told(req.page_size)), ("readTime", distilled.told(req.read_time)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assets_match(f) }, { res, mode => distilled.json_body<ListAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

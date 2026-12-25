@@ -39,6 +39,7 @@ pub fn create_component(req: CreateComponentRequest) -> Option<Component>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.CreateComponent", method: "AmplifyUIBuilder/CreateComponent", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/components"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_component_match(f) }, { res, mode => distilled.json_body<Option<Component>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn create_form(req: CreateFormRequest) -> Option<Form>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.CreateForm", method: "AmplifyUIBuilder/CreateForm", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/forms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_form_match(f) }, { res, mode => distilled.json_body<Option<Form>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn create_theme(req: CreateThemeRequest) -> Option<Theme>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.CreateTheme", method: "AmplifyUIBuilder/CreateTheme", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/themes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_theme_match(f) }, { res, mode => distilled.json_body<Option<Theme>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn delete_component(req: DeleteComponentRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.DeleteComponent", method: "AmplifyUIBuilder/DeleteComponent", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/components/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_component_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn delete_form(req: DeleteFormRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.DeleteForm", method: "AmplifyUIBuilder/DeleteForm", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/forms/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_form_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn delete_theme(req: DeleteThemeRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.DeleteTheme", method: "AmplifyUIBuilder/DeleteTheme", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/themes/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_theme_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +268,7 @@ pub fn exchange_code_for_token(req: ExchangeCodeForTokenRequest) -> ExchangeCode
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.ExchangeCodeForToken", method: "AmplifyUIBuilder/ExchangeCodeForToken", system: "aws-api", attributes: [("url.template", .Str("/tokens/{provider}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider))], ["clientId", "code"], ["accessToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => exchange_code_for_token_match(f) }, { res, mode => distilled.json_body<ExchangeCodeForTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +302,7 @@ pub fn export_components(req: ExportComponentsRequest) -> ExportComponentsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.ExportComponents", method: "AmplifyUIBuilder/ExportComponents", system: "aws-api", attributes: [("url.template", .Str("/export/app/{appId}/environment/{environmentName}/components"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_components_match(f) }, { res, mode => distilled.json_body<ExportComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +371,7 @@ pub fn export_forms(req: ExportFormsRequest) -> ExportFormsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.ExportForms", method: "AmplifyUIBuilder/ExportForms", system: "aws-api", attributes: [("url.template", .Str("/export/app/{appId}/environment/{environmentName}/forms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_forms_match(f) }, { res, mode => distilled.json_body<ExportFormsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +440,7 @@ pub fn export_themes(req: ExportThemesRequest) -> ExportThemesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.ExportThemes", method: "AmplifyUIBuilder/ExportThemes", system: "aws-api", attributes: [("url.template", .Str("/export/app/{appId}/environment/{environmentName}/themes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_themes_match(f) }, { res, mode => distilled.json_body<ExportThemesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +511,7 @@ pub fn get_codegen_job(req: GetCodegenJobRequest) -> Option<CodegenJob>
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.GetCodegenJob", method: "AmplifyUIBuilder/GetCodegenJob", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/codegen-jobs/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_codegen_job_match(f) }, { res, mode => distilled.json_body<Option<CodegenJob>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +548,7 @@ pub fn get_component(req: GetComponentRequest) -> Option<Component>
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.GetComponent", method: "AmplifyUIBuilder/GetComponent", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/components/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_component_match(f) }, { res, mode => distilled.json_body<Option<Component>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +584,7 @@ pub fn get_form(req: GetFormRequest) -> Option<Form>
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.GetForm", method: "AmplifyUIBuilder/GetForm", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/forms/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_form_match(f) }, { res, mode => distilled.json_body<Option<Form>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -604,6 +617,7 @@ pub fn get_metadata(req: GetMetadataRequest) -> GetMetadataResponse
     target.push("/metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.GetMetadata", method: "AmplifyUIBuilder/GetMetadata", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_match(f) }, { res, mode => distilled.json_body<GetMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +652,7 @@ pub fn get_theme(req: GetThemeRequest) -> Option<Theme>
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.GetTheme", method: "AmplifyUIBuilder/GetTheme", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/themes/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_theme_match(f) }, { res, mode => distilled.json_body<Option<Theme>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +694,7 @@ pub fn list_codegen_jobs(req: ListCodegenJobsRequest) -> ListCodegenJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.ListCodegenJobs", method: "AmplifyUIBuilder/ListCodegenJobs", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/codegen-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_codegen_jobs_match(f) }, { res, mode => distilled.json_body<ListCodegenJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +767,7 @@ pub fn list_components(req: ListComponentsRequest) -> ListComponentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.ListComponents", method: "AmplifyUIBuilder/ListComponents", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/components"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_components_match(f) }, { res, mode => distilled.json_body<ListComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +839,7 @@ pub fn list_forms(req: ListFormsRequest) -> ListFormsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.ListForms", method: "AmplifyUIBuilder/ListForms", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/forms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_forms_match(f) }, { res, mode => distilled.json_body<ListFormsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -890,6 +908,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.ListTagsForResource", method: "AmplifyUIBuilder/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +949,7 @@ pub fn list_themes(req: ListThemesRequest) -> ListThemesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.ListThemes", method: "AmplifyUIBuilder/ListThemes", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/themes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_themes_match(f) }, { res, mode => distilled.json_body<ListThemesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1019,7 @@ pub fn put_metadata_flag(req: PutMetadataFlagRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.PutMetadataFlag", method: "AmplifyUIBuilder/PutMetadataFlag", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/metadata/features/{featureName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("featureName", distilled.to_value(req.feature_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_metadata_flag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1051,7 @@ pub fn refresh_token(req: RefreshTokenRequest) -> RefreshTokenResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.RefreshToken", method: "AmplifyUIBuilder/RefreshToken", system: "aws-api", attributes: [("url.template", .Str("/tokens/{provider}/refresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider))], ["clientId", "token"], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => refresh_token_match(f) }, { res, mode => distilled.json_body<RefreshTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1068,6 +1090,7 @@ pub fn start_codegen_job(req: StartCodegenJobRequest) -> Option<CodegenJob>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.StartCodegenJob", method: "AmplifyUIBuilder/StartCodegenJob", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/codegen-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_codegen_job_match(f) }, { res, mode => distilled.json_body<Option<CodegenJob>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1109,6 +1132,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.TagResource", method: "AmplifyUIBuilder/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1171,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.UntagResource", method: "AmplifyUIBuilder/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1190,6 +1215,7 @@ pub fn update_component(req: UpdateComponentRequest) -> Option<Component>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.UpdateComponent", method: "AmplifyUIBuilder/UpdateComponent", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/components/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_component_match(f) }, { res, mode => distilled.json_body<Option<Component>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1231,6 +1257,7 @@ pub fn update_form(req: UpdateFormRequest) -> Option<Form>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.UpdateForm", method: "AmplifyUIBuilder/UpdateForm", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/forms/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_form_match(f) }, { res, mode => distilled.json_body<Option<Form>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1299,7 @@ pub fn update_theme(req: UpdateThemeRequest) -> Option<Theme>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AmplifyUIBuilder.UpdateTheme", method: "AmplifyUIBuilder/UpdateTheme", system: "aws-api", attributes: [("url.template", .Str("/app/{appId}/environment/{environmentName}/themes/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("environmentName", distilled.to_value(req.environment_name)), ("id", distilled.to_value(req.id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_theme_match(f) }, { res, mode => distilled.json_body<Option<Theme>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

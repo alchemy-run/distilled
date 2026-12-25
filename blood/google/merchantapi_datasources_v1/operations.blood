@@ -49,6 +49,7 @@ pub fn create_accounts_data_sources(req: CreateAccountsDataSourcesRequest) -> Da
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateAccountsDataSources", method: "merchantapi/CreateAccountsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("datasources/v1/{+parent}/dataSources")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_data_sources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn delete_accounts_data_sources(req: DeleteAccountsDataSourcesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Merchantapi.DeleteAccountsDataSources", method: "merchantapi/DeleteAccountsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("datasources/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_data_sources_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn fetch_accounts_data_sources(req: FetchAccountsDataSourcesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.FetchAccountsDataSources", method: "merchantapi/FetchAccountsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("datasources/v1/{+name}:fetch")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_accounts_data_sources_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn get_accounts_data_sources(req: GetAccountsDataSourcesRequest) -> DataSour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsDataSources", method: "merchantapi/GetAccountsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("datasources/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_data_sources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn get_accounts_data_sources_file_uploads(req: GetAccountsDataSourcesFileUpl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsDataSourcesFileUploads", method: "merchantapi/GetAccountsDataSourcesFileUploads", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("datasources/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_data_sources_file_uploads_match(f) }, { res, mode => distilled.json_body<FileUpload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +221,7 @@ pub fn list_accounts_data_sources(req: ListAccountsDataSourcesRequest) -> ListDa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsDataSources", method: "merchantapi/ListAccountsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("datasources/v1/{+parent}/dataSources")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_data_sources_match(f) }, { res, mode => distilled.json_body<ListDataSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +288,7 @@ pub fn patch_accounts_data_sources(req: PatchAccountsDataSourcesRequest) -> Data
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.PatchAccountsDataSources", method: "merchantapi/PatchAccountsDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("datasources/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_data_sources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

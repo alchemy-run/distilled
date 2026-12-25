@@ -19,6 +19,7 @@ pub fn check_repo_is_starred_by_authenticated_user(req: CheckRepoIsStarredByAuth
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CheckRepoIsStarredByAuthenticatedUser", method: "Activity/CheckRepoIsStarredByAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/starred/{owner}/{repo}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_repo_subscription(req: DeleteRepoSubscriptionRequest) -> ()
     target.push("/subscription")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteRepoSubscription", method: "Activity/DeleteRepoSubscription", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/subscription")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn delete_thread_subscription(req: DeleteThreadSubscriptionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/notifications/threads/{thread_id}/subscription"))]
     distilled.set_fact(mut facts, "github.thread_id", .Int(req.thread_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteThreadSubscription", method: "Activity/DeleteThreadSubscription", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn get_feeds(req: GetFeedsRequest) -> Feed
     let target: str = "/feeds"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetFeeds", method: "Activity/GetFeeds", system: "github-api", attributes: [("url.template", .Str("/feeds"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Feed>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -112,6 +116,7 @@ pub fn get_repo_subscription(req: GetRepoSubscriptionRequest) -> RepositorySubsc
     target.push("/subscription")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoSubscription", method: "Activity/GetRepoSubscription", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/subscription")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositorySubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -131,6 +136,7 @@ pub fn get_stargazer_count_for_repo(req: GetStargazerCountForRepoRequest) -> Get
     target.push("/stargazers/count")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetStargazerCountForRepo", method: "Activity/GetStargazerCountForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/stargazers/count")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetStargazerCountForRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -159,6 +165,7 @@ priv fn get_stargazer_history_for_repo_linked(req: GetStargazerHistoryForRepoReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetStargazerHistoryForRepo", method: "Activity/GetStargazerHistoryForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/stargazers/history")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_stargazer_history_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -221,6 +228,7 @@ pub fn get_thread(req: GetThreadRequest) -> Thread
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/notifications/threads/{thread_id}"))]
     distilled.set_fact(mut facts, "github.thread_id", .Int(req.thread_id))
     let op = described(distilled.Operation { name: "GitHub.GetThread", method: "Activity/GetThread", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("thread_id", distilled.to_value(req.thread_id))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Thread>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -243,6 +251,7 @@ pub fn get_thread_subscription_for_authenticated_user(req: GetThreadSubscription
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/notifications/threads/{thread_id}/subscription"))]
     distilled.set_fact(mut facts, "github.thread_id", .Int(req.thread_id))
     let op = described(distilled.Operation { name: "GitHub.GetThreadSubscriptionForAuthenticatedUser", method: "Activity/GetThreadSubscriptionForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ThreadSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -269,6 +278,7 @@ priv fn list_events_for_authenticated_user_linked(req: ListEventsForAuthenticate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListEventsForAuthenticatedUser", method: "Activity/ListEventsForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/events")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_events_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -353,6 +363,7 @@ priv fn list_notifications_for_authenticated_user_linked(req: ListNotificationsF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListNotificationsForAuthenticatedUser", method: "Activity/ListNotificationsForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("all", distilled.told(req.r#all)), ("is_done", distilled.told(req.is_done)), ("participating", distilled.told(req.participating)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_notifications_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -422,6 +433,7 @@ priv fn list_org_events_for_authenticated_user_linked(req: ListOrgEventsForAuthe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgEventsForAuthenticatedUser", method: "Activity/ListOrgEventsForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/events/orgs/{org}")), ("github.username", .Str(req.username.clone())), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_org_events_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -489,6 +501,7 @@ priv fn list_public_events_linked(req: ListPublicEventsRequest) -> (Vec<Event>, 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPublicEvents", method: "Activity/ListPublicEvents", system: "github-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_public_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -559,6 +572,7 @@ priv fn list_public_events_for_repo_network_linked(req: ListPublicEventsForRepoN
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPublicEventsForRepoNetwork", method: "Activity/ListPublicEventsForRepoNetwork", system: "github-api", attributes: [("url.template", .Str("/networks/{owner}/{repo}/events")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_public_events_for_repo_network_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -627,6 +641,7 @@ priv fn list_public_events_for_user_linked(req: ListPublicEventsForUserRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPublicEventsForUser", method: "Activity/ListPublicEventsForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/events/public")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_public_events_for_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -695,6 +710,7 @@ priv fn list_public_org_events_linked(req: ListPublicOrgEventsRequest) -> (Vec<E
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListPublicOrgEvents", method: "Activity/ListPublicOrgEvents", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/events")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_public_org_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -763,6 +779,7 @@ priv fn list_received_events_for_user_linked(req: ListReceivedEventsForUserReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListReceivedEventsForUser", method: "Activity/ListReceivedEventsForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/received_events")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_received_events_for_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -834,6 +851,7 @@ priv fn list_received_public_events_for_user_linked(req: ListReceivedPublicEvent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListReceivedPublicEventsForUser", method: "Activity/ListReceivedPublicEventsForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/received_events/public")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_received_public_events_for_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -904,6 +922,7 @@ priv fn list_repo_events_linked(req: ListRepoEventsRequest) -> (Vec<Event>, Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoEvents", method: "Activity/ListRepoEvents", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/events")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_events_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -989,6 +1008,7 @@ priv fn list_repo_notifications_for_authenticated_user_linked(req: ListRepoNotif
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoNotificationsForAuthenticatedUser", method: "Activity/ListRepoNotificationsForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/notifications")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("all", distilled.told(req.r#all)), ("is_done", distilled.told(req.is_done)), ("participating", distilled.told(req.participating)), ("since", distilled.told(req.since)), ("before", distilled.told(req.before)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_notifications_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1061,6 +1081,7 @@ priv fn list_repos_starred_by_authenticated_user_linked(req: ListReposStarredByA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListReposStarredByAuthenticatedUser", method: "Activity/ListReposStarredByAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/starred"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repos_starred_by_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1142,6 +1163,7 @@ pub fn list_repos_starred_by_user(req: ListReposStarredByUserRequest) -> ListRep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListReposStarredByUser", method: "Activity/ListReposStarredByUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/starred")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListReposStarredByUserResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1168,6 +1190,7 @@ priv fn list_repos_watched_by_user_linked(req: ListReposWatchedByUserRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListReposWatchedByUser", method: "Activity/ListReposWatchedByUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/subscriptions")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repos_watched_by_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1236,6 +1259,7 @@ pub fn list_stargazers_for_repo(req: ListStargazersForRepoRequest) -> ListStarga
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListStargazersForRepo", method: "Activity/ListStargazersForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/stargazers")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListStargazersForRepoResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1260,6 +1284,7 @@ priv fn list_watched_repos_for_authenticated_user_linked(req: ListWatchedReposFo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListWatchedReposForAuthenticatedUser", method: "Activity/ListWatchedReposForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_watched_repos_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1330,6 +1355,7 @@ priv fn list_watchers_for_repo_linked(req: ListWatchersForRepoRequest) -> (Vec<S
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListWatchersForRepo", method: "Activity/ListWatchersForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/subscribers")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_watchers_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1390,6 +1416,7 @@ pub fn mark_thread_as_done(req: MarkThreadAsDoneRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/notifications/threads/{thread_id}"))]
     distilled.set_fact(mut facts, "github.thread_id", .Int(req.thread_id))
     let op = described(distilled.Operation { name: "GitHub.MarkThreadAsDone", method: "Activity/MarkThreadAsDone", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1417,6 +1444,7 @@ pub fn read_mark_notifications_as(req: ReadMarkNotificationsAsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.ReadMarkNotificationsAs", method: "Activity/ReadMarkNotificationsAs", system: "github-api", attributes: [("url.template", .Str("/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1447,6 +1475,7 @@ pub fn read_mark_repo_notifications_as(req: ReadMarkRepoNotificationsAsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.ReadMarkRepoNotificationsAs", method: "Activity/ReadMarkRepoNotificationsAs", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/notifications")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1465,6 +1494,7 @@ pub fn read_mark_thread_as(req: ReadMarkThreadAsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/notifications/threads/{thread_id}"))]
     distilled.set_fact(mut facts, "github.thread_id", .Int(req.thread_id))
     let op = described(distilled.Operation { name: "GitHub.ReadMarkThreadAs", method: "Activity/ReadMarkThreadAs", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1494,6 +1524,7 @@ pub fn set_repo_subscription(req: SetRepoSubscriptionRequest) -> RepositorySubsc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetRepoSubscription", method: "Activity/SetRepoSubscription", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/subscription")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepositorySubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1525,6 +1556,7 @@ pub fn set_thread_subscription(req: SetThreadSubscriptionRequest) -> ThreadSubsc
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/notifications/threads/{thread_id}/subscription"))]
     distilled.set_fact(mut facts, "github.thread_id", .Int(req.thread_id))
     let op = described(distilled.Operation { name: "GitHub.SetThreadSubscription", method: "Activity/SetThreadSubscription", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("thread_id", distilled.to_value(req.thread_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ThreadSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1544,6 +1576,7 @@ pub fn star_repo_for_authenticated_user(req: StarRepoForAuthenticatedUserRequest
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "GitHub.StarRepoForAuthenticatedUser", method: "Activity/StarRepoForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/starred/{owner}/{repo}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1562,6 +1595,7 @@ pub fn unstar_repo_for_authenticated_user(req: UnstarRepoForAuthenticatedUserReq
     distilled.push_label(mut target, "repo", req.repo)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.UnstarRepoForAuthenticatedUser", method: "Activity/UnstarRepoForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/starred/{owner}/{repo}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

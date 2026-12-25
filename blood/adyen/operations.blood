@@ -29,6 +29,7 @@ pub fn create_apple_pay_session(req: CreateApplePaySessionRequest) -> ApplePaySe
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateApplePaySession", method: "Adyen/CreateApplePaySession", system: "adyen-api", attributes: [("url.template", .Str("/applePay/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adyen.api_match(f) }, { res, mode => distilled.json_body<ApplePaySessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail adyen.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn create_calculate_tax(req: CreateCalculateTaxRequest) -> CalculateTaxRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateCalculateTax", method: "Adyen/CreateCalculateTax", system: "adyen-api", attributes: [("url.template", .Str("/calculateTax"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_calculate_tax_match(f) }, { res, mode => distilled.json_body<CalculateTaxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +113,7 @@ pub fn create_cancel(req: CreateCancelRequest) -> StandalonePaymentCancelRespons
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateCancel", method: "Adyen/CreateCancel", system: "adyen-api", attributes: [("url.template", .Str("/cancels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cancel_match(f) }, { res, mode => distilled.json_body<StandalonePaymentCancelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn create_card_detail(req: CreateCardDetailRequest) -> CardDetailsResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateCardDetail", method: "Adyen/CreateCardDetail", system: "adyen-api", attributes: [("url.template", .Str("/cardDetails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adyen.api_match(f) }, { res, mode => distilled.json_body<CardDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail adyen.api_error(found.id, failure)
@@ -229,6 +233,7 @@ pub fn create_donation(req: CreateDonationRequest) -> DonationPaymentResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateDonation", method: "Adyen/CreateDonation", system: "adyen-api", attributes: [("url.template", .Str("/donations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["applePayToken", "donationToken", "encryptedPassword", "googlePayToken", "passwordChangeDate"], ["authorisationToken", "donationToken", "token", "transToken"], []) }
     match move distilled.execute(op, to, call, { f => create_donation_match(f) }, { res, mode => distilled.json_body<DonationPaymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn create_donation_campaign(req: CreateDonationCampaignRequest) -> DonationC
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateDonationCampaign", method: "Adyen/CreateDonationCampaign", system: "adyen-api", attributes: [("url.template", .Str("/donationCampaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_donation_campaign_match(f) }, { res, mode => distilled.json_body<DonationCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +315,7 @@ pub fn create_forward(req: CreateForwardRequest) -> CheckoutForwardResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateForward", method: "Adyen/CreateForward", system: "adyen-api", attributes: [("url.template", .Str("/forward"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["credentials"], [], []) }
     match move distilled.execute(op, to, call, { f => adyen.api_match(f) }, { res, mode => distilled.json_body<CheckoutForwardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail adyen.api_error(found.id, failure)
@@ -342,6 +349,7 @@ pub fn create_order(req: CreateOrderRequest) -> CreateOrderResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateOrder", method: "Adyen/CreateOrder", system: "adyen-api", attributes: [("url.template", .Str("/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_order_match(f) }, { res, mode => distilled.json_body<CreateOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +387,7 @@ pub fn create_orders_cancel(req: CreateOrdersCancelRequest) -> CancelOrderRespon
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateOrdersCancel", method: "Adyen/CreateOrdersCancel", system: "adyen-api", attributes: [("url.template", .Str("/orders/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_orders_cancel_match(f) }, { res, mode => distilled.json_body<CancelOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +504,7 @@ pub fn create_payment(req: CreatePaymentRequest) -> PaymentResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePayment", method: "Adyen/CreatePayment", system: "adyen-api", attributes: [("url.template", .Str("/payments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["amazonPayToken", "applePayToken", "encryptedPassword", "googlePayToken", "klarnaNetworkSessionToken", "passwordChangeDate", "samsungPayToken", "verifiedShopperTaxIdentificationToken"], ["authorisationToken", "donationToken", "token", "transToken"], []) }
     match move distilled.execute(op, to, call, { f => create_payment_match(f) }, { res, mode => distilled.json_body<PaymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +558,7 @@ pub fn create_payment_amount_update(req: CreatePaymentAmountUpdateRequest) -> Pa
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaymentAmountUpdate", method: "Adyen/CreatePaymentAmountUpdate", system: "adyen-api", attributes: [("url.template", .Str("/payments/{paymentPspReference}/amountUpdates")), ("adyen.payment_psp_reference", .Str(req.payment_psp_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentPspReference", distilled.to_value(req.payment_psp_reference)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_amount_update_match(f) }, { res, mode => distilled.json_body<PaymentAmountUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -598,6 +609,7 @@ pub fn create_payment_cancel(req: CreatePaymentCancelRequest) -> PaymentCancelRe
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaymentCancel", method: "Adyen/CreatePaymentCancel", system: "adyen-api", attributes: [("url.template", .Str("/payments/{paymentPspReference}/cancels")), ("adyen.payment_psp_reference", .Str(req.payment_psp_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentPspReference", distilled.to_value(req.payment_psp_reference)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_cancel_match(f) }, { res, mode => distilled.json_body<PaymentCancelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +664,7 @@ pub fn create_payment_capture(req: CreatePaymentCaptureRequest) -> PaymentCaptur
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaymentCapture", method: "Adyen/CreatePaymentCapture", system: "adyen-api", attributes: [("url.template", .Str("/payments/{paymentPspReference}/captures")), ("adyen.payment_psp_reference", .Str(req.payment_psp_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentPspReference", distilled.to_value(req.payment_psp_reference)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_capture_match(f) }, { res, mode => distilled.json_body<PaymentCaptureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +744,7 @@ pub fn create_payment_link(req: CreatePaymentLinkRequest) -> PaymentLinkResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaymentLink", method: "Adyen/CreatePaymentLink", system: "adyen-api", attributes: [("url.template", .Str("/paymentLinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["encryptedPassword"], ["encryptedPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_payment_link_match(f) }, { res, mode => distilled.json_body<PaymentLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +797,7 @@ pub fn create_payment_method(req: CreatePaymentMethodRequest) -> PaymentMethodsR
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaymentMethod", method: "Adyen/CreatePaymentMethod", system: "adyen-api", attributes: [("url.template", .Str("/paymentMethods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["externalToken"], []) }
     match move distilled.execute(op, to, call, { f => create_payment_method_match(f) }, { res, mode => distilled.json_body<PaymentMethodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +877,7 @@ pub fn create_payment_methods_balance(req: CreatePaymentMethodsBalanceRequest) -
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaymentMethodsBalance", method: "Adyen/CreatePaymentMethodsBalance", system: "adyen-api", attributes: [("url.template", .Str("/paymentMethods/balance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["passwordChangeDate"], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_methods_balance_match(f) }, { res, mode => distilled.json_body<BalanceCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +938,7 @@ pub fn create_payment_refund(req: CreatePaymentRefundRequest) -> PaymentRefundRe
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaymentRefund", method: "Adyen/CreatePaymentRefund", system: "adyen-api", attributes: [("url.template", .Str("/payments/{paymentPspReference}/refunds")), ("adyen.payment_psp_reference", .Str(req.payment_psp_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentPspReference", distilled.to_value(req.payment_psp_reference)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_refund_match(f) }, { res, mode => distilled.json_body<PaymentRefundResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -969,6 +986,7 @@ pub fn create_payment_reversal(req: CreatePaymentReversalRequest) -> PaymentReve
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaymentReversal", method: "Adyen/CreatePaymentReversal", system: "adyen-api", attributes: [("url.template", .Str("/payments/{paymentPspReference}/reversals")), ("adyen.payment_psp_reference", .Str(req.payment_psp_reference.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentPspReference", distilled.to_value(req.payment_psp_reference)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_payment_reversal_match(f) }, { res, mode => distilled.json_body<PaymentReversalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1026,7 @@ pub fn create_payments_detail(req: CreatePaymentsDetailRequest) -> PaymentDetail
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaymentsDetail", method: "Adyen/CreatePaymentsDetail", system: "adyen-api", attributes: [("url.template", .Str("/payments/details"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["authorization_token", "billingToken", "facilitatorAccessToken", "vaultToken"], ["authorisationToken", "donationToken", "token", "transToken"], []) }
     match move distilled.execute(op, to, call, { f => create_payments_detail_match(f) }, { res, mode => distilled.json_body<PaymentDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1052,6 +1071,7 @@ pub fn create_paypal_update_order(req: CreatePaypalUpdateOrderRequest) -> Paypal
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreatePaypalUpdateOrder", method: "Adyen/CreatePaypalUpdateOrder", system: "adyen-api", attributes: [("url.template", .Str("/paypal/updateOrder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_paypal_update_order_match(f) }, { res, mode => distilled.json_body<PaypalUpdateOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1158,6 +1178,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateCheckoutSessionRespons
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateSession", method: "Adyen/CreateSession", system: "adyen-api", attributes: [("url.template", .Str("/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["encryptedPassword", "passwordChangeDate"], ["encryptedPassword", "passwordChangeDate"], []) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => distilled.json_body<CreateCheckoutSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1193,6 +1214,7 @@ pub fn create_stored_payment_method(req: CreateStoredPaymentMethodRequest) -> St
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateStoredPaymentMethod", method: "Adyen/CreateStoredPaymentMethod", system: "adyen-api", attributes: [("url.template", .Str("/storedPaymentMethods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["transToken"], []) }
     match move distilled.execute(op, to, call, { f => adyen.api_match(f) }, { res, mode => distilled.json_body<StoredPaymentMethodResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail adyen.api_error(found.id, failure)
@@ -1224,6 +1246,7 @@ pub fn create_validate_shopper_id(req: CreateValidateShopperIdRequest) -> Valida
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateValidateShopperId", method: "Adyen/CreateValidateShopperId", system: "adyen-api", attributes: [("url.template", .Str("/validateShopperId"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_validate_shopper_id_match(f) }, { res, mode => distilled.json_body<ValidateShopperIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1261,6 +1284,7 @@ pub fn create_verify_shopper_tax_identification(req: CreateVerifyShopperTaxIdent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adyen.CreateVerifyShopperTaxIdentification", method: "Adyen/CreateVerifyShopperTaxIdentification", system: "adyen-api", attributes: [("url.template", .Str("/verifyShopperTaxIdentification"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["verifiedShopperTaxIdentificationToken"], []) }
     match move distilled.execute(op, to, call, { f => create_verify_shopper_tax_identification_match(f) }, { res, mode => distilled.json_body<VerifyShopperTaxIdentificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1287,6 +1311,7 @@ pub fn delete_stored_payment_method(req: DeleteStoredPaymentMethodRequest) -> ()
     distilled.push_query(mut target, "merchantAccount", req.merchant_account)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adyen.DeleteStoredPaymentMethod", method: "Adyen/DeleteStoredPaymentMethod", system: "adyen-api", attributes: [("url.template", .Str("/storedPaymentMethods/{storedPaymentMethodId}")), ("adyen.stored_payment_method_id", .Str(req.stored_payment_method_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("storedPaymentMethodId", distilled.to_value(req.stored_payment_method_id)), ("shopperReference", distilled.to_value(req.shopper_reference)), ("merchantAccount", distilled.to_value(req.merchant_account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adyen.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail adyen.api_error(found.id, failure)
@@ -1309,6 +1334,7 @@ pub fn get_payment_link(req: GetPaymentLinkRequest) -> PaymentLinkResponse
     distilled.push_label(mut target, "linkId", req.link_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adyen.GetPaymentLink", method: "Adyen/GetPaymentLink", system: "adyen-api", attributes: [("url.template", .Str("/paymentLinks/{linkId}")), ("adyen.link_id", .Str(req.link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("linkId", distilled.to_value(req.link_id))], [], ["encryptedPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_payment_link_match(f) }, { res, mode => distilled.json_body<PaymentLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1331,6 +1357,7 @@ pub fn get_session(req: GetSessionRequest) -> SessionResultResponse
     distilled.push_query(mut target, "sessionResult", req.session_result)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adyen.GetSession", method: "Adyen/GetSession", system: "adyen-api", attributes: [("url.template", .Str("/sessions/{sessionId}")), ("adyen.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("sessionResult", distilled.to_value(req.session_result))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adyen.api_match(f) }, { res, mode => distilled.json_body<SessionResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail adyen.api_error(found.id, failure)
@@ -1356,6 +1383,7 @@ pub fn get_stored_payment_methods(req: GetStoredPaymentMethodsRequest) -> ListSt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adyen.GetStoredPaymentMethods", method: "Adyen/GetStoredPaymentMethods", system: "adyen-api", attributes: [("url.template", .Str("/storedPaymentMethods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("shopperReference", distilled.told(req.shopper_reference)), ("merchantAccount", distilled.told(req.merchant_account))], [], ["transToken"], []) }
     match move distilled.execute(op, to, call, { f => adyen.api_match(f) }, { res, mode => distilled.json_body<ListStoredPaymentMethodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail adyen.api_error(found.id, failure)
@@ -1386,6 +1414,7 @@ pub fn update_payment_link(req: UpdatePaymentLinkRequest) -> PaymentLinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Adyen.UpdatePaymentLink", method: "Adyen/UpdatePaymentLink", system: "adyen-api", attributes: [("url.template", .Str("/paymentLinks/{linkId}")), ("adyen.link_id", .Str(req.link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("linkId", distilled.to_value(req.link_id))], [], ["encryptedPassword"], []) }
     match move distilled.execute(op, to, call, { f => update_payment_link_match(f) }, { res, mode => distilled.json_body<PaymentLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1426,6 +1455,7 @@ pub fn update_session(req: UpdateSessionRequest) -> CheckoutSessionPatchSessionR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Adyen.UpdateSession", method: "Adyen/UpdateSession", system: "adyen-api", attributes: [("url.template", .Str("/sessions/{sessionId}")), ("adyen.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => adyen.api_match(f) }, { res, mode => distilled.json_body<CheckoutSessionPatchSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail adyen.api_error(found.id, failure)

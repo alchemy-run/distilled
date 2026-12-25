@@ -47,6 +47,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/rules")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateRule", method: "Ufw/CreateRule", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_match(f) }, { res, mode => distilled.json_body<CreateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> DeleteRuleResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/rules/{ruleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.rule_id", .Str(req.rule_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteRule", method: "Ufw/DeleteRule", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { res, mode => distilled.json_body<DeleteRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn get_rule(req: GetRuleRequest) -> RuleResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/rules/{ruleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.rule_id", .Str(req.rule_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetRule", method: "Ufw/GetRule", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_match(f) }, { res, mode => distilled.json_body<RuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +150,7 @@ pub fn list_folder_containers(req: ListFolderContainersRequest) -> ListContainer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListFolderContainers", method: "Ufw/ListFolderContainers", system: "stackit-api", attributes: [("url.template", .Str("/v1/folders/{folderId}/children")), ("stackit.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_folder_containers_match(f) }, { res, mode => distilled.json_body<ListContainersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn list_organization_containers(req: ListOrganizationContainersRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListOrganizationContainers", method: "Ufw/ListOrganizationContainers", system: "stackit-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/children")), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_containers_match(f) }, { res, mode => distilled.json_body<ListContainersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +214,7 @@ pub fn list_provider_options(req: ListProviderOptionsRequest) -> ProviderOptions
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/regions/{regionId}/provider-options"))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListProviderOptions", method: "Ufw/ListProviderOptions", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_provider_options_match(f) }, { res, mode => distilled.json_body<ProviderOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +284,7 @@ pub fn list_rules(req: ListRulesRequest) -> ListRulesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/rules")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListRules", method: "Ufw/ListRules", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("securityGroupId", distilled.told(req.security_group_id)), ("product", distilled.told(req.product)), ("instanceId", distilled.told(req.instance_id)), ("type", distilled.told(req.r#type)), ("sourceIP", distilled.told(req.source_ip)), ("portRange", distilled.told(req.port_range)), ("protocol", distilled.told(req.protocol)), ("direction", distilled.told(req.direction)), ("etherType", distilled.told(req.ether_type)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<ListRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +332,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> UpdateRuleResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/projects/{projectId}/regions/{regionId}/rules/{ruleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.rule_id", .Str(req.rule_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateRule", method: "Ufw/UpdateRule", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_match(f) }, { res, mode => distilled.json_body<UpdateRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

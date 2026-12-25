@@ -18,6 +18,7 @@ pub fn delete_nodes_by_node_tasks_by_upid(req: DeleteNodesByNodeTasksByUpidReque
     distilled.push_label(mut target, "upid", req.upid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeTasksByUpid", method: "NodesTasks/DeleteNodesByNodeTasksByUpid", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/tasks/{upid}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.upid", .Str(req.upid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("upid", distilled.to_value(req.upid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn get_nodes_by_node_tasks(req: GetNodesByNodeTasksRequest) -> Vec<GetNodesB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeTasks", method: "NodesTasks/GetNodesByNodeTasks", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/tasks")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("errors", distilled.told(req.errors)), ("limit", distilled.told(req.limit)), ("node", distilled.to_value(req.node)), ("since", distilled.told(req.since)), ("source", distilled.told(req.source)), ("start", distilled.told(req.start)), ("statusfilter", distilled.told(req.statusfilter)), ("typefilter", distilled.told(req.typefilter)), ("until", distilled.told(req.until)), ("userfilter", distilled.told(req.userfilter)), ("vmid", distilled.told(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeTasksResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn get_nodes_by_node_tasks_by_upid(req: GetNodesByNodeTasksByUpidRequest) ->
     distilled.push_label(mut target, "upid", req.upid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeTasksByUpid", method: "NodesTasks/GetNodesByNodeTasksByUpid", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/tasks/{upid}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.upid", .Str(req.upid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("upid", distilled.to_value(req.upid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn get_nodes_by_node_tasks_by_upid_log(req: GetNodesByNodeTasksByUpidLogRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeTasksByUpidLog", method: "NodesTasks/GetNodesByNodeTasksByUpidLog", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/tasks/{upid}/log")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.upid", .Str(req.upid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("download", distilled.told(req.download)), ("limit", distilled.told(req.limit)), ("node", distilled.to_value(req.node)), ("start", distilled.told(req.start)), ("upid", distilled.to_value(req.upid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeTasksByUpidLogResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -126,6 +130,7 @@ pub fn get_nodes_by_node_tasks_by_upid_status(req: GetNodesByNodeTasksByUpidStat
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeTasksByUpidStatus", method: "NodesTasks/GetNodesByNodeTasksByUpidStatus", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/tasks/{upid}/status")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.upid", .Str(req.upid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("upid", distilled.to_value(req.upid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeTasksByUpidStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

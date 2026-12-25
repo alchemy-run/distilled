@@ -37,6 +37,7 @@ pub fn ack_message(req: AckMessageRequest) -> AckMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.AckMessage", method: "Queues/AckMessage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/messages/ack")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ack_message_match(f) }, { res, mode => distilled.json_body<AckMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn ack_message_preview(req: AckMessagePreviewRequest) -> AckMessagePreviewRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.AckMessagePreview", method: "Queues/AckMessagePreview", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/messages/preview/ack")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<AckMessagePreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -103,6 +105,7 @@ pub fn bulk_push_messages(req: BulkPushMessagesRequest) -> BulkPushMessagesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkPushMessages", method: "Queues/BulkPushMessages", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/messages/batch")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_push_messages_match(f) }, { res, mode => distilled.json_body<BulkPushMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +151,7 @@ pub fn create_consumer(req: CreateConsumerRequest) -> Option<ConsumerResponse>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateConsumer", method: "Queues/CreateConsumer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/consumers")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_consumer_match(f) }, { res, mode => distilled.json_body<Option<ConsumerResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +191,7 @@ pub fn create_queue(req: CreateQueueRequest) -> CreateQueueResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQueue", method: "Queues/CreateQueue", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_queue_match(f) }, { res, mode => distilled.json_body<CreateQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +232,7 @@ pub fn create_subscription(req: CreateSubscriptionRequest) -> CreateSubscription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSubscription", method: "Queues/CreateSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/event_subscriptions/subscriptions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_match(f) }, { res, mode => distilled.json_body<CreateSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +269,7 @@ pub fn delete_consumer(req: DeleteConsumerRequest) -> DeleteQueueResponse
     distilled.push_label(mut target, "consumer_id", req.consumer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteConsumer", method: "Queues/DeleteConsumer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone())), ("cloudflare.consumer_id", .Str(req.consumer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id)), ("consumer_id", distilled.to_value(req.consumer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_consumer_match(f) }, { res, mode => distilled.json_body<DeleteQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +303,7 @@ pub fn delete_queue(req: DeleteQueueRequest) -> DeleteQueueResponse
     distilled.push_label(mut target, "queue_id", req.queue_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteQueue", method: "Queues/DeleteQueue", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queue_match(f) }, { res, mode => distilled.json_body<DeleteQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +333,7 @@ pub fn delete_subscription(req: DeleteSubscriptionRequest) -> DeleteSubscription
     distilled.push_label(mut target, "subscription_id", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSubscription", method: "Queues/DeleteSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscription_match(f) }, { res, mode => distilled.json_body<DeleteSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +371,7 @@ pub fn edit_queue(req: EditQueueRequest) -> EditQueueResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditQueue", method: "Queues/EditQueue", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_queue_match(f) }, { res, mode => distilled.json_body<EditQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +411,7 @@ pub fn edit_subscription(req: EditSubscriptionRequest) -> EditSubscriptionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSubscription", method: "Queues/EditSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_subscription_match(f) }, { res, mode => distilled.json_body<EditSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +443,7 @@ pub fn extend_message_leases(req: ExtendMessageLeasesRequest) -> ExtendMessageLe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ExtendMessageLeases", method: "Queues/ExtendMessageLeases", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/messages/extend")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ExtendMessageLeasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -463,6 +475,7 @@ pub fn get_consumer(req: GetConsumerRequest) -> Option<ConsumerResponse>
     distilled.push_label(mut target, "consumer_id", req.consumer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConsumer", method: "Queues/GetConsumer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone())), ("cloudflare.consumer_id", .Str(req.consumer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id)), ("consumer_id", distilled.to_value(req.consumer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_consumer_match(f) }, { res, mode => distilled.json_body<Option<ConsumerResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -488,6 +501,7 @@ pub fn get_metrics(req: GetMetricsRequest) -> GetMetricsResponse
     target.push("/metrics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetMetrics", method: "Queues/GetMetrics", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/metrics")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -512,6 +526,7 @@ pub fn get_purge_status(req: GetPurgeStatusRequest) -> GetPurgeStatusResponse
     target.push("/purge")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPurgeStatus", method: "Queues/GetPurgeStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/purge")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_purge_status_match(f) }, { res, mode => distilled.json_body<GetPurgeStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -541,6 +556,7 @@ pub fn get_queue(req: GetQueueRequest) -> GetQueueResponse
     distilled.push_label(mut target, "queue_id", req.queue_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetQueue", method: "Queues/GetQueue", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queue_match(f) }, { res, mode => distilled.json_body<GetQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +585,7 @@ pub fn get_subscription(req: GetSubscriptionRequest) -> GetSubscriptionResponse
     distilled.push_label(mut target, "subscription_id", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSubscription", method: "Queues/GetSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/event_subscriptions/subscriptions/{subscription_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => distilled.json_body<GetSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +618,7 @@ pub fn list_consumers(req: ListConsumersRequest) -> Option<Vec<ConsumerResponse>
     target.push("/consumers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListConsumers", method: "Queues/ListConsumers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/consumers")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_consumers_match(f) }, { res, mode => distilled.json_body<Option<Vec<ConsumerResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +658,7 @@ priv fn list_queues_linked(req: ListQueuesRequest) -> (Option<Vec<MqQueue>>, Opt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListQueues", method: "Queues/ListQueues", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queues_match(f) }, { res, mode => list_queues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +743,7 @@ priv fn list_subscriptions_linked(req: ListSubscriptionsRequest) -> (Option<Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSubscriptions", method: "Queues/ListSubscriptions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/event_subscriptions/subscriptions")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.told(req.queue_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => list_subscriptions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -795,6 +815,7 @@ pub fn peek_message(req: PeekMessageRequest) -> PeekMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PeekMessage", method: "Queues/PeekMessage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/messages/peek")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PeekMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -820,6 +841,7 @@ pub fn preview_message(req: PreviewMessageRequest) -> PreviewMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PreviewMessage", method: "Queues/PreviewMessage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/messages/preview")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PreviewMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -856,6 +878,7 @@ pub fn pull_message(req: PullMessageRequest) -> PullMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PullMessage", method: "Queues/PullMessage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/messages/pull")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pull_message_match(f) }, { res, mode => distilled.json_body<PullMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +911,7 @@ pub fn purge_message(req: PurgeMessageRequest) -> PurgeMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PurgeMessage", method: "Queues/PurgeMessage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/messages/purge")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PurgeMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -919,6 +943,7 @@ pub fn push_message(req: PushMessageRequest) -> PushMessageResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PushMessage", method: "Queues/PushMessage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/messages")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => push_message_match(f) }, { res, mode => distilled.json_body<PushMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -967,6 +992,7 @@ pub fn replace_consumer(req: ReplaceConsumerRequest) -> Option<ConsumerResponse>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceConsumer", method: "Queues/ReplaceConsumer", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/consumers/{consumer_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone())), ("cloudflare.consumer_id", .Str(req.consumer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id)), ("consumer_id", distilled.to_value(req.consumer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_consumer_match(f) }, { res, mode => distilled.json_body<Option<ConsumerResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1031,7 @@ pub fn start_purge(req: StartPurgeRequest) -> StartPurgeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.StartPurge", method: "Queues/StartPurge", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}/purge")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_purge_match(f) }, { res, mode => distilled.json_body<StartPurgeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1044,6 +1071,7 @@ pub fn update_queue(req: UpdateQueueRequest) -> UpdateQueueResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateQueue", method: "Queues/UpdateQueue", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/queues/{queue_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("queue_id", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_queue_match(f) }, { res, mode => distilled.json_body<UpdateQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

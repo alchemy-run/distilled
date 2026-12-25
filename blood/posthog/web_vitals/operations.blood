@@ -19,6 +19,7 @@ pub fn get_web_vital(req: GetWebVitalRequest) -> Map<str, std.json.Value>
     distilled.push_query(mut target, "pathname", req.pathname)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWebVital", method: "WebVitals/GetWebVital", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/web_vitals/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("pathname", distilled.to_value(req.pathname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

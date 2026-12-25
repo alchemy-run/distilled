@@ -38,6 +38,7 @@ pub fn create_geo_catalog(req: CreateGeoCatalogRequest) -> CreateGeoCatalogRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Orbitalplanetarycomputer.CreateGeoCatalog", method: "Orbitalplanetarycomputer/CreateGeoCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Orbital/geoCatalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Orbital")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_geo_catalog_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn delete_geo_catalog(req: DeleteGeoCatalogRequest) -> DeleteGeoCatalogRespo
     distilled.push_query(mut target, "api-version", "2026-04-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Orbitalplanetarycomputer.DeleteGeoCatalog", method: "Orbitalplanetarycomputer/DeleteGeoCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Orbital/geoCatalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Orbital")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_geo_catalog_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn get_geo_catalog(req: GetGeoCatalogRequest) -> GetGeoCatalogResponse
     distilled.push_query(mut target, "api-version", "2026-04-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Orbitalplanetarycomputer.GetGeoCatalog", method: "Orbitalplanetarycomputer/GetGeoCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Orbital/geoCatalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Orbital")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGeoCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn list_geo_catalog_by_resource_group(req: ListGeoCatalogByResourceGroupRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-15")? }
     let op = described(distilled.Operation { name: "Orbitalplanetarycomputer.ListGeoCatalogByResourceGroup", method: "Orbitalplanetarycomputer/ListGeoCatalogByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Orbital/geoCatalogs")), ("azure.resource_provider.namespace", .Str("Microsoft.Orbital")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GeoCatalogListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -157,6 +161,7 @@ pub fn list_geo_catalog_by_subscription(req: ListGeoCatalogBySubscriptionRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-15")? }
     let op = described(distilled.Operation { name: "Orbitalplanetarycomputer.ListGeoCatalogBySubscription", method: "Orbitalplanetarycomputer/ListGeoCatalogBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Orbital/geoCatalogs")), ("azure.resource_provider.namespace", .Str("Microsoft.Orbital")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GeoCatalogListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -226,6 +231,7 @@ pub fn update_geo_catalog(req: UpdateGeoCatalogRequest) -> UpdateGeoCatalogRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Orbitalplanetarycomputer.UpdateGeoCatalog", method: "Orbitalplanetarycomputer/UpdateGeoCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Orbital/geoCatalogs/{catalogName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Orbital")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.catalog_name", .Str(req.catalog_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("catalogName", distilled.to_value(req.catalog_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_geo_catalog_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

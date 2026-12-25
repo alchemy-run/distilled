@@ -30,6 +30,7 @@ pub fn add_network_to_server(req: AddNetworkToServerRequest) -> ()
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.AddNetworkToServer", method: "Iaas/AddNetworkToServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/networks/{networkId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_network_to_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn add_nic_to_server(req: AddNicToServerRequest) -> ()
     distilled.push_label(mut target, "nicId", req.nic_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "STACKIT.AddNicToServer", method: "Iaas/AddNicToServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/nics/{nicId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.nic_id", .Str(req.nic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("nicId", distilled.to_value(req.nic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_nic_to_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +101,7 @@ pub fn add_public_ip_to_server(req: AddPublicIpToServerRequest) -> ()
     distilled.push_label(mut target, "publicIpId", req.public_ip_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "STACKIT.AddPublicIpToServer", method: "Iaas/AddPublicIpToServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/public-ips/{publicIpId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.public_ip_id", .Str(req.public_ip_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("publicIpId", distilled.to_value(req.public_ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_public_ip_to_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn add_routes_to_routing_table(req: AddRoutesToRoutingTableRequest) -> Route
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.AddRoutesToRoutingTable", method: "Iaas/AddRoutesToRoutingTable", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables/{routingTableId}/routes")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.routing_table_id", .Str(req.routing_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routingTableId", distilled.to_value(req.routing_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_routes_to_routing_table_match(f) }, { res, mode => distilled.json_body<RouteListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +190,7 @@ pub fn add_routing_table_to_area(req: AddRoutingTableToAreaRequest) -> RoutingTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.AddRoutingTableToArea", method: "Iaas/AddRoutingTableToArea", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_routing_table_to_area_match(f) }, { res, mode => distilled.json_body<RoutingTable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +226,7 @@ pub fn add_security_group_to_server(req: AddSecurityGroupToServerRequest) -> ()
     distilled.push_label(mut target, "securityGroupId", req.security_group_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "STACKIT.AddSecurityGroupToServer", method: "Iaas/AddSecurityGroupToServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/security-groups/{securityGroupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.security_group_id", .Str(req.security_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("securityGroupId", distilled.to_value(req.security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_security_group_to_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +262,7 @@ pub fn add_service_account_to_server(req: AddServiceAccountToServerRequest) -> S
     distilled.push_label(mut target, "serviceAccountMail", req.service_account_mail)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "STACKIT.AddServiceAccountToServer", method: "Iaas/AddServiceAccountToServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/service-accounts/{serviceAccountMail}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.service_account_mail", .Str(req.service_account_mail.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("serviceAccountMail", distilled.to_value(req.service_account_mail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_service_account_to_server_match(f) }, { res, mode => distilled.json_body<ServiceAccountMailListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +304,7 @@ pub fn add_volume_to_server(req: AddVolumeToServerRequest) -> VolumeAttachment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.AddVolumeToServer", method: "Iaas/AddVolumeToServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/volume-attachments/{volumeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_volume_to_server_match(f) }, { res, mode => distilled.json_body<VolumeAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +344,7 @@ pub fn create_affinity_group(req: CreateAffinityGroupRequest) -> AffinityGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateAffinityGroup", method: "Iaas/CreateAffinityGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/affinity-groups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_affinity_group_match(f) }, { res, mode => distilled.json_body<AffinityGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +385,7 @@ pub fn create_backup(req: CreateBackupRequest) -> Backup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateBackup", method: "Iaas/CreateBackup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/backups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_backup_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +430,7 @@ pub fn create_image(req: CreateImageRequest) -> ImageCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateImage", method: "Iaas/CreateImage", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_image_match(f) }, { res, mode => distilled.json_body<ImageCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +473,7 @@ pub fn create_isolated_network(req: CreateIsolatedNetworkRequest) -> Network
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateIsolatedNetwork", method: "Iaas/CreateIsolatedNetwork", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/isolated-network")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_isolated_network_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +514,7 @@ pub fn create_key_pair(req: CreateKeyPairRequest) -> Keypair
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateKeyPair", method: "Iaas/CreateKeyPair", system: "stackit-api", attributes: [("url.template", .Str("/v2/keypairs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_key_pair_match(f) }, { res, mode => distilled.json_body<Keypair>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +563,7 @@ pub fn create_network(req: CreateNetworkRequest) -> Network
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateNetwork", method: "Iaas/CreateNetwork", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +602,7 @@ pub fn create_network_area(req: CreateNetworkAreaRequest) -> NetworkArea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateNetworkArea", method: "Iaas/CreateNetworkArea", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas")), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_area_match(f) }, { res, mode => distilled.json_body<NetworkArea>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +643,7 @@ pub fn create_network_area_range(req: CreateNetworkAreaRangeRequest) -> NetworkR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateNetworkAreaRange", method: "Iaas/CreateNetworkAreaRange", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/network-ranges")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_area_range_match(f) }, { res, mode => distilled.json_body<NetworkRangeListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +683,7 @@ pub fn create_network_area_region(req: CreateNetworkAreaRegionRequest) -> Region
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateNetworkAreaRegion", method: "Iaas/CreateNetworkAreaRegion", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_area_region_match(f) }, { res, mode => distilled.json_body<RegionalArea>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -707,6 +724,7 @@ pub fn create_network_area_route(req: CreateNetworkAreaRouteRequest) -> RouteLis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateNetworkAreaRoute", method: "Iaas/CreateNetworkAreaRoute", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routes")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_area_route_match(f) }, { res, mode => distilled.json_body<RouteListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +772,7 @@ pub fn create_nic(req: CreateNicRequest) -> NIC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateNic", method: "Iaas/CreateNic", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks/{networkId}/nics")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_nic_match(f) }, { res, mode => distilled.json_body<NIC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +811,7 @@ pub fn create_public_ip(req: CreatePublicIPRequest) -> PublicIp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreatePublicIP", method: "Iaas/CreatePublicIP", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/public-ips")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_public_ip_match(f) }, { res, mode => distilled.json_body<PublicIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +851,7 @@ pub fn create_security_group(req: CreateSecurityGroupRequest) -> SecurityGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateSecurityGroup", method: "Iaas/CreateSecurityGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/security-groups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_security_group_match(f) }, { res, mode => distilled.json_body<SecurityGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +897,7 @@ pub fn create_security_group_rule(req: CreateSecurityGroupRuleRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateSecurityGroupRule", method: "Iaas/CreateSecurityGroupRule", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/security-groups/{securityGroupId}/rules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.security_group_id", .Str(req.security_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("securityGroupId", distilled.to_value(req.security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_security_group_rule_match(f) }, { res, mode => distilled.json_body<CreateSecurityGroupRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -927,6 +949,7 @@ pub fn create_server(req: CreateServerRequest) -> ServerOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateServer", method: "Iaas/CreateServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_server_match(f) }, { res, mode => distilled.json_body<ServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -967,6 +990,7 @@ pub fn create_snapshot(req: CreateSnapshotRequest) -> Snapshot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateSnapshot", method: "Iaas/CreateSnapshot", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/snapshots")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_snapshot_match(f) }, { res, mode => distilled.json_body<Snapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1039,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> Volume
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateVolume", method: "Iaas/CreateVolume", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/volumes")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_volume_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1050,6 +1075,7 @@ pub fn deallocate_server(req: DeallocateServerRequest) -> ()
     target.push("/deallocate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.DeallocateServer", method: "Iaas/DeallocateServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/deallocate")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deallocate_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1082,6 +1108,7 @@ pub fn delete_affinity_group(req: DeleteAffinityGroupRequest) -> ()
     distilled.push_label(mut target, "affinityGroupId", req.affinity_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteAffinityGroup", method: "Iaas/DeleteAffinityGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/affinity-groups/{affinityGroupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.affinity_group_id", .Str(req.affinity_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("affinityGroupId", distilled.to_value(req.affinity_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_affinity_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1116,6 +1143,7 @@ pub fn delete_backup(req: DeleteBackupRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteBackup", method: "Iaas/DeleteBackup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/backups/{backupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("backupId", distilled.to_value(req.backup_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_backup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1175,7 @@ pub fn delete_image(req: DeleteImageRequest) -> ()
     distilled.push_label(mut target, "imageId", req.image_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteImage", method: "Iaas/DeleteImage", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images/{imageId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1179,6 +1208,7 @@ pub fn delete_image_share(req: DeleteImageShareRequest) -> ()
     target.push("/share")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteImageShare", method: "Iaas/DeleteImageShare", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images/{imageId}/share")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1242,7 @@ pub fn delete_image_share_consumer(req: DeleteImageShareConsumerRequest) -> ()
     distilled.push_label(mut target, "consumerProjectId", req.consumer_project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteImageShareConsumer", method: "Iaas/DeleteImageShareConsumer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images/{imageId}/share/{consumerProjectId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.image_id", .Str(req.image_id.clone())), ("stackit.consumer_project_id", .Str(req.consumer_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("imageId", distilled.to_value(req.image_id)), ("consumerProjectId", distilled.to_value(req.consumer_project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_image_share_consumer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1270,7 @@ pub fn delete_key_pair(req: DeleteKeyPairRequest) -> ()
     distilled.push_label(mut target, "keypairName", req.keypair_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteKeyPair", method: "Iaas/DeleteKeyPair", system: "stackit-api", attributes: [("url.template", .Str("/v2/keypairs/{keypairName}")), ("stackit.keypair_name", .Str(req.keypair_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keypairName", distilled.to_value(req.keypair_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_pair_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1271,6 +1303,7 @@ pub fn delete_network(req: DeleteNetworkRequest) -> ()
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteNetwork", method: "Iaas/DeleteNetwork", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks/{networkId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1303,6 +1336,7 @@ pub fn delete_network_area(req: DeleteNetworkAreaRequest) -> ()
     distilled.push_label(mut target, "areaId", req.area_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteNetworkArea", method: "Iaas/DeleteNetworkArea", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_area_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1373,7 @@ pub fn delete_network_area_range(req: DeleteNetworkAreaRangeRequest) -> ()
     distilled.push_label(mut target, "networkRangeId", req.network_range_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteNetworkAreaRange", method: "Iaas/DeleteNetworkAreaRange", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/network-ranges/{networkRangeId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_range_id", .Str(req.network_range_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("networkRangeId", distilled.to_value(req.network_range_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_area_range_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1373,6 +1408,7 @@ pub fn delete_network_area_region(req: DeleteNetworkAreaRegionRequest) -> ()
     distilled.push_label(mut target, "region", req.r#region)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteNetworkAreaRegion", method: "Iaas/DeleteNetworkAreaRegion", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_area_region_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,6 +1443,7 @@ pub fn delete_network_area_route(req: DeleteNetworkAreaRouteRequest) -> ()
     distilled.push_label(mut target, "routeId", req.route_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteNetworkAreaRoute", method: "Iaas/DeleteNetworkAreaRoute", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routes/{routeId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_area_route_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1477,7 @@ pub fn delete_nic(req: DeleteNicRequest) -> ()
     distilled.push_label(mut target, "nicId", req.nic_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteNic", method: "Iaas/DeleteNic", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks/{networkId}/nics/{nicId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_id", .Str(req.network_id.clone())), ("stackit.nic_id", .Str(req.nic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("networkId", distilled.to_value(req.network_id)), ("nicId", distilled.to_value(req.nic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_nic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1509,7 @@ pub fn delete_public_ip(req: DeletePublicIPRequest) -> ()
     distilled.push_label(mut target, "publicIpId", req.public_ip_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeletePublicIP", method: "Iaas/DeletePublicIP", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/public-ips/{publicIpId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.public_ip_id", .Str(req.public_ip_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("publicIpId", distilled.to_value(req.public_ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_public_ip_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1545,7 @@ pub fn delete_route_from_routing_table(req: DeleteRouteFromRoutingTableRequest) 
     distilled.push_label(mut target, "routeId", req.route_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteRouteFromRoutingTable", method: "Iaas/DeleteRouteFromRoutingTable", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables/{routingTableId}/routes/{routeId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.routing_table_id", .Str(req.routing_table_id.clone())), ("stackit.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routingTableId", distilled.to_value(req.routing_table_id)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_route_from_routing_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1539,6 +1579,7 @@ pub fn delete_routing_table_from_area(req: DeleteRoutingTableFromAreaRequest) ->
     distilled.push_label(mut target, "routingTableId", req.routing_table_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteRoutingTableFromArea", method: "Iaas/DeleteRoutingTableFromArea", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables/{routingTableId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.routing_table_id", .Str(req.routing_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routingTableId", distilled.to_value(req.routing_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_routing_table_from_area_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1571,6 +1612,7 @@ pub fn delete_security_group(req: DeleteSecurityGroupRequest) -> ()
     distilled.push_label(mut target, "securityGroupId", req.security_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteSecurityGroup", method: "Iaas/DeleteSecurityGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/security-groups/{securityGroupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.security_group_id", .Str(req.security_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("securityGroupId", distilled.to_value(req.security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1605,6 +1647,7 @@ pub fn delete_security_group_rule(req: DeleteSecurityGroupRuleRequest) -> ()
     distilled.push_label(mut target, "securityGroupRuleId", req.security_group_rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteSecurityGroupRule", method: "Iaas/DeleteSecurityGroupRule", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/security-groups/{securityGroupId}/rules/{securityGroupRuleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.security_group_id", .Str(req.security_group_id.clone())), ("stackit.security_group_rule_id", .Str(req.security_group_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("securityGroupId", distilled.to_value(req.security_group_id)), ("securityGroupRuleId", distilled.to_value(req.security_group_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_group_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1636,6 +1679,7 @@ pub fn delete_server(req: DeleteServerRequest) -> ()
     distilled.push_label(mut target, "serverId", req.server_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteServer", method: "Iaas/DeleteServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1667,6 +1711,7 @@ pub fn delete_snapshot(req: DeleteSnapshotRequest) -> ()
     distilled.push_label(mut target, "snapshotId", req.snapshot_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteSnapshot", method: "Iaas/DeleteSnapshot", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/snapshots/{snapshotId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_snapshot_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1703,6 +1748,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteVolume", method: "Iaas/DeleteVolume", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/volumes/{volumeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("volumeId", distilled.to_value(req.volume_id)), ("cascade", distilled.told(req.cascade))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1781,7 @@ pub fn get_affinity_group(req: GetAffinityGroupRequest) -> AffinityGroup
     distilled.push_label(mut target, "affinityGroupId", req.affinity_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAffinityGroup", method: "Iaas/GetAffinityGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/affinity-groups/{affinityGroupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.affinity_group_id", .Str(req.affinity_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("affinityGroupId", distilled.to_value(req.affinity_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_affinity_group_match(f) }, { res, mode => distilled.json_body<AffinityGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1768,6 +1815,7 @@ pub fn get_attached_volume(req: GetAttachedVolumeRequest) -> VolumeAttachment
     distilled.push_label(mut target, "volumeId", req.volume_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetAttachedVolume", method: "Iaas/GetAttachedVolume", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/volume-attachments/{volumeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attached_volume_match(f) }, { res, mode => distilled.json_body<VolumeAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1799,6 +1847,7 @@ pub fn get_backup(req: GetBackupRequest) -> Backup
     distilled.push_label(mut target, "backupId", req.backup_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetBackup", method: "Iaas/GetBackup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/backups/{backupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_backup_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1830,6 +1879,7 @@ pub fn get_image(req: GetImageRequest) -> Image
     distilled.push_label(mut target, "imageId", req.image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetImage", method: "Iaas/GetImage", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images/{imageId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_match(f) }, { res, mode => distilled.json_body<Image>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1862,6 +1912,7 @@ pub fn get_image_share(req: GetImageShareRequest) -> ImageShare
     target.push("/share")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetImageShare", method: "Iaas/GetImageShare", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images/{imageId}/share")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_share_match(f) }, { res, mode => distilled.json_body<ImageShare>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1895,6 +1946,7 @@ pub fn get_image_share_consumer(req: GetImageShareConsumerRequest) -> ImageShare
     distilled.push_label(mut target, "consumerProjectId", req.consumer_project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetImageShareConsumer", method: "Iaas/GetImageShareConsumer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images/{imageId}/share/{consumerProjectId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.image_id", .Str(req.image_id.clone())), ("stackit.consumer_project_id", .Str(req.consumer_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("imageId", distilled.to_value(req.image_id)), ("consumerProjectId", distilled.to_value(req.consumer_project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_image_share_consumer_match(f) }, { res, mode => distilled.json_body<ImageShareConsumer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1922,6 +1974,7 @@ pub fn get_key_pair(req: GetKeyPairRequest) -> Keypair
     distilled.push_label(mut target, "keypairName", req.keypair_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetKeyPair", method: "Iaas/GetKeyPair", system: "stackit-api", attributes: [("url.template", .Str("/v2/keypairs/{keypairName}")), ("stackit.keypair_name", .Str(req.keypair_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keypairName", distilled.to_value(req.keypair_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_pair_match(f) }, { res, mode => distilled.json_body<Keypair>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1953,6 +2006,7 @@ pub fn get_machine_type(req: GetMachineTypeRequest) -> MachineType
     distilled.push_label(mut target, "machineType", req.machine_type)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetMachineType", method: "Iaas/GetMachineType", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/machine-types/{machineType}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.machine_type", .Str(req.machine_type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("machineType", distilled.to_value(req.machine_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_machine_type_match(f) }, { res, mode => distilled.json_body<MachineType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1984,6 +2038,7 @@ pub fn get_network(req: GetNetworkRequest) -> Network
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetNetwork", method: "Iaas/GetNetwork", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks/{networkId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_match(f) }, { res, mode => distilled.json_body<Network>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2013,6 +2068,7 @@ pub fn get_network_area(req: GetNetworkAreaRequest) -> NetworkArea
     distilled.push_label(mut target, "areaId", req.area_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetNetworkArea", method: "Iaas/GetNetworkArea", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_area_match(f) }, { res, mode => distilled.json_body<NetworkArea>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2046,6 +2102,7 @@ pub fn get_network_area_range(req: GetNetworkAreaRangeRequest) -> NetworkRange
     distilled.push_label(mut target, "networkRangeId", req.network_range_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetNetworkAreaRange", method: "Iaas/GetNetworkAreaRange", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/network-ranges/{networkRangeId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_range_id", .Str(req.network_range_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("networkRangeId", distilled.to_value(req.network_range_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_area_range_match(f) }, { res, mode => distilled.json_body<NetworkRange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2077,6 +2134,7 @@ pub fn get_network_area_region(req: GetNetworkAreaRegionRequest) -> RegionalArea
     distilled.push_label(mut target, "region", req.r#region)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetNetworkAreaRegion", method: "Iaas/GetNetworkAreaRegion", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_area_region_match(f) }, { res, mode => distilled.json_body<RegionalArea>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2110,6 +2168,7 @@ pub fn get_network_area_route(req: GetNetworkAreaRouteRequest) -> Route
     distilled.push_label(mut target, "routeId", req.route_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetNetworkAreaRoute", method: "Iaas/GetNetworkAreaRoute", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routes/{routeId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_area_route_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2143,6 +2202,7 @@ pub fn get_nic(req: GetNicRequest) -> NIC
     distilled.push_label(mut target, "nicId", req.nic_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetNic", method: "Iaas/GetNic", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks/{networkId}/nics/{nicId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_id", .Str(req.network_id.clone())), ("stackit.nic_id", .Str(req.nic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("networkId", distilled.to_value(req.network_id)), ("nicId", distilled.to_value(req.nic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_nic_match(f) }, { res, mode => distilled.json_body<NIC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2173,6 +2233,7 @@ pub fn get_organization_request(req: GetOrganizationRequestRequest) -> Request
     distilled.push_label(mut target, "requestId", req.request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetOrganizationRequest", method: "Iaas/GetOrganizationRequest", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/requests/{requestId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_request_match(f) }, { res, mode => distilled.json_body<Request>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2200,6 +2261,7 @@ pub fn get_project_details(req: GetProjectDetailsRequest) -> Project
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetProjectDetails", method: "Iaas/GetProjectDetails", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_details_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2232,6 +2294,7 @@ pub fn get_project_nic(req: GetProjectNICRequest) -> NIC
     distilled.push_label(mut target, "nicId", req.nic_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetProjectNIC", method: "Iaas/GetProjectNIC", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/nics/{nicId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.nic_id", .Str(req.nic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("nicId", distilled.to_value(req.nic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_nic_match(f) }, { res, mode => distilled.json_body<NIC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2264,6 +2327,7 @@ pub fn get_project_request(req: GetProjectRequestRequest) -> Request
     distilled.push_label(mut target, "requestId", req.request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetProjectRequest", method: "Iaas/GetProjectRequest", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/requests/{requestId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_request_match(f) }, { res, mode => distilled.json_body<Request>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2295,6 +2359,7 @@ pub fn get_public_ip(req: GetPublicIPRequest) -> PublicIp
     distilled.push_label(mut target, "publicIpId", req.public_ip_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetPublicIP", method: "Iaas/GetPublicIP", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/public-ips/{publicIpId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.public_ip_id", .Str(req.public_ip_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("publicIpId", distilled.to_value(req.public_ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_public_ip_match(f) }, { res, mode => distilled.json_body<PublicIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2331,6 +2396,7 @@ pub fn get_route_of_routing_table(req: GetRouteOfRoutingTableRequest) -> Route
     distilled.push_label(mut target, "routeId", req.route_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetRouteOfRoutingTable", method: "Iaas/GetRouteOfRoutingTable", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables/{routingTableId}/routes/{routeId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.routing_table_id", .Str(req.routing_table_id.clone())), ("stackit.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routingTableId", distilled.to_value(req.routing_table_id)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_route_of_routing_table_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2364,6 +2430,7 @@ pub fn get_routing_table_of_area(req: GetRoutingTableOfAreaRequest) -> RoutingTa
     distilled.push_label(mut target, "routingTableId", req.routing_table_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetRoutingTableOfArea", method: "Iaas/GetRoutingTableOfArea", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables/{routingTableId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.routing_table_id", .Str(req.routing_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routingTableId", distilled.to_value(req.routing_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_routing_table_of_area_match(f) }, { res, mode => distilled.json_body<RoutingTable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2395,6 +2462,7 @@ pub fn get_security_group(req: GetSecurityGroupRequest) -> SecurityGroup
     distilled.push_label(mut target, "securityGroupId", req.security_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetSecurityGroup", method: "Iaas/GetSecurityGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/security-groups/{securityGroupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.security_group_id", .Str(req.security_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("securityGroupId", distilled.to_value(req.security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_group_match(f) }, { res, mode => distilled.json_body<SecurityGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2496,7 @@ pub fn get_security_group_rule(req: GetSecurityGroupRuleRequest) -> GetSecurityG
     distilled.push_label(mut target, "securityGroupRuleId", req.security_group_rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetSecurityGroupRule", method: "Iaas/GetSecurityGroupRule", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/security-groups/{securityGroupId}/rules/{securityGroupRuleId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.security_group_id", .Str(req.security_group_id.clone())), ("stackit.security_group_rule_id", .Str(req.security_group_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("securityGroupId", distilled.to_value(req.security_group_id)), ("securityGroupRuleId", distilled.to_value(req.security_group_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_group_rule_match(f) }, { res, mode => distilled.json_body<GetSecurityGroupRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2462,6 +2531,7 @@ pub fn get_server(req: GetServerRequest) -> ServerOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetServer", method: "Iaas/GetServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("details", distilled.told(req.details))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_match(f) }, { res, mode => distilled.json_body<ServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2494,6 +2564,7 @@ pub fn get_server_console(req: GetServerConsoleRequest) -> ServerConsoleUrl
     target.push("/console")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetServerConsole", method: "Iaas/GetServerConsole", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/console")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_console_match(f) }, { res, mode => distilled.json_body<ServerConsoleUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2529,6 +2600,7 @@ pub fn get_server_log(req: GetServerLogRequest) -> GetServerLogResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetServerLog", method: "Iaas/GetServerLog", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/log")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("length", distilled.told(req.length))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_server_log_match(f) }, { res, mode => distilled.json_body<GetServerLogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2560,6 +2632,7 @@ pub fn get_snapshot(req: GetSnapshotRequest) -> Snapshot
     distilled.push_label(mut target, "snapshotId", req.snapshot_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetSnapshot", method: "Iaas/GetSnapshot", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/snapshots/{snapshotId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_snapshot_match(f) }, { res, mode => distilled.json_body<Snapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2591,6 +2664,7 @@ pub fn get_volume(req: GetVolumeRequest) -> Volume
     distilled.push_label(mut target, "volumeId", req.volume_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetVolume", method: "Iaas/GetVolume", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/volumes/{volumeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2623,6 +2697,7 @@ pub fn get_volume_performance_class(req: GetVolumePerformanceClassRequest) -> Vo
     distilled.push_label(mut target, "volumePerformanceClass", req.volume_performance_class)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetVolumePerformanceClass", method: "Iaas/GetVolumePerformanceClass", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/volume-performance-classes/{volumePerformanceClass}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.volume_performance_class", .Str(req.volume_performance_class.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("volumePerformanceClass", distilled.to_value(req.volume_performance_class))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_performance_class_match(f) }, { res, mode => distilled.json_body<VolumePerformanceClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2665,6 +2740,7 @@ pub fn image_from_volume(req: ImageFromVolumeRequest) -> Image
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.ImageFromVolume", method: "Iaas/ImageFromVolume", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/volumes/{volumeId}/upload")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => image_from_volume_match(f) }, { res, mode => distilled.json_body<Image>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2699,6 +2775,7 @@ pub fn list_affinity_groups(req: ListAffinityGroupsRequest) -> AffinityGroupList
     target.push("/affinity-groups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAffinityGroups", method: "Iaas/ListAffinityGroups", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/affinity-groups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_affinity_groups_match(f) }, { res, mode => distilled.json_body<AffinityGroupListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2732,6 +2809,7 @@ pub fn list_attached_volumes(req: ListAttachedVolumesRequest) -> VolumeAttachmen
     target.push("/volume-attachments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAttachedVolumes", method: "Iaas/ListAttachedVolumes", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/volume-attachments")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attached_volumes_match(f) }, { res, mode => distilled.json_body<VolumeAttachmentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2760,6 +2838,7 @@ pub fn list_availability_zones(req: ListAvailabilityZonesRequest) -> Availabilit
     target.push("/availability-zones")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListAvailabilityZones", method: "Iaas/ListAvailabilityZones", system: "stackit-api", attributes: [("url.template", .Str("/v2/regions/{region}/availability-zones")), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_availability_zones_match(f) }, { res, mode => distilled.json_body<AvailabilityZoneListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2793,6 +2872,7 @@ pub fn list_backups(req: ListBackupsRequest) -> BackupListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListBackups", method: "Iaas/ListBackups", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/backups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_backups_match(f) }, { res, mode => distilled.json_body<BackupListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2829,6 +2909,7 @@ pub fn list_images(req: ListImagesRequest) -> ImageListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListImages", method: "Iaas/ListImages", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("all", distilled.told(req.r#all)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_images_match(f) }, { res, mode => distilled.json_body<ImageListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2859,6 +2940,7 @@ pub fn list_key_pairs(req: ListKeyPairsRequest) -> KeyPairListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListKeyPairs", method: "Iaas/ListKeyPairs", system: "stackit-api", attributes: [("url.template", .Str("/v2/keypairs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_key_pairs_match(f) }, { res, mode => distilled.json_body<KeyPairListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2893,6 +2975,7 @@ pub fn list_machine_types(req: ListMachineTypesRequest) -> MachineTypeListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListMachineTypes", method: "Iaas/ListMachineTypes", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/machine-types")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_machine_types_match(f) }, { res, mode => distilled.json_body<MachineTypeListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2923,6 +3006,7 @@ pub fn list_network_area_projects(req: ListNetworkAreaProjectsRequest) -> Projec
     target.push("/projects")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListNetworkAreaProjects", method: "Iaas/ListNetworkAreaProjects", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/projects")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_area_projects_match(f) }, { res, mode => distilled.json_body<ProjectListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2955,6 +3039,7 @@ pub fn list_network_area_ranges(req: ListNetworkAreaRangesRequest) -> NetworkRan
     target.push("/network-ranges")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListNetworkAreaRanges", method: "Iaas/ListNetworkAreaRanges", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/network-ranges")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_area_ranges_match(f) }, { res, mode => distilled.json_body<NetworkRangeListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2985,6 +3070,7 @@ pub fn list_network_area_regions(req: ListNetworkAreaRegionsRequest) -> Regional
     target.push("/regions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListNetworkAreaRegions", method: "Iaas/ListNetworkAreaRegions", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_area_regions_match(f) }, { res, mode => distilled.json_body<RegionalAreaListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3021,6 +3107,7 @@ pub fn list_network_area_routes(req: ListNetworkAreaRoutesRequest) -> RouteListR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListNetworkAreaRoutes", method: "Iaas/ListNetworkAreaRoutes", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routes")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_area_routes_match(f) }, { res, mode => distilled.json_body<RouteListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3053,6 +3140,7 @@ pub fn list_network_areas(req: ListNetworkAreasRequest) -> NetworkAreaListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListNetworkAreas", method: "Iaas/ListNetworkAreas", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas")), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_areas_match(f) }, { res, mode => distilled.json_body<NetworkAreaListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3089,6 +3177,7 @@ pub fn list_networks(req: ListNetworksRequest) -> NetworkListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListNetworks", method: "Iaas/ListNetworks", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_networks_match(f) }, { res, mode => distilled.json_body<NetworkListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3125,6 +3214,7 @@ pub fn list_nics(req: ListNicsRequest) -> NICListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListNics", method: "Iaas/ListNics", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks/{networkId}/nics")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("networkId", distilled.to_value(req.network_id)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_nics_match(f) }, { res, mode => distilled.json_body<NICListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3159,6 +3249,7 @@ pub fn list_project_ni_cs(req: ListProjectNICsRequest) -> NICListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListProjectNICs", method: "Iaas/ListProjectNICs", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/nics")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_ni_cs_match(f) }, { res, mode => distilled.json_body<NICListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3185,6 +3276,7 @@ pub fn list_public_ip_ranges(req: ListPublicIPRangesRequest) -> PublicNetworkLis
     let target: str = "/v2/networks/public-ip-ranges"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPublicIPRanges", method: "Iaas/ListPublicIPRanges", system: "stackit-api", attributes: [("url.template", .Str("/v2/networks/public-ip-ranges"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_public_ip_ranges_match(f) }, { res, mode => distilled.json_body<PublicNetworkListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3218,6 +3310,7 @@ pub fn list_public_i_ps(req: ListPublicIPsRequest) -> PublicIpListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPublicIPs", method: "Iaas/ListPublicIPs", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/public-ips")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_public_i_ps_match(f) }, { res, mode => distilled.json_body<PublicIpListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3248,6 +3341,7 @@ pub fn list_quotas(req: ListQuotasRequest) -> QuotaListResponse
     target.push("/quotas")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListQuotas", method: "Iaas/ListQuotas", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/quotas")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_quotas_match(f) }, { res, mode => distilled.json_body<QuotaListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3285,6 +3379,7 @@ pub fn list_routes_of_routing_table(req: ListRoutesOfRoutingTableRequest) -> Rou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRoutesOfRoutingTable", method: "Iaas/ListRoutesOfRoutingTable", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables/{routingTableId}/routes")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.routing_table_id", .Str(req.routing_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routingTableId", distilled.to_value(req.routing_table_id)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_routes_of_routing_table_match(f) }, { res, mode => distilled.json_body<RouteListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3320,6 +3415,7 @@ pub fn list_routing_tables_of_area(req: ListRoutingTablesOfAreaRequest) -> Routi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRoutingTablesOfArea", method: "Iaas/ListRoutingTablesOfArea", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_routing_tables_of_area_match(f) }, { res, mode => distilled.json_body<RoutingTableListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3352,6 +3448,7 @@ pub fn list_security_group_rules(req: ListSecurityGroupRulesRequest) -> Security
     target.push("/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListSecurityGroupRules", method: "Iaas/ListSecurityGroupRules", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/security-groups/{securityGroupId}/rules")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.security_group_id", .Str(req.security_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("securityGroupId", distilled.to_value(req.security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_security_group_rules_match(f) }, { res, mode => distilled.json_body<SecurityGroupRuleListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3385,6 +3482,7 @@ pub fn list_security_groups(req: ListSecurityGroupsRequest) -> SecurityGroupList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListSecurityGroups", method: "Iaas/ListSecurityGroups", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/security-groups")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_security_groups_match(f) }, { res, mode => distilled.json_body<SecurityGroupListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3417,6 +3515,7 @@ pub fn list_server_ni_cs(req: ListServerNICsRequest) -> NICListResponse
     target.push("/nics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListServerNICs", method: "Iaas/ListServerNICs", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/nics")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_server_ni_cs_match(f) }, { res, mode => distilled.json_body<NICListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3453,6 +3552,7 @@ pub fn list_servers(req: ListServersRequest) -> ServerListResponseOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListServers", method: "Iaas/ListServers", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("details", distilled.told(req.details)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_servers_match(f) }, { res, mode => distilled.json_body<ServerListResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3485,6 +3585,7 @@ pub fn list_server_service_accounts(req: ListServerServiceAccountsRequest) -> Se
     target.push("/service-accounts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListServerServiceAccounts", method: "Iaas/ListServerServiceAccounts", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/service-accounts")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_server_service_accounts_match(f) }, { res, mode => distilled.json_body<ServiceAccountMailListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3518,6 +3619,7 @@ pub fn list_snapshots_in_project(req: ListSnapshotsInProjectRequest) -> Snapshot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListSnapshotsInProject", method: "Iaas/ListSnapshotsInProject", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/snapshots")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_snapshots_in_project_match(f) }, { res, mode => distilled.json_body<SnapshotListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3552,6 +3654,7 @@ pub fn list_volume_performance_classes(req: ListVolumePerformanceClassesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListVolumePerformanceClasses", method: "Iaas/ListVolumePerformanceClasses", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/volume-performance-classes")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volume_performance_classes_match(f) }, { res, mode => distilled.json_body<VolumePerformanceClassListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3585,6 +3688,7 @@ pub fn list_volumes(req: ListVolumesRequest) -> VolumeListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListVolumes", method: "Iaas/ListVolumes", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/volumes")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("label_selector", distilled.told(req.label_selector))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volumes_match(f) }, { res, mode => distilled.json_body<VolumeListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3629,6 +3733,7 @@ pub fn partial_update_network(req: PartialUpdateNetworkRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateNetwork", method: "Iaas/PartialUpdateNetwork", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks/{networkId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3665,6 +3770,7 @@ pub fn partial_update_network_area(req: PartialUpdateNetworkAreaRequest) -> Netw
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateNetworkArea", method: "Iaas/PartialUpdateNetworkArea", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_network_area_match(f) }, { res, mode => distilled.json_body<NetworkArea>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3703,6 +3809,7 @@ pub fn reboot_server(req: RebootServerRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.RebootServer", method: "Iaas/RebootServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/reboot")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("action", distilled.told(req.action))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3738,6 +3845,7 @@ pub fn remove_network_from_server(req: RemoveNetworkFromServerRequest) -> ()
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.RemoveNetworkFromServer", method: "Iaas/RemoveNetworkFromServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/networks/{networkId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_network_from_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3771,6 +3879,7 @@ pub fn remove_nic_from_server(req: RemoveNicFromServerRequest) -> ()
     distilled.push_label(mut target, "nicId", req.nic_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.RemoveNicFromServer", method: "Iaas/RemoveNicFromServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/nics/{nicId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.nic_id", .Str(req.nic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("nicId", distilled.to_value(req.nic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_nic_from_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3805,6 +3914,7 @@ pub fn remove_public_ip_from_server(req: RemovePublicIpFromServerRequest) -> ()
     distilled.push_label(mut target, "publicIpId", req.public_ip_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.RemovePublicIpFromServer", method: "Iaas/RemovePublicIpFromServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/public-ips/{publicIpId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.public_ip_id", .Str(req.public_ip_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("publicIpId", distilled.to_value(req.public_ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_public_ip_from_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3840,6 +3950,7 @@ pub fn remove_security_group_from_server(req: RemoveSecurityGroupFromServerReque
     distilled.push_label(mut target, "securityGroupId", req.security_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.RemoveSecurityGroupFromServer", method: "Iaas/RemoveSecurityGroupFromServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/security-groups/{securityGroupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.security_group_id", .Str(req.security_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("securityGroupId", distilled.to_value(req.security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_security_group_from_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3875,6 +3986,7 @@ pub fn remove_service_account_from_server(req: RemoveServiceAccountFromServerReq
     distilled.push_label(mut target, "serviceAccountMail", req.service_account_mail)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.RemoveServiceAccountFromServer", method: "Iaas/RemoveServiceAccountFromServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/service-accounts/{serviceAccountMail}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.service_account_mail", .Str(req.service_account_mail.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("serviceAccountMail", distilled.to_value(req.service_account_mail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_service_account_from_server_match(f) }, { res, mode => distilled.json_body<ServiceAccountMailListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3910,6 +4022,7 @@ pub fn remove_volume_from_server(req: RemoveVolumeFromServerRequest) -> ()
     distilled.push_label(mut target, "volumeId", req.volume_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.RemoveVolumeFromServer", method: "Iaas/RemoveVolumeFromServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/volume-attachments/{volumeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_volume_from_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3952,6 +4065,7 @@ pub fn rescue_server(req: RescueServerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.RescueServer", method: "Iaas/RescueServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/rescue")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rescue_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3992,6 +4106,7 @@ pub fn resize_server(req: ResizeServerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.ResizeServer", method: "Iaas/ResizeServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/resize")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resize_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4033,6 +4148,7 @@ pub fn resize_volume(req: ResizeVolumeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.ResizeVolume", method: "Iaas/ResizeVolume", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/volumes/{volumeId}/resize")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resize_volume_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4068,6 +4184,7 @@ pub fn restore_backup(req: RestoreBackupRequest) -> ()
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.RestoreBackup", method: "Iaas/RestoreBackup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/backups/{backupId}/restore")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_backup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4107,6 +4224,7 @@ pub fn set_image_share(req: SetImageShareRequest) -> ImageShare
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.SetImageShare", method: "Iaas/SetImageShare", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images/{imageId}/share")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_image_share_match(f) }, { res, mode => distilled.json_body<ImageShare>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4140,6 +4258,7 @@ pub fn start_server(req: StartServerRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.StartServer", method: "Iaas/StartServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/start")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4176,6 +4295,7 @@ pub fn stop_server(req: StopServerRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.StopServer", method: "Iaas/StopServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/stop")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4211,6 +4331,7 @@ pub fn unrescue_server(req: UnrescueServerRequest) -> ()
     target.push("/unrescue")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.UnrescueServer", method: "Iaas/UnrescueServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/unrescue")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unrescue_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4251,6 +4372,7 @@ pub fn update_attached_volume(req: UpdateAttachedVolumeRequest) -> VolumeAttachm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateAttachedVolume", method: "Iaas/UpdateAttachedVolume", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}/volume-attachments/{volumeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone())), ("stackit.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_attached_volume_match(f) }, { res, mode => distilled.json_body<VolumeAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4290,6 +4412,7 @@ pub fn update_backup(req: UpdateBackupRequest) -> Backup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateBackup", method: "Iaas/UpdateBackup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/backups/{backupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_backup_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4334,6 +4457,7 @@ pub fn update_image(req: UpdateImageRequest) -> Image
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateImage", method: "Iaas/UpdateImage", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images/{imageId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_image_match(f) }, { res, mode => distilled.json_body<Image>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4373,6 +4497,7 @@ pub fn update_image_share(req: UpdateImageShareRequest) -> ImageShare
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateImageShare", method: "Iaas/UpdateImageShare", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/images/{imageId}/share")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_image_share_match(f) }, { res, mode => distilled.json_body<ImageShare>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4406,6 +4531,7 @@ pub fn update_key_pair(req: UpdateKeyPairRequest) -> Keypair
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateKeyPair", method: "Iaas/UpdateKeyPair", system: "stackit-api", attributes: [("url.template", .Str("/v2/keypairs/{keypairName}")), ("stackit.keypair_name", .Str(req.keypair_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keypairName", distilled.to_value(req.keypair_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_key_pair_match(f) }, { res, mode => distilled.json_body<Keypair>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4444,6 +4570,7 @@ pub fn update_network_area_region(req: UpdateNetworkAreaRegionRequest) -> Region
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateNetworkAreaRegion", method: "Iaas/UpdateNetworkAreaRegion", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_area_region_match(f) }, { res, mode => distilled.json_body<RegionalArea>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4484,6 +4611,7 @@ pub fn update_network_area_route(req: UpdateNetworkAreaRouteRequest) -> Route
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateNetworkAreaRoute", method: "Iaas/UpdateNetworkAreaRoute", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routes/{routeId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_area_route_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4530,6 +4658,7 @@ pub fn update_nic(req: UpdateNicRequest) -> NIC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateNic", method: "Iaas/UpdateNic", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/networks/{networkId}/nics/{nicId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.network_id", .Str(req.network_id.clone())), ("stackit.nic_id", .Str(req.nic_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("networkId", distilled.to_value(req.network_id)), ("nicId", distilled.to_value(req.nic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_nic_match(f) }, { res, mode => distilled.json_body<NIC>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4569,6 +4698,7 @@ pub fn update_public_ip(req: UpdatePublicIPRequest) -> PublicIp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdatePublicIP", method: "Iaas/UpdatePublicIP", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/public-ips/{publicIpId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.public_ip_id", .Str(req.public_ip_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("publicIpId", distilled.to_value(req.public_ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_public_ip_match(f) }, { res, mode => distilled.json_body<PublicIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4610,6 +4740,7 @@ pub fn update_route_of_routing_table(req: UpdateRouteOfRoutingTableRequest) -> R
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateRouteOfRoutingTable", method: "Iaas/UpdateRouteOfRoutingTable", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables/{routingTableId}/routes/{routeId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.routing_table_id", .Str(req.routing_table_id.clone())), ("stackit.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routingTableId", distilled.to_value(req.routing_table_id)), ("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_route_of_routing_table_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4653,6 +4784,7 @@ pub fn update_routing_table_of_area(req: UpdateRoutingTableOfAreaRequest) -> Rou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateRoutingTableOfArea", method: "Iaas/UpdateRoutingTableOfArea", system: "stackit-api", attributes: [("url.template", .Str("/v2/organizations/{organizationId}/network-areas/{areaId}/regions/{region}/routing-tables/{routingTableId}")), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.area_id", .Str(req.area_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.routing_table_id", .Str(req.routing_table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("areaId", distilled.to_value(req.area_id)), ("region", distilled.to_value(req.r#region)), ("routingTableId", distilled.to_value(req.routing_table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_routing_table_of_area_match(f) }, { res, mode => distilled.json_body<RoutingTable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4692,6 +4824,7 @@ pub fn update_security_group(req: UpdateSecurityGroupRequest) -> SecurityGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateSecurityGroup", method: "Iaas/UpdateSecurityGroup", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/security-groups/{securityGroupId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.security_group_id", .Str(req.security_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("securityGroupId", distilled.to_value(req.security_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_group_match(f) }, { res, mode => distilled.json_body<SecurityGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4731,6 +4864,7 @@ pub fn update_server(req: UpdateServerRequest) -> ServerOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateServer", method: "Iaas/UpdateServer", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/servers/{serverId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_server_match(f) }, { res, mode => distilled.json_body<ServerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4770,6 +4904,7 @@ pub fn update_snapshot(req: UpdateSnapshotRequest) -> Snapshot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateSnapshot", method: "Iaas/UpdateSnapshot", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/snapshots/{snapshotId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_snapshot_match(f) }, { res, mode => distilled.json_body<Snapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4811,6 +4946,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> Volume
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateVolume", method: "Iaas/UpdateVolume", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/regions/{region}/volumes/{volumeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_volume_match(f) }, { res, mode => distilled.json_body<Volume>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

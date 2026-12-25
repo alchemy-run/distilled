@@ -49,6 +49,7 @@ pub fn associate_tracker_consumer(req: AssociateTrackerConsumerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.AssociateTrackerConsumer", method: "Location/AssociateTrackerConsumer", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/consumers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_tracker_consumer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn batch_delete_device_position_history(req: BatchDeleteDevicePositionHistor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.BatchDeleteDevicePositionHistory", method: "Location/BatchDeleteDevicePositionHistory", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/delete-positions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_device_position_history_match(f) }, { res, mode => distilled.json_body<BatchDeleteDevicePositionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn batch_delete_geofence(req: BatchDeleteGeofenceRequest) -> BatchDeleteGeof
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.BatchDeleteGeofence", method: "Location/BatchDeleteGeofence", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}/delete-geofences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_geofence_match(f) }, { res, mode => distilled.json_body<BatchDeleteGeofenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +204,7 @@ pub fn batch_evaluate_geofences(req: BatchEvaluateGeofencesRequest) -> BatchEval
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.BatchEvaluateGeofences", method: "Location/BatchEvaluateGeofences", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}/positions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name))], ["Horizontal", "Position", "PositionProperties", "SampleTime"], ["SampleTime"], []) }
     match move distilled.execute(op, to, call, { f => batch_evaluate_geofences_match(f) }, { res, mode => distilled.json_body<BatchEvaluateGeofencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +251,7 @@ pub fn batch_get_device_position(req: BatchGetDevicePositionRequest) -> BatchGet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.BatchGetDevicePosition", method: "Location/BatchGetDevicePosition", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/get-positions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], [], ["Horizontal", "Position", "PositionProperties", "ReceivedTime", "SampleTime"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_device_position_match(f) }, { res, mode => distilled.json_body<BatchGetDevicePositionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +299,7 @@ pub fn batch_put_geofence(req: BatchPutGeofenceRequest) -> BatchPutGeofenceRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.BatchPutGeofence", method: "Location/BatchPutGeofence", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}/put-geofences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name))], ["Circle", "Geobuf", "GeofenceProperties"], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => batch_put_geofence_match(f) }, { res, mode => distilled.json_body<BatchPutGeofenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +362,7 @@ pub fn batch_update_device_position(req: BatchUpdateDevicePositionRequest) -> Ba
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.BatchUpdateDevicePosition", method: "Location/BatchUpdateDevicePosition", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/positions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], ["Horizontal", "Position", "PositionProperties", "SampleTime"], ["SampleTime"], []) }
     match move distilled.execute(op, to, call, { f => batch_update_device_position_match(f) }, { res, mode => distilled.json_body<BatchUpdateDevicePositionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +455,7 @@ pub fn calculate_route(req: CalculateRouteRequest) -> CalculateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.CalculateRoute", method: "Location/CalculateRoute", system: "aws-api", attributes: [("url.template", .Str("/routes/v0/calculators/{CalculatorName}/calculate/route"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculatorName", distilled.to_value(req.calculator_name)), ("key", distilled.told_secret(req.key is .Some(_)))], ["ArrivalTime", "AvoidFerries", "AvoidTolls", "DepartNow", "DeparturePosition", "DepartureTime", "DestinationPosition", "Height", "IncludeLegGeometry", "Length", "Total", "WaypointPositions", "Width", "key"], ["Distance", "DurationSeconds", "EndPosition", "LineString", "RouteBBox", "StartPosition"], []) }
     match move distilled.execute(op, to, call, { f => calculate_route_match(f) }, { res, mode => distilled.json_body<CalculateRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +553,7 @@ pub fn calculate_route_matrix(req: CalculateRouteMatrixRequest) -> CalculateRout
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.CalculateRouteMatrix", method: "Location/CalculateRouteMatrix", system: "aws-api", attributes: [("url.template", .Str("/routes/v0/calculators/{CalculatorName}/calculate/route-matrix"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculatorName", distilled.to_value(req.calculator_name)), ("key", distilled.told_secret(req.key is .Some(_)))], ["AvoidFerries", "AvoidTolls", "DepartNow", "DeparturePositions", "DepartureTime", "DestinationPositions", "Height", "Length", "Total", "Width", "key"], ["Distance", "DurationSeconds", "SnappedDeparturePositions", "SnappedDestinationPositions"], []) }
     match move distilled.execute(op, to, call, { f => calculate_route_matrix_match(f) }, { res, mode => distilled.json_body<CalculateRouteMatrixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +603,7 @@ pub fn cancel_job(req: CancelJobRequest) -> CancelJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.CancelJob", method: "Location/CancelJob", system: "aws-api", attributes: [("url.template", .Str("/metadata/v0/jobs/cancel-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_job_match(f) }, { res, mode => distilled.json_body<CancelJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +655,7 @@ pub fn create_geofence_collection(req: CreateGeofenceCollectionRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.CreateGeofenceCollection", method: "Location/CreateGeofenceCollection", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreateTime"], []) }
     match move distilled.execute(op, to, call, { f => create_geofence_collection_match(f) }, { res, mode => distilled.json_body<CreateGeofenceCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +711,7 @@ pub fn create_key(req: CreateKeyRequest) -> CreateKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.CreateKey", method: "Location/CreateKey", system: "aws-api", attributes: [("url.template", .Str("/metadata/v0/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AllowReferers", "ExpireTime"], ["CreateTime", "Key"], []) }
     match move distilled.execute(op, to, call, { f => create_key_match(f) }, { res, mode => distilled.json_body<CreateKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +781,7 @@ pub fn create_map(req: CreateMapRequest) -> CreateMapResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.CreateMap", method: "Location/CreateMap", system: "aws-api", attributes: [("url.template", .Str("/maps/v0/maps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PoliticalView"], ["CreateTime"], []) }
     match move distilled.execute(op, to, call, { f => create_map_match(f) }, { res, mode => distilled.json_body<CreateMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +855,7 @@ pub fn create_place_index(req: CreatePlaceIndexRequest) -> CreatePlaceIndexRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.CreatePlaceIndex", method: "Location/CreatePlaceIndex", system: "aws-api", attributes: [("url.template", .Str("/places/v0/indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreateTime"], []) }
     match move distilled.execute(op, to, call, { f => create_place_index_match(f) }, { res, mode => distilled.json_body<CreatePlaceIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -913,6 +927,7 @@ pub fn create_route_calculator(req: CreateRouteCalculatorRequest) -> CreateRoute
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.CreateRouteCalculator", method: "Location/CreateRouteCalculator", system: "aws-api", attributes: [("url.template", .Str("/routes/v0/calculators"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreateTime"], []) }
     match move distilled.execute(op, to, call, { f => create_route_calculator_match(f) }, { res, mode => distilled.json_body<CreateRouteCalculatorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -969,6 +984,7 @@ pub fn create_tracker(req: CreateTrackerRequest) -> CreateTrackerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.CreateTracker", method: "Location/CreateTracker", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreateTime"], []) }
     match move distilled.execute(op, to, call, { f => create_tracker_match(f) }, { res, mode => distilled.json_body<CreateTrackerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1027,7 @@ pub fn delete_geofence_collection(req: DeleteGeofenceCollectionRequest) -> ()
     distilled.push_label(mut target, "CollectionName", req.collection_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DeleteGeofenceCollection", method: "Location/DeleteGeofenceCollection", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_geofence_collection_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1056,6 +1073,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DeleteKey", method: "Location/DeleteKey", system: "aws-api", attributes: [("url.template", .Str("/metadata/v0/keys/{KeyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KeyName", distilled.to_value(req.key_name)), ("forceDelete", distilled.told(req.force_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1110,6 +1128,7 @@ pub fn delete_map(req: DeleteMapRequest) -> ()
     distilled.push_label(mut target, "MapName", req.map_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DeleteMap", method: "Location/DeleteMap", system: "aws-api", attributes: [("url.template", .Str("/maps/v0/maps/{MapName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MapName", distilled.to_value(req.map_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_map_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1182,7 @@ pub fn delete_place_index(req: DeletePlaceIndexRequest) -> ()
     distilled.push_label(mut target, "IndexName", req.index_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DeletePlaceIndex", method: "Location/DeletePlaceIndex", system: "aws-api", attributes: [("url.template", .Str("/places/v0/indexes/{IndexName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IndexName", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_place_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1236,7 @@ pub fn delete_route_calculator(req: DeleteRouteCalculatorRequest) -> ()
     distilled.push_label(mut target, "CalculatorName", req.calculator_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DeleteRouteCalculator", method: "Location/DeleteRouteCalculator", system: "aws-api", attributes: [("url.template", .Str("/routes/v0/calculators/{CalculatorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculatorName", distilled.to_value(req.calculator_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_route_calculator_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1258,6 +1279,7 @@ pub fn delete_tracker(req: DeleteTrackerRequest) -> ()
     distilled.push_label(mut target, "TrackerName", req.tracker_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DeleteTracker", method: "Location/DeleteTracker", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tracker_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1297,6 +1319,7 @@ pub fn describe_geofence_collection(req: DescribeGeofenceCollectionRequest) -> D
     distilled.push_label(mut target, "CollectionName", req.collection_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DescribeGeofenceCollection", method: "Location/DescribeGeofenceCollection", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name))], [], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => describe_geofence_collection_match(f) }, { res, mode => distilled.json_body<DescribeGeofenceCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1361,7 @@ pub fn describe_key(req: DescribeKeyRequest) -> DescribeKeyResponse
     distilled.push_label(mut target, "KeyName", req.key_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DescribeKey", method: "Location/DescribeKey", system: "aws-api", attributes: [("url.template", .Str("/metadata/v0/keys/{KeyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KeyName", distilled.to_value(req.key_name))], [], ["AllowReferers", "CreateTime", "ExpireTime", "Key", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => describe_key_match(f) }, { res, mode => distilled.json_body<DescribeKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1390,6 +1414,7 @@ pub fn describe_map(req: DescribeMapRequest) -> DescribeMapResponse
     distilled.push_label(mut target, "MapName", req.map_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DescribeMap", method: "Location/DescribeMap", system: "aws-api", attributes: [("url.template", .Str("/maps/v0/maps/{MapName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MapName", distilled.to_value(req.map_name))], [], ["CreateTime", "PoliticalView", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => describe_map_match(f) }, { res, mode => distilled.json_body<DescribeMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1442,6 +1467,7 @@ pub fn describe_place_index(req: DescribePlaceIndexRequest) -> DescribePlaceInde
     distilled.push_label(mut target, "IndexName", req.index_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DescribePlaceIndex", method: "Location/DescribePlaceIndex", system: "aws-api", attributes: [("url.template", .Str("/places/v0/indexes/{IndexName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IndexName", distilled.to_value(req.index_name))], [], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => describe_place_index_match(f) }, { res, mode => distilled.json_body<DescribePlaceIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1494,6 +1520,7 @@ pub fn describe_route_calculator(req: DescribeRouteCalculatorRequest) -> Describ
     distilled.push_label(mut target, "CalculatorName", req.calculator_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DescribeRouteCalculator", method: "Location/DescribeRouteCalculator", system: "aws-api", attributes: [("url.template", .Str("/routes/v0/calculators/{CalculatorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculatorName", distilled.to_value(req.calculator_name))], [], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => describe_route_calculator_match(f) }, { res, mode => distilled.json_body<DescribeRouteCalculatorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1533,6 +1560,7 @@ pub fn describe_tracker(req: DescribeTrackerRequest) -> DescribeTrackerResponse
     distilled.push_label(mut target, "TrackerName", req.tracker_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DescribeTracker", method: "Location/DescribeTracker", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], [], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => describe_tracker_match(f) }, { res, mode => distilled.json_body<DescribeTrackerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1604,7 @@ pub fn disassociate_tracker_consumer(req: DisassociateTrackerConsumerRequest) ->
     distilled.push_label(mut target, "ConsumerArn", req.consumer_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.DisassociateTrackerConsumer", method: "Location/DisassociateTrackerConsumer", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/consumers/{ConsumerArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name)), ("ConsumerArn", distilled.to_value(req.consumer_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_tracker_consumer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1638,6 +1667,7 @@ pub fn forecast_geofence_events(req: ForecastGeofenceEventsRequest) -> ForecastG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ForecastGeofenceEvents", method: "Location/ForecastGeofenceEvents", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}/forecast-geofence-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name))], ["Position"], ["ForecastedBreachTime", "GeofenceProperties"], []) }
     match move distilled.execute(op, to, call, { f => forecast_geofence_events_match(f) }, { res, mode => distilled.json_body<ForecastGeofenceEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1715,6 +1745,7 @@ pub fn get_device_position(req: GetDevicePositionRequest) -> GetDevicePositionRe
     target.push("/positions/latest")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.GetDevicePosition", method: "Location/GetDevicePosition", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/devices/{DeviceId}/positions/latest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name)), ("DeviceId", distilled.to_value(req.device_id))], [], ["Horizontal", "Position", "PositionProperties", "ReceivedTime", "SampleTime"], []) }
     match move distilled.execute(op, to, call, { f => get_device_position_match(f) }, { res, mode => distilled.json_body<GetDevicePositionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1767,6 +1798,7 @@ pub fn get_device_position_history(req: GetDevicePositionHistoryRequest) -> GetD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.GetDevicePositionHistory", method: "Location/GetDevicePositionHistory", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/devices/{DeviceId}/list-positions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name)), ("DeviceId", distilled.to_value(req.device_id))], ["EndTimeExclusive", "StartTimeInclusive"], ["Horizontal", "Position", "PositionProperties", "ReceivedTime", "SampleTime"], []) }
     match move distilled.execute(op, to, call, { f => get_device_position_history_match(f) }, { res, mode => distilled.json_body<GetDevicePositionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1875,7 @@ pub fn get_geofence(req: GetGeofenceRequest) -> GetGeofenceResponse
     distilled.push_label(mut target, "GeofenceId", req.geofence_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.GetGeofence", method: "Location/GetGeofence", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}/geofences/{GeofenceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name)), ("GeofenceId", distilled.to_value(req.geofence_id))], [], ["Circle", "CreateTime", "Geobuf", "GeofenceProperties", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => get_geofence_match(f) }, { res, mode => distilled.json_body<GetGeofenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1886,6 +1919,7 @@ pub fn get_job(req: GetJobRequest) -> GetJobResponse
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.GetJob", method: "Location/GetJob", system: "aws-api", attributes: [("url.template", .Str("/metadata/v0/jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("JobId", distilled.to_value(req.job_id))], [], ["CreatedAt", "EndedAt", "UpdatedAt"], []) }
     match move distilled.execute(op, to, call, { f => get_job_match(f) }, { res, mode => distilled.json_body<GetJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1949,6 +1983,7 @@ pub fn get_map_glyphs(req: GetMapGlyphsRequest, f: ([u8]) -> () fails E) -> http
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.GetMapGlyphs", method: "Location/GetMapGlyphs", system: "aws-api", attributes: [("url.template", .Str("/maps/v0/maps/{MapName}/glyphs/{FontStack}/{FontUnicodeRange}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MapName", distilled.to_value(req.map_name)), ("FontStack", distilled.to_value(req.font_stack)), ("FontUnicodeRange", distilled.to_value(req.font_unicode_range)), ("key", distilled.told_secret(req.key is .Some(_)))], ["key"], [], [("Content-Type", "content-type"), ("Cache-Control", "cache-control")]) }
     match move distilled.download(op, to, call, { f => get_map_glyphs_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2012,6 +2047,7 @@ pub fn get_map_sprites(req: GetMapSpritesRequest, f: ([u8]) -> () fails E) -> ht
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.GetMapSprites", method: "Location/GetMapSprites", system: "aws-api", attributes: [("url.template", .Str("/maps/v0/maps/{MapName}/sprites/{FileName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MapName", distilled.to_value(req.map_name)), ("FileName", distilled.to_value(req.file_name)), ("key", distilled.told_secret(req.key is .Some(_)))], ["key"], [], [("Content-Type", "content-type"), ("Cache-Control", "cache-control")]) }
     match move distilled.download(op, to, call, { f => get_map_sprites_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2075,6 +2111,7 @@ pub fn get_map_style_descriptor(req: GetMapStyleDescriptorRequest, f: ([u8]) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.GetMapStyleDescriptor", method: "Location/GetMapStyleDescriptor", system: "aws-api", attributes: [("url.template", .Str("/maps/v0/maps/{MapName}/style-descriptor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MapName", distilled.to_value(req.map_name)), ("key", distilled.told_secret(req.key is .Some(_)))], ["key"], [], [("Content-Type", "content-type"), ("Cache-Control", "cache-control")]) }
     match move distilled.download(op, to, call, { f => get_map_style_descriptor_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2145,6 +2182,7 @@ pub fn get_map_tile(req: GetMapTileRequest, f: ([u8]) -> () fails E) -> http.Cli
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.GetMapTile", method: "Location/GetMapTile", system: "aws-api", attributes: [("url.template", .Str("/maps/v0/maps/{MapName}/tiles/{Z}/{X}/{Y}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MapName", distilled.to_value(req.map_name)), ("Z", distilled.told_secret(true)), ("X", distilled.told_secret(true)), ("Y", distilled.told_secret(true)), ("key", distilled.told_secret(req.key is .Some(_)))], ["X", "Y", "Z", "key"], [], [("Content-Type", "content-type"), ("Cache-Control", "cache-control")]) }
     match move distilled.download(op, to, call, { f => get_map_tile_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2214,6 +2252,7 @@ pub fn get_place(req: GetPlaceRequest) -> GetPlaceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.GetPlace", method: "Location/GetPlace", system: "aws-api", attributes: [("url.template", .Str("/places/v0/indexes/{IndexName}/places/{PlaceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IndexName", distilled.to_value(req.index_name)), ("PlaceId", distilled.told_secret(true)), ("language", distilled.told(req.language)), ("key", distilled.told_secret(req.key is .Some(_)))], ["PlaceId", "key"], ["AddressNumber", "Categories", "Country", "Interpolated", "Label", "Municipality", "Name", "Neighborhood", "Offset", "Point", "PostalCode", "Region", "Street", "SubMunicipality", "SubRegion", "SupplementalCategories", "UnitNumber", "UnitType"], []) }
     match move distilled.execute(op, to, call, { f => get_place_match(f) }, { res, mode => distilled.json_body<GetPlaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2260,6 +2299,7 @@ pub fn list_device_positions(req: ListDevicePositionsRequest) -> ListDevicePosit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListDevicePositions", method: "Location/ListDevicePositions", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/list-positions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], [], ["Horizontal", "Position", "PositionProperties", "SampleTime"], []) }
     match move distilled.execute(op, to, call, { f => list_device_positions_match(f) }, { res, mode => distilled.json_body<ListDevicePositionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2336,6 +2376,7 @@ pub fn list_geofence_collections(req: ListGeofenceCollectionsRequest) -> ListGeo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListGeofenceCollections", method: "Location/ListGeofenceCollections", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/list-collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => list_geofence_collections_match(f) }, { res, mode => distilled.json_body<ListGeofenceCollectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2416,6 +2457,7 @@ pub fn list_geofences(req: ListGeofencesRequest) -> ListGeofencesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListGeofences", method: "Location/ListGeofences", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}/list-geofences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name))], [], ["Circle", "CreateTime", "Geobuf", "GeofenceProperties", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => list_geofences_match(f) }, { res, mode => distilled.json_body<ListGeofencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2497,6 +2539,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListJobs", method: "Location/ListJobs", system: "aws-api", attributes: [("url.template", .Str("/metadata/v0/jobs/list-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreatedAt", "EndedAt", "UpdatedAt"], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2576,6 +2619,7 @@ pub fn list_keys(req: ListKeysRequest) -> ListKeysResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListKeys", method: "Location/ListKeys", system: "aws-api", attributes: [("url.template", .Str("/metadata/v0/list-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AllowReferers", "CreateTime", "ExpireTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => list_keys_match(f) }, { res, mode => distilled.json_body<ListKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2666,6 +2710,7 @@ pub fn list_maps(req: ListMapsRequest) -> ListMapsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListMaps", method: "Location/ListMaps", system: "aws-api", attributes: [("url.template", .Str("/maps/v0/list-maps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => list_maps_match(f) }, { res, mode => distilled.json_body<ListMapsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2756,6 +2801,7 @@ pub fn list_place_indexes(req: ListPlaceIndexesRequest) -> ListPlaceIndexesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListPlaceIndexes", method: "Location/ListPlaceIndexes", system: "aws-api", attributes: [("url.template", .Str("/places/v0/list-indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => list_place_indexes_match(f) }, { res, mode => distilled.json_body<ListPlaceIndexesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2846,6 +2892,7 @@ pub fn list_route_calculators(req: ListRouteCalculatorsRequest) -> ListRouteCalc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListRouteCalculators", method: "Location/ListRouteCalculators", system: "aws-api", attributes: [("url.template", .Str("/routes/v0/list-calculators"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => list_route_calculators_match(f) }, { res, mode => distilled.json_body<ListRouteCalculatorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2918,6 +2965,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListTagsForResource", method: "Location/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2965,6 +3013,7 @@ pub fn list_tracker_consumers(req: ListTrackerConsumersRequest) -> ListTrackerCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListTrackerConsumers", method: "Location/ListTrackerConsumers", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/list-consumers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tracker_consumers_match(f) }, { res, mode => distilled.json_body<ListTrackerConsumersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3042,6 +3091,7 @@ pub fn list_trackers(req: ListTrackersRequest) -> ListTrackersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.ListTrackers", method: "Location/ListTrackers", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/list-trackers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => list_trackers_match(f) }, { res, mode => distilled.json_body<ListTrackersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3126,6 +3176,7 @@ pub fn put_geofence(req: PutGeofenceRequest) -> PutGeofenceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.PutGeofence", method: "Location/PutGeofence", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}/geofences/{GeofenceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name)), ("GeofenceId", distilled.to_value(req.geofence_id))], ["Circle", "Geobuf", "GeofenceProperties"], ["CreateTime", "UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => put_geofence_match(f) }, { res, mode => distilled.json_body<PutGeofenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3194,6 +3245,7 @@ pub fn search_place_index_for_position(req: SearchPlaceIndexForPositionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.SearchPlaceIndexForPosition", method: "Location/SearchPlaceIndexForPosition", system: "aws-api", attributes: [("url.template", .Str("/places/v0/indexes/{IndexName}/search/position"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IndexName", distilled.to_value(req.index_name)), ("key", distilled.told_secret(req.key is .Some(_)))], ["Position", "key"], ["AddressNumber", "Categories", "Country", "Distance", "Interpolated", "Label", "Municipality", "Name", "Neighborhood", "Offset", "PlaceId", "Point", "Position", "PostalCode", "Region", "Street", "SubMunicipality", "SubRegion", "SupplementalCategories", "UnitNumber", "UnitType"], []) }
     match move distilled.execute(op, to, call, { f => search_place_index_for_position_match(f) }, { res, mode => distilled.json_body<SearchPlaceIndexForPositionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3270,6 +3322,7 @@ pub fn search_place_index_for_suggestions(req: SearchPlaceIndexForSuggestionsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.SearchPlaceIndexForSuggestions", method: "Location/SearchPlaceIndexForSuggestions", system: "aws-api", attributes: [("url.template", .Str("/places/v0/indexes/{IndexName}/search/suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IndexName", distilled.to_value(req.index_name)), ("key", distilled.told_secret(req.key is .Some(_)))], ["BiasPosition", "FilterBBox", "FilterCategories", "FilterCountries", "Text", "key"], ["BiasPosition", "Categories", "FilterBBox", "FilterCategories", "FilterCountries", "PlaceId", "SupplementalCategories", "Text"], []) }
     match move distilled.execute(op, to, call, { f => search_place_index_for_suggestions_match(f) }, { res, mode => distilled.json_body<SearchPlaceIndexForSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3345,6 +3398,7 @@ pub fn search_place_index_for_text(req: SearchPlaceIndexForTextRequest) -> Searc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.SearchPlaceIndexForText", method: "Location/SearchPlaceIndexForText", system: "aws-api", attributes: [("url.template", .Str("/places/v0/indexes/{IndexName}/search/text"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IndexName", distilled.to_value(req.index_name)), ("key", distilled.told_secret(req.key is .Some(_)))], ["BiasPosition", "FilterBBox", "FilterCategories", "FilterCountries", "Text", "key"], ["AddressNumber", "BiasPosition", "Categories", "Country", "Distance", "FilterBBox", "FilterCategories", "FilterCountries", "Interpolated", "Label", "Municipality", "Name", "Neighborhood", "Offset", "PlaceId", "Point", "PostalCode", "Region", "Relevance", "ResultBBox", "Street", "SubMunicipality", "SubRegion", "SupplementalCategories", "Text", "UnitNumber", "UnitType"], []) }
     match move distilled.execute(op, to, call, { f => search_place_index_for_text_match(f) }, { res, mode => distilled.json_body<SearchPlaceIndexForTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3399,6 +3453,7 @@ pub fn start_job(req: StartJobRequest) -> StartJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.StartJob", method: "Location/StartJob", system: "aws-api", attributes: [("url.template", .Str("/metadata/v0/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["CreatedAt"], []) }
     match move distilled.execute(op, to, call, { f => start_job_match(f) }, { res, mode => distilled.json_body<StartJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3450,6 +3505,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.TagResource", method: "Location/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3490,6 +3546,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Location.UntagResource", method: "Location/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3537,6 +3594,7 @@ pub fn update_geofence_collection(req: UpdateGeofenceCollectionRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.UpdateGeofenceCollection", method: "Location/UpdateGeofenceCollection", system: "aws-api", attributes: [("url.template", .Str("/geofencing/v0/collections/{CollectionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CollectionName", distilled.to_value(req.collection_name))], [], ["UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => update_geofence_collection_match(f) }, { res, mode => distilled.json_body<UpdateGeofenceCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3586,6 +3644,7 @@ pub fn update_key(req: UpdateKeyRequest) -> UpdateKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.UpdateKey", method: "Location/UpdateKey", system: "aws-api", attributes: [("url.template", .Str("/metadata/v0/keys/{KeyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("KeyName", distilled.to_value(req.key_name))], ["AllowReferers", "ExpireTime"], ["UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => update_key_match(f) }, { res, mode => distilled.json_body<UpdateKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3647,6 +3706,7 @@ pub fn update_map(req: UpdateMapRequest) -> UpdateMapResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.UpdateMap", method: "Location/UpdateMap", system: "aws-api", attributes: [("url.template", .Str("/maps/v0/maps/{MapName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MapName", distilled.to_value(req.map_name))], ["PoliticalView"], ["UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => update_map_match(f) }, { res, mode => distilled.json_body<UpdateMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3708,6 +3768,7 @@ pub fn update_place_index(req: UpdatePlaceIndexRequest) -> UpdatePlaceIndexRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.UpdatePlaceIndex", method: "Location/UpdatePlaceIndex", system: "aws-api", attributes: [("url.template", .Str("/places/v0/indexes/{IndexName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("IndexName", distilled.to_value(req.index_name))], [], ["UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => update_place_index_match(f) }, { res, mode => distilled.json_body<UpdatePlaceIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3768,6 +3829,7 @@ pub fn update_route_calculator(req: UpdateRouteCalculatorRequest) -> UpdateRoute
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.UpdateRouteCalculator", method: "Location/UpdateRouteCalculator", system: "aws-api", attributes: [("url.template", .Str("/routes/v0/calculators/{CalculatorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculatorName", distilled.to_value(req.calculator_name))], [], ["UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => update_route_calculator_match(f) }, { res, mode => distilled.json_body<UpdateRouteCalculatorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3818,6 +3880,7 @@ pub fn update_tracker(req: UpdateTrackerRequest) -> UpdateTrackerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.UpdateTracker", method: "Location/UpdateTracker", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], [], ["UpdateTime"], []) }
     match move distilled.execute(op, to, call, { f => update_tracker_match(f) }, { res, mode => distilled.json_body<UpdateTrackerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3870,6 +3933,7 @@ pub fn verify_device_position(req: VerifyDevicePositionRequest) -> VerifyDeviceP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Location.VerifyDevicePosition", method: "Location/VerifyDevicePosition", system: "aws-api", attributes: [("url.template", .Str("/tracking/v0/trackers/{TrackerName}/positions/verify"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TrackerName", distilled.to_value(req.tracker_name))], ["Horizontal", "Position", "SampleTime"], ["Horizontal", "Position", "ReceivedTime", "SampleTime"], []) }
     match move distilled.execute(op, to, call, { f => verify_device_position_match(f) }, { res, mode => distilled.json_body<VerifyDevicePositionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

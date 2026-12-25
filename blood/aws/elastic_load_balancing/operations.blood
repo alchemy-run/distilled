@@ -37,6 +37,7 @@ pub fn add_tags(req: AddTagsInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.AddTags", method: "ElasticLoadBalancing/AddTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn apply_security_groups_to_load_balancer(req: ApplySecurityGroupsToLoadBala
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.ApplySecurityGroupsToLoadBalancer", method: "ElasticLoadBalancing/ApplySecurityGroupsToLoadBalancer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_security_groups_to_load_balancer_match(f) }, { res, mode => aws.xml_body<ApplySecurityGroupsToLoadBalancerOutput>(res, ["ApplySecurityGroupsToLoadBalancerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn attach_load_balancer_to_subnets(req: AttachLoadBalancerToSubnetsInput) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.AttachLoadBalancerToSubnets", method: "ElasticLoadBalancing/AttachLoadBalancerToSubnets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_load_balancer_to_subnets_match(f) }, { res, mode => aws.xml_body<AttachLoadBalancerToSubnetsOutput>(res, ["AttachLoadBalancerToSubnetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn configure_health_check(req: ConfigureHealthCheckInput) -> ConfigureHealth
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.ConfigureHealthCheck", method: "ElasticLoadBalancing/ConfigureHealthCheck", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => configure_health_check_match(f) }, { res, mode => aws.xml_body<ConfigureHealthCheckOutput>(res, ["ConfigureHealthCheckResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn create_app_cookie_stickiness_policy(req: CreateAppCookieStickinessPolicyI
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.CreateAppCookieStickinessPolicy", method: "ElasticLoadBalancing/CreateAppCookieStickinessPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_cookie_stickiness_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +254,7 @@ pub fn create_lb_cookie_stickiness_policy(req: CreateLBCookieStickinessPolicyInp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.CreateLBCookieStickinessPolicy", method: "ElasticLoadBalancing/CreateLBCookieStickinessPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lb_cookie_stickiness_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +323,7 @@ pub fn create_load_balancer(req: CreateAccessPointInput) -> CreateAccessPointOut
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.CreateLoadBalancer", method: "ElasticLoadBalancing/CreateLoadBalancer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_load_balancer_match(f) }, { res, mode => aws.xml_body<CreateAccessPointOutput>(res, ["CreateLoadBalancerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +376,7 @@ pub fn create_load_balancer_listeners(req: CreateLoadBalancerListenerInput) -> (
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.CreateLoadBalancerListeners", method: "ElasticLoadBalancing/CreateLoadBalancerListeners", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_load_balancer_listeners_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +422,7 @@ pub fn create_load_balancer_policy(req: CreateLoadBalancerPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.CreateLoadBalancerPolicy", method: "ElasticLoadBalancing/CreateLoadBalancerPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_load_balancer_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +454,7 @@ pub fn delete_load_balancer(req: DeleteAccessPointInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DeleteLoadBalancer", method: "ElasticLoadBalancing/DeleteLoadBalancer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -471,6 +481,7 @@ pub fn delete_load_balancer_listeners(req: DeleteLoadBalancerListenerInput) -> (
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DeleteLoadBalancerListeners", method: "ElasticLoadBalancing/DeleteLoadBalancerListeners", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_listeners_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +514,7 @@ pub fn delete_load_balancer_policy(req: DeleteLoadBalancerPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DeleteLoadBalancerPolicy", method: "ElasticLoadBalancing/DeleteLoadBalancerPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_load_balancer_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +552,7 @@ pub fn deregister_instances_from_load_balancer(req: DeregisterEndPointsInput) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DeregisterInstancesFromLoadBalancer", method: "ElasticLoadBalancing/DeregisterInstancesFromLoadBalancer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_instances_from_load_balancer_match(f) }, { res, mode => aws.xml_body<DeregisterEndPointsOutput>(res, ["DeregisterInstancesFromLoadBalancerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +580,7 @@ pub fn describe_account_limits(req: DescribeAccountLimitsInput) -> DescribeAccou
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DescribeAccountLimits", method: "ElasticLoadBalancing/DescribeAccountLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeAccountLimitsOutput>(res, ["DescribeAccountLimitsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -599,6 +613,7 @@ pub fn describe_instance_health(req: DescribeEndPointStateInput) -> DescribeEndP
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DescribeInstanceHealth", method: "ElasticLoadBalancing/DescribeInstanceHealth", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_health_match(f) }, { res, mode => aws.xml_body<DescribeEndPointStateOutput>(res, ["DescribeInstanceHealthResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -630,6 +645,7 @@ pub fn describe_load_balancer_attributes(req: DescribeLoadBalancerAttributesInpu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DescribeLoadBalancerAttributes", method: "ElasticLoadBalancing/DescribeLoadBalancerAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_load_balancer_attributes_match(f) }, { res, mode => aws.xml_body<DescribeLoadBalancerAttributesOutput>(res, ["DescribeLoadBalancerAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +683,7 @@ pub fn describe_load_balancer_policies(req: DescribeLoadBalancerPoliciesInput) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DescribeLoadBalancerPolicies", method: "ElasticLoadBalancing/DescribeLoadBalancerPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_load_balancer_policies_match(f) }, { res, mode => aws.xml_body<DescribeLoadBalancerPoliciesOutput>(res, ["DescribeLoadBalancerPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +719,7 @@ pub fn describe_load_balancer_policy_types(req: DescribeLoadBalancerPolicyTypesI
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DescribeLoadBalancerPolicyTypes", method: "ElasticLoadBalancing/DescribeLoadBalancerPolicyTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_load_balancer_policy_types_match(f) }, { res, mode => aws.xml_body<DescribeLoadBalancerPolicyTypesOutput>(res, ["DescribeLoadBalancerPolicyTypesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +753,7 @@ pub fn describe_load_balancers(req: DescribeAccessPointsInput) -> DescribeAccess
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DescribeLoadBalancers", method: "ElasticLoadBalancing/DescribeLoadBalancers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_load_balancers_match(f) }, { res, mode => aws.xml_body<DescribeAccessPointsOutput>(res, ["DescribeLoadBalancersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -802,6 +821,7 @@ pub fn describe_tags(req: DescribeTagsInput) -> DescribeTagsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DescribeTags", method: "ElasticLoadBalancing/DescribeTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tags_match(f) }, { res, mode => aws.xml_body<DescribeTagsOutput>(res, ["DescribeTagsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +856,7 @@ pub fn detach_load_balancer_from_subnets(req: DetachLoadBalancerFromSubnetsInput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DetachLoadBalancerFromSubnets", method: "ElasticLoadBalancing/DetachLoadBalancerFromSubnets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_load_balancer_from_subnets_match(f) }, { res, mode => aws.xml_body<DetachLoadBalancerFromSubnetsOutput>(res, ["DetachLoadBalancerFromSubnetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +897,7 @@ pub fn disable_availability_zones_for_load_balancer(req: RemoveAvailabilityZones
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.DisableAvailabilityZonesForLoadBalancer", method: "ElasticLoadBalancing/DisableAvailabilityZonesForLoadBalancer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_availability_zones_for_load_balancer_match(f) }, { res, mode => aws.xml_body<RemoveAvailabilityZonesOutput>(res, ["DisableAvailabilityZonesForLoadBalancerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +933,7 @@ pub fn enable_availability_zones_for_load_balancer(req: AddAvailabilityZonesInpu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.EnableAvailabilityZonesForLoadBalancer", method: "ElasticLoadBalancing/EnableAvailabilityZonesForLoadBalancer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_availability_zones_for_load_balancer_match(f) }, { res, mode => aws.xml_body<AddAvailabilityZonesOutput>(res, ["EnableAvailabilityZonesForLoadBalancerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -957,6 +980,7 @@ pub fn modify_load_balancer_attributes(req: ModifyLoadBalancerAttributesInput) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.ModifyLoadBalancerAttributes", method: "ElasticLoadBalancing/ModifyLoadBalancerAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_load_balancer_attributes_match(f) }, { res, mode => aws.xml_body<ModifyLoadBalancerAttributesOutput>(res, ["ModifyLoadBalancerAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1028,7 @@ pub fn register_instances_with_load_balancer(req: RegisterEndPointsInput) -> Reg
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.RegisterInstancesWithLoadBalancer", method: "ElasticLoadBalancing/RegisterInstancesWithLoadBalancer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_instances_with_load_balancer_match(f) }, { res, mode => aws.xml_body<RegisterEndPointsOutput>(res, ["RegisterInstancesWithLoadBalancerResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1059,7 @@ pub fn remove_tags(req: RemoveTagsInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.RemoveTags", method: "ElasticLoadBalancing/RemoveTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1102,7 @@ pub fn set_load_balancer_listener_ssl_certificate(req: SetLoadBalancerListenerSS
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.SetLoadBalancerListenerSSLCertificate", method: "ElasticLoadBalancing/SetLoadBalancerListenerSSLCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_load_balancer_listener_ssl_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1127,6 +1154,7 @@ pub fn set_load_balancer_policies_for_backend_server(req: SetLoadBalancerPolicie
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.SetLoadBalancerPoliciesForBackendServer", method: "ElasticLoadBalancing/SetLoadBalancerPoliciesForBackendServer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_load_balancer_policies_for_backend_server_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1174,6 +1202,7 @@ pub fn set_load_balancer_policies_of_listener(req: SetLoadBalancerPoliciesOfList
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ElasticLoadBalancing.SetLoadBalancerPoliciesOfListener", method: "ElasticLoadBalancing/SetLoadBalancerPoliciesOfListener", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_load_balancer_policies_of_listener_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

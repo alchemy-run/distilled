@@ -30,6 +30,7 @@ pub fn add_data_lake_store_account(req: AddDataLakeStoreAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.AddDataLakeStoreAccount", method: "DatalakeAnalytics/AddDataLakeStoreAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/dataLakeStoreAccounts/{dataLakeStoreAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.data_lake_store_account_name", .Str(req.data_lake_store_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("dataLakeStoreAccountName", distilled.to_value(req.data_lake_store_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn add_storage_account(req: AddStorageAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.AddStorageAccount", method: "DatalakeAnalytics/AddStorageAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("storageAccountName", distilled.to_value(req.storage_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn check_account_name_availability(req: CheckAccountNameAvailabilityRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.CheckAccountNameAvailability", method: "DatalakeAnalytics/CheckAccountNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataLakeAnalytics/locations/{location}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NameAvailabilityInformation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -114,6 +117,7 @@ pub fn compute_policies_create_or_update(req: ComputePoliciesCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ComputePoliciesCreateOrUpdate", method: "DatalakeAnalytics/ComputePoliciesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies/{computePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.compute_policy_name", .Str(req.compute_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("computePolicyName", distilled.to_value(req.compute_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComputePoliciesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.CreateAccount", method: "DatalakeAnalytics/CreateAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -164,6 +169,7 @@ pub fn delete_account(req: DeleteAccountRequest) -> ()
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.DeleteAccount", method: "DatalakeAnalytics/DeleteAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -186,6 +192,7 @@ pub fn delete_compute_policy(req: DeleteComputePolicyRequest) -> ()
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.DeleteComputePolicy", method: "DatalakeAnalytics/DeleteComputePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies/{computePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.compute_policy_name", .Str(req.compute_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("computePolicyName", distilled.to_value(req.compute_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -209,6 +216,7 @@ pub fn delete_data_lake_store_account(req: DeleteDataLakeStoreAccountRequest) ->
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.DeleteDataLakeStoreAccount", method: "DatalakeAnalytics/DeleteDataLakeStoreAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/dataLakeStoreAccounts/{dataLakeStoreAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.data_lake_store_account_name", .Str(req.data_lake_store_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("dataLakeStoreAccountName", distilled.to_value(req.data_lake_store_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -231,6 +239,7 @@ pub fn delete_firewall_rule(req: DeleteFirewallRuleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.DeleteFirewallRule", method: "DatalakeAnalytics/DeleteFirewallRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.firewall_rule_name", .Str(req.firewall_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("firewallRuleName", distilled.to_value(req.firewall_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -253,6 +262,7 @@ pub fn delete_storage_account(req: DeleteStorageAccountRequest) -> ()
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.DeleteStorageAccount", method: "DatalakeAnalytics/DeleteStorageAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("storageAccountName", distilled.to_value(req.storage_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -282,6 +292,7 @@ pub fn firewall_rules_create_or_update(req: FirewallRulesCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.FirewallRulesCreateOrUpdate", method: "DatalakeAnalytics/FirewallRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.firewall_rule_name", .Str(req.firewall_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("firewallRuleName", distilled.to_value(req.firewall_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FirewallRulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -302,6 +313,7 @@ pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.GetAccount", method: "DatalakeAnalytics/GetAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -324,6 +336,7 @@ pub fn get_compute_policy(req: GetComputePolicyRequest) -> GetComputePolicyRespo
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.GetComputePolicy", method: "DatalakeAnalytics/GetComputePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies/{computePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.compute_policy_name", .Str(req.compute_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("computePolicyName", distilled.to_value(req.compute_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetComputePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -346,6 +359,7 @@ pub fn get_data_lake_store_account(req: GetDataLakeStoreAccountRequest) -> GetDa
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.GetDataLakeStoreAccount", method: "DatalakeAnalytics/GetDataLakeStoreAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/dataLakeStoreAccounts/{dataLakeStoreAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.data_lake_store_account_name", .Str(req.data_lake_store_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("dataLakeStoreAccountName", distilled.to_value(req.data_lake_store_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDataLakeStoreAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -368,6 +382,7 @@ pub fn get_firewall_rule(req: GetFirewallRuleRequest) -> GetFirewallRuleResponse
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.GetFirewallRule", method: "DatalakeAnalytics/GetFirewallRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.firewall_rule_name", .Str(req.firewall_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("firewallRuleName", distilled.to_value(req.firewall_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -388,6 +403,7 @@ pub fn get_location_capability(req: GetLocationCapabilityRequest) -> CapabilityI
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.GetLocationCapability", method: "DatalakeAnalytics/GetLocationCapability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataLakeAnalytics/locations/{location}/capability")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CapabilityInformation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -410,6 +426,7 @@ pub fn get_storage_account(req: GetStorageAccountRequest) -> GetStorageAccountRe
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.GetStorageAccount", method: "DatalakeAnalytics/GetStorageAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("storageAccountName", distilled.to_value(req.storage_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStorageAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -435,6 +452,7 @@ pub fn get_storage_account_storage_container(req: GetStorageAccountStorageContai
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.GetStorageAccountStorageContainer", method: "DatalakeAnalytics/GetStorageAccountStorageContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}/containers/{containerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("storageAccountName", distilled.to_value(req.storage_account_name)), ("containerName", distilled.to_value(req.container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStorageAccountStorageContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -474,6 +492,7 @@ pub fn list_account_by_resource_group(req: ListAccountByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2016-11-01")? }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ListAccountByResourceGroup", method: "DatalakeAnalytics/ListAccountByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataLakeAnalyticsAccountListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -545,6 +564,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> DataLakeAnalyticsAccountListRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2016-11-01")? }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ListAccounts", method: "DatalakeAnalytics/ListAccounts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataLakeAnalytics/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataLakeAnalyticsAccountListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -602,6 +622,7 @@ pub fn list_compute_policy_by_account(req: ListComputePolicyByAccountRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2016-11-01")? }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ListComputePolicyByAccount", method: "DatalakeAnalytics/ListComputePolicyByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ComputePolicyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -677,6 +698,7 @@ pub fn list_data_lake_store_account_by_account(req: ListDataLakeStoreAccountByAc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2016-11-01")? }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ListDataLakeStoreAccountByAccount", method: "DatalakeAnalytics/ListDataLakeStoreAccountByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/dataLakeStoreAccounts")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataLakeStoreAccountInformationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -733,6 +755,7 @@ pub fn list_firewall_rule_by_account(req: ListFirewallRuleByAccountRequest) -> F
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2016-11-01")? }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ListFirewallRuleByAccount", method: "DatalakeAnalytics/ListFirewallRuleByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FirewallRuleListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -782,6 +805,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     distilled.push_query(mut target, "api-version", "2016-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ListOperations", method: "DatalakeAnalytics/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataLakeAnalytics/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -823,6 +847,7 @@ pub fn list_storage_account_by_account(req: ListStorageAccountByAccountRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2016-11-01")? }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ListStorageAccountByAccount", method: "DatalakeAnalytics/ListStorageAccountByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageAccountInformationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -884,6 +909,7 @@ pub fn list_storage_account_sas_tokens(req: ListStorageAccountSasTokensRequest) 
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2016-11-01")? }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ListStorageAccountSasTokens", method: "DatalakeAnalytics/ListStorageAccountSasTokens", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}/containers/{containerName}/listSasTokens")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("storageAccountName", distilled.to_value(req.storage_account_name)), ("containerName", distilled.to_value(req.container_name)), ("nextLink", distilled.told(req.next_link))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SasTokenInformationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -944,6 +970,7 @@ pub fn list_storage_account_storage_containers(req: ListStorageAccountStorageCon
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2016-11-01")? }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.ListStorageAccountStorageContainers", method: "DatalakeAnalytics/ListStorageAccountStorageContainers", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}/containers")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("storageAccountName", distilled.to_value(req.storage_account_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageContainerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1006,6 +1033,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.UpdateAccount", method: "DatalakeAnalytics/UpdateAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1034,6 +1062,7 @@ pub fn update_compute_policy(req: UpdateComputePolicyRequest) -> UpdateComputePo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.UpdateComputePolicy", method: "DatalakeAnalytics/UpdateComputePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/computePolicies/{computePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.compute_policy_name", .Str(req.compute_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("computePolicyName", distilled.to_value(req.compute_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateComputePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1062,6 +1091,7 @@ pub fn update_firewall_rule(req: UpdateFirewallRuleRequest) -> UpdateFirewallRul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.UpdateFirewallRule", method: "DatalakeAnalytics/UpdateFirewallRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/firewallRules/{firewallRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.firewall_rule_name", .Str(req.firewall_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("firewallRuleName", distilled.to_value(req.firewall_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1091,6 +1121,7 @@ pub fn update_storage_account(req: UpdateStorageAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "DatalakeAnalytics.UpdateStorageAccount", method: "DatalakeAnalytics/UpdateStorageAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataLakeAnalytics/accounts/{accountName}/storageAccounts/{storageAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataLakeAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("storageAccountName", distilled.to_value(req.storage_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

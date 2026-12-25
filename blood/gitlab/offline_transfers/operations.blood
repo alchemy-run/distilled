@@ -29,6 +29,7 @@ pub fn create_offline_export(req: CreateOfflineExportRequest) -> APIEntitiesImpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateOfflineExport", method: "GitLabOfflineTransfers/CreateOfflineExport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/offline_exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["aws_secret_access_key", "google_storage_secret_access_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesImportOfflineExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_offline_export_cancel(req: CreateOfflineExportCancelRequest) -> AP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/offline_exports/{id}/cancel"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateOfflineExportCancel", method: "GitLabOfflineTransfers/CreateOfflineExportCancel", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesImportOfflineExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn create_offline_import(req: CreateOfflineImportRequest) -> APIEntitiesBulk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateOfflineImport", method: "GitLabOfflineTransfers/CreateOfflineImport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/offline_imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["aws_secret_access_key", "google_storage_secret_access_key"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBulkImport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn get_offline_export(req: GetOfflineExportRequest) -> APIEntitiesImportOffl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/offline_exports/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetOfflineExport", method: "GitLabOfflineTransfers/GetOfflineExport", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesImportOfflineExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -128,6 +132,7 @@ priv fn get_offline_exports_linked(req: GetOfflineExportsRequest) -> (Vec<APIEnt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetOfflineExports", method: "GitLabOfflineTransfers/GetOfflineExports", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/offline_exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_offline_exports_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -200,6 +205,7 @@ priv fn get_offline_imports_linked(req: GetOfflineImportsRequest) -> (Vec<APIEnt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetOfflineImports", method: "GitLabOfflineTransfers/GetOfflineImports", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/offline_imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_offline_imports_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

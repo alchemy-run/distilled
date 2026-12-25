@@ -26,6 +26,7 @@ pub fn email_get_send_result(req: EmailGetSendResultRequest) -> EmailSendResult
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationEmail.EmailGetSendResult", method: "CommunicationEmail/EmailGetSendResult", system: "azure-api", attributes: [("url.template", .Str("/emails/operations/{operationId}")), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("operationId", distilled.to_value(req.operation_id))], [], [], [("retry-after", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => email_get_send_result_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -70,6 +71,7 @@ pub fn send_email(req: SendEmailRequest) -> SendEmailResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationEmail.SendEmail", method: "CommunicationEmail/SendEmail", system: "azure-api", attributes: [("url.template", .Str("/emails:send"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Operation-Id", distilled.told(req.operation_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], ["plainText"], [], [("Operation-Location", "operation-location"), ("retry-after", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => send_email_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

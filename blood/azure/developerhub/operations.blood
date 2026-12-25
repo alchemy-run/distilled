@@ -21,6 +21,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> DeleteWorkflowResponse
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Developerhub.DeleteWorkflow", method: "Developerhub/DeleteWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevHub/workflows/{workflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn generate_preview_artifacts(req: GeneratePreviewArtifactsRequest) -> Map<s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Developerhub.GeneratePreviewArtifacts", method: "Developerhub/GeneratePreviewArtifacts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DevHub/locations/{location}/generatePreviewArtifacts")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Developerhub.GetWorkflow", method: "Developerhub/GetWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevHub/workflows/{workflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -103,6 +106,7 @@ pub fn git_hub_o_auth(req: GitHubOAuthRequest) -> GitHubOAuthInfoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Developerhub.GitHubOAuth", method: "Developerhub/GitHubOAuth", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DevHub/locations/{location}/githuboauth/default/getGitHubOAuthInfo")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GitHubOAuthInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -125,6 +129,7 @@ pub fn git_hub_o_auth_callback(req: GitHubOAuthCallbackRequest) -> GitHubOAuthCa
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Developerhub.GitHubOAuthCallback", method: "Developerhub/GitHubOAuthCallback", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DevHub/locations/{location}/githuboauth/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("code", distilled.to_value(req.code)), ("state", distilled.to_value(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GitHubOAuthCallbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn list_git_hub_o_auth(req: ListGitHubOAuthRequest) -> GitHubOAuthListRespon
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Developerhub.ListGitHubOAuth", method: "Developerhub/ListGitHubOAuth", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DevHub/locations/{location}/githuboauth")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GitHubOAuthListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     distilled.push_query(mut target, "api-version", "2023-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Developerhub.ListOperations", method: "Developerhub/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DevHub/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -178,6 +185,7 @@ pub fn list_workflow(req: ListWorkflowRequest) -> WorkflowListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-08-01")? }
     let op = described(distilled.Operation { name: "Developerhub.ListWorkflow", method: "Developerhub/ListWorkflow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DevHub/workflows")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -235,6 +243,7 @@ pub fn list_workflow_by_resource_group(req: ListWorkflowByResourceGroupRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-08-01")? }
     let op = described(distilled.Operation { name: "Developerhub.ListWorkflowByResourceGroup", method: "Developerhub/ListWorkflowByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevHub/workflows")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("managedClusterResource", distilled.told(req.managed_cluster_resource)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -295,6 +304,7 @@ pub fn update_workflow_tags(req: UpdateWorkflowTagsRequest) -> UpdateWorkflowTag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Developerhub.UpdateWorkflowTags", method: "Developerhub/UpdateWorkflowTags", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevHub/workflows/{workflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -323,6 +333,7 @@ pub fn workflow_create_or_update(req: WorkflowCreateOrUpdateRequest) -> Workflow
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Developerhub.WorkflowCreateOrUpdate", method: "Developerhub/WorkflowCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DevHub/workflows/{workflowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DevHub")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workflow_name", .Str(req.workflow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workflowName", distilled.to_value(req.workflow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkflowCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -53,6 +53,7 @@ pub fn as_administrative_unit(req: AsAdministrativeUnitRequest) -> AsAdministrat
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsAdministrativeUnit", method: "Contacts/AsAdministrativeUnit", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/memberOf/graph.administrativeUnit")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsAdministrativeUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -138,6 +139,7 @@ pub fn as_group(req: AsGroupRequest) -> AsGroupResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsGroup", method: "Contacts/AsGroup", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/memberOf/graph.group")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -224,6 +226,7 @@ pub fn as_org_contact(req: AsOrgContactRequest) -> AsOrgContactResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsOrgContact", method: "Contacts/AsOrgContact", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/directReports/graph.orgContact")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsOrgContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -309,6 +312,7 @@ pub fn as_user(req: AsUserRequest) -> AsUserResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsUser", method: "Contacts/AsUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/directReports/graph.user")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -372,6 +376,7 @@ pub fn check_member_groups(req: CheckMemberGroupsRequest) -> CheckMemberGroupsRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberGroups", method: "Contacts/CheckMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/checkMemberGroups")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -429,6 +434,7 @@ pub fn check_member_objects(req: CheckMemberObjectsRequest) -> CheckMemberObject
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberObjects", method: "Contacts/CheckMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/checkMemberObjects")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -483,6 +489,7 @@ pub fn delete_on_premises_sync_behavior(req: DeleteOnPremisesSyncBehaviorRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteOnPremisesSyncBehavior", method: "Contacts/DeleteOnPremisesSyncBehavior", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/onPremisesSyncBehavior")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -502,6 +509,7 @@ pub fn delete_org_contact(req: DeleteOrgContactRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteOrgContact", method: "Contacts/DeleteOrgContact", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -549,6 +557,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "Contacts/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/delta()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -606,6 +615,7 @@ pub fn get_available_extension_properties(req: GetAvailableExtensionPropertiesRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAvailableExtensionProperties", method: "Contacts/GetAvailableExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/getAvailableExtensionProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAvailableExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -663,6 +673,7 @@ pub fn get_by_ids(req: GetByIdsRequest) -> GetByIdsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByIds", method: "Contacts/GetByIds", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/getByIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -721,6 +732,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Contacts/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -747,6 +759,7 @@ pub fn get_count_as_administrative_unit(req: GetCountAsAdministrativeUnitRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsAdministrativeUnit", method: "Contacts/GetCountAsAdministrativeUnit", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/memberOf/graph.administrativeUnit/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -773,6 +786,7 @@ pub fn get_count_as_group(req: GetCountAsGroupRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsGroup", method: "Contacts/GetCountAsGroup", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/memberOf/graph.group/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -799,6 +813,7 @@ pub fn get_count_as_org_contact(req: GetCountAsOrgContactRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsOrgContact", method: "Contacts/GetCountAsOrgContact", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/directReports/graph.orgContact/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -825,6 +840,7 @@ pub fn get_count_as_user(req: GetCountAsUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsUser", method: "Contacts/GetCountAsUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/directReports/graph.user/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -857,6 +873,7 @@ pub fn get_direct_reports(req: GetDirectReportsRequest) -> GetDirectReportsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDirectReports", method: "Contacts/GetDirectReports", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/directReports/{directoryObjectId}")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDirectReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -889,6 +906,7 @@ pub fn get_direct_reports_as_org_contact(req: GetDirectReportsAsOrgContactReques
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDirectReportsAsOrgContact", method: "Contacts/GetDirectReportsAsOrgContact", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/directReports/{directoryObjectId}/graph.orgContact")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDirectReportsAsOrgContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -921,6 +939,7 @@ pub fn get_direct_reports_as_user(req: GetDirectReportsAsUserRequest) -> GetDire
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDirectReportsAsUser", method: "Contacts/GetDirectReportsAsUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/directReports/{directoryObjectId}/graph.user")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDirectReportsAsUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -947,6 +966,7 @@ pub fn get_direct_reports_count(req: GetDirectReportsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDirectReportsCount", method: "Contacts/GetDirectReportsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/directReports/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -973,6 +993,7 @@ pub fn get_manager(req: GetManagerRequest) -> GetManagerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetManager", method: "Contacts/GetManager", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/manager")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetManagerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1001,6 +1022,7 @@ pub fn get_member_groups(req: GetMemberGroupsRequest) -> GetMemberGroupsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberGroups", method: "Contacts/GetMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/getMemberGroups")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1061,6 +1083,7 @@ pub fn get_member_objects(req: GetMemberObjectsRequest) -> GetMemberObjectsRespo
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberObjects", method: "Contacts/GetMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/getMemberObjects")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1127,6 +1150,7 @@ pub fn get_member_of(req: GetMemberOfRequest) -> GetMemberOfResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberOf", method: "Contacts/GetMemberOf", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/memberOf/{directoryObjectId}")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberOfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1159,6 +1183,7 @@ pub fn get_member_of_as_administrative_unit(req: GetMemberOfAsAdministrativeUnit
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberOfAsAdministrativeUnit", method: "Contacts/GetMemberOfAsAdministrativeUnit", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/memberOf/{directoryObjectId}/graph.administrativeUnit")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberOfAsAdministrativeUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1191,6 +1216,7 @@ pub fn get_member_of_as_group(req: GetMemberOfAsGroupRequest) -> GetMemberOfAsGr
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberOfAsGroup", method: "Contacts/GetMemberOfAsGroup", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/memberOf/{directoryObjectId}/graph.group")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberOfAsGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1217,6 +1243,7 @@ pub fn get_member_of_count(req: GetMemberOfCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberOfCount", method: "Contacts/GetMemberOfCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/memberOf/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1243,6 +1270,7 @@ pub fn get_on_premises_sync_behavior(req: GetOnPremisesSyncBehaviorRequest) -> G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOnPremisesSyncBehavior", method: "Contacts/GetOnPremisesSyncBehavior", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/onPremisesSyncBehavior")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOnPremisesSyncBehaviorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1268,6 +1296,7 @@ pub fn get_org_contact(req: GetOrgContactRequest) -> GetOrgContactResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOrgContact", method: "Contacts/GetOrgContact", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOrgContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1294,6 +1323,7 @@ pub fn get_service_provisioning_errors_count(req: GetServiceProvisioningErrorsCo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetServiceProvisioningErrorsCount", method: "Contacts/GetServiceProvisioningErrorsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/serviceProvisioningErrors/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1326,6 +1356,7 @@ pub fn get_transitive_member_of(req: GetTransitiveMemberOfRequest) -> GetTransit
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTransitiveMemberOf", method: "Contacts/GetTransitiveMemberOf", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/transitiveMemberOf/{directoryObjectId}")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTransitiveMemberOfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1358,6 +1389,7 @@ pub fn get_transitive_member_of_as_administrative_unit(req: GetTransitiveMemberO
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTransitiveMemberOfAsAdministrativeUnit", method: "Contacts/GetTransitiveMemberOfAsAdministrativeUnit", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/transitiveMemberOf/{directoryObjectId}/graph.administrativeUnit")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTransitiveMemberOfAsAdministrativeUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1390,6 +1422,7 @@ pub fn get_transitive_member_of_as_group(req: GetTransitiveMemberOfAsGroupReques
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTransitiveMemberOfAsGroup", method: "Contacts/GetTransitiveMemberOfAsGroup", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/transitiveMemberOf/{directoryObjectId}/graph.group")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTransitiveMemberOfAsGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1416,6 +1449,7 @@ pub fn get_transitive_member_of_count(req: GetTransitiveMemberOfCountRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTransitiveMemberOfCount", method: "Contacts/GetTransitiveMemberOfCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/transitiveMemberOf/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1467,6 +1501,7 @@ pub fn list_direct_reports(req: ListDirectReportsRequest) -> ListDirectReportsRe
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDirectReports", method: "Contacts/ListDirectReports", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/directReports")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDirectReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1552,6 +1587,7 @@ pub fn list_member_of(req: ListMemberOfRequest) -> ListMemberOfResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListMemberOf", method: "Contacts/ListMemberOf", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/memberOf")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListMemberOfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1635,6 +1671,7 @@ pub fn list_org_contact(req: ListOrgContactRequest) -> ListOrgContactResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOrgContact", method: "Contacts/ListOrgContact", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOrgContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1718,6 +1755,7 @@ pub fn list_service_provisioning_errors(req: ListServiceProvisioningErrorsReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListServiceProvisioningErrors", method: "Contacts/ListServiceProvisioningErrors", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/serviceProvisioningErrors")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListServiceProvisioningErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1804,6 +1842,7 @@ pub fn list_transitive_member_of(req: ListTransitiveMemberOfRequest) -> ListTran
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTransitiveMemberOf", method: "Contacts/ListTransitiveMemberOf", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/transitiveMemberOf")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTransitiveMemberOfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1890,6 +1929,7 @@ pub fn list_transitive_member_of_as_administrative_unit(req: ListTransitiveMembe
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTransitiveMemberOfAsAdministrativeUnit", method: "Contacts/ListTransitiveMemberOfAsAdministrativeUnit", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/transitiveMemberOf/graph.administrativeUnit")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTransitiveMemberOfAsAdministrativeUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1975,6 +2015,7 @@ pub fn list_transitive_member_of_as_group(req: ListTransitiveMemberOfAsGroupRequ
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTransitiveMemberOfAsGroup", method: "Contacts/ListTransitiveMemberOfAsGroup", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/transitiveMemberOf/graph.group")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTransitiveMemberOfAsGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2032,6 +2073,7 @@ pub fn restore(req: RestoreRequest) -> Option<DirectoryObject>
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Restore", method: "Contacts/Restore", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/restore")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<DirectoryObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2048,6 +2090,7 @@ pub fn retry_service_provisioning(req: RetryServiceProvisioningRequest) -> ()
     target.push("/retryServiceProvisioning")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RetryServiceProvisioning", method: "Contacts/RetryServiceProvisioning", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/retryServiceProvisioning")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2074,6 +2117,7 @@ pub fn transitive_member_of_get_count_as_administrative_unit(req: TransitiveMemb
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.TransitiveMemberOfGetCountAsAdministrativeUnit", method: "Contacts/TransitiveMemberOfGetCountAsAdministrativeUnit", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/transitiveMemberOf/graph.administrativeUnit/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2100,6 +2144,7 @@ pub fn transitive_member_of_get_count_as_group(req: TransitiveMemberOfGetCountAs
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.TransitiveMemberOfGetCountAsGroup", method: "Contacts/TransitiveMemberOfGetCountAsGroup", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/transitiveMemberOf/graph.group/$$count")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2124,6 +2169,7 @@ pub fn update_on_premises_sync_behavior(req: UpdateOnPremisesSyncBehaviorRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateOnPremisesSyncBehavior", method: "Contacts/UpdateOnPremisesSyncBehavior", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}/onPremisesSyncBehavior")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateOnPremisesSyncBehaviorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2162,6 +2208,7 @@ pub fn update_org_contact(req: UpdateOrgContactRequest) -> UpdateOrgContactRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateOrgContact", method: "Contacts/UpdateOrgContact", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/{orgContactId}")), ("microsoft_graph.org_contact_id", .Str(req.org_contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgContactId", distilled.to_value(req.org_contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateOrgContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2195,6 +2242,7 @@ pub fn validate_properties(req: ValidatePropertiesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ValidateProperties", method: "Contacts/ValidateProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/contacts/validateProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

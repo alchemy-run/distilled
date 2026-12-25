@@ -42,6 +42,7 @@ pub fn dangerously_delete_by_src_images(req: DangerouslyDeleteBySrcImagesRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.DangerouslyDeleteBySrcImages", method: "EdgeCache/DangerouslyDeleteBySrcImages", system: "vercel-api", attributes: [("url.template", .Str("/v1/edge-cache/dangerously-delete-by-src-images"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dangerously_delete_by_src_images_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn dangerously_delete_by_tags(req: DangerouslyDeleteByTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.DangerouslyDeleteByTags", method: "EdgeCache/DangerouslyDeleteByTags", system: "vercel-api", attributes: [("url.template", .Str("/v1/edge-cache/dangerously-delete-by-tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dangerously_delete_by_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn invalidate_by_src_images(req: InvalidateBySrcImagesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.InvalidateBySrcImages", method: "EdgeCache/InvalidateBySrcImages", system: "vercel-api", attributes: [("url.template", .Str("/v1/edge-cache/invalidate-by-src-images"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_by_src_images_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn invalidate_by_tags(req: InvalidateByTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.InvalidateByTags", method: "EdgeCache/InvalidateByTags", system: "vercel-api", attributes: [("url.template", .Str("/v1/edge-cache/invalidate-by-tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_by_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

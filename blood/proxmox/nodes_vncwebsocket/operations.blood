@@ -19,6 +19,7 @@ pub fn get_nodes_by_node_vncwebsocket(req: GetNodesByNodeVncwebsocketRequest) ->
     distilled.push_query(mut target, "vncticket", "${req.vncticket.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeVncwebsocket", method: "NodesVncwebsocket/GetNodesByNodeVncwebsocket", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/vncwebsocket")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("port", distilled.to_value(req.port)), ("vncticket", distilled.told_secret(true))], ["vncticket"], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeVncwebsocketResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

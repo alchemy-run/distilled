@@ -24,6 +24,7 @@ pub fn acquire_access_token(req: AcquireAccessTokenRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AcquireAccessToken", method: "Applications/AcquireAccessToken", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/acquireAccessToken")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn add_key(req: AddKeyRequest) -> KeyCredential
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AddKey", method: "Applications/AddKey", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/addKey")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], ["secretText"], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<KeyCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn add_password(req: AddPasswordRequest) -> PasswordCredential
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AddPassword", method: "Applications/AddPassword", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/addPassword")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], ["secretText"], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<PasswordCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -128,6 +131,7 @@ pub fn as_app_role_assignment(req: AsAppRoleAssignmentRequest) -> AsAppRoleAssig
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsAppRoleAssignment", method: "Applications/AsAppRoleAssignment", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/graph.appRoleAssignment")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsAppRoleAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -213,6 +217,7 @@ pub fn as_endpoint(req: AsEndpointRequest) -> AsEndpointResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsEndpoint", method: "Applications/AsEndpoint", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/graph.endpoint")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -299,6 +304,7 @@ pub fn as_service_principal(req: AsServicePrincipalRequest) -> AsServicePrincipa
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsServicePrincipal", method: "Applications/AsServicePrincipal", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/graph.servicePrincipal")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsServicePrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -384,6 +390,7 @@ pub fn as_user(req: AsUserRequest) -> AsUserResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AsUser", method: "Applications/AsUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/graph.user")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<AsUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -447,6 +454,7 @@ pub fn check_member_groups(req: CheckMemberGroupsRequest) -> CheckMemberGroupsRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberGroups", method: "Applications/CheckMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/checkMemberGroups")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -504,6 +512,7 @@ pub fn check_member_objects(req: CheckMemberObjectsRequest) -> CheckMemberObject
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberObjects", method: "Applications/CheckMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/checkMemberObjects")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -604,6 +613,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateApplication", method: "Applications/CreateApplication", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secretText"], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -635,6 +645,7 @@ pub fn create_directories(req: CreateDirectoriesRequest) -> CreateDirectoriesRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDirectories", method: "Applications/CreateDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/directories")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDirectoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -666,6 +677,7 @@ pub fn create_extension_properties(req: CreateExtensionPropertiesRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateExtensionProperties", method: "Applications/CreateExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/extensionProperties")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -698,6 +710,7 @@ pub fn create_federated_identity_credentials(req: CreateFederatedIdentityCredent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateFederatedIdentityCredentials", method: "Applications/CreateFederatedIdentityCredentials", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/federatedIdentityCredentials")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateFederatedIdentityCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -725,6 +738,7 @@ pub fn create_jobs(req: CreateJobsRequest) -> CreateJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateJobs", method: "Applications/CreateJobs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -750,6 +764,7 @@ pub fn create_ref_app_management_policies(req: CreateRefAppManagementPoliciesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRefAppManagementPolicies", method: "Applications/CreateRefAppManagementPolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/appManagementPolicies/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -773,6 +788,7 @@ pub fn create_ref_owners(req: CreateRefOwnersRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRefOwners", method: "Applications/CreateRefOwners", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -795,6 +811,7 @@ pub fn create_ref_token_issuance_policies(req: CreateRefTokenIssuancePoliciesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRefTokenIssuancePolicies", method: "Applications/CreateRefTokenIssuancePolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenIssuancePolicies/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -819,6 +836,7 @@ pub fn create_ref_token_lifetime_policies(req: CreateRefTokenLifetimePoliciesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateRefTokenLifetimePolicies", method: "Applications/CreateRefTokenLifetimePolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenLifetimePolicies/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -850,6 +868,7 @@ pub fn create_schema_directories(req: CreateSchemaDirectoriesRequest) -> CreateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateSchemaDirectories", method: "Applications/CreateSchemaDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/directories")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateSchemaDirectoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -879,6 +898,7 @@ pub fn create_templates(req: CreateTemplatesRequest) -> CreateTemplatesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTemplates", method: "Applications/CreateTemplates", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{application_id}/synchronization/templates")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_id", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -900,6 +920,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteApplication", method: "Applications/DeleteApplication", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -922,6 +943,7 @@ pub fn delete_application_by_app_id(req: DeleteApplicationByAppIdRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteApplicationByAppId", method: "Applications/DeleteApplicationByAppId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications(appId='{appId}')")), ("microsoft_graph.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -944,6 +966,7 @@ pub fn delete_application_by_unique_name(req: DeleteApplicationByUniqueNameReque
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteApplicationByUniqueName", method: "Applications/DeleteApplicationByUniqueName", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications(uniqueName='{uniqueName}')")), ("microsoft_graph.unique_name", .Str(req.unique_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uniqueName", distilled.to_value(req.unique_name)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -966,6 +989,7 @@ pub fn delete_bulk_upload(req: DeleteBulkUploadRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBulkUpload", method: "Applications/DeleteBulkUpload", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/bulkUpload")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -989,6 +1013,7 @@ pub fn delete_bulk_upload_content(req: DeleteBulkUploadContentRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBulkUploadContent", method: "Applications/DeleteBulkUploadContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/bulkUpload/$$value")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1012,6 +1037,7 @@ pub fn delete_by_name(req: DeleteByNameRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteByName", method: "Applications/DeleteByName", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/federatedIdentityCredentials(name='{name}')")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("name", distilled.to_value(req.name)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1035,6 +1061,7 @@ pub fn delete_directories(req: DeleteDirectoriesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDirectories", method: "Applications/DeleteDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/directories/{directoryDefinitionId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone())), ("microsoft_graph.directory_definition_id", .Str(req.directory_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("directoryDefinitionId", distilled.to_value(req.directory_definition_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1058,6 +1085,7 @@ pub fn delete_extension_properties(req: DeleteExtensionPropertiesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteExtensionProperties", method: "Applications/DeleteExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/extensionProperties/{extensionPropertyId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.extension_property_id", .Str(req.extension_property_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("extensionPropertyId", distilled.to_value(req.extension_property_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1080,6 +1108,7 @@ pub fn delete_federated_identity_credentials(req: DeleteFederatedIdentityCredent
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteFederatedIdentityCredentials", method: "Applications/DeleteFederatedIdentityCredentials", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/federatedIdentityCredentials/{federatedIdentityCredentialId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.federated_identity_credential_id", .Str(req.federated_identity_credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("federatedIdentityCredentialId", distilled.to_value(req.federated_identity_credential_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1101,6 +1130,7 @@ pub fn delete_jobs(req: DeleteJobsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteJobs", method: "Applications/DeleteJobs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1121,6 +1151,7 @@ pub fn delete_logo(req: DeleteLogoRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLogo", method: "Applications/DeleteLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/logo")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1144,6 +1175,7 @@ pub fn delete_ref_app_management_policies(req: DeleteRefAppManagementPoliciesReq
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRefAppManagementPolicies", method: "Applications/DeleteRefAppManagementPolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/appManagementPolicies/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("@id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1168,6 +1200,7 @@ pub fn delete_ref_app_management_policy(req: DeleteRefAppManagementPolicyRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRefAppManagementPolicy", method: "Applications/DeleteRefAppManagementPolicy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/appManagementPolicies/{appManagementPolicyId}/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.app_management_policy_id", .Str(req.app_management_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("appManagementPolicyId", distilled.to_value(req.app_management_policy_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1191,6 +1224,7 @@ pub fn delete_ref_directory_object(req: DeleteRefDirectoryObjectRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRefDirectoryObject", method: "Applications/DeleteRefDirectoryObject", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/{directoryObjectId}/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1213,6 +1247,7 @@ pub fn delete_ref_owners(req: DeleteRefOwnersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRefOwners", method: "Applications/DeleteRefOwners", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("@id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1234,6 +1269,7 @@ pub fn delete_ref_token_issuance_policies(req: DeleteRefTokenIssuancePoliciesReq
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRefTokenIssuancePolicies", method: "Applications/DeleteRefTokenIssuancePolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenIssuancePolicies/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("@id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1256,6 +1292,7 @@ pub fn delete_ref_token_issuance_policy(req: DeleteRefTokenIssuancePolicyRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRefTokenIssuancePolicy", method: "Applications/DeleteRefTokenIssuancePolicy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenIssuancePolicies/{tokenIssuancePolicyId}/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.token_issuance_policy_id", .Str(req.token_issuance_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("tokenIssuancePolicyId", distilled.to_value(req.token_issuance_policy_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1277,6 +1314,7 @@ pub fn delete_ref_token_lifetime_policies(req: DeleteRefTokenLifetimePoliciesReq
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRefTokenLifetimePolicies", method: "Applications/DeleteRefTokenLifetimePolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenLifetimePolicies/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("@id", distilled.to_value(req.id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1299,6 +1337,7 @@ pub fn delete_ref_token_lifetime_policy(req: DeleteRefTokenLifetimePolicyRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteRefTokenLifetimePolicy", method: "Applications/DeleteRefTokenLifetimePolicy", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenLifetimePolicies/{tokenLifetimePolicyId}/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.token_lifetime_policy_id", .Str(req.token_lifetime_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("tokenLifetimePolicyId", distilled.to_value(req.token_lifetime_policy_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1321,6 +1360,7 @@ pub fn delete_schema(req: DeleteSchemaRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSchema", method: "Applications/DeleteSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1344,6 +1384,7 @@ pub fn delete_schema_directories(req: DeleteSchemaDirectoriesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSchemaDirectories", method: "Applications/DeleteSchemaDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/directories/{directoryDefinitionId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone())), ("microsoft_graph.directory_definition_id", .Str(req.directory_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("directoryDefinitionId", distilled.to_value(req.directory_definition_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1364,6 +1405,7 @@ pub fn delete_synchronization(req: DeleteSynchronizationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSynchronization", method: "Applications/DeleteSynchronization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1385,6 +1427,7 @@ pub fn delete_templates(req: DeleteTemplatesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTemplates", method: "Applications/DeleteTemplates", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1407,6 +1450,7 @@ pub fn delete_templates_schema(req: DeleteTemplatesSchemaRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTemplatesSchema", method: "Applications/DeleteTemplatesSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1454,6 +1498,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "Applications/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/delta()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1509,6 +1554,7 @@ pub fn directory_definition_discover(req: DirectoryDefinitionDiscoverRequest) ->
     target.push("/discover")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DirectoryDefinitionDiscover", method: "Applications/DirectoryDefinitionDiscover", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/directories/{directoryDefinitionId}/discover")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone())), ("microsoft_graph.directory_definition_id", .Str(req.directory_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("directoryDefinitionId", distilled.to_value(req.directory_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<DirectoryDefinition>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1530,6 +1576,7 @@ pub fn discover(req: DiscoverRequest) -> Option<DirectoryDefinition>
     target.push("/discover")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Discover", method: "Applications/Discover", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/directories/{directoryDefinitionId}/discover")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone())), ("microsoft_graph.directory_definition_id", .Str(req.directory_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("directoryDefinitionId", distilled.to_value(req.directory_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<DirectoryDefinition>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1580,6 +1627,7 @@ pub fn filter_operators(req: FilterOperatorsRequest) -> FilterOperatorsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.FilterOperators", method: "Applications/FilterOperators", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/filterOperators()")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<FilterOperatorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1664,6 +1712,7 @@ pub fn functions(req: FunctionsRequest) -> FunctionsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Functions", method: "Applications/Functions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/functions()")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<FunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1724,6 +1773,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetApplication", method: "Applications/GetApplication", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1751,6 +1801,7 @@ pub fn get_application_by_app_id(req: GetApplicationByAppIdRequest) -> GetApplic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetApplicationByAppId", method: "Applications/GetApplicationByAppId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications(appId='{appId}')")), ("microsoft_graph.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetApplicationByAppIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1778,6 +1829,7 @@ pub fn get_application_by_unique_name(req: GetApplicationByUniqueNameRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetApplicationByUniqueName", method: "Applications/GetApplicationByUniqueName", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications(uniqueName='{uniqueName}')")), ("microsoft_graph.unique_name", .Str(req.unique_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uniqueName", distilled.to_value(req.unique_name)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetApplicationByUniqueNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1800,6 +1852,7 @@ pub fn get_app_management_policies_count(req: GetAppManagementPoliciesCountReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAppManagementPoliciesCount", method: "Applications/GetAppManagementPoliciesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/appManagementPolicies/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1823,6 +1876,7 @@ pub fn get_available_extension_properties(req: GetAvailableExtensionPropertiesRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAvailableExtensionProperties", method: "Applications/GetAvailableExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/getAvailableExtensionProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAvailableExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1885,6 +1939,7 @@ pub fn get_bulk_upload(req: GetBulkUploadRequest) -> GetBulkUploadResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBulkUpload", method: "Applications/GetBulkUpload", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/bulkUpload")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBulkUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1904,6 +1959,7 @@ pub fn get_bulk_upload_content(req: GetBulkUploadContentRequest) -> ()
     target.push("/bulkUpload/$$value")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBulkUploadContent", method: "Applications/GetBulkUploadContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/bulkUpload/$$value")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1927,6 +1983,7 @@ pub fn get_by_ids(req: GetByIdsRequest) -> GetByIdsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByIds", method: "Applications/GetByIds", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/getByIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1990,6 +2047,7 @@ pub fn get_by_name(req: GetByNameRequest) -> GetByNameResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByName", method: "Applications/GetByName", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/federatedIdentityCredentials(name='{name}')")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("name", distilled.to_value(req.name)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2014,6 +2072,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Applications/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2040,6 +2099,7 @@ pub fn get_count_as_app_role_assignment(req: GetCountAsAppRoleAssignmentRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsAppRoleAssignment", method: "Applications/GetCountAsAppRoleAssignment", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/graph.appRoleAssignment/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2066,6 +2126,7 @@ pub fn get_count_as_endpoint(req: GetCountAsEndpointRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsEndpoint", method: "Applications/GetCountAsEndpoint", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/graph.endpoint/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2092,6 +2153,7 @@ pub fn get_count_as_service_principal(req: GetCountAsServicePrincipalRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsServicePrincipal", method: "Applications/GetCountAsServicePrincipal", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/graph.servicePrincipal/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2118,6 +2180,7 @@ pub fn get_count_as_user(req: GetCountAsUserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCountAsUser", method: "Applications/GetCountAsUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/graph.user/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2145,6 +2208,7 @@ pub fn get_created_on_behalf_of(req: GetCreatedOnBehalfOfRequest) -> GetCreatedO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCreatedOnBehalfOf", method: "Applications/GetCreatedOnBehalfOf", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/createdOnBehalfOf")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetCreatedOnBehalfOfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2175,6 +2239,7 @@ pub fn get_directories(req: GetDirectoriesRequest) -> GetDirectoriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDirectories", method: "Applications/GetDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/directories/{directoryDefinitionId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone())), ("microsoft_graph.directory_definition_id", .Str(req.directory_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("directoryDefinitionId", distilled.to_value(req.directory_definition_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDirectoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2199,6 +2264,7 @@ pub fn get_directories_count(req: GetDirectoriesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDirectoriesCount", method: "Applications/GetDirectoriesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/directories/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2227,6 +2293,7 @@ pub fn get_extension_properties(req: GetExtensionPropertiesRequest) -> GetExtens
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetExtensionProperties", method: "Applications/GetExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/extensionProperties/{extensionPropertyId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.extension_property_id", .Str(req.extension_property_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("extensionPropertyId", distilled.to_value(req.extension_property_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2249,6 +2316,7 @@ pub fn get_extension_properties_count(req: GetExtensionPropertiesCountRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetExtensionPropertiesCount", method: "Applications/GetExtensionPropertiesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/extensionProperties/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2277,6 +2345,7 @@ pub fn get_federated_identity_credentials(req: GetFederatedIdentityCredentialsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFederatedIdentityCredentials", method: "Applications/GetFederatedIdentityCredentials", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/federatedIdentityCredentials/{federatedIdentityCredentialId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.federated_identity_credential_id", .Str(req.federated_identity_credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("federatedIdentityCredentialId", distilled.to_value(req.federated_identity_credential_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetFederatedIdentityCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2299,6 +2368,7 @@ pub fn get_federated_identity_credentials_count(req: GetFederatedIdentityCredent
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetFederatedIdentityCredentialsCount", method: "Applications/GetFederatedIdentityCredentialsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/federatedIdentityCredentials/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2326,6 +2396,7 @@ pub fn get_home_realm_discovery_policies(req: GetHomeRealmDiscoveryPoliciesReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHomeRealmDiscoveryPolicies", method: "Applications/GetHomeRealmDiscoveryPolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/homeRealmDiscoveryPolicies/{homeRealmDiscoveryPolicyId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.home_realm_discovery_policy_id", .Str(req.home_realm_discovery_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("homeRealmDiscoveryPolicyId", distilled.to_value(req.home_realm_discovery_policy_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetHomeRealmDiscoveryPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2348,6 +2419,7 @@ pub fn get_home_realm_discovery_policies_count(req: GetHomeRealmDiscoveryPolicie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetHomeRealmDiscoveryPoliciesCount", method: "Applications/GetHomeRealmDiscoveryPoliciesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/homeRealmDiscoveryPolicies/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2376,6 +2448,7 @@ pub fn get_jobs(req: GetJobsRequest) -> GetJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetJobs", method: "Applications/GetJobs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2398,6 +2471,7 @@ pub fn get_jobs_count(req: GetJobsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetJobsCount", method: "Applications/GetJobsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2414,6 +2488,7 @@ pub fn get_logo(req: GetLogoRequest) -> ()
     target.push("/logo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLogo", method: "Applications/GetLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/logo")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2442,6 +2517,7 @@ pub fn get_member_groups(req: GetMemberGroupsRequest) -> GetMemberGroupsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberGroups", method: "Applications/GetMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/getMemberGroups")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2502,6 +2578,7 @@ pub fn get_member_objects(req: GetMemberObjectsRequest) -> GetMemberObjectsRespo
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberObjects", method: "Applications/GetMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/getMemberObjects")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2568,6 +2645,7 @@ pub fn get_owners_as_app_role_assignment(req: GetOwnersAsAppRoleAssignmentReques
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOwnersAsAppRoleAssignment", method: "Applications/GetOwnersAsAppRoleAssignment", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/{directoryObjectId}/graph.appRoleAssignment")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOwnersAsAppRoleAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2600,6 +2678,7 @@ pub fn get_owners_as_endpoint(req: GetOwnersAsEndpointRequest) -> GetOwnersAsEnd
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOwnersAsEndpoint", method: "Applications/GetOwnersAsEndpoint", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/{directoryObjectId}/graph.endpoint")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOwnersAsEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2632,6 +2711,7 @@ pub fn get_owners_as_service_principal(req: GetOwnersAsServicePrincipalRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOwnersAsServicePrincipal", method: "Applications/GetOwnersAsServicePrincipal", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/{directoryObjectId}/graph.servicePrincipal")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOwnersAsServicePrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2664,6 +2744,7 @@ pub fn get_owners_as_user(req: GetOwnersAsUserRequest) -> GetOwnersAsUserRespons
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOwnersAsUser", method: "Applications/GetOwnersAsUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/{directoryObjectId}/graph.user")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.directory_object_id", .Str(req.directory_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("directoryObjectId", distilled.to_value(req.directory_object_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOwnersAsUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2690,6 +2771,7 @@ pub fn get_owners_count(req: GetOwnersCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOwnersCount", method: "Applications/GetOwnersCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("ConsistencyLevel", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2718,6 +2800,7 @@ pub fn get_schema(req: GetSchemaRequest) -> GetSchemaResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSchema", method: "Applications/GetSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2748,6 +2831,7 @@ pub fn get_schema_directories(req: GetSchemaDirectoriesRequest) -> GetSchemaDire
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSchemaDirectories", method: "Applications/GetSchemaDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/directories/{directoryDefinitionId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone())), ("microsoft_graph.directory_definition_id", .Str(req.directory_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("directoryDefinitionId", distilled.to_value(req.directory_definition_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSchemaDirectoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2772,6 +2856,7 @@ pub fn get_schema_directories_count(req: GetSchemaDirectoriesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSchemaDirectoriesCount", method: "Applications/GetSchemaDirectoriesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/directories/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2794,6 +2879,7 @@ pub fn get_secrets_count(req: GetSecretsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSecretsCount", method: "Applications/GetSecretsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/secrets/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2821,6 +2907,7 @@ pub fn get_synchronization(req: GetSynchronizationRequest) -> GetSynchronization
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSynchronization", method: "Applications/GetSynchronization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSynchronizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2849,6 +2936,7 @@ pub fn get_templates(req: GetTemplatesRequest) -> GetTemplatesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTemplates", method: "Applications/GetTemplates", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2871,6 +2959,7 @@ pub fn get_templates_count(req: GetTemplatesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTemplatesCount", method: "Applications/GetTemplatesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2899,6 +2988,7 @@ pub fn get_templates_schema(req: GetTemplatesSchemaRequest) -> GetTemplatesSchem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTemplatesSchema", method: "Applications/GetTemplatesSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTemplatesSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2921,6 +3011,7 @@ pub fn get_token_issuance_policies_count(req: GetTokenIssuancePoliciesCountReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTokenIssuancePoliciesCount", method: "Applications/GetTokenIssuancePoliciesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenIssuancePolicies/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2943,6 +3034,7 @@ pub fn get_token_lifetime_policies_count(req: GetTokenLifetimePoliciesCountReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTokenLifetimePoliciesCount", method: "Applications/GetTokenLifetimePoliciesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenLifetimePolicies/$$count")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2994,6 +3086,7 @@ pub fn list_application(req: ListApplicationRequest) -> ListApplicationResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListApplication", method: "Applications/ListApplication", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3075,6 +3168,7 @@ pub fn list_app_management_policies(req: ListAppManagementPoliciesRequest) -> Li
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAppManagementPolicies", method: "Applications/ListAppManagementPolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/appManagementPolicies")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAppManagementPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3159,6 +3253,7 @@ pub fn list_directories(req: ListDirectoriesRequest) -> ListDirectoriesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDirectories", method: "Applications/ListDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/directories")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDirectoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3241,6 +3336,7 @@ pub fn list_extension_properties(req: ListExtensionPropertiesRequest) -> ListExt
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListExtensionProperties", method: "Applications/ListExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/extensionProperties")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3323,6 +3419,7 @@ pub fn list_federated_identity_credentials(req: ListFederatedIdentityCredentials
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListFederatedIdentityCredentials", method: "Applications/ListFederatedIdentityCredentials", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/federatedIdentityCredentials")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListFederatedIdentityCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3404,6 +3501,7 @@ pub fn list_home_realm_discovery_policies(req: ListHomeRealmDiscoveryPoliciesReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListHomeRealmDiscoveryPolicies", method: "Applications/ListHomeRealmDiscoveryPolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/homeRealmDiscoveryPolicies")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListHomeRealmDiscoveryPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3486,6 +3584,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListJobs", method: "Applications/ListJobs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3572,6 +3671,7 @@ pub fn list_owners(req: ListOwnersRequest) -> ListOwnersResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOwners", method: "Applications/ListOwners", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOwnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3644,6 +3744,7 @@ pub fn list_ref_app_management_policies(req: ListRefAppManagementPoliciesRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRefAppManagementPolicies", method: "Applications/ListRefAppManagementPolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/appManagementPolicies/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRefAppManagementPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3720,6 +3821,7 @@ pub fn list_ref_owners(req: ListRefOwnersRequest) -> ListRefOwnersResponse
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRefOwners", method: "Applications/ListRefOwners", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/owners/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("ConsistencyLevel", distilled.told(req.consistency_level)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRefOwnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3792,6 +3894,7 @@ pub fn list_ref_token_issuance_policies(req: ListRefTokenIssuancePoliciesRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRefTokenIssuancePolicies", method: "Applications/ListRefTokenIssuancePolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenIssuancePolicies/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRefTokenIssuancePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3865,6 +3968,7 @@ pub fn list_ref_token_lifetime_policies(req: ListRefTokenLifetimePoliciesRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListRefTokenLifetimePolicies", method: "Applications/ListRefTokenLifetimePolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenLifetimePolicies/$$ref")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListRefTokenLifetimePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3949,6 +4053,7 @@ pub fn list_schema_directories(req: ListSchemaDirectoriesRequest) -> ListSchemaD
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListSchemaDirectories", method: "Applications/ListSchemaDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/directories")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListSchemaDirectoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4031,6 +4136,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTemplates", method: "Applications/ListTemplates", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4113,6 +4219,7 @@ pub fn list_token_issuance_policies(req: ListTokenIssuancePoliciesRequest) -> Li
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTokenIssuancePolicies", method: "Applications/ListTokenIssuancePolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenIssuancePolicies")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTokenIssuancePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4196,6 +4303,7 @@ pub fn list_token_lifetime_policies(req: ListTokenLifetimePoliciesRequest) -> Li
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTokenLifetimePolicies", method: "Applications/ListTokenLifetimePolicies", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/tokenLifetimePolicies")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTokenLifetimePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4258,6 +4366,7 @@ pub fn parse_expression(req: ParseExpressionRequest) -> Option<ParseExpressionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ParseExpression", method: "Applications/ParseExpression", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/parseExpression")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ParseExpressionResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4278,6 +4387,7 @@ pub fn pause(req: PauseRequest) -> ()
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Pause", method: "Applications/Pause", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/pause")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4303,6 +4413,7 @@ pub fn provision_on_demand(req: ProvisionOnDemandRequest) -> StringKeyStringValu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ProvisionOnDemand", method: "Applications/ProvisionOnDemand", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/provisionOnDemand")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<StringKeyStringValuePair>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4327,6 +4438,7 @@ pub fn remove_key(req: RemoveKeyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RemoveKey", method: "Applications/RemoveKey", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/removeKey")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4349,6 +4461,7 @@ pub fn remove_password(req: RemovePasswordRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.RemovePassword", method: "Applications/RemovePassword", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/removePassword")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4375,6 +4488,7 @@ pub fn restart(req: RestartRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Restart", method: "Applications/Restart", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/restart")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4398,6 +4512,7 @@ pub fn restore(req: RestoreRequest) -> Option<DirectoryObject>
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Restore", method: "Applications/Restore", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/restore")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<DirectoryObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4448,6 +4563,7 @@ pub fn schema_filter_operators(req: SchemaFilterOperatorsRequest) -> SchemaFilte
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SchemaFilterOperators", method: "Applications/SchemaFilterOperators", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/filterOperators()")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<SchemaFilterOperatorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4532,6 +4648,7 @@ pub fn schema_functions(req: SchemaFunctionsRequest) -> SchemaFunctionsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SchemaFunctions", method: "Applications/SchemaFunctions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/functions()")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<SchemaFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4594,6 +4711,7 @@ pub fn schema_parse_expression(req: SchemaParseExpressionRequest) -> Option<Pars
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SchemaParseExpression", method: "Applications/SchemaParseExpression", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/parseExpression")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ParseExpressionResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4616,6 +4734,7 @@ pub fn set_secrets(req: SetSecretsRequest) -> SetSecretsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetSecrets", method: "Applications/SetSecrets", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/secrets")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<SetSecretsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4640,6 +4759,7 @@ pub fn set_synchronization(req: SetSynchronizationRequest) -> SetSynchronization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetSynchronization", method: "Applications/SetSynchronization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<SetSynchronizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4664,6 +4784,7 @@ pub fn set_verified_publisher(req: SetVerifiedPublisherRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetVerifiedPublisher", method: "Applications/SetVerifiedPublisher", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/setVerifiedPublisher")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4686,6 +4807,7 @@ pub fn start(req: StartRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Start", method: "Applications/Start", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/start")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4714,6 +4836,7 @@ pub fn synchronization_job_validate_credentials(req: SynchronizationJobValidateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SynchronizationJobValidateCredentials", method: "Applications/SynchronizationJobValidateCredentials", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/validateCredentials")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4732,6 +4855,7 @@ pub fn unset_verified_publisher(req: UnsetVerifiedPublisherRequest) -> ()
     target.push("/unsetVerifiedPublisher")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UnsetVerifiedPublisher", method: "Applications/UnsetVerifiedPublisher", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/unsetVerifiedPublisher")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4800,6 +4924,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateApplication", method: "Applications/UpdateApplication", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], ["secretText"], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4868,6 +4993,7 @@ pub fn update_application_by_app_id(req: UpdateApplicationByAppIdRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateApplicationByAppId", method: "Applications/UpdateApplicationByAppId", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications(appId='{appId}')")), ("microsoft_graph.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], ["secretText"], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateApplicationByAppIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4936,6 +5062,7 @@ pub fn update_application_by_unique_name(req: UpdateApplicationByUniqueNameReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateApplicationByUniqueName", method: "Applications/UpdateApplicationByUniqueName", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications(uniqueName='{uniqueName}')")), ("microsoft_graph.unique_name", .Str(req.unique_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uniqueName", distilled.to_value(req.unique_name))], ["secretText"], ["secretText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateApplicationByUniqueNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4961,6 +5088,7 @@ pub fn update_bulk_upload(req: UpdateBulkUploadRequest) -> UpdateBulkUploadRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBulkUpload", method: "Applications/UpdateBulkUpload", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/bulkUpload")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBulkUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4980,6 +5108,7 @@ pub fn update_bulk_upload_content(req: UpdateBulkUploadContentRequest) -> ()
     target.push("/bulkUpload/$$value")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBulkUploadContent", method: "Applications/UpdateBulkUploadContent", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/bulkUpload/$$value")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5014,6 +5143,7 @@ pub fn update_by_name(req: UpdateByNameRequest) -> UpdateByNameResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateByName", method: "Applications/UpdateByName", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/federatedIdentityCredentials(name='{name}')")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateByNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5046,6 +5176,7 @@ pub fn update_directories(req: UpdateDirectoriesRequest) -> UpdateDirectoriesRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDirectories", method: "Applications/UpdateDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema/directories/{directoryDefinitionId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone())), ("microsoft_graph.directory_definition_id", .Str(req.directory_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id)), ("directoryDefinitionId", distilled.to_value(req.directory_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDirectoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5077,6 +5208,7 @@ pub fn update_extension_properties(req: UpdateExtensionPropertiesRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateExtensionProperties", method: "Applications/UpdateExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/extensionProperties/{extensionPropertyId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.extension_property_id", .Str(req.extension_property_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("extensionPropertyId", distilled.to_value(req.extension_property_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5111,6 +5243,7 @@ pub fn update_federated_identity_credentials(req: UpdateFederatedIdentityCredent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateFederatedIdentityCredentials", method: "Applications/UpdateFederatedIdentityCredentials", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/federatedIdentityCredentials/{federatedIdentityCredentialId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.federated_identity_credential_id", .Str(req.federated_identity_credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("federatedIdentityCredentialId", distilled.to_value(req.federated_identity_credential_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateFederatedIdentityCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5139,6 +5272,7 @@ pub fn update_jobs(req: UpdateJobsRequest) -> UpdateJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateJobs", method: "Applications/UpdateJobs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5155,6 +5289,7 @@ pub fn update_logo(req: UpdateLogoRequest) -> ()
     target.push("/logo")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLogo", method: "Applications/UpdateLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/logo")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5182,6 +5317,7 @@ pub fn update_schema(req: UpdateSchemaRequest) -> UpdateSchemaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSchema", method: "Applications/UpdateSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/{synchronizationJobId}/schema")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_job_id", .Str(req.synchronization_job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationJobId", distilled.to_value(req.synchronization_job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5214,6 +5350,7 @@ pub fn update_schema_directories(req: UpdateSchemaDirectoriesRequest) -> UpdateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSchemaDirectories", method: "Applications/UpdateSchemaDirectories", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema/directories/{directoryDefinitionId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone())), ("microsoft_graph.directory_definition_id", .Str(req.directory_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id)), ("directoryDefinitionId", distilled.to_value(req.directory_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSchemaDirectoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5245,6 +5382,7 @@ pub fn update_templates(req: UpdateTemplatesRequest) -> UpdateTemplatesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTemplates", method: "Applications/UpdateTemplates", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{application_id}/synchronization/templates/{synchronizationTemplateId}")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("application_id", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5272,6 +5410,7 @@ pub fn update_templates_schema(req: UpdateTemplatesSchemaRequest) -> UpdateTempl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTemplatesSchema", method: "Applications/UpdateTemplatesSchema", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/templates/{synchronizationTemplateId}/schema")), ("microsoft_graph.application_id", .Str(req.application_id.clone())), ("microsoft_graph.synchronization_template_id", .Str(req.synchronization_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id)), ("synchronizationTemplateId", distilled.to_value(req.synchronization_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTemplatesSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5297,6 +5436,7 @@ pub fn validate_credentials(req: ValidateCredentialsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ValidateCredentials", method: "Applications/ValidateCredentials", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/{applicationId}/synchronization/jobs/validateCredentials")), ("microsoft_graph.application_id", .Str(req.application_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -5330,6 +5470,7 @@ pub fn validate_properties(req: ValidatePropertiesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ValidateProperties", method: "Applications/ValidateProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applications/validateProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

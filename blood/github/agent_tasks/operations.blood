@@ -40,6 +40,7 @@ pub fn create_task_in_repo(req: CreateTaskInRepoRequest) -> CreateTaskInRepoResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateTaskInRepo", method: "AgentTasks/CreateTaskInRepo", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/tasks")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CreateTaskInRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn get_task_by_id(req: GetTaskByIdRequest) -> GetTaskByIdResponse
     distilled.push_label(mut target, "task_id", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetTaskById", method: "AgentTasks/GetTaskById", system: "github-api", attributes: [("url.template", .Str("/agents/tasks/{task_id}")), ("github.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("task_id", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetTaskByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn get_task_by_repo_and_id(req: GetTaskByRepoAndIdRequest) -> GetTaskByRepoA
     distilled.push_label(mut target, "task_id", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetTaskByRepoAndId", method: "AgentTasks/GetTaskByRepoAndId", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/tasks/{task_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("task_id", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetTaskByRepoAndIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -129,6 +132,7 @@ priv fn list_tasks_linked(req: ListTasksRequest) -> (ListTasksResponse, Option<s
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListTasks", method: "AgentTasks/ListTasks", system: "github-api", attributes: [("url.template", .Str("/agents/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("state", distilled.told(req.state)), ("is_archived", distilled.told(req.is_archived)), ("since", distilled.told(req.since))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_tasks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -223,6 +227,7 @@ priv fn list_tasks_for_repo_linked(req: ListTasksForRepoRequest) -> (ListTasksFo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListTasksForRepo", method: "AgentTasks/ListTasksForRepo", system: "github-api", attributes: [("url.template", .Str("/agents/repos/{owner}/{repo}/tasks")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction)), ("state", distilled.told(req.state)), ("is_archived", distilled.told(req.is_archived)), ("since", distilled.told(req.since)), ("creator_id", distilled.told(req.creator_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_tasks_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

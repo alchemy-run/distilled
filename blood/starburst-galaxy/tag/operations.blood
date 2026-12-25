@@ -32,6 +32,7 @@ pub fn apply_catalog_schema_table_column_tag(req: ApplyCatalogSchemaTableColumnT
     distilled.push_label(mut target, "columnId", req.column_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ApplyCatalogSchemaTableColumnTag", method: "TagService/ApplyCatalogSchemaTableColumnTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/column/{columnId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone())), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone())), ("starburst_galaxy.column_id", .Str(req.column_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id)), ("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id)), ("columnId", distilled.to_value(req.column_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_catalog_schema_table_column_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn apply_catalog_schema_table_tag(req: ApplyCatalogSchemaTableTagRequest) ->
     distilled.push_label(mut target, "tableId", req.table_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ApplyCatalogSchemaTableTag", method: "TagService/ApplyCatalogSchemaTableTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}/catalog/{catalogId}/schema/{schemaId}/table/{tableId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone())), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id)), ("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_catalog_schema_table_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +102,7 @@ pub fn apply_catalog_schema_tag(req: ApplyCatalogSchemaTagRequest) -> ()
     distilled.push_label(mut target, "schemaId", req.schema_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ApplyCatalogSchemaTag", method: "TagService/ApplyCatalogSchemaTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}/catalog/{catalogId}/schema/{schemaId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone())), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id)), ("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_catalog_schema_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +134,7 @@ pub fn apply_catalog_tag(req: ApplyCatalogTagRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ApplyCatalogTag", method: "TagService/ApplyCatalogTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}/catalog/{catalogId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone())), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id)), ("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_catalog_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +171,7 @@ pub fn create_tag(req: CreateTagRequest) -> Tag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateTag", method: "TagService/CreateTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tag_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +200,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> ()
     distilled.push_label(mut target, "tagId", req.tag_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteTag", method: "TagService/DeleteTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +228,7 @@ pub fn get_tag(req: GetTagRequest) -> Tag
     distilled.push_label(mut target, "tagId", req.tag_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetTag", method: "TagService/GetTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tag_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +261,7 @@ pub fn list_tags(req: ListTagsRequest) -> PaginatedTag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListTags", method: "TagService/ListTags", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<PaginatedTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +332,7 @@ pub fn remove_catalog_schema_table_column_tag(req: RemoveCatalogSchemaTableColum
     distilled.push_label(mut target, "columnId", req.column_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.RemoveCatalogSchemaTableColumnTag", method: "TagService/RemoveCatalogSchemaTableColumnTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}/catalog/{catalogId}/schema/{schemaId}/table/{tableId}/column/{columnId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone())), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone())), ("starburst_galaxy.column_id", .Str(req.column_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id)), ("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id)), ("columnId", distilled.to_value(req.column_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_catalog_schema_table_column_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +368,7 @@ pub fn remove_catalog_schema_table_tag(req: RemoveCatalogSchemaTableTagRequest) 
     distilled.push_label(mut target, "tableId", req.table_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.RemoveCatalogSchemaTableTag", method: "TagService/RemoveCatalogSchemaTableTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}/catalog/{catalogId}/schema/{schemaId}/table/{tableId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone())), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone())), ("starburst_galaxy.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id)), ("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_catalog_schema_table_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +402,7 @@ pub fn remove_catalog_schema_tag(req: RemoveCatalogSchemaTagRequest) -> ()
     distilled.push_label(mut target, "schemaId", req.schema_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.RemoveCatalogSchemaTag", method: "TagService/RemoveCatalogSchemaTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}/catalog/{catalogId}/schema/{schemaId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone())), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone())), ("starburst_galaxy.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id)), ("catalogId", distilled.to_value(req.catalog_id)), ("schemaId", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_catalog_schema_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +434,7 @@ pub fn remove_catalog_tag(req: RemoveCatalogTagRequest) -> ()
     distilled.push_label(mut target, "catalogId", req.catalog_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.RemoveCatalogTag", method: "TagService/RemoveCatalogTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}/catalog/{catalogId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone())), ("starburst_galaxy.catalog_id", .Str(req.catalog_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id)), ("catalogId", distilled.to_value(req.catalog_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_catalog_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +472,7 @@ pub fn update_tag(req: UpdateTagRequest) -> Tag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateTag", method: "TagService/UpdateTag", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/tag/{tagId}")), ("starburst_galaxy.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tagId", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tag_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

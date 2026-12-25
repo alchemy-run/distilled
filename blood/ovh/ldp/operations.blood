@@ -25,6 +25,7 @@ pub fn create_dbaas_log_change_contact(req: CreateDbaasLogChangeContactRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogChangeContact", method: "Ldp/CreateDbaasLogChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_dbaas_log_encryption_key(req: CreateDbaasLogEncryptionKeyRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogEncryptionKey", method: "Ldp/CreateDbaasLogEncryptionKey", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/encryptionKey")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["content"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_encryption_key_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +102,7 @@ pub fn create_dbaas_log_input(req: CreateDbaasLogInputRequest) -> DbaasLogsOpera
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogInput", method: "Ldp/CreateDbaasLogInput", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_input_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn create_dbaas_log_input_configtest(req: CreateDbaasLogInputConfigtestReque
     target.push("/configtest")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogInputConfigtest", method: "Ldp/CreateDbaasLogInputConfigtest", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/configtest")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_input_configtest_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +161,7 @@ pub fn create_dbaas_log_input_end(req: CreateDbaasLogInputEndRequest) -> DbaasLo
     target.push("/end")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogInputEnd", method: "Ldp/CreateDbaasLogInputEnd", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/end")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_input_end_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +190,7 @@ pub fn create_dbaas_log_input_log_url(req: CreateDbaasLogInputLogUrlRequest) -> 
     target.push("/logs/url")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogInputLogUrl", method: "Ldp/CreateDbaasLogInputLogUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/logs/url")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_input_log_url_match(f) }, { res, mode => distilled.json_body<DbaasLogsTemporaryLogsLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +224,7 @@ pub fn create_dbaas_log_output_graylog_dashboard(req: CreateDbaasLogOutputGraylo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputGraylogDashboard", method: "Ldp/CreateDbaasLogOutputGraylogDashboard", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/dashboard")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_graylog_dashboard_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +272,7 @@ pub fn create_dbaas_log_output_graylog_stream(req: CreateDbaasLogOutputGraylogSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputGraylogStream", method: "Ldp/CreateDbaasLogOutputGraylogStream", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_graylog_stream_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +320,7 @@ pub fn create_dbaas_log_output_graylog_stream_alert(req: CreateDbaasLogOutputGra
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputGraylogStreamAlert", method: "Ldp/CreateDbaasLogOutputGraylogStreamAlert", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/alert")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_graylog_stream_alert_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +351,7 @@ pub fn create_dbaas_log_output_graylog_stream_archive_url(req: CreateDbaasLogOut
     target.push("/url")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputGraylogStreamArchiveUrl", method: "Ldp/CreateDbaasLogOutputGraylogStreamArchiveUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/archive/{archiveId}/url")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.archive_id", .Str(req.archive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("archiveId", distilled.to_value(req.archive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_graylog_stream_archive_url_match(f) }, { res, mode => distilled.json_body<DbaasLogsArchiveUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +389,7 @@ pub fn create_dbaas_log_output_graylog_stream_rule(req: CreateDbaasLogOutputGray
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputGraylogStreamRule", method: "Ldp/CreateDbaasLogOutputGraylogStreamRule", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/rule")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_graylog_stream_rule_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +426,7 @@ pub fn create_dbaas_log_output_metric_tenant(req: CreateDbaasLogOutputMetricTena
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputMetricTenant", method: "Ldp/CreateDbaasLogOutputMetricTenant", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/metric/tenant")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_metric_tenant_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +461,7 @@ pub fn create_dbaas_log_output_opensearch_alias(req: CreateDbaasLogOutputOpensea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputOpensearchAlias", method: "Ldp/CreateDbaasLogOutputOpensearchAlias", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_opensearch_alias_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +498,7 @@ pub fn create_dbaas_log_output_opensearch_alias_index(req: CreateDbaasLogOutputO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputOpensearchAliasIndex", method: "Ldp/CreateDbaasLogOutputOpensearchAliasIndex", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/index")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_opensearch_alias_index_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +534,7 @@ pub fn create_dbaas_log_output_opensearch_alias_stream(req: CreateDbaasLogOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputOpensearchAliasStream", method: "Ldp/CreateDbaasLogOutputOpensearchAliasStream", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/stream")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_opensearch_alias_stream_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +571,7 @@ pub fn create_dbaas_log_output_opensearch_index(req: CreateDbaasLogOutputOpensea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputOpensearchIndex", method: "Ldp/CreateDbaasLogOutputOpensearchIndex", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/index")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_opensearch_index_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +605,7 @@ pub fn create_dbaas_log_output_opensearch_osd(req: CreateDbaasLogOutputOpensearc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogOutputOpensearchOsd", method: "Ldp/CreateDbaasLogOutputOpensearchOsd", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/osd")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_output_opensearch_osd_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +640,7 @@ pub fn create_dbaas_log_role(req: CreateDbaasLogRoleRequest) -> DbaasLogsOperati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogRole", method: "Ldp/CreateDbaasLogRole", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_role_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +677,7 @@ pub fn create_dbaas_log_role_member(req: CreateDbaasLogRoleMemberRequest) -> Dba
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogRoleMember", method: "Ldp/CreateDbaasLogRoleMember", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/member")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_role_member_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -694,6 +713,7 @@ pub fn create_dbaas_log_role_permission_alias(req: CreateDbaasLogRolePermissionA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogRolePermissionAlias", method: "Ldp/CreateDbaasLogRolePermissionAlias", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/permission/alias")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_role_permission_alias_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +751,7 @@ pub fn create_dbaas_log_role_permission_dashboard(req: CreateDbaasLogRolePermiss
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogRolePermissionDashboard", method: "Ldp/CreateDbaasLogRolePermissionDashboard", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/permission/dashboard")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_role_permission_dashboard_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +789,7 @@ pub fn create_dbaas_log_role_permission_index(req: CreateDbaasLogRolePermissionI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogRolePermissionIndex", method: "Ldp/CreateDbaasLogRolePermissionIndex", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/permission/index")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_role_permission_index_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -805,6 +827,7 @@ pub fn create_dbaas_log_role_permission_osd(req: CreateDbaasLogRolePermissionOsd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogRolePermissionOsd", method: "Ldp/CreateDbaasLogRolePermissionOsd", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/permission/osd")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_role_permission_osd_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -841,6 +864,7 @@ pub fn create_dbaas_log_role_permission_stream(req: CreateDbaasLogRolePermission
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogRolePermissionStream", method: "Ldp/CreateDbaasLogRolePermissionStream", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/permission/stream")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_role_permission_stream_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -876,6 +900,7 @@ pub fn create_dbaas_log_token(req: CreateDbaasLogTokenRequest) -> DbaasLogsOpera
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogToken", method: "Ldp/CreateDbaasLogToken", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/token")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_token_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +934,7 @@ pub fn create_dbaas_log_user_change_password(req: CreateDbaasLogUserChangePasswo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDbaasLogUserChangePassword", method: "Ldp/CreateDbaasLogUserChangePassword", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/user/changePassword")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dbaas_log_user_change_password_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +962,7 @@ pub fn delete_dbaas_log_encryption_key(req: DeleteDbaasLogEncryptionKeyRequest) 
     distilled.push_label(mut target, "encryptionKeyId", req.encryption_key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogEncryptionKey", method: "Ldp/DeleteDbaasLogEncryptionKey", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/encryptionKey/{encryptionKeyId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.encryption_key_id", .Str(req.encryption_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("encryptionKeyId", distilled.to_value(req.encryption_key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_encryption_key_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +990,7 @@ pub fn delete_dbaas_log_input(req: DeleteDbaasLogInputRequest) -> DbaasLogsOpera
     distilled.push_label(mut target, "inputId", req.input_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogInput", method: "Ldp/DeleteDbaasLogInput", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_input_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1018,7 @@ pub fn delete_dbaas_log_output_graylog_dashboard(req: DeleteDbaasLogOutputGraylo
     distilled.push_label(mut target, "dashboardId", req.dashboard_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputGraylogDashboard", method: "Ldp/DeleteDbaasLogOutputGraylogDashboard", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/dashboard/{dashboardId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_graylog_dashboard_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1046,7 @@ pub fn delete_dbaas_log_output_graylog_stream(req: DeleteDbaasLogOutputGraylogSt
     distilled.push_label(mut target, "streamId", req.stream_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputGraylogStream", method: "Ldp/DeleteDbaasLogOutputGraylogStream", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_graylog_stream_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1076,7 @@ pub fn delete_dbaas_log_output_graylog_stream_alert(req: DeleteDbaasLogOutputGra
     distilled.push_label(mut target, "alertId", req.alert_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputGraylogStreamAlert", method: "Ldp/DeleteDbaasLogOutputGraylogStreamAlert", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/alert/{alertId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_graylog_stream_alert_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1075,6 +1106,7 @@ pub fn delete_dbaas_log_output_graylog_stream_rule(req: DeleteDbaasLogOutputGray
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputGraylogStreamRule", method: "Ldp/DeleteDbaasLogOutputGraylogStreamRule", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/rule/{ruleId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_graylog_stream_rule_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1103,6 +1135,7 @@ pub fn delete_dbaas_log_output_graylog_stream_subscription(req: DeleteDbaasLogOu
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputGraylogStreamSubscription", method: "Ldp/DeleteDbaasLogOutputGraylogStreamSubscription", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/subscription/{subscriptionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_graylog_stream_subscription_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1162,7 @@ pub fn delete_dbaas_log_output_metric_tenant(req: DeleteDbaasLogOutputMetricTena
     distilled.push_label(mut target, "tenantId", req.tenant_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputMetricTenant", method: "Ldp/DeleteDbaasLogOutputMetricTenant", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/metric/tenant/{tenantId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("tenantId", distilled.to_value(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_metric_tenant_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1191,7 @@ pub fn delete_dbaas_log_output_metric_tenant_subscription(req: DeleteDbaasLogOut
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputMetricTenantSubscription", method: "Ldp/DeleteDbaasLogOutputMetricTenantSubscription", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/metric/tenant/{tenantId}/subscription/{subscriptionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.tenant_id", .Str(req.tenant_id.clone())), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("tenantId", distilled.to_value(req.tenant_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_metric_tenant_subscription_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1183,6 +1218,7 @@ pub fn delete_dbaas_log_output_opensearch_alias(req: DeleteDbaasLogOutputOpensea
     distilled.push_label(mut target, "aliasId", req.alias_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputOpensearchAlias", method: "Ldp/DeleteDbaasLogOutputOpensearchAlias", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_opensearch_alias_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1248,7 @@ pub fn delete_dbaas_log_output_opensearch_alias_index(req: DeleteDbaasLogOutputO
     distilled.push_label(mut target, "indexId", req.index_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputOpensearchAliasIndex", method: "Ldp/DeleteDbaasLogOutputOpensearchAliasIndex", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/index/{indexId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone())), ("ovh.index_id", .Str(req.index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_opensearch_alias_index_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1278,7 @@ pub fn delete_dbaas_log_output_opensearch_alias_stream(req: DeleteDbaasLogOutput
     distilled.push_label(mut target, "streamId", req.stream_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputOpensearchAliasStream", method: "Ldp/DeleteDbaasLogOutputOpensearchAliasStream", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/stream/{streamId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_opensearch_alias_stream_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1306,7 @@ pub fn delete_dbaas_log_output_opensearch_index(req: DeleteDbaasLogOutputOpensea
     distilled.push_label(mut target, "indexId", req.index_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputOpensearchIndex", method: "Ldp/DeleteDbaasLogOutputOpensearchIndex", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/index/{indexId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.index_id", .Str(req.index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_opensearch_index_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1295,6 +1334,7 @@ pub fn delete_dbaas_log_output_opensearch_osd(req: DeleteDbaasLogOutputOpensearc
     distilled.push_label(mut target, "osdId", req.osd_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogOutputOpensearchOsd", method: "Ldp/DeleteDbaasLogOutputOpensearchOsd", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/osd/{osdId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.osd_id", .Str(req.osd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("osdId", distilled.to_value(req.osd_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_output_opensearch_osd_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1362,7 @@ pub fn delete_dbaas_log_role(req: DeleteDbaasLogRoleRequest) -> DbaasLogsOperati
     distilled.push_label(mut target, "roleId", req.role_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogRole", method: "Ldp/DeleteDbaasLogRole", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_role_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1351,6 +1392,7 @@ pub fn delete_dbaas_log_role_member(req: DeleteDbaasLogRoleMemberRequest) -> Dba
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogRoleMember", method: "Ldp/DeleteDbaasLogRoleMember", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/member/{username}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone())), ("ovh.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_role_member_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1380,6 +1422,7 @@ pub fn delete_dbaas_log_role_permission(req: DeleteDbaasLogRolePermissionRequest
     distilled.push_label(mut target, "permissionId", req.permission_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogRolePermission", method: "Ldp/DeleteDbaasLogRolePermission", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/permission/{permissionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone())), ("ovh.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id)), ("permissionId", distilled.to_value(req.permission_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_role_permission_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,6 +1450,7 @@ pub fn delete_dbaas_log_token(req: DeleteDbaasLogTokenRequest) -> DbaasLogsOpera
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDbaasLogToken", method: "Ldp/DeleteDbaasLogToken", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/token/{tokenId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dbaas_log_token_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1488,7 @@ pub fn duplicate_dbaas_logs_output_graylog_dashboard(req: DuplicateDbaasLogsOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.DuplicateDbaasLogsOutputGraylogDashboard", method: "Ldp/DuplicateDbaasLogsOutputGraylogDashboard", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/dashboard/{dashboardId}/duplicate")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_dbaas_logs_output_graylog_dashboard_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1469,6 +1514,7 @@ pub fn get_dbaas_log(req: GetDbaasLogRequest) -> DbaasLogsServiceWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLog", method: "Ldp/GetDbaasLog", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_match(f) }, { res, mode => distilled.json_body<DbaasLogsServiceWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1494,6 +1540,7 @@ pub fn get_dbaas_log_cluster(req: GetDbaasLogClusterRequest) -> DbaasLogsCluster
     distilled.push_label(mut target, "clusterId", req.cluster_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogCluster", method: "Ldp/GetDbaasLogCluster", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/cluster/{clusterId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_cluster_match(f) }, { res, mode => distilled.json_body<DbaasLogsCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1522,6 +1569,7 @@ pub fn get_dbaas_log_cluster_retention(req: GetDbaasLogClusterRetentionRequest) 
     distilled.push_label(mut target, "retentionId", req.retention_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogClusterRetention", method: "Ldp/GetDbaasLogClusterRetention", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/cluster/{clusterId}/retention/{retentionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.cluster_id", .Str(req.cluster_id.clone())), ("ovh.retention_id", .Str(req.retention_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("clusterId", distilled.to_value(req.cluster_id)), ("retentionId", distilled.to_value(req.retention_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_cluster_retention_match(f) }, { res, mode => distilled.json_body<DbaasLogsClusterRetention>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1549,6 +1597,7 @@ pub fn get_dbaas_log_encryption_key(req: GetDbaasLogEncryptionKeyRequest) -> Dba
     distilled.push_label(mut target, "encryptionKeyId", req.encryption_key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogEncryptionKey", method: "Ldp/GetDbaasLogEncryptionKey", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/encryptionKey/{encryptionKeyId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.encryption_key_id", .Str(req.encryption_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("encryptionKeyId", distilled.to_value(req.encryption_key_id))], [], ["content"], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_encryption_key_match(f) }, { res, mode => distilled.json_body<DbaasLogsEncryptionKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1575,6 +1624,7 @@ pub fn get_dbaas_log_input(req: GetDbaasLogInputRequest) -> DbaasLogsInput
     distilled.push_label(mut target, "inputId", req.input_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogInput", method: "Ldp/GetDbaasLogInput", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_input_match(f) }, { res, mode => distilled.json_body<DbaasLogsInput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1601,6 +1651,7 @@ pub fn get_dbaas_log_input_configtest_result(req: GetDbaasLogInputConfigtestResu
     target.push("/configtest/result")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogInputConfigtestResult", method: "Ldp/GetDbaasLogInputConfigtestResult", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/configtest/result")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_input_configtest_result_match(f) }, { res, mode => distilled.json_body<DbaasLogsTestResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1627,6 +1678,7 @@ pub fn get_dbaas_log_input_configuration_flowgger(req: GetDbaasLogInputConfigura
     target.push("/configuration/flowgger")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogInputConfigurationFlowgger", method: "Ldp/GetDbaasLogInputConfigurationFlowgger", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/configuration/flowgger")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_input_configuration_flowgger_match(f) }, { res, mode => distilled.json_body<DbaasLogsFlowggerConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1653,6 +1705,7 @@ pub fn get_dbaas_log_input_configuration_logstash(req: GetDbaasLogInputConfigura
     target.push("/configuration/logstash")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogInputConfigurationLogstash", method: "Ldp/GetDbaasLogInputConfigurationLogstash", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/configuration/logstash")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_input_configuration_logstash_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogstashConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1678,6 +1731,7 @@ pub fn get_dbaas_log_input_engine(req: GetDbaasLogInputEngineRequest) -> DbaasLo
     distilled.push_label(mut target, "engineId", req.engine_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogInputEngine", method: "Ldp/GetDbaasLogInputEngine", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/engine/{engineId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.engine_id", .Str(req.engine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("engineId", distilled.to_value(req.engine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_input_engine_match(f) }, { res, mode => distilled.json_body<DbaasLogsEngine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1705,6 +1759,7 @@ pub fn get_dbaas_log_input_engine_helper(req: GetDbaasLogInputEngineHelperReques
     distilled.push_label(mut target, "helperId", req.helper_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogInputEngineHelper", method: "Ldp/GetDbaasLogInputEngineHelper", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/engine/{engineId}/helper/{helperId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.engine_id", .Str(req.engine_id.clone())), ("ovh.helper_id", .Str(req.helper_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("engineId", distilled.to_value(req.engine_id)), ("helperId", distilled.to_value(req.helper_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_input_engine_helper_match(f) }, { res, mode => distilled.json_body<DbaasLogsHelper>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1729,6 +1784,7 @@ pub fn get_dbaas_log_metrics(req: GetDbaasLogMetricsRequest) -> DbaasLogsService
     target.push("/metrics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogMetrics", method: "Ldp/GetDbaasLogMetrics", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/metrics")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_metrics_match(f) }, { res, mode => distilled.json_body<DbaasLogsServiceMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1754,6 +1810,7 @@ pub fn get_dbaas_log_operation(req: GetDbaasLogOperationRequest) -> DbaasLogsOpe
     distilled.push_label(mut target, "operationId", req.operation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOperation", method: "Ldp/GetDbaasLogOperation", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/operation/{operationId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_operation_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1779,6 +1836,7 @@ pub fn get_dbaas_log_output_graylog_dashboard(req: GetDbaasLogOutputGraylogDashb
     distilled.push_label(mut target, "dashboardId", req.dashboard_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputGraylogDashboard", method: "Ldp/GetDbaasLogOutputGraylogDashboard", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/dashboard/{dashboardId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_graylog_dashboard_match(f) }, { res, mode => distilled.json_body<DbaasLogsDashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1804,6 +1862,7 @@ pub fn get_dbaas_log_output_graylog_stream(req: GetDbaasLogOutputGraylogStreamRe
     distilled.push_label(mut target, "streamId", req.stream_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputGraylogStream", method: "Ldp/GetDbaasLogOutputGraylogStream", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_graylog_stream_match(f) }, { res, mode => distilled.json_body<DbaasLogsStream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1890,7 @@ pub fn get_dbaas_log_output_graylog_stream_alert(req: GetDbaasLogOutputGraylogSt
     distilled.push_label(mut target, "alertId", req.alert_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputGraylogStreamAlert", method: "Ldp/GetDbaasLogOutputGraylogStreamAlert", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/alert/{alertId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_graylog_stream_alert_match(f) }, { res, mode => distilled.json_body<DbaasLogsStreamAlertCondition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1858,6 +1918,7 @@ pub fn get_dbaas_log_output_graylog_stream_archive(req: GetDbaasLogOutputGraylog
     distilled.push_label(mut target, "archiveId", req.archive_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputGraylogStreamArchive", method: "Ldp/GetDbaasLogOutputGraylogStreamArchive", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/archive/{archiveId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.archive_id", .Str(req.archive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("archiveId", distilled.to_value(req.archive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_graylog_stream_archive_match(f) }, { res, mode => distilled.json_body<DbaasLogsArchive>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1885,6 +1946,7 @@ pub fn get_dbaas_log_output_graylog_stream_rule(req: GetDbaasLogOutputGraylogStr
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputGraylogStreamRule", method: "Ldp/GetDbaasLogOutputGraylogStreamRule", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/rule/{ruleId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_graylog_stream_rule_match(f) }, { res, mode => distilled.json_body<DbaasLogsStreamRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1912,6 +1974,7 @@ pub fn get_dbaas_log_output_graylog_stream_subscription(req: GetDbaasLogOutputGr
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputGraylogStreamSubscription", method: "Ldp/GetDbaasLogOutputGraylogStreamSubscription", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/subscription/{subscriptionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_graylog_stream_subscription_match(f) }, { res, mode => distilled.json_body<DbaasLogsLogSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1938,6 +2001,7 @@ pub fn get_dbaas_log_output_metric_tenant(req: GetDbaasLogOutputMetricTenantRequ
     distilled.push_label(mut target, "tenantId", req.tenant_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputMetricTenant", method: "Ldp/GetDbaasLogOutputMetricTenant", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/metric/tenant/{tenantId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("tenantId", distilled.to_value(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_metric_tenant_match(f) }, { res, mode => distilled.json_body<DbaasLogsMetricTenant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1966,6 +2030,7 @@ pub fn get_dbaas_log_output_metric_tenant_subscription(req: GetDbaasLogOutputMet
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputMetricTenantSubscription", method: "Ldp/GetDbaasLogOutputMetricTenantSubscription", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/metric/tenant/{tenantId}/subscription/{subscriptionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.tenant_id", .Str(req.tenant_id.clone())), ("ovh.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("tenantId", distilled.to_value(req.tenant_id)), ("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_metric_tenant_subscription_match(f) }, { res, mode => distilled.json_body<DbaasLogsMetricSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1991,6 +2056,7 @@ pub fn get_dbaas_log_output_opensearch_alias(req: GetDbaasLogOutputOpensearchAli
     distilled.push_label(mut target, "aliasId", req.alias_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputOpensearchAlias", method: "Ldp/GetDbaasLogOutputOpensearchAlias", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_opensearch_alias_match(f) }, { res, mode => distilled.json_body<DbaasLogsAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2016,6 +2082,7 @@ pub fn get_dbaas_log_output_opensearch_index(req: GetDbaasLogOutputOpensearchInd
     distilled.push_label(mut target, "indexId", req.index_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputOpensearchIndex", method: "Ldp/GetDbaasLogOutputOpensearchIndex", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/index/{indexId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.index_id", .Str(req.index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_opensearch_index_match(f) }, { res, mode => distilled.json_body<DbaasLogsIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2041,6 +2108,7 @@ pub fn get_dbaas_log_output_opensearch_osd(req: GetDbaasLogOutputOpensearchOsdRe
     distilled.push_label(mut target, "osdId", req.osd_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogOutputOpensearchOsd", method: "Ldp/GetDbaasLogOutputOpensearchOsd", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/osd/{osdId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.osd_id", .Str(req.osd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("osdId", distilled.to_value(req.osd_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_output_opensearch_osd_match(f) }, { res, mode => distilled.json_body<DbaasLogsOsd>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2067,6 +2135,7 @@ pub fn get_dbaas_log_role(req: GetDbaasLogRoleRequest) -> DbaasLogsRole
     distilled.push_label(mut target, "roleId", req.role_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogRole", method: "Ldp/GetDbaasLogRole", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_role_match(f) }, { res, mode => distilled.json_body<DbaasLogsRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2096,6 +2165,7 @@ pub fn get_dbaas_log_role_member(req: GetDbaasLogRoleMemberRequest) -> DbaasLogs
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogRoleMember", method: "Ldp/GetDbaasLogRoleMember", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/member/{username}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone())), ("ovh.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_role_member_match(f) }, { res, mode => distilled.json_body<DbaasLogsMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2124,6 +2194,7 @@ pub fn get_dbaas_log_role_permission(req: GetDbaasLogRolePermissionRequest) -> D
     distilled.push_label(mut target, "permissionId", req.permission_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogRolePermission", method: "Ldp/GetDbaasLogRolePermission", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/permission/{permissionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone())), ("ovh.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id)), ("permissionId", distilled.to_value(req.permission_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_role_permission_match(f) }, { res, mode => distilled.json_body<DbaasLogsPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2143,6 +2214,7 @@ pub fn get_dbaas_log_service_infos(req: GetDbaasLogServiceInfosRequest) -> Servi
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogServiceInfos", method: "Ldp/GetDbaasLogServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2166,6 +2238,7 @@ pub fn get_dbaas_log_token(req: GetDbaasLogTokenRequest) -> DbaasLogsToken
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDbaasLogToken", method: "Ldp/GetDbaasLogToken", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/token/{tokenId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("tokenId", distilled.to_value(req.token_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_dbaas_log_token_match(f) }, { res, mode => distilled.json_body<DbaasLogsToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2194,6 +2267,7 @@ pub fn list_dbaas_log_cluster(req: ListDbaasLogClusterRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogCluster", method: "Ldp/ListDbaasLogCluster", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/cluster")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("namePattern", distilled.told(req.name_pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_cluster_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2221,6 +2295,7 @@ pub fn list_dbaas_log_cluster_retention(req: ListDbaasLogClusterRetentionRequest
     target.push("/retention")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogClusterRetention", method: "Ldp/ListDbaasLogClusterRetention", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/cluster/{clusterId}/retention")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_cluster_retention_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2249,6 +2324,7 @@ pub fn list_dbaas_log_encryption_key(req: ListDbaasLogEncryptionKeyRequest) -> V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogEncryptionKey", method: "Ldp/ListDbaasLogEncryptionKey", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/encryptionKey")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("titlePattern", distilled.told(req.title_pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_encryption_key_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2276,6 +2352,7 @@ pub fn list_dbaas_log_input(req: ListDbaasLogInputRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogInput", method: "Ldp/ListDbaasLogInput", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("titlePattern", distilled.told(req.title_pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_input_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2302,6 +2379,7 @@ pub fn list_dbaas_log_input_action(req: ListDbaasLogInputActionRequest) -> Vec<D
     target.push("/action")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogInputAction", method: "Ldp/ListDbaasLogInputAction", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/action")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_input_action_match(f) }, { res, mode => distilled.json_body<Vec<DbaasLogsInputAction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2321,6 +2399,7 @@ pub fn list_dbaas_log_input_engine(req: ListDbaasLogInputEngineRequest) -> Vec<s
     target.push("/input/engine")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogInputEngine", method: "Ldp/ListDbaasLogInputEngine", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/engine")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2339,6 +2418,7 @@ pub fn list_dbaas_log_input_engine_helper(req: ListDbaasLogInputEngineHelperRequ
     target.push("/helper")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogInputEngineHelper", method: "Ldp/ListDbaasLogInputEngineHelper", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/engine/{engineId}/helper")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.engine_id", .Str(req.engine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("engineId", distilled.to_value(req.engine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2362,6 +2442,7 @@ pub fn list_dbaas_log_input_url(req: ListDbaasLogInputUrlRequest) -> Vec<DbaasLo
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogInputUrl", method: "Ldp/ListDbaasLogInputUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/url")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_input_url_match(f) }, { res, mode => distilled.json_body<Vec<DbaasLogsUrl>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2386,6 +2467,7 @@ pub fn list_dbaas_log_operation(req: ListDbaasLogOperationRequest) -> Vec<str>
     target.push("/operation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOperation", method: "Ldp/ListDbaasLogOperation", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/operation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_operation_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2413,6 +2495,7 @@ pub fn list_dbaas_log_output_graylog_dashboard(req: ListDbaasLogOutputGraylogDas
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputGraylogDashboard", method: "Ldp/ListDbaasLogOutputGraylogDashboard", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/dashboard")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("titlePattern", distilled.told(req.title_pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_graylog_dashboard_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2439,6 +2522,7 @@ pub fn list_dbaas_log_output_graylog_dashboard_url(req: ListDbaasLogOutputGraylo
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputGraylogDashboardUrl", method: "Ldp/ListDbaasLogOutputGraylogDashboardUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/dashboard/{dashboardId}/url")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_graylog_dashboard_url_match(f) }, { res, mode => distilled.json_body<Vec<DbaasLogsUrl>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2466,6 +2550,7 @@ pub fn list_dbaas_log_output_graylog_stream(req: ListDbaasLogOutputGraylogStream
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputGraylogStream", method: "Ldp/ListDbaasLogOutputGraylogStream", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("titlePattern", distilled.told(req.title_pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_graylog_stream_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2492,6 +2577,7 @@ pub fn list_dbaas_log_output_graylog_stream_alert(req: ListDbaasLogOutputGraylog
     target.push("/alert")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputGraylogStreamAlert", method: "Ldp/ListDbaasLogOutputGraylogStreamAlert", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/alert")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_graylog_stream_alert_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2518,6 +2604,7 @@ pub fn list_dbaas_log_output_graylog_stream_archive(req: ListDbaasLogOutputGrayl
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputGraylogStreamArchive", method: "Ldp/ListDbaasLogOutputGraylogStreamArchive", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/archive")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_graylog_stream_archive_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2546,6 +2633,7 @@ pub fn list_dbaas_log_output_graylog_stream_archive_encryption_key(req: ListDbaa
     target.push("/encryptionKey")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputGraylogStreamArchiveEncryptionKey", method: "Ldp/ListDbaasLogOutputGraylogStreamArchiveEncryptionKey", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/archive/{archiveId}/encryptionKey")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.archive_id", .Str(req.archive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("archiveId", distilled.to_value(req.archive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_graylog_stream_archive_encryption_key_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2572,6 +2660,7 @@ pub fn list_dbaas_log_output_graylog_stream_rule(req: ListDbaasLogOutputGraylogS
     target.push("/rule")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputGraylogStreamRule", method: "Ldp/ListDbaasLogOutputGraylogStreamRule", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/rule")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_graylog_stream_rule_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2604,6 +2693,7 @@ pub fn list_dbaas_log_output_graylog_stream_subscription(req: ListDbaasLogOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputGraylogStreamSubscription", method: "Ldp/ListDbaasLogOutputGraylogStreamSubscription", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/subscription")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("resourceName", distilled.told(req.resource_name)), ("resourceType", distilled.told(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_graylog_stream_subscription_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2630,6 +2720,7 @@ pub fn list_dbaas_log_output_graylog_stream_url(req: ListDbaasLogOutputGraylogSt
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputGraylogStreamUrl", method: "Ldp/ListDbaasLogOutputGraylogStreamUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/url")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_graylog_stream_url_match(f) }, { res, mode => distilled.json_body<Vec<DbaasLogsUrl>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2654,6 +2745,7 @@ pub fn list_dbaas_log_output_metric_tenant(req: ListDbaasLogOutputMetricTenantRe
     target.push("/output/metric/tenant")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputMetricTenant", method: "Ldp/ListDbaasLogOutputMetricTenant", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/metric/tenant")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_metric_tenant_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2686,6 +2778,7 @@ pub fn list_dbaas_log_output_metric_tenant_subscription(req: ListDbaasLogOutputM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputMetricTenantSubscription", method: "Ldp/ListDbaasLogOutputMetricTenantSubscription", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/metric/tenant/{tenantId}/subscription")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("tenantId", distilled.to_value(req.tenant_id)), ("resourceName", distilled.told(req.resource_name)), ("resourceType", distilled.told(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_metric_tenant_subscription_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2712,6 +2805,7 @@ pub fn list_dbaas_log_output_metric_tenant_url(req: ListDbaasLogOutputMetricTena
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputMetricTenantUrl", method: "Ldp/ListDbaasLogOutputMetricTenantUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/metric/tenant/{tenantId}/url")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("tenantId", distilled.to_value(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_metric_tenant_url_match(f) }, { res, mode => distilled.json_body<Vec<DbaasLogsUrl>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2739,6 +2833,7 @@ pub fn list_dbaas_log_output_opensearch_alias(req: ListDbaasLogOutputOpensearchA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputOpensearchAlias", method: "Ldp/ListDbaasLogOutputOpensearchAlias", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("namePattern", distilled.told(req.name_pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_opensearch_alias_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2765,6 +2860,7 @@ pub fn list_dbaas_log_output_opensearch_alias_index(req: ListDbaasLogOutputOpens
     target.push("/index")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputOpensearchAliasIndex", method: "Ldp/ListDbaasLogOutputOpensearchAliasIndex", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/index")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_opensearch_alias_index_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2791,6 +2887,7 @@ pub fn list_dbaas_log_output_opensearch_alias_stream(req: ListDbaasLogOutputOpen
     target.push("/stream")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputOpensearchAliasStream", method: "Ldp/ListDbaasLogOutputOpensearchAliasStream", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/stream")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_opensearch_alias_stream_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2817,6 +2914,7 @@ pub fn list_dbaas_log_output_opensearch_alias_url(req: ListDbaasLogOutputOpensea
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputOpensearchAliasUrl", method: "Ldp/ListDbaasLogOutputOpensearchAliasUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}/url")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_opensearch_alias_url_match(f) }, { res, mode => distilled.json_body<Vec<DbaasLogsUrl>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2844,6 +2942,7 @@ pub fn list_dbaas_log_output_opensearch_index(req: ListDbaasLogOutputOpensearchI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputOpensearchIndex", method: "Ldp/ListDbaasLogOutputOpensearchIndex", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/index")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("namePattern", distilled.told(req.name_pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_opensearch_index_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2870,6 +2969,7 @@ pub fn list_dbaas_log_output_opensearch_index_url(req: ListDbaasLogOutputOpensea
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputOpensearchIndexUrl", method: "Ldp/ListDbaasLogOutputOpensearchIndexUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/index/{indexId}/url")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.index_id", .Str(req.index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_opensearch_index_url_match(f) }, { res, mode => distilled.json_body<Vec<DbaasLogsUrl>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2894,6 +2994,7 @@ pub fn list_dbaas_log_output_opensearch_osd(req: ListDbaasLogOutputOpensearchOsd
     target.push("/output/opensearch/osd")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputOpensearchOsd", method: "Ldp/ListDbaasLogOutputOpensearchOsd", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/osd")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_opensearch_osd_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2920,6 +3021,7 @@ pub fn list_dbaas_log_output_opensearch_osd_url(req: ListDbaasLogOutputOpensearc
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogOutputOpensearchOsdUrl", method: "Ldp/ListDbaasLogOutputOpensearchOsdUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/osd/{osdId}/url")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.osd_id", .Str(req.osd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("osdId", distilled.to_value(req.osd_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_output_opensearch_osd_url_match(f) }, { res, mode => distilled.json_body<Vec<DbaasLogsUrl>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2948,6 +3050,7 @@ pub fn list_dbaas_log_role(req: ListDbaasLogRoleRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogRole", method: "Ldp/ListDbaasLogRole", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("namePattern", distilled.told(req.name_pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_role_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2976,6 +3079,7 @@ pub fn list_dbaas_log_role_member(req: ListDbaasLogRoleMemberRequest) -> Vec<str
     target.push("/member")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogRoleMember", method: "Ldp/ListDbaasLogRoleMember", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/member")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_role_member_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3003,6 +3107,7 @@ pub fn list_dbaas_log_role_permission(req: ListDbaasLogRolePermissionRequest) ->
     target.push("/permission")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogRolePermission", method: "Ldp/ListDbaasLogRolePermission", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/permission")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_role_permission_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3023,6 +3128,7 @@ pub fn list_dbaas_logs(req: ListDbaasLogsRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogs", method: "Ldp/ListDbaasLogs", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3048,6 +3154,7 @@ pub fn list_dbaas_log_token(req: ListDbaasLogTokenRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogToken", method: "Ldp/ListDbaasLogToken", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/token")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("namePattern", distilled.told(req.name_pattern))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_token_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3073,6 +3180,7 @@ pub fn list_dbaas_log_url(req: ListDbaasLogUrlRequest) -> Vec<DbaasLogsUrl>
     target.push("/url")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDbaasLogUrl", method: "Ldp/ListDbaasLogUrl", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/url")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dbaas_log_url_match(f) }, { res, mode => distilled.json_body<Vec<DbaasLogsUrl>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3105,6 +3213,7 @@ pub fn put_dbaas_log(req: PutDbaasLogRequest) -> DbaasLogsOperation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLog", method: "Ldp/PutDbaasLog", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3141,6 +3250,7 @@ pub fn put_dbaas_log_cluster(req: PutDbaasLogClusterRequest) -> DbaasLogsOperati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogCluster", method: "Ldp/PutDbaasLogCluster", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/cluster/{clusterId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_cluster_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3185,6 +3295,7 @@ pub fn put_dbaas_log_input(req: PutDbaasLogInputRequest) -> DbaasLogsOperation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogInput", method: "Ldp/PutDbaasLogInput", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_input_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3221,6 +3332,7 @@ pub fn put_dbaas_log_input_configuration_flowgger(req: PutDbaasLogInputConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogInputConfigurationFlowgger", method: "Ldp/PutDbaasLogInputConfigurationFlowgger", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/configuration/flowgger")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_input_configuration_flowgger_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3257,6 +3369,7 @@ pub fn put_dbaas_log_input_configuration_logstash(req: PutDbaasLogInputConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogInputConfigurationLogstash", method: "Ldp/PutDbaasLogInputConfigurationLogstash", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/configuration/logstash")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_input_configuration_logstash_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3291,6 +3404,7 @@ pub fn put_dbaas_log_output_graylog_dashboard(req: PutDbaasLogOutputGraylogDashb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogOutputGraylogDashboard", method: "Ldp/PutDbaasLogOutputGraylogDashboard", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/dashboard/{dashboardId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.dashboard_id", .Str(req.dashboard_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_output_graylog_dashboard_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3337,6 +3451,7 @@ pub fn put_dbaas_log_output_graylog_stream(req: PutDbaasLogOutputGraylogStreamRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogOutputGraylogStream", method: "Ldp/PutDbaasLogOutputGraylogStream", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_output_graylog_stream_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3385,6 +3500,7 @@ pub fn put_dbaas_log_output_graylog_stream_alert(req: PutDbaasLogOutputGraylogSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogOutputGraylogStreamAlert", method: "Ldp/PutDbaasLogOutputGraylogStreamAlert", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/graylog/stream/{streamId}/alert/{alertId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.stream_id", .Str(req.stream_id.clone())), ("ovh.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("streamId", distilled.to_value(req.stream_id)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_output_graylog_stream_alert_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3423,6 +3539,7 @@ pub fn put_dbaas_log_output_metric_tenant(req: PutDbaasLogOutputMetricTenantRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogOutputMetricTenant", method: "Ldp/PutDbaasLogOutputMetricTenant", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/metric/tenant/{tenantId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("tenantId", distilled.to_value(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_output_metric_tenant_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3457,6 +3574,7 @@ pub fn put_dbaas_log_output_opensearch_alias(req: PutDbaasLogOutputOpensearchAli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogOutputOpensearchAlias", method: "Ldp/PutDbaasLogOutputOpensearchAlias", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/alias/{aliasId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("aliasId", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_output_opensearch_alias_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3491,6 +3609,7 @@ pub fn put_dbaas_log_output_opensearch_index(req: PutDbaasLogOutputOpensearchInd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogOutputOpensearchIndex", method: "Ldp/PutDbaasLogOutputOpensearchIndex", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/index/{indexId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.index_id", .Str(req.index_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("indexId", distilled.to_value(req.index_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_output_opensearch_index_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3524,6 +3643,7 @@ pub fn put_dbaas_log_output_opensearch_osd(req: PutDbaasLogOutputOpensearchOsdRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogOutputOpensearchOsd", method: "Ldp/PutDbaasLogOutputOpensearchOsd", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/output/opensearch/osd/{osdId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.osd_id", .Str(req.osd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("osdId", distilled.to_value(req.osd_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_output_opensearch_osd_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3558,6 +3678,7 @@ pub fn put_dbaas_log_role(req: PutDbaasLogRoleRequest) -> DbaasLogsOperation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogRole", method: "Ldp/PutDbaasLogRole", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_role_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3593,6 +3714,7 @@ pub fn put_dbaas_log_role_member(req: PutDbaasLogRoleMemberRequest) -> DbaasLogs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogRoleMember", method: "Ldp/PutDbaasLogRoleMember", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/role/{roleId}/member/{username}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.role_id", .Str(req.role_id.clone())), ("ovh.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("roleId", distilled.to_value(req.role_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dbaas_log_role_member_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3619,6 +3741,7 @@ pub fn put_dbaas_log_service_infos(req: PutDbaasLogServiceInfosRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDbaasLogServiceInfos", method: "Ldp/PutDbaasLogServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3643,6 +3766,7 @@ pub fn restart_dbaas_logs_input(req: RestartDbaasLogsInputRequest) -> DbaasLogsO
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RestartDbaasLogsInput", method: "Ldp/RestartDbaasLogsInput", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/restart")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_dbaas_logs_input_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3671,6 +3795,7 @@ pub fn start_dbaas_logs_input(req: StartDbaasLogsInputRequest) -> DbaasLogsOpera
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.StartDbaasLogsInput", method: "Ldp/StartDbaasLogsInput", system: "ovh-api", attributes: [("url.template", .Str("/dbaas/logs/{serviceName}/input/{inputId}/start")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.input_id", .Str(req.input_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("inputId", distilled.to_value(req.input_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_dbaas_logs_input_match(f) }, { res, mode => distilled.json_body<DbaasLogsOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

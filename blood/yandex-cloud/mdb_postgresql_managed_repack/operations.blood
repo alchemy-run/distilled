@@ -25,6 +25,7 @@ pub fn launch_repack(req: LaunchRepackRequest) -> LaunchRepackResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.LaunchRepack", method: "ManagedRepackService/LaunchRepack", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-postgresql/v1/clusters/{clusterId}:managedRepack_launch")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<LaunchRepackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn list_running_repacks(req: ListRunningRepacksRequest) -> ListRunningRepack
     target.push(":managedRepack_list_running")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRunningRepacks", method: "ManagedRepackService/ListRunningRepacks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-postgresql/v1/clusters/{clusterId}:managedRepack_list_running")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRunningRepacksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn terminate_repack(req: TerminateRepackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.TerminateRepack", method: "ManagedRepackService/TerminateRepack", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-postgresql/v1/clusters/{clusterId}:managedRepack_terminate")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

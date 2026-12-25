@@ -35,6 +35,7 @@ pub fn create_field_note(req: CreateFieldNoteRequest) -> FieldNote
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFieldNote", method: "FieldNotes/CreateFieldNote", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/field_notes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FieldNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn field_notes_destroy(req: FieldNotesDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.FieldNotesDestroy", method: "FieldNotes/FieldNotesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/field_notes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn get_field_note(req: GetFieldNoteRequest) -> FieldNote
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetFieldNote", method: "FieldNotes/GetFieldNote", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/field_notes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FieldNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn list_field_notes(req: ListFieldNotesRequest) -> PaginatedFieldNoteList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFieldNotes", method: "FieldNotes/ListFieldNotes", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/field_notes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("field_note_status", distilled.told(req.field_note_status)), ("host", distilled.told(req.host)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedFieldNoteList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn update_field_note(req: UpdateFieldNoteRequest) -> FieldNote
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateFieldNote", method: "FieldNotes/UpdateFieldNote", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/field_notes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FieldNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -174,6 +179,7 @@ pub fn update_field_notes_partial(req: UpdateFieldNotesPartialRequest) -> FieldN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateFieldNotesPartial", method: "FieldNotes/UpdateFieldNotesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/field_notes/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FieldNote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -40,6 +40,7 @@ pub fn close_cases(req: CloseCasesRequest) -> Case
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsupport.CloseCases", method: "cloudsupport/CloseCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}:close")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_cases_match(f) }, { res, mode => distilled.json_body<Case>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +113,7 @@ pub fn create_cases(req: CreateCasesRequest) -> Case
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsupport.CreateCases", method: "cloudsupport/CreateCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+parent}/cases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cases_match(f) }, { res, mode => distilled.json_body<Case>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +166,7 @@ pub fn create_cases_comments(req: CreateCasesCommentsRequest) -> Comment
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsupport.CreateCasesComments", method: "cloudsupport/CreateCasesComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+parent}/comments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cases_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +223,7 @@ pub fn create_organizations_support_event_subscriptions(req: CreateOrganizations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsupport.CreateOrganizationsSupportEventSubscriptions", method: "cloudsupport/CreateOrganizationsSupportEventSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+parent}/supportEventSubscriptions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_support_event_subscriptions_match(f) }, { res, mode => distilled.json_body<SupportEventSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +265,7 @@ pub fn delete_organizations_support_event_subscriptions(req: DeleteOrganizations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudsupport.DeleteOrganizationsSupportEventSubscriptions", method: "cloudsupport/DeleteOrganizationsSupportEventSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_support_event_subscriptions_match(f) }, { res, mode => distilled.json_body<SupportEventSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn download_media(req: DownloadMediaRequest) -> Media
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.DownloadMedia", method: "cloudsupport/DownloadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}:download")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["downloadExternalReadToken", "readToken"], []) }
     match move distilled.execute(op, to, call, { f => download_media_match(f) }, { res, mode => distilled.json_body<Media>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +358,7 @@ pub fn escalate_cases(req: EscalateCasesRequest) -> Case
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsupport.EscalateCases", method: "cloudsupport/EscalateCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}:escalate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => escalate_cases_match(f) }, { res, mode => distilled.json_body<Case>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +406,7 @@ pub fn expunge_organizations_support_event_subscriptions(req: ExpungeOrganizatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsupport.ExpungeOrganizationsSupportEventSubscriptions", method: "cloudsupport/ExpungeOrganizationsSupportEventSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}:expunge")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => expunge_organizations_support_event_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +444,7 @@ pub fn get_cases(req: GetCasesRequest) -> Case
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.GetCases", method: "cloudsupport/GetCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cases_match(f) }, { res, mode => distilled.json_body<Case>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +482,7 @@ pub fn get_cases_attachments(req: GetCasesAttachmentsRequest) -> Attachment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.GetCasesAttachments", method: "cloudsupport/GetCasesAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cases_attachments_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +519,7 @@ pub fn get_cases_comments(req: GetCasesCommentsRequest) -> Comment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.GetCasesComments", method: "cloudsupport/GetCasesComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cases_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +558,7 @@ pub fn get_feed_cases(req: GetFeedCasesRequest) -> ShowFeedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.GetFeedCases", method: "cloudsupport/GetFeedCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+parent}:showFeed")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feed_cases_match(f) }, { res, mode => distilled.json_body<ShowFeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +612,7 @@ pub fn get_organizations_support_event_subscriptions(req: GetOrganizationsSuppor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.GetOrganizationsSupportEventSubscriptions", method: "cloudsupport/GetOrganizationsSupportEventSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_support_event_subscriptions_match(f) }, { res, mode => distilled.json_body<SupportEventSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -650,6 +663,7 @@ pub fn list_cases(req: ListCasesRequest) -> ListCasesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.ListCases", method: "cloudsupport/ListCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+parent}/cases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("productLine", distilled.told(req.product_line)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cases_match(f) }, { res, mode => distilled.json_body<ListCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +722,7 @@ pub fn list_cases_attachments(req: ListCasesAttachmentsRequest) -> ListAttachmen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.ListCasesAttachments", method: "cloudsupport/ListCasesAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+parent}/attachments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cases_attachments_match(f) }, { res, mode => distilled.json_body<ListAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -766,6 +781,7 @@ pub fn list_cases_comments(req: ListCasesCommentsRequest) -> ListCommentsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.ListCasesComments", method: "cloudsupport/ListCasesComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+parent}/comments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cases_comments_match(f) }, { res, mode => distilled.json_body<ListCommentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +846,7 @@ pub fn list_organizations_support_event_subscriptions(req: ListOrganizationsSupp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.ListOrganizationsSupportEventSubscriptions", method: "cloudsupport/ListOrganizationsSupportEventSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+parent}/supportEventSubscriptions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showDeleted", distilled.told(req.show_deleted)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_support_event_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSupportEventSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -907,6 +924,7 @@ pub fn patch_cases(req: PatchCasesRequest) -> Case
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsupport.PatchCases", method: "cloudsupport/PatchCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_cases_match(f) }, { res, mode => distilled.json_body<Case>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -965,6 +983,7 @@ pub fn patch_organizations_support_event_subscriptions(req: PatchOrganizationsSu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsupport.PatchOrganizationsSupportEventSubscriptions", method: "cloudsupport/PatchOrganizationsSupportEventSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_support_event_subscriptions_match(f) }, { res, mode => distilled.json_body<SupportEventSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1018,6 +1037,7 @@ pub fn search_case_classifications(req: SearchCaseClassificationsRequest) -> Sea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.SearchCaseClassifications", method: "cloudsupport/SearchCaseClassifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/caseClassifications:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("product.productLine", distilled.told(req.product_product_line)), ("query", distilled.told(req.query)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_case_classifications_match(f) }, { res, mode => distilled.json_body<SearchCaseClassificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1100,7 @@ pub fn search_cases(req: SearchCasesRequest) -> SearchCasesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudsupport.SearchCases", method: "cloudsupport/SearchCases", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/cases:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("query", distilled.told(req.query)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.told(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_cases_match(f) }, { res, mode => distilled.json_body<SearchCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1141,6 +1162,7 @@ pub fn undelete_organizations_support_event_subscriptions(req: UndeleteOrganizat
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudsupport.UndeleteOrganizationsSupportEventSubscriptions", method: "cloudsupport/UndeleteOrganizationsSupportEventSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+name}:undelete")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_organizations_support_event_subscriptions_match(f) }, { res, mode => distilled.json_body<SupportEventSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1221,7 @@ pub fn upload_media(req: UploadMediaRequest) -> Attachment
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://cloudsupport.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Cloudsupport.UploadMedia", method: "cloudsupport/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudsupport")), ("url.template", .Str("v2beta/{+parent}/attachments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<Attachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

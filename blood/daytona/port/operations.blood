@@ -15,6 +15,7 @@ pub fn get_ports(req: GetPortsRequest) -> PortList
     let target: str = "/port"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetPorts", method: "Port/GetPorts", system: "daytona-api", attributes: [("url.template", .Str("/port"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<PortList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn is_port_in_use(req: IsPortInUseRequest) -> IsPortInUseResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/port/{port}/in-use"))]
     distilled.set_fact(mut facts, "daytona.port", .Int(req.port))
     let op = described(distilled.Operation { name: "Daytona.IsPortInUse", method: "Port/IsPortInUse", system: "daytona-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("port", distilled.to_value(req.port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<IsPortInUseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

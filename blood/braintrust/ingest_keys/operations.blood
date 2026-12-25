@@ -32,6 +32,7 @@ pub fn create_ingest_key(req: CreateIngestKeyRequest) -> CreateIngestKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateIngestKey", method: "IngestKeys/CreateIngestKey", system: "braintrust-api", attributes: [("url.template", .Str("/v1/ingest_key"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => create_ingest_key_match(f) }, { res, mode => distilled.json_body<CreateIngestKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_ingest_key(req: DeleteIngestKeyRequest) -> IngestKey
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteIngestKey", method: "IngestKeys/DeleteIngestKey", system: "braintrust-api", attributes: [("url.template", .Str("/v1/ingest_key/{id}")), ("braintrust.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ingest_key_match(f) }, { res, mode => distilled.json_body<IngestKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn list_ingest_keys(req: ListIngestKeysRequest) -> ListIngestKeysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.ListIngestKeys", method: "IngestKeys/ListIngestKeys", system: "braintrust-api", attributes: [("url.template", .Str("/v1/ingest_key"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before))], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => list_ingest_keys_match(f) }, { res, mode => distilled.json_body<ListIngestKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

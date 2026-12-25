@@ -25,6 +25,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> WebhookCreation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CreateWebhook", method: "Webhooks/CreateWebhook", system: "e2b-api", attributes: [("url.template", .Str("/events/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["signatureSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<WebhookCreation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> ()
     distilled.push_label(mut target, "webhookID", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "E2b.DeleteWebhook", method: "Webhooks/DeleteWebhook", system: "e2b-api", attributes: [("url.template", .Str("/events/webhooks/{webhookID}")), ("e2b.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookID", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> WebhookDetail
     distilled.push_label(mut target, "webhookID", req.webhook_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetWebhook", method: "Webhooks/GetWebhook", system: "e2b-api", attributes: [("url.template", .Str("/events/webhooks/{webhookID}")), ("e2b.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookID", distilled.to_value(req.webhook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<WebhookDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn get_webhook_stats(req: GetWebhookStatsRequest) -> WebhookDeliveryStats
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetWebhookStats", method: "Webhooks/GetWebhookStats", system: "e2b-api", attributes: [("url.template", .Str("/events/webhooks/{webhookID}/stats")), ("e2b.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookID", distilled.to_value(req.webhook_id)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<WebhookDeliveryStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn list_webhook_deliveries(req: ListWebhookDeliveriesRequest) -> WebhookDeli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListWebhookDeliveries", method: "Webhooks/ListWebhookDeliveries", system: "e2b-api", attributes: [("url.template", .Str("/events/webhooks/{webhookID}/deliveries")), ("e2b.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookID", distilled.to_value(req.webhook_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("orderAsc", distilled.told(req.order_asc)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("deliveryStatus", distilled.told(req.delivery_status)), ("eventType", distilled.told(req.event_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<WebhookDeliveriesListPayload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> Vec<WebhookDetail>
     let target: str = "/events/webhooks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListWebhooks", method: "Webhooks/ListWebhooks", system: "e2b-api", attributes: [("url.template", .Str("/events/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<WebhookDetail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -157,6 +163,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> WebhookDetail
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "E2b.UpdateWebhook", method: "Webhooks/UpdateWebhook", system: "e2b-api", attributes: [("url.template", .Str("/events/webhooks/{webhookID}")), ("e2b.webhook_id", .Str(req.webhook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookID", distilled.to_value(req.webhook_id))], ["signatureSecret"], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<WebhookDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

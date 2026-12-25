@@ -31,6 +31,7 @@ pub fn cancel_conditional_credit(req: CancelConditionalCreditRequest) -> CancelC
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Billingbenefits.CancelConditionalCredit", method: "Billingbenefits/CancelConditionalCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits/{conditionalCreditName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.conditional_credit_name", .Str(req.conditional_credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("conditionalCreditName", distilled.to_value(req.conditional_credit_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_conditional_credit_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn cancel_credit(req: CancelCreditRequest) -> CancelCreditResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Billingbenefits.CancelCredit", method: "Billingbenefits/CancelCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_credit_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn cancel_discount(req: CancelDiscountRequest) -> CancelDiscountResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Billingbenefits.CancelDiscount", method: "Billingbenefits/CancelDiscount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/discounts/{discountName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.discount_name", .Str(req.discount_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("discountName", distilled.to_value(req.discount_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_discount_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn cancel_macc(req: CancelMaccRequest) -> CancelMaccResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Billingbenefits.CancelMacc", method: "Billingbenefits/CancelMacc", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_macc_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -162,6 +166,7 @@ pub fn conditional_credits_create_or_update(req: ConditionalCreditsCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.ConditionalCreditsCreateOrUpdate", method: "Billingbenefits/ConditionalCreditsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits/{conditionalCreditName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.conditional_credit_name", .Str(req.conditional_credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("conditionalCreditName", distilled.to_value(req.conditional_credit_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => conditional_credits_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -204,6 +209,7 @@ pub fn create_credit(req: CreateCreditRequest) -> CreateCreditResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.CreateCredit", method: "Billingbenefits/CreateCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_credit_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +251,7 @@ pub fn create_discount(req: CreateDiscountRequest) -> CreateDiscountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.CreateDiscount", method: "Billingbenefits/CreateDiscount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/discounts/{discountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.discount_name", .Str(req.discount_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("discountName", distilled.to_value(req.discount_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_discount_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -286,6 +293,7 @@ pub fn create_free_service(req: CreateFreeServiceRequest) -> CreateFreeServiceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.CreateFreeService", method: "Billingbenefits/CreateFreeService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/freeServices/{freeServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.free_service_name", .Str(req.free_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("freeServiceName", distilled.to_value(req.free_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_free_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -327,6 +335,7 @@ pub fn create_macc(req: CreateMaccRequest) -> CreateMaccResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.CreateMacc", method: "Billingbenefits/CreateMacc", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_macc_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -359,6 +368,7 @@ pub fn create_reservation_order_alias(req: CreateReservationOrderAliasRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.CreateReservationOrderAlias", method: "Billingbenefits/CreateReservationOrderAlias", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/reservationOrderAliases/{reservationOrderAliasName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.reservation_order_alias_name", .Str(req.reservation_order_alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderAliasName", distilled.to_value(req.reservation_order_alias_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_reservation_order_alias_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -392,6 +402,7 @@ pub fn create_savings_plan_order_alias(req: CreateSavingsPlanOrderAliasRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.CreateSavingsPlanOrderAlias", method: "Billingbenefits/CreateSavingsPlanOrderAlias", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlanOrderAliases/{savingsPlanOrderAliasName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.savings_plan_order_alias_name", .Str(req.savings_plan_order_alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderAliasName", distilled.to_value(req.savings_plan_order_alias_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_savings_plan_order_alias_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -427,6 +438,7 @@ pub fn create_source(req: CreateSourceRequest) -> CreateSourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.CreateSource", method: "Billingbenefits/CreateSource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}/sources/{sourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone())), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name)), ("sourceName", distilled.to_value(req.source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -461,6 +473,7 @@ pub fn credits_change_sponsor(req: CreditsChangeSponsorRequest) -> CreditsChange
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.CreditsChangeSponsor", method: "Billingbenefits/CreditsChangeSponsor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}/changeSponsor")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => credits_change_sponsor_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -489,6 +502,7 @@ pub fn delete_conditional_credit(req: DeleteConditionalCreditRequest) -> DeleteC
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Billingbenefits.DeleteConditionalCredit", method: "Billingbenefits/DeleteConditionalCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits/{conditionalCreditName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.conditional_credit_name", .Str(req.conditional_credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("conditionalCreditName", distilled.to_value(req.conditional_credit_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_conditional_credit_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -517,6 +531,7 @@ pub fn delete_credit(req: DeleteCreditRequest) -> DeleteCreditResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Billingbenefits.DeleteCredit", method: "Billingbenefits/DeleteCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_credit_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -545,6 +560,7 @@ pub fn delete_discount(req: DeleteDiscountRequest) -> DeleteDiscountResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Billingbenefits.DeleteDiscount", method: "Billingbenefits/DeleteDiscount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/discounts/{discountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.discount_name", .Str(req.discount_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("discountName", distilled.to_value(req.discount_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_discount_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -574,6 +590,7 @@ pub fn delete_free_service(req: DeleteFreeServiceRequest) -> DeleteFreeServiceRe
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Billingbenefits.DeleteFreeService", method: "Billingbenefits/DeleteFreeService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/freeServices/{freeServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.free_service_name", .Str(req.free_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("freeServiceName", distilled.to_value(req.free_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_free_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -602,6 +619,7 @@ pub fn delete_macc(req: DeleteMaccRequest) -> DeleteMaccResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Billingbenefits.DeleteMacc", method: "Billingbenefits/DeleteMacc", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_macc_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -624,6 +642,7 @@ pub fn delete_source(req: DeleteSourceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Billingbenefits.DeleteSource", method: "Billingbenefits/DeleteSource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}/sources/{sourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone())), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name)), ("sourceName", distilled.to_value(req.source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -642,6 +661,7 @@ pub fn get_billing_account_catalog_groups_ops(req: GetBillingAccountCatalogGroup
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetBillingAccountCatalogGroupsOps", method: "Billingbenefits/GetBillingAccountCatalogGroupsOps", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/providers/Microsoft.BillingBenefits/catalogGroups/{catalogGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.billing_account_name", .Str(req.billing_account_name.clone())), ("azure.catalog_group_name", .Str(req.catalog_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountName", distilled.to_value(req.billing_account_name)), ("catalogGroupName", distilled.to_value(req.catalog_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBillingAccountCatalogGroupsOpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -662,6 +682,7 @@ pub fn get_billing_profile_catalog_groups_ops(req: GetBillingProfileCatalogGroup
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetBillingProfileCatalogGroupsOps", method: "Billingbenefits/GetBillingProfileCatalogGroupsOps", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/providers/Microsoft.BillingBenefits/catalogGroups/{catalogGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.billing_account_name", .Str(req.billing_account_name.clone())), ("azure.billing_profile_name", .Str(req.billing_profile_name.clone())), ("azure.catalog_group_name", .Str(req.catalog_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountName", distilled.to_value(req.billing_account_name)), ("billingProfileName", distilled.to_value(req.billing_profile_name)), ("catalogGroupName", distilled.to_value(req.catalog_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBillingProfileCatalogGroupsOpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -682,6 +703,7 @@ pub fn get_conditional_credit(req: GetConditionalCreditRequest) -> GetConditiona
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetConditionalCredit", method: "Billingbenefits/GetConditionalCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits/{conditionalCreditName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.conditional_credit_name", .Str(req.conditional_credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("conditionalCreditName", distilled.to_value(req.conditional_credit_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConditionalCreditResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -704,6 +726,7 @@ pub fn get_conditional_credit_contributor_from_primary(req: GetConditionalCredit
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetConditionalCreditContributorFromPrimary", method: "Billingbenefits/GetConditionalCreditContributorFromPrimary", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits/{conditionalCreditName}/contributors/{contributorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.conditional_credit_name", .Str(req.conditional_credit_name.clone())), ("azure.contributor_name", .Str(req.contributor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("conditionalCreditName", distilled.to_value(req.conditional_credit_name)), ("contributorName", distilled.to_value(req.contributor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConditionalCreditContributorFromPrimaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -726,6 +749,7 @@ pub fn get_conditional_credit_transaction(req: GetConditionalCreditTransactionRe
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetConditionalCreditTransaction", method: "Billingbenefits/GetConditionalCreditTransaction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits/{conditionalCreditName}/transactions/{transactionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.conditional_credit_name", .Str(req.conditional_credit_name.clone())), ("azure.transaction_name", .Str(req.transaction_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("conditionalCreditName", distilled.to_value(req.conditional_credit_name)), ("transactionName", distilled.to_value(req.transaction_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConditionalCreditTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -748,6 +772,7 @@ pub fn get_contributor_from_primary(req: GetContributorFromPrimaryRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetContributorFromPrimary", method: "Billingbenefits/GetContributorFromPrimary", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}/contributors/{contributorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone())), ("azure.contributor_name", .Str(req.contributor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name)), ("contributorName", distilled.to_value(req.contributor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetContributorFromPrimaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -768,6 +793,7 @@ pub fn get_credit(req: GetCreditRequest) -> GetCreditResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetCredit", method: "Billingbenefits/GetCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCreditResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -790,6 +816,7 @@ pub fn get_credit_transaction(req: GetCreditTransactionRequest) -> GetCreditTran
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetCreditTransaction", method: "Billingbenefits/GetCreditTransaction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}/transactions/{transactionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone())), ("azure.transaction_name", .Str(req.transaction_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name)), ("transactionName", distilled.to_value(req.transaction_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCreditTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -810,6 +837,7 @@ pub fn get_discount(req: GetDiscountRequest) -> GetDiscountResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetDiscount", method: "Billingbenefits/GetDiscount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/discounts/{discountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.discount_name", .Str(req.discount_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("discountName", distilled.to_value(req.discount_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDiscountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -830,6 +858,7 @@ pub fn get_free_service(req: GetFreeServiceRequest) -> GetFreeServiceResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetFreeService", method: "Billingbenefits/GetFreeService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/freeServices/{freeServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.free_service_name", .Str(req.free_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("freeServiceName", distilled.to_value(req.free_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFreeServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -850,6 +879,7 @@ pub fn get_macc(req: GetMaccRequest) -> GetMaccResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetMacc", method: "Billingbenefits/GetMacc", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMaccResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -872,6 +902,7 @@ pub fn get_macc_transaction(req: GetMaccTransactionRequest) -> GetMaccTransactio
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetMaccTransaction", method: "Billingbenefits/GetMaccTransaction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}/transactions/{transactionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone())), ("azure.transaction_name", .Str(req.transaction_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name)), ("transactionName", distilled.to_value(req.transaction_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMaccTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -888,6 +919,7 @@ pub fn get_reservation_order_alias(req: GetReservationOrderAliasRequest) -> GetR
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetReservationOrderAlias", method: "Billingbenefits/GetReservationOrderAlias", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/reservationOrderAliases/{reservationOrderAliasName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.reservation_order_alias_name", .Str(req.reservation_order_alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderAliasName", distilled.to_value(req.reservation_order_alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetReservationOrderAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -909,6 +941,7 @@ pub fn get_savings_plan(req: GetSavingsPlanRequest) -> GetSavingsPlanResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetSavingsPlan", method: "Billingbenefits/GetSavingsPlan", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/savingsPlans/{savingsPlanId}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone())), ("azure.savings_plan_id", .Str(req.savings_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id)), ("savingsPlanId", distilled.to_value(req.savings_plan_id)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSavingsPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -928,6 +961,7 @@ pub fn get_savings_plan_order(req: GetSavingsPlanOrderRequest) -> GetSavingsPlan
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetSavingsPlanOrder", method: "Billingbenefits/GetSavingsPlanOrder", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSavingsPlanOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -944,6 +978,7 @@ pub fn get_savings_plan_order_alias(req: GetSavingsPlanOrderAliasRequest) -> Get
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetSavingsPlanOrderAlias", method: "Billingbenefits/GetSavingsPlanOrderAlias", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlanOrderAliases/{savingsPlanOrderAliasName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.savings_plan_order_alias_name", .Str(req.savings_plan_order_alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderAliasName", distilled.to_value(req.savings_plan_order_alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSavingsPlanOrderAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -966,6 +1001,7 @@ pub fn get_source(req: GetSourceRequest) -> GetSourceResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetSource", method: "Billingbenefits/GetSource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}/sources/{sourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone())), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name)), ("sourceName", distilled.to_value(req.source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -984,6 +1020,7 @@ pub fn get_subscription_catalog_groups_ops(req: GetSubscriptionCatalogGroupsOpsR
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Billingbenefits.GetSubscriptionCatalogGroupsOps", method: "Billingbenefits/GetSubscriptionCatalogGroupsOps", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.BillingBenefits/catalogGroups/{catalogGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.catalog_group_name", .Str(req.catalog_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("catalogGroupName", distilled.to_value(req.catalog_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSubscriptionCatalogGroupsOpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1002,6 +1039,7 @@ pub fn list_applicable_maccs(req: ListApplicableMaccsRequest) -> ApplicableMaccL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListApplicableMaccs", method: "Billingbenefits/ListApplicableMaccs", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableMaccs")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.billing_account_id", .Str(req.billing_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicableMaccList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1057,6 +1095,7 @@ pub fn list_billing_account_catalog_groups_ops(req: ListBillingAccountCatalogGro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListBillingAccountCatalogGroupsOps", method: "Billingbenefits/ListBillingAccountCatalogGroupsOps", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/providers/Microsoft.BillingBenefits/catalogGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.billing_account_name", .Str(req.billing_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountName", distilled.to_value(req.billing_account_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CatalogGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1114,6 +1153,7 @@ pub fn list_billing_profile_catalog_groups_ops(req: ListBillingProfileCatalogGro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListBillingProfileCatalogGroupsOps", method: "Billingbenefits/ListBillingProfileCatalogGroupsOps", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Billing/billingAccounts/{billingAccountName}/billingProfiles/{billingProfileName}/providers/Microsoft.BillingBenefits/catalogGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.billing_account_name", .Str(req.billing_account_name.clone())), ("azure.billing_profile_name", .Str(req.billing_profile_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountName", distilled.to_value(req.billing_account_name)), ("billingProfileName", distilled.to_value(req.billing_profile_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CatalogGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1168,6 +1208,7 @@ pub fn list_conditional_credit_by_resource_group(req: ListConditionalCreditByRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListConditionalCreditByResourceGroup", method: "Billingbenefits/ListConditionalCreditByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConditionalCreditList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1220,6 +1261,7 @@ pub fn list_conditional_credit_by_subscription(req: ListConditionalCreditBySubsc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListConditionalCreditBySubscription", method: "Billingbenefits/ListConditionalCreditBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.BillingBenefits/conditionalCredits")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConditionalCreditList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1274,6 +1316,7 @@ pub fn list_conditional_credit_contributor_from_applicable_conditional_credit(re
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListConditionalCreditContributorFromApplicableConditionalCredit", method: "Billingbenefits/ListConditionalCreditContributorFromApplicableConditionalCredit", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableConditionalCredits/{systemId}/providers/microsoft.BillingBenefits/applicableContributors")), ("azure.resource_provider.namespace", .Str("microsoft.BillingBenefits")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.system_id", .Str(req.system_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("systemId", distilled.to_value(req.system_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConditionalCreditContributorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1330,6 +1373,7 @@ pub fn list_conditional_credit_contributor_from_primary(req: ListConditionalCred
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListConditionalCreditContributorFromPrimary", method: "Billingbenefits/ListConditionalCreditContributorFromPrimary", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits/{conditionalCreditName}/contributors")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.conditional_credit_name", .Str(req.conditional_credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("conditionalCreditName", distilled.to_value(req.conditional_credit_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConditionalCreditContributorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1383,6 +1427,7 @@ pub fn list_conditional_credits_scope(req: ListConditionalCreditsScopeRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListConditionalCreditsScope", method: "Billingbenefits/ListConditionalCreditsScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.BillingBenefits/applicableConditionalCredits")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConditionalCreditList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1439,6 +1484,7 @@ pub fn list_conditional_credit_transaction_by_parent(req: ListConditionalCreditT
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListConditionalCreditTransactionByParent", method: "Billingbenefits/ListConditionalCreditTransactionByParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits/{conditionalCreditName}/transactions")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.conditional_credit_name", .Str(req.conditional_credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("conditionalCreditName", distilled.to_value(req.conditional_credit_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConditionalCreditTransactionsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1493,6 +1539,7 @@ pub fn list_contributor_from_applicable_macc(req: ListContributorFromApplicableM
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListContributorFromApplicableMacc", method: "Billingbenefits/ListContributorFromApplicableMacc", system: "azure-api", attributes: [("url.template", .Str("/providers/microsoft.Billing/billingAccounts/{billingAccountId}/providers/Microsoft.BillingBenefits/applicableMaccs/{systemId}/providers/microsoft.BillingBenefits/applicableContributors")), ("azure.resource_provider.namespace", .Str("microsoft.BillingBenefits")), ("azure.billing_account_id", .Str(req.billing_account_id.clone())), ("azure.system_id", .Str(req.system_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("billingAccountId", distilled.to_value(req.billing_account_id)), ("systemId", distilled.to_value(req.system_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContributorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1549,6 +1596,7 @@ pub fn list_contributor_from_primary(req: ListContributorFromPrimaryRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListContributorFromPrimary", method: "Billingbenefits/ListContributorFromPrimary", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}/contributors")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContributorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1602,6 +1650,7 @@ pub fn list_credit_applicable(req: ListCreditApplicableRequest) -> CreditsList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListCreditApplicable", method: "Billingbenefits/ListCreditApplicable", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.BillingBenefits/applicableCredits")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreditsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1656,6 +1705,7 @@ pub fn list_credit_by_resource_group(req: ListCreditByResourceGroupRequest) -> C
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListCreditByResourceGroup", method: "Billingbenefits/ListCreditByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreditsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1708,6 +1758,7 @@ pub fn list_credit_by_subscription(req: ListCreditBySubscriptionRequest) -> Cred
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListCreditBySubscription", method: "Billingbenefits/ListCreditBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.BillingBenefits/credits")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreditsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1764,6 +1815,7 @@ pub fn list_credit_transaction_by_parent(req: ListCreditTransactionByParentReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListCreditTransactionByParent", method: "Billingbenefits/ListCreditTransactionByParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}/transactions")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TransactionsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1818,6 +1870,7 @@ pub fn list_discounts_resource_group(req: ListDiscountsResourceGroupRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListDiscountsResourceGroup", method: "Billingbenefits/ListDiscountsResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/discounts")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiscountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1871,6 +1924,7 @@ pub fn list_discounts_scope(req: ListDiscountsScopeRequest) -> DiscountList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListDiscountsScope", method: "Billingbenefits/ListDiscountsScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.BillingBenefits/applicableDiscounts")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiscountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1923,6 +1977,7 @@ pub fn list_discounts_subscription(req: ListDiscountsSubscriptionRequest) -> Dis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListDiscountsSubscription", method: "Billingbenefits/ListDiscountsSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.BillingBenefits/discounts")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiscountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1977,6 +2032,7 @@ pub fn list_free_service_by_resource_group(req: ListFreeServiceByResourceGroupRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListFreeServiceByResourceGroup", method: "Billingbenefits/ListFreeServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/freeServices")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FreeServicesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2029,6 +2085,7 @@ pub fn list_free_service_by_subscription(req: ListFreeServiceBySubscriptionReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListFreeServiceBySubscription", method: "Billingbenefits/ListFreeServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.BillingBenefits/freeServices")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FreeServicesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2083,6 +2140,7 @@ pub fn list_macc_by_resource_group(req: ListMaccByResourceGroupRequest) -> MaccL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListMaccByResourceGroup", method: "Billingbenefits/ListMaccByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MaccList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2135,6 +2193,7 @@ pub fn list_macc_by_subscription(req: ListMaccBySubscriptionRequest) -> MaccList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListMaccBySubscription", method: "Billingbenefits/ListMaccBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.BillingBenefits/maccs")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MaccList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2191,6 +2250,7 @@ pub fn list_macc_transaction_by_parent(req: ListMaccTransactionByParentRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListMaccTransactionByParent", method: "Billingbenefits/ListMaccTransactionByParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}/transactions")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MaccTransactionsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2241,6 +2301,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListOperations", method: "Billingbenefits/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2293,6 +2354,7 @@ pub fn list_savings_plan(req: ListSavingsPlanRequest) -> SavingsPlanModelList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListSavingsPlan", method: "Billingbenefits/ListSavingsPlan", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/savingsPlans")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SavingsPlanModelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2361,6 +2423,7 @@ pub fn list_savings_plan_all(req: ListSavingsPlanAllRequest) -> SavingsPlanModel
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListSavingsPlanAll", method: "Billingbenefits/ListSavingsPlanAll", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlans")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("refreshSummary", distilled.told(req.refresh_summary)), ("$$skiptoken", distilled.told(req.skiptoken)), ("selectedState", distilled.told(req.selected_state)), ("take", distilled.told(req.take)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SavingsPlanModelListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2411,6 +2474,7 @@ pub fn list_savings_plan_order(req: ListSavingsPlanOrderRequest) -> SavingsPlanO
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListSavingsPlanOrder", method: "Billingbenefits/ListSavingsPlanOrder", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlanOrders")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SavingsPlanOrderModelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2466,6 +2530,7 @@ pub fn list_seller_resource(req: ListSellerResourceRequest) -> Vec<Macc>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.ListSellerResource", method: "Billingbenefits/ListSellerResource", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/listSellerResources")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<Macc>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2488,6 +2553,7 @@ pub fn list_source_by_credit(req: ListSourceByCreditRequest) -> CreditSourcesLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListSourceByCredit", method: "Billingbenefits/ListSourceByCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}/sources")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreditSourcesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2543,6 +2609,7 @@ pub fn list_subscription_catalog_groups_ops(req: ListSubscriptionCatalogGroupsOp
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-06-01")? }
     let op = described(distilled.Operation { name: "Billingbenefits.ListSubscriptionCatalogGroupsOps", method: "Billingbenefits/ListSubscriptionCatalogGroupsOps", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.BillingBenefits/catalogGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CatalogGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2614,6 +2681,7 @@ pub fn maccs_charge_shortfall(req: MaccsChargeShortfallRequest) -> MaccsChargeSh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.MaccsChargeShortfall", method: "Billingbenefits/MaccsChargeShortfall", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}/chargeShortfall")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => maccs_charge_shortfall_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2645,6 +2713,7 @@ pub fn maccs_write_off(req: MaccsWriteOffRequest) -> MaccsWriteOffResponse
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Billingbenefits.MaccsWriteOff", method: "Billingbenefits/MaccsWriteOff", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}/writeOff")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => maccs_write_off_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2662,6 +2731,7 @@ pub fn savings_plan_order_elevate(req: SavingsPlanOrderElevateRequest) -> RoleAs
     distilled.push_query(mut target, "api-version", "2026-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Billingbenefits.SavingsPlanOrderElevate", method: "Billingbenefits/SavingsPlanOrderElevate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/elevate")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleAssignmentEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2687,6 +2757,7 @@ pub fn savings_plan_validate_update(req: SavingsPlanValidateUpdateRequest) -> Sa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.SavingsPlanValidateUpdate", method: "Billingbenefits/SavingsPlanValidateUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/savingsPlans/{savingsPlanId}/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone())), ("azure.savings_plan_id", .Str(req.savings_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id)), ("savingsPlanId", distilled.to_value(req.savings_plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SavingsPlanValidateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2723,6 +2794,7 @@ pub fn update_conditional_credit(req: UpdateConditionalCreditRequest) -> UpdateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.UpdateConditionalCredit", method: "Billingbenefits/UpdateConditionalCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/conditionalCredits/{conditionalCreditName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.conditional_credit_name", .Str(req.conditional_credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("conditionalCreditName", distilled.to_value(req.conditional_credit_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_conditional_credit_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2759,6 +2831,7 @@ pub fn update_credit(req: UpdateCreditRequest) -> UpdateCreditResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.UpdateCredit", method: "Billingbenefits/UpdateCredit", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_credit_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2795,6 +2868,7 @@ pub fn update_discount(req: UpdateDiscountRequest) -> UpdateDiscountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.UpdateDiscount", method: "Billingbenefits/UpdateDiscount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/discounts/{discountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.discount_name", .Str(req.discount_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("discountName", distilled.to_value(req.discount_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_discount_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2831,6 +2905,7 @@ pub fn update_free_service(req: UpdateFreeServiceRequest) -> UpdateFreeServiceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.UpdateFreeService", method: "Billingbenefits/UpdateFreeService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/freeServices/{freeServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.free_service_name", .Str(req.free_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("freeServiceName", distilled.to_value(req.free_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_free_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2867,6 +2942,7 @@ pub fn update_macc(req: UpdateMaccRequest) -> UpdateMaccResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.UpdateMacc", method: "Billingbenefits/UpdateMacc", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/maccs/{maccName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.macc_name", .Str(req.macc_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("maccName", distilled.to_value(req.macc_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_macc_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2898,6 +2974,7 @@ pub fn update_savings_plan(req: UpdateSavingsPlanRequest) -> UpdateSavingsPlanRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.UpdateSavingsPlan", method: "Billingbenefits/UpdateSavingsPlan", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/savingsPlanOrders/{savingsPlanOrderId}/savingsPlans/{savingsPlanId}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.savings_plan_order_id", .Str(req.savings_plan_order_id.clone())), ("azure.savings_plan_id", .Str(req.savings_plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("savingsPlanOrderId", distilled.to_value(req.savings_plan_order_id)), ("savingsPlanId", distilled.to_value(req.savings_plan_id))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_savings_plan_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2926,6 +3003,7 @@ pub fn update_source(req: UpdateSourceRequest) -> UpdateSourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.UpdateSource", method: "Billingbenefits/UpdateSource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.BillingBenefits/credits/{creditName}/sources/{sourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.credit_name", .Str(req.credit_name.clone())), ("azure.source_name", .Str(req.source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("creditName", distilled.to_value(req.credit_name)), ("sourceName", distilled.to_value(req.source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2947,6 +3025,7 @@ pub fn validate_benefit(req: ValidateBenefitRequest) -> BenefitValidateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Billingbenefits.ValidateBenefit", method: "Billingbenefits/ValidateBenefit", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.BillingBenefits/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.BillingBenefits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BenefitValidateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn add_livestream_co_host(req: AddLivestreamCoHostRequest) -> Livestream
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.AddLivestreamCoHost", method: "Livestreams/AddLivestreamCoHost", system: "whop-api", attributes: [("url.template", .Str("/livestreams/{id}/add_co_host")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_livestream_co_host_match(f) }, { res, mode => distilled.json_body<Livestream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn get_livestream(req: GetLivestreamRequest) -> Livestream
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetLivestream", method: "Livestreams/GetLivestream", system: "whop-api", attributes: [("url.template", .Str("/livestreams/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_livestream_match(f) }, { res, mode => distilled.json_body<Livestream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn get_livestream_viewership(req: GetLivestreamViewershipRequest) -> Livestr
     target.push("/viewership")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetLivestreamViewership", method: "Livestreams/GetLivestreamViewership", system: "whop-api", attributes: [("url.template", .Str("/livestreams/{id}/viewership")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_livestream_viewership_match(f) }, { res, mode => distilled.json_body<LivestreamViewership>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +137,7 @@ pub fn list_livestreams(req: ListLivestreamsRequest) -> ListLivestreamsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListLivestreams", method: "Livestreams/ListLivestreams", system: "whop-api", attributes: [("url.template", .Str("/livestreams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("experience_id", distilled.to_value(req.experience_id)), ("pinned", distilled.told(req.pinned)), ("recorded", distilled.told(req.recorded)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_livestreams_match(f) }, { res, mode => distilled.json_body<ListLivestreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +212,7 @@ pub fn pin_livestream(req: PinLivestreamRequest) -> Livestream
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.PinLivestream", method: "Livestreams/PinLivestream", system: "whop-api", attributes: [("url.template", .Str("/livestreams/{id}/pin")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pin_livestream_match(f) }, { res, mode => distilled.json_body<Livestream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +251,7 @@ pub fn remove_livestream_co_host(req: RemoveLivestreamCoHostRequest) -> Livestre
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.RemoveLivestreamCoHost", method: "Livestreams/RemoveLivestreamCoHost", system: "whop-api", attributes: [("url.template", .Str("/livestreams/{id}/remove_co_host")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_livestream_co_host_match(f) }, { res, mode => distilled.json_body<Livestream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +283,7 @@ pub fn unpin_livestream(req: UnpinLivestreamRequest) -> Livestream
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.UnpinLivestream", method: "Livestreams/UnpinLivestream", system: "whop-api", attributes: [("url.template", .Str("/livestreams/{id}/unpin")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpin_livestream_match(f) }, { res, mode => distilled.json_body<Livestream>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

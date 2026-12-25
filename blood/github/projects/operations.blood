@@ -24,6 +24,7 @@ pub fn add_field_for_org(req: AddFieldForOrgRequest) -> ProjectsV2Field
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/projectsV2/{project_number}/fields")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.AddFieldForOrg", method: "Projects/AddFieldForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2Field>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn add_field_for_user(req: AddFieldForUserRequest) -> ProjectsV2Field
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/projectsV2/{project_number}/fields")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.AddFieldForUser", method: "Projects/AddFieldForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2Field>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn add_item_for_org(req: AddItemForOrgRequest) -> ProjectsV2ItemSimple
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/projectsV2/{project_number}/items")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.AddItemForOrg", method: "Projects/AddItemForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2ItemSimple>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn add_item_for_user(req: AddItemForUserRequest) -> ProjectsV2ItemSimple
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/projectsV2/{project_number}/items")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.AddItemForUser", method: "Projects/AddItemForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2ItemSimple>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn create_draft_item_for_authenticated_user(req: CreateDraftItemForAuthentic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/{user_id}/projectsV2/{project_number}/drafts")), ("github.user_id", .Str(req.user_id.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.CreateDraftItemForAuthenticatedUser", method: "Projects/CreateDraftItemForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("project_number", distilled.to_value(req.project_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2ItemSimple>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -165,6 +170,7 @@ pub fn create_draft_item_for_org(req: CreateDraftItemForOrgRequest) -> ProjectsV
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/projectsV2/{project_number}/drafts")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.CreateDraftItemForOrg", method: "Projects/CreateDraftItemForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2ItemSimple>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -198,6 +204,7 @@ pub fn create_view_for_org(req: CreateViewForOrgRequest) -> ProjectsV2View
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/projectsV2/{project_number}/views")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.CreateViewForOrg", method: "Projects/CreateViewForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -231,6 +238,7 @@ pub fn create_view_for_user(req: CreateViewForUserRequest) -> ProjectsV2View
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{user_id}/projectsV2/{project_number}/views")), ("github.user_id", .Str(req.user_id.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.CreateViewForUser", method: "Projects/CreateViewForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("project_number", distilled.to_value(req.project_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2View>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -253,6 +261,7 @@ pub fn delete_item_for_org(req: DeleteItemForOrgRequest) -> ()
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.item_id", .Int(req.item_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteItemForOrg", method: "Projects/DeleteItemForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number)), ("item_id", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -275,6 +284,7 @@ pub fn delete_item_for_user(req: DeleteItemForUserRequest) -> ()
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.item_id", .Int(req.item_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteItemForUser", method: "Projects/DeleteItemForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number)), ("item_id", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -297,6 +307,7 @@ pub fn get_field_for_org(req: GetFieldForOrgRequest) -> ProjectsV2Field
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.field_id", .Int(req.field_id))
     let op = described(distilled.Operation { name: "GitHub.GetFieldForOrg", method: "Projects/GetFieldForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number)), ("field_id", distilled.to_value(req.field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2Field>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -319,6 +330,7 @@ pub fn get_field_for_user(req: GetFieldForUserRequest) -> ProjectsV2Field
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.field_id", .Int(req.field_id))
     let op = described(distilled.Operation { name: "GitHub.GetFieldForUser", method: "Projects/GetFieldForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number)), ("field_id", distilled.to_value(req.field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2Field>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -338,6 +350,7 @@ pub fn get_for_org(req: GetForOrgRequest) -> ProjectsV2
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/projectsV2/{project_number}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.GetForOrg", method: "Projects/GetForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -357,6 +370,7 @@ pub fn get_for_user(req: GetForUserRequest) -> ProjectsV2
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/projectsV2/{project_number}")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.GetForUser", method: "Projects/GetForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -383,6 +397,7 @@ pub fn get_org_item(req: GetOrgItemRequest) -> ProjectsV2ItemWithContent
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.item_id", .Int(req.item_id))
     let op = described(distilled.Operation { name: "GitHub.GetOrgItem", method: "Projects/GetOrgItem", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number)), ("item_id", distilled.to_value(req.item_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2ItemWithContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -408,6 +423,7 @@ pub fn get_user_item(req: GetUserItemRequest) -> ProjectsV2ItemWithContent
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.item_id", .Int(req.item_id))
     let op = described(distilled.Operation { name: "GitHub.GetUserItem", method: "Projects/GetUserItem", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number)), ("item_id", distilled.to_value(req.item_id)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2ItemWithContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -437,6 +453,7 @@ pub fn list_fields_for_org(req: ListFieldsForOrgRequest) -> Vec<ProjectsV2Field>
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/projectsV2/{project_number}/fields")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.ListFieldsForOrg", method: "Projects/ListFieldsForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ProjectsV2Field>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -466,6 +483,7 @@ pub fn list_fields_for_user(req: ListFieldsForUserRequest) -> Vec<ProjectsV2Fiel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/projectsV2/{project_number}/fields")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.ListFieldsForUser", method: "Projects/ListFieldsForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ProjectsV2Field>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -495,6 +513,7 @@ pub fn list_for_org(req: ListForOrgRequest) -> Vec<ProjectsV2>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForOrg", method: "Projects/ListForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/projectsV2")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("q", distilled.told(req.q)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ProjectsV2>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -524,6 +543,7 @@ pub fn list_for_user(req: ListForUserRequest) -> Vec<ProjectsV2>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForUser", method: "Projects/ListForUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/projectsV2")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("q", distilled.told(req.q)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ProjectsV2>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -560,6 +580,7 @@ pub fn list_items_for_org(req: ListItemsForOrgRequest) -> Vec<ProjectsV2ItemWith
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/projectsV2/{project_number}/items")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.ListItemsForOrg", method: "Projects/ListItemsForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number)), ("q", distilled.told(req.q)), ("fields", distilled.told(req.fields)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ProjectsV2ItemWithContent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -596,6 +617,7 @@ pub fn list_items_for_user(req: ListItemsForUserRequest) -> Vec<ProjectsV2ItemWi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/users/{username}/projectsV2/{project_number}/items")), ("github.username", .Str(req.username.clone()))]
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     let op = described(distilled.Operation { name: "GitHub.ListItemsForUser", method: "Projects/ListItemsForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page)), ("q", distilled.told(req.q)), ("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ProjectsV2ItemWithContent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -632,6 +654,7 @@ pub fn list_view_items_for_org(req: ListViewItemsForOrgRequest) -> Vec<ProjectsV
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.view_number", .Int(req.view_number))
     let op = described(distilled.Operation { name: "GitHub.ListViewItemsForOrg", method: "Projects/ListViewItemsForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number)), ("view_number", distilled.to_value(req.view_number)), ("fields", distilled.told(req.fields)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ProjectsV2ItemWithContent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -668,6 +691,7 @@ pub fn list_view_items_for_user(req: ListViewItemsForUserRequest) -> Vec<Project
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.view_number", .Int(req.view_number))
     let op = described(distilled.Operation { name: "GitHub.ListViewItemsForUser", method: "Projects/ListViewItemsForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number)), ("view_number", distilled.to_value(req.view_number)), ("fields", distilled.told(req.fields)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<ProjectsV2ItemWithContent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -696,6 +720,7 @@ pub fn update_item_for_org(req: UpdateItemForOrgRequest) -> ProjectsV2ItemWithCo
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.item_id", .Int(req.item_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateItemForOrg", method: "Projects/UpdateItemForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("project_number", distilled.to_value(req.project_number)), ("item_id", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2ItemWithContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -724,6 +749,7 @@ pub fn update_item_for_user(req: UpdateItemForUserRequest) -> ProjectsV2ItemWith
     distilled.set_fact(mut facts, "github.project_number", .Int(req.project_number))
     distilled.set_fact(mut facts, "github.item_id", .Int(req.item_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateItemForUser", method: "Projects/UpdateItemForUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("project_number", distilled.to_value(req.project_number)), ("item_id", distilled.to_value(req.item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ProjectsV2ItemWithContent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

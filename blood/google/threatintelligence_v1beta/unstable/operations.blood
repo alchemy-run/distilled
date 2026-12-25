@@ -33,6 +33,7 @@ pub fn benign_projects_alerts(req: BenignProjectsAlertsRequest) -> Alert
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.BenignProjectsAlerts", method: "threatintelligence/BenignProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:benign")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => benign_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn duplicate_projects_alerts(req: DuplicateProjectsAlertsRequest) -> Alert
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.DuplicateProjectsAlerts", method: "threatintelligence/DuplicateProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:duplicate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +109,7 @@ pub fn enumerate_facets_projects_alerts(req: EnumerateFacetsProjectsAlertsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.EnumerateFacetsProjectsAlerts", method: "threatintelligence/EnumerateFacetsProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+parent}/alerts:enumerateFacets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enumerate_facets_projects_alerts_match(f) }, { res, mode => distilled.json_body<EnumerateAlertFacetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn escalate_projects_alerts(req: EscalateProjectsAlertsRequest) -> Alert
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.EscalateProjectsAlerts", method: "threatintelligence/EscalateProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:escalate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => escalate_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn false_positive_projects_alerts(req: FalsePositiveProjectsAlertsRequest) -
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.FalsePositiveProjectsAlerts", method: "threatintelligence/FalsePositiveProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:falsePositive")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => false_positive_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +226,7 @@ pub fn generate_org_profile_projects(req: GenerateOrgProfileProjectsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.GenerateOrgProfileProjects", method: "threatintelligence/GenerateOrgProfileProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:generateOrgProfile")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_org_profile_projects_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +258,7 @@ pub fn get_password_projects_alerts(req: GetPasswordProjectsAlertsRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.GetPasswordProjectsAlerts", method: "threatintelligence/GetPasswordProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:getPassword")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_password_projects_alerts_match(f) }, { res, mode => distilled.json_body<GetPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +287,7 @@ pub fn get_projects_alerts(req: GetProjectsAlertsRequest) -> Alert
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.GetProjectsAlerts", method: "threatintelligence/GetProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +316,7 @@ pub fn get_projects_alerts_documents(req: GetProjectsAlertsDocumentsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.GetProjectsAlertsDocuments", method: "threatintelligence/GetProjectsAlertsDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_alerts_documents_match(f) }, { res, mode => distilled.json_body<AlertDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +345,7 @@ pub fn get_projects_configurations(req: GetProjectsConfigurationsRequest) -> Con
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.GetProjectsConfigurations", method: "threatintelligence/GetProjectsConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_configurations_match(f) }, { res, mode => distilled.json_body<Configuration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +375,7 @@ pub fn get_projects_findings(req: GetProjectsFindingsRequest) -> Finding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.GetProjectsFindings", method: "threatintelligence/GetProjectsFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_findings_match(f) }, { res, mode => distilled.json_body<Finding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +417,7 @@ pub fn list_projects_alerts(req: ListProjectsAlertsRequest) -> ListAlertsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.ListProjectsAlerts", method: "threatintelligence/ListProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+parent}/alerts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_alerts_match(f) }, { res, mode => distilled.json_body<ListAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +475,7 @@ pub fn list_projects_configurations(req: ListProjectsConfigurationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.ListProjectsConfigurations", method: "threatintelligence/ListProjectsConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+parent}/configurations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_configurations_match(f) }, { res, mode => distilled.json_body<ListConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +533,7 @@ pub fn list_projects_configurations_revisions(req: ListProjectsConfigurationsRev
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.ListProjectsConfigurationsRevisions", method: "threatintelligence/ListProjectsConfigurationsRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+parent}/revisions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_configurations_revisions_match(f) }, { res, mode => distilled.json_body<ListConfigurationRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +592,7 @@ pub fn list_projects_findings(req: ListProjectsFindingsRequest) -> ListFindingsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.ListProjectsFindings", method: "threatintelligence/ListProjectsFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+parent}/findings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_findings_match(f) }, { res, mode => distilled.json_body<ListFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -630,6 +645,7 @@ pub fn not_actionable_projects_alerts(req: NotActionableProjectsAlertsRequest) -
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.NotActionableProjectsAlerts", method: "threatintelligence/NotActionableProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:notActionable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => not_actionable_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +684,7 @@ pub fn read_projects_alerts(req: ReadProjectsAlertsRequest) -> Alert
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.ReadProjectsAlerts", method: "threatintelligence/ReadProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:read")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +723,7 @@ pub fn resolve_projects_alerts(req: ResolveProjectsAlertsRequest) -> Alert
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.ResolveProjectsAlerts", method: "threatintelligence/ResolveProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:resolve")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +770,7 @@ pub fn search_projects_findings(req: SearchProjectsFindingsRequest) -> SearchFin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Threatintelligence.SearchProjectsFindings", method: "threatintelligence/SearchProjectsFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+parent}/findings:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("query", distilled.told(req.query)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_findings_match(f) }, { res, mode => distilled.json_body<SearchFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +823,7 @@ pub fn track_externally_projects_alerts(req: TrackExternallyProjectsAlertsReques
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.TrackExternallyProjectsAlerts", method: "threatintelligence/TrackExternallyProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:trackExternally")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => track_externally_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +862,7 @@ pub fn triage_projects_alerts(req: TriageProjectsAlertsRequest) -> Alert
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.TriageProjectsAlerts", method: "threatintelligence/TriageProjectsAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+name}:triage")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => triage_projects_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +913,7 @@ pub fn upsert_projects_configurations(req: UpsertProjectsConfigurationsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Threatintelligence.UpsertProjectsConfigurations", method: "threatintelligence/UpsertProjectsConfigurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("threatintelligence")), ("url.template", .Str("v1beta/{+parent}/configurations:upsert")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("publishTime", distilled.told(req.publish_time)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upsert_projects_configurations_match(f) }, { res, mode => distilled.json_body<UpsertConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

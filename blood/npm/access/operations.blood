@@ -33,6 +33,7 @@ pub fn create_team_package_grant(req: CreateTeamPackageGrantRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Npm.CreateTeamPackageGrant", method: "Access/CreateTeamPackageGrant", system: "npm-api", attributes: [("url.template", .Str("/-/team/{orgName}/{teamName}/package")), ("npm.org_name", .Str(req.org_name.clone())), ("npm.team_name", .Str(req.team_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name)), ("teamName", distilled.to_value(req.team_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_team_package_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn delete_team_package_grant(req: DeleteTeamPackageGrantRequest) -> ()
     target.push("/package")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Npm.DeleteTeamPackageGrant", method: "Access/DeleteTeamPackageGrant", system: "npm-api", attributes: [("url.template", .Str("/-/team/{orgName}/{teamName}/package")), ("npm.org_name", .Str(req.org_name.clone())), ("npm.team_name", .Str(req.team_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name)), ("teamName", distilled.to_value(req.team_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_package_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +83,7 @@ pub fn get_org_packages(req: GetOrgPackagesRequest) -> Map<str, str>
     target.push("/package")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetOrgPackages", method: "Access/GetOrgPackages", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/package")), ("npm.org_name", .Str(req.org_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn get_package_collaborators(req: GetPackageCollaboratorsRequest) -> Map<str
     target.push("/collaborators")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetPackageCollaborators", method: "Access/GetPackageCollaborators", system: "npm-api", attributes: [("url.template", .Str("/-/package/{escapedPackageName}/collaborators")), ("npm.escaped_package_name", .Str(req.escaped_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("escapedPackageName", distilled.to_value(req.escaped_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn get_package_visibility(req: GetPackageVisibilityRequest) -> GetPackageVis
     target.push("/visibility")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetPackageVisibility", method: "Access/GetPackageVisibility", system: "npm-api", attributes: [("url.template", .Str("/-/package/{escapedPackageName}/visibility")), ("npm.escaped_package_name", .Str(req.escaped_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("escapedPackageName", distilled.to_value(req.escaped_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<GetPackageVisibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)
@@ -133,6 +138,7 @@ pub fn get_team_package_grants(req: GetTeamPackageGrantsRequest) -> Map<str, str
     target.push("/package")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetTeamPackageGrants", method: "Access/GetTeamPackageGrants", system: "npm-api", attributes: [("url.template", .Str("/-/team/{orgName}/{teamName}/package")), ("npm.org_name", .Str(req.org_name.clone())), ("npm.team_name", .Str(req.team_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name)), ("teamName", distilled.to_value(req.team_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)
@@ -165,6 +171,7 @@ pub fn set_package_access(req: SetPackageAccessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Npm.SetPackageAccess", method: "Access/SetPackageAccess", system: "npm-api", attributes: [("url.template", .Str("/-/package/{escapedPackageName}/access")), ("npm.escaped_package_name", .Str(req.escaped_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("escapedPackageName", distilled.to_value(req.escaped_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_package_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

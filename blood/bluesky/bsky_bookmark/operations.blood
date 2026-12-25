@@ -32,6 +32,7 @@ pub fn create_bookmark(req: CreateBookmarkRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateBookmark", method: "BskyBookmark/CreateBookmark", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.bookmark.createBookmark"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bookmark_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn delete_bookmark(req: DeleteBookmarkRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeleteBookmark", method: "BskyBookmark/DeleteBookmark", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.bookmark.deleteBookmark"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bookmark_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +94,7 @@ pub fn get_bookmarks(req: GetBookmarksRequest) -> GetBookmarksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetBookmarks", method: "BskyBookmark/GetBookmarks", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.bookmark.getBookmarks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetBookmarksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

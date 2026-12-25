@@ -29,6 +29,7 @@ pub fn get_device_os_account(req: GetDeviceOSAccountRequest) -> GetDeviceOSAccou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Okta.GetDeviceOSAccount", method: "Okta/GetDeviceOSAccount", system: "okta-api", attributes: [("url.template", .Str("/api/v1/devices/{deviceId}/os-accounts/{osAccountId}")), ("okta.device_id", .Str(req.device_id.clone())), ("okta.os_account_id", .Str(req.os_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id)), ("osAccountId", distilled.to_value(req.os_account_id)), ("expand", distilled.told(req.expand))], [], ["passwordChanged"], []) }
     match move distilled.execute(op, to, call, { f => get_device_os_account_match(f) }, { res, mode => distilled.json_body<GetDeviceOSAccountResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -54,6 +55,7 @@ pub fn get_dr_status(req: GetDRStatusRequest) -> GetDRStatusResponse
     let target: str = "/api/v1/dr/status"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Okta.GetDRStatus", method: "Okta/GetDRStatus", system: "okta-api", attributes: [("url.template", .Str("/api/v1/dr/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dr_status_match(f) }, { res, mode => distilled.json_body<GetDRStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +82,7 @@ pub fn get_dr_status_by_domain(req: GetDRStatusByDomainRequest) -> GetDRStatusBy
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Okta.GetDRStatusByDomain", method: "Okta/GetDRStatusByDomain", system: "okta-api", attributes: [("url.template", .Str("/api/v1/dr/status/{domain}")), ("okta.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dr_status_by_domain_match(f) }, { res, mode => distilled.json_body<GetDRStatusByDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +109,7 @@ pub fn get_user_classification(req: GetUserClassificationRequest) -> UserClassif
     target.push("/classification")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Okta.GetUserClassification", method: "Okta/GetUserClassification", system: "okta-api", attributes: [("url.template", .Str("/api/v1/users/{userId}/classification")), ("okta.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_classification_match(f) }, { res, mode => distilled.json_body<UserClassification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +141,7 @@ pub fn list_device_os_accounts(req: ListDeviceOSAccountsRequest) -> Vec<ListDevi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Okta.ListDeviceOSAccounts", method: "Okta/ListDeviceOSAccounts", system: "okta-api", attributes: [("url.template", .Str("/api/v1/devices/{deviceId}/os-accounts")), ("okta.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("deviceId", distilled.to_value(req.device_id)), ("expand", distilled.told(req.expand))], [], ["passwordChanged"], []) }
     match move distilled.execute(op, to, call, { f => list_device_os_accounts_match(f) }, { res, mode => distilled.json_body<Vec<ListDeviceOSAccountsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +174,7 @@ pub fn replace_user_classification(req: ReplaceUserClassificationRequest) -> Use
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Okta.ReplaceUserClassification", method: "Okta/ReplaceUserClassification", system: "okta-api", attributes: [("url.template", .Str("/api/v1/users/{userId}/classification")), ("okta.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_user_classification_match(f) }, { res, mode => distilled.json_body<UserClassification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +204,7 @@ pub fn start_org_failback(req: StartOrgFailbackRequest) -> StartOrgFailbackRespo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Okta.StartOrgFailback", method: "Okta/StartOrgFailback", system: "okta-api", attributes: [("url.template", .Str("/api/v1/dr/failback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_org_failback_match(f) }, { res, mode => distilled.json_body<StartOrgFailbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +234,7 @@ pub fn start_org_failover(req: StartOrgFailoverRequest) -> StartOrgFailoverRespo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Okta.StartOrgFailover", method: "Okta/StartOrgFailover", system: "okta-api", attributes: [("url.template", .Str("/api/v1/dr/failover"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_org_failover_match(f) }, { res, mode => distilled.json_body<StartOrgFailoverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

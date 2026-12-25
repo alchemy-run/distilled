@@ -62,6 +62,7 @@ pub fn create_auto_predictor(req: CreateAutoPredictorRequest) -> CreateAutoPredi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateAutoPredictor", method: "forecast/CreateAutoPredictor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_auto_predictor_match(f) }, { res, mode => distilled.json_body<CreateAutoPredictorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +125,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateDataset", method: "forecast/CreateDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<CreateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +177,7 @@ pub fn create_dataset_group(req: CreateDatasetGroupRequest) -> CreateDatasetGrou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateDatasetGroup", method: "forecast/CreateDatasetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_group_match(f) }, { res, mode => distilled.json_body<CreateDatasetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +243,7 @@ pub fn create_dataset_import_job(req: CreateDatasetImportJobRequest) -> CreateDa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateDatasetImportJob", method: "forecast/CreateDatasetImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_import_job_match(f) }, { res, mode => distilled.json_body<CreateDatasetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +326,7 @@ pub fn create_explainability(req: CreateExplainabilityRequest) -> CreateExplaina
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateExplainability", method: "forecast/CreateExplainability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_explainability_match(f) }, { res, mode => distilled.json_body<CreateExplainabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +376,7 @@ pub fn create_explainability_export(req: CreateExplainabilityExportRequest) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateExplainabilityExport", method: "forecast/CreateExplainabilityExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_explainability_export_match(f) }, { res, mode => distilled.json_body<CreateExplainabilityExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +436,7 @@ pub fn create_forecast(req: CreateForecastRequest) -> CreateForecastResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateForecast", method: "forecast/CreateForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_forecast_match(f) }, { res, mode => distilled.json_body<CreateForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +490,7 @@ pub fn create_forecast_export_job(req: CreateForecastExportJobRequest) -> Create
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateForecastExportJob", method: "forecast/CreateForecastExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_forecast_export_job_match(f) }, { res, mode => distilled.json_body<CreateForecastExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -527,6 +535,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateMonitor", method: "forecast/CreateMonitor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_monitor_match(f) }, { res, mode => distilled.json_body<CreateMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +618,7 @@ pub fn create_predictor(req: CreatePredictorRequest) -> CreatePredictorResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreatePredictor", method: "forecast/CreatePredictor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_predictor_match(f) }, { res, mode => distilled.json_body<CreatePredictorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +672,7 @@ pub fn create_predictor_backtest_export_job(req: CreatePredictorBacktestExportJo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreatePredictorBacktestExportJob", method: "forecast/CreatePredictorBacktestExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_predictor_backtest_export_job_match(f) }, { res, mode => distilled.json_body<CreatePredictorBacktestExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -719,6 +730,7 @@ pub fn create_what_if_analysis(req: CreateWhatIfAnalysisRequest) -> CreateWhatIf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateWhatIfAnalysis", method: "forecast/CreateWhatIfAnalysis", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_what_if_analysis_match(f) }, { res, mode => distilled.json_body<CreateWhatIfAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +776,7 @@ pub fn create_what_if_forecast(req: CreateWhatIfForecastRequest) -> CreateWhatIf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateWhatIfForecast", method: "forecast/CreateWhatIfForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_what_if_forecast_match(f) }, { res, mode => distilled.json_body<CreateWhatIfForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +831,7 @@ pub fn create_what_if_forecast_export(req: CreateWhatIfForecastExportRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.CreateWhatIfForecastExport", method: "forecast/CreateWhatIfForecastExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_what_if_forecast_export_match(f) }, { res, mode => distilled.json_body<CreateWhatIfForecastExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +877,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteDataset", method: "forecast/DeleteDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +919,7 @@ pub fn delete_dataset_group(req: DeleteDatasetGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteDatasetGroup", method: "forecast/DeleteDatasetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +960,7 @@ pub fn delete_dataset_import_job(req: DeleteDatasetImportJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteDatasetImportJob", method: "forecast/DeleteDatasetImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +998,7 @@ pub fn delete_explainability(req: DeleteExplainabilityRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteExplainability", method: "forecast/DeleteExplainability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_explainability_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1034,7 @@ pub fn delete_explainability_export(req: DeleteExplainabilityExportRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteExplainabilityExport", method: "forecast/DeleteExplainabilityExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_explainability_export_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1073,7 @@ pub fn delete_forecast(req: DeleteForecastRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteForecast", method: "forecast/DeleteForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_forecast_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1112,7 @@ pub fn delete_forecast_export_job(req: DeleteForecastExportJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteForecastExportJob", method: "forecast/DeleteForecastExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_forecast_export_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1150,7 @@ pub fn delete_monitor(req: DeleteMonitorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteMonitor", method: "forecast/DeleteMonitor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1166,6 +1188,7 @@ pub fn delete_predictor(req: DeletePredictorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeletePredictor", method: "forecast/DeletePredictor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_predictor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1201,6 +1224,7 @@ pub fn delete_predictor_backtest_export_job(req: DeletePredictorBacktestExportJo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeletePredictorBacktestExportJob", method: "forecast/DeletePredictorBacktestExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_predictor_backtest_export_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1269,7 @@ pub fn delete_resource_tree(req: DeleteResourceTreeRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteResourceTree", method: "forecast/DeleteResourceTree", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_tree_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1283,6 +1308,7 @@ pub fn delete_what_if_analysis(req: DeleteWhatIfAnalysisRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteWhatIfAnalysis", method: "forecast/DeleteWhatIfAnalysis", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_what_if_analysis_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1348,7 @@ pub fn delete_what_if_forecast(req: DeleteWhatIfForecastRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteWhatIfForecast", method: "forecast/DeleteWhatIfForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_what_if_forecast_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1360,6 +1387,7 @@ pub fn delete_what_if_forecast_export(req: DeleteWhatIfForecastExportRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DeleteWhatIfForecastExport", method: "forecast/DeleteWhatIfForecastExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_what_if_forecast_export_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1394,6 +1422,7 @@ pub fn describe_auto_predictor(req: DescribeAutoPredictorRequest) -> DescribeAut
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeAutoPredictor", method: "forecast/DescribeAutoPredictor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_auto_predictor_match(f) }, { res, mode => distilled.json_body<DescribeAutoPredictorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1461,7 @@ pub fn describe_dataset(req: DescribeDatasetRequest) -> DescribeDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeDataset", method: "forecast/DescribeDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_match(f) }, { res, mode => distilled.json_body<DescribeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1501,7 @@ pub fn describe_dataset_group(req: DescribeDatasetGroupRequest) -> DescribeDatas
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeDatasetGroup", method: "forecast/DescribeDatasetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_group_match(f) }, { res, mode => distilled.json_body<DescribeDatasetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1511,6 +1542,7 @@ pub fn describe_dataset_import_job(req: DescribeDatasetImportJobRequest) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeDatasetImportJob", method: "forecast/DescribeDatasetImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_import_job_match(f) }, { res, mode => distilled.json_body<DescribeDatasetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1577,7 @@ pub fn describe_explainability(req: DescribeExplainabilityRequest) -> DescribeEx
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeExplainability", method: "forecast/DescribeExplainability", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_explainability_match(f) }, { res, mode => distilled.json_body<DescribeExplainabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1579,6 +1612,7 @@ pub fn describe_explainability_export(req: DescribeExplainabilityExportRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeExplainabilityExport", method: "forecast/DescribeExplainabilityExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_explainability_export_match(f) }, { res, mode => distilled.json_body<DescribeExplainabilityExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1617,6 +1651,7 @@ pub fn describe_forecast(req: DescribeForecastRequest) -> DescribeForecastRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeForecast", method: "forecast/DescribeForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_forecast_match(f) }, { res, mode => distilled.json_body<DescribeForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1690,7 @@ pub fn describe_forecast_export_job(req: DescribeForecastExportJobRequest) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeForecastExportJob", method: "forecast/DescribeForecastExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_forecast_export_job_match(f) }, { res, mode => distilled.json_body<DescribeForecastExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1729,7 @@ pub fn describe_monitor(req: DescribeMonitorRequest) -> DescribeMonitorResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeMonitor", method: "forecast/DescribeMonitor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_monitor_match(f) }, { res, mode => distilled.json_body<DescribeMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1772,7 @@ pub fn describe_predictor(req: DescribePredictorRequest) -> DescribePredictorRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribePredictor", method: "forecast/DescribePredictor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_predictor_match(f) }, { res, mode => distilled.json_body<DescribePredictorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1773,6 +1811,7 @@ pub fn describe_predictor_backtest_export_job(req: DescribePredictorBacktestExpo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribePredictorBacktestExportJob", method: "forecast/DescribePredictorBacktestExportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_predictor_backtest_export_job_match(f) }, { res, mode => distilled.json_body<DescribePredictorBacktestExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1811,6 +1850,7 @@ pub fn describe_what_if_analysis(req: DescribeWhatIfAnalysisRequest) -> Describe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeWhatIfAnalysis", method: "forecast/DescribeWhatIfAnalysis", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_what_if_analysis_match(f) }, { res, mode => distilled.json_body<DescribeWhatIfAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1849,6 +1889,7 @@ pub fn describe_what_if_forecast(req: DescribeWhatIfForecastRequest) -> Describe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeWhatIfForecast", method: "forecast/DescribeWhatIfForecast", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_what_if_forecast_match(f) }, { res, mode => distilled.json_body<DescribeWhatIfForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1887,6 +1928,7 @@ pub fn describe_what_if_forecast_export(req: DescribeWhatIfForecastExportRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.DescribeWhatIfForecastExport", method: "forecast/DescribeWhatIfForecastExport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_what_if_forecast_export_match(f) }, { res, mode => distilled.json_body<DescribeWhatIfForecastExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1935,6 +1977,7 @@ pub fn get_accuracy_metrics(req: GetAccuracyMetricsRequest) -> GetAccuracyMetric
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.GetAccuracyMetrics", method: "forecast/GetAccuracyMetrics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accuracy_metrics_match(f) }, { res, mode => distilled.json_body<GetAccuracyMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2018,7 @@ pub fn list_dataset_groups(req: ListDatasetGroupsRequest) -> ListDatasetGroupsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListDatasetGroups", method: "forecast/ListDatasetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_groups_match(f) }, { res, mode => distilled.json_body<ListDatasetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2050,6 +2094,7 @@ pub fn list_dataset_import_jobs(req: ListDatasetImportJobsRequest) -> ListDatase
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListDatasetImportJobs", method: "forecast/ListDatasetImportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_import_jobs_match(f) }, { res, mode => distilled.json_body<ListDatasetImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2122,6 +2167,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> ListDatasetsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListDatasets", method: "forecast/ListDatasets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<ListDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2194,6 +2240,7 @@ pub fn list_explainabilities(req: ListExplainabilitiesRequest) -> ListExplainabi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListExplainabilities", method: "forecast/ListExplainabilities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_explainabilities_match(f) }, { res, mode => distilled.json_body<ListExplainabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2267,6 +2314,7 @@ pub fn list_explainability_exports(req: ListExplainabilityExportsRequest) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListExplainabilityExports", method: "forecast/ListExplainabilityExports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_explainability_exports_match(f) }, { res, mode => distilled.json_body<ListExplainabilityExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2340,6 +2388,7 @@ pub fn list_forecast_export_jobs(req: ListForecastExportJobsRequest) -> ListFore
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListForecastExportJobs", method: "forecast/ListForecastExportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_forecast_export_jobs_match(f) }, { res, mode => distilled.json_body<ListForecastExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2413,6 +2462,7 @@ pub fn list_forecasts(req: ListForecastsRequest) -> ListForecastsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListForecasts", method: "forecast/ListForecasts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_forecasts_match(f) }, { res, mode => distilled.json_body<ListForecastsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2488,6 +2538,7 @@ pub fn list_monitor_evaluations(req: ListMonitorEvaluationsRequest) -> ListMonit
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListMonitorEvaluations", method: "forecast/ListMonitorEvaluations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monitor_evaluations_match(f) }, { res, mode => distilled.json_body<ListMonitorEvaluationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2562,6 +2613,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> ListMonitorsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListMonitors", method: "forecast/ListMonitors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monitors_match(f) }, { res, mode => distilled.json_body<ListMonitorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2635,6 +2687,7 @@ pub fn list_predictor_backtest_export_jobs(req: ListPredictorBacktestExportJobsR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListPredictorBacktestExportJobs", method: "forecast/ListPredictorBacktestExportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_predictor_backtest_export_jobs_match(f) }, { res, mode => distilled.json_body<ListPredictorBacktestExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2709,6 +2762,7 @@ pub fn list_predictors(req: ListPredictorsRequest) -> ListPredictorsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListPredictors", method: "forecast/ListPredictors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_predictors_match(f) }, { res, mode => distilled.json_body<ListPredictorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2776,6 +2830,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListTagsForResource", method: "forecast/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Key", "Value"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2814,6 +2869,7 @@ pub fn list_what_if_analyses(req: ListWhatIfAnalysesRequest) -> ListWhatIfAnalys
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListWhatIfAnalyses", method: "forecast/ListWhatIfAnalyses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_what_if_analyses_match(f) }, { res, mode => distilled.json_body<ListWhatIfAnalysesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2887,6 +2943,7 @@ pub fn list_what_if_forecast_exports(req: ListWhatIfForecastExportsRequest) -> L
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListWhatIfForecastExports", method: "forecast/ListWhatIfForecastExports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_what_if_forecast_exports_match(f) }, { res, mode => distilled.json_body<ListWhatIfForecastExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2959,6 +3016,7 @@ pub fn list_what_if_forecasts(req: ListWhatIfForecastsRequest) -> ListWhatIfFore
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ListWhatIfForecasts", method: "forecast/ListWhatIfForecasts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_what_if_forecasts_match(f) }, { res, mode => distilled.json_body<ListWhatIfForecastsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3028,6 +3086,7 @@ pub fn resume_resource(req: ResumeResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.ResumeResource", method: "forecast/ResumeResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3070,6 +3129,7 @@ pub fn stop_resource(req: StopResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.StopResource", method: "forecast/StopResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3108,6 +3168,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.TagResource", method: "forecast/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Key", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3143,6 +3204,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.UntagResource", method: "forecast/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3182,6 +3244,7 @@ pub fn update_dataset_group(req: UpdateDatasetGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "forecast.UpdateDatasetGroup", method: "forecast/UpdateDatasetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

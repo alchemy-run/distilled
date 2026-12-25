@@ -18,6 +18,7 @@ pub fn conversations_macros_destroy(req: ConversationsMacrosDestroyRequest) -> (
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ConversationsMacrosDestroy", method: "Conversations/ConversationsMacrosDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/macros/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn conversations_tickets_bulk_update_status_create(req: ConversationsTickets
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ConversationsTicketsBulkUpdateStatusCreate", method: "Conversations/ConversationsTicketsBulkUpdateStatusCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/bulk_update_status/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BulkUpdateStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn conversations_tickets_bulk_update_tags_create(req: ConversationsTicketsBu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ConversationsTicketsBulkUpdateTagsCreate", method: "Conversations/ConversationsTicketsBulkUpdateTagsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/bulk_update_tags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conversations_tickets_bulk_update_tags_create_match(f) }, { res, mode => distilled.json_body<BulkUpdateTagsUUIDResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +116,7 @@ pub fn conversations_tickets_destroy(req: ConversationsTicketsDestroyRequest) ->
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ConversationsTicketsDestroy", method: "Conversations/ConversationsTicketsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conversations_tickets_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +150,7 @@ pub fn conversations_tickets_external_issue_search_retrieve(req: ConversationsTi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ConversationsTicketsExternalIssueSearchRetrieve", method: "Conversations/ConversationsTicketsExternalIssueSearchRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/external_issue_search/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("integration_id", distilled.to_value(req.integration_id)), ("repository", distilled.told(req.repository)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conversations_tickets_external_issue_search_retrieve_match(f) }, { res, mode => distilled.json_body<ExternalIssueSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +180,7 @@ pub fn conversations_tickets_external_references_destroy(req: ConversationsTicke
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ConversationsTicketsExternalReferencesDestroy", method: "Conversations/ConversationsTicketsExternalReferencesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/external_references/{reference_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.reference_id", .Str(req.reference_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("reference_id", distilled.to_value(req.reference_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conversations_tickets_external_references_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +212,7 @@ pub fn conversations_tickets_notes_destroy(req: ConversationsTicketsNotesDestroy
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ConversationsTicketsNotesDestroy", method: "Conversations/ConversationsTicketsNotesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/notes/{message_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conversations_tickets_notes_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +247,7 @@ pub fn conversations_tickets_send_test_create(req: ConversationsTicketsSendTestC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.ConversationsTicketsSendTestCreate", method: "Conversations/ConversationsTicketsSendTestCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/send_test/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conversations_tickets_send_test_create_match(f) }, { res, mode => distilled.json_body<ComposeTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +274,7 @@ pub fn conversations_views_destroy(req: ConversationsViewsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.ConversationsViewsDestroy", method: "Conversations/ConversationsViewsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/views/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => conversations_views_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +303,7 @@ pub fn create_conversations_macros(req: CreateConversationsMacrosRequest) -> Tic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsMacros", method: "Conversations/CreateConversationsMacros", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/macros/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TicketMacro>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -311,6 +321,7 @@ pub fn create_conversations_macros_used(req: CreateConversationsMacrosUsedReques
     target.push("/used/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsMacrosUsed", method: "Conversations/CreateConversationsMacrosUsed", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/macros/{id}/used/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TicketMacro>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -338,6 +349,7 @@ pub fn create_conversations_tickets_ai_feedback(req: CreateConversationsTicketsA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsTicketsAiFeedback", method: "Conversations/CreateConversationsTicketsAiFeedback", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/ai_feedback/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -368,6 +380,7 @@ pub fn create_conversations_tickets_ai_human_outcome(req: CreateConversationsTic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsTicketsAiHumanOutcome", method: "Conversations/CreateConversationsTicketsAiHumanOutcome", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/ai_human_outcome/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversations_tickets_ai_human_outcome_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +409,7 @@ pub fn create_conversations_tickets_ai_rerun(req: CreateConversationsTicketsAiRe
     target.push("/ai_rerun/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsTicketsAiRerun", method: "Conversations/CreateConversationsTicketsAiRerun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/ai_rerun/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversations_tickets_ai_rerun_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +445,7 @@ pub fn create_conversations_tickets_attachment(req: CreateConversationsTicketsAt
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsTicketsAttachment", method: "Conversations/CreateConversationsTicketsAttachment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/attachments/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversations_tickets_attachment_match(f) }, { res, mode => distilled.json_body<TicketAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +486,7 @@ pub fn create_conversations_tickets_compose(req: CreateConversationsTicketsCompo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsTicketsCompose", method: "Conversations/CreateConversationsTicketsCompose", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/compose/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversations_tickets_compose_match(f) }, { res, mode => distilled.json_body<ComposeTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +525,7 @@ pub fn create_conversations_tickets_external_reference(req: CreateConversationsT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsTicketsExternalReference", method: "Conversations/CreateConversationsTicketsExternalReference", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/external_references/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversations_tickets_external_reference_match(f) }, { res, mode => distilled.json_body<TicketExternalReference>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +562,7 @@ pub fn create_conversations_tickets_note(req: CreateConversationsTicketsNoteRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsTicketsNote", method: "Conversations/CreateConversationsTicketsNote", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/notes/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversations_tickets_note_match(f) }, { res, mode => distilled.json_body<TicketMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +605,7 @@ pub fn create_conversations_tickets_reply(req: CreateConversationsTicketsReplyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsTicketsReply", method: "Conversations/CreateConversationsTicketsReply", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/reply/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversations_tickets_reply_match(f) }, { res, mode => distilled.json_body<TicketMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +642,7 @@ pub fn create_conversations_view(req: CreateConversationsViewRequest) -> TicketV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateConversationsView", method: "Conversations/CreateConversationsView", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/views/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversations_view_match(f) }, { res, mode => distilled.json_body<TicketView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +664,7 @@ pub fn get_conversations_ai_reply_playbook(req: GetConversationsAiReplyPlaybookR
     target.push("/conversations/ai_reply_playbook/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetConversationsAiReplyPlaybook", method: "Conversations/GetConversationsAiReplyPlaybook", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/ai_reply_playbook/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AIReplyPlaybook>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -661,6 +682,7 @@ pub fn get_conversations_macros(req: GetConversationsMacrosRequest) -> TicketMac
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetConversationsMacros", method: "Conversations/GetConversationsMacros", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/macros/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TicketMacro>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -685,6 +707,7 @@ pub fn get_conversations_ticket(req: GetConversationsTicketRequest) -> Ticket
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetConversationsTicket", method: "Conversations/GetConversationsTicket", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_conversations_ticket_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -720,6 +743,7 @@ pub fn get_conversations_tickets_ai_handoff_count(req: GetConversationsTicketsAi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetConversationsTicketsAiHandoffCount", method: "Conversations/GetConversationsTicketsAiHandoffCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/ai_handoff_counts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("assignee", distilled.told(req.assignee)), ("channel_source", distilled.told(req.channel_source)), ("priority", distilled.told(req.priority)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TicketAiHandoffCountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -746,6 +770,7 @@ pub fn get_conversations_tickets_attachment(req: GetConversationsTicketsAttachme
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetConversationsTicketsAttachment", method: "Conversations/GetConversationsTicketsAttachment", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/attachments/{media_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.media_id", .Str(req.media_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("media_id", distilled.to_value(req.media_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_conversations_tickets_attachment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +799,7 @@ pub fn get_conversations_tickets_messages_full_email(req: GetConversationsTicket
     target.push("/full_email/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetConversationsTicketsMessagesFullEmail", method: "Conversations/GetConversationsTicketsMessagesFullEmail", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/messages/{message_id}/full_email/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_conversations_tickets_messages_full_email_match(f) }, { res, mode => distilled.json_body<TicketFullEmail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -800,6 +826,7 @@ pub fn get_conversations_view(req: GetConversationsViewRequest) -> TicketView
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetConversationsView", method: "Conversations/GetConversationsView", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/views/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_conversations_view_match(f) }, { res, mode => distilled.json_body<TicketView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -821,6 +848,7 @@ pub fn list_conversations_ai_context_account_properties(req: ListConversationsAi
     target.push("/conversations/ai_context_account_properties/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListConversationsAiContextAccountProperties", method: "Conversations/ListConversationsAiContextAccountProperties", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/ai_context_account_properties/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AIContextAccountProperty>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -842,6 +870,7 @@ pub fn list_conversations_macros(req: ListConversationsMacrosRequest) -> Paginat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListConversationsMacros", method: "Conversations/ListConversationsMacros", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/macros/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedTicketMacroList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -928,6 +957,7 @@ pub fn list_conversations_tickets(req: ListConversationsTicketsRequest) -> Pagin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListConversationsTickets", method: "Conversations/ListConversationsTickets", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("ai_handoff", distilled.told(req.ai_handoff)), ("ai_triage_result", distilled.told(req.ai_triage_result)), ("assignee", distilled.told(req.assignee)), ("channel_detail", distilled.told(req.channel_detail)), ("channel_source", distilled.told(req.channel_source)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("distinct_ids", distilled.told(req.distinct_ids)), ("emails", distilled.told(req.emails)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("order_by", distilled.told(req.order_by)), ("priority", distilled.told(req.priority)), ("search", distilled.told(req.search)), ("sla", distilled.told(req.sla)), ("snoozed", distilled.told(req.snoozed)), ("status", distilled.told(req.status)), ("tags", distilled.told(req.tags)), ("tags_all", distilled.told(req.tags_all)), ("tags_exclude", distilled.told(req.tags_exclude)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_conversations_tickets_match(f) }, { res, mode => distilled.json_body<PaginatedTicketList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -951,6 +981,7 @@ pub fn list_conversations_tickets_external_references(req: ListConversationsTick
     target.push("/external_references/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListConversationsTicketsExternalReferences", method: "Conversations/ListConversationsTicketsExternalReferences", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/external_references/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<TicketExternalReference>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -975,6 +1006,7 @@ pub fn list_conversations_tickets_messages(req: ListConversationsTicketsMessages
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListConversationsTicketsMessages", method: "Conversations/ListConversationsTicketsMessages", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/messages/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedTicketMessageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1002,6 +1034,7 @@ pub fn list_conversations_tickets_tags(req: ListConversationsTicketsTagsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListConversationsTicketsTags", method: "Conversations/ListConversationsTicketsTags", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/tags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedTicketTagList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1030,6 +1063,7 @@ pub fn list_conversations_views(req: ListConversationsViewsRequest) -> Paginated
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListConversationsViews", method: "Conversations/ListConversationsViews", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/views/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_conversations_views_match(f) }, { res, mode => distilled.json_body<PaginatedTicketViewList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1061,6 +1095,7 @@ pub fn update_conversations_macros_partial(req: UpdateConversationsMacrosPartial
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateConversationsMacrosPartial", method: "Conversations/UpdateConversationsMacrosPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/macros/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TicketMacro>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1103,6 +1138,7 @@ pub fn update_conversations_ticket(req: UpdateConversationsTicketRequest) -> Tic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateConversationsTicket", method: "Conversations/UpdateConversationsTicket", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_conversations_ticket_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1143,6 +1179,7 @@ pub fn update_conversations_tickets_notes_partial(req: UpdateConversationsTicket
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateConversationsTicketsNotesPartial", method: "Conversations/UpdateConversationsTicketsNotesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/notes/{message_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone())), ("posthog.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_conversations_tickets_notes_partial_match(f) }, { res, mode => distilled.json_body<TicketMessage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1190,6 +1227,7 @@ pub fn update_conversations_tickets_partial(req: UpdateConversationsTicketsParti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateConversationsTicketsPartial", method: "Conversations/UpdateConversationsTicketsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/tickets/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_conversations_tickets_partial_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1220,6 +1258,7 @@ pub fn update_conversations_views_partial(req: UpdateConversationsViewsPartialRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateConversationsViewsPartial", method: "Conversations/UpdateConversationsViewsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/conversations/views/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TicketView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

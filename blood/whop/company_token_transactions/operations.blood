@@ -28,6 +28,7 @@ pub fn create_company_token_transaction(req: CreateCompanyTokenTransactionReques
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateCompanyTokenTransaction", method: "CompanyTokenTransactions/CreateCompanyTokenTransaction", system: "whop-api", attributes: [("url.template", .Str("/company_token_transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_company_token_transaction_match(f) }, { res, mode => distilled.json_body<CompanyTokenTransaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn get_company_token_transaction(req: GetCompanyTokenTransactionRequest) -> 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetCompanyTokenTransaction", method: "CompanyTokenTransactions/GetCompanyTokenTransaction", system: "whop-api", attributes: [("url.template", .Str("/company_token_transactions/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_company_token_transaction_match(f) }, { res, mode => distilled.json_body<CompanyTokenTransaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn list_company_token_transaction(req: ListCompanyTokenTransactionRequest) -
     distilled.push_query(mut target, "account_id", req.account_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListCompanyTokenTransaction", method: "CompanyTokenTransactions/ListCompanyTokenTransaction", system: "whop-api", attributes: [("url.template", .Str("/company_token_transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("first", distilled.told(req.first)), ("last", distilled.told(req.last)), ("user_id", distilled.told(req.user_id)), ("transaction_type", distilled.told(req.transaction_type)), ("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_company_token_transaction_match(f) }, { res, mode => distilled.json_body<ListCompanyTokenTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

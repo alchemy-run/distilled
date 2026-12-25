@@ -36,6 +36,7 @@ pub fn create_v0_sandbox_import(req: CreateV0SandboxImportRequest2) -> V0Sandbox
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateV0SandboxImport", method: "Migration/CreateV0SandboxImport", system: "daytona-v2-api", attributes: [("url.template", .Str("/migration/v0/sandboxes/{v0_id}/import")), ("daytona_v2.v0_id", .Str(req.v0_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("v0_id", distilled.to_value(req.v0_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_v0_sandbox_import_match(f) }, { res, mode => distilled.json_body<V0SandboxImport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn get_v0_migration_summary(req: GetV0MigrationSummaryRequest) -> V0Migratio
     let target: str = "/migration/v0/summary"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetV0MigrationSummary", method: "Migration/GetV0MigrationSummary", system: "daytona-v2-api", attributes: [("url.template", .Str("/migration/v0/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_v0_migration_summary_match(f) }, { res, mode => distilled.json_body<V0MigrationSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn list_v0_sandboxes(req: ListV0SandboxesRequest) -> V0SandboxPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListV0Sandboxes", method: "Migration/ListV0Sandboxes", system: "daytona-v2-api", attributes: [("url.template", .Str("/migration/v0/sandboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_v0_sandboxes_match(f) }, { res, mode => distilled.json_body<V0SandboxPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

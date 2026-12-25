@@ -29,6 +29,7 @@ pub fn delete_agent_merge_enrollment(req: DeleteAgentMergeEnrollmentRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.pull_number", .Int(req.pull_number))
     let op = described(distilled.Operation { name: "GitHub.DeleteAgentMergeEnrollment", method: "AgentMerge/DeleteAgentMergeEnrollment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("pull_number", distilled.to_value(req.pull_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn get_agent_merge_enrollment(req: GetAgentMergeEnrollmentRequest) -> GetAge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.pull_number", .Int(req.pull_number))
     let op = described(distilled.Operation { name: "GitHub.GetAgentMergeEnrollment", method: "AgentMerge/GetAgentMergeEnrollment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("pull_number", distilled.to_value(req.pull_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetAgentMergeEnrollmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -91,6 +93,7 @@ pub fn put_agent_merge_enrollment(req: PutAgentMergeEnrollmentRequest) -> PutAge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/agents/repos/{owner}/{repo}/pulls/{pull_number}/agent-merge")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.pull_number", .Int(req.pull_number))
     let op = described(distilled.Operation { name: "GitHub.PutAgentMergeEnrollment", method: "AgentMerge/PutAgentMergeEnrollment", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("pull_number", distilled.to_value(req.pull_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<PutAgentMergeEnrollmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

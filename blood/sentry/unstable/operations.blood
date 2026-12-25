@@ -35,6 +35,7 @@ pub fn add_project_seer_repositories(req: AddProjectSeerRepositoriesRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.AddProjectSeerRepositories", method: "Sentry/AddProjectSeerRepositories", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/seer/repos/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_project_seer_repositories_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn assemble_organization_artifact_bundle(req: AssembleOrganizationArtifactBu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.AssembleOrganizationArtifactBundle", method: "Sentry/AssembleOrganizationArtifactBundle", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/artifactbundle/assemble/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => assemble_organization_artifact_bundle_match(f) }, { res, mode => distilled.json_body<AssembleOrganizationArtifactBundleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn assemble_project_debug_files(req: AssembleProjectDebugFilesRequest) -> Ma
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.AssembleProjectDebugFiles", method: "Sentry/AssembleProjectDebugFiles", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/files/difs/assemble/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => assemble_project_debug_files_match(f) }, { res, mode => distilled.json_body<Map<str, AssembleProjectDebugFilesResponseBodyValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn create_a_custom_inbound_filter(req: CreateACustomInboundFilterRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.CreateACustomInboundFilter", method: "Sentry/CreateACustomInboundFilter", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_a_custom_inbound_filter_match(f) }, { res, mode => distilled.json_body<CreateACustomInboundFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +203,7 @@ pub fn create_a_notebook(req: CreateANotebookRequest) -> CreateANotebookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.CreateANotebook", method: "Sentry/CreateANotebook", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/notebooks/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_a_notebook_match(f) }, { res, mode => distilled.json_body<CreateANotebookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +257,7 @@ pub fn create_a_notebook_block(req: CreateANotebookBlockRequest) -> CreateANoteb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.CreateANotebookBlock", method: "Sentry/CreateANotebookBlock", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/notebooks/{notebook_id}/blocks/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.notebook_id", .Str(req.notebook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("notebook_id", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_a_notebook_block_match(f) }, { res, mode => distilled.json_body<CreateANotebookBlockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +292,7 @@ pub fn delete_a_custom_inbound_filter(req: DeleteACustomInboundFilterRequest) ->
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sentry.DeleteACustomInboundFilter", method: "Sentry/DeleteACustomInboundFilter", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone())), ("sentry.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug)), ("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_a_custom_inbound_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +336,7 @@ pub fn delete_a_notebook_block(req: DeleteANotebookBlockRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.DeleteANotebookBlock", method: "Sentry/DeleteANotebookBlock", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/notebooks/{notebook_id}/blocks/{block_id}/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.notebook_id", .Str(req.notebook_id.clone())), ("sentry.block_id", .Str(req.block_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("notebook_id", distilled.to_value(req.notebook_id)), ("block_id", distilled.to_value(req.block_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_a_notebook_block_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +372,7 @@ pub fn delete_organization_issue_external_issue(req: DeleteOrganizationIssueExte
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sentry.DeleteOrganizationIssueExternalIssue", method: "Sentry/DeleteOrganizationIssueExternalIssue", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/issues/{issue_id}/external-issues/{external_issue_id}/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.issue_id", .Str(req.issue_id.clone())), ("sentry.external_issue_id", .Str(req.external_issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("issue_id", distilled.to_value(req.issue_id)), ("external_issue_id", distilled.to_value(req.external_issue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_issue_external_issue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -413,6 +422,7 @@ pub fn execute_sentry_app_installation_external_issue_action(req: ExecuteSentryA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.ExecuteSentryAppInstallationExternalIssueAction", method: "Sentry/ExecuteSentryAppInstallationExternalIssueAction", system: "sentry-api", attributes: [("url.template", .Str("/sentry-app-installations/{uuid}/external-issue-actions/")), ("sentry.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("expectedExternalIssueUrl", distilled.told(req.expected_external_issue_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_sentry_app_installation_external_issue_action_match(f) }, { res, mode => distilled.json_body<ExecuteSentryAppInstallationExternalIssueActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +456,7 @@ pub fn fetch_organization_available_actions(req: FetchOrganizationAvailableActio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.FetchOrganizationAvailableActions", method: "Sentry/FetchOrganizationAvailableActions", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/available-actions/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_organization_available_actions_match(f) }, { res, mode => distilled.json_body<Vec<FetchOrganizationAvailableActionsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +490,7 @@ pub fn get_a_custom_inbound_filter(req: GetACustomInboundFilterRequest) -> GetAC
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.GetACustomInboundFilter", method: "Sentry/GetACustomInboundFilter", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone())), ("sentry.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug)), ("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_a_custom_inbound_filter_match(f) }, { res, mode => distilled.json_body<GetACustomInboundFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +524,7 @@ pub fn get_a_notebook(req: GetANotebookRequest) -> GetANotebookResponse
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.GetANotebook", method: "Sentry/GetANotebook", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/notebooks/{notebook_id}/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.notebook_id", .Str(req.notebook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("notebook_id", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_a_notebook_match(f) }, { res, mode => distilled.json_body<GetANotebookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -572,6 +585,7 @@ pub fn get_organization_ai_conversation(req: GetOrganizationAIConversationReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.GetOrganizationAIConversation", method: "Sentry/GetOrganizationAIConversation", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/agents/conversations/{conversation_id}/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("conversation_id", distilled.to_value(req.conversation_id)), ("project", distilled.told(req.project)), ("environment", distilled.told(req.environment)), ("statsPeriod", distilled.told(req.stats_period)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_ai_conversation_match(f) }, { res, mode => distilled.json_body<GetOrganizationAIConversationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +615,7 @@ pub fn get_organization_chunk_upload_options(req: GetOrganizationChunkUploadOpti
     target.push("/chunk-upload/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.GetOrganizationChunkUploadOptions", method: "Sentry/GetOrganizationChunkUploadOptions", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/chunk-upload/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_chunk_upload_options_match(f) }, { res, mode => distilled.json_body<GetOrganizationChunkUploadOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +650,7 @@ pub fn get_organization_issue_autofix_state(req: GetOrganizationIssueAutofixStat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.GetOrganizationIssueAutofixState", method: "Sentry/GetOrganizationIssueAutofixState", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/issues/{issue_id}/autofix/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("issue_id", distilled.to_value(req.issue_id)), ("llmFormat", distilled.told(req.llm_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_issue_autofix_state_match(f) }, { res, mode => distilled.json_body<GetOrganizationIssueAutofixStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -666,6 +682,7 @@ pub fn get_organization_preprod_snapshot_archive_status(req: GetOrganizationPrep
     target.push("/archive/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.GetOrganizationPreprodSnapshotArchiveStatus", method: "Sentry/GetOrganizationPreprodSnapshotArchiveStatus", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/preprodartifacts/snapshots/{snapshot_id}/archive/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("snapshot_id", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_preprod_snapshot_archive_status_match(f) }, { res, mode => distilled.json_body<GetOrganizationPreprodSnapshotArchiveStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +734,7 @@ pub fn get_project_trace_item(req: GetProjectTraceItemRequest) -> GetProjectTrac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.GetProjectTraceItem", method: "Sentry/GetProjectTraceItem", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/trace-items/{item_id}/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone())), ("sentry.item_id", .Str(req.item_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug)), ("item_id", distilled.to_value(req.item_id)), ("trace_id", distilled.to_value(req.trace_id)), ("item_type", distilled.to_value(req.item_type)), ("routing_hint", distilled.told(req.routing_hint)), ("timestamp", distilled.told(req.timestamp)), ("statsPeriod", distilled.told(req.stats_period)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_trace_item_match(f) }, { res, mode => distilled.json_body<GetProjectTraceItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +775,7 @@ pub fn get_sentry_app_installation_external_request_options(req: GetSentryAppIns
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.GetSentryAppInstallationExternalRequestOptions", method: "Sentry/GetSentryAppInstallationExternalRequestOptions", system: "sentry-api", attributes: [("url.template", .Str("/sentry-app-installations/{uuid}/external-requests/")), ("sentry.uuid", .Str(req.uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("uuid", distilled.to_value(req.uuid)), ("uri", distilled.to_value(req.uri)), ("projectId", distilled.told(req.project_id)), ("query", distilled.told(req.query)), ("dependentData", distilled.told(req.dependent_data))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sentry_app_installation_external_request_options_match(f) }, { res, mode => distilled.json_body<GetSentryAppInstallationExternalRequestOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +807,7 @@ pub fn list_a_project_s_custom_inbound_filters(req: ListAProjectSCustomInboundFi
     target.push("/custom-inbound-filters/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListAProjectSCustomInboundFilters", method: "Sentry/ListAProjectSCustomInboundFilters", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_a_project_s_custom_inbound_filters_match(f) }, { res, mode => distilled.json_body<Vec<ListAProjectSCustomInboundFiltersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -861,6 +881,7 @@ pub fn list_organization_ai_conversations(req: ListOrganizationAIConversationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListOrganizationAIConversations", method: "Sentry/ListOrganizationAIConversations", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/agents/conversations/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project", distilled.told(req.project)), ("environment", distilled.told(req.environment)), ("statsPeriod", distilled.told(req.stats_period)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("query", distilled.told(req.query)), ("sort", distilled.told(req.sort)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_ai_conversations_match(f) }, { res, mode => distilled.json_body<Vec<ListOrganizationAIConversationsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -920,6 +941,7 @@ pub fn list_organization_events_dropped(req: ListOrganizationEventsDroppedReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListOrganizationEventsDropped", method: "Sentry/ListOrganizationEventsDropped", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/events-dropped/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("dataset", distilled.to_value(req.dataset)), ("end", distilled.told(req.end)), ("environment", distilled.told(req.environment)), ("project", distilled.told(req.project)), ("start", distilled.told(req.start)), ("statsPeriod", distilled.told(req.stats_period)), ("interval", distilled.told(req.interval)), ("outcome", distilled.told(req.outcome)), ("reason", distilled.told(req.reason))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_events_dropped_match(f) }, { res, mode => distilled.json_body<ListOrganizationEventsDroppedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -950,6 +972,7 @@ pub fn list_organization_integration_channels(req: ListOrganizationIntegrationCh
     target.push("/channels/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListOrganizationIntegrationChannels", method: "Sentry/ListOrganizationIntegrationChannels", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/integrations/{integration_id}/channels/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("integration_id", distilled.to_value(req.integration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_integration_channels_match(f) }, { res, mode => distilled.json_body<ListOrganizationIntegrationChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1020,7 @@ pub fn list_organization_integration_repositories(req: ListOrganizationIntegrati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListOrganizationIntegrationRepositories", method: "Sentry/ListOrganizationIntegrationRepositories", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/integrations/{integration_id}/repos/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("integration_id", distilled.to_value(req.integration_id)), ("search", distilled.told(req.search)), ("installableOnly", distilled.told(req.installable_only)), ("accessibleOnly", distilled.told(req.accessible_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_integration_repositories_match(f) }, { res, mode => distilled.json_body<ListOrganizationIntegrationRepositoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1053,7 @@ pub fn list_organization_issue_integrations(req: ListOrganizationIssueIntegratio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListOrganizationIssueIntegrations", method: "Sentry/ListOrganizationIssueIntegrations", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/issues/{issue_id}/integrations/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.issue_id", .Str(req.issue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("issue_id", distilled.to_value(req.issue_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sentry.api_match(f) }, { res, mode => distilled.json_body<Vec<ListOrganizationIssueIntegrationsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail sentry.api_error(found.id, failure)
@@ -1069,6 +1094,7 @@ pub fn list_organization_release_threshold_statuses(req: ListOrganizationRelease
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListOrganizationReleaseThresholdStatuses", method: "Sentry/ListOrganizationReleaseThresholdStatuses", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/release-threshold-statuses/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("start", distilled.to_value(req.start)), ("end", distilled.to_value(req.end)), ("environment", distilled.told(req.environment)), ("projectSlug", distilled.told(req.project_slug)), ("release", distilled.told(req.release)), ("project", distilled.told(req.project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_release_threshold_statuses_match(f) }, { res, mode => distilled.json_body<Map<str, Vec<ListOrganizationReleaseThresholdStatusesResponseBodyValueItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1134,7 @@ pub fn list_organization_sentry_app_components(req: ListOrganizationSentryAppCom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListOrganizationSentryAppComponents", method: "Sentry/ListOrganizationSentryAppComponents", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/sentry-app-components/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("cursor", distilled.told(req.cursor)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_sentry_app_components_match(f) }, { res, mode => distilled.json_body<Vec<ListOrganizationSentryAppComponentsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1190,7 @@ pub fn list_organization_trace_metrics(req: ListOrganizationTraceMetricsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListOrganizationTraceMetrics", method: "Sentry/ListOrganizationTraceMetrics", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/trace-items/metrics/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project", distilled.told(req.project)), ("environment", distilled.told(req.environment)), ("statsPeriod", distilled.told(req.stats_period)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("query", distilled.told(req.query)), ("sort", distilled.told(req.sort)), ("expand", distilled.told(req.expand)), ("contextOnly", distilled.told(req.context_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_trace_metrics_match(f) }, { res, mode => distilled.json_body<Vec<ListOrganizationTraceMetricsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1234,7 @@ pub fn list_project_seer_repositories(req: ListProjectSeerRepositoriesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ListProjectSeerRepositories", method: "Sentry/ListProjectSeerRepositories", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/seer/repos/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug)), ("query", distilled.told(req.query)), ("sortBy", distilled.told(req.sort_by)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_seer_repositories_match(f) }, { res, mode => distilled.json_body<Vec<ListProjectSeerRepositoriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1247,6 +1276,7 @@ pub fn reorder_notebook_blocks(req: ReorderNotebookBlocksRequest) -> ReorderNote
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.ReorderNotebookBlocks", method: "Sentry/ReorderNotebookBlocks", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/notebooks/{notebook_id}/blocks/order/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.notebook_id", .Str(req.notebook_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("notebook_id", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reorder_notebook_blocks_match(f) }, { res, mode => distilled.json_body<ReorderNotebookBlocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1288,6 +1318,7 @@ pub fn replace_project_seer_repositories(req: ReplaceProjectSeerRepositoriesRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.ReplaceProjectSeerRepositories", method: "Sentry/ReplaceProjectSeerRepositories", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/seer/repos/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_project_seer_repositories_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1325,6 +1356,7 @@ pub fn star_organization_service_span(req: StarOrganizationServiceSpanRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.StarOrganizationServiceSpan", method: "Sentry/StarOrganizationServiceSpan", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/starred-service-spans/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => star_organization_service_span_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1359,6 +1391,7 @@ pub fn start_organization_preprod_snapshot_archive(req: StartOrganizationPreprod
     target.push("/archive/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sentry.StartOrganizationPreprodSnapshotArchive", method: "Sentry/StartOrganizationPreprodSnapshotArchive", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/preprodartifacts/snapshots/{snapshot_id}/archive/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("snapshot_id", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_organization_preprod_snapshot_archive_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1390,6 +1423,7 @@ pub fn unstar_organization_service_span(req: UnstarOrganizationServiceSpanReques
     distilled.push_query(mut target, "project_id", "${req.project_id}")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sentry.UnstarOrganizationServiceSpan", method: "Sentry/UnstarOrganizationServiceSpan", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/starred-service-spans/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("service_span", distilled.to_value(req.service_span)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unstar_organization_service_span_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1466,7 @@ pub fn update_a_custom_inbound_filter(req: UpdateACustomInboundFilterRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.UpdateACustomInboundFilter", method: "Sentry/UpdateACustomInboundFilter", system: "sentry-api", attributes: [("url.template", .Str("/projects/{organization_id_or_slug}/{project_id_or_slug}/custom-inbound-filters/{filter_id}/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.project_id_or_slug", .Str(req.project_id_or_slug.clone())), ("sentry.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("project_id_or_slug", distilled.to_value(req.project_id_or_slug)), ("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_a_custom_inbound_filter_match(f) }, { res, mode => distilled.json_body<UpdateACustomInboundFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1480,6 +1515,7 @@ pub fn update_a_notebook_block(req: UpdateANotebookBlockRequest) -> UpdateANoteb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sentry.UpdateANotebookBlock", method: "Sentry/UpdateANotebookBlock", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/notebooks/{notebook_id}/blocks/{block_id}/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.notebook_id", .Str(req.notebook_id.clone())), ("sentry.block_id", .Str(req.block_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("notebook_id", distilled.to_value(req.notebook_id)), ("block_id", distilled.to_value(req.block_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_a_notebook_block_match(f) }, { res, mode => distilled.json_body<UpdateANotebookBlockResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1520,6 +1556,7 @@ pub fn upload_organization_chunks(req: UploadOrganizationChunksRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Sentry.UploadOrganizationChunks", method: "Sentry/UploadOrganizationChunks", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/chunk-upload/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_organization_chunks_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1552,6 +1589,7 @@ pub fn validate_organization_integration_channel(req: ValidateOrganizationIntegr
     distilled.push_query(mut target, "channel", req.channel)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sentry.ValidateOrganizationIntegrationChannel", method: "Sentry/ValidateOrganizationIntegrationChannel", system: "sentry-api", attributes: [("url.template", .Str("/organizations/{organization_id_or_slug}/integrations/{integration_id}/channel-validate/")), ("sentry.organization_id_or_slug", .Str(req.organization_id_or_slug.clone())), ("sentry.integration_id", .Str(req.integration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id_or_slug", distilled.to_value(req.organization_id_or_slug)), ("integration_id", distilled.to_value(req.integration_id)), ("channel", distilled.to_value(req.channel))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_organization_integration_channel_match(f) }, { res, mode => distilled.json_body<ValidateOrganizationIntegrationChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

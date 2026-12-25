@@ -18,6 +18,7 @@ pub fn get_location(req: GetLocationRequest) -> GetLocationResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/locations/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetLocation", method: "Locations/GetLocation", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn list_locations(req: ListLocationsRequest) -> ListLocationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListLocations", method: "Locations/ListLocations", system: "hetzner-api", attributes: [("url.template", .Str("/locations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

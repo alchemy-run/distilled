@@ -21,6 +21,7 @@ pub fn get_overview_backups(req: GetOverviewBackupsRequest) -> std.json.Value
     let target: str = "/overview.backups"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetOverviewBackups", method: "Overview/GetOverviewBackups", system: "dokploy-api", attributes: [("url.template", .Str("/overview.backups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_overview_backups_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -46,6 +47,7 @@ pub fn get_overview_domains(req: GetOverviewDomainsRequest) -> std.json.Value
     let target: str = "/overview.domains"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetOverviewDomains", method: "Overview/GetOverviewDomains", system: "dokploy-api", attributes: [("url.template", .Str("/overview.domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_overview_domains_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +73,7 @@ pub fn get_overview_services(req: GetOverviewServicesRequest) -> std.json.Value
     let target: str = "/overview.services"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetOverviewServices", method: "Overview/GetOverviewServices", system: "dokploy-api", attributes: [("url.template", .Str("/overview.services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_overview_services_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

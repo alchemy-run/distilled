@@ -54,6 +54,7 @@ pub fn accounts_projects(req: AccountsProjectsRequest) -> GoogleCloudIdentitytoo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.AccountsProjects", method: "identitytoolkit/AccountsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/accounts")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["idToken", "password"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => accounts_projects_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SignUpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +115,7 @@ pub fn accounts_projects_tenants(req: AccountsProjectsTenantsRequest) -> GoogleC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.AccountsProjectsTenants", method: "identitytoolkit/AccountsProjectsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}/accounts")), ("gcp.target_project_id", .Str(req.target_project_id.clone())), ("gcp.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id)), ("tenantId", distilled.to_value(req.tenant_id))], ["idToken", "password"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => accounts_projects_tenants_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SignUpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +173,7 @@ pub fn batch_create_projects_accounts(req: BatchCreateProjectsAccountsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.BatchCreateProjectsAccounts", method: "identitytoolkit/BatchCreateProjectsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/accounts:batchCreate")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["passwordHash", "rawPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_projects_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1UploadAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +232,7 @@ pub fn batch_create_projects_tenants_accounts(req: BatchCreateProjectsTenantsAcc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.BatchCreateProjectsTenantsAccounts", method: "identitytoolkit/BatchCreateProjectsTenantsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}/accounts:batchCreate")), ("gcp.target_project_id", .Str(req.target_project_id.clone())), ("gcp.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id)), ("tenantId", distilled.to_value(req.tenant_id))], ["passwordHash", "rawPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_projects_tenants_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1UploadAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +277,7 @@ pub fn batch_delete_projects_accounts(req: BatchDeleteProjectsAccountsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.BatchDeleteProjectsAccounts", method: "identitytoolkit/BatchDeleteProjectsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/accounts:batchDelete")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_projects_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1BatchDeleteAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +323,7 @@ pub fn batch_delete_projects_tenants_accounts(req: BatchDeleteProjectsTenantsAcc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.BatchDeleteProjectsTenantsAccounts", method: "identitytoolkit/BatchDeleteProjectsTenantsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}/accounts:batchDelete")), ("gcp.target_project_id", .Str(req.target_project_id.clone())), ("gcp.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id)), ("tenantId", distilled.to_value(req.tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_projects_tenants_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1BatchDeleteAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +371,7 @@ pub fn batch_get_projects_accounts(req: BatchGetProjectsAccountsRequest) -> Goog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Identitytoolkit.BatchGetProjectsAccounts", method: "identitytoolkit/BatchGetProjectsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/accounts:batchGet")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tenantId", distilled.told(req.tenant_id)), ("delegatedProjectNumber", distilled.told(req.delegated_project_number)), ("targetProjectId", distilled.to_value(req.target_project_id)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results))], [], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1DownloadAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -409,6 +416,7 @@ pub fn batch_get_projects_tenants_accounts(req: BatchGetProjectsTenantsAccountsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Identitytoolkit.BatchGetProjectsTenantsAccounts", method: "identitytoolkit/BatchGetProjectsTenantsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}/accounts:batchGet")), ("gcp.tenant_id", .Str(req.tenant_id.clone())), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results)), ("tenantId", distilled.to_value(req.tenant_id)), ("targetProjectId", distilled.to_value(req.target_project_id)), ("delegatedProjectNumber", distilled.told(req.delegated_project_number))], [], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_tenants_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1DownloadAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +472,7 @@ pub fn create_auth_uri_accounts(req: CreateAuthUriAccountsRequest) -> GoogleClou
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.CreateAuthUriAccounts", method: "identitytoolkit/CreateAuthUriAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:createAuthUri"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_auth_uri_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1CreateAuthUriResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +515,7 @@ pub fn create_session_cookie_projects(req: CreateSessionCookieProjectsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.CreateSessionCookieProjects", method: "identitytoolkit/CreateSessionCookieProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}:createSessionCookie")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_cookie_projects_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1CreateSessionCookieResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +559,7 @@ pub fn create_session_cookie_projects_tenants(req: CreateSessionCookieProjectsTe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.CreateSessionCookieProjectsTenants", method: "identitytoolkit/CreateSessionCookieProjectsTenants", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}:createSessionCookie")), ("gcp.target_project_id", .Str(req.target_project_id.clone())), ("gcp.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id)), ("tenantId", distilled.to_value(req.tenant_id))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_cookie_projects_tenants_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1CreateSessionCookieResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +601,7 @@ pub fn delete_accounts(req: DeleteAccountsRequest) -> GoogleCloudIdentitytoolkit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.DeleteAccounts", method: "identitytoolkit/DeleteAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1DeleteAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +644,7 @@ pub fn delete_projects_accounts(req: DeleteProjectsAccountsRequest) -> GoogleClo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.DeleteProjectsAccounts", method: "identitytoolkit/DeleteProjectsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/accounts:delete")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1DeleteAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +688,7 @@ pub fn delete_projects_tenants_accounts(req: DeleteProjectsTenantsAccountsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.DeleteProjectsTenantsAccounts", method: "identitytoolkit/DeleteProjectsTenantsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}/accounts:delete")), ("gcp.tenant_id", .Str(req.tenant_id.clone())), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tenantId", distilled.to_value(req.tenant_id)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_tenants_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1DeleteAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +743,7 @@ pub fn get_projects_v1(req: GetProjectsV1Request) -> GoogleCloudIdentitytoolkitV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Identitytoolkit.GetProjectsV1", method: "identitytoolkit/GetProjectsV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("iosBundleId", distilled.told(req.ios_bundle_id)), ("returnDynamicLink", distilled.told(req.return_dynamic_link)), ("firebaseAppId", distilled.told(req.firebase_app_id)), ("sha1Cert", distilled.told(req.sha1_cert)), ("androidPackageName", distilled.told(req.android_package_name)), ("clientId", distilled.told(req.client_id)), ("delegatedProjectNumber", distilled.told(req.delegated_project_number)), ("projectNumber", distilled.told(req.project_number))], [], ["apiKey", "secret"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_v1_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1GetProjectConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +772,7 @@ pub fn get_public_keys_v1(req: GetPublicKeysV1Request) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Identitytoolkit.GetPublicKeysV1", method: "identitytoolkit/GetPublicKeysV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/publicKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_public_keys_v1_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +800,7 @@ pub fn get_recaptcha_params_v1(req: GetRecaptchaParamsV1Request) -> GoogleCloudI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Identitytoolkit.GetRecaptchaParamsV1", method: "identitytoolkit/GetRecaptchaParamsV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/recaptchaParams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recaptcha_params_v1_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1GetRecaptchaParamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -812,6 +829,7 @@ pub fn get_session_cookie_public_keys_v1(req: GetSessionCookiePublicKeysV1Reques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Identitytoolkit.GetSessionCookiePublicKeysV1", method: "identitytoolkit/GetSessionCookiePublicKeysV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/sessionCookiePublicKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_cookie_public_keys_v1_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1GetSessionCookiePublicKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +867,7 @@ pub fn issue_saml_response_accounts(req: IssueSamlResponseAccountsRequest) -> Go
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.IssueSamlResponseAccounts", method: "identitytoolkit/IssueSamlResponseAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:issueSamlResponse"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => issue_saml_response_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1IssueSamlResponseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -896,6 +915,7 @@ pub fn lookup_accounts(req: LookupAccountsRequest) -> GoogleCloudIdentitytoolkit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.LookupAccounts", method: "identitytoolkit/LookupAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => lookup_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1GetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +964,7 @@ pub fn lookup_projects_accounts(req: LookupProjectsAccountsRequest) -> GoogleClo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.LookupProjectsAccounts", method: "identitytoolkit/LookupProjectsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/accounts:lookup")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["idToken"], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => lookup_projects_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1GetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -993,6 +1014,7 @@ pub fn lookup_projects_tenants_accounts(req: LookupProjectsTenantsAccountsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.LookupProjectsTenantsAccounts", method: "identitytoolkit/LookupProjectsTenantsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}/accounts:lookup")), ("gcp.tenant_id", .Str(req.tenant_id.clone())), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tenantId", distilled.to_value(req.tenant_id)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["idToken"], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => lookup_projects_tenants_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1GetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1060,7 @@ pub fn query_accounts_projects(req: QueryAccountsProjectsRequest) -> GoogleCloud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.QueryAccountsProjects", method: "identitytoolkit/QueryAccountsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}:queryAccounts")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], [], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => query_accounts_projects_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1QueryUserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1106,7 @@ pub fn query_projects_accounts(req: QueryProjectsAccountsRequest) -> GoogleCloud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.QueryProjectsAccounts", method: "identitytoolkit/QueryProjectsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/accounts:query")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], [], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => query_projects_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1QueryUserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1153,7 @@ pub fn query_projects_tenants_accounts(req: QueryProjectsTenantsAccountsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.QueryProjectsTenantsAccounts", method: "identitytoolkit/QueryProjectsTenantsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}/accounts:query")), ("gcp.target_project_id", .Str(req.target_project_id.clone())), ("gcp.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id)), ("tenantId", distilled.to_value(req.tenant_id))], [], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => query_projects_tenants_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1QueryUserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1172,6 +1197,7 @@ pub fn reset_password_accounts(req: ResetPasswordAccountsRequest) -> GoogleCloud
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.ResetPasswordAccounts", method: "identitytoolkit/ResetPasswordAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:resetPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["newPassword", "oldPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => reset_password_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1ResetPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1230,6 +1256,7 @@ pub fn send_oob_code_accounts(req: SendOobCodeAccountsRequest) -> GoogleCloudIde
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SendOobCodeAccounts", method: "identitytoolkit/SendOobCodeAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:sendOobCode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => send_oob_code_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1GetOobCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1316,7 @@ pub fn send_oob_code_projects_accounts(req: SendOobCodeProjectsAccountsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SendOobCodeProjectsAccounts", method: "identitytoolkit/SendOobCodeProjectsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/accounts:sendOobCode")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => send_oob_code_projects_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1GetOobCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1349,6 +1377,7 @@ pub fn send_oob_code_projects_tenants_accounts(req: SendOobCodeProjectsTenantsAc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SendOobCodeProjectsTenantsAccounts", method: "identitytoolkit/SendOobCodeProjectsTenantsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}/accounts:sendOobCode")), ("gcp.target_project_id", .Str(req.target_project_id.clone())), ("gcp.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id)), ("tenantId", distilled.to_value(req.tenant_id))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => send_oob_code_projects_tenants_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1GetOobCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1399,6 +1428,7 @@ pub fn send_verification_code_accounts(req: SendVerificationCodeAccountsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SendVerificationCodeAccounts", method: "identitytoolkit/SendVerificationCodeAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:sendVerificationCode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["iosSecret", "playIntegrityToken", "recaptchaToken", "safetyNetToken"], [], []) }
     match move distilled.execute(op, to, call, { f => send_verification_code_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SendVerificationCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1473,7 @@ pub fn sign_in_with_custom_token_accounts(req: SignInWithCustomTokenAccountsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SignInWithCustomTokenAccounts", method: "identitytoolkit/SignInWithCustomTokenAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:signInWithCustomToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["token"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => sign_in_with_custom_token_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SignInWithCustomTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1487,6 +1518,7 @@ pub fn sign_in_with_email_link_accounts(req: SignInWithEmailLinkAccountsRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SignInWithEmailLinkAccounts", method: "identitytoolkit/SignInWithEmailLinkAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:signInWithEmailLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], ["idToken", "mfaPendingCredential", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => sign_in_with_email_link_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SignInWithEmailLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1544,6 +1576,7 @@ pub fn sign_in_with_game_center_accounts(req: SignInWithGameCenterAccountsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SignInWithGameCenterAccounts", method: "identitytoolkit/SignInWithGameCenterAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:signInWithGameCenter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => sign_in_with_game_center_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SignInWithGameCenterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1633,7 @@ pub fn sign_in_with_idp_accounts(req: SignInWithIdpAccountsRequest) -> GoogleClo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SignInWithIdpAccounts", method: "identitytoolkit/SignInWithIdpAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:signInWithIdp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken", "pendingIdToken", "pendingToken"], ["idToken", "mfaPendingCredential", "oauthAccessToken", "oauthIdToken", "oauthRefreshToken", "oauthTokenSecret", "pendingToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => sign_in_with_idp_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SignInWithIdpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1651,6 +1685,7 @@ pub fn sign_in_with_password_accounts(req: SignInWithPasswordAccountsRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SignInWithPasswordAccounts", method: "identitytoolkit/SignInWithPasswordAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:signInWithPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken", "password", "pendingIdToken"], ["idToken", "mfaPendingCredential", "oauthAccessToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => sign_in_with_password_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SignInWithPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1701,6 +1736,7 @@ pub fn sign_in_with_phone_number_accounts(req: SignInWithPhoneNumberAccountsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SignInWithPhoneNumberAccounts", method: "identitytoolkit/SignInWithPhoneNumberAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:signInWithPhoneNumber"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => sign_in_with_phone_number_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SignInWithPhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1759,6 +1795,7 @@ pub fn sign_up_accounts(req: SignUpAccountsRequest) -> GoogleCloudIdentitytoolki
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SignUpAccounts", method: "identitytoolkit/SignUpAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:signUp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken", "password"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => sign_up_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SignUpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1823,6 +1860,7 @@ pub fn update_accounts(req: UpdateAccountsRequest) -> GoogleCloudIdentitytoolkit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.UpdateAccounts", method: "identitytoolkit/UpdateAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken", "password"], ["idToken", "passwordHash", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1888,6 +1926,7 @@ pub fn update_projects_accounts(req: UpdateProjectsAccountsRequest) -> GoogleClo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.UpdateProjectsAccounts", method: "identitytoolkit/UpdateProjectsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/accounts:update")), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["idToken", "password"], ["idToken", "passwordHash", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => update_projects_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1954,6 +1993,7 @@ pub fn update_projects_tenants_accounts(req: UpdateProjectsTenantsAccountsReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.UpdateProjectsTenantsAccounts", method: "identitytoolkit/UpdateProjectsTenantsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/projects/{+targetProjectId}/tenants/{+tenantId}/accounts:update")), ("gcp.tenant_id", .Str(req.tenant_id.clone())), ("gcp.target_project_id", .Str(req.target_project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tenantId", distilled.to_value(req.tenant_id)), ("targetProjectId", distilled.to_value(req.target_project_id))], ["idToken", "password"], ["idToken", "passwordHash", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => update_projects_tenants_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1SetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1998,6 +2038,7 @@ pub fn verify_ios_client_accounts(req: VerifyIosClientAccountsRequest) -> Google
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.VerifyIosClientAccounts", method: "identitytoolkit/VerifyIosClientAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("identitytoolkit")), ("url.template", .Str("v1/accounts:verifyIosClient"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["appToken"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_ios_client_accounts_match(f) }, { res, mode => distilled.json_body<GoogleCloudIdentitytoolkitV1VerifyIosClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

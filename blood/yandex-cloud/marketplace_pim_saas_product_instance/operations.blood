@@ -23,6 +23,7 @@ pub fn claim_product_instance(req: ClaimProductInstanceRequest) -> ClaimProductI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ClaimProductInstance", method: "ProductInstanceService/ClaimProductInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/marketplace/pim/saas/v1/instances/claim"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ClaimProductInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn get_product_instance(req: GetProductInstanceRequest) -> GetProductInstanc
     distilled.push_label(mut target, "productInstanceId", req.product_instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetProductInstance", method: "ProductInstanceService/GetProductInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/marketplace/pim/saas/v1/instances/{productInstanceId}")), ("yandex_cloud.product_instance_id", .Str(req.product_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("productInstanceId", distilled.to_value(req.product_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetProductInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

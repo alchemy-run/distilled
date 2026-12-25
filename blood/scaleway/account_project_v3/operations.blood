@@ -24,6 +24,7 @@ pub fn create_project(req: CreateProjectRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateProject", method: "AccountProjectV3/CreateProject", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     distilled.push_label(mut target, "project_id", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteProject", method: "AccountProjectV3/DeleteProject", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/projects/{project_id}")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn delete_project_with_resources(req: DeleteProjectWithResourcesRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.DeleteProjectWithResources", method: "AccountProjectV3/DeleteProjectWithResources", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/projects/{project_id}/delete-with-resources")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn get_project(req: GetProjectRequest) -> Project
     distilled.push_label(mut target, "project_id", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetProject", method: "AccountProjectV3/GetProject", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/projects/{project_id}")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListProjects", method: "AccountProjectV3/ListProjects", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization_id", distilled.to_value(req.organization_id)), ("name", distilled.told(req.name)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("project_ids", distilled.told(req.project_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -171,6 +176,7 @@ pub fn set_project_qualification(req: SetProjectQualificationRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.SetProjectQualification", method: "AccountProjectV3/SetProjectQualification", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/projects/{project_id}/project-qualification")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ProjectQualification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -194,6 +200,7 @@ pub fn update_project(req: UpdateProjectRequest) -> Project
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateProject", method: "AccountProjectV3/UpdateProject", system: "scaleway-api", attributes: [("url.template", .Str("/account/v3/projects/{project_id}")), ("scaleway.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

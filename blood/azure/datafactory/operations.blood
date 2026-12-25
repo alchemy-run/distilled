@@ -34,6 +34,7 @@ pub fn add_data_flow_debug_session_data_flow(req: AddDataFlowDebugSessionDataFlo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.AddDataFlowDebugSessionDataFlow", method: "Datafactory/AddDataFlowDebugSessionDataFlow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/addDataFlowToDebugSession")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], ["encryptedCredential"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddDataFlowToDebugSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn cancel_pipeline_run(req: CancelPipelineRunRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.CancelPipelineRun", method: "Datafactory/CancelPipelineRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelineruns/{runId}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("runId", distilled.to_value(req.run_id)), ("isRecursive", distilled.told(req.is_recursive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn cancel_trigger_run(req: CancelTriggerRunRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.CancelTriggerRun", method: "Datafactory/CancelTriggerRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/triggerRuns/{runId}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_trigger_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +124,7 @@ pub fn change_data_capture_create_or_update(req: ChangeDataCaptureCreateOrUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.ChangeDataCaptureCreateOrUpdate", method: "Datafactory/ChangeDataCaptureCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/adfcdcs/{changeDataCaptureName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.change_data_capture_name", .Str(req.change_data_capture_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("changeDataCaptureName", distilled.to_value(req.change_data_capture_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ChangeDataCaptureCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -144,6 +148,7 @@ pub fn change_data_capture_status(req: ChangeDataCaptureStatusRequest) -> str
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.ChangeDataCaptureStatus", method: "Datafactory/ChangeDataCaptureStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/adfcdcs/{changeDataCaptureName}/status")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.change_data_capture_name", .Str(req.change_data_capture_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("changeDataCaptureName", distilled.to_value(req.change_data_capture_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -182,6 +187,7 @@ pub fn create_data_flow_debug_session(req: CreateDataFlowDebugSessionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.CreateDataFlowDebugSession", method: "Datafactory/CreateDataFlowDebugSession", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/createDataFlowDebugSession")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_data_flow_debug_session_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -213,6 +219,7 @@ pub fn create_integration_runtime_linked_integration_runtime(req: CreateIntegrat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.CreateIntegrationRuntimeLinkedIntegrationRuntime", method: "Datafactory/CreateIntegrationRuntimeLinkedIntegrationRuntime", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/linkedIntegrationRuntime")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -253,6 +260,7 @@ pub fn create_pipeline_run(req: CreatePipelineRunRequest) -> CreateRunResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.CreatePipelineRun", method: "Datafactory/CreatePipelineRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelines/{pipelineName}/createRun")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("pipelineName", distilled.to_value(req.pipeline_name)), ("referencePipelineRunId", distilled.told(req.reference_pipeline_run_id)), ("isRecovery", distilled.told(req.is_recovery)), ("startActivityName", distilled.told(req.start_activity_name)), ("startFromFailure", distilled.told(req.start_from_failure))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -281,6 +289,7 @@ pub fn credential_operations_create_or_update(req: CredentialOperationsCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.CredentialOperationsCreateOrUpdate", method: "Datafactory/CredentialOperationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/credentials/{credentialName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.credential_name", .Str(req.credential_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("credentialName", distilled.to_value(req.credential_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CredentialOperationsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -303,6 +312,7 @@ pub fn data_flow_debug_session_query_by_factory(req: DataFlowDebugSessionQueryBy
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.DataFlowDebugSessionQueryByFactory", method: "Datafactory/DataFlowDebugSessionQueryByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/queryDataFlowDebugSessions")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryDataFlowDebugSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -365,6 +375,7 @@ pub fn data_flows_create_or_update(req: DataFlowsCreateOrUpdateRequest) -> DataF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.DataFlowsCreateOrUpdate", method: "Datafactory/DataFlowsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/dataflows/{dataFlowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.data_flow_name", .Str(req.data_flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("dataFlowName", distilled.to_value(req.data_flow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataFlowsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -393,6 +404,7 @@ pub fn datasets_create_or_update(req: DatasetsCreateOrUpdateRequest) -> Datasets
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.DatasetsCreateOrUpdate", method: "Datafactory/DatasetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/datasets/{datasetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.dataset_name", .Str(req.dataset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("datasetName", distilled.to_value(req.dataset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatasetsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -415,6 +427,7 @@ pub fn delete_change_data_capture(req: DeleteChangeDataCaptureRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteChangeDataCapture", method: "Datafactory/DeleteChangeDataCapture", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/adfcdcs/{changeDataCaptureName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.change_data_capture_name", .Str(req.change_data_capture_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("changeDataCaptureName", distilled.to_value(req.change_data_capture_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -437,6 +450,7 @@ pub fn delete_credential_operation(req: DeleteCredentialOperationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteCredentialOperation", method: "Datafactory/DeleteCredentialOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/credentials/{credentialName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.credential_name", .Str(req.credential_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("credentialName", distilled.to_value(req.credential_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -459,6 +473,7 @@ pub fn delete_data_flow(req: DeleteDataFlowRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteDataFlow", method: "Datafactory/DeleteDataFlow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/dataflows/{dataFlowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.data_flow_name", .Str(req.data_flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("dataFlowName", distilled.to_value(req.data_flow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -486,6 +501,7 @@ pub fn delete_data_flow_debug_session(req: DeleteDataFlowDebugSessionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.DeleteDataFlowDebugSession", method: "Datafactory/DeleteDataFlowDebugSession", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/deleteDataFlowDebugSession")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -508,6 +524,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteDataset", method: "Datafactory/DeleteDataset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/datasets/{datasetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.dataset_name", .Str(req.dataset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("datasetName", distilled.to_value(req.dataset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -528,6 +545,7 @@ pub fn delete_factory(req: DeleteFactoryRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteFactory", method: "Datafactory/DeleteFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -550,6 +568,7 @@ pub fn delete_global_parameter(req: DeleteGlobalParameterRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteGlobalParameter", method: "Datafactory/DeleteGlobalParameter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/globalParameters/{globalParameterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.global_parameter_name", .Str(req.global_parameter_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("globalParameterName", distilled.to_value(req.global_parameter_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -572,6 +591,7 @@ pub fn delete_integration_runtime(req: DeleteIntegrationRuntimeRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteIntegrationRuntime", method: "Datafactory/DeleteIntegrationRuntime", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -596,6 +616,7 @@ pub fn delete_integration_runtime_node(req: DeleteIntegrationRuntimeNodeRequest)
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteIntegrationRuntimeNode", method: "Datafactory/DeleteIntegrationRuntimeNode", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone())), ("azure.node_name", .Str(req.node_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name)), ("nodeName", distilled.to_value(req.node_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -618,6 +639,7 @@ pub fn delete_linked_service(req: DeleteLinkedServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteLinkedService", method: "Datafactory/DeleteLinkedService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/linkedservices/{linkedServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.linked_service_name", .Str(req.linked_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("linkedServiceName", distilled.to_value(req.linked_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -642,6 +664,7 @@ pub fn delete_managed_private_endpoint(req: DeleteManagedPrivateEndpointRequest)
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteManagedPrivateEndpoint", method: "Datafactory/DeleteManagedPrivateEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/managedVirtualNetworks/{managedVirtualNetworkName}/managedPrivateEndpoints/{managedPrivateEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.managed_virtual_network_name", .Str(req.managed_virtual_network_name.clone())), ("azure.managed_private_endpoint_name", .Str(req.managed_private_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("managedVirtualNetworkName", distilled.to_value(req.managed_virtual_network_name)), ("managedPrivateEndpointName", distilled.to_value(req.managed_private_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -664,6 +687,7 @@ pub fn delete_pipeline(req: DeletePipelineRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeletePipeline", method: "Datafactory/DeletePipeline", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelines/{pipelineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -686,6 +710,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeletePrivateEndpointConnection", method: "Datafactory/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -708,6 +733,7 @@ pub fn delete_trigger(req: DeleteTriggerRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datafactory.DeleteTrigger", method: "Datafactory/DeleteTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -740,6 +766,7 @@ pub fn disable_integration_runtime_interactive_query(req: DisableIntegrationRunt
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.DisableIntegrationRuntimeInteractiveQuery", method: "Datafactory/DisableIntegrationRuntimeInteractiveQuery", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/disableInteractiveQuery")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => disable_integration_runtime_interactive_query_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -778,6 +805,7 @@ pub fn enable_integration_runtime_interactive_query(req: EnableIntegrationRuntim
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.EnableIntegrationRuntimeInteractiveQuery", method: "Datafactory/EnableIntegrationRuntimeInteractiveQuery", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/enableInteractiveQuery")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => enable_integration_runtime_interactive_query_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -815,6 +843,7 @@ pub fn execute_data_flow_debug_session_command(req: ExecuteDataFlowDebugSessionC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.ExecuteDataFlowDebugSessionCommand", method: "Datafactory/ExecuteDataFlowDebugSessionCommand", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/executeDataFlowDebugCommand")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => execute_data_flow_debug_session_command_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -842,6 +871,7 @@ pub fn exposure_control_query_feature_values_by_factory(req: ExposureControlQuer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.ExposureControlQueryFeatureValuesByFactory", method: "Datafactory/ExposureControlQueryFeatureValuesByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/queryFeaturesValue")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExposureControlBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -868,6 +898,7 @@ pub fn factories_configure_factory_repo(req: FactoriesConfigureFactoryRepoReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.FactoriesConfigureFactoryRepo", method: "Datafactory/FactoriesConfigureFactoryRepo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataFactory/locations/{locationId}/configureFactoryRepo")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_id", .Str(req.location_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationId", distilled.to_value(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FactoriesConfigureFactoryRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -897,6 +928,7 @@ pub fn factories_create_or_update(req: FactoriesCreateOrUpdateRequest) -> Factor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.FactoriesCreateOrUpdate", method: "Datafactory/FactoriesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FactoriesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -919,6 +951,7 @@ pub fn get_change_data_capture(req: GetChangeDataCaptureRequest) -> GetChangeDat
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetChangeDataCapture", method: "Datafactory/GetChangeDataCapture", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/adfcdcs/{changeDataCaptureName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.change_data_capture_name", .Str(req.change_data_capture_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("changeDataCaptureName", distilled.to_value(req.change_data_capture_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetChangeDataCaptureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -941,6 +974,7 @@ pub fn get_credential_operation(req: GetCredentialOperationRequest) -> GetCreden
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetCredentialOperation", method: "Datafactory/GetCredentialOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/credentials/{credentialName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.credential_name", .Str(req.credential_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("credentialName", distilled.to_value(req.credential_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCredentialOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -963,6 +997,7 @@ pub fn get_data_flow(req: GetDataFlowRequest) -> GetDataFlowResponse
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetDataFlow", method: "Datafactory/GetDataFlow", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/dataflows/{dataFlowName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.data_flow_name", .Str(req.data_flow_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("dataFlowName", distilled.to_value(req.data_flow_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDataFlowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -985,6 +1020,7 @@ pub fn get_dataset(req: GetDatasetRequest) -> GetDatasetResponse
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetDataset", method: "Datafactory/GetDataset", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/datasets/{datasetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.dataset_name", .Str(req.dataset_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("datasetName", distilled.to_value(req.dataset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1011,6 +1047,7 @@ pub fn get_exposure_control_feature_value(req: GetExposureControlFeatureValueReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.GetExposureControlFeatureValue", method: "Datafactory/GetExposureControlFeatureValue", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataFactory/locations/{locationId}/getFeatureValue")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location_id", .Str(req.location_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("locationId", distilled.to_value(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExposureControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1039,6 +1076,7 @@ pub fn get_exposure_control_feature_value_by_factory(req: GetExposureControlFeat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.GetExposureControlFeatureValueByFactory", method: "Datafactory/GetExposureControlFeatureValueByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/getFeatureValue")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExposureControlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1059,6 +1097,7 @@ pub fn get_factory(req: GetFactoryRequest) -> GetFactoryResponse
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetFactory", method: "Datafactory/GetFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFactoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1090,6 +1129,7 @@ pub fn get_factory_data_plane_access(req: GetFactoryDataPlaneAccessRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.GetFactoryDataPlaneAccess", method: "Datafactory/GetFactoryDataPlaneAccess", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/getDataPlaneAccess")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1120,6 +1160,7 @@ pub fn get_factory_git_hub_access_token(req: GetFactoryGitHubAccessTokenRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.GetFactoryGitHubAccessToken", method: "Datafactory/GetFactoryGitHubAccessToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/getGitHubAccessToken")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], ["gitHubAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GitHubAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1142,6 +1183,7 @@ pub fn get_global_parameter(req: GetGlobalParameterRequest) -> GetGlobalParamete
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetGlobalParameter", method: "Datafactory/GetGlobalParameter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/globalParameters/{globalParameterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.global_parameter_name", .Str(req.global_parameter_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("globalParameterName", distilled.to_value(req.global_parameter_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGlobalParameterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1164,6 +1206,7 @@ pub fn get_integration_runtime(req: GetIntegrationRuntimeRequest) -> GetIntegrat
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetIntegrationRuntime", method: "Datafactory/GetIntegrationRuntime", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIntegrationRuntimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1188,6 +1231,7 @@ pub fn get_integration_runtime_connection_info(req: GetIntegrationRuntimeConnect
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.GetIntegrationRuntimeConnectionInfo", method: "Datafactory/GetIntegrationRuntimeConnectionInfo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/getConnectionInfo")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], ["serviceToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeConnectionInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1212,6 +1256,7 @@ pub fn get_integration_runtime_monitoring_data(req: GetIntegrationRuntimeMonitor
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.GetIntegrationRuntimeMonitoringData", method: "Datafactory/GetIntegrationRuntimeMonitoringData", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/monitoringData")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeMonitoringData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1236,6 +1281,7 @@ pub fn get_integration_runtime_node(req: GetIntegrationRuntimeNodeRequest) -> Se
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetIntegrationRuntimeNode", method: "Datafactory/GetIntegrationRuntimeNode", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone())), ("azure.node_name", .Str(req.node_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name)), ("nodeName", distilled.to_value(req.node_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SelfHostedIntegrationRuntimeNode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1261,6 +1307,7 @@ pub fn get_integration_runtime_node_ip_address(req: GetIntegrationRuntimeNodeIpA
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.GetIntegrationRuntimeNodeIpAddress", method: "Datafactory/GetIntegrationRuntimeNodeIpAddress", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}/ipAddress")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone())), ("azure.node_name", .Str(req.node_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name)), ("nodeName", distilled.to_value(req.node_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeNodeIpAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1291,6 +1338,7 @@ pub fn get_integration_runtime_object_metadata(req: GetIntegrationRuntimeObjectM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.GetIntegrationRuntimeObjectMetadata", method: "Datafactory/GetIntegrationRuntimeObjectMetadata", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/getObjectMetadata")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SsisObjectMetadataListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1314,6 +1362,7 @@ pub fn get_integration_runtime_status(req: GetIntegrationRuntimeStatusRequest) -
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.GetIntegrationRuntimeStatus", method: "Datafactory/GetIntegrationRuntimeStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/getStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1336,6 +1385,7 @@ pub fn get_linked_service(req: GetLinkedServiceRequest) -> GetLinkedServiceRespo
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetLinkedService", method: "Datafactory/GetLinkedService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/linkedservices/{linkedServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.linked_service_name", .Str(req.linked_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("linkedServiceName", distilled.to_value(req.linked_service_name))], [], ["encryptedCredential"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLinkedServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1360,6 +1410,7 @@ pub fn get_managed_private_endpoint(req: GetManagedPrivateEndpointRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetManagedPrivateEndpoint", method: "Datafactory/GetManagedPrivateEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/managedVirtualNetworks/{managedVirtualNetworkName}/managedPrivateEndpoints/{managedPrivateEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.managed_virtual_network_name", .Str(req.managed_virtual_network_name.clone())), ("azure.managed_private_endpoint_name", .Str(req.managed_private_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("managedVirtualNetworkName", distilled.to_value(req.managed_virtual_network_name)), ("managedPrivateEndpointName", distilled.to_value(req.managed_private_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetManagedPrivateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1382,6 +1433,7 @@ pub fn get_managed_virtual_network(req: GetManagedVirtualNetworkRequest) -> GetM
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetManagedVirtualNetwork", method: "Datafactory/GetManagedVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/managedVirtualNetworks/{managedVirtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.managed_virtual_network_name", .Str(req.managed_virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("managedVirtualNetworkName", distilled.to_value(req.managed_virtual_network_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetManagedVirtualNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1404,6 +1456,7 @@ pub fn get_pipeline(req: GetPipelineRequest) -> GetPipelineResponse
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetPipeline", method: "Datafactory/GetPipeline", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelines/{pipelineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1426,6 +1479,7 @@ pub fn get_pipeline_run(req: GetPipelineRunRequest) -> PipelineRun
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetPipelineRun", method: "Datafactory/GetPipelineRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelineruns/{runId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PipelineRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1448,6 +1502,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetPrivateEndpointConnection", method: "Datafactory/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1469,6 +1524,7 @@ pub fn get_private_link_resource(req: GetPrivateLinkResourceRequest) -> PrivateL
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetPrivateLinkResource", method: "Datafactory/GetPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourcesWrapper>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1491,6 +1547,7 @@ pub fn get_trigger(req: GetTriggerRequest) -> GetTriggerResponse
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.GetTrigger", method: "Datafactory/GetTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTriggerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1514,6 +1571,7 @@ pub fn get_trigger_event_subscription_status(req: GetTriggerEventSubscriptionSta
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.GetTriggerEventSubscriptionStatus", method: "Datafactory/GetTriggerEventSubscriptionStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/getEventSubscriptionStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TriggerSubscriptionOperationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1542,6 +1600,7 @@ pub fn global_parameters_create_or_update(req: GlobalParametersCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.GlobalParametersCreateOrUpdate", method: "Datafactory/GlobalParametersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/globalParameters/{globalParameterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.global_parameter_name", .Str(req.global_parameter_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("globalParameterName", distilled.to_value(req.global_parameter_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GlobalParametersCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1570,6 +1629,7 @@ pub fn integration_runtimes_create_or_update(req: IntegrationRuntimesCreateOrUpd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.IntegrationRuntimesCreateOrUpdate", method: "Datafactory/IntegrationRuntimesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1593,6 +1653,7 @@ pub fn integration_runtimes_upgrade(req: IntegrationRuntimesUpgradeRequest) -> (
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.IntegrationRuntimesUpgrade", method: "Datafactory/IntegrationRuntimesUpgrade", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/upgrade")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1621,6 +1682,7 @@ pub fn linked_services_create_or_update(req: LinkedServicesCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.LinkedServicesCreateOrUpdate", method: "Datafactory/LinkedServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/linkedservices/{linkedServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.linked_service_name", .Str(req.linked_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("linkedServiceName", distilled.to_value(req.linked_service_name))], ["encryptedCredential"], ["encryptedCredential"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LinkedServicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1643,6 +1705,7 @@ pub fn list_change_data_capture_by_factory(req: ListChangeDataCaptureByFactoryRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListChangeDataCaptureByFactory", method: "Datafactory/ListChangeDataCaptureByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/adfcdcs")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ChangeDataCaptureListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1699,6 +1762,7 @@ pub fn list_credential_operation_by_factory(req: ListCredentialOperationByFactor
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListCredentialOperationByFactory", method: "Datafactory/ListCredentialOperationByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/credentials")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CredentialListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1755,6 +1819,7 @@ pub fn list_data_flow_by_factory(req: ListDataFlowByFactoryRequest) -> DataFlowL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListDataFlowByFactory", method: "Datafactory/ListDataFlowByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/dataflows")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataFlowListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1811,6 +1876,7 @@ pub fn list_dataset_by_factory(req: ListDatasetByFactoryRequest) -> DatasetListR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListDatasetByFactory", method: "Datafactory/ListDatasetByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/datasets")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatasetListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1863,6 +1929,7 @@ pub fn list_factories(req: ListFactoriesRequest) -> FactoryListResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListFactories", method: "Datafactory/ListFactories", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataFactory/factories")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FactoryListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1917,6 +1984,7 @@ pub fn list_factory_by_resource_group(req: ListFactoryByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListFactoryByResourceGroup", method: "Datafactory/ListFactoryByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FactoryListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1973,6 +2041,7 @@ pub fn list_global_parameter_by_factory(req: ListGlobalParameterByFactoryRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListGlobalParameterByFactory", method: "Datafactory/ListGlobalParameterByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/globalParameters")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GlobalParameterListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2030,6 +2099,7 @@ pub fn list_integration_runtime_auth_keys(req: ListIntegrationRuntimeAuthKeysReq
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.ListIntegrationRuntimeAuthKeys", method: "Datafactory/ListIntegrationRuntimeAuthKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/listAuthKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeAuthKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2052,6 +2122,7 @@ pub fn list_integration_runtime_by_factory(req: ListIntegrationRuntimeByFactoryR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListIntegrationRuntimeByFactory", method: "Datafactory/ListIntegrationRuntimeByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2109,6 +2180,7 @@ pub fn list_integration_runtime_outbound_network_dependencies_endpoints(req: Lis
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datafactory.ListIntegrationRuntimeOutboundNetworkDependenciesEndpoints", method: "Datafactory/ListIntegrationRuntimeOutboundNetworkDependenciesEndpoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/outboundNetworkDependenciesEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeOutboundNetworkDependenciesEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2131,6 +2203,7 @@ pub fn list_linked_service_by_factory(req: ListLinkedServiceByFactoryRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListLinkedServiceByFactory", method: "Datafactory/ListLinkedServiceByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/linkedservices")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], ["encryptedCredential"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LinkedServiceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2189,6 +2262,7 @@ pub fn list_managed_private_endpoint_by_factory(req: ListManagedPrivateEndpointB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListManagedPrivateEndpointByFactory", method: "Datafactory/ListManagedPrivateEndpointByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/managedVirtualNetworks/{managedVirtualNetworkName}/managedPrivateEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.managed_virtual_network_name", .Str(req.managed_virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("managedVirtualNetworkName", distilled.to_value(req.managed_virtual_network_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ManagedPrivateEndpointListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2245,6 +2319,7 @@ pub fn list_managed_virtual_network_by_factory(req: ListManagedVirtualNetworkByF
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListManagedVirtualNetworkByFactory", method: "Datafactory/ListManagedVirtualNetworkByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/managedVirtualNetworks")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ManagedVirtualNetworkListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2295,6 +2370,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListOperations", method: "Datafactory/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataFactory/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2351,6 +2427,7 @@ pub fn list_pipeline_by_factory(req: ListPipelineByFactoryRequest) -> PipelineLi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListPipelineByFactory", method: "Datafactory/ListPipelineByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelines")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PipelineListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2407,6 +2484,7 @@ pub fn list_private_end_point_connection_by_factory(req: ListPrivateEndPointConn
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListPrivateEndPointConnectionByFactory", method: "Datafactory/ListPrivateEndPointConnectionByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2463,6 +2541,7 @@ pub fn list_trigger_by_factory(req: ListTriggerByFactoryRequest) -> TriggerListR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-06-01")? }
     let op = described(distilled.Operation { name: "Datafactory.ListTriggerByFactory", method: "Datafactory/ListTriggerByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TriggerListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2527,6 +2606,7 @@ pub fn managed_private_endpoints_create_or_update(req: ManagedPrivateEndpointsCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.ManagedPrivateEndpointsCreateOrUpdate", method: "Datafactory/ManagedPrivateEndpointsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/managedVirtualNetworks/{managedVirtualNetworkName}/managedPrivateEndpoints/{managedPrivateEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.managed_virtual_network_name", .Str(req.managed_virtual_network_name.clone())), ("azure.managed_private_endpoint_name", .Str(req.managed_private_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("managedVirtualNetworkName", distilled.to_value(req.managed_virtual_network_name)), ("managedPrivateEndpointName", distilled.to_value(req.managed_private_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ManagedPrivateEndpointsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2555,6 +2635,7 @@ pub fn managed_virtual_networks_create_or_update(req: ManagedVirtualNetworksCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.ManagedVirtualNetworksCreateOrUpdate", method: "Datafactory/ManagedVirtualNetworksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/managedVirtualNetworks/{managedVirtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.managed_virtual_network_name", .Str(req.managed_virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("managedVirtualNetworkName", distilled.to_value(req.managed_virtual_network_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ManagedVirtualNetworksCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2586,6 +2667,7 @@ pub fn pipeline_runs_query_by_factory(req: PipelineRunsQueryByFactoryRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.PipelineRunsQueryByFactory", method: "Datafactory/PipelineRunsQueryByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/queryPipelineRuns")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PipelineRunsQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2614,6 +2696,7 @@ pub fn pipelines_create_or_update(req: PipelinesCreateOrUpdateRequest) -> Pipeli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.PipelinesCreateOrUpdate", method: "Datafactory/PipelinesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelines/{pipelineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PipelinesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2642,6 +2725,7 @@ pub fn private_endpoint_connection_create_or_update(req: PrivateEndpointConnecti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.PrivateEndpointConnectionCreateOrUpdate", method: "Datafactory/PrivateEndpointConnectionCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2673,6 +2757,7 @@ pub fn refresh_integration_runtime_object_metadata(req: RefreshIntegrationRuntim
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.RefreshIntegrationRuntimeObjectMetadata", method: "Datafactory/RefreshIntegrationRuntimeObjectMetadata", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/refreshObjectMetadata")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => refresh_integration_runtime_object_metadata_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2702,6 +2787,7 @@ pub fn regenerate_integration_runtime_auth_key(req: RegenerateIntegrationRuntime
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.RegenerateIntegrationRuntimeAuthKey", method: "Datafactory/RegenerateIntegrationRuntimeAuthKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/regenerateAuthKey")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IntegrationRuntimeAuthKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2726,6 +2812,7 @@ pub fn remove_integration_runtime_links(req: RemoveIntegrationRuntimeLinksReques
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.RemoveIntegrationRuntimeLinks", method: "Datafactory/RemoveIntegrationRuntimeLinks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/removeLinks")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2759,6 +2846,7 @@ pub fn run_activity_runs_query_by_pipeline(req: RunActivityRunsQueryByPipelineRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.RunActivityRunsQueryByPipeline", method: "Datafactory/RunActivityRunsQueryByPipeline", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/pipelineruns/{runId}/queryActivityruns")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActivityRunsQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2782,6 +2870,7 @@ pub fn start_change_data_capture(req: StartChangeDataCaptureRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.StartChangeDataCapture", method: "Datafactory/StartChangeDataCapture", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/adfcdcs/{changeDataCaptureName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.change_data_capture_name", .Str(req.change_data_capture_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("changeDataCaptureName", distilled.to_value(req.change_data_capture_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2818,6 +2907,7 @@ pub fn start_integration_runtime(req: StartIntegrationRuntimeRequest) -> StartIn
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.StartIntegrationRuntime", method: "Datafactory/StartIntegrationRuntime", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => start_integration_runtime_match(f) }, { res, mode => start_integration_runtime_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2850,6 +2940,7 @@ pub fn start_trigger(req: StartTriggerRequest) -> StartTriggerResponse
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.StartTrigger", method: "Datafactory/StartTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_trigger_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2873,6 +2964,7 @@ pub fn stop_change_data_capture(req: StopChangeDataCaptureRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.StopChangeDataCapture", method: "Datafactory/StopChangeDataCapture", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/adfcdcs/{changeDataCaptureName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.change_data_capture_name", .Str(req.change_data_capture_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("changeDataCaptureName", distilled.to_value(req.change_data_capture_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2908,6 +3000,7 @@ pub fn stop_integration_runtime(req: StopIntegrationRuntimeRequest) -> StopInteg
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.StopIntegrationRuntime", method: "Datafactory/StopIntegrationRuntime", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => stop_integration_runtime_match(f) }, { res, mode => stop_integration_runtime_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2940,6 +3033,7 @@ pub fn stop_trigger(req: StopTriggerRequest) -> StopTriggerResponse
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.StopTrigger", method: "Datafactory/StopTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_trigger_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2971,6 +3065,7 @@ pub fn subscribe_trigger_to_events(req: SubscribeTriggerToEventsRequest) -> Subs
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.SubscribeTriggerToEvents", method: "Datafactory/SubscribeTriggerToEvents", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/subscribeToEvents")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => subscribe_trigger_to_events_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2997,6 +3092,7 @@ pub fn sync_integration_runtime_credentials(req: SyncIntegrationRuntimeCredentia
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.SyncIntegrationRuntimeCredentials", method: "Datafactory/SyncIntegrationRuntimeCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/syncCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3028,6 +3124,7 @@ pub fn trigger_runs_query_by_factory(req: TriggerRunsQueryByFactoryRequest) -> T
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.TriggerRunsQueryByFactory", method: "Datafactory/TriggerRunsQueryByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/queryTriggerRuns")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TriggerRunsQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3059,6 +3156,7 @@ pub fn trigger_runs_rerun(req: TriggerRunsRerunRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.TriggerRunsRerun", method: "Datafactory/TriggerRunsRerun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/triggerRuns/{runId}/rerun")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_runs_rerun_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3091,6 +3189,7 @@ pub fn triggers_create_or_update(req: TriggersCreateOrUpdateRequest) -> Triggers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.TriggersCreateOrUpdate", method: "Datafactory/TriggersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TriggersCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3119,6 +3218,7 @@ pub fn triggers_query_by_factory(req: TriggersQueryByFactoryRequest) -> TriggerQ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.TriggersQueryByFactory", method: "Datafactory/TriggersQueryByFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/querytriggers")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TriggerQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3150,6 +3250,7 @@ pub fn unsubscribe_trigger_from_events(req: UnsubscribeTriggerFromEventsRequest)
     distilled.push_query(mut target, "api-version", "2018-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datafactory.UnsubscribeTriggerFromEvents", method: "Datafactory/UnsubscribeTriggerFromEvents", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/triggers/{triggerName}/unsubscribeFromEvents")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => unsubscribe_trigger_from_events_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3178,6 +3279,7 @@ pub fn update_factory(req: UpdateFactoryRequest) -> UpdateFactoryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.UpdateFactory", method: "Datafactory/UpdateFactory", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateFactoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3207,6 +3309,7 @@ pub fn update_integration_runtime(req: UpdateIntegrationRuntimeRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.UpdateIntegrationRuntime", method: "Datafactory/UpdateIntegrationRuntime", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateIntegrationRuntimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3237,6 +3340,7 @@ pub fn update_integration_runtime_node(req: UpdateIntegrationRuntimeNodeRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datafactory.UpdateIntegrationRuntimeNode", method: "Datafactory/UpdateIntegrationRuntimeNode", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataFactory/factories/{factoryName}/integrationRuntimes/{integrationRuntimeName}/nodes/{nodeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataFactory")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.factory_name", .Str(req.factory_name.clone())), ("azure.integration_runtime_name", .Str(req.integration_runtime_name.clone())), ("azure.node_name", .Str(req.node_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("factoryName", distilled.to_value(req.factory_name)), ("integrationRuntimeName", distilled.to_value(req.integration_runtime_name)), ("nodeName", distilled.to_value(req.node_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SelfHostedIntegrationRuntimeNode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -55,6 +55,7 @@ pub fn create_monitor(req: CreateMonitorInput) -> CreateMonitorOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.CreateMonitor", method: "NetworkMonitor/CreateMonitor", system: "aws-api", attributes: [("url.template", .Str("/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monitor_match(f) }, { res, mode => distilled.json_body<CreateMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +109,7 @@ pub fn create_probe(req: CreateProbeInput) -> CreateProbeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.CreateProbe", method: "NetworkMonitor/CreateProbe", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}/probes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_probe_match(f) }, { res, mode => distilled.json_body<CreateProbeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn delete_monitor(req: DeleteMonitorInput) -> ()
     distilled.push_label(mut target, "monitorName", req.monitor_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.DeleteMonitor", method: "NetworkMonitor/DeleteMonitor", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +195,7 @@ pub fn delete_probe(req: DeleteProbeInput) -> ()
     distilled.push_label(mut target, "probeId", req.probe_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.DeleteProbe", method: "NetworkMonitor/DeleteProbe", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}/probes/{probeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name)), ("probeId", distilled.to_value(req.probe_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_probe_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +236,7 @@ pub fn get_monitor(req: GetMonitorInput) -> GetMonitorOutput
     distilled.push_label(mut target, "monitorName", req.monitor_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.GetMonitor", method: "NetworkMonitor/GetMonitor", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_match(f) }, { res, mode => distilled.json_body<GetMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +278,7 @@ pub fn get_probe(req: GetProbeInput) -> GetProbeOutput
     distilled.push_label(mut target, "probeId", req.probe_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.GetProbe", method: "NetworkMonitor/GetProbe", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}/probes/{probeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name)), ("probeId", distilled.to_value(req.probe_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_probe_match(f) }, { res, mode => distilled.json_body<GetProbeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +322,7 @@ pub fn list_monitors(req: ListMonitorsInput) -> ListMonitorsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.ListMonitors", method: "NetworkMonitor/ListMonitors", system: "aws-api", attributes: [("url.template", .Str("/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monitors_match(f) }, { res, mode => distilled.json_body<ListMonitorsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +395,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.ListTagsForResource", method: "NetworkMonitor/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +442,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.TagResource", method: "NetworkMonitor/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +484,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.UntagResource", method: "NetworkMonitor/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +534,7 @@ pub fn update_monitor(req: UpdateMonitorInput) -> UpdateMonitorOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.UpdateMonitor", method: "NetworkMonitor/UpdateMonitor", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitor_match(f) }, { res, mode => distilled.json_body<UpdateMonitorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +598,7 @@ pub fn update_probe(req: UpdateProbeInput) -> UpdateProbeOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkMonitor.UpdateProbe", method: "NetworkMonitor/UpdateProbe", system: "aws-api", attributes: [("url.template", .Str("/monitors/{monitorName}/probes/{probeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorName", distilled.to_value(req.monitor_name)), ("probeId", distilled.to_value(req.probe_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_probe_match(f) }, { res, mode => distilled.json_body<UpdateProbeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

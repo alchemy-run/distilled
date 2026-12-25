@@ -43,6 +43,7 @@ pub fn create_app(req: CreateAppRequest) -> Option<CreateAppResponseResult>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateApp", method: "Spectrum/CreateApp", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/spectrum/apps")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<Option<CreateAppResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn delete_app(req: DeleteAppRequest) -> DeleteAppResponse
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteApp", method: "Spectrum/DeleteApp", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/spectrum/apps/{app_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<DeleteAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn get_analytics_aggregate_current(req: GetAnalyticsAggregateCurrentRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAnalyticsAggregateCurrent", method: "Spectrum/GetAnalyticsAggregateCurrent", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/spectrum/analytics/aggregate/current")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("appID", distilled.told(req.app_id)), ("colo_name", distilled.told(req.colo_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetAnalyticsAggregateCurrentResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -132,6 +135,7 @@ pub fn get_analytics_event_bytime(req: GetAnalyticsEventBytimeRequest) -> GetAna
     distilled.push_query(mut target, "time_delta", req.time_delta.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAnalyticsEventBytime", method: "Spectrum/GetAnalyticsEventBytime", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/spectrum/analytics/events/bytime")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dimensions", distilled.told(req.dimensions)), ("sort", distilled.told(req.sort)), ("until", distilled.told(req.until)), ("metrics", distilled.told(req.metrics)), ("filters", distilled.told(req.filters)), ("since", distilled.told(req.since)), ("time_delta", distilled.to_value(req.time_delta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAnalyticsEventBytimeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -166,6 +170,7 @@ pub fn get_analytics_event_summary(req: GetAnalyticsEventSummaryRequest) -> GetA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAnalyticsEventSummary", method: "Spectrum/GetAnalyticsEventSummary", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/spectrum/analytics/events/summary")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("dimensions", distilled.told(req.dimensions)), ("sort", distilled.told(req.sort)), ("until", distilled.told(req.until)), ("metrics", distilled.told(req.metrics)), ("filters", distilled.told(req.filters)), ("since", distilled.told(req.since))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAnalyticsEventSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -189,6 +194,7 @@ pub fn get_analytics_zone_report(req: GetAnalyticsZoneReportRequest) -> Option<V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAnalyticsZoneReport", method: "Spectrum/GetAnalyticsZoneReport", system: "cloudflare-api", attributes: [("url.template", .Str("/user/spectrum_analytics/zones/report"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("cdn_traffic", distilled.told(req.cdn_traffic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ZoneReport>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -213,6 +219,7 @@ pub fn get_app(req: GetAppRequest) -> Option<GetAppResponseResult>
     distilled.push_label(mut target, "app_id", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetApp", method: "Spectrum/GetApp", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/spectrum/apps/{app_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_match(f) }, { res, mode => distilled.json_body<Option<GetAppResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +261,7 @@ priv fn list_apps_linked(req: ListAppsRequest) -> (Option<ListAppsResponseResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListApps", method: "Spectrum/ListApps", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/spectrum/apps")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => list_apps_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +306,7 @@ pub fn list_protocols(req: ListProtocolsRequest) -> Option<Vec<AppProtocol>>
     target.push("/spectrum/protocols")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListProtocols", method: "Spectrum/ListProtocols", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/spectrum/protocols")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AppProtocol>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -342,6 +351,7 @@ pub fn update_app(req: UpdateAppRequest) -> Option<UpdateAppResponseResult>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateApp", method: "Spectrum/UpdateApp", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/spectrum/apps/{app_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_match(f) }, { res, mode => distilled.json_body<Option<UpdateAppResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

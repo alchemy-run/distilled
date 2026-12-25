@@ -19,6 +19,7 @@ pub fn authorize_over_the_box_remote_access(req: AuthorizeOverTheBoxRemoteAccess
     target.push("/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.AuthorizeOverTheBoxRemoteAccess", method: "Overthebox/AuthorizeOverTheBoxRemoteAccess", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/remoteAccesses/{remoteAccessId}/authorize")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.remote_access_id", .Str(req.remote_access_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("remoteAccessId", distilled.to_value(req.remote_access_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn cancel_over_the_box_resiliation(req: CancelOverTheBoxResiliationRequest) 
     target.push("/cancelResiliation")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CancelOverTheBoxResiliation", method: "Overthebox/CancelOverTheBoxResiliation", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/cancelResiliation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn create_over_the_box_change_contact(req: CreateOverTheBoxChangeContactRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOverTheBoxChangeContact", method: "Overthebox/CreateOverTheBoxChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -73,6 +76,7 @@ pub fn create_over_the_box_device(req: CreateOverTheBoxDeviceRequest) -> Vec<Ove
     let target: str = "/overTheBox/devices"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateOverTheBoxDevice", method: "Overthebox/CreateOverTheBoxDevice", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<OverTheBoxDeviceForRegistration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -95,6 +99,7 @@ pub fn create_over_the_box_device_action(req: CreateOverTheBoxDeviceActionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOverTheBoxDeviceAction", method: "Overthebox/CreateOverTheBoxDeviceAction", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device/actions")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxDeviceAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -111,6 +116,7 @@ pub fn create_over_the_box_device_backup(req: CreateOverTheBoxDeviceBackupReques
     target.push("/device/backup")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateOverTheBoxDeviceBackup", method: "Overthebox/CreateOverTheBoxDeviceBackup", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device/backup")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxDeviceAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -127,6 +133,7 @@ pub fn create_over_the_box_device_log(req: CreateOverTheBoxDeviceLogRequest) -> 
     target.push("/device/logs")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateOverTheBoxDeviceLog", method: "Overthebox/CreateOverTheBoxDeviceLog", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device/logs")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxTemporaryLogsLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -149,6 +156,7 @@ pub fn create_over_the_box_link_device(req: CreateOverTheBoxLinkDeviceRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOverTheBoxLinkDevice", method: "Overthebox/CreateOverTheBoxLinkDevice", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/linkDevice")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -171,6 +179,7 @@ pub fn create_over_the_box_link_hardware(req: CreateOverTheBoxLinkHardwareReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOverTheBoxLinkHardware", method: "Overthebox/CreateOverTheBoxLinkHardware", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/linkHardware")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -195,6 +204,7 @@ pub fn create_over_the_box_migration_change_offer(req: CreateOverTheBoxMigration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOverTheBoxMigrationChangeOffer", method: "Overthebox/CreateOverTheBoxMigrationChangeOffer", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/migration/changeOffers")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxOrderMigration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -220,6 +230,7 @@ pub fn create_over_the_box_remote_access(req: CreateOverTheBoxRemoteAccessReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateOverTheBoxRemoteAccess", method: "Overthebox/CreateOverTheBoxRemoteAccess", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/remoteAccesses")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxRemoteAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -235,6 +246,7 @@ pub fn delete_over_the_box(req: DeleteOverTheBoxRequest) -> ()
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteOverTheBox", method: "Overthebox/DeleteOverTheBox", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -252,6 +264,7 @@ pub fn delete_over_the_box_backup(req: DeleteOverTheBoxBackupRequest) -> ()
     distilled.push_label(mut target, "backupId", req.backup_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteOverTheBoxBackup", method: "Overthebox/DeleteOverTheBoxBackup", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/backups/{backupId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -268,6 +281,7 @@ pub fn delete_over_the_box_device(req: DeleteOverTheBoxDeviceRequest) -> ()
     target.push("/device")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteOverTheBoxDevice", method: "Overthebox/DeleteOverTheBoxDevice", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -285,6 +299,7 @@ pub fn delete_over_the_box_remote_access(req: DeleteOverTheBoxRemoteAccessReques
     distilled.push_label(mut target, "remoteAccessId", req.remote_access_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteOverTheBoxRemoteAccess", method: "Overthebox/DeleteOverTheBoxRemoteAccess", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/remoteAccesses/{remoteAccessId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.remote_access_id", .Str(req.remote_access_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("remoteAccessId", distilled.to_value(req.remote_access_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -300,6 +315,7 @@ pub fn get_over_the_box(req: GetOverTheBoxRequest) -> OverTheBoxServiceWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBox", method: "Overthebox/GetOverTheBox", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["readToken"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxServiceWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -317,6 +333,7 @@ pub fn get_over_the_box_backup(req: GetOverTheBoxBackupRequest) -> OverTheBoxBac
     distilled.push_label(mut target, "backupId", req.backup_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBoxBackup", method: "Overthebox/GetOverTheBoxBackup", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/backups/{backupId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxBackup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -333,6 +350,7 @@ pub fn get_over_the_box_device(req: GetOverTheBoxDeviceRequest) -> OverTheBoxDev
     target.push("/device")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBoxDevice", method: "Overthebox/GetOverTheBoxDevice", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxDevice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -350,6 +368,7 @@ pub fn get_over_the_box_device_action(req: GetOverTheBoxDeviceActionRequest) -> 
     distilled.push_label(mut target, "actionId", req.action_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBoxDeviceAction", method: "Overthebox/GetOverTheBoxDeviceAction", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device/actions/{actionId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.action_id", .Str(req.action_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("actionId", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxDeviceAction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -366,6 +385,7 @@ pub fn get_over_the_box_device_hardware(req: GetOverTheBoxDeviceHardwareRequest)
     target.push("/device/hardware")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBoxDeviceHardware", method: "Overthebox/GetOverTheBoxDeviceHardware", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device/hardware")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxHardware>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -381,6 +401,7 @@ pub fn get_over_the_box_hardware(req: GetOverTheBoxHardwareRequest) -> OverTheBo
     distilled.push_label(mut target, "hardwareName", req.hardware_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBoxHardware", method: "Overthebox/GetOverTheBoxHardware", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/hardware/{hardwareName}")), ("ovh.hardware_name", .Str(req.hardware_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hardwareName", distilled.to_value(req.hardware_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxHardwareWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -398,6 +419,7 @@ pub fn get_over_the_box_ips(req: GetOverTheBoxIpsRequest) -> OtbServiceIp
     distilled.push_label(mut target, "ip", req.ip)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBoxIps", method: "Overthebox/GetOverTheBoxIps", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/ips/{ip}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip", .Str(req.ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ip", distilled.to_value(req.ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OtbServiceIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -415,6 +437,7 @@ pub fn get_over_the_box_remote_access(req: GetOverTheBoxRemoteAccessRequest) -> 
     distilled.push_label(mut target, "remoteAccessId", req.remote_access_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBoxRemoteAccess", method: "Overthebox/GetOverTheBoxRemoteAccess", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/remoteAccesses/{remoteAccessId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.remote_access_id", .Str(req.remote_access_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("remoteAccessId", distilled.to_value(req.remote_access_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxRemoteAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -431,6 +454,7 @@ pub fn get_over_the_box_service_infos(req: GetOverTheBoxServiceInfosRequest) -> 
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBoxServiceInfos", method: "Overthebox/GetOverTheBoxServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -448,6 +472,7 @@ pub fn get_over_the_box_task(req: GetOverTheBoxTaskRequest) -> OverTheBoxTask
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetOverTheBoxTask", method: "Overthebox/GetOverTheBoxTask", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/tasks/{taskId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -465,6 +490,7 @@ pub fn list_over_the_box(req: ListOverTheBoxRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBox", method: "Overthebox/ListOverTheBox", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -479,6 +505,7 @@ pub fn list_over_the_box_available_offers(req: ListOverTheBoxAvailableOffersRequ
     let target: str = "/overTheBox/availableOffers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxAvailableOffers", method: "Overthebox/ListOverTheBoxAvailableOffers", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/availableOffers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<PriceOverTheBoxOfferEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -495,6 +522,7 @@ pub fn list_over_the_box_available_release_channels(req: ListOverTheBoxAvailable
     target.push("/availableReleaseChannels")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxAvailableReleaseChannels", method: "Overthebox/ListOverTheBoxAvailableReleaseChannels", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/availableReleaseChannels")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -511,6 +539,7 @@ pub fn list_over_the_box_backups(req: ListOverTheBoxBackupsRequest) -> Vec<str>
     target.push("/backups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxBackups", method: "Overthebox/ListOverTheBoxBackups", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/backups")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -533,6 +562,7 @@ pub fn list_over_the_box_device_actions(req: ListOverTheBoxDeviceActionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxDeviceActions", method: "Overthebox/ListOverTheBoxDeviceActions", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device/actions")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.told(req.name)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -549,6 +579,7 @@ pub fn list_over_the_box_device_available_actions(req: ListOverTheBoxDeviceAvail
     target.push("/device/availableActions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxDeviceAvailableActions", method: "Overthebox/ListOverTheBoxDeviceAvailableActions", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device/availableActions")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<OverTheBoxAvailableDeviceAction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -566,6 +597,7 @@ pub fn list_over_the_box_hardware(req: ListOverTheBoxHardwareRequest) -> Vec<str
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxHardware", method: "Overthebox/ListOverTheBoxHardware", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/hardware"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -580,6 +612,7 @@ pub fn list_over_the_box_hardware_available(req: ListOverTheBoxHardwareAvailable
     let target: str = "/overTheBox/hardware/available"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxHardwareAvailable", method: "Overthebox/ListOverTheBoxHardwareAvailable", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/hardware/available"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -596,6 +629,7 @@ pub fn list_over_the_box_ips(req: ListOverTheBoxIpsRequest) -> Vec<str>
     target.push("/ips")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxIps", method: "Overthebox/ListOverTheBoxIps", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/ips")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -612,6 +646,7 @@ pub fn list_over_the_box_migration_offers(req: ListOverTheBoxMigrationOffersRequ
     target.push("/migration/offers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxMigrationOffers", method: "Overthebox/ListOverTheBoxMigrationOffers", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/migration/offers")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<OverTheBoxAvailableMigrationOffer>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -628,6 +663,7 @@ pub fn list_over_the_box_remote_accesses(req: ListOverTheBoxRemoteAccessesReques
     target.push("/remoteAccesses")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxRemoteAccesses", method: "Overthebox/ListOverTheBoxRemoteAccesses", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/remoteAccesses")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -648,6 +684,7 @@ pub fn list_over_the_box_statistics(req: ListOverTheBoxStatisticsRequest) -> Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxStatistics", method: "Overthebox/ListOverTheBoxStatistics", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/statistics")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("metricsType", distilled.to_value(req.metrics_type)), ("period", distilled.told(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<OtbDeviceStatistics>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -670,6 +707,7 @@ pub fn list_over_the_box_tasks(req: ListOverTheBoxTasksRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListOverTheBoxTasks", method: "Overthebox/ListOverTheBoxTasks", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/tasks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.told(req.name)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -693,6 +731,7 @@ pub fn put_over_the_box(req: PutOverTheBoxRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutOverTheBox", method: "Overthebox/PutOverTheBox", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -715,6 +754,7 @@ pub fn put_over_the_box_auto_mtu(req: PutOverTheBoxAutoMTURequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutOverTheBoxAutoMTU", method: "Overthebox/PutOverTheBoxAutoMTU", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/autoMTU")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -737,6 +777,7 @@ pub fn put_over_the_box_ipv6(req: PutOverTheBoxIpv6Request) -> OverTheBoxTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutOverTheBoxIpv6", method: "Overthebox/PutOverTheBoxIpv6", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/ipv6")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<OverTheBoxTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -759,6 +800,7 @@ pub fn put_over_the_box_service_infos(req: PutOverTheBoxServiceInfosRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutOverTheBoxServiceInfos", method: "Overthebox/PutOverTheBoxServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -781,6 +823,7 @@ pub fn restore_over_the_box_device_backup(req: RestoreOverTheBoxDeviceBackupRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RestoreOverTheBoxDeviceBackup", method: "Overthebox/RestoreOverTheBoxDeviceBackup", system: "ovh-api", attributes: [("url.template", .Str("/overTheBox/{serviceName}/device/restoreBackup")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<OverTheBoxDeviceAction>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

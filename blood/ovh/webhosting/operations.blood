@@ -26,6 +26,7 @@ pub fn confirm_hosting_web_termination(req: ConfirmHostingWebTerminationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmHostingWebTermination", method: "Webhosting/ConfirmHostingWebTermination", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn copy_hosting_web_database(req: CopyHostingWebDatabaseRequest) -> HostingW
     target.push("/copy")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CopyHostingWebDatabase", method: "Webhosting/CopyHostingWebDatabase", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/copy")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebDatabaseCopy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn copy_hosting_web_database_restore(req: CopyHostingWebDatabaseRestoreReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CopyHostingWebDatabaseRestore", method: "Webhosting/CopyHostingWebDatabaseRestore", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/copyRestore")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn create_hosting_web_attached_domain(req: CreateHostingWebAttachedDomainReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebAttachedDomain", method: "Webhosting/CreateHostingWebAttachedDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -117,6 +121,7 @@ pub fn create_hosting_web_attached_domain_ssl(req: CreateHostingWebAttachedDomai
     target.push("/ssl")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebAttachedDomainSsl", method: "Webhosting/CreateHostingWebAttachedDomainSsl", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain/{domain}/ssl")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebSSL>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn create_hosting_web_cdn_domain_option(req: CreateHostingWebCdnDomainOption
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebCdnDomainOption", method: "Webhosting/CreateHostingWebCdnDomainOption", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain/{domainName}/option")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CdnDomainOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -167,6 +173,7 @@ pub fn create_hosting_web_cdn_service_infos_update(req: CreateHostingWebCdnServi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebCdnServiceInfosUpdate", method: "Webhosting/CreateHostingWebCdnServiceInfosUpdate", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/serviceInfosUpdate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -191,6 +198,7 @@ pub fn create_hosting_web_change_contact(req: CreateHostingWebChangeContactReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebChangeContact", method: "Webhosting/CreateHostingWebChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -218,6 +226,7 @@ pub fn create_hosting_web_cron(req: CreateHostingWebCronRequest) -> HostingWebPu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebCron", method: "Webhosting/CreateHostingWebCron", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cron")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -245,6 +254,7 @@ pub fn create_hosting_web_database(req: CreateHostingWebDatabaseRequest) -> Host
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebDatabase", method: "Webhosting/CreateHostingWebDatabase", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -269,6 +279,7 @@ pub fn create_hosting_web_database_change_password(req: CreateHostingWebDatabase
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebDatabaseChangePassword", method: "Webhosting/CreateHostingWebDatabaseChangePassword", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/changePassword")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -294,6 +305,7 @@ pub fn create_hosting_web_database_dump(req: CreateHostingWebDatabaseDumpRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebDatabaseDump", method: "Webhosting/CreateHostingWebDatabaseDump", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/dump")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -318,6 +330,7 @@ pub fn create_hosting_web_database_request2(req: CreateHostingWebDatabaseRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebDatabaseRequest2", method: "Webhosting/CreateHostingWebDatabaseRequest2", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/request")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -340,6 +353,7 @@ pub fn create_hosting_web_email_request(req: CreateHostingWebEmailRequestRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebEmailRequest", method: "Webhosting/CreateHostingWebEmailRequest", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/email/request")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -363,6 +377,7 @@ pub fn create_hosting_web_env_var(req: CreateHostingWebEnvVarRequest) -> Hosting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebEnvVar", method: "Webhosting/CreateHostingWebEnvVar", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/envVar")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -387,6 +402,7 @@ pub fn create_hosting_web_extra_sql_perso_service_infos_update(req: CreateHostin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebExtraSqlPersoServiceInfosUpdate", method: "Webhosting/CreateHostingWebExtraSqlPersoServiceInfosUpdate", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/extraSqlPerso/{name}/serviceInfosUpdate")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -403,6 +419,7 @@ pub fn create_hosting_web_key_ssh(req: CreateHostingWebKeySshRequest) -> Hosting
     target.push("/key/ssh")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebKeySsh", method: "Webhosting/CreateHostingWebKeySsh", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/key/ssh")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -429,6 +446,7 @@ pub fn create_hosting_web_local_seo_location_service_infos_update(req: CreateHos
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/localSeo/location/{id}/serviceInfosUpdate")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebLocalSeoLocationServiceInfosUpdate", method: "Webhosting/CreateHostingWebLocalSeoLocationServiceInfosUpdate", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -452,6 +470,7 @@ pub fn create_hosting_web_local_seo_visibility_check(req: CreateHostingWebLocalS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebLocalSeoVisibilityCheck", method: "Webhosting/CreateHostingWebLocalSeoVisibilityCheck", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/localSeo/visibilityCheck"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebLocalSeoVisibilityCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -480,6 +499,7 @@ pub fn create_hosting_web_module(req: CreateHostingWebModuleRequest) -> HostingW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebModule", method: "Webhosting/CreateHostingWebModule", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/module")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["adminPassword", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -506,6 +526,7 @@ pub fn create_hosting_web_module_upgrade(req: CreateHostingWebModuleUpgradeReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/module/{id}/upgrade")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebModuleUpgrade", method: "Webhosting/CreateHostingWebModuleUpgrade", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -536,6 +557,7 @@ pub fn create_hosting_web_ovh_config_change_configuration(req: CreateHostingWebO
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ovhConfig/{id}/changeConfiguration")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebOvhConfigChangeConfiguration", method: "Webhosting/CreateHostingWebOvhConfigChangeConfiguration", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -552,6 +574,7 @@ pub fn create_hosting_web_ovh_config_refresh(req: CreateHostingWebOvhConfigRefre
     target.push("/ovhConfigRefresh")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebOvhConfigRefresh", method: "Webhosting/CreateHostingWebOvhConfigRefresh", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/ovhConfigRefresh")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -578,6 +601,7 @@ pub fn create_hosting_web_ovh_config_rollback(req: CreateHostingWebOvhConfigRoll
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ovhConfig/{id}/rollback")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebOvhConfigRollback", method: "Webhosting/CreateHostingWebOvhConfigRollback", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -607,6 +631,7 @@ pub fn create_hosting_web_own_log_user_log(req: CreateHostingWebOwnLogUserLogReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ownLogs/{id}/userLogs")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebOwnLogUserLog", method: "Webhosting/CreateHostingWebOwnLogUserLog", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -635,6 +660,7 @@ pub fn create_hosting_web_own_log_user_log_change_password(req: CreateHostingWeb
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ownLogs/{id}/userLogs/{login}/changePassword")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebOwnLogUserLogChangePassword", method: "Webhosting/CreateHostingWebOwnLogUserLogChangePassword", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("login", distilled.to_value(req.login))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -657,6 +683,7 @@ pub fn create_hosting_web_request(req: CreateHostingWebRequestRequest) -> Hostin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebRequest", method: "Webhosting/CreateHostingWebRequest", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/request")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -679,6 +706,7 @@ pub fn create_hosting_web_request_boost(req: CreateHostingWebRequestBoostRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebRequestBoost", method: "Webhosting/CreateHostingWebRequestBoost", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/requestBoost")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -707,6 +735,7 @@ pub fn create_hosting_web_runtime(req: CreateHostingWebRuntimeRequest) -> Hostin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebRuntime", method: "Webhosting/CreateHostingWebRuntime", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/runtime")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -732,6 +761,7 @@ pub fn create_hosting_web_user(req: CreateHostingWebUserRequest) -> HostingWebTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebUser", method: "Webhosting/CreateHostingWebUser", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/user")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -756,6 +786,7 @@ pub fn create_hosting_web_user_change_password(req: CreateHostingWebUserChangePa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebUserChangePassword", method: "Webhosting/CreateHostingWebUserChangePassword", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/user/{login}/changePassword")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -780,6 +811,7 @@ pub fn create_hosting_web_website(req: CreateHostingWebWebsiteRequest) -> Hostin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateHostingWebWebsite", method: "Webhosting/CreateHostingWebWebsite", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/website")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -800,6 +832,7 @@ pub fn delete_hosting_web_attached_domain(req: DeleteHostingWebAttachedDomainReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebAttachedDomain", method: "Webhosting/DeleteHostingWebAttachedDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain/{domain}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain)), ("bypassDNSConfiguration", distilled.told(req.bypass_dns_configuration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -818,6 +851,7 @@ pub fn delete_hosting_web_attached_domain_ssl(req: DeleteHostingWebAttachedDomai
     target.push("/ssl")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebAttachedDomainSsl", method: "Webhosting/DeleteHostingWebAttachedDomainSsl", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain/{domain}/ssl")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebSSL>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -837,6 +871,7 @@ pub fn delete_hosting_web_cdn_domain_option(req: DeleteHostingWebCdnDomainOption
     distilled.push_label(mut target, "optionName", req.option_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebCdnDomainOption", method: "Webhosting/DeleteHostingWebCdnDomainOption", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain/{domainName}/option/{optionName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain_name", .Str(req.domain_name.clone())), ("ovh.option_name", .Str(req.option_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domainName", distilled.to_value(req.domain_name)), ("optionName", distilled.to_value(req.option_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -856,6 +891,7 @@ pub fn delete_hosting_web_cron(req: DeleteHostingWebCronRequest) -> HostingWebPu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/cron/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebCron", method: "Webhosting/DeleteHostingWebCron", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -873,6 +909,7 @@ pub fn delete_hosting_web_database(req: DeleteHostingWebDatabaseRequest) -> Host
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebDatabase", method: "Webhosting/DeleteHostingWebDatabase", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -892,6 +929,7 @@ pub fn delete_hosting_web_database_copy(req: DeleteHostingWebDatabaseCopyRequest
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebDatabaseCopy", method: "Webhosting/DeleteHostingWebDatabaseCopy", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/copy/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -913,6 +951,7 @@ pub fn delete_hosting_web_database_dump(req: DeleteHostingWebDatabaseDumpRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/dump/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebDatabaseDump", method: "Webhosting/DeleteHostingWebDatabaseDump", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -932,6 +971,7 @@ pub fn delete_hosting_web_dump(req: DeleteHostingWebDumpRequest) -> HostingWebTa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/dump/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebDump", method: "Webhosting/DeleteHostingWebDump", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -948,6 +988,7 @@ pub fn delete_hosting_web_env_var(req: DeleteHostingWebEnvVarRequest) -> Hosting
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebEnvVar", method: "Webhosting/DeleteHostingWebEnvVar", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/envVar/{key}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -967,6 +1008,7 @@ pub fn delete_hosting_web_module(req: DeleteHostingWebModuleRequest) -> HostingW
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/module/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebModule", method: "Webhosting/DeleteHostingWebModule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -988,6 +1030,7 @@ pub fn delete_hosting_web_own_log_user_log(req: DeleteHostingWebOwnLogUserLogReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ownLogs/{id}/userLogs/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebOwnLogUserLog", method: "Webhosting/DeleteHostingWebOwnLogUserLog", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1007,6 +1050,7 @@ pub fn delete_hosting_web_runtime(req: DeleteHostingWebRuntimeRequest) -> Hostin
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/runtime/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebRuntime", method: "Webhosting/DeleteHostingWebRuntime", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1024,6 +1068,7 @@ pub fn delete_hosting_web_user(req: DeleteHostingWebUserRequest) -> HostingWebTa
     distilled.push_label(mut target, "login", req.login)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebUser", method: "Webhosting/DeleteHostingWebUser", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/user/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1044,6 +1089,7 @@ pub fn delete_hosting_web_website(req: DeleteHostingWebWebsiteRequest) -> Hostin
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/website/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteHostingWebWebsite", method: "Webhosting/DeleteHostingWebWebsite", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("deleteFiles", distilled.to_value(req.delete_files))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1070,6 +1116,7 @@ pub fn deploy_hosting_web_website(req: DeployHostingWebWebsiteRequest) -> Hostin
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/website/{id}/deploy")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeployHostingWebWebsite", method: "Webhosting/DeployHostingWebWebsite", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1085,6 +1132,7 @@ pub fn get_hosting_web(req: GetHostingWebRequest) -> HostingWebServiceWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWeb", method: "Webhosting/GetHostingWeb", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebServiceWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1102,6 +1150,7 @@ pub fn get_hosting_web_attached_domain(req: GetHostingWebAttachedDomainRequest) 
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebAttachedDomain", method: "Webhosting/GetHostingWebAttachedDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain/{domain}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebAttachedDomainPublicAttachedDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1120,6 +1169,7 @@ pub fn get_hosting_web_attached_domain_dig_status(req: GetHostingWebAttachedDoma
     target.push("/digStatus")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebAttachedDomainDigStatus", method: "Webhosting/GetHostingWebAttachedDomainDigStatus", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain/{domain}/digStatus")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebAttachedDomainDigStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1138,6 +1188,7 @@ pub fn get_hosting_web_attached_domain_ssl(req: GetHostingWebAttachedDomainSslRe
     target.push("/ssl")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebAttachedDomainSsl", method: "Webhosting/GetHostingWebAttachedDomainSsl", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain/{domain}/ssl")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebSSL>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1155,6 +1206,7 @@ pub fn get_hosting_web_boost_history(req: GetHostingWebBoostHistoryRequest) -> H
     distilled.push_label(mut target, "date", req.date)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebBoostHistory", method: "Webhosting/GetHostingWebBoostHistory", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/boostHistory/{date}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebBoostHistory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1171,6 +1223,7 @@ pub fn get_hosting_web_cdn(req: GetHostingWebCdnRequest) -> HostingWebCDN
     target.push("/cdn")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebCdn", method: "Webhosting/GetHostingWebCdn", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebCDN>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1188,6 +1241,7 @@ pub fn get_hosting_web_cdn_domain(req: GetHostingWebCdnDomainRequest) -> CdnDoma
     distilled.push_label(mut target, "domainName", req.domain_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebCdnDomain", method: "Webhosting/GetHostingWebCdnDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain/{domainName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CdnDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1209,6 +1263,7 @@ pub fn get_hosting_web_cdn_domain_logs(req: GetHostingWebCdnDomainLogsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebCdnDomainLogs", method: "Webhosting/GetHostingWebCdnDomainLogs", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain/{domainName}/logs")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domainName", distilled.to_value(req.domain_name)), ("date", distilled.told(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CdnLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1228,6 +1283,7 @@ pub fn get_hosting_web_cdn_domain_option(req: GetHostingWebCdnDomainOptionReques
     distilled.push_label(mut target, "optionName", req.option_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebCdnDomainOption", method: "Webhosting/GetHostingWebCdnDomainOption", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain/{domainName}/option/{optionName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain_name", .Str(req.domain_name.clone())), ("ovh.option_name", .Str(req.option_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domainName", distilled.to_value(req.domain_name)), ("optionName", distilled.to_value(req.option_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CdnDomainOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1247,6 +1303,7 @@ pub fn get_hosting_web_cdn_operation(req: GetHostingWebCdnOperationRequest) -> C
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/cdn/operation/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebCdnOperation", method: "Webhosting/GetHostingWebCdnOperation", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CdnOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1263,6 +1320,7 @@ pub fn get_hosting_web_cdn_service_infos(req: GetHostingWebCdnServiceInfosReques
     target.push("/cdn/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebCdnServiceInfos", method: "Webhosting/GetHostingWebCdnServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1279,6 +1337,7 @@ pub fn get_hosting_web_configuration(req: GetHostingWebConfigurationRequest) -> 
     target.push("/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebConfiguration", method: "Webhosting/GetHostingWebConfiguration", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/configuration")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1298,6 +1357,7 @@ pub fn get_hosting_web_cron(req: GetHostingWebCronRequest) -> HostingWebCron
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/cron/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebCron", method: "Webhosting/GetHostingWebCron", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebCron>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1315,6 +1375,7 @@ pub fn get_hosting_web_database(req: GetHostingWebDatabaseRequest) -> HostingWeb
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebDatabase", method: "Webhosting/GetHostingWebDatabase", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebDatabase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1333,6 +1394,7 @@ pub fn get_hosting_web_database_capabilities(req: GetHostingWebDatabaseCapabilit
     target.push("/capabilities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebDatabaseCapabilities", method: "Webhosting/GetHostingWebDatabaseCapabilities", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/capabilities")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebDatabaseDatabaseCapabilities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1352,6 +1414,7 @@ pub fn get_hosting_web_database_copy(req: GetHostingWebDatabaseCopyRequest) -> H
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebDatabaseCopy", method: "Webhosting/GetHostingWebDatabaseCopy", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/copy/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebDatabaseCopy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1373,6 +1436,7 @@ pub fn get_hosting_web_database_dump(req: GetHostingWebDatabaseDumpRequest) -> H
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/dump/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebDatabaseDump", method: "Webhosting/GetHostingWebDatabaseDump", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebDatabaseDump>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1392,6 +1456,7 @@ pub fn get_hosting_web_dump(req: GetHostingWebDumpRequest) -> HostingWebDump
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/dump/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebDump", method: "Webhosting/GetHostingWebDump", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebDump>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1408,6 +1473,7 @@ pub fn get_hosting_web_email(req: GetHostingWebEmailRequest) -> HostingWebEmail
     target.push("/email")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebEmail", method: "Webhosting/GetHostingWebEmail", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/email")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebEmail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1427,6 +1493,7 @@ pub fn get_hosting_web_email_option(req: GetHostingWebEmailOptionRequest) -> Hos
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/emailOption/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebEmailOption", method: "Webhosting/GetHostingWebEmailOption", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebEmailoption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1447,6 +1514,7 @@ pub fn get_hosting_web_email_option_service_infos(req: GetHostingWebEmailOptionS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/emailOption/{id}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebEmailOptionServiceInfos", method: "Webhosting/GetHostingWebEmailOptionServiceInfos", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1463,6 +1531,7 @@ pub fn get_hosting_web_env_var(req: GetHostingWebEnvVarRequest) -> HostingWebEnv
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebEnvVar", method: "Webhosting/GetHostingWebEnvVar", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/envVar/{key}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("key", distilled.to_value(req.key))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebEnvVar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1480,6 +1549,7 @@ pub fn get_hosting_web_extra_sql_perso(req: GetHostingWebExtraSqlPersoRequest) -
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebExtraSqlPerso", method: "Webhosting/GetHostingWebExtraSqlPerso", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/extraSqlPerso/{name}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebExtrasqlperso>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1498,6 +1568,7 @@ pub fn get_hosting_web_extra_sql_perso_service_infos(req: GetHostingWebExtraSqlP
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebExtraSqlPersoServiceInfos", method: "Webhosting/GetHostingWebExtraSqlPersoServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/extraSqlPerso/{name}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1515,6 +1586,7 @@ pub fn get_hosting_web_indy(req: GetHostingWebIndyRequest) -> HostingWebIndy
     distilled.push_label(mut target, "login", req.login)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebIndy", method: "Webhosting/GetHostingWebIndy", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/indy/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebIndy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1531,6 +1603,7 @@ pub fn get_hosting_web_key_ssh(req: GetHostingWebKeySshRequest) -> HostingWebKey
     target.push("/key/ssh")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebKeySsh", method: "Webhosting/GetHostingWebKeySsh", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/key/ssh")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1550,6 +1623,7 @@ pub fn get_hosting_web_local_seo_account(req: GetHostingWebLocalSeoAccountReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/localSeo/account/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebLocalSeoAccount", method: "Webhosting/GetHostingWebLocalSeoAccount", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebLocalSeoAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1565,6 +1639,7 @@ pub fn get_hosting_web_local_seo_email_availability(req: GetHostingWebLocalSeoEm
     distilled.push_query(mut target, "email", req.email)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebLocalSeoEmailAvailability", method: "Webhosting/GetHostingWebLocalSeoEmailAvailability", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/localSeo/emailAvailability"))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebLocalSeoEmailAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1582,6 +1657,7 @@ pub fn get_hosting_web_local_seo_email_availability2(req: GetHostingWebLocalSeoE
     distilled.push_query(mut target, "email", req.email)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebLocalSeoEmailAvailability2", method: "Webhosting/GetHostingWebLocalSeoEmailAvailability2", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/localSeo/emailAvailability")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebLocalSeoEmailAvailability>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1601,6 +1677,7 @@ pub fn get_hosting_web_local_seo_location(req: GetHostingWebLocalSeoLocationRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/localSeo/location/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebLocalSeoLocation", method: "Webhosting/GetHostingWebLocalSeoLocation", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebLocalSeoLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1621,6 +1698,7 @@ pub fn get_hosting_web_local_seo_location_service_infos(req: GetHostingWebLocalS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/localSeo/location/{id}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebLocalSeoLocationServiceInfos", method: "Webhosting/GetHostingWebLocalSeoLocationServiceInfos", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1637,6 +1715,7 @@ pub fn get_hosting_web_metrics_token(req: GetHostingWebMetricsTokenRequest) -> H
     target.push("/metricsToken")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebMetricsToken", method: "Webhosting/GetHostingWebMetricsToken", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/metricsToken")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebMetricsToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1656,6 +1735,7 @@ pub fn get_hosting_web_module(req: GetHostingWebModuleRequest) -> HostingWebModu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/module/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebModule", method: "Webhosting/GetHostingWebModule", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebModule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1673,6 +1753,7 @@ pub fn get_hosting_web_module_list(req: GetHostingWebModuleListRequest) -> Hosti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/moduleList/{id}"))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebModuleList", method: "Webhosting/GetHostingWebModuleList", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebModuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1688,6 +1769,7 @@ pub fn get_hosting_web_offer_capabilities(req: GetHostingWebOfferCapabilitiesReq
     distilled.push_query(mut target, "offer", req.offer.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebOfferCapabilities", method: "Webhosting/GetHostingWebOfferCapabilities", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/offerCapabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offer", distilled.to_value(req.offer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebCapabilities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1707,6 +1789,7 @@ pub fn get_hosting_web_ovh_config(req: GetHostingWebOvhConfigRequest) -> Hosting
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ovhConfig/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebOvhConfig", method: "Webhosting/GetHostingWebOvhConfig", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebOvhConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1723,6 +1806,7 @@ pub fn get_hosting_web_ovh_config_recommended_values(req: GetHostingWebOvhConfig
     target.push("/ovhConfigRecommendedValues")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebOvhConfigRecommendedValues", method: "Webhosting/GetHostingWebOvhConfigRecommendedValues", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/ovhConfigRecommendedValues")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebOvhConfigRecommendedValues>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1742,6 +1826,7 @@ pub fn get_hosting_web_own_log(req: GetHostingWebOwnLogRequest) -> HostingWebOwn
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ownLogs/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebOwnLog", method: "Webhosting/GetHostingWebOwnLog", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebOwnLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1763,6 +1848,7 @@ pub fn get_hosting_web_own_log_user_log(req: GetHostingWebOwnLogUserLogRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ownLogs/{id}/userLogs/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebOwnLogUserLog", method: "Webhosting/GetHostingWebOwnLogUserLog", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebUserLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1782,6 +1868,7 @@ pub fn get_hosting_web_runtime(req: GetHostingWebRuntimeRequest) -> HostingWebRu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/runtime/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebRuntime", method: "Webhosting/GetHostingWebRuntime", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebRuntime>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1798,6 +1885,7 @@ pub fn get_hosting_web_service_infos(req: GetHostingWebServiceInfosRequest) -> S
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebServiceInfos", method: "Webhosting/GetHostingWebServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1817,6 +1905,7 @@ pub fn get_hosting_web_task(req: GetHostingWebTaskRequest) -> HostingWebPublicTa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/tasks/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebTask", method: "Webhosting/GetHostingWebTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1834,6 +1923,7 @@ pub fn get_hosting_web_token(req: GetHostingWebTokenRequest) -> str
     target.push("/token")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebToken", method: "Webhosting/GetHostingWebToken", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/token")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1851,6 +1941,7 @@ pub fn get_hosting_web_user(req: GetHostingWebUserRequest) -> HostingWebUser
     distilled.push_label(mut target, "login", req.login)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebUser", method: "Webhosting/GetHostingWebUser", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/user/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1876,6 +1967,7 @@ pub fn get_hosting_web_user_logs_token(req: GetHostingWebUserLogsTokenRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebUserLogsToken", method: "Webhosting/GetHostingWebUserLogsToken", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/userLogsToken")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("attachedDomain", distilled.told(req.attached_domain)), ("remoteCheck", distilled.told(req.remote_check)), ("ttl", distilled.told(req.ttl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1894,6 +1986,7 @@ pub fn get_hosting_web_vcs_webhooks(req: GetHostingWebVcsWebhooksRequest) -> Hos
     distilled.push_query(mut target, "vcs", req.vcs.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebVcsWebhooks", method: "Webhosting/GetHostingWebVcsWebhooks", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/vcs/webhooks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("path", distilled.to_value(req.path)), ("vcs", distilled.to_value(req.vcs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebVcsWebhooks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1913,6 +2006,7 @@ pub fn get_hosting_web_website(req: GetHostingWebWebsiteRequest) -> HostingWebWe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/website/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebWebsite", method: "Webhosting/GetHostingWebWebsite", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebWebsite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1929,6 +2023,7 @@ pub fn get_hosting_web_website_creation_capabilities(req: GetHostingWebWebsiteCr
     target.push("/websiteCreationCapabilities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetHostingWebWebsiteCreationCapabilities", method: "Webhosting/GetHostingWebWebsiteCreationCapabilities", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/websiteCreationCapabilities")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebWebsiteCreationCapabilities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1951,6 +2046,7 @@ pub fn get_hosting_web_website_deployment(req: GetHostingWebWebsiteDeploymentReq
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     distilled.set_fact(mut facts, "ovh.deployment_id", .Int(req.deployment_id))
     let op = described(distilled.Operation { name: "OVH.GetHostingWebWebsiteDeployment", method: "Webhosting/GetHostingWebWebsiteDeployment", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebWebsiteDeployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1977,6 +2073,7 @@ pub fn import_hosting_web_database(req: ImportHostingWebDatabaseRequest) -> Host
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ImportHostingWebDatabase", method: "Webhosting/ImportHostingWebDatabase", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/import")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1994,6 +2091,7 @@ pub fn list_hosting_web(req: ListHostingWebRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWeb", method: "Webhosting/ListHostingWeb", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2009,6 +2107,7 @@ pub fn list_hosting_web_attached_domain(req: ListHostingWebAttachedDomainRequest
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebAttachedDomain", method: "Webhosting/ListHostingWebAttachedDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/attachedDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2031,6 +2130,7 @@ pub fn list_hosting_web_attached_domain2(req: ListHostingWebAttachedDomainReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebAttachedDomain2", method: "Webhosting/ListHostingWebAttachedDomain2", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.told(req.domain)), ("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2050,6 +2150,7 @@ pub fn list_hosting_web_available_configurations(req: ListHostingWebAvailableCon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebAvailableConfigurations", method: "Webhosting/ListHostingWebAvailableConfigurations", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/availableConfigurations")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebConfigurationVersionEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2065,6 +2166,7 @@ pub fn list_hosting_web_available_offer(req: ListHostingWebAvailableOfferRequest
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebAvailableOffer", method: "Webhosting/ListHostingWebAvailableOffer", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/availableOffer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebOfferEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2084,6 +2186,7 @@ pub fn list_hosting_web_boost_history(req: ListHostingWebBoostHistoryRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebBoostHistory", method: "Webhosting/ListHostingWebBoostHistory", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/boostHistory")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("date", distilled.told(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2100,6 +2203,7 @@ pub fn list_hosting_web_cdn_available_options(req: ListHostingWebCdnAvailableOpt
     target.push("/cdn/availableOptions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebCdnAvailableOptions", method: "Webhosting/ListHostingWebCdnAvailableOptions", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/availableOptions")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CdnAvailableOptions>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2116,6 +2220,7 @@ pub fn list_hosting_web_cdn_domain(req: ListHostingWebCdnDomainRequest) -> Vec<C
     target.push("/cdn/domain")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebCdnDomain", method: "Webhosting/ListHostingWebCdnDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CdnDomain>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2134,6 +2239,7 @@ pub fn list_hosting_web_cdn_domain_option(req: ListHostingWebCdnDomainOptionRequ
     target.push("/option")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebCdnDomainOption", method: "Webhosting/ListHostingWebCdnDomainOption", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain/{domainName}/option")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CdnDomainOption>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2150,6 +2256,7 @@ pub fn list_hosting_web_cdn_operation(req: ListHostingWebCdnOperationRequest) ->
     target.push("/cdn/operation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebCdnOperation", method: "Webhosting/ListHostingWebCdnOperation", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/operation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CdnOperation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2178,6 +2285,7 @@ pub fn list_hosting_web_cron(req: ListHostingWebCronRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebCron", method: "Webhosting/ListHostingWebCron", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cron")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("command", distilled.told(req.command)), ("description", distilled.told(req.description)), ("email", distilled.told(req.email)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2194,6 +2302,7 @@ pub fn list_hosting_web_cron_available_language(req: ListHostingWebCronAvailable
     target.push("/cronAvailableLanguage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebCronAvailableLanguage", method: "Webhosting/ListHostingWebCronAvailableLanguage", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cronAvailableLanguage")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebLanguagesEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2225,6 +2334,7 @@ pub fn list_hosting_web_database(req: ListHostingWebDatabaseRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebDatabase", method: "Webhosting/ListHostingWebDatabase", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("mode", distilled.told(req.mode)), ("name", distilled.told(req.name)), ("server", distilled.told(req.server)), ("type", distilled.told(req.r#type)), ("user", distilled.told(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2241,6 +2351,7 @@ pub fn list_hosting_web_database_available_type(req: ListHostingWebDatabaseAvail
     target.push("/databaseAvailableType")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebDatabaseAvailableType", method: "Webhosting/ListHostingWebDatabaseAvailableType", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/databaseAvailableType")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebDatabaseDatabaseTypeEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2258,6 +2369,7 @@ pub fn list_hosting_web_database_available_version(req: ListHostingWebDatabaseAv
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebDatabaseAvailableVersion", method: "Webhosting/ListHostingWebDatabaseAvailableVersion", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/databaseAvailableVersion")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebDatabaseAvailableVersionStruct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2276,6 +2388,7 @@ pub fn list_hosting_web_database_copy(req: ListHostingWebDatabaseCopyRequest) ->
     target.push("/copy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebDatabaseCopy", method: "Webhosting/ListHostingWebDatabaseCopy", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/copy")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2292,6 +2405,7 @@ pub fn list_hosting_web_database_creation_capabilities(req: ListHostingWebDataba
     target.push("/databaseCreationCapabilities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebDatabaseCreationCapabilities", method: "Webhosting/ListHostingWebDatabaseCreationCapabilities", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/databaseCreationCapabilities")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebDatabaseCreationDatabaseCapabilities>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2325,6 +2439,7 @@ pub fn list_hosting_web_database_dump(req: ListHostingWebDatabaseDumpRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebDatabaseDump", method: "Webhosting/ListHostingWebDatabaseDump", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/dump")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name)), ("creationDate.from", distilled.told(req.creation_date_from)), ("creationDate.to", distilled.told(req.creation_date_to)), ("deletionDate.from", distilled.told(req.deletion_date_from)), ("deletionDate.to", distilled.told(req.deletion_date_to)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2345,6 +2460,7 @@ pub fn list_hosting_web_database_statistics(req: ListHostingWebDatabaseStatistic
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebDatabaseStatistics", method: "Webhosting/ListHostingWebDatabaseStatistics", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/statistics")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name)), ("period", distilled.to_value(req.period)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<ComplexTypeChartSerieComplexTypeChartTimestampValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2379,6 +2495,7 @@ pub fn list_hosting_web_dump(req: ListHostingWebDumpRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebDump", method: "Webhosting/ListHostingWebDump", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/dump")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("creationDate.from", distilled.told(req.creation_date_from)), ("creationDate.to", distilled.told(req.creation_date_to)), ("databaseName", distilled.told(req.database_name)), ("deletionDate.from", distilled.told(req.deletion_date_from)), ("deletionDate.to", distilled.told(req.deletion_date_to)), ("orphan", distilled.told(req.orphan))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2396,6 +2513,7 @@ pub fn list_hosting_web_email_bounces(req: ListHostingWebEmailBouncesRequest) ->
     distilled.push_query(mut target, "limit", "${req.limit}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebEmailBounces", method: "Webhosting/ListHostingWebEmailBounces", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/email/bounces")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("limit", distilled.to_value(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebMailBounce>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2412,6 +2530,7 @@ pub fn list_hosting_web_email_option(req: ListHostingWebEmailOptionRequest) -> V
     target.push("/emailOption")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebEmailOption", method: "Webhosting/ListHostingWebEmailOption", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/emailOption")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2428,6 +2547,7 @@ pub fn list_hosting_web_email_volumes(req: ListHostingWebEmailVolumesRequest) ->
     target.push("/email/volumes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebEmailVolumes", method: "Webhosting/ListHostingWebEmailVolumes", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/email/volumes")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebMailVolumeHistory>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2446,6 +2566,7 @@ pub fn list_hosting_web_env_var(req: ListHostingWebEnvVarRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebEnvVar", method: "Webhosting/ListHostingWebEnvVar", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/envVar")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2462,6 +2583,7 @@ pub fn list_hosting_web_extra_sql_perso(req: ListHostingWebExtraSqlPersoRequest)
     target.push("/extraSqlPerso")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebExtraSqlPerso", method: "Webhosting/ListHostingWebExtraSqlPerso", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/extraSqlPerso")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2480,6 +2602,7 @@ pub fn list_hosting_web_extra_sql_perso_databases(req: ListHostingWebExtraSqlPer
     target.push("/databases")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebExtraSqlPersoDatabases", method: "Webhosting/ListHostingWebExtraSqlPersoDatabases", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/extraSqlPerso/{name}/databases")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2499,6 +2622,7 @@ pub fn list_hosting_web_freedom(req: ListHostingWebFreedomRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebFreedom", method: "Webhosting/ListHostingWebFreedom", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/freedom")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2513,6 +2637,7 @@ pub fn list_hosting_web_incident(req: ListHostingWebIncidentRequest) -> Vec<str>
     let target: str = "/hosting/web/incident"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebIncident", method: "Webhosting/ListHostingWebIncident", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/incident"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2532,6 +2657,7 @@ pub fn list_hosting_web_indy(req: ListHostingWebIndyRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebIndy", method: "Webhosting/ListHostingWebIndy", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/indy")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.told(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2551,6 +2677,7 @@ pub fn list_hosting_web_local_seo_account(req: ListHostingWebLocalSeoAccountRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebLocalSeoAccount", method: "Webhosting/ListHostingWebLocalSeoAccount", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/localSeo/account")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("email", distilled.told(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2567,6 +2694,7 @@ pub fn list_hosting_web_local_seo_directories_list(req: ListHostingWebLocalSeoDi
     distilled.push_query(mut target, "offer", req.offer.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebLocalSeoDirectoriesList", method: "Webhosting/ListHostingWebLocalSeoDirectoriesList", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/localSeo/directoriesList"))] })
+    if distilled.Telemetry.verbose() { op.tell([("country", distilled.to_value(req.country)), ("offer", distilled.to_value(req.offer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebLocalSeoDirectoriesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2583,6 +2711,7 @@ pub fn list_hosting_web_local_seo_location(req: ListHostingWebLocalSeoLocationRe
     target.push("/localSeo/location")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebLocalSeoLocation", method: "Webhosting/ListHostingWebLocalSeoLocation", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/localSeo/location")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2600,6 +2729,7 @@ pub fn list_hosting_web_local_seo_visibility_check_result(req: ListHostingWebLoc
     distilled.push_query(mut target, "token", "${req.token.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebLocalSeoVisibilityCheckResult", method: "Webhosting/ListHostingWebLocalSeoVisibilityCheckResult", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/localSeo/visibilityCheckResult"))] })
+    if distilled.Telemetry.verbose() { op.tell([("directory", distilled.to_value(req.directory)), ("id", distilled.to_value(req.id)), ("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebLocalSeoVisibilityCheckResultResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2616,6 +2746,7 @@ pub fn list_hosting_web_module(req: ListHostingWebModuleRequest) -> Vec<i64>
     target.push("/module")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebModule", method: "Webhosting/ListHostingWebModule", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/module")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2639,6 +2770,7 @@ pub fn list_hosting_web_module_list(req: ListHostingWebModuleListRequest) -> Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebModuleList", method: "Webhosting/ListHostingWebModuleList", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/moduleList"))] })
+    if distilled.Telemetry.verbose() { op.tell([("active", distilled.told(req.active)), ("branch", distilled.told(req.branch)), ("latest", distilled.told(req.latest))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2661,6 +2793,7 @@ pub fn list_hosting_web_ovh_config(req: ListHostingWebOvhConfigRequest) -> Vec<i
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebOvhConfig", method: "Webhosting/ListHostingWebOvhConfig", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/ovhConfig")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("historical", distilled.told(req.historical)), ("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2677,6 +2810,7 @@ pub fn list_hosting_web_ovh_config_capabilities(req: ListHostingWebOvhConfigCapa
     target.push("/ovhConfigCapabilities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebOvhConfigCapabilities", method: "Webhosting/ListHostingWebOvhConfigCapabilities", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/ovhConfigCapabilities")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebOvhConfigCapabilities>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2696,6 +2830,7 @@ pub fn list_hosting_web_own_logs(req: ListHostingWebOwnLogsRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebOwnLogs", method: "Webhosting/ListHostingWebOwnLogs", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/ownLogs")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("fqdn", distilled.told(req.fqdn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2719,6 +2854,7 @@ pub fn list_hosting_web_own_log_user_logs(req: ListHostingWebOwnLogUserLogsReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ownLogs/{id}/userLogs")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.ListHostingWebOwnLogUserLogs", method: "Webhosting/ListHostingWebOwnLogUserLogs", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("login", distilled.told(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2735,6 +2871,7 @@ pub fn list_hosting_web_private_database_creation_capabilities(req: ListHostingW
     target.push("/privateDatabaseCreationCapabilities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebPrivateDatabaseCreationCapabilities", method: "Webhosting/ListHostingWebPrivateDatabaseCreationCapabilities", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/privateDatabaseCreationCapabilities")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebDatabaseCreationDatabaseCapabilities>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2751,6 +2888,7 @@ pub fn list_hosting_web_private_databases(req: ListHostingWebPrivateDatabasesReq
     target.push("/privateDatabases")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebPrivateDatabases", method: "Webhosting/ListHostingWebPrivateDatabases", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/privateDatabases")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2773,6 +2911,7 @@ pub fn list_hosting_web_runtime(req: ListHostingWebRuntimeRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebRuntime", method: "Webhosting/ListHostingWebRuntime", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/runtime")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.told(req.name)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2793,6 +2932,7 @@ pub fn list_hosting_web_runtime_attached_domains(req: ListHostingWebRuntimeAttac
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/runtime/{id}/attachedDomains")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.ListHostingWebRuntimeAttachedDomains", method: "Webhosting/ListHostingWebRuntimeAttachedDomains", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2812,6 +2952,7 @@ pub fn list_hosting_web_runtime_available_types(req: ListHostingWebRuntimeAvaila
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebRuntimeAvailableTypes", method: "Webhosting/ListHostingWebRuntimeAvailableTypes", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/runtimeAvailableTypes")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebRuntimeTypeEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2830,6 +2971,7 @@ pub fn list_hosting_web_statistics(req: ListHostingWebStatisticsRequest) -> Vec<
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebStatistics", method: "Webhosting/ListHostingWebStatistics", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/statistics")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("period", distilled.to_value(req.period)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<ComplexTypeChartSerieComplexTypeChartTimestampValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2852,6 +2994,7 @@ pub fn list_hosting_web_tasks(req: ListHostingWebTasksRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebTasks", method: "Webhosting/ListHostingWebTasks", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/tasks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("function", distilled.told(req.function)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2874,6 +3017,7 @@ pub fn list_hosting_web_user(req: ListHostingWebUserRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebUser", method: "Webhosting/ListHostingWebUser", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/user")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("home", distilled.told(req.home)), ("login", distilled.told(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2888,6 +3032,7 @@ pub fn list_hosting_web_vcs_supported(req: ListHostingWebVcsSupportedRequest) ->
     let target: str = "/hosting/web/vcs/supported"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebVcsSupported", method: "Webhosting/ListHostingWebVcsSupported", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/vcs/supported"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebSupportedVcsEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2907,6 +3052,7 @@ pub fn list_hosting_web_website(req: ListHostingWebWebsiteRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListHostingWebWebsite", method: "Webhosting/ListHostingWebWebsite", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/website")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2927,6 +3073,7 @@ pub fn list_hosting_web_website_deployment(req: ListHostingWebWebsiteDeploymentR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/website/{id}/deployment")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.ListHostingWebWebsiteDeployment", method: "Webhosting/ListHostingWebWebsiteDeployment", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2950,6 +3097,7 @@ pub fn list_hosting_web_website_deployment_logs(req: ListHostingWebWebsiteDeploy
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     distilled.set_fact(mut facts, "ovh.deployment_id", .Int(req.deployment_id))
     let op = described(distilled.Operation { name: "OVH.ListHostingWebWebsiteDeploymentLogs", method: "Webhosting/ListHostingWebWebsiteDeploymentLogs", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<HostingWebWebsiteDeploymentLogsMessage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2970,6 +3118,7 @@ pub fn login_hosting_web_local_seo_account(req: LoginHostingWebLocalSeoAccountRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/localSeo/account/{id}/login")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.LoginHostingWebLocalSeoAccount", method: "Webhosting/LoginHostingWebLocalSeoAccount", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2988,6 +3137,7 @@ pub fn purge_hosting_web_attached_domain_cache(req: PurgeHostingWebAttachedDomai
     target.push("/purgeCache")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.PurgeHostingWebAttachedDomainCache", method: "Webhosting/PurgeHostingWebAttachedDomainCache", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain/{domain}/purgeCache")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3012,6 +3162,7 @@ pub fn purge_hosting_web_cdn_domain(req: PurgeHostingWebCdnDomainRequest) -> Cdn
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.PurgeHostingWebCdnDomain", method: "Webhosting/PurgeHostingWebCdnDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain/{domainName}/purge")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domainName", distilled.to_value(req.domain_name)), ("pattern", distilled.told(req.pattern)), ("patternType", distilled.told(req.pattern_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CdnOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3033,6 +3184,7 @@ pub fn put_hosting_web(req: PutHostingWebRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutHostingWeb", method: "Webhosting/PutHostingWeb", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3063,6 +3215,7 @@ pub fn put_hosting_web_attached_domain(req: PutHostingWebAttachedDomainRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutHostingWebAttachedDomain", method: "Webhosting/PutHostingWebAttachedDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain/{domain}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3092,6 +3245,7 @@ pub fn put_hosting_web_cdn_domain_option(req: PutHostingWebCdnDomainOptionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutHostingWebCdnDomainOption", method: "Webhosting/PutHostingWebCdnDomainOption", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain/{domainName}/option/{optionName}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain_name", .Str(req.domain_name.clone())), ("ovh.option_name", .Str(req.option_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domainName", distilled.to_value(req.domain_name)), ("optionName", distilled.to_value(req.option_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CdnDomainOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3118,6 +3272,7 @@ pub fn put_hosting_web_configuration(req: PutHostingWebConfigurationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutHostingWebConfiguration", method: "Webhosting/PutHostingWebConfiguration", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/configuration")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3148,6 +3303,7 @@ pub fn put_hosting_web_cron(req: PutHostingWebCronRequest) -> str
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/cron/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.PutHostingWebCron", method: "Webhosting/PutHostingWebCron", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3170,6 +3326,7 @@ pub fn put_hosting_web_email(req: PutHostingWebEmailRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutHostingWebEmail", method: "Webhosting/PutHostingWebEmail", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/email")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3192,6 +3349,7 @@ pub fn put_hosting_web_env_var(req: PutHostingWebEnvVarRequest) -> HostingWebPub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutHostingWebEnvVar", method: "Webhosting/PutHostingWebEnvVar", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/envVar/{key}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("key", distilled.to_value(req.key))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebPublicTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3219,6 +3377,7 @@ pub fn put_hosting_web_own_log_user_log(req: PutHostingWebOwnLogUserLogRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/ownLogs/{id}/userLogs/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.PutHostingWebOwnLogUserLog", method: "Webhosting/PutHostingWebOwnLogUserLog", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3249,6 +3408,7 @@ pub fn put_hosting_web_runtime(req: PutHostingWebRuntimeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/runtime/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.PutHostingWebRuntime", method: "Webhosting/PutHostingWebRuntime", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3271,6 +3431,7 @@ pub fn put_hosting_web_service_infos(req: PutHostingWebServiceInfosRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutHostingWebServiceInfos", method: "Webhosting/PutHostingWebServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3296,6 +3457,7 @@ pub fn put_hosting_web_user(req: PutHostingWebUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutHostingWebUser", method: "Webhosting/PutHostingWebUser", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/user/{login}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3321,6 +3483,7 @@ pub fn put_hosting_web_website(req: PutHostingWebWebsiteRequest) -> HostingWebWe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/website/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.PutHostingWebWebsite", method: "Webhosting/PutHostingWebWebsite", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebWebsite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3339,6 +3502,7 @@ pub fn refresh_hosting_web_cdn_domain(req: RefreshHostingWebCdnDomainRequest) ->
     target.push("/refresh")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RefreshHostingWebCdnDomain", method: "Webhosting/RefreshHostingWebCdnDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/domain/{domainName}/refresh")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CdnOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3357,6 +3521,7 @@ pub fn restart_hosting_web_attached_domain(req: RestartHostingWebAttachedDomainR
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RestartHostingWebAttachedDomain", method: "Webhosting/RestartHostingWebAttachedDomain", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/attachedDomain/{domain}/restart")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3382,6 +3547,7 @@ pub fn restore_hosting_web_database(req: RestoreHostingWebDatabaseRequest) -> Ho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RestoreHostingWebDatabase", method: "Webhosting/RestoreHostingWebDatabase", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/restore")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3404,6 +3570,7 @@ pub fn restore_hosting_web_database_dump(req: RestoreHostingWebDatabaseDumpReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/database/{name}/dump/{id}/restore")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.RestoreHostingWebDatabaseDump", method: "Webhosting/RestoreHostingWebDatabaseDump", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3426,6 +3593,7 @@ pub fn restore_hosting_web_snapshot(req: RestoreHostingWebSnapshotRequest) -> Ho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RestoreHostingWebSnapshot", method: "Webhosting/RestoreHostingWebSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/restoreSnapshot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<HostingWebTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3442,6 +3610,7 @@ pub fn terminate_hosting_web(req: TerminateHostingWebRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateHostingWeb", method: "Webhosting/TerminateHostingWeb", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3458,6 +3627,7 @@ pub fn terminate_hosting_web_cdn(req: TerminateHostingWebCdnRequest) -> str
     target.push("/cdn/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateHostingWebCdn", method: "Webhosting/TerminateHostingWebCdn", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/cdn/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3478,6 +3648,7 @@ pub fn terminate_hosting_web_email_option(req: TerminateHostingWebEmailOptionReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/emailOption/{id}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.TerminateHostingWebEmailOption", method: "Webhosting/TerminateHostingWebEmailOption", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3496,6 +3667,7 @@ pub fn terminate_hosting_web_extra_sql_perso(req: TerminateHostingWebExtraSqlPer
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateHostingWebExtraSqlPerso", method: "Webhosting/TerminateHostingWebExtraSqlPerso", system: "ovh-api", attributes: [("url.template", .Str("/hosting/web/{serviceName}/extraSqlPerso/{name}/terminate")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -3516,6 +3688,7 @@ pub fn terminate_hosting_web_local_seo_location(req: TerminateHostingWebLocalSeo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/hosting/web/{serviceName}/localSeo/location/{id}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.TerminateHostingWebLocalSeoLocation", method: "Webhosting/TerminateHostingWebLocalSeoLocation", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

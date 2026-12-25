@@ -23,6 +23,7 @@ pub fn add_repository_for_secret_for_authenticated_user(req: AddRepositoryForSec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/codespaces/secrets/{secret_name}/repositories/{repository_id}")), ("github.secret_name", .Str(req.secret_name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.AddRepositoryForSecretForAuthenticatedUser", method: "Codespaces/AddRepositoryForSecretForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("secret_name", distilled.to_value(req.secret_name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn add_selected_repo_to_org_secret(req: AddSelectedRepoToOrgSecretRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/codespaces/secrets/{secret_name}/repositories/{repository_id}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.AddSelectedRepoToOrgSecret", method: "Codespaces/AddSelectedRepoToOrgSecret", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn check_permissions_for_devcontainer(req: CheckPermissionsForDevcontainerRe
     distilled.push_query(mut target, "devcontainer_path", req.devcontainer_path)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CheckPermissionsForDevcontainer", method: "Codespaces/CheckPermissionsForDevcontainer", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces/permissions_check")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ref", distilled.to_value(req.ref)), ("devcontainer_path", distilled.to_value(req.devcontainer_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodespacesPermissionsCheckForDevcontainer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn codespace_machines_for_authenticated_user(req: CodespaceMachinesForAuthen
     target.push("/machines")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.CodespaceMachinesForAuthenticatedUser", method: "Codespaces/CodespaceMachinesForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/{codespace_name}/machines")), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("codespace_name", distilled.to_value(req.codespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodespaceMachinesForAuthenticatedUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -110,6 +114,7 @@ pub fn create_for_authenticated_user(req: CreateForAuthenticatedUserRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateForAuthenticatedUser", method: "Codespaces/CreateForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Codespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn create_or_update_org_secret(req: CreateOrUpdateOrgSecretRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrUpdateOrgSecret", method: "Codespaces/CreateOrUpdateOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/codespaces/secrets/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -173,6 +179,7 @@ pub fn create_or_update_repo_secret(req: CreateOrUpdateRepoSecretRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrUpdateRepoSecret", method: "Codespaces/CreateOrUpdateRepoSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -203,6 +210,7 @@ pub fn create_or_update_secret_for_authenticated_user(req: CreateOrUpdateSecretF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrUpdateSecretForAuthenticatedUser", method: "Codespaces/CreateOrUpdateSecretForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/secrets/{secret_name}")), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -242,6 +250,7 @@ pub fn create_with_pr_for_authenticated_user(req: CreateWithPrForAuthenticatedUs
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/pulls/{pull_number}/codespaces")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.pull_number", .Int(req.pull_number))
     let op = described(distilled.Operation { name: "GitHub.CreateWithPrForAuthenticatedUser", method: "Codespaces/CreateWithPrForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("pull_number", distilled.to_value(req.pull_number))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Codespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -278,6 +287,7 @@ pub fn create_with_repo_for_authenticated_user(req: CreateWithRepoForAuthenticat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateWithRepoForAuthenticatedUser", method: "Codespaces/CreateWithRepoForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Codespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -294,6 +304,7 @@ pub fn delete_for_authenticated_user(req: DeleteForAuthenticatedUserRequest) -> 
     distilled.push_label(mut target, "codespace_name", req.codespace_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteForAuthenticatedUser", method: "Codespaces/DeleteForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/{codespace_name}")), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("codespace_name", distilled.to_value(req.codespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -314,6 +325,7 @@ pub fn delete_from_organization(req: DeleteFromOrganizationRequest) -> ()
     distilled.push_label(mut target, "codespace_name", req.codespace_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteFromOrganization", method: "Codespaces/DeleteFromOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/members/{username}/codespaces/{codespace_name}")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone())), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username)), ("codespace_name", distilled.to_value(req.codespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -333,6 +345,7 @@ pub fn delete_org_secret(req: DeleteOrgSecretRequest) -> ()
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteOrgSecret", method: "Codespaces/DeleteOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/codespaces/secrets/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -354,6 +367,7 @@ pub fn delete_repo_secret(req: DeleteRepoSecretRequest) -> ()
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteRepoSecret", method: "Codespaces/DeleteRepoSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -373,6 +387,7 @@ pub fn delete_secret_for_authenticated_user(req: DeleteSecretForAuthenticatedUse
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteSecretForAuthenticatedUser", method: "Codespaces/DeleteSecretForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/secrets/{secret_name}")), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -393,6 +408,7 @@ pub fn export_for_authenticated_user(req: ExportForAuthenticatedUserRequest) -> 
     target.push("/exports")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.ExportForAuthenticatedUser", method: "Codespaces/ExportForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/{codespace_name}/exports")), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("codespace_name", distilled.to_value(req.codespace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -421,6 +437,7 @@ priv fn get_codespaces_for_user_in_org_linked(req: GetCodespacesForUserInOrgRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetCodespacesForUserInOrg", method: "Codespaces/GetCodespacesForUserInOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/members/{username}/codespaces")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_codespaces_for_user_in_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -482,6 +499,7 @@ pub fn get_export_details_for_authenticated_user(req: GetExportDetailsForAuthent
     distilled.push_label(mut target, "export_id", req.export_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetExportDetailsForAuthenticatedUser", method: "Codespaces/GetExportDetailsForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/{codespace_name}/exports/{export_id}")), ("github.codespace_name", .Str(req.codespace_name.clone())), ("github.export_id", .Str(req.export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("codespace_name", distilled.to_value(req.codespace_name)), ("export_id", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodespaceExportDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -498,6 +516,7 @@ pub fn get_for_authenticated_user(req: GetForAuthenticatedUserRequest) -> Codesp
     distilled.push_label(mut target, "codespace_name", req.codespace_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetForAuthenticatedUser", method: "Codespaces/GetForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/{codespace_name}")), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("codespace_name", distilled.to_value(req.codespace_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Codespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -517,6 +536,7 @@ pub fn get_org_public_key(req: GetOrgPublicKeyRequest) -> CodespacesPublicKey
     target.push("/codespaces/secrets/public-key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgPublicKey", method: "Codespaces/GetOrgPublicKey", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/codespaces/secrets/public-key")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodespacesPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -536,6 +556,7 @@ pub fn get_org_secret(req: GetOrgSecretRequest) -> CodespacesOrgSecret
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgSecret", method: "Codespaces/GetOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/codespaces/secrets/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodespacesOrgSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -553,6 +574,7 @@ pub fn get_public_key_for_authenticated_user(req: GetPublicKeyForAuthenticatedUs
     let target: str = "/user/codespaces/secrets/public-key"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetPublicKeyForAuthenticatedUser", method: "Codespaces/GetPublicKeyForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/secrets/public-key"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodespacesUserPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -573,6 +595,7 @@ pub fn get_repo_public_key(req: GetRepoPublicKeyRequest) -> CodespacesPublicKey
     target.push("/codespaces/secrets/public-key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoPublicKey", method: "Codespaces/GetRepoPublicKey", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces/secrets/public-key")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodespacesPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -594,6 +617,7 @@ pub fn get_repo_secret(req: GetRepoSecretRequest) -> RepoCodespacesSecret
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoSecret", method: "Codespaces/GetRepoSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepoCodespacesSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -612,6 +636,7 @@ pub fn get_secret_for_authenticated_user(req: GetSecretForAuthenticatedUserReque
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetSecretForAuthenticatedUser", method: "Codespaces/GetSecretForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/secrets/{secret_name}")), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodespacesSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -640,6 +665,7 @@ priv fn list_devcontainers_in_repository_for_authenticated_user_linked(req: List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListDevcontainersInRepositoryForAuthenticatedUser", method: "Codespaces/ListDevcontainersInRepositoryForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces/devcontainers")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_devcontainers_in_repository_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -711,6 +737,7 @@ priv fn list_for_authenticated_user_linked(req: ListForAuthenticatedUserRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListForAuthenticatedUser", method: "Codespaces/ListForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("repository_id", distilled.told(req.repository_id))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -779,6 +806,7 @@ priv fn list_in_organization_linked(req: ListInOrganizationRequest) -> (ListInOr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListInOrganization", method: "Codespaces/ListInOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/codespaces")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_in_organization_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -850,6 +878,7 @@ priv fn list_in_repository_for_authenticated_user_linked(req: ListInRepositoryFo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListInRepositoryForAuthenticatedUser", method: "Codespaces/ListInRepositoryForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_in_repository_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -919,6 +948,7 @@ priv fn list_org_secrets_linked(req: ListOrgSecretsRequest) -> (ListOrgSecretsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgSecrets", method: "Codespaces/ListOrgSecrets", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/codespaces/secrets")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_org_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -990,6 +1020,7 @@ priv fn list_repo_secrets_linked(req: ListRepoSecretsRequest) -> (ListRepoSecret
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoSecrets", method: "Codespaces/ListRepoSecrets", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces/secrets")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1052,6 +1083,7 @@ pub fn list_repositories_for_secret_for_authenticated_user(req: ListRepositories
     target.push("/repositories")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepositoriesForSecretForAuthenticatedUser", method: "Codespaces/ListRepositoriesForSecretForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/secrets/{secret_name}/repositories")), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secret_name", distilled.to_value(req.secret_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListRepositoriesForSecretForAuthenticatedUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1076,6 +1108,7 @@ priv fn list_secrets_for_authenticated_user_linked(req: ListSecretsForAuthentica
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSecretsForAuthenticatedUser", method: "Codespaces/ListSecretsForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_secrets_for_authenticated_user_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1148,6 +1181,7 @@ priv fn list_selected_repos_for_org_secret_linked(req: ListSelectedReposForOrgSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSelectedReposForOrgSecret", method: "Codespaces/ListSelectedReposForOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/codespaces/secrets/{secret_name}/repositories")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_selected_repos_for_org_secret_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1217,6 +1251,7 @@ pub fn pre_flight_with_repo_for_authenticated_user(req: PreFlightWithRepoForAuth
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.PreFlightWithRepoForAuthenticatedUser", method: "Codespaces/PreFlightWithRepoForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces/new")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("ref", distilled.told(req.ref)), ("client_ip", distilled.told(req.client_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<PreFlightWithRepoForAuthenticatedUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1244,6 +1279,7 @@ pub fn publish_for_authenticated_user(req: PublishForAuthenticatedUserRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.PublishForAuthenticatedUser", method: "Codespaces/PublishForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/{codespace_name}/publish")), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("codespace_name", distilled.to_value(req.codespace_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CodespaceWithFullRepository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1266,6 +1302,7 @@ pub fn remove_repository_for_secret_for_authenticated_user(req: RemoveRepository
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/user/codespaces/secrets/{secret_name}/repositories/{repository_id}")), ("github.secret_name", .Str(req.secret_name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveRepositoryForSecretForAuthenticatedUser", method: "Codespaces/RemoveRepositoryForSecretForAuthenticatedUser", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("secret_name", distilled.to_value(req.secret_name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1292,6 +1329,7 @@ pub fn remove_selected_repo_from_org_secret(req: RemoveSelectedRepoFromOrgSecret
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/codespaces/secrets/{secret_name}/repositories/{repository_id}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveSelectedRepoFromOrgSecret", method: "Codespaces/RemoveSelectedRepoFromOrgSecret", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1321,6 +1359,7 @@ pub fn repo_machines_for_authenticated_user(req: RepoMachinesForAuthenticatedUse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.RepoMachinesForAuthenticatedUser", method: "Codespaces/RepoMachinesForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/codespaces/machines")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("location", distilled.told(req.location)), ("client_ip", distilled.told(req.client_ip)), ("ref", distilled.told(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RepoMachinesForAuthenticatedUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1346,6 +1385,7 @@ pub fn set_repositories_for_secret_for_authenticated_user(req: SetRepositoriesFo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetRepositoriesForSecretForAuthenticatedUser", method: "Codespaces/SetRepositoriesForSecretForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/secrets/{secret_name}/repositories")), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1375,6 +1415,7 @@ pub fn set_selected_repos_for_org_secret(req: SetSelectedReposForOrgSecretReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetSelectedReposForOrgSecret", method: "Codespaces/SetSelectedReposForOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/codespaces/secrets/{secret_name}/repositories")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1392,6 +1433,7 @@ pub fn start_for_authenticated_user(req: StartForAuthenticatedUserRequest) -> Co
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.StartForAuthenticatedUser", method: "Codespaces/StartForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/{codespace_name}/start")), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("codespace_name", distilled.to_value(req.codespace_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Codespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1409,6 +1451,7 @@ pub fn stop_for_authenticated_user(req: StopForAuthenticatedUserRequest) -> Code
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.StopForAuthenticatedUser", method: "Codespaces/StopForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/{codespace_name}/stop")), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("codespace_name", distilled.to_value(req.codespace_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Codespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1430,6 +1473,7 @@ pub fn stop_in_organization(req: StopInOrganizationRequest) -> Codespace
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.StopInOrganization", method: "Codespaces/StopInOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/members/{username}/codespaces/{codespace_name}/stop")), ("github.org", .Str(req.org.clone())), ("github.username", .Str(req.username.clone())), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("username", distilled.to_value(req.username)), ("codespace_name", distilled.to_value(req.codespace_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Codespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1457,6 +1501,7 @@ pub fn update_for_authenticated_user(req: UpdateForAuthenticatedUserRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateForAuthenticatedUser", method: "Codespaces/UpdateForAuthenticatedUser", system: "github-api", attributes: [("url.template", .Str("/user/codespaces/{codespace_name}")), ("github.codespace_name", .Str(req.codespace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("codespace_name", distilled.to_value(req.codespace_name))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Codespace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

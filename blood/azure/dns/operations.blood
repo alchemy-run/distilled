@@ -27,6 +27,7 @@ pub fn delete_record_set(req: DeleteRecordSetRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone())), ("azure.relative_record_set_name", .Str(req.relative_record_set_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Dns.DeleteRecordSet", method: "Dns/DeleteRecordSet", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name)), ("recordType", distilled.to_value(req.record_type)), ("relativeRecordSetName", distilled.to_value(req.relative_record_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_zone(req: DeleteZoneRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dns.DeleteZone", method: "Dns/DeleteZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn get_dns_resource_reference_by_target_resources(req: GetDnsResourceReferen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dns.GetDnsResourceReferenceByTargetResources", method: "Dns/GetDnsResourceReferenceByTargetResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/getDnsResourceReference")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DnsResourceReferenceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn get_record_set(req: GetRecordSetRequest) -> RecordSet
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone())), ("azure.relative_record_set_name", .Str(req.relative_record_set_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Dns.GetRecordSet", method: "Dns/GetRecordSet", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name)), ("recordType", distilled.to_value(req.record_type)), ("relativeRecordSetName", distilled.to_value(req.relative_record_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecordSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -117,6 +121,7 @@ pub fn get_zone(req: GetZoneRequest) -> GetZoneResponse
     distilled.push_query(mut target, "api-version", "2018-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dns.GetZone", method: "Dns/GetZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn list_record_set_all_by_dns_zone(req: ListRecordSetAllByDnsZoneRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-05-01")? }
     let op = described(distilled.Operation { name: "Dns.ListRecordSetAllByDnsZone", method: "Dns/ListRecordSetAllByDnsZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/all")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name)), ("$$top", distilled.told(req.top)), ("$$recordsetnamesuffix", distilled.told(req.recordsetnamesuffix)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecordSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -207,6 +213,7 @@ pub fn list_record_set_by_dns_zone(req: ListRecordSetByDnsZoneRequest) -> Record
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-05-01")? }
     let op = described(distilled.Operation { name: "Dns.ListRecordSetByDnsZone", method: "Dns/ListRecordSetByDnsZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/recordsets")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name)), ("$$top", distilled.told(req.top)), ("$$recordsetnamesuffix", distilled.told(req.recordsetnamesuffix)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecordSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -272,6 +279,7 @@ pub fn list_record_set_by_type(req: ListRecordSetByTypeRequest) -> RecordSetList
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Dns.ListRecordSetByType", method: "Dns/ListRecordSetByType", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name)), ("recordType", distilled.to_value(req.record_type)), ("$$top", distilled.told(req.top)), ("$$recordsetnamesuffix", distilled.told(req.recordsetnamesuffix)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecordSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -329,6 +337,7 @@ pub fn list_zone_by_resource_group(req: ListZoneByResourceGroupRequest) -> ZoneL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-05-01")? }
     let op = described(distilled.Operation { name: "Dns.ListZoneByResourceGroup", method: "Dns/ListZoneByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ZoneListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -384,6 +393,7 @@ pub fn list_zones(req: ListZonesRequest) -> ZoneListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2018-05-01")? }
     let op = described(distilled.Operation { name: "Dns.ListZones", method: "Dns/ListZones", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Network/dnszones")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ZoneListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -451,6 +461,7 @@ pub fn record_sets_create_or_update(req: RecordSetsCreateOrUpdateRequest) -> Rec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone())), ("azure.relative_record_set_name", .Str(req.relative_record_set_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Dns.RecordSetsCreateOrUpdate", method: "Dns/RecordSetsCreateOrUpdate", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name)), ("recordType", distilled.to_value(req.record_type)), ("relativeRecordSetName", distilled.to_value(req.relative_record_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecordSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -484,6 +495,7 @@ pub fn update_record_set(req: UpdateRecordSetRequest) -> RecordSet
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}/{recordType}/{relativeRecordSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone())), ("azure.relative_record_set_name", .Str(req.relative_record_set_name.clone()))]
     distilled.set_fact(mut facts, "azure.record_type", .Str(req.record_type.to_str()))
     let op = described(distilled.Operation { name: "Dns.UpdateRecordSet", method: "Dns/UpdateRecordSet", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name)), ("recordType", distilled.to_value(req.record_type)), ("relativeRecordSetName", distilled.to_value(req.relative_record_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RecordSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -510,6 +522,7 @@ pub fn update_zone(req: UpdateZoneRequest) -> UpdateZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dns.UpdateZone", method: "Dns/UpdateZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -539,6 +552,7 @@ pub fn zones_create_or_update(req: ZonesCreateOrUpdateRequest) -> ZonesCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dns.ZonesCreateOrUpdate", method: "Dns/ZonesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Network/dnsZones/{zoneName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Network")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ZonesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

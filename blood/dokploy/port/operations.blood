@@ -30,6 +30,7 @@ pub fn create_port(req: CreatePortRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreatePort", method: "Port/CreatePort", system: "dokploy-api", attributes: [("url.template", .Str("/port.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_port(req: DeletePortRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeletePort", method: "Port/DeletePort", system: "dokploy-api", attributes: [("url.template", .Str("/port.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +86,7 @@ pub fn get_port(req: GetPortRequest) -> std.json.Value
     distilled.push_query(mut target, "portId", req.port_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetPort", method: "Port/GetPort", system: "dokploy-api", attributes: [("url.template", .Str("/port.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portId", distilled.to_value(req.port_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +121,7 @@ pub fn update_port(req: UpdatePortRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdatePort", method: "Port/UpdatePort", system: "dokploy-api", attributes: [("url.template", .Str("/port.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

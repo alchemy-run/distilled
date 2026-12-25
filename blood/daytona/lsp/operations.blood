@@ -25,6 +25,7 @@ pub fn completions(req: CompletionsRequest) -> CompletionList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.Completions", method: "Lsp/Completions", system: "daytona-api", attributes: [("url.template", .Str("/lsp/completions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<CompletionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn did_close(req: DidCloseRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.DidClose", method: "Lsp/DidClose", system: "daytona-api", attributes: [("url.template", .Str("/lsp/did-close"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn did_open(req: DidOpenRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.DidOpen", method: "Lsp/DidOpen", system: "daytona-api", attributes: [("url.template", .Str("/lsp/did-open"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn document_symbols(req: DocumentSymbolsRequest) -> Vec<LspSymbol>
     distilled.push_query(mut target, "uri", req.uri)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.DocumentSymbols", method: "Lsp/DocumentSymbols", system: "daytona-api", attributes: [("url.template", .Str("/lsp/document-symbols"))] })
+    if distilled.Telemetry.verbose() { op.tell([("languageId", distilled.to_value(req.language_id)), ("pathToProject", distilled.to_value(req.path_to_project)), ("uri", distilled.to_value(req.uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<LspSymbol>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn start(req: StartRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.Start", method: "Lsp/Start", system: "daytona-api", attributes: [("url.template", .Str("/lsp/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -128,6 +133,7 @@ pub fn stop(req: StopRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.Stop", method: "Lsp/Stop", system: "daytona-api", attributes: [("url.template", .Str("/lsp/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -145,6 +151,7 @@ pub fn workspace_symbols(req: WorkspaceSymbolsRequest) -> Vec<LspSymbol>
     distilled.push_query(mut target, "pathToProject", req.path_to_project)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.WorkspaceSymbols", method: "Lsp/WorkspaceSymbols", system: "daytona-api", attributes: [("url.template", .Str("/lsp/workspacesymbols"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("languageId", distilled.to_value(req.language_id)), ("pathToProject", distilled.to_value(req.path_to_project))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<LspSymbol>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

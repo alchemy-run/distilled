@@ -51,6 +51,7 @@ pub fn complete_snapshot(req: CompleteSnapshotRequest) -> CompleteSnapshotRespon
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "EBS.CompleteSnapshot", method: "EBS/CompleteSnapshot", system: "aws-api", attributes: [("url.template", .Str("/snapshots/completion/{SnapshotId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SnapshotId", distilled.to_value(req.snapshot_id)), ("x-amz-ChangedBlocksCount", distilled.to_value(req.changed_blocks_count)), ("x-amz-Checksum", distilled.told(req.checksum)), ("x-amz-Checksum-Algorithm", distilled.told(req.checksum_algorithm)), ("x-amz-Checksum-Aggregation-Method", distilled.told(req.checksum_aggregation_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_snapshot_match(f) }, { res, mode => distilled.json_body<CompleteSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +100,7 @@ pub fn get_snapshot_block(req: GetSnapshotBlockRequest, f: ([u8]) -> () fails E)
     distilled.push_query(mut target, "blockToken", req.block_token)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EBS.GetSnapshotBlock", method: "EBS/GetSnapshotBlock", system: "aws-api", attributes: [("url.template", .Str("/snapshots/{SnapshotId}/blocks/{BlockIndex}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SnapshotId", distilled.to_value(req.snapshot_id)), ("BlockIndex", distilled.to_value(req.block_index)), ("blockToken", distilled.to_value(req.block_token))], [], ["*"], [("x-amz-Data-Length", "x-amz-data-length"), ("x-amz-Checksum", "x-amz-checksum"), ("x-amz-Checksum-Algorithm", "x-amz-checksum-algorithm")]) }
     match move distilled.download(op, to, call, { f => get_snapshot_block_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -156,6 +158,7 @@ pub fn list_changed_blocks(req: ListChangedBlocksRequest) -> ListChangedBlocksRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EBS.ListChangedBlocks", method: "EBS/ListChangedBlocks", system: "aws-api", attributes: [("url.template", .Str("/snapshots/{SecondSnapshotId}/changedblocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("firstSnapshotId", distilled.told(req.first_snapshot_id)), ("SecondSnapshotId", distilled.to_value(req.second_snapshot_id)), ("pageToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("startingBlockIndex", distilled.told(req.starting_block_index))], [], ["ChangedBlocks"], []) }
     match move distilled.execute(op, to, call, { f => list_changed_blocks_match(f) }, { res, mode => distilled.json_body<ListChangedBlocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -225,6 +228,7 @@ pub fn list_snapshot_blocks(req: ListSnapshotBlocksRequest) -> ListSnapshotBlock
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EBS.ListSnapshotBlocks", method: "EBS/ListSnapshotBlocks", system: "aws-api", attributes: [("url.template", .Str("/snapshots/{SnapshotId}/blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SnapshotId", distilled.to_value(req.snapshot_id)), ("pageToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("startingBlockIndex", distilled.told(req.starting_block_index))], [], ["Blocks"], []) }
     match move distilled.execute(op, to, call, { f => list_snapshot_blocks_match(f) }, { res, mode => distilled.json_body<ListSnapshotBlocksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +311,7 @@ pub fn put_snapshot_block(req: PutSnapshotBlockRequest) -> PutSnapshotBlockRespo
     headers.push(("x-amz-Checksum-Algorithm", req.checksum_algorithm.to_str()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EBS.PutSnapshotBlock", method: "EBS/PutSnapshotBlock", system: "aws-api", attributes: [("url.template", .Str("/snapshots/{SnapshotId}/blocks/{BlockIndex}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SnapshotId", distilled.to_value(req.snapshot_id)), ("BlockIndex", distilled.to_value(req.block_index)), ("x-amz-Data-Length", distilled.to_value(req.data_length)), ("x-amz-Progress", distilled.told(req.progress)), ("x-amz-Checksum", distilled.to_value(req.checksum)), ("x-amz-Checksum-Algorithm", distilled.to_value(req.checksum_algorithm))], ["*"], [], [("x-amz-Checksum", "x-amz-checksum"), ("x-amz-Checksum-Algorithm", "x-amz-checksum-algorithm")]) }
     match move distilled.execute(op, to, call, { f => put_snapshot_block_match(f) }, { res, mode => put_snapshot_block_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +375,7 @@ pub fn start_snapshot(req: StartSnapshotRequest) -> StartSnapshotResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EBS.StartSnapshot", method: "EBS/StartSnapshot", system: "aws-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["KmsKeyArn"], ["KmsKeyArn"], []) }
     match move distilled.execute(op, to, call, { f => start_snapshot_match(f) }, { res, mode => distilled.json_body<StartSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

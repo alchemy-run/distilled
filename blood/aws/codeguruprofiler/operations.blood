@@ -41,6 +41,7 @@ pub fn add_notification_channels(req: AddNotificationChannelsRequest) -> AddNoti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.AddNotificationChannels", method: "CodeGuruProfiler/AddNotificationChannels", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/notificationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_notification_channels_match(f) }, { res, mode => distilled.json_body<AddNotificationChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn batch_get_frame_metric_data(req: BatchGetFrameMetricDataRequest) -> Batch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.BatchGetFrameMetricData", method: "CodeGuruProfiler/BatchGetFrameMetricData", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/frames/-/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("period", distilled.told(req.period)), ("targetResolution", distilled.told(req.target_resolution))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_frame_metric_data_match(f) }, { res, mode => distilled.json_body<BatchGetFrameMetricDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn configure_agent(req: ConfigureAgentRequest) -> AgentConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.ConfigureAgent", method: "CodeGuruProfiler/ConfigureAgent", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/configureAgent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => configure_agent_match(f) }, { res, mode => distilled.json_body<AgentConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +189,7 @@ pub fn create_profiling_group(req: CreateProfilingGroupRequest) -> ProfilingGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.CreateProfilingGroup", method: "CodeGuruProfiler/CreateProfilingGroup", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clientToken", distilled.to_value(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_profiling_group_match(f) }, { res, mode => distilled.json_body<ProfilingGroupDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn delete_profiling_group(req: DeleteProfilingGroupRequest) -> ()
     distilled.push_label(mut target, "profilingGroupName", req.profiling_group_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.DeleteProfilingGroup", method: "CodeGuruProfiler/DeleteProfilingGroup", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profiling_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +266,7 @@ pub fn describe_profiling_group(req: DescribeProfilingGroupRequest) -> Profiling
     distilled.push_label(mut target, "profilingGroupName", req.profiling_group_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.DescribeProfilingGroup", method: "CodeGuruProfiler/DescribeProfilingGroup", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_profiling_group_match(f) }, { res, mode => distilled.json_body<ProfilingGroupDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +310,7 @@ pub fn get_findings_report_account_summary(req: GetFindingsReportAccountSummaryR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.GetFindingsReportAccountSummary", method: "CodeGuruProfiler/GetFindingsReportAccountSummary", system: "aws-api", attributes: [("url.template", .Str("/internal/findingsReports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("dailyReportsOnly", distilled.told(req.daily_reports_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_findings_report_account_summary_match(f) }, { res, mode => distilled.json_body<GetFindingsReportAccountSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +361,7 @@ pub fn get_notification_configuration(req: GetNotificationConfigurationRequest) 
     target.push("/notificationConfiguration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.GetNotificationConfiguration", method: "CodeGuruProfiler/GetNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/notificationConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_configuration_match(f) }, { res, mode => distilled.json_body<GetNotificationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +395,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.GetPolicy", method: "CodeGuruProfiler/GetPolicy", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +474,7 @@ pub fn get_profile(req: GetProfileRequest, f: ([u8]) -> () fails E) -> http.Clie
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.GetProfile", method: "CodeGuruProfiler/GetProfile", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("startTime", distilled.told(req.start_time)), ("period", distilled.told(req.period)), ("endTime", distilled.told(req.end_time)), ("maxDepth", distilled.told(req.max_depth)), ("Accept", distilled.told(req.accept))], [], [], [("Content-Type", "content-type"), ("Content-Encoding", "content-encoding")]) }
     match move distilled.download(op, to, call, { f => get_profile_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -511,6 +521,7 @@ pub fn get_recommendations(req: GetRecommendationsRequest) -> GetRecommendations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.GetRecommendations", method: "CodeGuruProfiler/GetRecommendations", system: "aws-api", attributes: [("url.template", .Str("/internal/profilingGroups/{profilingGroupName}/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("startTime", distilled.to_value(req.start_time)), ("endTime", distilled.to_value(req.end_time)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recommendations_match(f) }, { res, mode => distilled.json_body<GetRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +568,7 @@ pub fn list_findings_reports(req: ListFindingsReportsRequest) -> ListFindingsRep
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.ListFindingsReports", method: "CodeGuruProfiler/ListFindingsReports", system: "aws-api", attributes: [("url.template", .Str("/internal/profilingGroups/{profilingGroupName}/findingsReports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("startTime", distilled.to_value(req.start_time)), ("endTime", distilled.to_value(req.end_time)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("dailyReportsOnly", distilled.told(req.daily_reports_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_findings_reports_match(f) }, { res, mode => distilled.json_body<ListFindingsReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +633,7 @@ pub fn list_profile_times(req: ListProfileTimesRequest) -> ListProfileTimesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.ListProfileTimes", method: "CodeGuruProfiler/ListProfileTimes", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/profileTimes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("startTime", distilled.to_value(req.start_time)), ("endTime", distilled.to_value(req.end_time)), ("period", distilled.to_value(req.period)), ("orderBy", distilled.told(req.order_by)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_times_match(f) }, { res, mode => distilled.json_body<ListProfileTimesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -695,6 +708,7 @@ pub fn list_profiling_groups(req: ListProfilingGroupsRequest) -> ListProfilingGr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.ListProfilingGroups", method: "CodeGuruProfiler/ListProfilingGroups", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("includeDescription", distilled.told(req.include_description))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiling_groups_match(f) }, { res, mode => distilled.json_body<ListProfilingGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +755,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.ListTagsForResource", method: "CodeGuruProfiler/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +801,7 @@ pub fn post_agent_profile(req: PostAgentProfileRequest) -> ()
     headers.push(("Content-Type", req.content_type.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.PostAgentProfile", method: "CodeGuruProfiler/PostAgentProfile", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/agentProfile"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("profileToken", distilled.told(req.profile_token)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_agent_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +862,7 @@ pub fn put_permission(req: PutPermissionRequest) -> PutPermissionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.PutPermission", method: "CodeGuruProfiler/PutPermission", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/policy/{actionGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("actionGroup", distilled.to_value(req.action_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_permission_match(f) }, { res, mode => distilled.json_body<PutPermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +900,7 @@ pub fn remove_notification_channel(req: RemoveNotificationChannelRequest) -> Rem
     distilled.push_label(mut target, "channelId", req.channel_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.RemoveNotificationChannel", method: "CodeGuruProfiler/RemoveNotificationChannel", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/notificationConfiguration/{channelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_notification_channel_match(f) }, { res, mode => distilled.json_body<RemoveNotificationChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +949,7 @@ pub fn remove_permission(req: RemovePermissionRequest) -> RemovePermissionRespon
     distilled.push_query(mut target, "revisionId", req.revision_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.RemovePermission", method: "CodeGuruProfiler/RemovePermission", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}/policy/{actionGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("actionGroup", distilled.to_value(req.action_group)), ("revisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_permission_match(f) }, { res, mode => distilled.json_body<RemovePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +996,7 @@ pub fn submit_feedback(req: SubmitFeedbackRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.SubmitFeedback", method: "CodeGuruProfiler/SubmitFeedback", system: "aws-api", attributes: [("url.template", .Str("/internal/profilingGroups/{profilingGroupName}/anomalies/{anomalyInstanceId}/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name)), ("anomalyInstanceId", distilled.to_value(req.anomaly_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_feedback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1015,6 +1035,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.TagResource", method: "CodeGuruProfiler/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1068,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.UntagResource", method: "CodeGuruProfiler/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1110,7 @@ pub fn update_profiling_group(req: UpdateProfilingGroupRequest) -> ProfilingGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodeGuruProfiler.UpdateProfilingGroup", method: "CodeGuruProfiler/UpdateProfilingGroup", system: "aws-api", attributes: [("url.template", .Str("/profilingGroups/{profilingGroupName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profilingGroupName", distilled.to_value(req.profiling_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_profiling_group_match(f) }, { res, mode => distilled.json_body<ProfilingGroupDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

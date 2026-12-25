@@ -38,6 +38,7 @@ pub fn search_public_records(req: SearchPublicRecordsRequest) -> SearchPublicRec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AgentDiscovery.SearchPublicRecords", method: "AgentDiscovery/SearchPublicRecords", system: "aws-api", attributes: [("url.template", .Str("/records/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_public_records_match(f) }, { res, mode => distilled.json_body<SearchPublicRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

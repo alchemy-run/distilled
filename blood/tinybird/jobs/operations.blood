@@ -32,6 +32,7 @@ pub fn cancel_job(req: CancelJobRequest) -> Map<str, std.json.Value>
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tinybird.CancelJob", method: "Jobs/CancelJob", system: "tinybird-api", attributes: [("url.template", .Str("/v0/jobs/{job}/cancel")), ("tinybird.job", .Str(req.job.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job", distilled.to_value(req.job))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn get_job(req: GetJobRequest) -> Map<str, std.json.Value>
     distilled.push_label(mut target, "job", req.job)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.GetJob", method: "Jobs/GetJob", system: "tinybird-api", attributes: [("url.template", .Str("/v0/jobs/{job}")), ("tinybird.job", .Str(req.job.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job", distilled.to_value(req.job))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn list_jobs(req: ListJobsRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.ListJobs", method: "Jobs/ListJobs", system: "tinybird-api", attributes: [("url.template", .Str("/v0/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("kind", distilled.told(req.kind)), ("status", distilled.told(req.status)), ("pipe_id", distilled.told(req.pipe_id)), ("pipe_name", distilled.told(req.pipe_name)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)

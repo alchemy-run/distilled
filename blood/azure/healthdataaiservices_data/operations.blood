@@ -27,6 +27,7 @@ pub fn cancel_job(req: CancelJobRequest) -> DeidentificationJob
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "HealthdataaiservicesData.CancelJob", method: "HealthdataaiservicesData/CancelJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{name}:cancel")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeidentificationJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn deidentify_documents(req: DeidentifyDocumentsRequest) -> DeidentifyDocume
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "HealthdataaiservicesData.DeidentifyDocuments", method: "HealthdataaiservicesData/DeidentifyDocuments", system: "azure-api", attributes: [("url.template", .Str("/jobs/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => deidentify_documents_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -94,6 +96,7 @@ pub fn deidentify_text(req: DeidentifyTextRequest) -> DeidentificationResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "HealthdataaiservicesData.DeidentifyText", method: "HealthdataaiservicesData/DeidentifyText", system: "azure-api", attributes: [("url.template", .Str("/deid"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeidentificationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -117,6 +120,7 @@ pub fn delete_job(req: DeleteJobRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "HealthdataaiservicesData.DeleteJob", method: "HealthdataaiservicesData/DeleteJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn get_job(req: GetJobRequest) -> DeidentificationJob
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "HealthdataaiservicesData.GetJob", method: "HealthdataaiservicesData/GetJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeidentificationJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -169,6 +174,7 @@ pub fn list_job_documents(req: ListJobDocumentsRequest) -> PagedDeidentification
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-15")? }
     let op = described(distilled.Operation { name: "HealthdataaiservicesData.ListJobDocuments", method: "HealthdataaiservicesData/ListJobDocuments", system: "azure-api", attributes: [("url.template", .Str("/jobs/{name}/documents")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("maxpagesize", distilled.told(req.maxpagesize)), ("continuationToken", distilled.told(req.continuation_token)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDeidentificationDocumentDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -231,6 +237,7 @@ pub fn list_jobs(req: ListJobsRequest) -> PagedDeidentificationJob
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-11-15")? }
     let op = described(distilled.Operation { name: "HealthdataaiservicesData.ListJobs", method: "HealthdataaiservicesData/ListJobs", system: "azure-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxpagesize", distilled.told(req.maxpagesize)), ("continuationToken", distilled.told(req.continuation_token)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDeidentificationJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

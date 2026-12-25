@@ -51,6 +51,7 @@ pub fn create_act(req: CreateActRequest) -> CreateActResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.CreateAct", method: "NovaAct/CreateAct", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions/{sessionId}/acts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("workflowRunId", distilled.to_value(req.workflow_run_id)), ("sessionId", distilled.to_value(req.session_id))], ["description", "inputSchema", "task"], [], []) }
     match move distilled.execute(op, to, call, { f => create_act_match(f) }, { res, mode => distilled.json_body<CreateActResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn create_session(req: CreateSessionRequest) -> CreateSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.CreateSession", method: "NovaAct/CreateSession", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("workflowRunId", distilled.to_value(req.workflow_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_session_match(f) }, { res, mode => distilled.json_body<CreateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +158,7 @@ pub fn create_workflow_definition(req: CreateWorkflowDefinitionRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.CreateWorkflowDefinition", method: "NovaAct/CreateWorkflowDefinition", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_definition_match(f) }, { res, mode => distilled.json_body<CreateWorkflowDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +210,7 @@ pub fn create_workflow_run(req: CreateWorkflowRunRequest) -> CreateWorkflowRunRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.CreateWorkflowRun", method: "NovaAct/CreateWorkflowRun", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workflow_run_match(f) }, { res, mode => distilled.json_body<CreateWorkflowRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +252,7 @@ pub fn delete_workflow_definition(req: DeleteWorkflowDefinitionRequest) -> Delet
     distilled.push_label(mut target, "workflowDefinitionName", req.workflow_definition_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.DeleteWorkflowDefinition", method: "NovaAct/DeleteWorkflowDefinition", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_definition_match(f) }, { res, mode => distilled.json_body<DeleteWorkflowDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +295,7 @@ pub fn delete_workflow_run(req: DeleteWorkflowRunRequest) -> DeleteWorkflowRunRe
     distilled.push_label(mut target, "workflowRunId", req.workflow_run_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.DeleteWorkflowRun", method: "NovaAct/DeleteWorkflowRun", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("workflowRunId", distilled.to_value(req.workflow_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workflow_run_match(f) }, { res, mode => distilled.json_body<DeleteWorkflowRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +334,7 @@ pub fn get_workflow_definition(req: GetWorkflowDefinitionRequest) -> GetWorkflow
     distilled.push_label(mut target, "workflowDefinitionName", req.workflow_definition_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.GetWorkflowDefinition", method: "NovaAct/GetWorkflowDefinition", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_definition_match(f) }, { res, mode => distilled.json_body<GetWorkflowDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +376,7 @@ pub fn get_workflow_run(req: GetWorkflowRunRequest) -> GetWorkflowRunResponse
     distilled.push_label(mut target, "workflowRunId", req.workflow_run_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.GetWorkflowRun", method: "NovaAct/GetWorkflowRun", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("workflowRunId", distilled.to_value(req.workflow_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workflow_run_match(f) }, { res, mode => distilled.json_body<GetWorkflowRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +434,7 @@ pub fn invoke_act_step(req: InvokeActStepRequest) -> InvokeActStepResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.InvokeActStep", method: "NovaAct/InvokeActStep", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions/{sessionId}/acts/{actId}/invoke-step/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("workflowRunId", distilled.to_value(req.workflow_run_id)), ("sessionId", distilled.to_value(req.session_id)), ("actId", distilled.to_value(req.act_id))], ["content"], ["input"], []) }
     match move distilled.execute(op, to, call, { f => invoke_act_step_match(f) }, { res, mode => distilled.json_body<InvokeActStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +495,7 @@ pub fn list_acts(req: ListActsRequest) -> ListActsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.ListActs", method: "NovaAct/ListActs", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/acts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("workflowRunId", distilled.told(req.workflow_run_id)), ("sessionId", distilled.told(req.session_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_acts_match(f) }, { res, mode => distilled.json_body<ListActsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -555,6 +565,7 @@ pub fn list_models(req: ListModelsRequest) -> ListModelsResponse
     distilled.push_query(mut target, "clientCompatibilityVersion", "${req.client_compatibility_version}")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.ListModels", method: "NovaAct/ListModels", system: "aws-api", attributes: [("url.template", .Str("/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("clientCompatibilityVersion", distilled.to_value(req.client_compatibility_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_models_match(f) }, { res, mode => distilled.json_body<ListModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +617,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.ListSessions", method: "NovaAct/ListSessions", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("workflowRunId", distilled.to_value(req.workflow_run_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +699,7 @@ pub fn list_workflow_definitions(req: ListWorkflowDefinitionsRequest) -> ListWor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.ListWorkflowDefinitions", method: "NovaAct/ListWorkflowDefinitions", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_definitions_match(f) }, { res, mode => distilled.json_body<ListWorkflowDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -773,6 +786,7 @@ pub fn list_workflow_runs(req: ListWorkflowRunsRequest) -> ListWorkflowRunsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.ListWorkflowRuns", method: "NovaAct/ListWorkflowRuns", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workflow_runs_match(f) }, { res, mode => distilled.json_body<ListWorkflowRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +874,7 @@ pub fn update_act(req: UpdateActRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.UpdateAct", method: "NovaAct/UpdateAct", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}/sessions/{sessionId}/acts/{actId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("workflowRunId", distilled.to_value(req.workflow_run_id)), ("sessionId", distilled.to_value(req.session_id)), ("actId", distilled.to_value(req.act_id))], ["message"], [], []) }
     match move distilled.execute(op, to, call, { f => update_act_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -908,6 +923,7 @@ pub fn update_workflow_run(req: UpdateWorkflowRunRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NovaAct.UpdateWorkflowRun", method: "NovaAct/UpdateWorkflowRun", system: "aws-api", attributes: [("url.template", .Str("/workflow-definitions/{workflowDefinitionName}/workflow-runs/{workflowRunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowDefinitionName", distilled.to_value(req.workflow_definition_name)), ("workflowRunId", distilled.to_value(req.workflow_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workflow_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

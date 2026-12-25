@@ -21,6 +21,7 @@ pub fn count_activity_executions(req: CountActivityExecutionsRequest) -> CountAc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.CountActivityExecutions", method: "Temporal/CountActivityExecutions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activity-count")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<CountActivityExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn count_nexus_operation_executions(req: CountNexusOperationExecutionsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.CountNexusOperationExecutions", method: "Temporal/CountNexusOperationExecutions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/nexus-operation-count")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<CountNexusOperationExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn count_schedules(req: CountSchedulesRequest) -> CountSchedulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.CountSchedules", method: "Temporal/CountSchedules", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/schedule-count")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<CountSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn count_workflow_executions(req: CountWorkflowExecutionsRequest) -> CountWo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.CountWorkflowExecutions", method: "Temporal/CountWorkflowExecutions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflow-count")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<CountWorkflowExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -102,6 +106,7 @@ pub fn create_nexus_endpoint(req: CreateNexusEndpointRequest) -> CreateNexusEndp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.CreateNexusEndpoint", method: "Temporal/CreateNexusEndpoint", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/nexus/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<CreateNexusEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -130,6 +135,7 @@ pub fn create_schedule(req: CreateScheduleRequest) -> CreateScheduleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.CreateSchedule", method: "Temporal/CreateSchedule", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/schedules/{scheduleId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("scheduleId", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<CreateScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -155,6 +161,7 @@ pub fn create_worker_deployment(req: CreateWorkerDeploymentRequest) -> CreateWor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.CreateWorkerDeployment", method: "Temporal/CreateWorkerDeployment", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployments/{deploymentName}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<CreateWorkerDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -182,6 +189,7 @@ pub fn create_worker_deployment_version(req: CreateWorkerDeploymentVersionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.CreateWorkerDeploymentVersion", method: "Temporal/CreateWorkerDeploymentVersion", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployment-versions/{deployment_version_deployment_name}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_version_deployment_name", .Str(req.deployment_version_deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deployment_version_deployment_name", distilled.to_value(req.deployment_version_deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -211,6 +219,7 @@ pub fn create_workflow_rule(req: CreateWorkflowRuleRequest) -> CreateWorkflowRul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.CreateWorkflowRule", method: "Temporal/CreateWorkflowRule", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflow-rules")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<CreateWorkflowRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -229,6 +238,7 @@ pub fn delete_nexus_endpoint(req: DeleteNexusEndpointRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Temporal.DeleteNexusEndpoint", method: "Temporal/DeleteNexusEndpoint", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/nexus/endpoints/{id}")), ("temporal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -249,6 +259,7 @@ pub fn delete_schedule(req: DeleteScheduleRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Temporal.DeleteSchedule", method: "Temporal/DeleteSchedule", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/schedules/{scheduleId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("scheduleId", distilled.to_value(req.schedule_id)), ("identity", distilled.told(req.identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -270,6 +281,7 @@ pub fn delete_worker_deployment(req: DeleteWorkerDeploymentRequest) -> std.json.
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Temporal.DeleteWorkerDeployment", method: "Temporal/DeleteWorkerDeployment", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployments/{deploymentName}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deploymentName", distilled.to_value(req.deployment_name)), ("identity", distilled.told(req.identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -309,6 +321,7 @@ pub fn delete_worker_deployment_version(req: DeleteWorkerDeploymentVersionReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Temporal.DeleteWorkerDeploymentVersion", method: "Temporal/DeleteWorkerDeploymentVersion", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployment-versions/{deployment_version_deployment_name}/{deployment_version_build_id}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_version_deployment_name", .Str(req.deployment_version_deployment_name.clone())), ("temporal.deployment_version_build_id", .Str(req.deployment_version_build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deployment_version_deployment_name", distilled.to_value(req.deployment_version_deployment_name)), ("deployment_version_build_id", distilled.to_value(req.deployment_version_build_id)), ("version", distilled.told(req.version)), ("deploymentVersion.buildId", distilled.told(req.deployment_version_build_id2)), ("deploymentVersion.deploymentName", distilled.told(req.deployment_version_deployment_name2)), ("skipDrainage", distilled.told(req.skip_drainage)), ("identity", distilled.told(req.identity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -326,6 +339,7 @@ pub fn delete_workflow_rule(req: DeleteWorkflowRuleRequest) -> std.json.Value
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Temporal.DeleteWorkflowRule", method: "Temporal/DeleteWorkflowRule", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflow-rules/{ruleId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -358,6 +372,7 @@ pub fn describe_activity_execution(req: DescribeActivityExecutionRequest) -> Des
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeActivityExecution", method: "Temporal/DescribeActivityExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id)), ("runId", distilled.told(req.run_id)), ("includeInput", distilled.told(req.include_input)), ("includeOutcome", distilled.told(req.include_outcome)), ("longPollToken", distilled.told(req.long_poll_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeActivityExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -375,6 +390,7 @@ pub fn describe_batch_operation(req: DescribeBatchOperationRequest) -> DescribeB
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeBatchOperation", method: "Temporal/DescribeBatchOperation", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/batch-operations/{jobId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeBatchOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -401,6 +417,7 @@ pub fn describe_deployment(req: DescribeDeploymentRequest) -> DescribeDeployment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeDeployment", method: "Temporal/DescribeDeployment", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/deployments/{deployment_series_name}/{deployment_build_id}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_series_name", .Str(req.deployment_series_name.clone())), ("temporal.deployment_build_id", .Str(req.deployment_build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deployment_series_name", distilled.to_value(req.deployment_series_name)), ("deployment_build_id", distilled.to_value(req.deployment_build_id)), ("deployment.seriesName", distilled.told(req.deployment_series_name2)), ("deployment.buildId", distilled.told(req.deployment_build_id2))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -422,6 +439,7 @@ pub fn describe_namespace(req: DescribeNamespaceRequest) -> DescribeNamespaceRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeNamespace", method: "Temporal/DescribeNamespace", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("id", distilled.told(req.id)), ("weakConsistency", distilled.told(req.weak_consistency))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -454,6 +472,7 @@ pub fn describe_nexus_operation_execution(req: DescribeNexusOperationExecutionRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeNexusOperationExecution", method: "Temporal/DescribeNexusOperationExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/nexus-operations/{operationId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("operationId", distilled.to_value(req.operation_id)), ("runId", distilled.told(req.run_id)), ("includeInput", distilled.told(req.include_input)), ("includeOutcome", distilled.told(req.include_outcome)), ("longPollToken", distilled.told(req.long_poll_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeNexusOperationExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -471,6 +490,7 @@ pub fn describe_schedule(req: DescribeScheduleRequest) -> DescribeScheduleRespon
     distilled.push_label(mut target, "scheduleId", req.schedule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeSchedule", method: "Temporal/DescribeSchedule", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/schedules/{scheduleId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("scheduleId", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -532,6 +552,7 @@ pub fn describe_task_queue(req: DescribeTaskQueueRequest) -> DescribeTaskQueueRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeTaskQueue", method: "Temporal/DescribeTaskQueue", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/task-queues/{task_queue_name}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.task_queue_name", .Str(req.task_queue_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("task_queue_name", distilled.to_value(req.task_queue_name)), ("taskQueue.name", distilled.told(req.task_queue_name2)), ("taskQueue.kind", distilled.told(req.task_queue_kind)), ("taskQueue.normalName", distilled.told(req.task_queue_normal_name)), ("taskQueueType", distilled.told(req.task_queue_type)), ("reportStats", distilled.told(req.report_stats)), ("reportConfig", distilled.told(req.report_config)), ("includeTaskQueueStatus", distilled.told(req.include_task_queue_status)), ("apiMode", distilled.told(req.api_mode)), ("versions.buildIds", distilled.told(req.versions_build_ids)), ("versions.unversioned", distilled.told(req.versions_unversioned)), ("versions.allActive", distilled.told(req.versions_all_active)), ("taskQueueTypes", distilled.told(req.task_queue_types)), ("reportPollers", distilled.told(req.report_pollers)), ("reportTaskReachability", distilled.told(req.report_task_reachability))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeTaskQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -549,6 +570,7 @@ pub fn describe_worker(req: DescribeWorkerRequest) -> DescribeWorkerResponse
     distilled.push_label(mut target, "workerInstanceKey", req.worker_instance_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeWorker", method: "Temporal/DescribeWorker", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workers/describe/{workerInstanceKey}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.worker_instance_key", .Str(req.worker_instance_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workerInstanceKey", distilled.to_value(req.worker_instance_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeWorkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -567,6 +589,7 @@ pub fn describe_worker_deployment(req: DescribeWorkerDeploymentRequest) -> Descr
     distilled.push_label(mut target, "deploymentName", req.deployment_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeWorkerDeployment", method: "Temporal/DescribeWorkerDeployment", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployments/{deploymentName}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeWorkerDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -599,6 +622,7 @@ pub fn describe_worker_deployment_version(req: DescribeWorkerDeploymentVersionRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeWorkerDeploymentVersion", method: "Temporal/DescribeWorkerDeploymentVersion", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployment-versions/{deployment_version_deployment_name}/{deployment_version_build_id}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_version_deployment_name", .Str(req.deployment_version_deployment_name.clone())), ("temporal.deployment_version_build_id", .Str(req.deployment_version_build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deployment_version_deployment_name", distilled.to_value(req.deployment_version_deployment_name)), ("deployment_version_build_id", distilled.to_value(req.deployment_version_build_id)), ("version", distilled.told(req.version)), ("deploymentVersion.buildId", distilled.told(req.deployment_version_build_id2)), ("deploymentVersion.deploymentName", distilled.told(req.deployment_version_deployment_name2)), ("reportTaskQueueStats", distilled.told(req.report_task_queue_stats))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeWorkerDeploymentVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -622,6 +646,7 @@ pub fn describe_workflow_execution(req: DescribeWorkflowExecutionRequest) -> Des
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeWorkflowExecution", method: "Temporal/DescribeWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{execution_workflow_id}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.execution_workflow_id", .Str(req.execution_workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("execution_workflow_id", distilled.to_value(req.execution_workflow_id)), ("execution.workflowId", distilled.told(req.execution_workflow_id2)), ("execution.runId", distilled.told(req.execution_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeWorkflowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -640,6 +665,7 @@ pub fn describe_workflow_rule(req: DescribeWorkflowRuleRequest) -> DescribeWorkf
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.DescribeWorkflowRule", method: "Temporal/DescribeWorkflowRule", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflow-rules/{ruleId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<DescribeWorkflowRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -665,6 +691,7 @@ pub fn fetch_worker_config(req: FetchWorkerConfigRequest) -> FetchWorkerConfigRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.FetchWorkerConfig", method: "Temporal/FetchWorkerConfig", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workers/fetch-config")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<FetchWorkerConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -679,6 +706,7 @@ pub fn get_cluster_info(req: GetClusterInfoRequest) -> GetClusterInfoResponse
     let target: str = "/api/v1/cluster-info"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetClusterInfo", method: "Temporal/GetClusterInfo", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/cluster-info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetClusterInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -698,6 +726,7 @@ pub fn get_current_deployment(req: GetCurrentDeploymentRequest) -> GetCurrentDep
     distilled.push_label(mut target, "seriesName", req.series_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetCurrentDeployment", method: "Temporal/GetCurrentDeployment", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/current-deployment/{seriesName}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.series_name", .Str(req.series_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("seriesName", distilled.to_value(req.series_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetCurrentDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -730,6 +759,7 @@ pub fn get_deployment_reachability(req: GetDeploymentReachabilityRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetDeploymentReachability", method: "Temporal/GetDeploymentReachability", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/deployments/{deployment_series_name}/{deployment_build_id}/reachability")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_series_name", .Str(req.deployment_series_name.clone())), ("temporal.deployment_build_id", .Str(req.deployment_build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deployment_series_name", distilled.to_value(req.deployment_series_name)), ("deployment_build_id", distilled.to_value(req.deployment_build_id)), ("deployment.seriesName", distilled.told(req.deployment_series_name2)), ("deployment.buildId", distilled.told(req.deployment_build_id2))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetDeploymentReachabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -745,6 +775,7 @@ pub fn get_nexus_endpoint(req: GetNexusEndpointRequest) -> GetNexusEndpointRespo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetNexusEndpoint", method: "Temporal/GetNexusEndpoint", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/nexus/endpoints/{id}")), ("temporal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetNexusEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -759,6 +790,7 @@ pub fn get_system_info(req: GetSystemInfoRequest) -> GetSystemInfoResponse
     let target: str = "/api/v1/system-info"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetSystemInfo", method: "Temporal/GetSystemInfo", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/system-info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetSystemInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -781,6 +813,7 @@ pub fn get_worker_build_id_compatibility(req: GetWorkerBuildIdCompatibilityReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetWorkerBuildIdCompatibility", method: "Temporal/GetWorkerBuildIdCompatibility", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/task-queues/{taskQueue}/worker-build-id-compatibility")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.task_queue", .Str(req.task_queue.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("taskQueue", distilled.to_value(req.task_queue)), ("maxSets", distilled.told(req.max_sets))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetWorkerBuildIdCompatibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -815,6 +848,7 @@ pub fn get_worker_task_reachability(req: GetWorkerTaskReachabilityRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetWorkerTaskReachability", method: "Temporal/GetWorkerTaskReachability", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-task-reachability")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("buildIds", distilled.told(req.build_ids)), ("taskQueues", distilled.told(req.task_queues)), ("reachability", distilled.told(req.reachability))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetWorkerTaskReachabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -834,6 +868,7 @@ pub fn get_worker_versioning_rules(req: GetWorkerVersioningRulesRequest) -> GetW
     target.push("/worker-versioning-rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetWorkerVersioningRules", method: "Temporal/GetWorkerVersioningRules", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/task-queues/{taskQueue}/worker-versioning-rules")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.task_queue", .Str(req.task_queue.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("taskQueue", distilled.to_value(req.task_queue))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetWorkerVersioningRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -874,6 +909,7 @@ pub fn get_workflow_execution_history(req: GetWorkflowExecutionHistoryRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetWorkflowExecutionHistory", method: "Temporal/GetWorkflowExecutionHistory", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{execution_workflow_id}/history")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.execution_workflow_id", .Str(req.execution_workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("execution_workflow_id", distilled.to_value(req.execution_workflow_id)), ("execution.workflowId", distilled.told(req.execution_workflow_id2)), ("execution.runId", distilled.told(req.execution_run_id)), ("maximumPageSize", distilled.told(req.maximum_page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("waitNewEvent", distilled.told(req.wait_new_event)), ("historyEventFilterType", distilled.told(req.history_event_filter_type)), ("skipArchival", distilled.told(req.skip_archival))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowExecutionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -906,6 +942,7 @@ pub fn get_workflow_execution_history_reverse(req: GetWorkflowExecutionHistoryRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.GetWorkflowExecutionHistoryReverse", method: "Temporal/GetWorkflowExecutionHistoryReverse", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{execution_workflow_id}/history-reverse")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.execution_workflow_id", .Str(req.execution_workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("execution_workflow_id", distilled.to_value(req.execution_workflow_id)), ("execution.workflowId", distilled.told(req.execution_workflow_id2)), ("execution.runId", distilled.told(req.execution_run_id)), ("maximumPageSize", distilled.told(req.maximum_page_size)), ("nextPageToken", distilled.told(req.next_page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowExecutionHistoryReverseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -931,6 +968,7 @@ pub fn list_activity_executions(req: ListActivityExecutionsRequest) -> ListActiv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListActivityExecutions", method: "Temporal/ListActivityExecutions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListActivityExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -957,6 +995,7 @@ pub fn list_archived_workflow_executions(req: ListArchivedWorkflowExecutionsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListArchivedWorkflowExecutions", method: "Temporal/ListArchivedWorkflowExecutions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/archived-workflows")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListArchivedWorkflowExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -979,6 +1018,7 @@ pub fn list_batch_operations(req: ListBatchOperationsRequest) -> ListBatchOperat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListBatchOperations", method: "Temporal/ListBatchOperations", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/batch-operations")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListBatchOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1006,6 +1046,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> ListDeploymentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListDeployments", method: "Temporal/ListDeployments", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/deployments")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("seriesName", distilled.told(req.series_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1029,6 +1070,7 @@ pub fn list_namespaces(req: ListNamespacesRequest) -> ListNamespacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListNamespaces", method: "Temporal/ListNamespaces", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("namespaceFilter.includeDeleted", distilled.told(req.namespace_filter_include_deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListNamespacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1056,6 +1098,7 @@ pub fn list_nexus_endpoints(req: ListNexusEndpointsRequest) -> ListNexusEndpoint
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListNexusEndpoints", method: "Temporal/ListNexusEndpoints", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/nexus/endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListNexusEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1082,6 +1125,7 @@ pub fn list_nexus_operation_executions(req: ListNexusOperationExecutionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListNexusOperationExecutions", method: "Temporal/ListNexusOperationExecutions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/nexus-operations")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListNexusOperationExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1106,6 +1150,7 @@ pub fn list_schedule_matching_times(req: ListScheduleMatchingTimesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListScheduleMatchingTimes", method: "Temporal/ListScheduleMatchingTimes", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/schedules/{scheduleId}/matching-times")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("scheduleId", distilled.to_value(req.schedule_id)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListScheduleMatchingTimesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1131,6 +1176,7 @@ pub fn list_schedules(req: ListSchedulesRequest) -> ListSchedulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListSchedules", method: "Temporal/ListSchedules", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/schedules")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("maximumPageSize", distilled.told(req.maximum_page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListSchedulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1147,6 +1193,7 @@ pub fn list_search_attributes(req: ListSearchAttributesRequest) -> ListSearchAtt
     target.push("/search-attributes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListSearchAttributes", method: "Temporal/ListSearchAttributes", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/search-attributes")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListSearchAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1170,6 +1217,7 @@ pub fn list_worker_deployments(req: ListWorkerDeploymentsRequest) -> ListWorkerD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListWorkerDeployments", method: "Temporal/ListWorkerDeployments", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployments")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListWorkerDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1198,6 +1246,7 @@ pub fn list_workers(req: ListWorkersRequest) -> ListWorkersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListWorkers", method: "Temporal/ListWorkers", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workers")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("query", distilled.told(req.query)), ("includeSystemWorkers", distilled.told(req.include_system_workers))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListWorkersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1223,6 +1272,7 @@ pub fn list_workflow_executions(req: ListWorkflowExecutionsRequest) -> ListWorkf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListWorkflowExecutions", method: "Temporal/ListWorkflowExecutions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pageSize", distilled.told(req.page_size)), ("nextPageToken", distilled.told(req.next_page_token)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListWorkflowExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1242,6 +1292,7 @@ pub fn list_workflow_rules(req: ListWorkflowRulesRequest) -> ListWorkflowRulesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.ListWorkflowRules", method: "Temporal/ListWorkflowRules", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflow-rules")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("nextPageToken", distilled.told(req.next_page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ListWorkflowRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1268,6 +1319,7 @@ pub fn patch_schedule(req: PatchScheduleRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.PatchSchedule", method: "Temporal/PatchSchedule", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/schedules/{scheduleId}/patch")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("scheduleId", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1307,6 +1359,7 @@ pub fn pause_activity(req: PauseActivityRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.PauseActivity", method: "Temporal/PauseActivity", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities-deprecated/pause")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1345,6 +1398,7 @@ pub fn pause_activity_execution(req: PauseActivityExecutionRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.PauseActivityExecution", method: "Temporal/PauseActivityExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/pause")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1379,6 +1433,7 @@ pub fn pause_workflow_execution(req: PauseWorkflowExecutionRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.PauseWorkflowExecution", method: "Temporal/PauseWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflowId}/pause")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1401,6 +1456,7 @@ pub fn poll_activity_execution(req: PollActivityExecutionRequest) -> PollActivit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.PollActivityExecution", method: "Temporal/PollActivityExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/outcome")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id)), ("runId", distilled.told(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<PollActivityExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1426,6 +1482,7 @@ pub fn poll_nexus_operation_execution(req: PollNexusOperationExecutionRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Temporal.PollNexusOperationExecution", method: "Temporal/PollNexusOperationExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/nexus-operations/{operationId}/poll")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("operationId", distilled.to_value(req.operation_id)), ("runId", distilled.told(req.run_id)), ("waitStage", distilled.told(req.wait_stage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<PollNexusOperationExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1453,6 +1510,7 @@ pub fn query_workflow(req: QueryWorkflowRequest) -> QueryWorkflowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.QueryWorkflow", method: "Temporal/QueryWorkflow", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{execution_workflow_id}/query/{query_query_type}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.execution_workflow_id", .Str(req.execution_workflow_id.clone())), ("temporal.query_query_type", .Str(req.query_query_type.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("execution_workflow_id", distilled.to_value(req.execution_workflow_id)), ("query_query_type", distilled.to_value(req.query_query_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<QueryWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1486,6 +1544,7 @@ pub fn record_activity_task_heartbeat(req: RecordActivityTaskHeartbeatRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RecordActivityTaskHeartbeat", method: "Temporal/RecordActivityTaskHeartbeat", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activity-heartbeat")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], ["taskToken"], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<RecordActivityTaskHeartbeatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1517,6 +1576,7 @@ pub fn record_activity_task_heartbeat_by_id(req: RecordActivityTaskHeartbeatById
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RecordActivityTaskHeartbeatById", method: "Temporal/RecordActivityTaskHeartbeatById", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/heartbeat")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<RecordActivityTaskHeartbeatByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1541,6 +1601,7 @@ pub fn record_worker_heartbeat(req: RecordWorkerHeartbeatRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RecordWorkerHeartbeat", method: "Temporal/RecordWorkerHeartbeat", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workers/heartbeat")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1576,6 +1637,7 @@ pub fn register_namespace(req: RegisterNamespaceRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RegisterNamespace", method: "Temporal/RegisterNamespace", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["securityToken"], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1607,6 +1669,7 @@ pub fn request_cancel_activity_execution(req: RequestCancelActivityExecutionRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RequestCancelActivityExecution", method: "Temporal/RequestCancelActivityExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/cancel")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1637,6 +1700,7 @@ pub fn request_cancel_nexus_operation_execution(req: RequestCancelNexusOperation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RequestCancelNexusOperationExecution", method: "Temporal/RequestCancelNexusOperationExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/nexus-operations/{operationId}/cancel")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1670,6 +1734,7 @@ pub fn request_cancel_workflow_execution(req: RequestCancelWorkflowExecutionRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RequestCancelWorkflowExecution", method: "Temporal/RequestCancelWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflow_execution_workflow_id}/cancel")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_execution_workflow_id", .Str(req.workflow_execution_workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflow_execution_workflow_id", distilled.to_value(req.workflow_execution_workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1710,6 +1775,7 @@ pub fn reset_activity(req: ResetActivityRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.ResetActivity", method: "Temporal/ResetActivity", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities-deprecated/reset")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1746,6 +1812,7 @@ pub fn reset_activity_execution(req: ResetActivityExecutionRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.ResetActivityExecution", method: "Temporal/ResetActivityExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/reset")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1781,6 +1848,7 @@ pub fn reset_workflow_execution(req: ResetWorkflowExecutionRequest) -> ResetWork
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.ResetWorkflowExecution", method: "Temporal/ResetWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflow_execution_workflow_id}/reset")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_execution_workflow_id", .Str(req.workflow_execution_workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflow_execution_workflow_id", distilled.to_value(req.workflow_execution_workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<ResetWorkflowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1813,6 +1881,7 @@ pub fn respond_activity_task_canceled(req: RespondActivityTaskCanceledRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RespondActivityTaskCanceled", method: "Temporal/RespondActivityTaskCanceled", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activity-resolve-as-canceled")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], ["taskToken"], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1845,6 +1914,7 @@ pub fn respond_activity_task_canceled_by_id(req: RespondActivityTaskCanceledById
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RespondActivityTaskCanceledById", method: "Temporal/RespondActivityTaskCanceledById", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/resolve-as-canceled")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1877,6 +1947,7 @@ pub fn respond_activity_task_completed(req: RespondActivityTaskCompletedRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RespondActivityTaskCompleted", method: "Temporal/RespondActivityTaskCompleted", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activity-complete")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], ["taskToken"], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1908,6 +1979,7 @@ pub fn respond_activity_task_completed_by_id(req: RespondActivityTaskCompletedBy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RespondActivityTaskCompletedById", method: "Temporal/RespondActivityTaskCompletedById", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/complete")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1940,6 +2012,7 @@ pub fn respond_activity_task_failed(req: RespondActivityTaskFailedRequest) -> Re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RespondActivityTaskFailed", method: "Temporal/RespondActivityTaskFailed", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activity-fail")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], ["taskToken"], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<RespondActivityTaskFailedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1972,6 +2045,7 @@ pub fn respond_activity_task_failed_by_id(req: RespondActivityTaskFailedByIdRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.RespondActivityTaskFailedById", method: "Temporal/RespondActivityTaskFailedById", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/fail")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<RespondActivityTaskFailedByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -1999,6 +2073,7 @@ pub fn set_current_deployment(req: SetCurrentDeploymentRequest) -> SetCurrentDep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.SetCurrentDeployment", method: "Temporal/SetCurrentDeployment", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/current-deployment/{deployment_series_name}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_series_name", .Str(req.deployment_series_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deployment_series_name", distilled.to_value(req.deployment_series_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<SetCurrentDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2030,6 +2105,7 @@ pub fn set_worker_deployment_current_version(req: SetWorkerDeploymentCurrentVers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.SetWorkerDeploymentCurrentVersion", method: "Temporal/SetWorkerDeploymentCurrentVersion", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployments/{deploymentName}/set-current-version")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<SetWorkerDeploymentCurrentVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2058,6 +2134,7 @@ pub fn set_worker_deployment_manager(req: SetWorkerDeploymentManagerRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.SetWorkerDeploymentManager", method: "Temporal/SetWorkerDeploymentManager", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployments/{deploymentName}/set-manager")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<SetWorkerDeploymentManagerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2090,6 +2167,7 @@ pub fn set_worker_deployment_ramping_version(req: SetWorkerDeploymentRampingVers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.SetWorkerDeploymentRampingVersion", method: "Temporal/SetWorkerDeploymentRampingVersion", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployments/{deploymentName}/set-ramping-version")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_name", .Str(req.deployment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deploymentName", distilled.to_value(req.deployment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<SetWorkerDeploymentRampingVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2143,6 +2221,7 @@ pub fn signal_with_start_workflow_execution(req: SignalWithStartWorkflowExecutio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.SignalWithStartWorkflowExecution", method: "Temporal/SignalWithStartWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflowId}/signal-with-start/{signalName}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_id", .Str(req.workflow_id.clone())), ("temporal.signal_name", .Str(req.signal_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflowId", distilled.to_value(req.workflow_id)), ("signalName", distilled.to_value(req.signal_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<SignalWithStartWorkflowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2176,6 +2255,7 @@ pub fn signal_workflow_execution(req: SignalWorkflowExecutionRequest) -> SignalW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.SignalWorkflowExecution", method: "Temporal/SignalWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflow_execution_workflow_id}/signal/{signalName}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_execution_workflow_id", .Str(req.workflow_execution_workflow_id.clone())), ("temporal.signal_name", .Str(req.signal_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflow_execution_workflow_id", distilled.to_value(req.workflow_execution_workflow_id)), ("signalName", distilled.to_value(req.signal_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<SignalWorkflowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2220,6 +2300,7 @@ pub fn start_activity_execution(req: StartActivityExecutionRequest) -> StartActi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.StartActivityExecution", method: "Temporal/StartActivityExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<StartActivityExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2255,6 +2336,7 @@ pub fn start_batch_operation(req: StartBatchOperationRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.StartBatchOperation", method: "Temporal/StartBatchOperation", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/batch-operations/{jobId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2293,6 +2375,7 @@ pub fn start_nexus_operation_execution(req: StartNexusOperationExecutionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.StartNexusOperationExecution", method: "Temporal/StartNexusOperationExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/nexus-operations/{operationId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<StartNexusOperationExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2344,6 +2427,7 @@ pub fn start_workflow_execution(req: StartWorkflowExecutionRequest) -> StartWork
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.StartWorkflowExecution", method: "Temporal/StartWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflowId}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflowId", distilled.to_value(req.workflow_id))], [], ["taskToken"], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<StartWorkflowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2369,6 +2453,7 @@ pub fn stop_batch_operation(req: StopBatchOperationRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.StopBatchOperation", method: "Temporal/StopBatchOperation", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/batch-operations/{jobId}/stop")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2398,6 +2483,7 @@ pub fn terminate_activity_execution(req: TerminateActivityExecutionRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.TerminateActivityExecution", method: "Temporal/TerminateActivityExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/terminate")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2427,6 +2513,7 @@ pub fn terminate_nexus_operation_execution(req: TerminateNexusOperationExecution
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.TerminateNexusOperationExecution", method: "Temporal/TerminateNexusOperationExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/nexus-operations/{operationId}/terminate")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2458,6 +2545,7 @@ pub fn terminate_workflow_execution(req: TerminateWorkflowExecutionRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.TerminateWorkflowExecution", method: "Temporal/TerminateWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflow_execution_workflow_id}/terminate")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_execution_workflow_id", .Str(req.workflow_execution_workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflow_execution_workflow_id", distilled.to_value(req.workflow_execution_workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2487,6 +2575,7 @@ pub fn trigger_workflow_rule(req: TriggerWorkflowRuleRequest) -> TriggerWorkflow
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.TriggerWorkflowRule", method: "Temporal/TriggerWorkflowRule", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{execution_workflow_id}/trigger-rule")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.execution_workflow_id", .Str(req.execution_workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("execution_workflow_id", distilled.to_value(req.execution_workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<TriggerWorkflowRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2525,6 +2614,7 @@ pub fn unpause_activity(req: UnpauseActivityRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UnpauseActivity", method: "Temporal/UnpauseActivity", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities-deprecated/unpause")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2561,6 +2651,7 @@ pub fn unpause_activity_execution(req: UnpauseActivityExecutionRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UnpauseActivityExecution", method: "Temporal/UnpauseActivityExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/unpause")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2592,6 +2683,7 @@ pub fn unpause_workflow_execution(req: UnpauseWorkflowExecutionRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UnpauseWorkflowExecution", method: "Temporal/UnpauseWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflowId}/unpause")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2623,6 +2715,7 @@ pub fn update_activity_execution_options(req: UpdateActivityExecutionOptionsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateActivityExecutionOptions", method: "Temporal/UpdateActivityExecutionOptions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities/{activityId}/update-options")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<UpdateActivityExecutionOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2656,6 +2749,7 @@ pub fn update_activity_options(req: UpdateActivityOptionsRequest) -> UpdateActiv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateActivityOptions", method: "Temporal/UpdateActivityOptions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activities-deprecated/update-options")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<UpdateActivityOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2683,6 +2777,7 @@ pub fn update_namespace(req: UpdateNamespaceRequest) -> UpdateNamespaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateNamespace", method: "Temporal/UpdateNamespace", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/update")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], ["securityToken"], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<UpdateNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2710,6 +2805,7 @@ pub fn update_nexus_endpoint(req: UpdateNexusEndpointRequest) -> UpdateNexusEndp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateNexusEndpoint", method: "Temporal/UpdateNexusEndpoint", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/nexus/endpoints/{id}/update")), ("temporal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<UpdateNexusEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2739,6 +2835,7 @@ pub fn update_schedule(req: UpdateScheduleRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateSchedule", method: "Temporal/UpdateSchedule", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/schedules/{scheduleId}/update")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.schedule_id", .Str(req.schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("scheduleId", distilled.to_value(req.schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2770,6 +2867,7 @@ pub fn update_task_queue_config(req: UpdateTaskQueueConfigRequest) -> UpdateTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateTaskQueueConfig", method: "Temporal/UpdateTaskQueueConfig", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/task-queues/{taskQueue}/update-config")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.task_queue", .Str(req.task_queue.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("taskQueue", distilled.to_value(req.task_queue))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<UpdateTaskQueueConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2799,6 +2897,7 @@ pub fn update_worker_config(req: UpdateWorkerConfigRequest) -> UpdateWorkerConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateWorkerConfig", method: "Temporal/UpdateWorkerConfig", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workers/update-config")), ("temporal.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkerConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2830,6 +2929,7 @@ pub fn update_worker_deployment_version_compute_config(req: UpdateWorkerDeployme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateWorkerDeploymentVersionComputeConfig", method: "Temporal/UpdateWorkerDeploymentVersionComputeConfig", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployment-versions/{deployment_version_deployment_name}/{deployment_version_build_id}/update-compute-config")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_version_deployment_name", .Str(req.deployment_version_deployment_name.clone())), ("temporal.deployment_version_build_id", .Str(req.deployment_version_build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deployment_version_deployment_name", distilled.to_value(req.deployment_version_deployment_name)), ("deployment_version_build_id", distilled.to_value(req.deployment_version_build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2861,6 +2961,7 @@ pub fn update_worker_deployment_version_metadata(req: UpdateWorkerDeploymentVers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateWorkerDeploymentVersionMetadata", method: "Temporal/UpdateWorkerDeploymentVersionMetadata", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployment-versions/{deployment_version_deployment_name}/{deployment_version_build_id}/update-metadata")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_version_deployment_name", .Str(req.deployment_version_deployment_name.clone())), ("temporal.deployment_version_build_id", .Str(req.deployment_version_build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deployment_version_deployment_name", distilled.to_value(req.deployment_version_deployment_name)), ("deployment_version_build_id", distilled.to_value(req.deployment_version_build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkerDeploymentVersionMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2889,6 +2990,7 @@ pub fn update_workflow_execution(req: UpdateWorkflowExecutionRequest) -> UpdateW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateWorkflowExecution", method: "Temporal/UpdateWorkflowExecution", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflow_execution_workflow_id}/update/{request_input_name}")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_execution_workflow_id", .Str(req.workflow_execution_workflow_id.clone())), ("temporal.request_input_name", .Str(req.request_input_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflow_execution_workflow_id", distilled.to_value(req.workflow_execution_workflow_id)), ("request_input_name", distilled.to_value(req.request_input_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2917,6 +3019,7 @@ pub fn update_workflow_execution_options(req: UpdateWorkflowExecutionOptionsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.UpdateWorkflowExecutionOptions", method: "Temporal/UpdateWorkflowExecutionOptions", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/workflows/{workflow_execution_workflow_id}/update-options")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.workflow_execution_workflow_id", .Str(req.workflow_execution_workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("workflow_execution_workflow_id", distilled.to_value(req.workflow_execution_workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowExecutionOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)
@@ -2947,6 +3050,7 @@ pub fn validate_worker_deployment_version_compute_config(req: ValidateWorkerDepl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Temporal.ValidateWorkerDeploymentVersionComputeConfig", method: "Temporal/ValidateWorkerDeploymentVersionComputeConfig", system: "temporal-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/worker-deployment-versions/{deployment_version_deployment_name}/{deployment_version_build_id}/validate-compute-config")), ("temporal.namespace", .Str(req.r#namespace.clone())), ("temporal.deployment_version_deployment_name", .Str(req.deployment_version_deployment_name.clone())), ("temporal.deployment_version_build_id", .Str(req.deployment_version_build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("deployment_version_deployment_name", distilled.to_value(req.deployment_version_deployment_name)), ("deployment_version_build_id", distilled.to_value(req.deployment_version_build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => temporal.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail temporal.api_error(found.id, failure)

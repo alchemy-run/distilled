@@ -37,6 +37,7 @@ pub fn get_usage_for_account(req: GetUsageForAccountRequest) -> Option<Vec<Strea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUsageForAccount", method: "Media/GetUsageForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/media/usage")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("metrics", distilled.told(req.metrics)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("time_delta", distilled.told(req.time_delta)), ("limit", distilled.told(req.limit)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<StreamUsageDataPoint>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -74,6 +75,7 @@ pub fn get_usage_for_zone(req: GetUsageForZoneRequest) -> Option<Vec<StreamUsage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUsageForZone", method: "Media/GetUsageForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/media/usage")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("metrics", distilled.told(req.metrics)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("time_delta", distilled.told(req.time_delta)), ("limit", distilled.told(req.limit)), ("filters", distilled.told(req.filters))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<StreamUsageDataPoint>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

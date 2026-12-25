@@ -28,6 +28,7 @@ pub fn create_zone_rrset(req: CreateZoneRrsetRequest) -> CreateZoneRrsetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hetzner.CreateZoneRrset", method: "ZoneRrsets/CreateZoneRrset", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}/rrsets")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<CreateZoneRrsetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn delete_zone_rrset(req: DeleteZoneRrsetRequest) -> DeleteZoneRrsetResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}")), ("hetzner.id_or_name", .Str(req.id_or_name.clone())), ("hetzner.rr_name", .Str(req.rr_name.clone()))]
     distilled.set_fact(mut facts, "hetzner.rr_type", .Str(req.rr_type.to_str()))
     let op = described(distilled.Operation { name: "Hetzner.DeleteZoneRrset", method: "ZoneRrsets/DeleteZoneRrset", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name)), ("rr_name", distilled.to_value(req.rr_name)), ("rr_type", distilled.to_value(req.rr_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<DeleteZoneRrsetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn get_zone_rrset(req: GetZoneRrsetRequest) -> GetZoneRrsetResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}")), ("hetzner.id_or_name", .Str(req.id_or_name.clone())), ("hetzner.rr_name", .Str(req.rr_name.clone()))]
     distilled.set_fact(mut facts, "hetzner.rr_type", .Str(req.rr_type.to_str()))
     let op = described(distilled.Operation { name: "Hetzner.GetZoneRrset", method: "ZoneRrsets/GetZoneRrset", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name)), ("rr_name", distilled.to_value(req.rr_name)), ("rr_type", distilled.to_value(req.rr_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetZoneRrsetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn list_zone_rrsets(req: ListZoneRrsetsRequest) -> ListZoneRrsetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListZoneRrsets", method: "ZoneRrsets/ListZoneRrsets", system: "hetzner-api", attributes: [("url.template", .Str("/zones/{id_or_name}/rrsets")), ("hetzner.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name)), ("name", distilled.told(req.name)), ("type", distilled.told(req.r#type)), ("label_selector", distilled.told(req.label_selector)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListZoneRrsetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -170,6 +174,7 @@ pub fn update_zone_rrset(req: UpdateZoneRrsetRequest) -> UpdateZoneRrsetResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/zones/{id_or_name}/rrsets/{rr_name}/{rr_type}")), ("hetzner.id_or_name", .Str(req.id_or_name.clone())), ("hetzner.rr_name", .Str(req.rr_name.clone()))]
     distilled.set_fact(mut facts, "hetzner.rr_type", .Str(req.rr_type.to_str()))
     let op = described(distilled.Operation { name: "Hetzner.UpdateZoneRrset", method: "ZoneRrsets/UpdateZoneRrset", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id_or_name", distilled.to_value(req.id_or_name)), ("rr_name", distilled.to_value(req.rr_name)), ("rr_type", distilled.to_value(req.rr_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdateZoneRrsetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

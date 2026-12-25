@@ -34,6 +34,7 @@ pub fn list_entries(req: ListEntriesRequest) -> ListEntriesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListEntries", method: "AuditService/ListEntries", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.audit.v1beta.AuditService/ListEntries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entries_match(f) }, { res, mode => distilled.json_body<ListEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -41,6 +41,7 @@ pub fn batch_update_recommendation_resource_exclusion(req: BatchUpdateRecommenda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.BatchUpdateRecommendationResourceExclusion", method: "TrustedAdvisor/BatchUpdateRecommendationResourceExclusion", system: "aws-api", attributes: [("url.template", .Str("/v1/batch-update-recommendation-resource-exclusion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_recommendation_resource_exclusion_match(f) }, { res, mode => distilled.json_body<BatchUpdateRecommendationResourceExclusionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn get_organization_recommendation(req: GetOrganizationRecommendationRequest
     distilled.push_label(mut target, "organizationRecommendationIdentifier", req.organization_recommendation_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.GetOrganizationRecommendation", method: "TrustedAdvisor/GetOrganizationRecommendation", system: "aws-api", attributes: [("url.template", .Str("/v1/organization-recommendations/{organizationRecommendationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationRecommendationIdentifier", distilled.to_value(req.organization_recommendation_identifier))], [], ["updateReason"], []) }
     match move distilled.execute(op, to, call, { f => get_organization_recommendation_match(f) }, { res, mode => distilled.json_body<GetOrganizationRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn get_recommendation(req: GetRecommendationRequest) -> GetRecommendationRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.GetRecommendation", method: "TrustedAdvisor/GetRecommendation", system: "aws-api", attributes: [("url.template", .Str("/v1/recommendations/{recommendationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recommendationIdentifier", distilled.to_value(req.recommendation_identifier)), ("language", distilled.told(req.language))], [], ["updateReason"], []) }
     match move distilled.execute(op, to, call, { f => get_recommendation_match(f) }, { res, mode => distilled.json_body<GetRecommendationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +177,7 @@ pub fn list_checks(req: ListChecksRequest) -> ListChecksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.ListChecks", method: "TrustedAdvisor/ListChecks", system: "aws-api", attributes: [("url.template", .Str("/v1/checks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("pillar", distilled.told(req.pillar)), ("awsService", distilled.told(req.aws_service)), ("source", distilled.told(req.source)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_checks_match(f) }, { res, mode => distilled.json_body<ListChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +260,7 @@ pub fn list_organization_recommendation_accounts(req: ListOrganizationRecommenda
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.ListOrganizationRecommendationAccounts", method: "TrustedAdvisor/ListOrganizationRecommendationAccounts", system: "aws-api", attributes: [("url.template", .Str("/v1/organization-recommendations/{organizationRecommendationIdentifier}/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("organizationRecommendationIdentifier", distilled.to_value(req.organization_recommendation_identifier)), ("affectedAccountId", distilled.told(req.affected_account_id))], [], ["updateReason"], []) }
     match move distilled.execute(op, to, call, { f => list_organization_recommendation_accounts_match(f) }, { res, mode => distilled.json_body<ListOrganizationRecommendationAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +353,7 @@ pub fn list_organization_recommendation_resources(req: ListOrganizationRecommend
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.ListOrganizationRecommendationResources", method: "TrustedAdvisor/ListOrganizationRecommendationResources", system: "aws-api", attributes: [("url.template", .Str("/v1/organization-recommendations/{organizationRecommendationIdentifier}/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("status", distilled.told(req.status)), ("exclusionStatus", distilled.told(req.exclusion_status)), ("regionCode", distilled.told(req.region_code)), ("organizationRecommendationIdentifier", distilled.to_value(req.organization_recommendation_identifier)), ("affectedAccountId", distilled.told(req.affected_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_recommendation_resources_match(f) }, { res, mode => distilled.json_body<ListOrganizationRecommendationResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +454,7 @@ pub fn list_organization_recommendations(req: ListOrganizationRecommendationsReq
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.ListOrganizationRecommendations", method: "TrustedAdvisor/ListOrganizationRecommendations", system: "aws-api", attributes: [("url.template", .Str("/v1/organization-recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("type", distilled.told(req.r#type)), ("status", distilled.told(req.status)), ("pillar", distilled.told(req.pillar)), ("awsService", distilled.told(req.aws_service)), ("source", distilled.told(req.source)), ("checkIdentifier", distilled.told(req.check_identifier)), ("afterLastUpdatedAt", distilled.told(req.after_last_updated_at)), ("beforeLastUpdatedAt", distilled.told(req.before_last_updated_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_recommendations_match(f) }, { res, mode => distilled.json_body<ListOrganizationRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -538,6 +545,7 @@ pub fn list_recommendation_resources(req: ListRecommendationResourcesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.ListRecommendationResources", method: "TrustedAdvisor/ListRecommendationResources", system: "aws-api", attributes: [("url.template", .Str("/v1/recommendations/{recommendationIdentifier}/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("status", distilled.told(req.status)), ("exclusionStatus", distilled.told(req.exclusion_status)), ("regionCode", distilled.told(req.region_code)), ("recommendationIdentifier", distilled.to_value(req.recommendation_identifier)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendation_resources_match(f) }, { res, mode => distilled.json_body<ListRecommendationResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +648,7 @@ pub fn list_recommendations(req: ListRecommendationsRequest) -> ListRecommendati
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.ListRecommendations", method: "TrustedAdvisor/ListRecommendations", system: "aws-api", attributes: [("url.template", .Str("/v1/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("type", distilled.told(req.r#type)), ("status", distilled.told(req.status)), ("pillar", distilled.told(req.pillar)), ("awsService", distilled.told(req.aws_service)), ("source", distilled.told(req.source)), ("checkIdentifier", distilled.told(req.check_identifier)), ("afterLastUpdatedAt", distilled.told(req.after_last_updated_at)), ("beforeLastUpdatedAt", distilled.told(req.before_last_updated_at)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendations_match(f) }, { res, mode => distilled.json_body<ListRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -726,6 +735,7 @@ pub fn list_recommendations_for_resource(req: ListRecommendationsForResourceRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.ListRecommendationsForResource", method: "TrustedAdvisor/ListRecommendationsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/recommendations-for-resource/{awsResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("awsResourceArn", distilled.to_value(req.aws_resource_arn)), ("pillar", distilled.told(req.pillar)), ("status", distilled.told(req.status)), ("checkArn", distilled.told(req.check_arn)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommendations_for_resource_match(f) }, { res, mode => distilled.json_body<ListRecommendationsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -809,6 +819,7 @@ pub fn update_organization_recommendation_lifecycle(req: UpdateOrganizationRecom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.UpdateOrganizationRecommendationLifecycle", method: "TrustedAdvisor/UpdateOrganizationRecommendationLifecycle", system: "aws-api", attributes: [("url.template", .Str("/v1/organization-recommendations/{organizationRecommendationIdentifier}/lifecycle"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationRecommendationIdentifier", distilled.to_value(req.organization_recommendation_identifier))], ["updateReason"], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_recommendation_lifecycle_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +871,7 @@ pub fn update_recommendation_lifecycle(req: UpdateRecommendationLifecycleRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TrustedAdvisor.UpdateRecommendationLifecycle", method: "TrustedAdvisor/UpdateRecommendationLifecycle", system: "aws-api", attributes: [("url.template", .Str("/v1/recommendations/{recommendationIdentifier}/lifecycle"))] })
+    if distilled.Telemetry.verbose() { op.tell([("recommendationIdentifier", distilled.to_value(req.recommendation_identifier))], ["updateReason"], [], []) }
     match move distilled.execute(op, to, call, { f => update_recommendation_lifecycle_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

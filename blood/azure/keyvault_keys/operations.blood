@@ -37,6 +37,7 @@ pub fn backup_key(req: BackupKeyRequest) -> BackupKeyResult
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultKeys.BackupKey", method: "KeyvaultKeys/BackupKey", system: "azure-api", attributes: [("url.template", .Str("/keys/{keyName}/backup")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => backup_key_match(f) }, { res, mode => distilled.json_body<BackupKeyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn create_key(req: CreateKeyRequest) -> KeyBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultKeys.CreateKey", method: "KeyvaultKeys/CreateKey", system: "azure-api", attributes: [("url.template", .Str("/keys/{keyName}/create")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -126,6 +128,7 @@ pub fn decrypt(req: DecryptRequest) -> KeyOperationResult
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.Decrypt", method: "KeyvaultKeys/Decrypt", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => decrypt_match(f) }, { res, mode => distilled.json_body<KeyOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +158,7 @@ pub fn delete_key(req: DeleteKeyRequest) -> DeletedKeyBundle
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultKeys.DeleteKey", method: "KeyvaultKeys/DeleteKey", system: "azure-api", attributes: [("url.template", .Str("/keys/{keyName}")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_key_match(f) }, { res, mode => distilled.json_body<DeletedKeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +212,7 @@ pub fn encrypt(req: EncryptRequest) -> KeyOperationResult
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.Encrypt", method: "KeyvaultKeys/Encrypt", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => encrypt_match(f) }, { res, mode => distilled.json_body<KeyOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +242,7 @@ pub fn get_deleted_key(req: GetDeletedKeyRequest) -> DeletedKeyBundle
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultKeys.GetDeletedKey", method: "KeyvaultKeys/GetDeletedKey", system: "azure-api", attributes: [("url.template", .Str("/deletedkeys/{keyName}")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deleted_key_match(f) }, { res, mode => distilled.json_body<DeletedKeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +271,7 @@ pub fn get_deleted_keys(req: GetDeletedKeysRequest) -> DeletedKeyListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultKeys.GetDeletedKeys", method: "KeyvaultKeys/GetDeletedKeys", system: "azure-api", attributes: [("url.template", .Str("/deletedkeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("maxresults", distilled.told(req.maxresults)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeletedKeyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -332,6 +339,7 @@ pub fn get_key(req: GetKeyRequest) -> KeyBundle
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.GetKey", method: "KeyvaultKeys/GetKey", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_match(f) }, { res, mode => distilled.json_body<KeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +377,7 @@ pub fn get_key_attestation(req: GetKeyAttestationRequest) -> KeyBundle
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.GetKeyAttestation", method: "KeyvaultKeys/GetKeyAttestation", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_attestation_match(f) }, { res, mode => distilled.json_body<KeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +406,7 @@ pub fn get_key_rotation_policy(req: GetKeyRotationPolicyRequest) -> KeyRotationP
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultKeys.GetKeyRotationPolicy", method: "KeyvaultKeys/GetKeyRotationPolicy", system: "azure-api", attributes: [("url.template", .Str("/keys/{keyName}/rotationpolicy")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_rotation_policy_match(f) }, { res, mode => distilled.json_body<KeyRotationPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +435,7 @@ pub fn get_keys(req: GetKeysRequest) -> KeyListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultKeys.GetKeys", method: "KeyvaultKeys/GetKeys", system: "azure-api", attributes: [("url.template", .Str("/keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("maxresults", distilled.told(req.maxresults)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KeyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -489,6 +500,7 @@ pub fn get_key_versions(req: GetKeyVersionsRequest) -> KeyListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultKeys.GetKeyVersions", method: "KeyvaultKeys/GetKeyVersions", system: "azure-api", attributes: [("url.template", .Str("/keys/{keyName}/versions")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("maxresults", distilled.told(req.maxresults)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_key_versions_match(f) }, { res, mode => distilled.json_body<KeyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +562,7 @@ pub fn get_random_bytes(req: GetRandomBytesRequest) -> RandomBytes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultKeys.GetRandomBytes", method: "KeyvaultKeys/GetRandomBytes", system: "azure-api", attributes: [("url.template", .Str("/rng"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RandomBytes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -581,6 +594,7 @@ pub fn import_key(req: ImportKeyRequest) -> KeyBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultKeys.ImportKey", method: "KeyvaultKeys/ImportKey", system: "azure-api", attributes: [("url.template", .Str("/keys/{keyName}")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -607,6 +621,7 @@ pub fn purge_deleted_key(req: PurgeDeletedKeyRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultKeys.PurgeDeletedKey", method: "KeyvaultKeys/PurgeDeletedKey", system: "azure-api", attributes: [("url.template", .Str("/deletedkeys/{keyName}")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_deleted_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +654,7 @@ pub fn recover_deleted_key(req: RecoverDeletedKeyRequest) -> KeyBundle
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultKeys.RecoverDeletedKey", method: "KeyvaultKeys/RecoverDeletedKey", system: "azure-api", attributes: [("url.template", .Str("/deletedkeys/{keyName}/recover")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => recover_deleted_key_match(f) }, { res, mode => distilled.json_body<KeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -684,6 +700,7 @@ pub fn release(req: ReleaseRequest) -> KeyReleaseResult
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.Release", method: "KeyvaultKeys/Release", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => release_match(f) }, { res, mode => distilled.json_body<KeyReleaseResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +738,7 @@ pub fn restore_key(req: RestoreKeyRequest) -> KeyBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultKeys.RestoreKey", method: "KeyvaultKeys/RestoreKey", system: "azure-api", attributes: [("url.template", .Str("/keys/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -748,6 +766,7 @@ pub fn rotate_key(req: RotateKeyRequest) -> KeyBundle
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultKeys.RotateKey", method: "KeyvaultKeys/RotateKey", system: "azure-api", attributes: [("url.template", .Str("/keys/{keyName}/rotate")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rotate_key_match(f) }, { res, mode => distilled.json_body<KeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +817,7 @@ pub fn secureunwrapkey(req: SecureunwrapkeyRequest) -> SecureKeyOperationResult
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.Secureunwrapkey", method: "KeyvaultKeys/Secureunwrapkey", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => secureunwrapkey_match(f) }, { res, mode => distilled.json_body<SecureKeyOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +866,7 @@ pub fn securewrapkey(req: SecurewrapkeyRequest) -> SecureKeyOperationResult
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.Securewrapkey", method: "KeyvaultKeys/Securewrapkey", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => securewrapkey_match(f) }, { res, mode => distilled.json_body<SecureKeyOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -890,6 +911,7 @@ pub fn sign(req: SignRequest) -> KeyOperationResult
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.Sign", method: "KeyvaultKeys/Sign", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_match(f) }, { res, mode => distilled.json_body<KeyOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +961,7 @@ pub fn unwrap_key(req: UnwrapKeyRequest) -> KeyOperationResult
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.UnwrapKey", method: "KeyvaultKeys/UnwrapKey", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unwrap_key_match(f) }, { res, mode => distilled.json_body<KeyOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -985,6 +1008,7 @@ pub fn update_key(req: UpdateKeyRequest) -> KeyBundle
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.UpdateKey", method: "KeyvaultKeys/UpdateKey", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_key_match(f) }, { res, mode => distilled.json_body<KeyBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1020,6 +1044,7 @@ pub fn update_key_rotation_policy(req: UpdateKeyRotationPolicyRequest) -> KeyRot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultKeys.UpdateKeyRotationPolicy", method: "KeyvaultKeys/UpdateKeyRotationPolicy", system: "azure-api", attributes: [("url.template", .Str("/keys/{keyName}/rotationpolicy")), ("azure.key_name", .Str(req.key_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_key_rotation_policy_match(f) }, { res, mode => distilled.json_body<KeyRotationPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1067,6 +1092,7 @@ pub fn verify(req: VerifyRequest) -> KeyVerifyResult
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.Verify", method: "KeyvaultKeys/Verify", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_match(f) }, { res, mode => distilled.json_body<KeyVerifyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1118,6 +1144,7 @@ pub fn wrap_key(req: WrapKeyRequest) -> KeyOperationResult
         distilled.set_fact(mut facts, "azure.key_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultKeys.WrapKey", method: "KeyvaultKeys/WrapKey", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("keyName", distilled.to_value(req.key_name)), ("keyVersion", distilled.told(req.key_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => wrap_key_match(f) }, { res, mode => distilled.json_body<KeyOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

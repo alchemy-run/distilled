@@ -16,6 +16,7 @@ pub fn carbon_service_query_carbon_emission_data_available_date_range(req: Carbo
     distilled.push_query(mut target, "api-version", "2025-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Carbon.CarbonServiceQueryCarbonEmissionDataAvailableDateRange", method: "Carbon/CarbonServiceQueryCarbonEmissionDataAvailableDateRange", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Carbon/queryCarbonEmissionDataAvailableDateRange")), ("azure.resource_provider.namespace", .Str("Microsoft.Carbon"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CarbonEmissionDataAvailableDateRange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn carbon_service_query_carbon_emission_reports(req: CarbonServiceQueryCarbo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Carbon.CarbonServiceQueryCarbonEmissionReports", method: "Carbon/CarbonServiceQueryCarbonEmissionReports", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Carbon/carbonEmissionReports")), ("azure.resource_provider.namespace", .Str("Microsoft.Carbon"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CarbonEmissionDataListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -50,6 +52,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-04-01")? }
     let op = described(distilled.Operation { name: "Carbon.ListOperations", method: "Carbon/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Carbon/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Carbon"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

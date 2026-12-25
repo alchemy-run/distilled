@@ -36,6 +36,7 @@ pub fn create_locations_global_metrics_scopes_projects(req: CreateLocationsGloba
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoring.CreateLocationsGlobalMetricsScopesProjects", method: "monitoring/CreateLocationsGlobalMetricsScopesProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+parent}/projects")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_locations_global_metrics_scopes_projects_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn create_projects_dashboards(req: CreateProjectsDashboardsRequest) -> Dashb
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoring.CreateProjectsDashboards", method: "monitoring/CreateProjectsDashboards", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+parent}/dashboards")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_dashboards_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn delete_locations_global_metrics_scopes_projects(req: DeleteLocationsGloba
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Monitoring.DeleteLocationsGlobalMetricsScopesProjects", method: "monitoring/DeleteLocationsGlobalMetricsScopesProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_locations_global_metrics_scopes_projects_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +160,7 @@ pub fn delete_projects_dashboards(req: DeleteProjectsDashboardsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Monitoring.DeleteProjectsDashboards", method: "monitoring/DeleteProjectsDashboards", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_dashboards_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -188,6 +192,7 @@ pub fn get_locations_global_metrics_scopes(req: GetLocationsGlobalMetricsScopesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoring.GetLocationsGlobalMetricsScopes", method: "monitoring/GetLocationsGlobalMetricsScopes", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_locations_global_metrics_scopes_match(f) }, { res, mode => distilled.json_body<MetricsScope>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +222,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoring.GetOperations", method: "monitoring/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +253,7 @@ pub fn get_projects_dashboards(req: GetProjectsDashboardsRequest) -> Dashboard
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoring.GetProjectsDashboards", method: "monitoring/GetProjectsDashboards", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_dashboards_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +295,7 @@ pub fn labels_projects_location_prometheus_api_v1(req: LabelsProjectsLocationPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoring.LabelsProjectsLocationPrometheusApiV1", method: "monitoring/LabelsProjectsLocationPrometheusApiV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}/location/{location}/prometheus/api/v1/labels")), ("gcp.name", .Str(req.name.clone())), ("gcp.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => labels_projects_location_prometheus_api_v1_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +330,7 @@ pub fn list_metrics_scopes_by_monitored_project_locations_global_metrics_scopes(
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoring.ListMetricsScopesByMonitoredProjectLocationsGlobalMetricsScopes", method: "monitoring/ListMetricsScopesByMonitoredProjectLocationsGlobalMetricsScopes", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/locations/global/metricsScopes:listMetricsScopesByMonitoredProject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("monitoredResourceContainer", distilled.told(req.monitored_resource_container))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_metrics_scopes_by_monitored_project_locations_global_metrics_scopes_match(f) }, { res, mode => distilled.json_body<ListMetricsScopesByMonitoredProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +368,7 @@ pub fn list_projects_dashboards(req: ListProjectsDashboardsRequest) -> ListDashb
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoring.ListProjectsDashboards", method: "monitoring/ListProjectsDashboards", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+parent}/dashboards")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_dashboards_match(f) }, { res, mode => distilled.json_body<ListDashboardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +422,7 @@ pub fn list_projects_location_prometheus_api_v1_metadata(req: ListProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoring.ListProjectsLocationPrometheusApiV1Metadata", method: "monitoring/ListProjectsLocationPrometheusApiV1Metadata", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}/location/{location}/prometheus/api/v1/metadata")), ("gcp.name", .Str(req.name.clone())), ("gcp.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("limit", distilled.told(req.limit)), ("name", distilled.to_value(req.name)), ("location", distilled.to_value(req.location)), ("metric", distilled.told(req.metric))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_location_prometheus_api_v1_metadata_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +472,7 @@ pub fn patch_projects_dashboards(req: PatchProjectsDashboardsRequest) -> Dashboa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Monitoring.PatchProjectsDashboards", method: "monitoring/PatchProjectsDashboards", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_dashboards_match(f) }, { res, mode => distilled.json_body<Dashboard>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +516,7 @@ pub fn query_exemplars_projects_location_prometheus_api_v1(req: QueryExemplarsPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoring.Query_exemplarsProjectsLocationPrometheusApiV1", method: "monitoring/Query_exemplarsProjectsLocationPrometheusApiV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}/location/{location}/prometheus/api/v1/query_exemplars")), ("gcp.location", .Str(req.location.clone())), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_exemplars_projects_location_prometheus_api_v1_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +562,7 @@ pub fn query_range_projects_location_prometheus_api_v1(req: QueryRangeProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoring.Query_rangeProjectsLocationPrometheusApiV1", method: "monitoring/Query_rangeProjectsLocationPrometheusApiV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}/location/{location}/prometheus/api/v1/query_range")), ("gcp.location", .Str(req.location.clone())), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_range_projects_location_prometheus_api_v1_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +606,7 @@ pub fn query_projects_location_prometheus_api_v1(req: QueryProjectsLocationProme
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoring.QueryProjectsLocationPrometheusApiV1", method: "monitoring/QueryProjectsLocationPrometheusApiV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}/location/{location}/prometheus/api/v1/query")), ("gcp.location", .Str(req.location.clone())), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_projects_location_prometheus_api_v1_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +649,7 @@ pub fn series_projects_location_prometheus_api_v1(req: SeriesProjectsLocationPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoring.SeriesProjectsLocationPrometheusApiV1", method: "monitoring/SeriesProjectsLocationPrometheusApiV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}/location/{location}/prometheus/api/v1/series")), ("gcp.name", .Str(req.name.clone())), ("gcp.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => series_projects_location_prometheus_api_v1_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -678,6 +694,7 @@ pub fn values_projects_location_prometheus_api_v1_label(req: ValuesProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Monitoring.ValuesProjectsLocationPrometheusApiV1Label", method: "monitoring/ValuesProjectsLocationPrometheusApiV1Label", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/{+name}/location/{location}/prometheus/api/v1/label/{label}/values")), ("gcp.label", .Str(req.label.clone())), ("gcp.location", .Str(req.location.clone())), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("label", distilled.to_value(req.label)), ("start", distilled.told(req.start)), ("end", distilled.told(req.end)), ("location", distilled.to_value(req.location)), ("match", distilled.told(req.r#match)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => values_projects_location_prometheus_api_v1_label_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -716,6 +733,7 @@ pub fn write_prometheus_api_v2(req: WritePrometheusApiV2Request) -> HttpBody
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Monitoring.WritePrometheusApiV2", method: "monitoring/WritePrometheusApiV2", system: "gcp-api", attributes: [("gcp.client.service", .Str("monitoring")), ("url.template", .Str("v1/prometheus/api/v2/write"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_prometheus_api_v2_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -16,6 +16,7 @@ pub fn get_location(req: GetLocationRequest) -> GetLocationResponse
     distilled.push_label(mut target, "locationId", req.location_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetLocation", method: "LocationService/GetLocation", system: "yandex-cloud-api", attributes: [("url.template", .Str("/ydb/v1/locations/{locationId}")), ("yandex_cloud.location_id", .Str(req.location_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("locationId", distilled.to_value(req.location_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn list_locations(req: ListLocationsRequest) -> ListLocationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListLocations", method: "LocationService/ListLocations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/ydb/v1/locations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

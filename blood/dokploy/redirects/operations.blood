@@ -29,6 +29,7 @@ pub fn create_redirect(req: CreateRedirectRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateRedirect", method: "Redirects/CreateRedirect", system: "dokploy-api", attributes: [("url.template", .Str("/redirects.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_redirect_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn delete_redirect(req: DeleteRedirectRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteRedirect", method: "Redirects/DeleteRedirect", system: "dokploy-api", attributes: [("url.template", .Str("/redirects.delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_redirect_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_redirect(req: GetRedirectRequest) -> std.json.Value
     distilled.push_query(mut target, "redirectId", req.redirect_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetRedirect", method: "Redirects/GetRedirect", system: "dokploy-api", attributes: [("url.template", .Str("/redirects.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("redirectId", distilled.to_value(req.redirect_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_redirect_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +119,7 @@ pub fn update_redirect(req: UpdateRedirectRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateRedirect", method: "Redirects/UpdateRedirect", system: "dokploy-api", attributes: [("url.template", .Str("/redirects.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_redirect_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

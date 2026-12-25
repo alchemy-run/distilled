@@ -48,6 +48,7 @@ pub fn get_drops_entitlements(req: GetDropsEntitlementsRequest) -> GetDropsEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetDropsEntitlements", method: "Entitlements/GetDropsEntitlements", system: "twitch-api", attributes: [("url.template", .Str("/entitlements/drops"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("user_id", distilled.told(req.user_id)), ("game_id", distilled.told(req.game_id)), ("fulfillment_status", distilled.told(req.fulfillment_status)), ("after", distilled.told(req.after)), ("first", distilled.told(req.first))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetDropsEntitlementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -112,6 +113,7 @@ pub fn update_drops_entitlements(req: UpdateDropsEntitlementsRequest) -> UpdateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateDropsEntitlements", method: "Entitlements/UpdateDropsEntitlements", system: "twitch-api", attributes: [("url.template", .Str("/entitlements/drops"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateDropsEntitlementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

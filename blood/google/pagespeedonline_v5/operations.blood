@@ -44,6 +44,7 @@ pub fn runpagespeed_pagespeedapi(req: RunpagespeedPagespeedapiRequest) -> Pagesp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pagespeedonline.RunpagespeedPagespeedapi", method: "pagespeedonline/RunpagespeedPagespeedapi", system: "gcp-api", attributes: [("gcp.client.service", .Str("pagespeedonline")), ("url.template", .Str("pagespeedonline/v5/runPagespeed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("utm_campaign", distilled.told(req.utm_campaign)), ("url", distilled.to_value(req.url)), ("category", distilled.told(req.category)), ("locale", distilled.told(req.locale)), ("captchaToken", distilled.told_secret(req.captcha_token is .Some(_))), ("strategy", distilled.told(req.strategy)), ("utm_source", distilled.told(req.utm_source))], ["captchaToken"], [], []) }
     match move distilled.execute(op, to, call, { f => runpagespeed_pagespeedapi_match(f) }, { res, mode => distilled.json_body<PagespeedApiPagespeedResponseV5>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

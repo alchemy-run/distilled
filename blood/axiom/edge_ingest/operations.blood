@@ -41,6 +41,7 @@ pub fn ingest_to_dataset(req: IngestToDatasetRequest) -> IngestStatus
     headers.push(("Content-Type", "application/json"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Axiom.IngestToDataset", method: "AxiomEdgeIngest/IngestToDataset", system: "axiom-api", attributes: [("url.template", .Str("/v1/ingest/{dataset_id}")), ("axiom.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataset_id", distilled.to_value(req.dataset_id)), ("timestamp-field", distilled.told(req.timestamp_field)), ("timestamp-format", distilled.told(req.timestamp_format)), ("csv-delimiter", distilled.told(req.csv_delimiter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ingest_to_dataset_match(f) }, { res, mode => distilled.json_body<IngestStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

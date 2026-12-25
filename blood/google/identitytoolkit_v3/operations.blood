@@ -47,6 +47,7 @@ pub fn create_auth_uri_relyingparty(req: CreateAuthUriRelyingpartyRequest) -> Cr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.CreateAuthUriRelyingparty", method: "identitytoolkit/CreateAuthUriRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("createAuthUri"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_auth_uri_relyingparty_match(f) }, { res, mode => distilled.json_body<CreateAuthUriResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn delete_account_relyingparty(req: DeleteAccountRelyingpartyRequest) -> Del
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.DeleteAccountRelyingparty", method: "identitytoolkit/DeleteAccountRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("deleteAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_relyingparty_match(f) }, { res, mode => distilled.json_body<DeleteAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn download_account_relyingparty(req: DownloadAccountRelyingpartyRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.DownloadAccountRelyingparty", method: "identitytoolkit/DownloadAccountRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("downloadAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => download_account_relyingparty_match(f) }, { res, mode => distilled.json_body<DownloadAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn email_link_signin_relyingparty(req: EmailLinkSigninRelyingpartyRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.EmailLinkSigninRelyingparty", method: "identitytoolkit/EmailLinkSigninRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("emailLinkSignin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => email_link_signin_relyingparty_match(f) }, { res, mode => distilled.json_body<EmailLinkSigninResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +210,7 @@ pub fn get_account_info_relyingparty(req: GetAccountInfoRelyingpartyRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.GetAccountInfoRelyingparty", method: "identitytoolkit/GetAccountInfoRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("getAccountInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], ["passwordHash", "rawPassword"], []) }
     match move distilled.execute(op, to, call, { f => get_account_info_relyingparty_match(f) }, { res, mode => distilled.json_body<GetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +262,7 @@ pub fn get_oob_confirmation_code_relyingparty(req: GetOobConfirmationCodeRelying
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.GetOobConfirmationCodeRelyingparty", method: "identitytoolkit/GetOobConfirmationCodeRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("getOobConfirmationCode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], [], []) }
     match move distilled.execute(op, to, call, { f => get_oob_confirmation_code_relyingparty_match(f) }, { res, mode => distilled.json_body<GetOobConfirmationCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +298,7 @@ pub fn get_project_config_relyingparty(req: GetProjectConfigRelyingpartyRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Identitytoolkit.GetProjectConfigRelyingparty", method: "identitytoolkit/GetProjectConfigRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("getProjectConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("delegatedProjectNumber", distilled.told(req.delegated_project_number)), ("projectNumber", distilled.told(req.project_number))], [], ["apiKey", "secret"], []) }
     match move distilled.execute(op, to, call, { f => get_project_config_relyingparty_match(f) }, { res, mode => distilled.json_body<IdentitytoolkitRelyingpartyGetProjectConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn get_public_keys_relyingparty(req: GetPublicKeysRelyingpartyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Identitytoolkit.GetPublicKeysRelyingparty", method: "identitytoolkit/GetPublicKeysRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("publicKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_public_keys_relyingparty_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +354,7 @@ pub fn get_recaptcha_param_relyingparty(req: GetRecaptchaParamRelyingpartyReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Identitytoolkit.GetRecaptchaParamRelyingparty", method: "identitytoolkit/GetRecaptchaParamRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("getRecaptchaParam"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recaptcha_param_relyingparty_match(f) }, { res, mode => distilled.json_body<GetRecaptchaParamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +393,7 @@ pub fn reset_password_relyingparty(req: ResetPasswordRelyingpartyRequest) -> Res
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.ResetPasswordRelyingparty", method: "identitytoolkit/ResetPasswordRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("resetPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["newPassword", "oldPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => reset_password_relyingparty_match(f) }, { res, mode => distilled.json_body<ResetPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +434,7 @@ pub fn send_verification_code_relyingparty(req: SendVerificationCodeRelyingparty
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SendVerificationCodeRelyingparty", method: "identitytoolkit/SendVerificationCodeRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("sendVerificationCode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["iosSecret", "recaptchaToken"], [], []) }
     match move distilled.execute(op, to, call, { f => send_verification_code_relyingparty_match(f) }, { res, mode => distilled.json_body<IdentitytoolkitRelyingpartySendVerificationCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +494,7 @@ pub fn set_account_info_relyingparty(req: SetAccountInfoRelyingpartyRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SetAccountInfoRelyingparty", method: "identitytoolkit/SetAccountInfoRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("setAccountInfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken", "password"], ["idToken", "passwordHash", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => set_account_info_relyingparty_match(f) }, { res, mode => distilled.json_body<SetAccountInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +542,7 @@ pub fn set_project_config_relyingparty(req: SetProjectConfigRelyingpartyRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SetProjectConfigRelyingparty", method: "identitytoolkit/SetProjectConfigRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("setProjectConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["apiKey", "secret"], [], []) }
     match move distilled.execute(op, to, call, { f => set_project_config_relyingparty_match(f) }, { res, mode => distilled.json_body<IdentitytoolkitRelyingpartySetProjectConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -568,6 +581,7 @@ pub fn sign_out_user_relyingparty(req: SignOutUserRelyingpartyRequest) -> Identi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SignOutUserRelyingparty", method: "identitytoolkit/SignOutUserRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("signOutUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_out_user_relyingparty_match(f) }, { res, mode => distilled.json_body<IdentitytoolkitRelyingpartySignOutUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +632,7 @@ pub fn signup_new_user_relyingparty(req: SignupNewUserRelyingpartyRequest) -> Si
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.SignupNewUserRelyingparty", method: "identitytoolkit/SignupNewUserRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("signupNewUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken", "password"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => signup_new_user_relyingparty_match(f) }, { res, mode => distilled.json_body<SignupNewUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +683,7 @@ pub fn upload_account_relyingparty(req: UploadAccountRelyingpartyRequest) -> Upl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.UploadAccountRelyingparty", method: "identitytoolkit/UploadAccountRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("uploadAccount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["passwordHash", "rawPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => upload_account_relyingparty_match(f) }, { res, mode => distilled.json_body<UploadAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +733,7 @@ pub fn verify_assertion_relyingparty(req: VerifyAssertionRelyingpartyRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.VerifyAssertionRelyingparty", method: "identitytoolkit/VerifyAssertionRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("verifyAssertion"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken", "pendingIdToken"], ["idToken", "oauthAccessToken", "oauthIdToken", "oauthTokenSecret", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => verify_assertion_relyingparty_match(f) }, { res, mode => distilled.json_body<VerifyAssertionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +774,7 @@ pub fn verify_custom_token_relyingparty(req: VerifyCustomTokenRelyingpartyReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.VerifyCustomTokenRelyingparty", method: "identitytoolkit/VerifyCustomTokenRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("verifyCustomToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["token"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => verify_custom_token_relyingparty_match(f) }, { res, mode => distilled.json_body<VerifyCustomTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +822,7 @@ pub fn verify_password_relyingparty(req: VerifyPasswordRelyingpartyRequest) -> V
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.VerifyPasswordRelyingparty", method: "identitytoolkit/VerifyPasswordRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("verifyPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken", "password", "pendingIdToken"], ["idToken", "oauthAccessToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => verify_password_relyingparty_match(f) }, { res, mode => distilled.json_body<VerifyPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +866,7 @@ pub fn verify_phone_number_relyingparty(req: VerifyPhoneNumberRelyingpartyReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Identitytoolkit.VerifyPhoneNumberRelyingparty", method: "identitytoolkit/VerifyPhoneNumberRelyingparty", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("verifyPhoneNumber"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["idToken"], ["idToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => verify_phone_number_relyingparty_match(f) }, { res, mode => distilled.json_body<IdentitytoolkitRelyingpartyVerifyPhoneNumberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

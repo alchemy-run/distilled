@@ -31,6 +31,7 @@ pub fn create_pipeline(req: CreatePipelineRequest) -> CreatePipelineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePipeline", method: "Pipelines/CreatePipeline", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/pipelines")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pipeline_match(f) }, { res, mode => distilled.json_body<CreatePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn create_pipeline_legacy(req: CreatePipelineLegacyRequest) -> CreatePipelin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePipelineLegacy", method: "Pipelines/CreatePipelineLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["access_key_id", "secret_access_key"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePipelineLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -94,6 +96,7 @@ pub fn create_sink(req: CreateSinkRequest) -> CreateSinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSink", method: "Pipelines/CreateSink", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/sinks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["access_key_id", "secret_access_key", "token"], ["access_key_id", "secret_access_key", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_sink_match(f) }, { res, mode => distilled.json_body<CreateSinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +134,7 @@ pub fn create_stream(req: CreateStreamRequest) -> CreateStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateStream", method: "Pipelines/CreateStream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/streams")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stream_match(f) }, { res, mode => distilled.json_body<CreateStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +161,7 @@ pub fn delete_pipeline(req: DeletePipelineRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "pipeline_id", req.pipeline_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePipeline", method: "Pipelines/DeletePipeline", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pipeline_id", distilled.to_value(req.pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pipeline_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +188,7 @@ pub fn delete_pipeline_legacy(req: DeletePipelineLegacyRequest) -> ()
     distilled.push_label(mut target, "pipeline_name", req.pipeline_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePipelineLegacy", method: "Pipelines/DeletePipelineLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/{pipeline_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pipeline_name", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pipeline_legacy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +216,7 @@ pub fn delete_sink(req: DeleteSinkRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "sink_id", req.sink_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSink", method: "Pipelines/DeleteSink", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/sinks/{sink_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sink_id", .Str(req.sink_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sink_id", distilled.to_value(req.sink_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sink_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +247,7 @@ pub fn delete_stream(req: DeleteStreamRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "stream_id", req.stream_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteStream", method: "Pipelines/DeleteStream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/streams/{stream_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stream_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +276,7 @@ pub fn get_pipeline(req: GetPipelineRequest) -> GetPipelineResponse
     distilled.push_label(mut target, "pipeline_id", req.pipeline_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPipeline", method: "Pipelines/GetPipeline", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pipeline_id", distilled.to_value(req.pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pipeline_match(f) }, { res, mode => distilled.json_body<GetPipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +303,7 @@ pub fn get_pipeline_legacy(req: GetPipelineLegacyRequest) -> GetPipelineLegacyRe
     distilled.push_label(mut target, "pipeline_name", req.pipeline_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPipelineLegacy", method: "Pipelines/GetPipelineLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/{pipeline_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pipeline_name", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pipeline_legacy_match(f) }, { res, mode => distilled.json_body<GetPipelineLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +330,7 @@ pub fn get_sink(req: GetSinkRequest) -> GetSinkResponse
     distilled.push_label(mut target, "sink_id", req.sink_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSink", method: "Pipelines/GetSink", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/sinks/{sink_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sink_id", .Str(req.sink_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sink_id", distilled.to_value(req.sink_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sink_match(f) }, { res, mode => distilled.json_body<GetSinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +358,7 @@ pub fn get_stream(req: GetStreamRequest) -> GetStreamResponse
     distilled.push_label(mut target, "stream_id", req.stream_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetStream", method: "Pipelines/GetStream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/streams/{stream_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_match(f) }, { res, mode => distilled.json_body<GetStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +392,7 @@ priv fn list_pipelines_linked(req: ListPipelinesRequest) -> (Option<Vec<ListPipe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPipelines", method: "Pipelines/ListPipelines", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/pipelines")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_pipelines_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -450,6 +463,7 @@ priv fn list_pipelines_legacy_linked(req: ListPipelinesLegacyRequest) -> (ListPi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPipelinesLegacy", method: "Pipelines/ListPipelinesLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("search", distilled.told(req.search)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_pipelines_legacy_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -530,6 +544,7 @@ priv fn list_sinks_linked(req: ListSinksRequest) -> (Option<Vec<ListSinksRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSinks", method: "Pipelines/ListSinks", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/sinks")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pipeline_id", distilled.told(req.pipeline_id)), ("name", distilled.told(req.name)), ("order_by", distilled.told(req.order_by)), ("direction", distilled.told(req.direction)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_sinks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -609,6 +624,7 @@ priv fn list_streams_linked(req: ListStreamsRequest) -> (Option<Vec<ListStreamsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListStreams", method: "Pipelines/ListStreams", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/streams")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pipeline_id", distilled.told(req.pipeline_id)), ("name", distilled.told(req.name)), ("order_by", distilled.told(req.order_by)), ("direction", distilled.told(req.direction)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_streams_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -680,6 +696,7 @@ pub fn send_stream_records(req: SendStreamRecordsRequest) -> SendStreamRecordsRe
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.SendStreamRecords", method: "Pipelines/SendStreamRecords", system: "cloudflare-api", attributes: [("url.template", .Str("/")), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_stream_records_match(f) }, { res, mode => distilled.json_body<SendStreamRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -715,6 +732,7 @@ pub fn update_pipeline_legacy(req: UpdatePipelineLegacyRequest) -> UpdatePipelin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePipelineLegacy", method: "Pipelines/UpdatePipelineLegacy", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/{pipeline_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pipeline_name", .Str(req.pipeline_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pipeline_name", distilled.to_value(req.pipeline_name))], ["access_key_id", "secret_access_key"], [], []) }
     match move distilled.execute(op, to, call, { f => update_pipeline_legacy_match(f) }, { res, mode => distilled.json_body<UpdatePipelineLegacyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +756,7 @@ pub fn update_pipeline_tables(req: UpdatePipelineTablesRequest) -> UpdatePipelin
     target.push("/update_tables")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.UpdatePipelineTables", method: "Pipelines/UpdatePipelineTables", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/pipelines/{pipeline_id}/update_tables")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pipeline_id", .Str(req.pipeline_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pipeline_id", distilled.to_value(req.pipeline_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdatePipelineTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -765,6 +784,7 @@ pub fn update_sink(req: UpdateSinkRequest) -> UpdateSinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSink", method: "Pipelines/UpdateSink", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/sinks/{sink_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sink_id", .Str(req.sink_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sink_id", distilled.to_value(req.sink_id))], ["access_key_id", "secret_access_key", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -794,6 +814,7 @@ pub fn update_stream(req: UpdateStreamRequest) -> UpdateStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateStream", method: "Pipelines/UpdateStream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/streams/{stream_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stream_match(f) }, { res, mode => distilled.json_body<UpdateStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -825,6 +846,7 @@ pub fn validate_pipeline_sql(req: ValidatePipelineSqlRequest) -> ValidatePipelin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ValidatePipelineSql", method: "Pipelines/ValidatePipelineSql", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pipelines/v1/validate_sql")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_pipeline_sql_match(f) }, { res, mode => distilled.json_body<ValidatePipelineSqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

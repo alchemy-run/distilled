@@ -60,6 +60,7 @@ pub fn append_spreadsheets_values(req: AppendSpreadsheetsValuesRequest) -> Appen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.AppendSpreadsheetsValues", method: "sheets/AppendSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values/{range}:append")), ("gcp.range", .Str(req.range.clone())), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("responseDateTimeRenderOption", distilled.told(req.response_date_time_render_option)), ("range", distilled.to_value(req.range)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id)), ("includeValuesInResponse", distilled.told(req.include_values_in_response)), ("responseValueRenderOption", distilled.told(req.response_value_render_option)), ("valueInputOption", distilled.told(req.value_input_option)), ("insertDataOption", distilled.told(req.insert_data_option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => append_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<AppendValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +104,7 @@ pub fn batch_clear_by_data_filter_spreadsheets_values(req: BatchClearByDataFilte
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.BatchClearByDataFilterSpreadsheetsValues", method: "sheets/BatchClearByDataFilterSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values:batchClearByDataFilter")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_clear_by_data_filter_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<BatchClearValuesByDataFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn batch_clear_spreadsheets_values(req: BatchClearSpreadsheetsValuesRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.BatchClearSpreadsheetsValues", method: "sheets/BatchClearSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values:batchClear")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_clear_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<BatchClearValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +193,7 @@ pub fn batch_get_by_data_filter_spreadsheets_values(req: BatchGetByDataFilterSpr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.BatchGetByDataFilterSpreadsheetsValues", method: "sheets/BatchGetByDataFilterSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values:batchGetByDataFilter")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_by_data_filter_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<BatchGetValuesByDataFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +238,7 @@ pub fn batch_get_spreadsheets_values(req: BatchGetSpreadsheetsValuesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sheets.BatchGetSpreadsheetsValues", method: "sheets/BatchGetSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values:batchGet")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("majorDimension", distilled.told(req.major_dimension)), ("dateTimeRenderOption", distilled.told(req.date_time_render_option)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id)), ("ranges", distilled.told(req.ranges)), ("valueRenderOption", distilled.told(req.value_render_option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<BatchGetValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +282,7 @@ pub fn batch_update_by_data_filter_spreadsheets_values(req: BatchUpdateByDataFil
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.BatchUpdateByDataFilterSpreadsheetsValues", method: "sheets/BatchUpdateByDataFilterSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values:batchUpdateByDataFilter")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_by_data_filter_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<BatchUpdateValuesByDataFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +335,7 @@ pub fn batch_update_spreadsheets(req: BatchUpdateSpreadsheetsRequest) -> BatchUp
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.BatchUpdateSpreadsheets", method: "sheets/BatchUpdateSpreadsheets", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}:batchUpdate")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_spreadsheets_match(f) }, { res, mode => distilled.json_body<BatchUpdateSpreadsheetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +380,7 @@ pub fn batch_update_spreadsheets_values(req: BatchUpdateSpreadsheetsValuesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.BatchUpdateSpreadsheetsValues", method: "sheets/BatchUpdateSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values:batchUpdate")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<BatchUpdateValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +423,7 @@ pub fn clear_spreadsheets_values(req: ClearSpreadsheetsValuesRequest) -> ClearVa
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.ClearSpreadsheetsValues", method: "sheets/ClearSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values/{range}:clear")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone())), ("gcp.range", .Str(req.range.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id)), ("range", distilled.to_value(req.range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<ClearValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -459,6 +468,7 @@ pub fn copy_to_spreadsheets_sheets(req: CopyToSpreadsheetsSheetsRequest) -> Shee
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/sheets/{sheetId}:copyTo")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))]
     distilled.set_fact(mut facts, "gcp.sheet_id", .Int(req.sheet_id))
     let op = described(distilled.Operation { name: "Sheets.CopyToSpreadsheetsSheets", method: "sheets/CopyToSpreadsheetsSheets", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id)), ("sheetId", distilled.to_value(req.sheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_to_spreadsheets_sheets_match(f) }, { res, mode => distilled.json_body<SheetProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +515,7 @@ pub fn create_spreadsheets(req: CreateSpreadsheetsRequest) -> Spreadsheet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.CreateSpreadsheets", method: "sheets/CreateSpreadsheets", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_spreadsheets_match(f) }, { res, mode => distilled.json_body<Spreadsheet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +569,7 @@ pub fn get_by_data_filter_spreadsheets(req: GetByDataFilterSpreadsheetsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.GetByDataFilterSpreadsheets", method: "sheets/GetByDataFilterSpreadsheets", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}:getByDataFilter")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_by_data_filter_spreadsheets_match(f) }, { res, mode => distilled.json_body<Spreadsheet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +623,7 @@ pub fn get_spreadsheets(req: GetSpreadsheetsRequest) -> Spreadsheet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sheets.GetSpreadsheets", method: "sheets/GetSpreadsheets", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("commentsViewMode", distilled.told(req.comments_view_mode)), ("excludeTablesInBandedRanges", distilled.told(req.exclude_tables_in_banded_ranges)), ("ranges", distilled.told(req.ranges)), ("includeGridData", distilled.told(req.include_grid_data)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_spreadsheets_match(f) }, { res, mode => distilled.json_body<Spreadsheet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +658,7 @@ pub fn get_spreadsheets_developer_metadata(req: GetSpreadsheetsDeveloperMetadata
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/developerMetadata/{metadataId}")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))]
     distilled.set_fact(mut facts, "gcp.metadata_id", .Int(req.metadata_id))
     let op = described(distilled.Operation { name: "Sheets.GetSpreadsheetsDeveloperMetadata", method: "sheets/GetSpreadsheetsDeveloperMetadata", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("metadataId", distilled.to_value(req.metadata_id)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_spreadsheets_developer_metadata_match(f) }, { res, mode => distilled.json_body<DeveloperMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +699,7 @@ pub fn get_spreadsheets_values(req: GetSpreadsheetsValuesRequest) -> ValueRange
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sheets.GetSpreadsheetsValues", method: "sheets/GetSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values/{range}")), ("gcp.range", .Str(req.range.clone())), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("majorDimension", distilled.told(req.major_dimension)), ("valueRenderOption", distilled.told(req.value_render_option)), ("range", distilled.to_value(req.range)), ("dateTimeRenderOption", distilled.told(req.date_time_render_option)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<ValueRange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -727,6 +742,7 @@ pub fn search_spreadsheets_developer_metadata(req: SearchSpreadsheetsDeveloperMe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.SearchSpreadsheetsDeveloperMetadata", method: "sheets/SearchSpreadsheetsDeveloperMetadata", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/developerMetadata:search")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_spreadsheets_developer_metadata_match(f) }, { res, mode => distilled.json_body<SearchDeveloperMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -781,6 +797,7 @@ pub fn update_spreadsheets_values(req: UpdateSpreadsheetsValuesRequest) -> Updat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sheets.UpdateSpreadsheetsValues", method: "sheets/UpdateSpreadsheetsValues", system: "gcp-api", attributes: [("gcp.client.service", .Str("sheets")), ("url.template", .Str("v4/spreadsheets/{spreadsheetId}/values/{range}")), ("gcp.spreadsheet_id", .Str(req.spreadsheet_id.clone())), ("gcp.range", .Str(req.range.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("responseDateTimeRenderOption", distilled.told(req.response_date_time_render_option)), ("responseValueRenderOption", distilled.told(req.response_value_render_option)), ("includeValuesInResponse", distilled.told(req.include_values_in_response)), ("valueInputOption", distilled.told(req.value_input_option)), ("spreadsheetId", distilled.to_value(req.spreadsheet_id)), ("range", distilled.to_value(req.range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_spreadsheets_values_match(f) }, { res, mode => distilled.json_body<UpdateValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

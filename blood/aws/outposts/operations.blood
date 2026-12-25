@@ -34,6 +34,7 @@ pub fn cancel_capacity_task(req: CancelCapacityTaskInput) -> ()
     distilled.push_label(mut target, "CapacityTaskId", req.capacity_task_id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.CancelCapacityTask", method: "Outposts/CancelCapacityTask", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CapacityTaskId", distilled.to_value(req.capacity_task_id)), ("OutpostIdentifier", distilled.to_value(req.outpost_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_capacity_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn cancel_order(req: CancelOrderInput) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.CancelOrder", method: "Outposts/CancelOrder", system: "aws-api", attributes: [("url.template", .Str("/orders/{OrderId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OrderId", distilled.to_value(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_order_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn create_order(req: CreateOrderInput) -> CreateOrderOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.CreateOrder", method: "Outposts/CreateOrder", system: "aws-api", attributes: [("url.template", .Str("/orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_order_match(f) }, { res, mode => distilled.json_body<CreateOrderOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +175,7 @@ pub fn create_outpost(req: CreateOutpostInput) -> CreateOutpostOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.CreateOutpost", method: "Outposts/CreateOutpost", system: "aws-api", attributes: [("url.template", .Str("/outposts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_outpost_match(f) }, { res, mode => distilled.json_body<CreateOutpostOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +224,7 @@ pub fn create_private_connectivity_config(req: CreatePrivateConnectivityConfigIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.CreatePrivateConnectivityConfig", method: "Outposts/CreatePrivateConnectivityConfig", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostId}/privateConnectivity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostId", distilled.to_value(req.outpost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_private_connectivity_config_match(f) }, { res, mode => distilled.json_body<CreatePrivateConnectivityConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +273,7 @@ pub fn create_quote(req: CreateQuoteInput) -> CreateQuoteOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.CreateQuote", method: "Outposts/CreateQuote", system: "aws-api", attributes: [("url.template", .Str("/quotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description"], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => create_quote_match(f) }, { res, mode => distilled.json_body<CreateQuoteOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +317,7 @@ pub fn create_renewal(req: CreateRenewalInput) -> CreateRenewalOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.CreateRenewal", method: "Outposts/CreateRenewal", system: "aws-api", attributes: [("url.template", .Str("/renewals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_renewal_match(f) }, { res, mode => distilled.json_body<CreateRenewalOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +365,7 @@ pub fn create_site(req: CreateSiteInput) -> CreateSiteOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.CreateSite", method: "Outposts/CreateSite", system: "aws-api", attributes: [("url.template", .Str("/sites"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["OperatingAddress", "ShippingAddress"], [], []) }
     match move distilled.execute(op, to, call, { f => create_site_match(f) }, { res, mode => distilled.json_body<CreateSiteOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +403,7 @@ pub fn delete_outpost(req: DeleteOutpostInput) -> ()
     distilled.push_label(mut target, "OutpostId", req.outpost_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.DeleteOutpost", method: "Outposts/DeleteOutpost", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostId", distilled.to_value(req.outpost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_outpost_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +439,7 @@ pub fn delete_quote(req: DeleteQuoteInput) -> ()
     distilled.push_label(mut target, "QuoteIdentifier", req.quote_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.DeleteQuote", method: "Outposts/DeleteQuote", system: "aws-api", attributes: [("url.template", .Str("/quotes/{QuoteIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("QuoteIdentifier", distilled.to_value(req.quote_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_quote_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +476,7 @@ pub fn delete_site(req: DeleteSiteInput) -> ()
     distilled.push_label(mut target, "SiteId", req.site_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.DeleteSite", method: "Outposts/DeleteSite", system: "aws-api", attributes: [("url.template", .Str("/sites/{SiteId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SiteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_site_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +514,7 @@ pub fn get_capacity_task(req: GetCapacityTaskInput) -> GetCapacityTaskOutput
     distilled.push_label(mut target, "CapacityTaskId", req.capacity_task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetCapacityTask", method: "Outposts/GetCapacityTask", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CapacityTaskId", distilled.to_value(req.capacity_task_id)), ("OutpostIdentifier", distilled.to_value(req.outpost_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capacity_task_match(f) }, { res, mode => distilled.json_body<GetCapacityTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +549,7 @@ pub fn get_catalog_item(req: GetCatalogItemInput) -> GetCatalogItemOutput
     distilled.push_label(mut target, "CatalogItemId", req.catalog_item_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetCatalogItem", method: "Outposts/GetCatalogItem", system: "aws-api", attributes: [("url.template", .Str("/catalog/item/{CatalogItemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CatalogItemId", distilled.to_value(req.catalog_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_catalog_item_match(f) }, { res, mode => distilled.json_body<GetCatalogItemOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +592,7 @@ pub fn get_connection(req: GetConnectionRequest) -> GetConnectionResponse
     distilled.push_label(mut target, "ConnectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetConnection", method: "Outposts/GetConnection", system: "aws-api", attributes: [("url.template", .Str("/connections/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connection_match(f) }, { res, mode => distilled.json_body<GetConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -611,6 +625,7 @@ pub fn get_order(req: GetOrderInput) -> GetOrderOutput
     distilled.push_label(mut target, "OrderId", req.order_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetOrder", method: "Outposts/GetOrder", system: "aws-api", attributes: [("url.template", .Str("/orders/{OrderId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OrderId", distilled.to_value(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_order_match(f) }, { res, mode => distilled.json_body<GetOrderOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +659,7 @@ pub fn get_outpost(req: GetOutpostInput) -> GetOutpostOutput
     distilled.push_label(mut target, "OutpostId", req.outpost_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetOutpost", method: "Outposts/GetOutpost", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostId", distilled.to_value(req.outpost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_outpost_match(f) }, { res, mode => distilled.json_body<GetOutpostOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +699,7 @@ pub fn get_outpost_billing_information(req: GetOutpostBillingInformationInput) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetOutpostBillingInformation", method: "Outposts/GetOutpostBillingInformation", system: "aws-api", attributes: [("url.template", .Str("/outpost/{OutpostIdentifier}/billing-information"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("OutpostIdentifier", distilled.to_value(req.outpost_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_outpost_billing_information_match(f) }, { res, mode => distilled.json_body<GetOutpostBillingInformationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +774,7 @@ pub fn get_outpost_instance_types(req: GetOutpostInstanceTypesInput) -> GetOutpo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetOutpostInstanceTypes", method: "Outposts/GetOutpostInstanceTypes", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostId}/instanceTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostId", distilled.to_value(req.outpost_id)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_outpost_instance_types_match(f) }, { res, mode => distilled.json_body<GetOutpostInstanceTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +858,7 @@ pub fn get_outpost_supported_instance_types(req: GetOutpostSupportedInstanceType
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetOutpostSupportedInstanceTypes", method: "Outposts/GetOutpostSupportedInstanceTypes", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostIdentifier}/supportedInstanceTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostIdentifier", distilled.to_value(req.outpost_identifier)), ("OrderId", distilled.told(req.order_id)), ("AssetId", distilled.told(req.asset_id)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_outpost_supported_instance_types_match(f) }, { res, mode => distilled.json_body<GetOutpostSupportedInstanceTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +928,7 @@ pub fn get_private_connectivity_config(req: GetPrivateConnectivityConfigInput) -
     target.push("/privateConnectivity")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetPrivateConnectivityConfig", method: "Outposts/GetPrivateConnectivityConfig", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostId}/privateConnectivity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostId", distilled.to_value(req.outpost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_private_connectivity_config_match(f) }, { res, mode => distilled.json_body<GetPrivateConnectivityConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -943,6 +963,7 @@ pub fn get_quote(req: GetQuoteInput) -> GetQuoteOutput
     distilled.push_label(mut target, "QuoteIdentifier", req.quote_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetQuote", method: "Outposts/GetQuote", system: "aws-api", attributes: [("url.template", .Str("/quotes/{QuoteIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("QuoteIdentifier", distilled.to_value(req.quote_identifier))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => get_quote_match(f) }, { res, mode => distilled.json_body<GetQuoteOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -978,6 +999,7 @@ pub fn get_renewal_pricing(req: GetRenewalPricingInput) -> GetRenewalPricingOutp
     target.push("/renewal-pricing")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetRenewalPricing", method: "Outposts/GetRenewalPricing", system: "aws-api", attributes: [("url.template", .Str("/outpost/{OutpostIdentifier}/renewal-pricing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostIdentifier", distilled.to_value(req.outpost_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_renewal_pricing_match(f) }, { res, mode => distilled.json_body<GetRenewalPricingOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1012,6 +1034,7 @@ pub fn get_site(req: GetSiteInput) -> GetSiteOutput
     distilled.push_label(mut target, "SiteId", req.site_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetSite", method: "Outposts/GetSite", system: "aws-api", attributes: [("url.template", .Str("/sites/{SiteId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SiteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_site_match(f) }, { res, mode => distilled.json_body<GetSiteOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1071,7 @@ pub fn get_site_address(req: GetSiteAddressInput) -> GetSiteAddressOutput
     distilled.push_query(mut target, "AddressType", req.address_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.GetSiteAddress", method: "Outposts/GetSiteAddress", system: "aws-api", attributes: [("url.template", .Str("/sites/{SiteId}/address"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SiteId", distilled.to_value(req.site_id)), ("AddressType", distilled.to_value(req.address_type))], [], ["Address"], []) }
     match move distilled.execute(op, to, call, { f => get_site_address_match(f) }, { res, mode => distilled.json_body<GetSiteAddressOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1102,6 +1126,7 @@ pub fn list_asset_instances(req: ListAssetInstancesInput) -> ListAssetInstancesO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListAssetInstances", method: "Outposts/ListAssetInstances", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostIdentifier}/assetInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostIdentifier", distilled.to_value(req.outpost_identifier)), ("AssetIdFilter", distilled.told(req.asset_id_filter)), ("InstanceTypeFilter", distilled.told(req.instance_type_filter)), ("AccountIdFilter", distilled.told(req.account_id_filter)), ("AwsServiceFilter", distilled.told(req.aws_service_filter)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_instances_match(f) }, { res, mode => distilled.json_body<ListAssetInstancesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1214,7 @@ pub fn list_assets(req: ListAssetsInput) -> ListAssetsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListAssets", method: "Outposts/ListAssets", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostIdentifier}/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostIdentifier", distilled.to_value(req.outpost_identifier)), ("HostIdFilter", distilled.told(req.host_id_filter)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("StatusFilter", distilled.told(req.status_filter)), ("AssetTypeFilter", distilled.told(req.asset_type_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assets_match(f) }, { res, mode => distilled.json_body<ListAssetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1294,7 @@ pub fn list_blocking_instances_for_capacity_task(req: ListBlockingInstancesForCa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListBlockingInstancesForCapacityTask", method: "Outposts/ListBlockingInstancesForCapacityTask", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostIdentifier}/capacity/{CapacityTaskId}/blockingInstances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostIdentifier", distilled.to_value(req.outpost_identifier)), ("CapacityTaskId", distilled.to_value(req.capacity_task_id)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_blocking_instances_for_capacity_task_match(f) }, { res, mode => distilled.json_body<ListBlockingInstancesForCapacityTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1350,6 +1377,7 @@ pub fn list_capacity_tasks(req: ListCapacityTasksInput) -> ListCapacityTasksOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListCapacityTasks", method: "Outposts/ListCapacityTasks", system: "aws-api", attributes: [("url.template", .Str("/capacity/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostIdentifierFilter", distilled.told(req.outpost_identifier_filter)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("CapacityTaskStatusFilter", distilled.told(req.capacity_task_status_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_capacity_tasks_match(f) }, { res, mode => distilled.json_body<ListCapacityTasksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1435,6 +1463,7 @@ pub fn list_catalog_items(req: ListCatalogItemsInput) -> ListCatalogItemsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListCatalogItems", method: "Outposts/ListCatalogItems", system: "aws-api", attributes: [("url.template", .Str("/catalog/items"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("ItemClassFilter", distilled.told(req.item_class_filter)), ("SupportedStorageFilter", distilled.told(req.supported_storage_filter)), ("EC2FamilyFilter", distilled.told(req.ec2_family_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_catalog_items_match(f) }, { res, mode => distilled.json_body<ListCatalogItemsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1512,6 +1541,7 @@ pub fn list_orderable_instance_types(req: ListOrderableInstanceTypesInput) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListOrderableInstanceTypes", method: "Outposts/ListOrderableInstanceTypes", system: "aws-api", attributes: [("url.template", .Str("/instanceTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostGenerationFilter", distilled.told(req.outpost_generation_filter)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_orderable_instance_types_match(f) }, { res, mode => distilled.json_body<ListOrderableInstanceTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1618,7 @@ pub fn list_orders(req: ListOrdersInput) -> ListOrdersOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListOrders", method: "Outposts/ListOrders", system: "aws-api", attributes: [("url.template", .Str("/list-orders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostIdentifierFilter", distilled.told(req.outpost_identifier_filter)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_orders_match(f) }, { res, mode => distilled.json_body<ListOrdersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1671,6 +1702,7 @@ pub fn list_outposts(req: ListOutpostsInput) -> ListOutpostsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListOutposts", method: "Outposts/ListOutposts", system: "aws-api", attributes: [("url.template", .Str("/outposts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("LifeCycleStatusFilter", distilled.told(req.life_cycle_status_filter)), ("AvailabilityZoneFilter", distilled.told(req.availability_zone_filter)), ("AvailabilityZoneIdFilter", distilled.told(req.availability_zone_id_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_outposts_match(f) }, { res, mode => distilled.json_body<ListOutpostsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1739,6 +1771,7 @@ pub fn list_quotes(req: ListQuotesInput) -> ListQuotesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListQuotes", method: "Outposts/ListQuotes", system: "aws-api", attributes: [("url.template", .Str("/quotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => list_quotes_match(f) }, { res, mode => distilled.json_body<ListQuotesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1821,6 +1854,7 @@ pub fn list_sites(req: ListSitesInput) -> ListSitesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListSites", method: "Outposts/ListSites", system: "aws-api", attributes: [("url.template", .Str("/sites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("OperatingAddressCountryCodeFilter", distilled.told(req.operating_address_country_code_filter)), ("OperatingAddressStateOrRegionFilter", distilled.told(req.operating_address_state_or_region_filter)), ("OperatingAddressCityFilter", distilled.told(req.operating_address_city_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sites_match(f) }, { res, mode => distilled.json_body<ListSitesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1886,6 +1920,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.ListTagsForResource", method: "Outposts/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1934,6 +1969,7 @@ pub fn start_capacity_task(req: StartCapacityTaskInput) -> StartCapacityTaskOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.StartCapacityTask", method: "Outposts/StartCapacityTask", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostIdentifier}/capacity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostIdentifier", distilled.to_value(req.outpost_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_capacity_task_match(f) }, { res, mode => distilled.json_body<StartCapacityTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1985,6 +2021,7 @@ pub fn start_connection(req: StartConnectionRequest) -> StartConnectionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.StartConnection", method: "Outposts/StartConnection", system: "aws-api", attributes: [("url.template", .Str("/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_connection_match(f) }, { res, mode => distilled.json_body<StartConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2028,6 +2065,7 @@ pub fn start_outpost_decommission(req: StartOutpostDecommissionInput) -> StartOu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.StartOutpostDecommission", method: "Outposts/StartOutpostDecommission", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostIdentifier}/decommission"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostIdentifier", distilled.to_value(req.outpost_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_outpost_decommission_match(f) }, { res, mode => distilled.json_body<StartOutpostDecommissionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2067,6 +2105,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.TagResource", method: "Outposts/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2099,6 +2138,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.UntagResource", method: "Outposts/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2142,6 +2182,7 @@ pub fn update_outpost(req: UpdateOutpostInput) -> UpdateOutpostOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.UpdateOutpost", method: "Outposts/UpdateOutpost", system: "aws-api", attributes: [("url.template", .Str("/outposts/{OutpostId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("OutpostId", distilled.to_value(req.outpost_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_outpost_match(f) }, { res, mode => distilled.json_body<UpdateOutpostOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2190,6 +2231,7 @@ pub fn update_quote(req: UpdateQuoteInput) -> UpdateQuoteOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.UpdateQuote", method: "Outposts/UpdateQuote", system: "aws-api", attributes: [("url.template", .Str("/quotes/{QuoteIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("QuoteIdentifier", distilled.to_value(req.quote_identifier))], ["Description"], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => update_quote_match(f) }, { res, mode => distilled.json_body<UpdateQuoteOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2276,7 @@ pub fn update_site(req: UpdateSiteInput) -> UpdateSiteOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.UpdateSite", method: "Outposts/UpdateSite", system: "aws-api", attributes: [("url.template", .Str("/sites/{SiteId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SiteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_site_match(f) }, { res, mode => distilled.json_body<UpdateSiteOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2282,6 +2325,7 @@ pub fn update_site_address(req: UpdateSiteAddressInput) -> UpdateSiteAddressOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.UpdateSiteAddress", method: "Outposts/UpdateSiteAddress", system: "aws-api", attributes: [("url.template", .Str("/sites/{SiteId}/address"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SiteId", distilled.to_value(req.site_id))], ["Address"], ["Address"], []) }
     match move distilled.execute(op, to, call, { f => update_site_address_match(f) }, { res, mode => distilled.json_body<UpdateSiteAddressOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2339,6 +2383,7 @@ pub fn update_site_rack_physical_properties(req: UpdateSiteRackPhysicalPropertie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Outposts.UpdateSiteRackPhysicalProperties", method: "Outposts/UpdateSiteRackPhysicalProperties", system: "aws-api", attributes: [("url.template", .Str("/sites/{SiteId}/rackPhysicalProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SiteId", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_site_rack_physical_properties_match(f) }, { res, mode => distilled.json_body<UpdateSiteRackPhysicalPropertiesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

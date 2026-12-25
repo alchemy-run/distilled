@@ -27,6 +27,7 @@ pub fn add_featured(req: AddFeaturedRequest) -> AddFeaturedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddFeatured", method: "Workflows/AddFeatured", system: "slack-api", attributes: [("url.template", .Str("/workflows.featured.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddFeaturedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn add_triggers_permissions(req: AddTriggersPermissionsRequest) -> AddTrigge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.AddTriggersPermissions", method: "Workflows/AddTriggersPermissions", system: "slack-api", attributes: [("url.template", .Str("/workflows.triggers.permissions.add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<AddTriggersPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn list_featured(req: ListFeaturedRequest) -> ListFeaturedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ListFeatured", method: "Workflows/ListFeatured", system: "slack-api", attributes: [("url.template", .Str("/workflows.featured.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListFeaturedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn list_triggers_permissions(req: ListTriggersPermissionsRequest) -> ListTri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ListTriggersPermissions", method: "Workflows/ListTriggersPermissions", system: "slack-api", attributes: [("url.template", .Str("/workflows.triggers.permissions.list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ListTriggersPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -144,6 +148,7 @@ pub fn remove_featured(req: RemoveFeaturedRequest) -> RemoveFeaturedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveFeatured", method: "Workflows/RemoveFeatured", system: "slack-api", attributes: [("url.template", .Str("/workflows.featured.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveFeaturedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -182,6 +187,7 @@ pub fn remove_triggers_permissions(req: RemoveTriggersPermissionsRequest) -> Rem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.RemoveTriggersPermissions", method: "Workflows/RemoveTriggersPermissions", system: "slack-api", attributes: [("url.template", .Str("/workflows.triggers.permissions.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<RemoveTriggersPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -208,6 +214,7 @@ pub fn set_featured(req: SetFeaturedRequest) -> SetFeaturedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetFeatured", method: "Workflows/SetFeatured", system: "slack-api", attributes: [("url.template", .Str("/workflows.featured.set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetFeaturedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -251,6 +258,7 @@ pub fn set_triggers_permissions(req: SetTriggersPermissionsRequest) -> SetTrigge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.SetTriggersPermissions", method: "Workflows/SetTriggersPermissions", system: "slack-api", attributes: [("url.template", .Str("/workflows.triggers.permissions.set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<SetTriggersPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

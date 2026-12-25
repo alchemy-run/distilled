@@ -20,6 +20,7 @@ pub fn activate_devtool_browser_target(req: ActivateDevtoolBrowserTargetRequest)
     distilled.push_label(mut target, "target_id", req.target_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ActivateDevtoolBrowserTarget", method: "BrowserRun/ActivateDevtoolBrowserTarget", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/activate/{target_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone())), ("cloudflare.target_id", .Str(req.target_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("target_id", distilled.to_value(req.target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ActivateDevtoolBrowserTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn activate_devtool_browser_target_browser_rendering_deprecated(req: Activat
     distilled.push_label(mut target, "target_id", req.target_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ActivateDevtoolBrowserTargetBrowserRenderingDeprecated", method: "BrowserRun/ActivateDevtoolBrowserTargetBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/activate/{target_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone())), ("cloudflare.target_id", .Str(req.target_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("target_id", distilled.to_value(req.target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ActivateDevtoolBrowserTargetBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn close_devtool_browser_target(req: CloseDevtoolBrowserTargetRequest) -> Cl
     distilled.push_label(mut target, "target_id", req.target_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.CloseDevtoolBrowserTarget", method: "BrowserRun/CloseDevtoolBrowserTarget", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/close/{target_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone())), ("cloudflare.target_id", .Str(req.target_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("target_id", distilled.to_value(req.target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CloseDevtoolBrowserTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn close_devtool_browser_target_browser_rendering_deprecated(req: CloseDevto
     distilled.push_label(mut target, "target_id", req.target_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.CloseDevtoolBrowserTargetBrowserRenderingDeprecated", method: "BrowserRun/CloseDevtoolBrowserTargetBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/close/{target_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone())), ("cloudflare.target_id", .Str(req.target_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("target_id", distilled.to_value(req.target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CloseDevtoolBrowserTargetBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -109,6 +113,7 @@ pub fn connect_devtool_browser(req: ConnectDevtoolBrowserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ConnectDevtoolBrowser", method: "BrowserRun/ConnectDevtoolBrowser", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("keep_alive", distilled.told(req.keep_alive)), ("lab", distilled.told(req.lab)), ("recording", distilled.told(req.recording)), ("cf-brapi-guardrails", distilled.told(req.cf_brapi_guardrails))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -138,6 +143,7 @@ pub fn create_batch(req: CreateBatchRequest) -> Option<str>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBatch", method: "BrowserRun/CreateBatch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/batch")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -167,6 +173,7 @@ pub fn create_batch_browser_rendering_deprecated(req: CreateBatchBrowserRenderin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateBatchBrowserRenderingDeprecated", method: "BrowserRun/CreateBatchBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/batch")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -230,6 +237,7 @@ pub fn create_crawl(req: CreateCrawlRequest) -> Option<str>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCrawl", method: "BrowserRun/CreateCrawl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/crawl")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -293,6 +301,7 @@ pub fn create_crawl_browser_rendering_deprecated(req: CreateCrawlBrowserRenderin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCrawlBrowserRenderingDeprecated", method: "BrowserRun/CreateCrawlBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/crawl")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -331,6 +340,7 @@ pub fn create_devtool_browser(req: CreateDevtoolBrowserRequest) -> CreateDevtool
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDevtoolBrowser", method: "BrowserRun/CreateDevtoolBrowser", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("keep_alive", distilled.told(req.keep_alive)), ("lab", distilled.told(req.lab)), ("targets", distilled.told(req.targets)), ("liveViewUrlExpiresInMs", distilled.told(req.live_view_url_expires_in_ms)), ("recording", distilled.told(req.recording))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDevtoolBrowserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -359,6 +369,7 @@ pub fn create_devtool_browser_live_view(req: CreateDevtoolBrowserLiveViewRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDevtoolBrowserLiveView", method: "BrowserRun/CreateDevtoolBrowserLiveView", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}/live_view")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDevtoolBrowserLiveViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -387,6 +398,7 @@ pub fn create_devtool_browser_live_view_browser_rendering_deprecated(req: Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDevtoolBrowserLiveViewBrowserRenderingDeprecated", method: "BrowserRun/CreateDevtoolBrowserLiveViewBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/live_view")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDevtoolBrowserLiveViewBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -425,6 +437,7 @@ pub fn create_devtool_browser_rendering_deprecated(req: CreateDevtoolBrowserRend
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDevtoolBrowserRenderingDeprecated", method: "BrowserRun/CreateDevtoolBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("keep_alive", distilled.told(req.keep_alive)), ("lab", distilled.told(req.lab)), ("targets", distilled.told(req.targets)), ("liveViewUrlExpiresInMs", distilled.told(req.live_view_url_expires_in_ms)), ("recording", distilled.told(req.recording))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDevtoolBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -449,6 +462,7 @@ pub fn create_devtool_browser_target(req: CreateDevtoolBrowserTargetRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDevtoolBrowserTarget", method: "BrowserRun/CreateDevtoolBrowserTarget", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/new")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("url", distilled.told(req.url)), ("liveViewUrlExpiresInMs", distilled.told(req.live_view_url_expires_in_ms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDevtoolBrowserTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -473,6 +487,7 @@ pub fn create_devtool_browser_target_browser_rendering_deprecated(req: CreateDev
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDevtoolBrowserTargetBrowserRenderingDeprecated", method: "BrowserRun/CreateDevtoolBrowserTargetBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/new")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("url", distilled.told(req.url)), ("liveViewUrlExpiresInMs", distilled.told(req.live_view_url_expires_in_ms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDevtoolBrowserTargetBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -524,6 +539,7 @@ pub fn create_quick_action_accessibility_tree(req: CreateQuickActionAccessibilit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionAccessibilityTree", method: "BrowserRun/CreateQuickActionAccessibilityTree", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/accessibilityTree")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQuickActionAccessibilityTreeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -575,6 +591,7 @@ pub fn create_quick_action_accessibility_tree_browser_rendering_deprecated(req: 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionAccessibilityTreeBrowserRenderingDeprecated", method: "BrowserRun/CreateQuickActionAccessibilityTreeBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/accessibilityTree")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQuickActionAccessibilityTreeBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -623,6 +640,7 @@ pub fn create_quick_action_content(req: CreateQuickActionContentRequest) -> Opti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionContent", method: "BrowserRun/CreateQuickActionContent", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/content")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -671,6 +689,7 @@ pub fn create_quick_action_content_browser_rendering_deprecated(req: CreateQuick
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionContentBrowserRenderingDeprecated", method: "BrowserRun/CreateQuickActionContentBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/content")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -722,6 +741,7 @@ pub fn create_quick_action_json(req: CreateQuickActionJsonRequest) -> Option<Map
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionJson", method: "BrowserRun/CreateQuickActionJson", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/json")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, Option<std.json.Value>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -773,6 +793,7 @@ pub fn create_quick_action_json_browser_rendering_deprecated(req: CreateQuickAct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionJsonBrowserRenderingDeprecated", method: "BrowserRun/CreateQuickActionJsonBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/json")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, Option<std.json.Value>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -822,6 +843,7 @@ pub fn create_quick_action_links(req: CreateQuickActionLinksRequest) -> Option<V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionLinks", method: "BrowserRun/CreateQuickActionLinks", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/links")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -871,6 +893,7 @@ pub fn create_quick_action_links_browser_rendering_deprecated(req: CreateQuickAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionLinksBrowserRenderingDeprecated", method: "BrowserRun/CreateQuickActionLinksBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/links")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<str>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -919,6 +942,7 @@ pub fn create_quick_action_markdown(req: CreateQuickActionMarkdownRequest) -> Op
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionMarkdown", method: "BrowserRun/CreateQuickActionMarkdown", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/markdown")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -967,6 +991,7 @@ pub fn create_quick_action_markdown_browser_rendering_deprecated(req: CreateQuic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionMarkdownBrowserRenderingDeprecated", method: "BrowserRun/CreateQuickActionMarkdownBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/markdown")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1016,6 +1041,7 @@ pub fn create_quick_action_pdf(req: CreateQuickActionPdfRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionPdf", method: "BrowserRun/CreateQuickActionPdf", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/pdf")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1065,6 +1091,7 @@ pub fn create_quick_action_pdf_browser_rendering_deprecated(req: CreateQuickActi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionPdfBrowserRenderingDeprecated", method: "BrowserRun/CreateQuickActionPdfBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/pdf")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1117,6 +1144,7 @@ pub fn create_quick_action_screenshot(req: CreateQuickActionScreenshotRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionScreenshot", method: "BrowserRun/CreateQuickActionScreenshot", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/screenshot")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQuickActionScreenshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1169,6 +1197,7 @@ pub fn create_quick_action_screenshot_browser_rendering_deprecated(req: CreateQu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionScreenshotBrowserRenderingDeprecated", method: "BrowserRun/CreateQuickActionScreenshotBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/screenshot")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQuickActionScreenshotBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1235,6 +1264,7 @@ pub fn create_quick_action_snapshot(req: CreateQuickActionSnapshotRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionSnapshot", method: "BrowserRun/CreateQuickActionSnapshot", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/snapshot")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQuickActionSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1301,6 +1331,7 @@ pub fn create_quick_action_snapshot_browser_rendering_deprecated(req: CreateQuic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuickActionSnapshotBrowserRenderingDeprecated", method: "BrowserRun/CreateQuickActionSnapshotBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/snapshot")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQuickActionSnapshotBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1339,6 +1370,7 @@ pub fn create_script(req: CreateScriptRequest) -> Option<CreateScriptResponseRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateScript", method: "BrowserRun/CreateScript", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/script")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("keep_alive", distilled.told(req.keep_alive)), ("lab", distilled.told(req.lab)), ("recording", distilled.told(req.recording)), ("browser", distilled.told(req.browser))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<CreateScriptResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1377,6 +1409,7 @@ pub fn create_script_browser_rendering_deprecated(req: CreateScriptBrowserRender
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateScriptBrowserRenderingDeprecated", method: "BrowserRun/CreateScriptBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/script")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("keep_alive", distilled.told(req.keep_alive)), ("lab", distilled.told(req.lab)), ("recording", distilled.told(req.recording)), ("browser", distilled.told(req.browser))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<CreateScriptBrowserRenderingDeprecatedResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1395,6 +1428,7 @@ pub fn delete_batch(req: DeleteBatchRequest) -> DeleteBatchResponse
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBatch", method: "BrowserRun/DeleteBatch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/batch/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1413,6 +1447,7 @@ pub fn delete_batch_browser_rendering_deprecated(req: DeleteBatchBrowserRenderin
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteBatchBrowserRenderingDeprecated", method: "BrowserRun/DeleteBatchBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/batch/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteBatchBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1431,6 +1466,7 @@ pub fn delete_crawl(req: DeleteCrawlRequest) -> DeleteCrawlResponse
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCrawl", method: "BrowserRun/DeleteCrawl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/crawl/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCrawlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1449,6 +1485,7 @@ pub fn delete_crawl_browser_rendering_deprecated(req: DeleteCrawlBrowserRenderin
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCrawlBrowserRenderingDeprecated", method: "BrowserRun/DeleteCrawlBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/crawl/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCrawlBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1466,6 +1503,7 @@ pub fn delete_devtool_browser(req: DeleteDevtoolBrowserRequest) -> DeleteDevtool
     distilled.push_label(mut target, "session_id", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDevtoolBrowser", method: "BrowserRun/DeleteDevtoolBrowser", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteDevtoolBrowserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1483,6 +1521,7 @@ pub fn delete_devtool_browser_rendering_deprecated(req: DeleteDevtoolBrowserRend
     distilled.push_label(mut target, "session_id", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDevtoolBrowserRenderingDeprecated", method: "BrowserRun/DeleteDevtoolBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteDevtoolBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1511,6 +1550,7 @@ pub fn execute_script(req: ExecuteScriptRequest) -> Option<ExecuteScriptResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ExecuteScript", method: "BrowserRun/ExecuteScript", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/script/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<ExecuteScriptResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1539,6 +1579,7 @@ pub fn execute_script_browser_rendering_deprecated(req: ExecuteScriptBrowserRend
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ExecuteScriptBrowserRenderingDeprecated", method: "BrowserRun/ExecuteScriptBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/script/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<ExecuteScriptBrowserRenderingDeprecatedResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1565,6 +1606,7 @@ pub fn get_batch(req: GetBatchRequest) -> GetBatchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBatch", method: "BrowserRun/GetBatch", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/batch/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id)), ("status", distilled.told(req.status)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1591,6 +1633,7 @@ pub fn get_batch_browser_rendering_deprecated(req: GetBatchBrowserRenderingDepre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBatchBrowserRenderingDeprecated", method: "BrowserRun/GetBatchBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/batch/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id)), ("status", distilled.told(req.status)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBatchBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1615,6 +1658,7 @@ pub fn get_batch_record(req: GetBatchRecordRequest) -> Option<str>
     distilled.set_fact(mut facts, "cloudflare.record_id", .Int(req.record_id))
     distilled.set_fact(mut facts, "cloudflare.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetBatchRecord", method: "BrowserRun/GetBatchRecord", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id)), ("record_id", distilled.to_value(req.record_id)), ("format", distilled.to_value(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1639,6 +1683,7 @@ pub fn get_batch_record_browser_rendering_deprecated(req: GetBatchRecordBrowserR
     distilled.set_fact(mut facts, "cloudflare.record_id", .Int(req.record_id))
     distilled.set_fact(mut facts, "cloudflare.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetBatchRecordBrowserRenderingDeprecated", method: "BrowserRun/GetBatchRecordBrowserRenderingDeprecated", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id)), ("record_id", distilled.to_value(req.record_id)), ("format", distilled.to_value(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1668,6 +1713,7 @@ pub fn get_crawl(req: GetCrawlRequest) -> GetCrawlResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCrawl", method: "BrowserRun/GetCrawl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/crawl/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("status", distilled.told(req.status)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCrawlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1697,6 +1743,7 @@ pub fn get_crawl_browser_rendering_deprecated(req: GetCrawlBrowserRenderingDepre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCrawlBrowserRenderingDeprecated", method: "BrowserRun/GetCrawlBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/crawl/{job_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("status", distilled.told(req.status)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCrawlBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1721,6 +1768,7 @@ pub fn get_crawl_record(req: GetCrawlRecordRequest) -> Option<str>
     distilled.set_fact(mut facts, "cloudflare.record_id", .Int(req.record_id))
     distilled.set_fact(mut facts, "cloudflare.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetCrawlRecord", method: "BrowserRun/GetCrawlRecord", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id)), ("record_id", distilled.to_value(req.record_id)), ("format", distilled.to_value(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1745,6 +1793,7 @@ pub fn get_crawl_record_browser_rendering_deprecated(req: GetCrawlRecordBrowserR
     distilled.set_fact(mut facts, "cloudflare.record_id", .Int(req.record_id))
     distilled.set_fact(mut facts, "cloudflare.format", .Str(req.format.to_str()))
     let op = described(distilled.Operation { name: "Cloudflare.GetCrawlRecordBrowserRenderingDeprecated", method: "BrowserRun/GetCrawlRecordBrowserRenderingDeprecated", system: "cloudflare-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("job_id", distilled.to_value(req.job_id)), ("record_id", distilled.to_value(req.record_id)), ("format", distilled.to_value(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1768,6 +1817,7 @@ pub fn get_devtool_browser_page(req: GetDevtoolBrowserPageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolBrowserPage", method: "BrowserRun/GetDevtoolBrowserPage", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/page/{target_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone())), ("cloudflare.target_id", .Str(req.target_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("target_id", distilled.to_value(req.target_id)), ("cf-brapi-guardrails", distilled.told(req.cf_brapi_guardrails))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1788,6 +1838,7 @@ pub fn get_devtool_browser_protocol(req: GetDevtoolBrowserProtocolRequest) -> Ge
     target.push("/json/protocol")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolBrowserProtocol", method: "BrowserRun/GetDevtoolBrowserProtocol", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/protocol")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDevtoolBrowserProtocolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1808,6 +1859,7 @@ pub fn get_devtool_browser_protocol_browser_rendering_deprecated(req: GetDevtool
     target.push("/json/protocol")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolBrowserProtocolBrowserRenderingDeprecated", method: "BrowserRun/GetDevtoolBrowserProtocolBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDevtoolBrowserProtocolBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1827,6 +1879,7 @@ pub fn get_devtool_browser_target(req: GetDevtoolBrowserTargetRequest) -> GetDev
     distilled.push_label(mut target, "target_id", req.target_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolBrowserTarget", method: "BrowserRun/GetDevtoolBrowserTarget", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list/{target_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone())), ("cloudflare.target_id", .Str(req.target_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("target_id", distilled.to_value(req.target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDevtoolBrowserTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1846,6 +1899,7 @@ pub fn get_devtool_browser_target_browser_rendering_deprecated(req: GetDevtoolBr
     distilled.push_label(mut target, "target_id", req.target_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolBrowserTargetBrowserRenderingDeprecated", method: "BrowserRun/GetDevtoolBrowserTargetBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list/{target_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone())), ("cloudflare.target_id", .Str(req.target_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("target_id", distilled.to_value(req.target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDevtoolBrowserTargetBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1864,6 +1918,7 @@ pub fn get_devtool_browser_version(req: GetDevtoolBrowserVersionRequest) -> GetD
     target.push("/json/version")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolBrowserVersion", method: "BrowserRun/GetDevtoolBrowserVersion", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/version")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDevtoolBrowserVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1882,6 +1937,7 @@ pub fn get_devtool_browser_version_browser_rendering_deprecated(req: GetDevtoolB
     target.push("/json/version")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolBrowserVersionBrowserRenderingDeprecated", method: "BrowserRun/GetDevtoolBrowserVersionBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDevtoolBrowserVersionBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1904,6 +1960,7 @@ pub fn get_devtool_json(req: GetDevtoolJsonRequest) -> Option<Vec<GetDevtoolJson
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolJson", method: "BrowserRun/GetDevtoolJson", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("liveViewUrlExpiresInMs", distilled.told(req.live_view_url_expires_in_ms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetDevtoolJsonResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1926,6 +1983,7 @@ pub fn get_devtool_json_browser_rendering_deprecated(req: GetDevtoolJsonBrowserR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolJsonBrowserRenderingDeprecated", method: "BrowserRun/GetDevtoolJsonBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("liveViewUrlExpiresInMs", distilled.told(req.live_view_url_expires_in_ms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<GetDevtoolJsonBrowserRenderingDeprecatedResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1943,6 +2001,7 @@ pub fn get_devtool_session(req: GetDevtoolSessionRequest) -> GetDevtoolSessionRe
     distilled.push_label(mut target, "session_id", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolSession", method: "BrowserRun/GetDevtoolSession", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/session/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDevtoolSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1960,6 +2019,7 @@ pub fn get_devtool_session_browser_rendering_deprecated(req: GetDevtoolSessionBr
     distilled.push_label(mut target, "session_id", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDevtoolSessionBrowserRenderingDeprecated", method: "BrowserRun/GetDevtoolSessionBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/session/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDevtoolSessionBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1978,6 +2038,7 @@ pub fn get_recording(req: GetRecordingRequest) -> GetRecordingResponse
     distilled.push_label(mut target, "session_id", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecording", method: "BrowserRun/GetRecording", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/recording/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRecordingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1996,6 +2057,7 @@ pub fn get_recording_browser_rendering_deprecated(req: GetRecordingBrowserRender
     distilled.push_label(mut target, "session_id", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecordingBrowserRenderingDeprecated", method: "BrowserRun/GetRecordingBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/recording/{session_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRecordingBrowserRenderingDeprecatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2019,6 +2081,7 @@ pub fn get_recording_network(req: GetRecordingNetworkRequest) -> Option<Map<str,
     distilled.push_query(mut target, "target", req.target)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecordingNetwork", method: "BrowserRun/GetRecordingNetwork", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/recording/{session_id}/network")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("format", distilled.told(req.format)), ("target", distilled.to_value(req.target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, Option<std.json.Value>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2042,6 +2105,7 @@ pub fn get_recording_network_browser_rendering_deprecated(req: GetRecordingNetwo
     distilled.push_query(mut target, "target", req.target)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecordingNetworkBrowserRenderingDeprecated", method: "BrowserRun/GetRecordingNetworkBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/recording/{session_id}/network")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("format", distilled.told(req.format)), ("target", distilled.to_value(req.target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, Option<std.json.Value>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2073,6 +2137,7 @@ pub fn launch_devtool_browser(req: LaunchDevtoolBrowserRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.LaunchDevtoolBrowser", method: "BrowserRun/LaunchDevtoolBrowser", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("keep_alive", distilled.told(req.keep_alive)), ("lab", distilled.told(req.lab)), ("recording", distilled.told(req.recording)), ("cf-brapi-guardrails", distilled.told(req.cf_brapi_guardrails))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2095,6 +2160,7 @@ pub fn list_devtool_browser_targets(req: ListDevtoolBrowserTargetsRequest) -> Op
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDevtoolBrowserTargets", method: "BrowserRun/ListDevtoolBrowserTargets", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/list")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("liveViewUrlExpiresInMs", distilled.told(req.live_view_url_expires_in_ms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListDevtoolBrowserTargetsResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2117,6 +2183,7 @@ pub fn list_devtool_browser_targets_browser_rendering_deprecated(req: ListDevtoo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDevtoolBrowserTargetsBrowserRenderingDeprecated", method: "BrowserRun/ListDevtoolBrowserTargetsBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("session_id", distilled.to_value(req.session_id)), ("liveViewUrlExpiresInMs", distilled.told(req.live_view_url_expires_in_ms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListDevtoolBrowserTargetsBrowserRenderingDeprecatedItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2139,6 +2206,7 @@ pub fn list_devtool_session(req: ListDevtoolSessionRequest) -> Option<Vec<ListDe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDevtoolSession", method: "BrowserRun/ListDevtoolSession", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/devtools/session")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListDevtoolSessionResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2161,6 +2229,7 @@ pub fn list_devtool_session_browser_rendering_deprecated(req: ListDevtoolSession
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDevtoolSessionBrowserRenderingDeprecated", method: "BrowserRun/ListDevtoolSessionBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/devtools/session")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListDevtoolSessionBrowserRenderingDeprecatedResponseItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2209,6 +2278,7 @@ pub fn scrape_quick_action(req: ScrapeQuickActionRequest) -> Option<Vec<ScrapeQu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ScrapeQuickAction", method: "BrowserRun/ScrapeQuickAction", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-run/scrape")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ScrapeQuickActionResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2257,6 +2327,7 @@ pub fn scrape_quick_action_browser_rendering_deprecated(req: ScrapeQuickActionBr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ScrapeQuickActionBrowserRenderingDeprecated", method: "BrowserRun/ScrapeQuickActionBrowserRenderingDeprecated", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-rendering/scrape")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cacheTTL", distilled.told(req.cache_ttl)), ("browser", distilled.told(req.browser))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ScrapeQuickActionBrowserRenderingDeprecatedResponseItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

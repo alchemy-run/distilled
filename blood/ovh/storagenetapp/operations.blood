@@ -26,6 +26,7 @@ pub fn confirm_storage_netapp_termination(req: ConfirmStorageNetappTerminationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmStorageNetappTermination", method: "Storagenetapp/ConfirmStorageNetappTermination", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_storage_netapp_change_contact(req: CreateStorageNetappChangeContac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateStorageNetappChangeContact", method: "Storagenetapp/CreateStorageNetappChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn create_storage_netapp_share_acl(req: CreateStorageNetappShareAclRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateStorageNetappShareAcl", method: "Storagenetapp/CreateStorageNetappShareAcl", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/acl")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShareACLRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn create_storage_netapp_share_revert(req: CreateStorageNetappShareRevertReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateStorageNetappShareRevert", method: "Storagenetapp/CreateStorageNetappShareRevert", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/revert")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn create_storage_netapp_share_shrink(req: CreateStorageNetappShareShrinkReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateStorageNetappShareShrink", method: "Storagenetapp/CreateStorageNetappShareShrink", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/shrink")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -148,6 +153,7 @@ pub fn create_storage_netapp_share_snapshot(req: CreateStorageNetappShareSnapsho
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateStorageNetappShareSnapshot", method: "Storagenetapp/CreateStorageNetappShareSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshot")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShareSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -168,6 +174,7 @@ pub fn create_storage_netapp_share_snapshot_hold(req: CreateStorageNetappShareSn
     target.push("/hold")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateStorageNetappShareSnapshotHold", method: "Storagenetapp/CreateStorageNetappShareSnapshotHold", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshot/{snapshotId}/hold")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone())), ("ovh.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShareSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn create_storage_netapp_snapshot_policy(req: CreateStorageNetappSnapshotPol
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateStorageNetappSnapshotPolicy", method: "Storagenetapp/CreateStorageNetappSnapshotPolicy", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/snapshotPolicy")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppSnapshotPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -209,6 +217,7 @@ pub fn delete_storage_netapp_share(req: DeleteStorageNetappShareRequest) -> ()
     distilled.push_label(mut target, "shareId", req.share_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteStorageNetappShare", method: "Storagenetapp/DeleteStorageNetappShare", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -228,6 +237,7 @@ pub fn delete_storage_netapp_share_acl(req: DeleteStorageNetappShareAclRequest) 
     distilled.push_label(mut target, "aclRuleId", req.acl_rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteStorageNetappShareAcl", method: "Storagenetapp/DeleteStorageNetappShareAcl", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/acl/{aclRuleId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone())), ("ovh.acl_rule_id", .Str(req.acl_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id)), ("aclRuleId", distilled.to_value(req.acl_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -247,6 +257,7 @@ pub fn delete_storage_netapp_share_snapshot(req: DeleteStorageNetappShareSnapsho
     distilled.push_label(mut target, "snapshotId", req.snapshot_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteStorageNetappShareSnapshot", method: "Storagenetapp/DeleteStorageNetappShareSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshot/{snapshotId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone())), ("ovh.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -264,6 +275,7 @@ pub fn delete_storage_netapp_snapshot_policy(req: DeleteStorageNetappSnapshotPol
     distilled.push_label(mut target, "snapshotPolicyId", req.snapshot_policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteStorageNetappSnapshotPolicy", method: "Storagenetapp/DeleteStorageNetappSnapshotPolicy", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/snapshotPolicy/{snapshotPolicyId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.snapshot_policy_id", .Str(req.snapshot_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("snapshotPolicyId", distilled.to_value(req.snapshot_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -288,6 +300,7 @@ pub fn extend_storage_netapp_share(req: ExtendStorageNetappShareRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ExtendStorageNetappShare", method: "Storagenetapp/ExtendStorageNetappShare", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/extend")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -303,6 +316,7 @@ pub fn get_storage_netapp(req: GetStorageNetappRequest) -> StorageNetAppServiceW
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetapp", method: "Storagenetapp/GetStorageNetapp", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppServiceWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -319,6 +333,7 @@ pub fn get_storage_netapp_metrics_token(req: GetStorageNetappMetricsTokenRequest
     target.push("/metricsToken")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappMetricsToken", method: "Storagenetapp/GetStorageNetappMetricsToken", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/metricsToken")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageMetricsToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -336,6 +351,7 @@ pub fn get_storage_netapp_network(req: GetStorageNetappNetworkRequest) -> Storag
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappNetwork", method: "Storagenetapp/GetStorageNetappNetwork", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/network/{networkId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -352,6 +368,7 @@ pub fn get_storage_netapp_service_infos(req: GetStorageNetappServiceInfosRequest
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappServiceInfos", method: "Storagenetapp/GetStorageNetappServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -369,6 +386,7 @@ pub fn get_storage_netapp_share(req: GetStorageNetappShareRequest) -> StorageNet
     distilled.push_label(mut target, "shareId", req.share_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappShare", method: "Storagenetapp/GetStorageNetappShare", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShare>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -388,6 +406,7 @@ pub fn get_storage_netapp_share_access_path(req: GetStorageNetappShareAccessPath
     distilled.push_label(mut target, "accessPathId", req.access_path_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappShareAccessPath", method: "Storagenetapp/GetStorageNetappShareAccessPath", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/accessPath/{accessPathId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone())), ("ovh.access_path_id", .Str(req.access_path_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id)), ("accessPathId", distilled.to_value(req.access_path_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShareAccessPath>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -407,6 +426,7 @@ pub fn get_storage_netapp_share_acl(req: GetStorageNetappShareAclRequest) -> Sto
     distilled.push_label(mut target, "aclRuleId", req.acl_rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappShareAcl", method: "Storagenetapp/GetStorageNetappShareAcl", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/acl/{aclRuleId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone())), ("ovh.acl_rule_id", .Str(req.acl_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id)), ("aclRuleId", distilled.to_value(req.acl_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShareACLRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -426,6 +446,7 @@ pub fn get_storage_netapp_share_snapshot(req: GetStorageNetappShareSnapshotReque
     distilled.push_label(mut target, "snapshotId", req.snapshot_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappShareSnapshot", method: "Storagenetapp/GetStorageNetappShareSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshot/{snapshotId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone())), ("ovh.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShareSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -444,6 +465,7 @@ pub fn get_storage_netapp_share_snapshot_policy(req: GetStorageNetappShareSnapsh
     target.push("/snapshotPolicy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappShareSnapshotPolicy", method: "Storagenetapp/GetStorageNetappShareSnapshotPolicy", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshotPolicy")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShareSnapshotPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -462,6 +484,7 @@ pub fn get_storage_netapp_share_snapshot_reserve(req: GetStorageNetappShareSnaps
     target.push("/snapshotReserve")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappShareSnapshotReserve", method: "Storagenetapp/GetStorageNetappShareSnapshotReserve", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshotReserve")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShareSnapshotReserve>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -479,6 +502,7 @@ pub fn get_storage_netapp_snapshot_policy(req: GetStorageNetappSnapshotPolicyReq
     distilled.push_label(mut target, "snapshotPolicyId", req.snapshot_policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetStorageNetappSnapshotPolicy", method: "Storagenetapp/GetStorageNetappSnapshotPolicy", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/snapshotPolicy/{snapshotPolicyId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.snapshot_policy_id", .Str(req.snapshot_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("snapshotPolicyId", distilled.to_value(req.snapshot_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppSnapshotPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -496,6 +520,7 @@ pub fn list_storage_netapp(req: ListStorageNetappRequest) -> Vec<StorageNetAppSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListStorageNetapp", method: "Storagenetapp/ListStorageNetapp", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<StorageNetAppServiceWithIAM>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -515,6 +540,7 @@ pub fn list_storage_netapp_network(req: ListStorageNetappNetworkRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListStorageNetappNetwork", method: "Storagenetapp/ListStorageNetappNetwork", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/network")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("detail", distilled.told(req.detail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<StorageNetAppNetwork>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -537,6 +563,7 @@ pub fn list_storage_netapp_share(req: ListStorageNetappShareRequest) -> Vec<Stor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListStorageNetappShare", method: "Storagenetapp/ListStorageNetappShare", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("detail", distilled.told(req.detail)), ("mountPointName", distilled.told(req.mount_point_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<StorageNetAppShare>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -555,6 +582,7 @@ pub fn list_storage_netapp_share_access_path(req: ListStorageNetappShareAccessPa
     target.push("/accessPath")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListStorageNetappShareAccessPath", method: "Storagenetapp/ListStorageNetappShareAccessPath", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/accessPath")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<StorageNetAppShareAccessPath>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -573,6 +601,7 @@ pub fn list_storage_netapp_share_acl(req: ListStorageNetappShareAclRequest) -> V
     target.push("/acl")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListStorageNetappShareAcl", method: "Storagenetapp/ListStorageNetappShareAcl", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/acl")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<StorageNetAppShareACLRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -594,6 +623,7 @@ pub fn list_storage_netapp_share_snapshot(req: ListStorageNetappShareSnapshotReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListStorageNetappShareSnapshot", method: "Storagenetapp/ListStorageNetappShareSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshot")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id)), ("detail", distilled.told(req.detail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<StorageNetAppShareSnapshot>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -610,6 +640,7 @@ pub fn list_storage_netapp_snapshot_policy(req: ListStorageNetappSnapshotPolicyR
     target.push("/snapshotPolicy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListStorageNetappSnapshotPolicy", method: "Storagenetapp/ListStorageNetappSnapshotPolicy", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/snapshotPolicy")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<StorageNetAppSnapshotPolicy>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -631,6 +662,7 @@ pub fn put_storage_netapp(req: PutStorageNetappRequest) -> StorageNetAppService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutStorageNetapp", method: "Storagenetapp/PutStorageNetapp", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -653,6 +685,7 @@ pub fn put_storage_netapp_service_infos(req: PutStorageNetappServiceInfosRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutStorageNetappServiceInfos", method: "Storagenetapp/PutStorageNetappServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -677,6 +710,7 @@ pub fn put_storage_netapp_share(req: PutStorageNetappShareRequest) -> StorageNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutStorageNetappShare", method: "Storagenetapp/PutStorageNetappShare", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShare>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -703,6 +737,7 @@ pub fn put_storage_netapp_share_snapshot(req: PutStorageNetappShareSnapshotReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutStorageNetappShareSnapshot", method: "Storagenetapp/PutStorageNetappShareSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshot/{snapshotId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone())), ("ovh.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShareSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -727,6 +762,7 @@ pub fn put_storage_netapp_share_snapshot_policy(req: PutStorageNetappShareSnapsh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutStorageNetappShareSnapshotPolicy", method: "Storagenetapp/PutStorageNetappShareSnapshotPolicy", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshotPolicy")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -751,6 +787,7 @@ pub fn put_storage_netapp_share_snapshot_reserve(req: PutStorageNetappShareSnaps
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutStorageNetappShareSnapshotReserve", method: "Storagenetapp/PutStorageNetappShareSnapshotReserve", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share/{shareId}/snapshotReserve")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("shareId", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -775,6 +812,7 @@ pub fn put_storage_netapp_snapshot_policy(req: PutStorageNetappSnapshotPolicyReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutStorageNetappSnapshotPolicy", method: "Storagenetapp/PutStorageNetappSnapshotPolicy", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/snapshotPolicy/{snapshotPolicyId}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.snapshot_policy_id", .Str(req.snapshot_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("snapshotPolicyId", distilled.to_value(req.snapshot_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -802,6 +840,7 @@ pub fn share_storage_netapp(req: ShareStorageNetappRequest) -> StorageNetAppShar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ShareStorageNetapp", method: "Storagenetapp/ShareStorageNetapp", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/share")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<StorageNetAppShare>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -818,6 +857,7 @@ pub fn terminate_storage_netapp(req: TerminateStorageNetappRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateStorageNetapp", method: "Storagenetapp/TerminateStorageNetapp", system: "ovh-api", attributes: [("url.template", .Str("/storage/netapp/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

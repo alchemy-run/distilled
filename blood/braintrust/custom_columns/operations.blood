@@ -24,6 +24,7 @@ pub fn delete_custom_column_id(req: DeleteCustomColumnIdRequest) -> CustomColumn
     distilled.push_label(mut target, "column_id", req.column_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteCustomColumnId", method: "CustomColumns/DeleteCustomColumnId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/column/{column_id}")), ("braintrust.column_id", .Str(req.column_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("column_id", distilled.to_value(req.column_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_column_id_match(f) }, { res, mode => distilled.json_body<CustomColumn>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn get_custom_column(req: GetCustomColumnRequest) -> GetCustomColumnResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetCustomColumn", method: "CustomColumns/GetCustomColumn", system: "braintrust-api", attributes: [("url.template", .Str("/v1/column"))] })
+    if distilled.Telemetry.verbose() { op.tell([("object_type", distilled.to_value(req.object_type)), ("object_id", distilled.to_value(req.object_id)), ("subtype", distilled.told(req.subtype)), ("variant", distilled.told(req.variant))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_column_match(f) }, { res, mode => distilled.json_body<GetCustomColumnResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +97,7 @@ pub fn patch_custom_column_id(req: PatchCustomColumnIdRequest) -> CustomColumn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PatchCustomColumnId", method: "CustomColumns/PatchCustomColumnId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/column/{column_id}")), ("braintrust.column_id", .Str(req.column_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("column_id", distilled.to_value(req.column_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_custom_column_id_match(f) }, { res, mode => distilled.json_body<CustomColumn>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +139,7 @@ pub fn post_custom_column(req: PostCustomColumnRequest) -> CustomColumn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PostCustomColumn", method: "CustomColumns/PostCustomColumn", system: "braintrust-api", attributes: [("url.template", .Str("/v1/column"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_custom_column_match(f) }, { res, mode => distilled.json_body<CustomColumn>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +181,7 @@ pub fn put_custom_column(req: PutCustomColumnRequest) -> CustomColumn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutCustomColumn", method: "CustomColumns/PutCustomColumn", system: "braintrust-api", attributes: [("url.template", .Str("/v1/column"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_custom_column_match(f) }, { res, mode => distilled.json_body<CustomColumn>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

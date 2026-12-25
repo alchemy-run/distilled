@@ -35,6 +35,7 @@ pub fn batch_get_named_query(req: BatchGetNamedQueryInput) -> BatchGetNamedQuery
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.BatchGetNamedQuery", method: "Athena/BatchGetNamedQuery", system: "aws-api", attributes: [("url.template", .Str("/batch-get-named-queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_named_query_match(f) }, { res, mode => distilled.json_body<BatchGetNamedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn batch_get_prepared_statement(req: BatchGetPreparedStatementInput) -> Batc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.BatchGetPreparedStatement", method: "Athena/BatchGetPreparedStatement", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/batch-get-prepared-statements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_prepared_statement_match(f) }, { res, mode => distilled.json_body<BatchGetPreparedStatementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn batch_get_query_execution(req: BatchGetQueryExecutionInput) -> BatchGetQu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.BatchGetQueryExecution", method: "Athena/BatchGetQueryExecution", system: "aws-api", attributes: [("url.template", .Str("/batch-get-query-executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_query_execution_match(f) }, { res, mode => distilled.json_body<BatchGetQueryExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +137,7 @@ pub fn cancel_capacity_reservation(req: CancelCapacityReservationInput) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.CancelCapacityReservation", method: "Athena/CancelCapacityReservation", system: "aws-api", attributes: [("url.template", .Str("/capacity-reservations/{Name}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_capacity_reservation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -167,6 +171,7 @@ pub fn create_capacity_reservation(req: CreateCapacityReservationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.CreateCapacityReservation", method: "Athena/CreateCapacityReservation", system: "aws-api", attributes: [("url.template", .Str("/capacity-reservations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_capacity_reservation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +215,7 @@ pub fn create_data_catalog(req: CreateDataCatalogInput) -> CreateDataCatalogOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.CreateDataCatalog", method: "Athena/CreateDataCatalog", system: "aws-api", attributes: [("url.template", .Str("/data-catalogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_catalog_match(f) }, { res, mode => distilled.json_body<CreateDataCatalogOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +253,7 @@ pub fn create_named_query(req: CreateNamedQueryInput) -> CreateNamedQueryOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.CreateNamedQuery", method: "Athena/CreateNamedQuery", system: "aws-api", attributes: [("url.template", .Str("/named-queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_named_query_match(f) }, { res, mode => distilled.json_body<CreateNamedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +289,7 @@ pub fn create_notebook(req: CreateNotebookInput) -> CreateNotebookOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.CreateNotebook", method: "Athena/CreateNotebook", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/notebooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notebook_match(f) }, { res, mode => distilled.json_body<CreateNotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +325,7 @@ pub fn create_prepared_statement(req: CreatePreparedStatementInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.CreatePreparedStatement", method: "Athena/CreatePreparedStatement", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/prepared-statements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_prepared_statement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +357,7 @@ pub fn create_presigned_notebook_url(req: CreatePresignedNotebookUrlRequest) -> 
     target.push("/presigned-notebook-url")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.CreatePresignedNotebookUrl", method: "Athena/CreatePresignedNotebookUrl", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionId}/presigned-notebook-url"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionId", distilled.to_value(req.session_id))], [], ["AuthToken"], []) }
     match move distilled.execute(op, to, call, { f => create_presigned_notebook_url_match(f) }, { res, mode => distilled.json_body<CreatePresignedNotebookUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +396,7 @@ pub fn create_system_table_configuration(req: CreateSystemTableConfigurationInpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.CreateSystemTableConfiguration", method: "Athena/CreateSystemTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/system-tables/configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_system_table_configuration_match(f) }, { res, mode => distilled.json_body<CreateSystemTableConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +432,7 @@ pub fn create_work_group(req: CreateWorkGroupInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.CreateWorkGroup", method: "Athena/CreateWorkGroup", system: "aws-api", attributes: [("url.template", .Str("/workgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_work_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +462,7 @@ pub fn delete_capacity_reservation(req: DeleteCapacityReservationInput) -> ()
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.DeleteCapacityReservation", method: "Athena/DeleteCapacityReservation", system: "aws-api", attributes: [("url.template", .Str("/capacity-reservations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_capacity_reservation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +492,7 @@ pub fn delete_data_catalog(req: DeleteDataCatalogInput) -> DeleteDataCatalogOutp
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.DeleteDataCatalog", method: "Athena/DeleteDataCatalog", system: "aws-api", attributes: [("url.template", .Str("/data-catalogs/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("DeleteCatalogOnly", distilled.told(req.delete_catalog_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_catalog_match(f) }, { res, mode => distilled.json_body<DeleteDataCatalogOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +520,7 @@ pub fn delete_named_query(req: DeleteNamedQueryInput) -> ()
     distilled.push_label(mut target, "NamedQueryId", req.named_query_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.DeleteNamedQuery", method: "Athena/DeleteNamedQuery", system: "aws-api", attributes: [("url.template", .Str("/named-queries/{NamedQueryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NamedQueryId", distilled.to_value(req.named_query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_named_query_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +548,7 @@ pub fn delete_notebook(req: DeleteNotebookInput) -> ()
     distilled.push_label(mut target, "NotebookId", req.notebook_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.DeleteNotebook", method: "Athena/DeleteNotebook", system: "aws-api", attributes: [("url.template", .Str("/notebooks/{NotebookId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NotebookId", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notebook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +579,7 @@ pub fn delete_prepared_statement(req: DeletePreparedStatementInput) -> ()
     distilled.push_label(mut target, "StatementName", req.statement_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.DeletePreparedStatement", method: "Athena/DeletePreparedStatement", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/prepared-statements/{StatementName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("StatementName", distilled.to_value(req.statement_name)), ("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_prepared_statement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -593,6 +610,7 @@ pub fn delete_system_table_configuration(req: DeleteSystemTableConfigurationInpu
     distilled.push_label(mut target, "TableName", req.table_name.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.DeleteSystemTableConfiguration", method: "Athena/DeleteSystemTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/system-tables/configurations/{TableName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TableName", distilled.to_value(req.table_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_system_table_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -622,6 +640,7 @@ pub fn delete_work_group(req: DeleteWorkGroupInput) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.DeleteWorkGroup", method: "Athena/DeleteWorkGroup", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group)), ("RecursiveDeleteOption", distilled.told(req.recursive_delete_option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_work_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -649,6 +668,7 @@ pub fn export_notebook(req: ExportNotebookInput) -> ExportNotebookOutput
     target.push("/export")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ExportNotebook", method: "Athena/ExportNotebook", system: "aws-api", attributes: [("url.template", .Str("/notebooks/{NotebookId}/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NotebookId", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_notebook_match(f) }, { res, mode => distilled.json_body<ExportNotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +696,7 @@ pub fn get_calculation_execution(req: GetCalculationExecutionRequest) -> GetCalc
     distilled.push_label(mut target, "CalculationExecutionId", req.calculation_execution_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetCalculationExecution", method: "Athena/GetCalculationExecution", system: "aws-api", attributes: [("url.template", .Str("/calculations/{CalculationExecutionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculationExecutionId", distilled.to_value(req.calculation_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_calculation_execution_match(f) }, { res, mode => distilled.json_body<GetCalculationExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -704,6 +725,7 @@ pub fn get_calculation_execution_code(req: GetCalculationExecutionCodeRequest) -
     target.push("/code")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetCalculationExecutionCode", method: "Athena/GetCalculationExecutionCode", system: "aws-api", attributes: [("url.template", .Str("/calculations/{CalculationExecutionId}/code"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculationExecutionId", distilled.to_value(req.calculation_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_calculation_execution_code_match(f) }, { res, mode => distilled.json_body<GetCalculationExecutionCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -732,6 +754,7 @@ pub fn get_calculation_execution_status(req: GetCalculationExecutionStatusReques
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetCalculationExecutionStatus", method: "Athena/GetCalculationExecutionStatus", system: "aws-api", attributes: [("url.template", .Str("/calculations/{CalculationExecutionId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculationExecutionId", distilled.to_value(req.calculation_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_calculation_execution_status_match(f) }, { res, mode => distilled.json_body<GetCalculationExecutionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +782,7 @@ pub fn get_capacity_assignment_configuration(req: GetCapacityAssignmentConfigura
     target.push("/assignment-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetCapacityAssignmentConfiguration", method: "Athena/GetCapacityAssignmentConfiguration", system: "aws-api", attributes: [("url.template", .Str("/capacity-reservations/{CapacityReservationName}/assignment-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CapacityReservationName", distilled.to_value(req.capacity_reservation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capacity_assignment_configuration_match(f) }, { res, mode => distilled.json_body<GetCapacityAssignmentConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +808,7 @@ pub fn get_capacity_reservation(req: GetCapacityReservationInput) -> GetCapacity
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetCapacityReservation", method: "Athena/GetCapacityReservation", system: "aws-api", attributes: [("url.template", .Str("/capacity-reservations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capacity_reservation_match(f) }, { res, mode => distilled.json_body<GetCapacityReservationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +840,7 @@ pub fn get_database(req: GetDatabaseInput) -> GetDatabaseOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetDatabase", method: "Athena/GetDatabase", system: "aws-api", attributes: [("url.template", .Str("/data-catalogs/{CatalogName}/databases/{DatabaseName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CatalogName", distilled.to_value(req.catalog_name)), ("DatabaseName", distilled.to_value(req.database_name)), ("WorkGroup", distilled.told(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_match(f) }, { res, mode => distilled.json_body<GetDatabaseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -845,6 +871,7 @@ pub fn get_data_catalog(req: GetDataCatalogInput) -> GetDataCatalogOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetDataCatalog", method: "Athena/GetDataCatalog", system: "aws-api", attributes: [("url.template", .Str("/data-catalogs/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("WorkGroup", distilled.told(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_catalog_match(f) }, { res, mode => distilled.json_body<GetDataCatalogOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +900,7 @@ pub fn get_named_query(req: GetNamedQueryInput) -> GetNamedQueryOutput
     distilled.push_label(mut target, "NamedQueryId", req.named_query_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetNamedQuery", method: "Athena/GetNamedQuery", system: "aws-api", attributes: [("url.template", .Str("/named-queries/{NamedQueryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NamedQueryId", distilled.to_value(req.named_query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_named_query_match(f) }, { res, mode => distilled.json_body<GetNamedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +929,7 @@ pub fn get_notebook_metadata(req: GetNotebookMetadataInput) -> GetNotebookMetada
     target.push("/metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetNotebookMetadata", method: "Athena/GetNotebookMetadata", system: "aws-api", attributes: [("url.template", .Str("/notebooks/{NotebookId}/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NotebookId", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notebook_metadata_match(f) }, { res, mode => distilled.json_body<GetNotebookMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +960,7 @@ pub fn get_prepared_statement(req: GetPreparedStatementInput) -> GetPreparedStat
     distilled.push_label(mut target, "StatementName", req.statement_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetPreparedStatement", method: "Athena/GetPreparedStatement", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/prepared-statements/{StatementName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("StatementName", distilled.to_value(req.statement_name)), ("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_prepared_statement_match(f) }, { res, mode => distilled.json_body<GetPreparedStatementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -960,6 +990,7 @@ pub fn get_query_execution(req: GetQueryExecutionInput) -> GetQueryExecutionOutp
     distilled.push_label(mut target, "QueryExecutionId", req.query_execution_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetQueryExecution", method: "Athena/GetQueryExecution", system: "aws-api", attributes: [("url.template", .Str("/query-executions/{QueryExecutionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("QueryExecutionId", distilled.to_value(req.query_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_execution_match(f) }, { res, mode => distilled.json_body<GetQueryExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1007,6 +1038,7 @@ pub fn get_query_results(req: GetQueryResultsInput) -> GetQueryResultsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetQueryResults", method: "Athena/GetQueryResults", system: "aws-api", attributes: [("url.template", .Str("/query-executions/{QueryExecutionId}/results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("QueryExecutionId", distilled.to_value(req.query_execution_id)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("QueryResultType", distilled.told(req.query_result_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_results_match(f) }, { res, mode => distilled.json_body<GetQueryResultsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1062,6 +1094,7 @@ pub fn get_query_result_stream(req: GetQueryResultStreamInput, f: ([u8]) -> () f
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetQueryResultStream", method: "Athena/GetQueryResultStream", system: "aws-api", attributes: [("url.template", .Str("/query-executions/{QueryExecutionId}/result-stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("QueryExecutionId", distilled.to_value(req.query_execution_id)), ("Range", distilled.told(req.range))], [], [], [("Content-Type", "content-type"), ("Content-Range", "content-range"), ("Accept-Ranges", "accept-ranges")]) }
     match move distilled.download(op, to, call, { f => get_query_result_stream_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1130,7 @@ pub fn get_query_runtime_statistics(req: GetQueryRuntimeStatisticsInput) -> GetQ
     target.push("/runtime-statistics")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetQueryRuntimeStatistics", method: "Athena/GetQueryRuntimeStatistics", system: "aws-api", attributes: [("url.template", .Str("/query-executions/{QueryExecutionId}/runtime-statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("QueryExecutionId", distilled.to_value(req.query_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_runtime_statistics_match(f) }, { res, mode => distilled.json_body<GetQueryRuntimeStatisticsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1123,6 +1157,7 @@ pub fn get_resource_dashboard(req: GetResourceDashboardRequest) -> GetResourceDa
     distilled.push_label(mut target, "ResourceARN", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetResourceDashboard", method: "Athena/GetResourceDashboard", system: "aws-api", attributes: [("url.template", .Str("/resource-dashboard/{ResourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceARN", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_dashboard_match(f) }, { res, mode => distilled.json_body<GetResourceDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1151,6 +1186,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     distilled.push_label(mut target, "SessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetSession", method: "Athena/GetSession", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1179,6 +1215,7 @@ pub fn get_session_endpoint(req: GetSessionEndpointRequest) -> GetSessionEndpoin
     target.push("/endpoint")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetSessionEndpoint", method: "Athena/GetSessionEndpoint", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionId}/endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionId", distilled.to_value(req.session_id))], [], ["AuthToken"], []) }
     match move distilled.execute(op, to, call, { f => get_session_endpoint_match(f) }, { res, mode => distilled.json_body<GetSessionEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1207,6 +1244,7 @@ pub fn get_session_status(req: GetSessionStatusRequest) -> GetSessionStatusRespo
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetSessionStatus", method: "Athena/GetSessionStatus", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionId}/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_status_match(f) }, { res, mode => distilled.json_body<GetSessionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1274,7 @@ pub fn get_system_table_configuration(req: GetSystemTableConfigurationInput) -> 
     distilled.push_label(mut target, "TableName", req.table_name.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetSystemTableConfiguration", method: "Athena/GetSystemTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/system-tables/configurations/{TableName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TableName", distilled.to_value(req.table_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_system_table_configuration_match(f) }, { res, mode => distilled.json_body<GetSystemTableConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1271,6 +1310,7 @@ pub fn get_table_metadata(req: GetTableMetadataInput) -> GetTableMetadataOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetTableMetadata", method: "Athena/GetTableMetadata", system: "aws-api", attributes: [("url.template", .Str("/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables/{TableName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CatalogName", distilled.to_value(req.catalog_name)), ("DatabaseName", distilled.to_value(req.database_name)), ("TableName", distilled.to_value(req.table_name)), ("WorkGroup", distilled.told(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_metadata_match(f) }, { res, mode => distilled.json_body<GetTableMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1338,7 @@ pub fn get_work_group(req: GetWorkGroupInput) -> GetWorkGroupOutput
     distilled.push_label(mut target, "WorkGroup", req.work_group)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.GetWorkGroup", method: "Athena/GetWorkGroup", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_work_group_match(f) }, { res, mode => distilled.json_body<GetWorkGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1341,6 +1382,7 @@ pub fn import_notebook(req: ImportNotebookInput) -> ImportNotebookOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ImportNotebook", method: "Athena/ImportNotebook", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/notebooks/import"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_notebook_match(f) }, { res, mode => distilled.json_body<ImportNotebookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1374,6 +1416,7 @@ pub fn list_application_dpu_sizes(req: ListApplicationDPUSizesInput) -> ListAppl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListApplicationDPUSizes", method: "Athena/ListApplicationDPUSizes", system: "aws-api", attributes: [("url.template", .Str("/application-dpu-sizes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_dpu_sizes_match(f) }, { res, mode => distilled.json_body<ListApplicationDPUSizesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1428,6 +1471,7 @@ pub fn list_calculation_executions(req: ListCalculationExecutionsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListCalculationExecutions", method: "Athena/ListCalculationExecutions", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionId}/calculations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionId", distilled.to_value(req.session_id)), ("StateFilter", distilled.told(req.state_filter)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_calculation_executions_match(f) }, { res, mode => distilled.json_body<ListCalculationExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1519,7 @@ pub fn list_capacity_reservations(req: ListCapacityReservationsInput) -> ListCap
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListCapacityReservations", method: "Athena/ListCapacityReservations", system: "aws-api", attributes: [("url.template", .Str("/capacity-reservations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_capacity_reservations_match(f) }, { res, mode => distilled.json_body<ListCapacityReservationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1530,6 +1575,7 @@ pub fn list_databases(req: ListDatabasesInput) -> ListDatabasesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListDatabases", method: "Athena/ListDatabases", system: "aws-api", attributes: [("url.template", .Str("/data-catalogs/{CatalogName}/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CatalogName", distilled.to_value(req.catalog_name)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("WorkGroup", distilled.told(req.work_group)), ("AttributesToGet", distilled.told(req.attributes_to_get))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_databases_match(f) }, { res, mode => distilled.json_body<ListDatabasesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1646,7 @@ pub fn list_data_catalogs(req: ListDataCatalogsInput) -> ListDataCatalogsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListDataCatalogs", method: "Athena/ListDataCatalogs", system: "aws-api", attributes: [("url.template", .Str("/data-catalogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("WorkGroup", distilled.told(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_catalogs_match(f) }, { res, mode => distilled.json_body<ListDataCatalogsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1665,6 +1712,7 @@ pub fn list_engine_versions(req: ListEngineVersionsInput) -> ListEngineVersionsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListEngineVersions", method: "Athena/ListEngineVersions", system: "aws-api", attributes: [("url.template", .Str("/engine-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_engine_versions_match(f) }, { res, mode => distilled.json_body<ListEngineVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1718,6 +1766,7 @@ pub fn list_executors(req: ListExecutorsRequest) -> ListExecutorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListExecutors", method: "Athena/ListExecutors", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionId}/executors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionId", distilled.to_value(req.session_id)), ("ExecutorStateFilter", distilled.told(req.executor_state_filter)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_executors_match(f) }, { res, mode => distilled.json_body<ListExecutorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1770,6 +1819,7 @@ pub fn list_named_queries(req: ListNamedQueriesInput) -> ListNamedQueriesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListNamedQueries", method: "Athena/ListNamedQueries", system: "aws-api", attributes: [("url.template", .Str("/named-queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("WorkGroup", distilled.told(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_named_queries_match(f) }, { res, mode => distilled.json_body<ListNamedQueriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1821,6 +1871,7 @@ pub fn list_notebook_metadata(req: ListNotebookMetadataInput) -> ListNotebookMet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListNotebookMetadata", method: "Athena/ListNotebookMetadata", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/notebooks/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notebook_metadata_match(f) }, { res, mode => distilled.json_body<ListNotebookMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1908,7 @@ pub fn list_notebook_sessions(req: ListNotebookSessionsRequest) -> ListNotebookS
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListNotebookSessions", method: "Athena/ListNotebookSessions", system: "aws-api", attributes: [("url.template", .Str("/notebooks/{NotebookId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NotebookId", distilled.to_value(req.notebook_id)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notebook_sessions_match(f) }, { res, mode => distilled.json_body<ListNotebookSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1890,6 +1942,7 @@ pub fn list_prepared_statements(req: ListPreparedStatementsInput) -> ListPrepare
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListPreparedStatements", method: "Athena/ListPreparedStatements", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/prepared-statements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_prepared_statements_match(f) }, { res, mode => distilled.json_body<ListPreparedStatementsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1942,6 +1995,7 @@ pub fn list_query_executions(req: ListQueryExecutionsInput) -> ListQueryExecutio
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListQueryExecutions", method: "Athena/ListQueryExecutions", system: "aws-api", attributes: [("url.template", .Str("/query-executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("WorkGroup", distilled.told(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_query_executions_match(f) }, { res, mode => distilled.json_body<ListQueryExecutionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1996,6 +2050,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListSessions", method: "Athena/ListSessions", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group)), ("StateFilter", distilled.told(req.state_filter)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2046,6 +2101,7 @@ pub fn list_system_table_statuses(req: ListSystemTableStatusesInput) -> ListSyst
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListSystemTableStatuses", method: "Athena/ListSystemTableStatuses", system: "aws-api", attributes: [("url.template", .Str("/system-tables/statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_system_table_statuses_match(f) }, { res, mode => distilled.json_body<ListSystemTableStatusesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2125,6 +2181,7 @@ pub fn list_table_metadata(req: ListTableMetadataInput) -> ListTableMetadataOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListTableMetadata", method: "Athena/ListTableMetadata", system: "aws-api", attributes: [("url.template", .Str("/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CatalogName", distilled.to_value(req.catalog_name)), ("DatabaseName", distilled.to_value(req.database_name)), ("Expression", distilled.told(req.expression)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("WorkGroup", distilled.told(req.work_group)), ("AttributesToGet", distilled.told(req.attributes_to_get))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_table_metadata_match(f) }, { res, mode => distilled.json_body<ListTableMetadataOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2192,6 +2249,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListTagsForResource", method: "Athena/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceARN", distilled.to_value(req.resource_arn)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2257,6 +2315,7 @@ pub fn list_work_groups(req: ListWorkGroupsInput) -> ListWorkGroupsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.ListWorkGroups", method: "Athena/ListWorkGroups", system: "aws-api", attributes: [("url.template", .Str("/workgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_work_groups_match(f) }, { res, mode => distilled.json_body<ListWorkGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2307,6 +2366,7 @@ pub fn put_capacity_assignment_configuration(req: PutCapacityAssignmentConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.PutCapacityAssignmentConfiguration", method: "Athena/PutCapacityAssignmentConfiguration", system: "aws-api", attributes: [("url.template", .Str("/capacity-reservations/{CapacityReservationName}/assignment-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CapacityReservationName", distilled.to_value(req.capacity_reservation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_capacity_assignment_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2348,6 +2408,7 @@ pub fn start_calculation_execution(req: StartCalculationExecutionRequest) -> Sta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.StartCalculationExecution", method: "Athena/StartCalculationExecution", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionId}/calculations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_calculation_execution_match(f) }, { res, mode => distilled.json_body<StartCalculationExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2394,6 +2455,7 @@ pub fn start_query_execution(req: StartQueryExecutionInput) -> StartQueryExecuti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.StartQueryExecution", method: "Athena/StartQueryExecution", system: "aws-api", attributes: [("url.template", .Str("/query-executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_query_execution_match(f) }, { res, mode => distilled.json_body<StartQueryExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2439,6 +2501,7 @@ pub fn start_session(req: StartSessionRequest) -> StartSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.StartSession", method: "Athena/StartSession", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_session_match(f) }, { res, mode => distilled.json_body<StartSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2475,6 +2538,7 @@ pub fn stop_calculation_execution(req: StopCalculationExecutionRequest) -> StopC
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.StopCalculationExecution", method: "Athena/StopCalculationExecution", system: "aws-api", attributes: [("url.template", .Str("/calculations/{CalculationExecutionId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CalculationExecutionId", distilled.to_value(req.calculation_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_calculation_execution_match(f) }, { res, mode => distilled.json_body<StopCalculationExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2503,6 +2567,7 @@ pub fn stop_query_execution(req: StopQueryExecutionInput) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.StopQueryExecution", method: "Athena/StopQueryExecution", system: "aws-api", attributes: [("url.template", .Str("/query-executions/{QueryExecutionId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("QueryExecutionId", distilled.to_value(req.query_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_query_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2545,6 +2610,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.TagResource", method: "Athena/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceARN", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2577,6 +2643,7 @@ pub fn terminate_session(req: TerminateSessionRequest) -> TerminateSessionRespon
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.TerminateSession", method: "Athena/TerminateSession", system: "aws-api", attributes: [("url.template", .Str("/sessions/{SessionId}/terminate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_session_match(f) }, { res, mode => distilled.json_body<TerminateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2605,6 +2672,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "TagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Athena.UntagResource", method: "Athena/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceARN}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceARN", distilled.to_value(req.resource_arn)), ("TagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2638,6 +2706,7 @@ pub fn update_capacity_reservation(req: UpdateCapacityReservationInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.UpdateCapacityReservation", method: "Athena/UpdateCapacityReservation", system: "aws-api", attributes: [("url.template", .Str("/capacity-reservations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_capacity_reservation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2672,6 +2741,7 @@ pub fn update_data_catalog(req: UpdateDataCatalogInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.UpdateDataCatalog", method: "Athena/UpdateDataCatalog", system: "aws-api", attributes: [("url.template", .Str("/data-catalogs/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_catalog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2707,6 +2777,7 @@ pub fn update_named_query(req: UpdateNamedQueryInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.UpdateNamedQuery", method: "Athena/UpdateNamedQuery", system: "aws-api", attributes: [("url.template", .Str("/named-queries/{NamedQueryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NamedQueryId", distilled.to_value(req.named_query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_named_query_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2743,6 +2814,7 @@ pub fn update_notebook(req: UpdateNotebookInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.UpdateNotebook", method: "Athena/UpdateNotebook", system: "aws-api", attributes: [("url.template", .Str("/notebooks/{NotebookId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NotebookId", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notebook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2778,6 +2850,7 @@ pub fn update_notebook_metadata(req: UpdateNotebookMetadataInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.UpdateNotebookMetadata", method: "Athena/UpdateNotebookMetadata", system: "aws-api", attributes: [("url.template", .Str("/notebooks/{NotebookId}/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NotebookId", distilled.to_value(req.notebook_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notebook_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2814,6 +2887,7 @@ pub fn update_prepared_statement(req: UpdatePreparedStatementInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.UpdatePreparedStatement", method: "Athena/UpdatePreparedStatement", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}/prepared-statements/{StatementName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("StatementName", distilled.to_value(req.statement_name)), ("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_prepared_statement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2850,6 +2924,7 @@ pub fn update_system_table_configuration(req: UpdateSystemTableConfigurationInpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.UpdateSystemTableConfiguration", method: "Athena/UpdateSystemTableConfiguration", system: "aws-api", attributes: [("url.template", .Str("/system-tables/configurations/{TableName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("TableName", distilled.to_value(req.table_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_system_table_configuration_match(f) }, { res, mode => distilled.json_body<UpdateSystemTableConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2887,6 +2962,7 @@ pub fn update_work_group(req: UpdateWorkGroupInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Athena.UpdateWorkGroup", method: "Athena/UpdateWorkGroup", system: "aws-api", attributes: [("url.template", .Str("/workgroups/{WorkGroup}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WorkGroup", distilled.to_value(req.work_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_work_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

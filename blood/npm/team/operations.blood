@@ -32,6 +32,7 @@ pub fn create_team_membership(req: CreateTeamMembershipRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Npm.CreateTeamMembership", method: "Team/CreateTeamMembership", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/{teamName}/user")), ("npm.org_name", .Str(req.org_name.clone())), ("npm.team_name", .Str(req.team_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name)), ("teamName", distilled.to_value(req.team_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_team_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_team(req: DeleteTeamRequest) -> ()
     distilled.push_label(mut target, "teamName", req.team_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Npm.DeleteTeam", method: "Team/DeleteTeam", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/{teamName}")), ("npm.org_name", .Str(req.org_name.clone())), ("npm.team_name", .Str(req.team_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name)), ("teamName", distilled.to_value(req.team_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +95,7 @@ pub fn delete_team_membership(req: DeleteTeamMembershipRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Npm.DeleteTeamMembership", method: "Team/DeleteTeamMembership", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/{teamName}/user")), ("npm.org_name", .Str(req.org_name.clone())), ("npm.team_name", .Str(req.team_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name)), ("teamName", distilled.to_value(req.team_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +115,7 @@ pub fn get_scope_teams(req: GetScopeTeamsRequest) -> Vec<str>
     target.push("/team")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetScopeTeams", method: "Team/GetScopeTeams", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/team")), ("npm.org_name", .Str(req.org_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn get_team_membership(req: GetTeamMembershipRequest) -> Vec<str>
     target.push("/user")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetTeamMembership", method: "Team/GetTeamMembership", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/{teamName}/user")), ("npm.org_name", .Str(req.org_name.clone())), ("npm.team_name", .Str(req.team_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name)), ("teamName", distilled.to_value(req.team_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => npm.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail npm.api_error(found.id, failure)
@@ -160,6 +165,7 @@ pub fn put_scope_team(req: PutScopeTeamRequest) -> PutScopeTeamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Npm.PutScopeTeam", method: "Team/PutScopeTeam", system: "npm-api", attributes: [("url.template", .Str("/-/org/{orgName}/team")), ("npm.org_name", .Str(req.org_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("orgName", distilled.to_value(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_scope_team_match(f) }, { res, mode => distilled.json_body<PutScopeTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

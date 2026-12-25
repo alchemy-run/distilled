@@ -78,6 +78,7 @@ pub fn batch_create_rum_metric_definitions(req: BatchCreateRumMetricDefinitionsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RUM.BatchCreateRumMetricDefinitions", method: "RUM/BatchCreateRumMetricDefinitions", system: "aws-api", attributes: [("url.template", .Str("/rummetrics/{AppMonitorName}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppMonitorName", distilled.to_value(req.app_monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_rum_metric_definitions_match(f) }, { res, mode => distilled.json_body<BatchCreateRumMetricDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +131,7 @@ pub fn batch_delete_rum_metric_definitions(req: BatchDeleteRumMetricDefinitionsR
     for item in req.metric_definition_ids { distilled.push_query(mut target, "metricDefinitionIds", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.BatchDeleteRumMetricDefinitions", method: "RUM/BatchDeleteRumMetricDefinitions", system: "aws-api", attributes: [("url.template", .Str("/rummetrics/{AppMonitorName}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppMonitorName", distilled.to_value(req.app_monitor_name)), ("destination", distilled.to_value(req.destination)), ("destinationArn", distilled.told(req.destination_arn)), ("metricDefinitionIds", distilled.to_value(req.metric_definition_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_rum_metric_definitions_match(f) }, { res, mode => distilled.json_body<BatchDeleteRumMetricDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +180,7 @@ pub fn batch_get_rum_metric_definitions(req: BatchGetRumMetricDefinitionsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.BatchGetRumMetricDefinitions", method: "RUM/BatchGetRumMetricDefinitions", system: "aws-api", attributes: [("url.template", .Str("/rummetrics/{AppMonitorName}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppMonitorName", distilled.to_value(req.app_monitor_name)), ("destination", distilled.to_value(req.destination)), ("destinationArn", distilled.told(req.destination_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_rum_metric_definitions_match(f) }, { res, mode => distilled.json_body<BatchGetRumMetricDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +276,7 @@ pub fn create_app_monitor(req: CreateAppMonitorRequest) -> CreateAppMonitorRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RUM.CreateAppMonitor", method: "RUM/CreateAppMonitor", system: "aws-api", attributes: [("url.template", .Str("/appmonitor"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_monitor_match(f) }, { res, mode => distilled.json_body<CreateAppMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +318,7 @@ pub fn delete_app_monitor(req: DeleteAppMonitorRequest) -> ()
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.DeleteAppMonitor", method: "RUM/DeleteAppMonitor", system: "aws-api", attributes: [("url.template", .Str("/appmonitor/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +363,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> DeleteResourc
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.DeleteResourcePolicy", method: "RUM/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/appmonitor/{Name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name)), ("policyRevisionId", distilled.told(req.policy_revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { res, mode => distilled.json_body<DeleteResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +412,7 @@ pub fn delete_rum_metrics_destination(req: DeleteRumMetricsDestinationRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.DeleteRumMetricsDestination", method: "RUM/DeleteRumMetricsDestination", system: "aws-api", attributes: [("url.template", .Str("/rummetrics/{AppMonitorName}/metricsdestination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppMonitorName", distilled.to_value(req.app_monitor_name)), ("destination", distilled.to_value(req.destination)), ("destinationArn", distilled.told(req.destination_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rum_metrics_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -444,6 +451,7 @@ pub fn get_app_monitor(req: GetAppMonitorRequest) -> GetAppMonitorResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.GetAppMonitor", method: "RUM/GetAppMonitor", system: "aws-api", attributes: [("url.template", .Str("/appmonitor/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_monitor_match(f) }, { res, mode => distilled.json_body<GetAppMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +500,7 @@ pub fn get_app_monitor_data(req: GetAppMonitorDataRequest) -> GetAppMonitorDataR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RUM.GetAppMonitorData", method: "RUM/GetAppMonitorData", system: "aws-api", attributes: [("url.template", .Str("/appmonitor/{Name}/data"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_app_monitor_data_match(f) }, { res, mode => distilled.json_body<GetAppMonitorDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +576,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.GetResourcePolicy", method: "RUM/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/appmonitor/{Name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +619,7 @@ pub fn list_app_monitors(req: ListAppMonitorsRequest) -> ListAppMonitorsResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.ListAppMonitors", method: "RUM/ListAppMonitors", system: "aws-api", attributes: [("url.template", .Str("/appmonitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_app_monitors_match(f) }, { res, mode => distilled.json_body<ListAppMonitorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +697,7 @@ pub fn list_rum_metrics_destinations(req: ListRumMetricsDestinationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.ListRumMetricsDestinations", method: "RUM/ListRumMetricsDestinations", system: "aws-api", attributes: [("url.template", .Str("/rummetrics/{AppMonitorName}/metricsdestination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppMonitorName", distilled.to_value(req.app_monitor_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rum_metrics_destinations_match(f) }, { res, mode => distilled.json_body<ListRumMetricsDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +764,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.ListTagsForResource", method: "RUM/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -803,6 +816,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RUM.PutResourcePolicy", method: "RUM/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/appmonitor/{Name}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -861,6 +875,7 @@ pub fn put_rum_events(req: PutRumEventsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RUM.PutRumEvents", method: "RUM/PutRumEvents", system: "aws-api", attributes: [("url.template", .Str("/appmonitors/{Id}/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_rum_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +927,7 @@ pub fn put_rum_metrics_destination(req: PutRumMetricsDestinationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RUM.PutRumMetricsDestination", method: "RUM/PutRumMetricsDestination", system: "aws-api", attributes: [("url.template", .Str("/rummetrics/{AppMonitorName}/metricsdestination"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppMonitorName", distilled.to_value(req.app_monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_rum_metrics_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +979,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RUM.TagResource", method: "RUM/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1012,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "RUM.UntagResource", method: "RUM/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1072,7 @@ pub fn update_app_monitor(req: UpdateAppMonitorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RUM.UpdateAppMonitor", method: "RUM/UpdateAppMonitor", system: "aws-api", attributes: [("url.template", .Str("/appmonitor/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1108,6 +1127,7 @@ pub fn update_rum_metric_definition(req: UpdateRumMetricDefinitionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RUM.UpdateRumMetricDefinition", method: "RUM/UpdateRumMetricDefinition", system: "aws-api", attributes: [("url.template", .Str("/rummetrics/{AppMonitorName}/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AppMonitorName", distilled.to_value(req.app_monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rum_metric_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -28,6 +28,7 @@ pub fn addons_create_or_update(req: AddonsCreateOrUpdateRequest) -> Addon
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.AddonsCreateOrUpdate", method: "Databoxedge/AddonsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{roleName}/addons/{addonName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.role_name", .Str(req.role_name.clone())), ("azure.addon_name", .Str(req.addon_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("roleName", distilled.to_value(req.role_name)), ("addonName", distilled.to_value(req.addon_name))], ["encryptionCertThumbprint", "value"], ["encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Addon>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn bandwidth_schedules_create_or_update(req: BandwidthSchedulesCreateOrUpdat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.BandwidthSchedulesCreateOrUpdate", method: "Databoxedge/BandwidthSchedulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/bandwidthSchedules/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => bandwidth_schedules_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -101,6 +103,7 @@ pub fn check_device_capacity_check_resource_creation_feasibility(req: CheckDevic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.CheckDeviceCapacityCheckResourceCreationFeasibility", method: "Databoxedge/CheckDeviceCapacityCheckResourceCreationFeasibility", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/deviceCapacityCheck")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("capacityName", distilled.told(req.capacity_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => check_device_capacity_check_resource_creation_feasibility_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -140,6 +143,7 @@ pub fn containers_create_or_update(req: ContainersCreateOrUpdateRequest) -> Cont
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.ContainersCreateOrUpdate", method: "Databoxedge/ContainersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}/containers/{containerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("storageAccountName", distilled.to_value(req.storage_account_name)), ("containerName", distilled.to_value(req.container_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => containers_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -171,6 +175,7 @@ pub fn delete_addon(req: DeleteAddonRequest) -> DeleteAddonResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteAddon", method: "Databoxedge/DeleteAddon", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{roleName}/addons/{addonName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.role_name", .Str(req.role_name.clone())), ("azure.addon_name", .Str(req.addon_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("roleName", distilled.to_value(req.role_name)), ("addonName", distilled.to_value(req.addon_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_addon_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -200,6 +205,7 @@ pub fn delete_bandwidth_schedule(req: DeleteBandwidthScheduleRequest) -> DeleteB
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteBandwidthSchedule", method: "Databoxedge/DeleteBandwidthSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/bandwidthSchedules/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_bandwidth_schedule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -231,6 +237,7 @@ pub fn delete_container(req: DeleteContainerRequest) -> DeleteContainerResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteContainer", method: "Databoxedge/DeleteContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}/containers/{containerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("storageAccountName", distilled.to_value(req.storage_account_name)), ("containerName", distilled.to_value(req.container_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_container_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -258,6 +265,7 @@ pub fn delete_device(req: DeleteDeviceRequest) -> DeleteDeviceResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteDevice", method: "Databoxedge/DeleteDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_device_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -288,6 +296,7 @@ pub fn delete_monitoring_config(req: DeleteMonitoringConfigRequest) -> DeleteMon
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteMonitoringConfig", method: "Databoxedge/DeleteMonitoringConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{roleName}/monitoringConfig/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("roleName", distilled.to_value(req.role_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_monitoring_config_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -316,6 +325,7 @@ pub fn delete_order(req: DeleteOrderRequest) -> DeleteOrderResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteOrder", method: "Databoxedge/DeleteOrder", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/orders/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_order_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -345,6 +355,7 @@ pub fn delete_role(req: DeleteRoleRequest) -> DeleteRoleResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteRole", method: "Databoxedge/DeleteRole", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_role_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -374,6 +385,7 @@ pub fn delete_share(req: DeleteShareRequest) -> DeleteShareResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteShare", method: "Databoxedge/DeleteShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/shares/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_share_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -403,6 +415,7 @@ pub fn delete_storage_account(req: DeleteStorageAccountRequest) -> DeleteStorage
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteStorageAccount", method: "Databoxedge/DeleteStorageAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("storageAccountName", distilled.to_value(req.storage_account_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_storage_account_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -432,6 +445,7 @@ pub fn delete_storage_account_credentials(req: DeleteStorageAccountCredentialsRe
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteStorageAccountCredentials", method: "Databoxedge/DeleteStorageAccountCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccountCredentials/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_storage_account_credentials_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -461,6 +475,7 @@ pub fn delete_trigger(req: DeleteTriggerRequest) -> DeleteTriggerResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteTrigger", method: "Databoxedge/DeleteTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/triggers/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_trigger_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -490,6 +505,7 @@ pub fn delete_user(req: DeleteUserRequest) -> DeleteUserResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Databoxedge.DeleteUser", method: "Databoxedge/DeleteUser", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/users/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_user_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -521,6 +537,7 @@ pub fn devices_create_or_update(req: DevicesCreateOrUpdateRequest) -> DevicesCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.DevicesCreateOrUpdate", method: "Databoxedge/DevicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DevicesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -555,6 +572,7 @@ pub fn devices_create_or_update_security_settings(req: DevicesCreateOrUpdateSecu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.DevicesCreateOrUpdateSecuritySettings", method: "Databoxedge/DevicesCreateOrUpdateSecuritySettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/securitySettings/default/update")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], ["encryptionCertThumbprint", "value"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => devices_create_or_update_security_settings_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -579,6 +597,7 @@ pub fn devices_get_update_summary(req: DevicesGetUpdateSummaryRequest) -> Device
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.DevicesGetUpdateSummary", method: "Databoxedge/DevicesGetUpdateSummary", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/updateSummary/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DevicesGetUpdateSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -607,6 +626,7 @@ pub fn devices_scan_for_updates(req: DevicesScanForUpdatesRequest) -> DevicesSca
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databoxedge.DevicesScanForUpdates", method: "Databoxedge/DevicesScanForUpdates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/scanForUpdates")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => devices_scan_for_updates_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -636,6 +656,7 @@ pub fn download_device_updates(req: DownloadDeviceUpdatesRequest) -> DownloadDev
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databoxedge.DownloadDeviceUpdates", method: "Databoxedge/DownloadDeviceUpdates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/downloadUpdates")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => download_device_updates_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -657,6 +678,7 @@ pub fn generate_device_certificate(req: GenerateDeviceCertificateRequest) -> Gen
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databoxedge.GenerateDeviceCertificate", method: "Databoxedge/GenerateDeviceCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/generateCertificate")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GenerateCertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -681,6 +703,7 @@ pub fn get_addon(req: GetAddonRequest) -> Addon
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetAddon", method: "Databoxedge/GetAddon", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{roleName}/addons/{addonName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.role_name", .Str(req.role_name.clone())), ("azure.addon_name", .Str(req.addon_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("roleName", distilled.to_value(req.role_name)), ("addonName", distilled.to_value(req.addon_name))], [], ["encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Addon>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -703,6 +726,7 @@ pub fn get_alert(req: GetAlertRequest) -> GetAlertResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetAlert", method: "Databoxedge/GetAlert", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/alerts/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -725,6 +749,7 @@ pub fn get_bandwidth_schedule(req: GetBandwidthScheduleRequest) -> GetBandwidthS
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetBandwidthSchedule", method: "Databoxedge/GetBandwidthSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/bandwidthSchedules/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetBandwidthScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -749,6 +774,7 @@ pub fn get_container(req: GetContainerRequest) -> GetContainerResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetContainer", method: "Databoxedge/GetContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}/containers/{containerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("storageAccountName", distilled.to_value(req.storage_account_name)), ("containerName", distilled.to_value(req.container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -769,6 +795,7 @@ pub fn get_device(req: GetDeviceRequest) -> GetDeviceResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetDevice", method: "Databoxedge/GetDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -790,6 +817,7 @@ pub fn get_device_capacity_info_device_capacity_info(req: GetDeviceCapacityInfoD
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetDeviceCapacityInfoDeviceCapacityInfo", method: "Databoxedge/GetDeviceCapacityInfoDeviceCapacityInfo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/deviceCapacityInfo/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeviceCapacityInfoDeviceCapacityInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -811,6 +839,7 @@ pub fn get_device_extended_information(req: GetDeviceExtendedInformationRequest)
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetDeviceExtendedInformation", method: "Databoxedge/GetDeviceExtendedInformation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/getExtendedInformation")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], ["encryptionCertThumbprint", "encryptionKey", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeviceExtendedInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -832,6 +861,7 @@ pub fn get_device_network_settings(req: GetDeviceNetworkSettingsRequest) -> GetD
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetDeviceNetworkSettings", method: "Databoxedge/GetDeviceNetworkSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/networkSettings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeviceNetworkSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -854,6 +884,7 @@ pub fn get_diagnostic_settings_diagnostic_proactive_log_collection_settings(req:
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetDiagnosticSettingsDiagnosticProactiveLogCollectionSettings", method: "Databoxedge/GetDiagnosticSettingsDiagnosticProactiveLogCollectionSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/diagnosticProactiveLogCollectionSettings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDiagnosticSettingsDiagnosticProactiveLogCollectionSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -876,6 +907,7 @@ pub fn get_diagnostic_settings_diagnostic_remote_support_settings(req: GetDiagno
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetDiagnosticSettingsDiagnosticRemoteSupportSettings", method: "Databoxedge/GetDiagnosticSettingsDiagnosticRemoteSupportSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/diagnosticRemoteSupportSettings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDiagnosticSettingsDiagnosticRemoteSupportSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -899,6 +931,7 @@ pub fn get_job(req: GetJobRequest) -> GetJobResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetJob", method: "Databoxedge/GetJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/jobs/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -922,6 +955,7 @@ pub fn get_monitoring_config(req: GetMonitoringConfigRequest) -> GetMonitoringCo
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetMonitoringConfig", method: "Databoxedge/GetMonitoringConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{roleName}/monitoringConfig/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("roleName", distilled.to_value(req.role_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMonitoringConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -945,6 +979,7 @@ pub fn get_operations_status(req: GetOperationsStatusRequest) -> GetOperationsSt
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetOperationsStatus", method: "Databoxedge/GetOperationsStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/operationsStatus/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOperationsStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -966,6 +1001,7 @@ pub fn get_order(req: GetOrderRequest) -> GetOrderResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetOrder", method: "Databoxedge/GetOrder", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/orders/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -988,6 +1024,7 @@ pub fn get_role(req: GetRoleRequest) -> Role
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetRole", method: "Databoxedge/GetRole", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], ["encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1010,6 +1047,7 @@ pub fn get_share(req: GetShareRequest) -> GetShareResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetShare", method: "Databoxedge/GetShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/shares/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1032,6 +1070,7 @@ pub fn get_storage_account(req: GetStorageAccountRequest) -> GetStorageAccountRe
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetStorageAccount", method: "Databoxedge/GetStorageAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("storageAccountName", distilled.to_value(req.storage_account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStorageAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1054,6 +1093,7 @@ pub fn get_storage_account_credentials(req: GetStorageAccountCredentialsRequest)
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetStorageAccountCredentials", method: "Databoxedge/GetStorageAccountCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccountCredentials/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], ["connectionString", "encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStorageAccountCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1076,6 +1116,7 @@ pub fn get_trigger(req: GetTriggerRequest) -> Trigger
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetTrigger", method: "Databoxedge/GetTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/triggers/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Trigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1098,6 +1139,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databoxedge.GetUser", method: "Databoxedge/GetUser", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/users/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], ["encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1127,6 +1169,7 @@ pub fn install_device_updates(req: InstallDeviceUpdatesRequest) -> InstallDevice
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databoxedge.InstallDeviceUpdates", method: "Databoxedge/InstallDeviceUpdates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/installUpdates")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => install_device_updates_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1151,6 +1194,7 @@ pub fn list_addon_by_role(req: ListAddonByRoleRequest) -> AddonList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListAddonByRole", method: "Databoxedge/ListAddonByRole", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{roleName}/addons")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("roleName", distilled.to_value(req.role_name)), ("nextLink", distilled.told(req.next_link))], [], ["encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddonList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1207,6 +1251,7 @@ pub fn list_alert_by_data_box_edge_device(req: ListAlertByDataBoxEdgeDeviceReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListAlertByDataBoxEdgeDevice", method: "Databoxedge/ListAlertByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/alerts")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AlertList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1260,6 +1305,7 @@ pub fn list_available_skus(req: ListAvailableSkusRequest) -> DataBoxEdgeSkuList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListAvailableSkus", method: "Databoxedge/ListAvailableSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataBoxEdge/availableSkus")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataBoxEdgeSkuList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1316,6 +1362,7 @@ pub fn list_bandwidth_schedule_by_data_box_edge_device(req: ListBandwidthSchedul
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListBandwidthScheduleByDataBoxEdgeDevice", method: "Databoxedge/ListBandwidthScheduleByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/bandwidthSchedules")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BandwidthSchedulesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1375,6 +1422,7 @@ pub fn list_container_by_storage_account(req: ListContainerByStorageAccountReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListContainerByStorageAccount", method: "Databoxedge/ListContainerByStorageAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}/containers")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("storageAccountName", distilled.to_value(req.storage_account_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ContainerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1432,6 +1480,7 @@ pub fn list_device_by_resource_group(req: ListDeviceByResourceGroupRequest) -> D
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListDeviceByResourceGroup", method: "Databoxedge/ListDeviceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataBoxEdgeDeviceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1487,6 +1536,7 @@ pub fn list_device_by_subscription(req: ListDeviceBySubscriptionRequest) -> Data
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListDeviceBySubscription", method: "Databoxedge/ListDeviceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataBoxEdgeDeviceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1545,6 +1595,7 @@ pub fn list_monitoring_config(req: ListMonitoringConfigRequest) -> MonitoringMet
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListMonitoringConfig", method: "Databoxedge/ListMonitoringConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{roleName}/monitoringConfig")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("roleName", distilled.to_value(req.role_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MonitoringMetricConfigurationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1601,6 +1652,7 @@ pub fn list_node_by_data_box_edge_device(req: ListNodeByDataBoxEdgeDeviceRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListNodeByDataBoxEdgeDevice", method: "Databoxedge/ListNodeByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/nodes")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NodeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1651,6 +1703,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationsList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListOperations", method: "Databoxedge/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataBoxEdge/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1708,6 +1761,7 @@ pub fn list_order_by_data_box_edge_device(req: ListOrderByDataBoxEdgeDeviceReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListOrderByDataBoxEdgeDevice", method: "Databoxedge/ListOrderByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/orders")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OrderList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1763,6 +1817,7 @@ pub fn list_order_dc_access_code(req: ListOrderDCAccessCodeRequest) -> DCAccessC
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databoxedge.ListOrderDCAccessCode", method: "Databoxedge/ListOrderDCAccessCode", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/orders/default/listDCAccessCode")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DCAccessCode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1785,6 +1840,7 @@ pub fn list_role_by_data_box_edge_device(req: ListRoleByDataBoxEdgeDeviceRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListRoleByDataBoxEdgeDevice", method: "Databoxedge/ListRoleByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("nextLink", distilled.told(req.next_link))], [], ["encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RoleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1842,6 +1898,7 @@ pub fn list_share_by_data_box_edge_device(req: ListShareByDataBoxEdgeDeviceReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListShareByDataBoxEdgeDevice", method: "Databoxedge/ListShareByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/shares")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ShareList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1899,6 +1956,7 @@ pub fn list_storage_account_by_data_box_edge_device(req: ListStorageAccountByDat
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListStorageAccountByDataBoxEdgeDevice", method: "Databoxedge/ListStorageAccountByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageAccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1956,6 +2014,7 @@ pub fn list_storage_account_credentials_by_data_box_edge_device(req: ListStorage
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListStorageAccountCredentialsByDataBoxEdgeDevice", method: "Databoxedge/ListStorageAccountCredentialsByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccountCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("nextLink", distilled.told(req.next_link))], [], ["connectionString", "encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageAccountCredentialList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2015,6 +2074,7 @@ pub fn list_trigger_by_data_box_edge_device(req: ListTriggerByDataBoxEdgeDeviceR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListTriggerByDataBoxEdgeDevice", method: "Databoxedge/ListTriggerByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/triggers")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TriggerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2074,6 +2134,7 @@ pub fn list_user_by_data_box_edge_device(req: ListUserByDataBoxEdgeDeviceRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-12-01")? }
     let op = described(distilled.Operation { name: "Databoxedge.ListUserByDataBoxEdgeDevice", method: "Databoxedge/ListUserByDataBoxEdgeDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/users")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], ["encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2146,6 +2207,7 @@ pub fn monitoring_config_create_or_update(req: MonitoringConfigCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.MonitoringConfigCreateOrUpdate", method: "Databoxedge/MonitoringConfigCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{roleName}/monitoringConfig/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.role_name", .Str(req.role_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("roleName", distilled.to_value(req.role_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => monitoring_config_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2181,6 +2243,7 @@ pub fn orders_create_or_update(req: OrdersCreateOrUpdateRequest) -> OrdersCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.OrdersCreateOrUpdate", method: "Databoxedge/OrdersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/orders/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => orders_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2214,6 +2277,7 @@ pub fn refresh_container(req: RefreshContainerRequest) -> RefreshContainerRespon
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databoxedge.RefreshContainer", method: "Databoxedge/RefreshContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}/containers/{containerName}/refresh")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone())), ("azure.container_name", .Str(req.container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("storageAccountName", distilled.to_value(req.storage_account_name)), ("containerName", distilled.to_value(req.container_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => refresh_container_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2245,6 +2309,7 @@ pub fn refresh_share(req: RefreshShareRequest) -> RefreshShareResponse
     distilled.push_query(mut target, "api-version", "2023-12-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Databoxedge.RefreshShare", method: "Databoxedge/RefreshShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/shares/{name}/refresh")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => refresh_share_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2270,6 +2335,7 @@ pub fn roles_create_or_update(req: RolesCreateOrUpdateRequest) -> Role
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.RolesCreateOrUpdate", method: "Databoxedge/RolesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/roles/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], ["encryptionCertThumbprint", "value"], ["encryptionCertThumbprint", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2307,6 +2373,7 @@ pub fn shares_create_or_update(req: SharesCreateOrUpdateRequest) -> SharesCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.SharesCreateOrUpdate", method: "Databoxedge/SharesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/shares/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => shares_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2343,6 +2410,7 @@ pub fn storage_account_credentials_create_or_update(req: StorageAccountCredentia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.StorageAccountCredentialsCreateOrUpdate", method: "Databoxedge/StorageAccountCredentialsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccountCredentials/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], ["connectionString", "encryptionCertThumbprint", "value"], ["connectionString", "encryptionCertThumbprint", "value"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => storage_account_credentials_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2380,6 +2448,7 @@ pub fn storage_accounts_create_or_update(req: StorageAccountsCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.StorageAccountsCreateOrUpdate", method: "Databoxedge/StorageAccountsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/storageAccounts/{storageAccountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.storage_account_name", .Str(req.storage_account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("storageAccountName", distilled.to_value(req.storage_account_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => storage_accounts_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2405,6 +2474,7 @@ pub fn triggers_create_or_update(req: TriggersCreateOrUpdateRequest) -> Trigger
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.TriggersCreateOrUpdate", method: "Databoxedge/TriggersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/triggers/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Trigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2439,6 +2509,7 @@ pub fn trigger_support_package_support_package(req: TriggerSupportPackageSupport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.TriggerSupportPackageSupportPackage", method: "Databoxedge/TriggerSupportPackageSupportPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/triggerSupportPackage")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => trigger_support_package_support_package_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2467,6 +2538,7 @@ pub fn update_device(req: UpdateDeviceRequest) -> UpdateDeviceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.UpdateDevice", method: "Databoxedge/UpdateDevice", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2498,6 +2570,7 @@ pub fn update_device_extended_information(req: UpdateDeviceExtendedInformationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.UpdateDeviceExtendedInformation", method: "Databoxedge/UpdateDeviceExtendedInformation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/updateExtendedInformation")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], ["encryptionCertThumbprint", "encryptionKey", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateDeviceExtendedInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2533,6 +2606,7 @@ pub fn update_diagnostic_settings_diagnostic_proactive_log_collection_settings(r
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.UpdateDiagnosticSettingsDiagnosticProactiveLogCollectionSettings", method: "Databoxedge/UpdateDiagnosticSettingsDiagnosticProactiveLogCollectionSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/diagnosticProactiveLogCollectionSettings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_diagnostic_settings_diagnostic_proactive_log_collection_settings_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2568,6 +2642,7 @@ pub fn update_diagnostic_settings_diagnostic_remote_support_settings(req: Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.UpdateDiagnosticSettingsDiagnosticRemoteSupportSettings", method: "Databoxedge/UpdateDiagnosticSettingsDiagnosticRemoteSupportSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/diagnosticRemoteSupportSettings/default")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_diagnostic_settings_diagnostic_remote_support_settings_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2595,6 +2670,7 @@ pub fn upload_device_certificate(req: UploadDeviceCertificateRequest) -> UploadC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.UploadDeviceCertificate", method: "Databoxedge/UploadDeviceCertificate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/uploadCertificate")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UploadCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2632,6 +2708,7 @@ pub fn users_create_or_update(req: UsersCreateOrUpdateRequest) -> UsersCreateOrU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Databoxedge.UsersCreateOrUpdate", method: "Databoxedge/UsersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataBoxEdge/dataBoxEdgeDevices/{deviceName}/users/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataBoxEdge")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.device_name", .Str(req.device_name.clone())), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("deviceName", distilled.to_value(req.device_name)), ("name", distilled.to_value(req.name))], ["encryptionCertThumbprint", "value"], ["encryptionCertThumbprint", "value"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => users_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -30,6 +30,7 @@ pub fn check_member_groups(req: CheckMemberGroupsRequest) -> CheckMemberGroupsRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberGroups", method: "GroupSettingTemplates/CheckMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/{groupSettingTemplateId}/checkMemberGroups")), ("microsoft_graph.group_setting_template_id", .Str(req.group_setting_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingTemplateId", distilled.to_value(req.group_setting_template_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -87,6 +88,7 @@ pub fn check_member_objects(req: CheckMemberObjectsRequest) -> CheckMemberObject
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberObjects", method: "GroupSettingTemplates/CheckMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/{groupSettingTemplateId}/checkMemberObjects")), ("microsoft_graph.group_setting_template_id", .Str(req.group_setting_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingTemplateId", distilled.to_value(req.group_setting_template_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -146,6 +148,7 @@ pub fn create_group_setting_template(req: CreateGroupSettingTemplateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateGroupSettingTemplate", method: "GroupSettingTemplates/CreateGroupSettingTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateGroupSettingTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -165,6 +168,7 @@ pub fn delete_group_setting_template(req: DeleteGroupSettingTemplateRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteGroupSettingTemplate", method: "GroupSettingTemplates/DeleteGroupSettingTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/{groupSettingTemplateId}")), ("microsoft_graph.group_setting_template_id", .Str(req.group_setting_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingTemplateId", distilled.to_value(req.group_setting_template_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -212,6 +216,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "GroupSettingTemplates/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/delta()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -269,6 +274,7 @@ pub fn get_available_extension_properties(req: GetAvailableExtensionPropertiesRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAvailableExtensionProperties", method: "GroupSettingTemplates/GetAvailableExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/getAvailableExtensionProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAvailableExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -326,6 +332,7 @@ pub fn get_by_ids(req: GetByIdsRequest) -> GetByIdsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByIds", method: "GroupSettingTemplates/GetByIds", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/getByIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -380,6 +387,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "GroupSettingTemplates/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -407,6 +415,7 @@ pub fn get_group_setting_template(req: GetGroupSettingTemplateRequest) -> GetGro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetGroupSettingTemplate", method: "GroupSettingTemplates/GetGroupSettingTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/{groupSettingTemplateId}")), ("microsoft_graph.group_setting_template_id", .Str(req.group_setting_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingTemplateId", distilled.to_value(req.group_setting_template_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetGroupSettingTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -435,6 +444,7 @@ pub fn get_member_groups(req: GetMemberGroupsRequest) -> GetMemberGroupsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberGroups", method: "GroupSettingTemplates/GetMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/{groupSettingTemplateId}/getMemberGroups")), ("microsoft_graph.group_setting_template_id", .Str(req.group_setting_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingTemplateId", distilled.to_value(req.group_setting_template_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -495,6 +505,7 @@ pub fn get_member_objects(req: GetMemberObjectsRequest) -> GetMemberObjectsRespo
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberObjects", method: "GroupSettingTemplates/GetMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/{groupSettingTemplateId}/getMemberObjects")), ("microsoft_graph.group_setting_template_id", .Str(req.group_setting_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingTemplateId", distilled.to_value(req.group_setting_template_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -576,6 +587,7 @@ pub fn list_group_setting_template(req: ListGroupSettingTemplateRequest) -> List
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListGroupSettingTemplate", method: "GroupSettingTemplates/ListGroupSettingTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListGroupSettingTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -633,6 +645,7 @@ pub fn restore(req: RestoreRequest) -> Option<DirectoryObject>
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Restore", method: "GroupSettingTemplates/Restore", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/{groupSettingTemplateId}/restore")), ("microsoft_graph.group_setting_template_id", .Str(req.group_setting_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingTemplateId", distilled.to_value(req.group_setting_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<DirectoryObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -659,6 +672,7 @@ pub fn update_group_setting_template(req: UpdateGroupSettingTemplateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateGroupSettingTemplate", method: "GroupSettingTemplates/UpdateGroupSettingTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/{groupSettingTemplateId}")), ("microsoft_graph.group_setting_template_id", .Str(req.group_setting_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupSettingTemplateId", distilled.to_value(req.group_setting_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateGroupSettingTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -692,6 +706,7 @@ pub fn validate_properties(req: ValidatePropertiesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ValidateProperties", method: "GroupSettingTemplates/ValidateProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/groupSettingTemplates/validateProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

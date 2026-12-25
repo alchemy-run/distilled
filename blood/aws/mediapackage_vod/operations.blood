@@ -41,6 +41,7 @@ pub fn configure_logs(req: ConfigureLogsRequest) -> ConfigureLogsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.ConfigureLogs", method: "MediaPackageVod/ConfigureLogs", system: "aws-api", attributes: [("url.template", .Str("/packaging_groups/{Id}/configure_logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => configure_logs_match(f) }, { res, mode => distilled.json_body<ConfigureLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn create_asset(req: CreateAssetRequest) -> CreateAssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.CreateAsset", method: "MediaPackageVod/CreateAsset", system: "aws-api", attributes: [("url.template", .Str("/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_asset_match(f) }, { res, mode => distilled.json_body<CreateAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn create_packaging_configuration(req: CreatePackagingConfigurationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.CreatePackagingConfiguration", method: "MediaPackageVod/CreatePackagingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/packaging_configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_packaging_configuration_match(f) }, { res, mode => distilled.json_body<CreatePackagingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +193,7 @@ pub fn create_packaging_group(req: CreatePackagingGroupRequest) -> CreatePackagi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.CreatePackagingGroup", method: "MediaPackageVod/CreatePackagingGroup", system: "aws-api", attributes: [("url.template", .Str("/packaging_groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_packaging_group_match(f) }, { res, mode => distilled.json_body<CreatePackagingGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +234,7 @@ pub fn delete_asset(req: DeleteAssetRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.DeleteAsset", method: "MediaPackageVod/DeleteAsset", system: "aws-api", attributes: [("url.template", .Str("/assets/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +275,7 @@ pub fn delete_packaging_configuration(req: DeletePackagingConfigurationRequest) 
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.DeletePackagingConfiguration", method: "MediaPackageVod/DeletePackagingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/packaging_configurations/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_packaging_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +316,7 @@ pub fn delete_packaging_group(req: DeletePackagingGroupRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.DeletePackagingGroup", method: "MediaPackageVod/DeletePackagingGroup", system: "aws-api", attributes: [("url.template", .Str("/packaging_groups/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_packaging_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +357,7 @@ pub fn describe_asset(req: DescribeAssetRequest) -> DescribeAssetResponse
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.DescribeAsset", method: "MediaPackageVod/DescribeAsset", system: "aws-api", attributes: [("url.template", .Str("/assets/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_asset_match(f) }, { res, mode => distilled.json_body<DescribeAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +398,7 @@ pub fn describe_packaging_configuration(req: DescribePackagingConfigurationReque
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.DescribePackagingConfiguration", method: "MediaPackageVod/DescribePackagingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/packaging_configurations/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_packaging_configuration_match(f) }, { res, mode => distilled.json_body<DescribePackagingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +439,7 @@ pub fn describe_packaging_group(req: DescribePackagingGroupRequest) -> DescribeP
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.DescribePackagingGroup", method: "MediaPackageVod/DescribePackagingGroup", system: "aws-api", attributes: [("url.template", .Str("/packaging_groups/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_packaging_group_match(f) }, { res, mode => distilled.json_body<DescribePackagingGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -478,6 +488,7 @@ pub fn list_assets(req: ListAssetsRequest) -> ListAssetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.ListAssets", method: "MediaPackageVod/ListAssets", system: "aws-api", attributes: [("url.template", .Str("/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("packagingGroupId", distilled.told(req.packaging_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assets_match(f) }, { res, mode => distilled.json_body<ListAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +571,7 @@ pub fn list_packaging_configurations(req: ListPackagingConfigurationsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.ListPackagingConfigurations", method: "MediaPackageVod/ListPackagingConfigurations", system: "aws-api", attributes: [("url.template", .Str("/packaging_configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("packagingGroupId", distilled.told(req.packaging_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_packaging_configurations_match(f) }, { res, mode => distilled.json_body<ListPackagingConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +651,7 @@ pub fn list_packaging_groups(req: ListPackagingGroupsRequest) -> ListPackagingGr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.ListPackagingGroups", method: "MediaPackageVod/ListPackagingGroups", system: "aws-api", attributes: [("url.template", .Str("/packaging_groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_packaging_groups_match(f) }, { res, mode => distilled.json_body<ListPackagingGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +709,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.ListTagsForResource", method: "MediaPackageVod/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -717,6 +731,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.TagResource", method: "MediaPackageVod/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -733,6 +748,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.UntagResource", method: "MediaPackageVod/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -772,6 +788,7 @@ pub fn update_packaging_group(req: UpdatePackagingGroupRequest) -> UpdatePackagi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MediaPackageVod.UpdatePackagingGroup", method: "MediaPackageVod/UpdatePackagingGroup", system: "aws-api", attributes: [("url.template", .Str("/packaging_groups/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_packaging_group_match(f) }, { res, mode => distilled.json_body<UpdatePackagingGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

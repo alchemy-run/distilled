@@ -49,6 +49,7 @@ pub fn add_region(req: AddRegionRequest) -> AddRegionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.AddRegion", method: "SSOAdmin/AddRegion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_region_match(f) }, { res, mode => distilled.json_body<AddRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn attach_customer_managed_policy_reference_to_permission_set(req: AttachCus
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.AttachCustomerManagedPolicyReferenceToPermissionSet", method: "SSOAdmin/AttachCustomerManagedPolicyReferenceToPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_customer_managed_policy_reference_to_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn attach_managed_policy_to_permission_set(req: AttachManagedPolicyToPermiss
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.AttachManagedPolicyToPermissionSet", method: "SSOAdmin/AttachManagedPolicyToPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_managed_policy_to_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +203,7 @@ pub fn create_account_assignment(req: CreateAccountAssignmentRequest) -> CreateA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.CreateAccountAssignment", method: "SSOAdmin/CreateAccountAssignment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_assignment_match(f) }, { res, mode => distilled.json_body<CreateAccountAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +263,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.CreateApplication", method: "SSOAdmin/CreateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +309,7 @@ pub fn create_application_assignment(req: CreateApplicationAssignmentRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.CreateApplicationAssignment", method: "SSOAdmin/CreateApplicationAssignment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_assignment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +360,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.CreateInstance", method: "SSOAdmin/CreateInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_match(f) }, { res, mode => distilled.json_body<CreateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +409,7 @@ pub fn create_instance_access_control_attribute_configuration(req: CreateInstanc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.CreateInstanceAccessControlAttributeConfiguration", method: "SSOAdmin/CreateInstanceAccessControlAttributeConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_access_control_attribute_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +459,7 @@ pub fn create_permission_set(req: CreatePermissionSetRequest) -> CreatePermissio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.CreatePermissionSet", method: "SSOAdmin/CreatePermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_permission_set_match(f) }, { res, mode => distilled.json_body<CreatePermissionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +513,7 @@ pub fn create_trusted_token_issuer(req: CreateTrustedTokenIssuerRequest) -> Crea
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.CreateTrustedTokenIssuer", method: "SSOAdmin/CreateTrustedTokenIssuer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trusted_token_issuer_match(f) }, { res, mode => distilled.json_body<CreateTrustedTokenIssuerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +563,7 @@ pub fn delete_account_assignment(req: DeleteAccountAssignmentRequest) -> DeleteA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteAccountAssignment", method: "SSOAdmin/DeleteAccountAssignment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_assignment_match(f) }, { res, mode => distilled.json_body<DeleteAccountAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +606,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteApplication", method: "SSOAdmin/DeleteApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +649,7 @@ pub fn delete_application_access_scope(req: DeleteApplicationAccessScopeRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteApplicationAccessScope", method: "SSOAdmin/DeleteApplicationAccessScope", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_access_scope_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +694,7 @@ pub fn delete_application_assignment(req: DeleteApplicationAssignmentRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteApplicationAssignment", method: "SSOAdmin/DeleteApplicationAssignment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_assignment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +737,7 @@ pub fn delete_application_authentication_method(req: DeleteApplicationAuthentica
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteApplicationAuthenticationMethod", method: "SSOAdmin/DeleteApplicationAuthenticationMethod", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_authentication_method_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +780,7 @@ pub fn delete_application_grant(req: DeleteApplicationGrantRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteApplicationGrant", method: "SSOAdmin/DeleteApplicationGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +823,7 @@ pub fn delete_inline_policy_from_permission_set(req: DeleteInlinePolicyFromPermi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteInlinePolicyFromPermissionSet", method: "SSOAdmin/DeleteInlinePolicyFromPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inline_policy_from_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +866,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteInstance", method: "SSOAdmin/DeleteInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +912,7 @@ pub fn delete_instance_access_control_attribute_configuration(req: DeleteInstanc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteInstanceAccessControlAttributeConfiguration", method: "SSOAdmin/DeleteInstanceAccessControlAttributeConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_access_control_attribute_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +955,7 @@ pub fn delete_permissions_boundary_from_permission_set(req: DeletePermissionsBou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeletePermissionsBoundaryFromPermissionSet", method: "SSOAdmin/DeletePermissionsBoundaryFromPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_permissions_boundary_from_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -978,6 +998,7 @@ pub fn delete_permission_set(req: DeletePermissionSetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeletePermissionSet", method: "SSOAdmin/DeletePermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1042,7 @@ pub fn delete_trusted_token_issuer(req: DeleteTrustedTokenIssuerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DeleteTrustedTokenIssuer", method: "SSOAdmin/DeleteTrustedTokenIssuer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trusted_token_issuer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1062,6 +1084,7 @@ pub fn describe_account_assignment_creation_status(req: DescribeAccountAssignmen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribeAccountAssignmentCreationStatus", method: "SSOAdmin/DescribeAccountAssignmentCreationStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_assignment_creation_status_match(f) }, { res, mode => distilled.json_body<DescribeAccountAssignmentCreationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1102,6 +1125,7 @@ pub fn describe_account_assignment_deletion_status(req: DescribeAccountAssignmen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribeAccountAssignmentDeletionStatus", method: "SSOAdmin/DescribeAccountAssignmentDeletionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_assignment_deletion_status_match(f) }, { res, mode => distilled.json_body<DescribeAccountAssignmentDeletionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1142,6 +1166,7 @@ pub fn describe_application(req: DescribeApplicationRequest) -> DescribeApplicat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribeApplication", method: "SSOAdmin/DescribeApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_application_match(f) }, { res, mode => distilled.json_body<DescribeApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1186,6 +1211,7 @@ pub fn describe_application_assignment(req: DescribeApplicationAssignmentRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribeApplicationAssignment", method: "SSOAdmin/DescribeApplicationAssignment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_application_assignment_match(f) }, { res, mode => distilled.json_body<DescribeApplicationAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1252,7 @@ pub fn describe_application_provider(req: DescribeApplicationProviderRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribeApplicationProvider", method: "SSOAdmin/DescribeApplicationProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_application_provider_match(f) }, { res, mode => distilled.json_body<DescribeApplicationProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1271,6 +1298,7 @@ pub fn describe_instance(req: DescribeInstanceRequest) -> DescribeInstanceRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribeInstance", method: "SSOAdmin/DescribeInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_match(f) }, { res, mode => distilled.json_body<DescribeInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1314,6 +1342,7 @@ pub fn describe_instance_access_control_attribute_configuration(req: DescribeIns
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribeInstanceAccessControlAttributeConfiguration", method: "SSOAdmin/DescribeInstanceAccessControlAttributeConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_access_control_attribute_configuration_match(f) }, { res, mode => distilled.json_body<DescribeInstanceAccessControlAttributeConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1354,6 +1383,7 @@ pub fn describe_permission_set(req: DescribePermissionSetRequest) -> DescribePer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribePermissionSet", method: "SSOAdmin/DescribePermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_permission_set_match(f) }, { res, mode => distilled.json_body<DescribePermissionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1394,6 +1424,7 @@ pub fn describe_permission_set_provisioning_status(req: DescribePermissionSetPro
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribePermissionSetProvisioningStatus", method: "SSOAdmin/DescribePermissionSetProvisioningStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_permission_set_provisioning_status_match(f) }, { res, mode => distilled.json_body<DescribePermissionSetProvisioningStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1475,7 @@ pub fn describe_region(req: DescribeRegionRequest) -> DescribeRegionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribeRegion", method: "SSOAdmin/DescribeRegion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_region_match(f) }, { res, mode => distilled.json_body<DescribeRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1518,7 @@ pub fn describe_trusted_token_issuer(req: DescribeTrustedTokenIssuerRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DescribeTrustedTokenIssuer", method: "SSOAdmin/DescribeTrustedTokenIssuer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trusted_token_issuer_match(f) }, { res, mode => distilled.json_body<DescribeTrustedTokenIssuerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1528,6 +1561,7 @@ pub fn detach_customer_managed_policy_reference_from_permission_set(req: DetachC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DetachCustomerManagedPolicyReferenceFromPermissionSet", method: "SSOAdmin/DetachCustomerManagedPolicyReferenceFromPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_customer_managed_policy_reference_from_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1572,6 +1606,7 @@ pub fn detach_managed_policy_from_permission_set(req: DetachManagedPolicyFromPer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.DetachManagedPolicyFromPermissionSet", method: "SSOAdmin/DetachManagedPolicyFromPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_managed_policy_from_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1649,7 @@ pub fn get_application_access_scope(req: GetApplicationAccessScopeRequest) -> Ge
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.GetApplicationAccessScope", method: "SSOAdmin/GetApplicationAccessScope", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_access_scope_match(f) }, { res, mode => distilled.json_body<GetApplicationAccessScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1653,6 +1689,7 @@ pub fn get_application_assignment_configuration(req: GetApplicationAssignmentCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.GetApplicationAssignmentConfiguration", method: "SSOAdmin/GetApplicationAssignmentConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_assignment_configuration_match(f) }, { res, mode => distilled.json_body<GetApplicationAssignmentConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1730,7 @@ pub fn get_application_authentication_method(req: GetApplicationAuthenticationMe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.GetApplicationAuthenticationMethod", method: "SSOAdmin/GetApplicationAuthenticationMethod", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_authentication_method_match(f) }, { res, mode => distilled.json_body<GetApplicationAuthenticationMethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1733,6 +1771,7 @@ pub fn get_application_grant(req: GetApplicationGrantRequest) -> GetApplicationG
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.GetApplicationGrant", method: "SSOAdmin/GetApplicationGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_grant_match(f) }, { res, mode => distilled.json_body<GetApplicationGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1776,6 +1815,7 @@ pub fn get_application_session_configuration(req: GetApplicationSessionConfigura
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.GetApplicationSessionConfiguration", method: "SSOAdmin/GetApplicationSessionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_session_configuration_match(f) }, { res, mode => distilled.json_body<GetApplicationSessionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1816,6 +1856,7 @@ pub fn get_inline_policy_for_permission_set(req: GetInlinePolicyForPermissionSet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.GetInlinePolicyForPermissionSet", method: "SSOAdmin/GetInlinePolicyForPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inline_policy_for_permission_set_match(f) }, { res, mode => distilled.json_body<GetInlinePolicyForPermissionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1856,6 +1897,7 @@ pub fn get_permissions_boundary_for_permission_set(req: GetPermissionsBoundaryFo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.GetPermissionsBoundaryForPermissionSet", method: "SSOAdmin/GetPermissionsBoundaryForPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_permissions_boundary_for_permission_set_match(f) }, { res, mode => distilled.json_body<GetPermissionsBoundaryForPermissionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1899,6 +1941,7 @@ pub fn list_account_assignment_creation_status(req: ListAccountAssignmentCreatio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListAccountAssignmentCreationStatus", method: "SSOAdmin/ListAccountAssignmentCreationStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_assignment_creation_status_match(f) }, { res, mode => distilled.json_body<ListAccountAssignmentCreationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1976,6 +2019,7 @@ pub fn list_account_assignment_deletion_status(req: ListAccountAssignmentDeletio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListAccountAssignmentDeletionStatus", method: "SSOAdmin/ListAccountAssignmentDeletionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_assignment_deletion_status_match(f) }, { res, mode => distilled.json_body<ListAccountAssignmentDeletionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2054,6 +2098,7 @@ pub fn list_account_assignments(req: ListAccountAssignmentsRequest) -> ListAccou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListAccountAssignments", method: "SSOAdmin/ListAccountAssignments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_assignments_match(f) }, { res, mode => distilled.json_body<ListAccountAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2135,6 +2180,7 @@ pub fn list_account_assignments_for_principal(req: ListAccountAssignmentsForPrin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListAccountAssignmentsForPrincipal", method: "SSOAdmin/ListAccountAssignmentsForPrincipal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_assignments_for_principal_match(f) }, { res, mode => distilled.json_body<ListAccountAssignmentsForPrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2213,6 +2259,7 @@ pub fn list_accounts_for_provisioned_permission_set(req: ListAccountsForProvisio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListAccountsForProvisionedPermissionSet", method: "SSOAdmin/ListAccountsForProvisionedPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_for_provisioned_permission_set_match(f) }, { res, mode => distilled.json_body<ListAccountsForProvisionedPermissionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2288,6 +2335,7 @@ pub fn list_application_access_scopes(req: ListApplicationAccessScopesRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListApplicationAccessScopes", method: "SSOAdmin/ListApplicationAccessScopes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_access_scopes_match(f) }, { res, mode => distilled.json_body<ListApplicationAccessScopesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2363,6 +2411,7 @@ pub fn list_application_assignments(req: ListApplicationAssignmentsRequest) -> L
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListApplicationAssignments", method: "SSOAdmin/ListApplicationAssignments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_assignments_match(f) }, { res, mode => distilled.json_body<ListApplicationAssignmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2445,6 +2494,7 @@ pub fn list_application_assignments_for_principal(req: ListApplicationAssignment
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListApplicationAssignmentsForPrincipal", method: "SSOAdmin/ListApplicationAssignmentsForPrincipal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_assignments_for_principal_match(f) }, { res, mode => distilled.json_body<ListApplicationAssignmentsForPrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2519,6 +2569,7 @@ pub fn list_application_authentication_methods(req: ListApplicationAuthenticatio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListApplicationAuthenticationMethods", method: "SSOAdmin/ListApplicationAuthenticationMethods", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_authentication_methods_match(f) }, { res, mode => distilled.json_body<ListApplicationAuthenticationMethodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2593,6 +2644,7 @@ pub fn list_application_grants(req: ListApplicationGrantsRequest) -> ListApplica
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListApplicationGrants", method: "SSOAdmin/ListApplicationGrants", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_grants_match(f) }, { res, mode => distilled.json_body<ListApplicationGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2666,6 +2718,7 @@ pub fn list_application_providers(req: ListApplicationProvidersRequest) -> ListA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListApplicationProviders", method: "SSOAdmin/ListApplicationProviders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_providers_match(f) }, { res, mode => distilled.json_body<ListApplicationProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2744,6 +2797,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListApplications", method: "SSOAdmin/ListApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2819,6 +2873,7 @@ pub fn list_customer_managed_policy_references_in_permission_set(req: ListCustom
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListCustomerManagedPolicyReferencesInPermissionSet", method: "SSOAdmin/ListCustomerManagedPolicyReferencesInPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_managed_policy_references_in_permission_set_match(f) }, { res, mode => distilled.json_body<ListCustomerManagedPolicyReferencesInPermissionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2894,6 +2949,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListInstances", method: "SSOAdmin/ListInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2970,6 +3026,7 @@ pub fn list_managed_policies_in_permission_set(req: ListManagedPoliciesInPermiss
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListManagedPoliciesInPermissionSet", method: "SSOAdmin/ListManagedPoliciesInPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_policies_in_permission_set_match(f) }, { res, mode => distilled.json_body<ListManagedPoliciesInPermissionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3047,6 +3104,7 @@ pub fn list_permission_set_provisioning_status(req: ListPermissionSetProvisionin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListPermissionSetProvisioningStatus", method: "SSOAdmin/ListPermissionSetProvisioningStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permission_set_provisioning_status_match(f) }, { res, mode => distilled.json_body<ListPermissionSetProvisioningStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3122,6 +3180,7 @@ pub fn list_permission_sets(req: ListPermissionSetsRequest) -> ListPermissionSet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListPermissionSets", method: "SSOAdmin/ListPermissionSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permission_sets_match(f) }, { res, mode => distilled.json_body<ListPermissionSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3200,6 +3259,7 @@ pub fn list_permission_sets_provisioned_to_account(req: ListPermissionSetsProvis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListPermissionSetsProvisionedToAccount", method: "SSOAdmin/ListPermissionSetsProvisionedToAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permission_sets_provisioned_to_account_match(f) }, { res, mode => distilled.json_body<ListPermissionSetsProvisionedToAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3282,6 +3342,7 @@ pub fn list_regions(req: ListRegionsRequest) -> ListRegionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListRegions", method: "SSOAdmin/ListRegions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_regions_match(f) }, { res, mode => distilled.json_body<ListRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3356,6 +3417,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListTagsForResource", method: "SSOAdmin/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3430,6 +3492,7 @@ pub fn list_trusted_token_issuers(req: ListTrustedTokenIssuersRequest) -> ListTr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ListTrustedTokenIssuers", method: "SSOAdmin/ListTrustedTokenIssuers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trusted_token_issuers_match(f) }, { res, mode => distilled.json_body<ListTrustedTokenIssuersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3506,6 +3569,7 @@ pub fn provision_permission_set(req: ProvisionPermissionSetRequest) -> Provision
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.ProvisionPermissionSet", method: "SSOAdmin/ProvisionPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => provision_permission_set_match(f) }, { res, mode => distilled.json_body<ProvisionPermissionSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3550,6 +3614,7 @@ pub fn put_application_access_scope(req: PutApplicationAccessScopeRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.PutApplicationAccessScope", method: "SSOAdmin/PutApplicationAccessScope", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_application_access_scope_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3599,6 +3664,7 @@ pub fn put_application_assignment_configuration(req: PutApplicationAssignmentCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.PutApplicationAssignmentConfiguration", method: "SSOAdmin/PutApplicationAssignmentConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_application_assignment_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3642,6 +3708,7 @@ pub fn put_application_authentication_method(req: PutApplicationAuthenticationMe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.PutApplicationAuthenticationMethod", method: "SSOAdmin/PutApplicationAuthenticationMethod", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_application_authentication_method_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3714,6 +3781,7 @@ pub fn put_application_grant(req: PutApplicationGrantRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.PutApplicationGrant", method: "SSOAdmin/PutApplicationGrant", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_application_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3760,6 +3828,7 @@ pub fn put_application_session_configuration(req: PutApplicationSessionConfigura
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.PutApplicationSessionConfiguration", method: "SSOAdmin/PutApplicationSessionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_application_session_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3807,6 +3876,7 @@ pub fn put_inline_policy_to_permission_set(req: PutInlinePolicyToPermissionSetRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.PutInlinePolicyToPermissionSet", method: "SSOAdmin/PutInlinePolicyToPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_inline_policy_to_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3852,6 +3922,7 @@ pub fn put_permissions_boundary_to_permission_set(req: PutPermissionsBoundaryToP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.PutPermissionsBoundaryToPermissionSet", method: "SSOAdmin/PutPermissionsBoundaryToPermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_permissions_boundary_to_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3905,6 +3976,7 @@ pub fn remove_region(req: RemoveRegionRequest) -> RemoveRegionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.RemoveRegion", method: "SSOAdmin/RemoveRegion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_region_match(f) }, { res, mode => distilled.json_body<RemoveRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3949,6 +4021,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.TagResource", method: "SSOAdmin/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3993,6 +4066,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.UntagResource", method: "SSOAdmin/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4038,6 +4112,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.UpdateApplication", method: "SSOAdmin/UpdateApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4092,6 +4167,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.UpdateInstance", method: "SSOAdmin/UpdateInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4141,6 +4217,7 @@ pub fn update_instance_access_control_attribute_configuration(req: UpdateInstanc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.UpdateInstanceAccessControlAttributeConfiguration", method: "SSOAdmin/UpdateInstanceAccessControlAttributeConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_access_control_attribute_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4186,6 +4263,7 @@ pub fn update_permission_set(req: UpdatePermissionSetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.UpdatePermissionSet", method: "SSOAdmin/UpdatePermissionSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_permission_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4232,6 +4310,7 @@ pub fn update_trusted_token_issuer(req: UpdateTrustedTokenIssuerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSOAdmin.UpdateTrustedTokenIssuer", method: "SSOAdmin/UpdateTrustedTokenIssuer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trusted_token_issuer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

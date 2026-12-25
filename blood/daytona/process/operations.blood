@@ -26,6 +26,7 @@ pub fn create_pty_session(req: CreatePtySessionRequest) -> PtyCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreatePtySession", method: "Process/CreatePtySession", system: "daytona-api", attributes: [("url.template", .Str("/process/pty"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<PtyCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_session(req: CreateSessionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateSession", method: "Process/CreateSession", system: "daytona-api", attributes: [("url.template", .Str("/process/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn delete_pty_session(req: DeletePtySessionRequest) -> Map<str, std.json.Val
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Daytona.DeletePtySession", method: "Process/DeletePtySession", system: "daytona-api", attributes: [("url.template", .Str("/process/pty/{sessionId}")), ("daytona.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn delete_session(req: DeleteSessionRequest) -> ()
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Daytona.DeleteSession", method: "Process/DeleteSession", system: "daytona-api", attributes: [("url.template", .Str("/process/session/{sessionId}")), ("daytona.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +111,7 @@ pub fn execute_command(req: ExecuteCommandRequest) -> ExecuteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.ExecuteCommand", method: "Process/ExecuteCommand", system: "daytona-api", attributes: [("url.template", .Str("/process/execute"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<ExecuteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -125,6 +130,7 @@ pub fn get_entrypoint_logs(req: GetEntrypointLogsRequest) -> SessionCommandLogsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetEntrypointLogs", method: "Process/GetEntrypointLogs", system: "daytona-api", attributes: [("url.template", .Str("/process/session/entrypoint/logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("follow", distilled.told(req.follow))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<SessionCommandLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -139,6 +145,7 @@ pub fn get_entrypoint_session(req: GetEntrypointSessionRequest) -> Session
     let target: str = "/process/session/entrypoint"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetEntrypointSession", method: "Process/GetEntrypointSession", system: "daytona-api", attributes: [("url.template", .Str("/process/session/entrypoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -154,6 +161,7 @@ pub fn get_pty_session(req: GetPtySessionRequest) -> PtySessionInfo
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetPtySession", method: "Process/GetPtySession", system: "daytona-api", attributes: [("url.template", .Str("/process/pty/{sessionId}")), ("daytona.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<PtySessionInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -174,6 +182,7 @@ pub fn get_session(req: GetSessionRequest) -> Session
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetSession", method: "Process/GetSession", system: "daytona-api", attributes: [("url.template", .Str("/process/session/{sessionId}")), ("daytona.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +209,7 @@ pub fn get_session_command(req: GetSessionCommandRequest) -> Command
     distilled.push_label(mut target, "commandId", req.command_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetSessionCommand", method: "Process/GetSessionCommand", system: "daytona-api", attributes: [("url.template", .Str("/process/session/{sessionId}/command/{commandId}")), ("daytona.session_id", .Str(req.session_id.clone())), ("daytona.command_id", .Str(req.command_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("commandId", distilled.to_value(req.command_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_command_match(f) }, { res, mode => distilled.json_body<Command>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +242,7 @@ pub fn get_session_command_logs(req: GetSessionCommandLogsRequest) -> SessionCom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetSessionCommandLogs", method: "Process/GetSessionCommandLogs", system: "daytona-api", attributes: [("url.template", .Str("/process/session/{sessionId}/command/{commandId}/logs")), ("daytona.session_id", .Str(req.session_id.clone())), ("daytona.command_id", .Str(req.command_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("commandId", distilled.to_value(req.command_id)), ("follow", distilled.told(req.follow))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_command_logs_match(f) }, { res, mode => distilled.json_body<SessionCommandLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +261,7 @@ pub fn list_pty_sessions(req: ListPtySessionsRequest) -> PtyListResponse
     let target: str = "/process/pty"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListPtySessions", method: "Process/ListPtySessions", system: "daytona-api", attributes: [("url.template", .Str("/process/pty"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<PtyListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -264,6 +276,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> Vec<Session>
     let target: str = "/process/session"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListSessions", method: "Process/ListSessions", system: "daytona-api", attributes: [("url.template", .Str("/process/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<Session>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -287,6 +300,7 @@ pub fn resize_pty_session(req: ResizePtySessionRequest) -> PtySessionInfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.ResizePtySession", method: "Process/ResizePtySession", system: "daytona-api", attributes: [("url.template", .Str("/process/pty/{sessionId}/resize")), ("daytona.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<PtySessionInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -312,6 +326,7 @@ pub fn run_code(req: RunCodeRequest) -> CodeRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.RunCode", method: "Process/RunCode", system: "daytona-api", attributes: [("url.template", .Str("/process/code-run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<CodeRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -344,6 +359,7 @@ pub fn send_input(req: SendInputRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.SendInput", method: "Process/SendInput", system: "daytona-api", attributes: [("url.template", .Str("/process/session/{sessionId}/command/{commandId}/input")), ("daytona.session_id", .Str(req.session_id.clone())), ("daytona.command_id", .Str(req.command_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id)), ("commandId", distilled.to_value(req.command_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_input_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +395,7 @@ pub fn session_execute_command(req: SessionExecuteCommandRequest) -> SessionExec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.SessionExecuteCommand", method: "Process/SessionExecuteCommand", system: "daytona-api", attributes: [("url.template", .Str("/process/session/{sessionId}/exec")), ("daytona.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => session_execute_command_match(f) }, { res, mode => distilled.json_body<SessionExecuteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

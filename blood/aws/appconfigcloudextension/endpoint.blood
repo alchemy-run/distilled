@@ -3,5 +3,5 @@ namespace aws.appconfigcloudextension
 
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
-    aws.json(aws.endpoint_at("appconfig", "http://localhost:5333/appconfig", "{region}")?)
+    aws.json_rpc(aws.endpoint_at("appconfig", "http://localhost:5333/appconfig", "{region}")?)
 }

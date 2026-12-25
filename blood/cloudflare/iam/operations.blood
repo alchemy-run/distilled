@@ -20,6 +20,7 @@ pub fn begin_sso_verification(req: BeginSsoVerificationRequest) -> BeginSsoVerif
     target.push("/begin_verification")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.BeginSsoVerification", method: "Iam/BeginSsoVerification", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/sso_connectors/{sso_connector_id}/begin_verification")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sso_connector_id", .Str(req.sso_connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sso_connector_id", distilled.to_value(req.sso_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BeginSsoVerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_oauth_client(req: CreateOauthClientRequest) -> CreateOauthClientRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOauthClient", method: "Iam/CreateOauthClient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/oauth_clients")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateOauthClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn create_resource_group(req: CreateResourceGroupRequest) -> CreateResourceG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateResourceGroup", method: "Iam/CreateResourceGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/resource_groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn create_sso(req: CreateSsoRequest) -> CreateSsoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSso", method: "Iam/CreateSso", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/sso_connectors")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSsoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn create_user_group(req: CreateUserGroupRequest) -> CreateUserGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateUserGroup", method: "Iam/CreateUserGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_group_match(f) }, { res, mode => distilled.json_body<CreateUserGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +165,7 @@ pub fn create_user_group_member(req: CreateUserGroupMemberRequest) -> Option<Vec
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateUserGroupMember", method: "Iam/CreateUserGroupMember", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups/{user_group_id}/members")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_group_id", .Str(req.user_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_group_id", distilled.to_value(req.user_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_group_member_match(f) }, { res, mode => distilled.json_body<Option<Vec<UserGroupMember>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +187,7 @@ pub fn delete_oauth_client(req: DeleteOauthClientRequest) -> DeleteOauthClientRe
     distilled.push_label(mut target, "oauth_client_id", req.oauth_client_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOauthClient", method: "Iam/DeleteOauthClient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/oauth_clients/{oauth_client_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.oauth_client_id", .Str(req.oauth_client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("oauth_client_id", distilled.to_value(req.oauth_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteOauthClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -201,6 +208,7 @@ pub fn delete_oauth_client_rotated_secret(req: DeleteOauthClientRotatedSecretReq
     target.push("/rotate_secret")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOauthClientRotatedSecret", method: "Iam/DeleteOauthClientRotatedSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/oauth_clients/{oauth_client_id}/rotate_secret")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.oauth_client_id", .Str(req.oauth_client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("oauth_client_id", distilled.to_value(req.oauth_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteOauthClientRotatedSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -223,6 +231,7 @@ pub fn delete_resource_group(req: DeleteResourceGroupRequest) -> DeleteResourceG
     distilled.push_label(mut target, "resource_group_id", req.resource_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteResourceGroup", method: "Iam/DeleteResourceGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/resource_groups/{resource_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("resource_group_id", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_group_match(f) }, { res, mode => distilled.json_body<DeleteResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +252,7 @@ pub fn delete_sso(req: DeleteSsoRequest) -> DeleteSsoResponse
     distilled.push_label(mut target, "sso_connector_id", req.sso_connector_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSso", method: "Iam/DeleteSso", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/sso_connectors/{sso_connector_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sso_connector_id", .Str(req.sso_connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sso_connector_id", distilled.to_value(req.sso_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSsoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -265,6 +275,7 @@ pub fn delete_user_group(req: DeleteUserGroupRequest) -> DeleteUserGroupResponse
     distilled.push_label(mut target, "user_group_id", req.user_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteUserGroup", method: "Iam/DeleteUserGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups/{user_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_group_id", .Str(req.user_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_group_id", distilled.to_value(req.user_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_group_match(f) }, { res, mode => distilled.json_body<DeleteUserGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +305,7 @@ pub fn delete_user_group_member(req: DeleteUserGroupMemberRequest) -> DeleteUser
     distilled.push_label(mut target, "member_id", req.member_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteUserGroupMember", method: "Iam/DeleteUserGroupMember", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups/{user_group_id}/members/{member_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_group_id", .Str(req.user_group_id.clone())), ("cloudflare.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_group_id", distilled.to_value(req.user_group_id)), ("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_group_member_match(f) }, { res, mode => distilled.json_body<DeleteUserGroupMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +328,7 @@ pub fn get_oauth_client(req: GetOauthClientRequest) -> GetOauthClientResponse
     distilled.push_label(mut target, "oauth_client_id", req.oauth_client_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOauthClient", method: "Iam/GetOauthClient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/oauth_clients/{oauth_client_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.oauth_client_id", .Str(req.oauth_client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("oauth_client_id", distilled.to_value(req.oauth_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetOauthClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -333,6 +346,7 @@ pub fn get_permission_group(req: GetPermissionGroupRequest) -> GetPermissionGrou
     distilled.push_label(mut target, "permission_group_id", req.permission_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPermissionGroup", method: "Iam/GetPermissionGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/permission_groups/{permission_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.permission_group_id", .Str(req.permission_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("permission_group_id", distilled.to_value(req.permission_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPermissionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -356,6 +370,7 @@ pub fn get_resource_group(req: GetResourceGroupRequest) -> GetResourceGroupRespo
     distilled.push_label(mut target, "resource_group_id", req.resource_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetResourceGroup", method: "Iam/GetResourceGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/resource_groups/{resource_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("resource_group_id", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_group_match(f) }, { res, mode => distilled.json_body<GetResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +392,7 @@ pub fn get_sso(req: GetSsoRequest) -> GetSsoResponse
     distilled.push_label(mut target, "sso_connector_id", req.sso_connector_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSso", method: "Iam/GetSso", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/sso_connectors/{sso_connector_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sso_connector_id", .Str(req.sso_connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sso_connector_id", distilled.to_value(req.sso_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSsoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -400,6 +416,7 @@ pub fn get_user_group(req: GetUserGroupRequest) -> GetUserGroupResponse
     distilled.push_label(mut target, "user_group_id", req.user_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUserGroup", method: "Iam/GetUserGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups/{user_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_group_id", .Str(req.user_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_group_id", distilled.to_value(req.user_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_group_match(f) }, { res, mode => distilled.json_body<GetUserGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +447,7 @@ pub fn get_user_group_member(req: GetUserGroupMemberRequest) -> GetUserGroupMemb
     distilled.push_label(mut target, "member_id", req.member_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUserGroupMember", method: "Iam/GetUserGroupMember", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups/{user_group_id}/members/{member_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_group_id", .Str(req.user_group_id.clone())), ("cloudflare.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_group_id", distilled.to_value(req.user_group_id)), ("member_id", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_group_member_match(f) }, { res, mode => distilled.json_body<GetUserGroupMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +469,7 @@ pub fn list_oauth_clients(req: ListOauthClientsRequest) -> Option<Vec<OauthClien
     target.push("/oauth_clients")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOauthClients", method: "Iam/ListOauthClients", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/oauth_clients")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<OauthClient>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -466,6 +485,7 @@ pub fn list_oauth_scopes(req: ListOauthScopesRequest) -> Option<Vec<OauthScope>>
     let target: str = "/oauth/scopes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOauthScopes", method: "Iam/ListOauthScopes", system: "cloudflare-api", attributes: [("url.template", .Str("/oauth/scopes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<OauthScope>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -501,6 +521,7 @@ priv fn list_permission_groups_linked(req: ListPermissionGroupsRequest) -> (Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPermissionGroups", method: "Iam/ListPermissionGroups", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/permission_groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("name", distilled.told(req.name)), ("label", distilled.told(req.label)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_permission_groups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -564,6 +585,7 @@ pub fn list_resource_groups(req: ListResourceGroupsRequest) -> Option<Vec<Resour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListResourceGroups", method: "Iam/ListResourceGroups", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/resource_groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ResourceGroup>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -580,6 +602,7 @@ pub fn list_sso(req: ListSsoRequest) -> Option<Vec<SsoConnector>>
     target.push("/sso_connectors")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSso", method: "Iam/ListSso", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/sso_connectors")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<SsoConnector>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -620,6 +643,7 @@ priv fn list_user_group_members_linked(req: ListUserGroupMembersRequest) -> (Opt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListUserGroupMembers", method: "Iam/ListUserGroupMembers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups/{user_group_id}/members")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_group_id", .Str(req.user_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_group_id", distilled.to_value(req.user_group_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("fuzzyEmail", distilled.told(req.fuzzy_email)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_group_members_match(f) }, { res, mode => list_user_group_members_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +727,7 @@ priv fn list_user_groups_linked(req: ListUserGroupsRequest) -> (Option<Vec<UserG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListUserGroups", method: "Iam/ListUserGroups", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.told(req.id)), ("name", distilled.told(req.name)), ("fuzzyName", distilled.told(req.fuzzy_name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_user_groups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -764,6 +789,7 @@ pub fn rotate_oauth_client_secret(req: RotateOauthClientSecretRequest) -> Rotate
     target.push("/rotate_secret")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.RotateOauthClientSecret", method: "Iam/RotateOauthClientSecret", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/oauth_clients/{oauth_client_id}/rotate_secret")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.oauth_client_id", .Str(req.oauth_client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("oauth_client_id", distilled.to_value(req.oauth_client_id))], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<RotateOauthClientSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -800,6 +826,7 @@ pub fn update_oauth_client(req: UpdateOauthClientRequest) -> UpdateOauthClientRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateOauthClient", method: "Iam/UpdateOauthClient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/oauth_clients/{oauth_client_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.oauth_client_id", .Str(req.oauth_client_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("oauth_client_id", distilled.to_value(req.oauth_client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateOauthClientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -829,6 +856,7 @@ pub fn update_resource_group(req: UpdateResourceGroupRequest) -> UpdateResourceG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateResourceGroup", method: "Iam/UpdateResourceGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/resource_groups/{resource_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.resource_group_id", .Str(req.resource_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("resource_group_id", distilled.to_value(req.resource_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_group_match(f) }, { res, mode => distilled.json_body<UpdateResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +884,7 @@ pub fn update_sso(req: UpdateSsoRequest) -> UpdateSsoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSso", method: "Iam/UpdateSso", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/sso_connectors/{sso_connector_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.sso_connector_id", .Str(req.sso_connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("sso_connector_id", distilled.to_value(req.sso_connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSsoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -886,6 +915,7 @@ pub fn update_user_group(req: UpdateUserGroupRequest) -> UpdateUserGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateUserGroup", method: "Iam/UpdateUserGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups/{user_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_group_id", .Str(req.user_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_group_id", distilled.to_value(req.user_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_group_match(f) }, { res, mode => distilled.json_body<UpdateUserGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -917,6 +947,7 @@ pub fn update_user_group_member(req: UpdateUserGroupMemberRequest) -> Option<Vec
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateUserGroupMember", method: "Iam/UpdateUserGroupMember", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/iam/user_groups/{user_group_id}/members")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.user_group_id", .Str(req.user_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("user_group_id", distilled.to_value(req.user_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_group_member_match(f) }, { res, mode => distilled.json_body<Option<Vec<UserGroupMember>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

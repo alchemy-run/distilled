@@ -32,6 +32,7 @@ pub fn create_security_profile(req: CreateSecurityProfileRequest) -> CreateSecur
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateSecurityProfile", method: "SecurityProfileService/CreateSecurityProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/securityProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateSecurityProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn delete_security_profile(req: DeleteSecurityProfileRequest) -> DeleteSecur
     distilled.push_label(mut target, "securityProfileId", req.security_profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteSecurityProfile", method: "SecurityProfileService/DeleteSecurityProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/securityProfiles/{securityProfileId}")), ("yandex_cloud.security_profile_id", .Str(req.security_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("securityProfileId", distilled.to_value(req.security_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteSecurityProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn get_security_profile(req: GetSecurityProfileRequest) -> GetSecurityProfil
     distilled.push_label(mut target, "securityProfileId", req.security_profile_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSecurityProfile", method: "SecurityProfileService/GetSecurityProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/securityProfiles/{securityProfileId}")), ("yandex_cloud.security_profile_id", .Str(req.security_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("securityProfileId", distilled.to_value(req.security_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSecurityProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn list_security_profiles(req: ListSecurityProfilesRequest) -> ListSecurityP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSecurityProfiles", method: "SecurityProfileService/ListSecurityProfiles", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/securityProfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSecurityProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn update_security_profile(req: UpdateSecurityProfileRequest) -> UpdateSecur
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateSecurityProfile", method: "SecurityProfileService/UpdateSecurityProfile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/smartwebsecurity/v1/securityProfiles/{securityProfileId}")), ("yandex_cloud.security_profile_id", .Str(req.security_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("securityProfileId", distilled.to_value(req.security_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateSecurityProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

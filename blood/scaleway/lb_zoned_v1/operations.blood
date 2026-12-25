@@ -32,6 +32,7 @@ pub fn add_backend_servers(req: AddBackendServersRequest) -> Backend
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AddBackendServers", method: "LbZonedV1/AddBackendServers", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("backend_id", distilled.to_value(req.backend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Backend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn attach_ipam_ip(req: AttachIpamIPRequest) -> Lb
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AttachIpamIP", method: "LbZonedV1/AttachIpamIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Lb>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -95,6 +97,7 @@ pub fn attach_private_network(req: AttachPrivateNetworkRequest) -> PrivateNetwor
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AttachPrivateNetwork", method: "LbZonedV1/AttachPrivateNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<PrivateNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -130,6 +133,7 @@ pub fn create_acl(req: CreateAclRequest) -> Acl
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateAcl", method: "LbZonedV1/CreateAcl", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("frontend_id", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -181,6 +185,7 @@ pub fn create_backend(req: CreateBackendRequest) -> Backend
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateBackend", method: "LbZonedV1/CreateBackend", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Backend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -213,6 +218,7 @@ pub fn create_certificate(req: CreateCertificateRequest) -> Certificate
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateCertificate", method: "LbZonedV1/CreateCertificate", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -252,6 +258,7 @@ pub fn create_frontend(req: CreateFrontendRequest) -> Frontend
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateFrontend", method: "LbZonedV1/CreateFrontend", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Frontend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -284,6 +291,7 @@ pub fn create_ip(req: CreateIpRequest) -> Ip
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateIp", method: "LbZonedV1/CreateIp", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Ip>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -323,6 +331,7 @@ pub fn create_lb(req: CreateLbRequest) -> Lb
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateLb", method: "LbZonedV1/CreateLb", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Lb>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -354,6 +363,7 @@ pub fn create_route(req: CreateRouteRequest) -> Route
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateRoute", method: "LbZonedV1/CreateRoute", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -386,6 +396,7 @@ pub fn create_subscriber(req: CreateSubscriberRequest) -> Subscriber
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateSubscriber", method: "LbZonedV1/CreateSubscriber", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Subscriber>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -409,6 +420,7 @@ pub fn delete_acl(req: DeleteAclRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteAcl", method: "LbZonedV1/DeleteAcl", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -432,6 +444,7 @@ pub fn delete_backend(req: DeleteBackendRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteBackend", method: "LbZonedV1/DeleteBackend", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("backend_id", distilled.to_value(req.backend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -455,6 +468,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteCertificate", method: "LbZonedV1/DeleteCertificate", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -478,6 +492,7 @@ pub fn delete_frontend(req: DeleteFrontendRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteFrontend", method: "LbZonedV1/DeleteFrontend", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("frontend_id", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -503,6 +518,7 @@ pub fn delete_lb(req: DeleteLbRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteLb", method: "LbZonedV1/DeleteLb", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id)), ("release_ip", distilled.to_value(req.release_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -526,6 +542,7 @@ pub fn delete_route(req: DeleteRouteRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteRoute", method: "LbZonedV1/DeleteRoute", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -549,6 +566,7 @@ pub fn delete_subscriber(req: DeleteSubscriberRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteSubscriber", method: "LbZonedV1/DeleteSubscriber", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("subscriber_id", distilled.to_value(req.subscriber_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -579,6 +597,7 @@ pub fn detach_private_network(req: DetachPrivateNetworkRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DetachPrivateNetwork", method: "LbZonedV1/DetachPrivateNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -602,6 +621,7 @@ pub fn get_acl(req: GetAclRequest) -> Acl
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetAcl", method: "LbZonedV1/GetAcl", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -626,6 +646,7 @@ pub fn get_backend(req: GetBackendRequest) -> Backend
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetBackend", method: "LbZonedV1/GetBackend", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("backend_id", distilled.to_value(req.backend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Backend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -650,6 +671,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> Certificate
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetCertificate", method: "LbZonedV1/GetCertificate", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -674,6 +696,7 @@ pub fn get_frontend(req: GetFrontendRequest) -> Frontend
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetFrontend", method: "LbZonedV1/GetFrontend", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("frontend_id", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Frontend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -696,6 +719,7 @@ pub fn get_ip(req: GetIpRequest) -> Ip
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetIp", method: "LbZonedV1/GetIp", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("ip_id", distilled.to_value(req.ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Ip>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -720,6 +744,7 @@ pub fn get_lb(req: GetLbRequest) -> Lb
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetLb", method: "LbZonedV1/GetLb", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Lb>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -744,6 +769,7 @@ pub fn get_route(req: GetRouteRequest) -> Route
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetRoute", method: "LbZonedV1/GetRoute", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -768,6 +794,7 @@ pub fn get_subscriber(req: GetSubscriberRequest) -> Subscriber
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetSubscriber", method: "LbZonedV1/GetSubscriber", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("subscriber_id", distilled.to_value(req.subscriber_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Subscriber>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -805,6 +832,7 @@ pub fn list_acls(req: ListAclsRequest) -> ListAclResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListAcls", method: "LbZonedV1/ListAcls", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("frontend_id", distilled.to_value(req.frontend_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -878,6 +906,7 @@ pub fn list_backends(req: ListBackendsRequest) -> ListBackendsResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListBackends", method: "LbZonedV1/ListBackends", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id)), ("name", distilled.told(req.name)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListBackendsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -945,6 +974,7 @@ pub fn list_backend_stats(req: ListBackendStatsRequest) -> ListBackendStatsRespo
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListBackendStats", method: "LbZonedV1/ListBackendStats", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("backend_id", distilled.told(req.backend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListBackendStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1016,6 +1046,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesRespon
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListCertificates", method: "LbZonedV1/ListCertificates", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1088,6 +1119,7 @@ pub fn list_failover_groups(req: ListFailoverGroupsRequest) -> ListFailoverGroup
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListFailoverGroups", method: "LbZonedV1/ListFailoverGroups", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.to_value(req.project_id)), ("lb_id", distilled.told(req.lb_id)), ("ipam_id", distilled.told(req.ipam_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListFailoverGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1160,6 +1192,7 @@ pub fn list_frontends(req: ListFrontendsRequest) -> ListFrontendsResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListFrontends", method: "LbZonedV1/ListFrontends", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id)), ("name", distilled.told(req.name)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListFrontendsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1237,6 +1270,7 @@ pub fn list_i_ps(req: ListIPsRequest) -> ListIpsResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListIPs", method: "LbZonedV1/ListIPs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("ip_address", distilled.told(req.ip_address)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("ip_type", distilled.told(req.ip_type)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListIpsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1306,6 +1340,7 @@ pub fn list_lb_private_networks(req: ListLbPrivateNetworksRequest) -> ListLbPriv
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListLbPrivateNetworks", method: "LbZonedV1/ListLbPrivateNetworks", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id)), ("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListLbPrivateNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1387,6 +1422,7 @@ pub fn list_lbs(req: ListLbsRequest) -> ListLbsResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListLbs", method: "LbZonedV1/ListLbs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("name", distilled.told(req.name)), ("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("tags", distilled.told(req.tags)), ("lb_ids", distilled.told(req.lb_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListLbsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1450,6 +1486,7 @@ pub fn list_lb_types(req: ListLbTypesRequest) -> ListLbTypesResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListLbTypes", method: "LbZonedV1/ListLbTypes", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListLbTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1519,6 +1556,7 @@ pub fn list_routes(req: ListRoutesRequest) -> ListRoutesResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListRoutes", method: "LbZonedV1/ListRoutes", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("order_by", distilled.told(req.order_by)), ("page_size", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("frontend_id", distilled.told(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1594,6 +1632,7 @@ pub fn list_subscriber(req: ListSubscriberRequest) -> ListSubscriberResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListSubscriber", method: "LbZonedV1/ListSubscriber", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("name", distilled.told(req.name)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1659,6 +1698,7 @@ pub fn migrate_lb(req: MigrateLbRequest) -> Lb
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.MigrateLb", method: "LbZonedV1/MigrateLb", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Lb>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1687,6 +1727,7 @@ pub fn move_ipam_regional_ip(req: MoveIpamRegionalIPRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.MoveIpamRegionalIP", method: "LbZonedV1/MoveIpamRegionalIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1710,6 +1751,7 @@ pub fn release_ip(req: ReleaseIpRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ReleaseIp", method: "LbZonedV1/ReleaseIp", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("ip_id", distilled.to_value(req.ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1741,6 +1783,7 @@ pub fn remove_backend_servers(req: RemoveBackendServersRequest) -> Backend
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.RemoveBackendServers", method: "LbZonedV1/RemoveBackendServers", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("backend_id", distilled.to_value(req.backend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Backend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1772,6 +1815,7 @@ pub fn set_acls(req: SetAclsRequest) -> SetAclsResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetAcls", method: "LbZonedV1/SetAcls", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("frontend_id", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetAclsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1803,6 +1847,7 @@ pub fn set_backend_servers(req: SetBackendServersRequest) -> Backend
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetBackendServers", method: "LbZonedV1/SetBackendServers", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("backend_id", distilled.to_value(req.backend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Backend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1833,6 +1878,7 @@ pub fn subscribe_to_lb(req: SubscribeToLbRequest) -> Lb
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SubscribeToLb", method: "LbZonedV1/SubscribeToLb", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Lb>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1858,6 +1904,7 @@ pub fn unsubscribe_from_lb(req: UnsubscribeFromLbRequest) -> Lb
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UnsubscribeFromLb", method: "LbZonedV1/UnsubscribeFromLb", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Lb>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1891,6 +1938,7 @@ pub fn update_acl(req: UpdateAclRequest) -> Acl
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateAcl", method: "LbZonedV1/UpdateAcl", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1939,6 +1987,7 @@ pub fn update_backend(req: UpdateBackendRequest) -> Backend
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateBackend", method: "LbZonedV1/UpdateBackend", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("backend_id", distilled.to_value(req.backend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Backend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1968,6 +2017,7 @@ pub fn update_certificate(req: UpdateCertificateRequest) -> Certificate
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateCertificate", method: "LbZonedV1/UpdateCertificate", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("certificate_id", distilled.to_value(req.certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Certificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2006,6 +2056,7 @@ pub fn update_frontend(req: UpdateFrontendRequest) -> Frontend
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateFrontend", method: "LbZonedV1/UpdateFrontend", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("frontend_id", distilled.to_value(req.frontend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Frontend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2049,6 +2100,7 @@ pub fn update_health_check(req: UpdateHealthCheckRequest) -> HealthCheck
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateHealthCheck", method: "LbZonedV1/UpdateHealthCheck", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("backend_id", distilled.to_value(req.backend_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<HealthCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2079,6 +2131,7 @@ pub fn update_ip(req: UpdateIpRequest) -> Ip
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateIp", method: "LbZonedV1/UpdateIp", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("ip_id", distilled.to_value(req.ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Ip>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2111,6 +2164,7 @@ pub fn update_lb(req: UpdateLbRequest) -> Lb
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateLb", method: "LbZonedV1/UpdateLb", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("lb_id", distilled.to_value(req.lb_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Lb>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2140,6 +2194,7 @@ pub fn update_route(req: UpdateRouteRequest) -> Route
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateRoute", method: "LbZonedV1/UpdateRoute", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Route>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -2171,6 +2226,7 @@ pub fn update_subscriber(req: UpdateSubscriberRequest) -> Subscriber
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateSubscriber", method: "LbZonedV1/UpdateSubscriber", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("subscriber_id", distilled.to_value(req.subscriber_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Subscriber>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

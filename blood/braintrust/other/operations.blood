@@ -22,6 +22,7 @@ pub fn get_index(req: GetIndexRequest) -> ()
     let target: str = "/v1"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetIndex", method: "Other/GetIndex", system: "braintrust-api", attributes: [("url.template", .Str("/v1"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

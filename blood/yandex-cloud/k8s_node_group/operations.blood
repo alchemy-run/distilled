@@ -35,6 +35,7 @@ pub fn create_node_group(req: CreateNodeGroupRequest) -> CreateNodeGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateNodeGroup", method: "NodeGroupService/CreateNodeGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/v1/nodeGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateNodeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn delete_node_group(req: DeleteNodeGroupRequest) -> DeleteNodeGroupResponse
     distilled.push_label(mut target, "nodeGroupId", req.node_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteNodeGroup", method: "NodeGroupService/DeleteNodeGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/v1/nodeGroups/{nodeGroupId}")), ("yandex_cloud.node_group_id", .Str(req.node_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nodeGroupId", distilled.to_value(req.node_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteNodeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn get_node_group(req: GetNodeGroupRequest) -> GetNodeGroupResponse
     distilled.push_label(mut target, "nodeGroupId", req.node_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetNodeGroup", method: "NodeGroupService/GetNodeGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/v1/nodeGroups/{nodeGroupId}")), ("yandex_cloud.node_group_id", .Str(req.node_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nodeGroupId", distilled.to_value(req.node_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetNodeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn list_node_groups(req: ListNodeGroupsRequest) -> ListNodeGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListNodeGroups", method: "NodeGroupService/ListNodeGroups", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/v1/nodeGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListNodeGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -149,6 +153,7 @@ pub fn list_nodes(req: ListNodesRequest) -> ListNodesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListNodes", method: "NodeGroupService/ListNodes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/v1/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nodeGroupId", distilled.told(req.node_group_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -208,6 +213,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "NodeGroupService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/v1/nodeGroups/{nodeGroupId}/operations")), ("yandex_cloud.node_group_id", .Str(req.node_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nodeGroupId", distilled.to_value(req.node_group_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -277,6 +283,7 @@ pub fn update_node_group(req: UpdateNodeGroupRequest) -> UpdateNodeGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateNodeGroup", method: "NodeGroupService/UpdateNodeGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/v1/nodeGroups/{nodeGroupId}")), ("yandex_cloud.node_group_id", .Str(req.node_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nodeGroupId", distilled.to_value(req.node_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateNodeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -47,6 +47,7 @@ pub fn associate_member_to_farm(req: AssociateMemberToFarmRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.AssociateMemberToFarm", method: "deadline/AssociateMemberToFarm", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/members/{principalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("principalId", distilled.to_value(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_member_to_farm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn associate_member_to_fleet(req: AssociateMemberToFleetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.AssociateMemberToFleet", method: "deadline/AssociateMemberToFleet", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/members/{principalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("principalId", distilled.to_value(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_member_to_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +161,7 @@ pub fn associate_member_to_job(req: AssociateMemberToJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.AssociateMemberToJob", method: "deadline/AssociateMemberToJob", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members/{principalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("principalId", distilled.to_value(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_member_to_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +217,7 @@ pub fn associate_member_to_queue(req: AssociateMemberToQueueRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.AssociateMemberToQueue", method: "deadline/AssociateMemberToQueue", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/members/{principalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("principalId", distilled.to_value(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_member_to_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +262,7 @@ pub fn assume_fleet_role_for_read(req: AssumeFleetRoleForReadRequest) -> AssumeF
     target.push("/read-roles")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.AssumeFleetRoleForRead", method: "deadline/AssumeFleetRoleForRead", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/read-roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id))], [], ["credentials"], []) }
     match move distilled.execute(op, to, call, { f => assume_fleet_role_for_read_match(f) }, { res, mode => distilled.json_body<AssumeFleetRoleForReadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +309,7 @@ pub fn assume_fleet_role_for_worker(req: AssumeFleetRoleForWorkerRequest) -> Ass
     target.push("/fleet-roles")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.AssumeFleetRoleForWorker", method: "deadline/AssumeFleetRoleForWorker", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/fleet-roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("workerId", distilled.to_value(req.worker_id))], [], ["credentials"], []) }
     match move distilled.execute(op, to, call, { f => assume_fleet_role_for_worker_match(f) }, { res, mode => distilled.json_body<AssumeFleetRoleForWorkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +354,7 @@ pub fn assume_queue_role_for_read(req: AssumeQueueRoleForReadRequest) -> AssumeQ
     target.push("/read-roles")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.AssumeQueueRoleForRead", method: "deadline/AssumeQueueRoleForRead", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/read-roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id))], [], ["credentials"], []) }
     match move distilled.execute(op, to, call, { f => assume_queue_role_for_read_match(f) }, { res, mode => distilled.json_body<AssumeQueueRoleForReadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +397,7 @@ pub fn assume_queue_role_for_user(req: AssumeQueueRoleForUserRequest) -> AssumeQ
     target.push("/user-roles")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.AssumeQueueRoleForUser", method: "deadline/AssumeQueueRoleForUser", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/user-roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id))], [], ["credentials"], []) }
     match move distilled.execute(op, to, call, { f => assume_queue_role_for_user_match(f) }, { res, mode => distilled.json_body<AssumeQueueRoleForUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +445,7 @@ pub fn assume_queue_role_for_worker(req: AssumeQueueRoleForWorkerRequest) -> Ass
     distilled.push_query(mut target, "queueId", req.queue_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.AssumeQueueRoleForWorker", method: "deadline/AssumeQueueRoleForWorker", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/queue-roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("workerId", distilled.to_value(req.worker_id)), ("queueId", distilled.to_value(req.queue_id))], [], ["credentials"], []) }
     match move distilled.execute(op, to, call, { f => assume_queue_role_for_worker_match(f) }, { res, mode => distilled.json_body<AssumeQueueRoleForWorkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +492,7 @@ pub fn batch_get_job(req: BatchGetJobRequest) -> BatchGetJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.BatchGetJob", method: "deadline/BatchGetJob", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/batch-get-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description", "manifests", "parameters"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_job_match(f) }, { res, mode => distilled.json_body<BatchGetJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -532,6 +542,7 @@ pub fn batch_get_job_entity(req: BatchGetJobEntityRequest) -> BatchGetJobEntityR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.BatchGetJobEntity", method: "deadline/BatchGetJobEntity", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/batchGetJobEntity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("workerId", distilled.to_value(req.worker_id))], [], ["manifests", "parameters", "pathMappingRules", "template"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_job_entity_match(f) }, { res, mode => distilled.json_body<BatchGetJobEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +589,7 @@ pub fn batch_get_session(req: BatchGetSessionRequest) -> BatchGetSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.BatchGetSession", method: "deadline/BatchGetSession", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/batch-get-session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_session_match(f) }, { res, mode => distilled.json_body<BatchGetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +635,7 @@ pub fn batch_get_session_action(req: BatchGetSessionActionRequest) -> BatchGetSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.BatchGetSessionAction", method: "deadline/BatchGetSessionAction", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/batch-get-session-action"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["parameters", "progressMessage"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_session_action_match(f) }, { res, mode => distilled.json_body<BatchGetSessionActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +681,7 @@ pub fn batch_get_step(req: BatchGetStepRequest) -> BatchGetStepResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.BatchGetStep", method: "deadline/BatchGetStep", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/batch-get-step"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_step_match(f) }, { res, mode => distilled.json_body<BatchGetStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +727,7 @@ pub fn batch_get_task(req: BatchGetTaskRequest) -> BatchGetTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.BatchGetTask", method: "deadline/BatchGetTask", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/batch-get-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["parameters"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_task_match(f) }, { res, mode => distilled.json_body<BatchGetTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +773,7 @@ pub fn batch_get_worker(req: BatchGetWorkerRequest) -> BatchGetWorkerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.BatchGetWorker", method: "deadline/BatchGetWorker", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/batch-get-worker"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_worker_match(f) }, { res, mode => distilled.json_body<BatchGetWorkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +823,7 @@ pub fn batch_update_job(req: BatchUpdateJobRequest) -> BatchUpdateJobResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.BatchUpdateJob", method: "deadline/BatchUpdateJob", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/batch-update-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Client-Token", distilled.told(req.client_token))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_job_match(f) }, { res, mode => distilled.json_body<BatchUpdateJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +871,7 @@ pub fn batch_update_task(req: BatchUpdateTaskRequest) -> BatchUpdateTaskResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.BatchUpdateTask", method: "deadline/BatchUpdateTask", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/batch-update-task"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Client-Token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_task_match(f) }, { res, mode => distilled.json_body<BatchUpdateTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +921,7 @@ pub fn copy_job_template(req: CopyJobTemplateRequest) -> CopyJobTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CopyJobTemplate", method: "deadline/CopyJobTemplate", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_job_template_match(f) }, { res, mode => distilled.json_body<CopyJobTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +980,7 @@ pub fn create_budget(req: CreateBudgetRequest) -> CreateBudgetResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateBudget", method: "deadline/CreateBudget", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_budget_match(f) }, { res, mode => distilled.json_body<CreateBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1037,7 @@ pub fn create_farm(req: CreateFarmRequest) -> CreateFarmResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateFarm", method: "deadline/CreateFarm", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Client-Token", distilled.told(req.client_token))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_farm_match(f) }, { res, mode => distilled.json_body<CreateFarmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1101,7 @@ pub fn create_fleet(req: CreateFleetRequest) -> CreateFleetResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateFleet", method: "deadline/CreateFleet", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["description", "scriptBody"], [], []) }
     match move distilled.execute(op, to, call, { f => create_fleet_match(f) }, { res, mode => distilled.json_body<CreateFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1151,6 +1173,7 @@ pub fn create_job(req: CreateJobRequest) -> CreateJobResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateJob", method: "deadline/CreateJob", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["descriptionOverride", "manifests", "parameters", "template"], [], []) }
     match move distilled.execute(op, to, call, { f => create_job_match(f) }, { res, mode => distilled.json_body<CreateJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1227,7 @@ pub fn create_license_endpoint(req: CreateLicenseEndpointRequest) -> CreateLicen
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateLicenseEndpoint", method: "deadline/CreateLicenseEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/license-endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Client-Token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_license_endpoint_match(f) }, { res, mode => distilled.json_body<CreateLicenseEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1262,6 +1286,7 @@ pub fn create_limit(req: CreateLimitRequest) -> CreateLimitResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateLimit", method: "deadline/CreateLimit", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_limit_match(f) }, { res, mode => distilled.json_body<CreateLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1343,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateMonitor", method: "deadline/CreateMonitor", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amz-Client-Token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monitor_match(f) }, { res, mode => distilled.json_body<CreateMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1407,7 @@ pub fn create_queue(req: CreateQueueRequest) -> CreateQueueResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateQueue", method: "deadline/CreateQueue", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_queue_match(f) }, { res, mode => distilled.json_body<CreateQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1437,6 +1464,7 @@ pub fn create_queue_environment(req: CreateQueueEnvironmentRequest) -> CreateQue
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateQueueEnvironment", method: "deadline/CreateQueueEnvironment", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["template"], [], []) }
     match move distilled.execute(op, to, call, { f => create_queue_environment_match(f) }, { res, mode => distilled.json_body<CreateQueueEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1485,6 +1513,7 @@ pub fn create_queue_fleet_association(req: CreateQueueFleetAssociationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateQueueFleetAssociation", method: "deadline/CreateQueueFleetAssociation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-fleet-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_queue_fleet_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1534,6 +1563,7 @@ pub fn create_queue_limit_association(req: CreateQueueLimitAssociationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateQueueLimitAssociation", method: "deadline/CreateQueueLimitAssociation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-limit-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_queue_limit_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1619,7 @@ pub fn create_storage_profile(req: CreateStorageProfileRequest) -> CreateStorage
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateStorageProfile", method: "deadline/CreateStorageProfile", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/storage-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["fileSystemLocations"], [], []) }
     match move distilled.execute(op, to, call, { f => create_storage_profile_match(f) }, { res, mode => distilled.json_body<CreateStorageProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1652,6 +1683,7 @@ pub fn create_worker(req: CreateWorkerRequest) -> CreateWorkerResponse
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.CreateWorker", method: "deadline/CreateWorker", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_worker_match(f) }, { res, mode => distilled.json_body<CreateWorkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1696,6 +1728,7 @@ pub fn delete_budget(req: DeleteBudgetRequest) -> ()
     distilled.push_label(mut target, "budgetId", req.budget_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteBudget", method: "deadline/DeleteBudget", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/budgets/{budgetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("budgetId", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_budget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1738,6 +1771,7 @@ pub fn delete_farm(req: DeleteFarmRequest) -> ()
     distilled.push_label(mut target, "farmId", req.farm_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteFarm", method: "deadline/DeleteFarm", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_farm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1784,6 +1818,7 @@ pub fn delete_fleet(req: DeleteFleetRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteFleet", method: "deadline/DeleteFleet", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1826,6 +1861,7 @@ pub fn delete_license_endpoint(req: DeleteLicenseEndpointRequest) -> ()
     distilled.push_label(mut target, "licenseEndpointId", req.license_endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteLicenseEndpoint", method: "deadline/DeleteLicenseEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/license-endpoints/{licenseEndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("licenseEndpointId", distilled.to_value(req.license_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_license_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1868,6 +1904,7 @@ pub fn delete_limit(req: DeleteLimitRequest) -> ()
     distilled.push_label(mut target, "limitId", req.limit_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteLimit", method: "deadline/DeleteLimit", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/limits/{limitId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("limitId", distilled.to_value(req.limit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_limit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1908,6 +1945,7 @@ pub fn delete_metered_product(req: DeleteMeteredProductRequest) -> ()
     distilled.push_label(mut target, "productId", req.product_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteMeteredProduct", method: "deadline/DeleteMeteredProduct", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products/{productId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("licenseEndpointId", distilled.to_value(req.license_endpoint_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_metered_product_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1950,6 +1988,7 @@ pub fn delete_monitor(req: DeleteMonitorRequest) -> ()
     distilled.push_label(mut target, "monitorId", req.monitor_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteMonitor", method: "deadline/DeleteMonitor", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/monitors/{monitorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorId", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1995,6 +2034,7 @@ pub fn delete_queue(req: DeleteQueueRequest) -> ()
     distilled.push_label(mut target, "queueId", req.queue_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteQueue", method: "deadline/DeleteQueue", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2037,6 +2077,7 @@ pub fn delete_queue_environment(req: DeleteQueueEnvironmentRequest) -> ()
     distilled.push_label(mut target, "queueEnvironmentId", req.queue_environment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteQueueEnvironment", method: "deadline/DeleteQueueEnvironment", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("queueEnvironmentId", distilled.to_value(req.queue_environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queue_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2081,6 +2122,7 @@ pub fn delete_queue_fleet_association(req: DeleteQueueFleetAssociationRequest) -
     distilled.push_label(mut target, "fleetId", req.fleet_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteQueueFleetAssociation", method: "deadline/DeleteQueueFleetAssociation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("fleetId", distilled.to_value(req.fleet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queue_fleet_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2132,6 +2174,7 @@ pub fn delete_queue_limit_association(req: DeleteQueueLimitAssociationRequest) -
     distilled.push_label(mut target, "limitId", req.limit_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteQueueLimitAssociation", method: "deadline/DeleteQueueLimitAssociation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("limitId", distilled.to_value(req.limit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queue_limit_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2176,6 +2219,7 @@ pub fn delete_storage_profile(req: DeleteStorageProfileRequest) -> ()
     distilled.push_label(mut target, "storageProfileId", req.storage_profile_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteStorageProfile", method: "deadline/DeleteStorageProfile", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("storageProfileId", distilled.to_value(req.storage_profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_storage_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2222,6 +2266,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> ()
     distilled.push_label(mut target, "volumeId", req.volume_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteVolume", method: "deadline/DeleteVolume", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes/{volumeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2268,6 +2313,7 @@ pub fn delete_worker(req: DeleteWorkerRequest) -> ()
     distilled.push_label(mut target, "workerId", req.worker_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DeleteWorker", method: "deadline/DeleteWorker", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("workerId", distilled.to_value(req.worker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_worker_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2310,6 +2356,7 @@ pub fn disassociate_member_from_farm(req: DisassociateMemberFromFarmRequest) -> 
     distilled.push_label(mut target, "principalId", req.principal_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DisassociateMemberFromFarm", method: "deadline/DisassociateMemberFromFarm", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/members/{principalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("principalId", distilled.to_value(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_member_from_farm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2355,6 +2402,7 @@ pub fn disassociate_member_from_fleet(req: DisassociateMemberFromFleetRequest) -
     distilled.push_label(mut target, "principalId", req.principal_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DisassociateMemberFromFleet", method: "deadline/DisassociateMemberFromFleet", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/members/{principalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("principalId", distilled.to_value(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_member_from_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2401,6 +2449,7 @@ pub fn disassociate_member_from_job(req: DisassociateMemberFromJobRequest) -> ()
     distilled.push_label(mut target, "principalId", req.principal_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DisassociateMemberFromJob", method: "deadline/DisassociateMemberFromJob", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members/{principalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("principalId", distilled.to_value(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_member_from_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2446,6 +2495,7 @@ pub fn disassociate_member_from_queue(req: DisassociateMemberFromQueueRequest) -
     distilled.push_label(mut target, "principalId", req.principal_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.DisassociateMemberFromQueue", method: "deadline/DisassociateMemberFromQueue", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/members/{principalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("principalId", distilled.to_value(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_member_from_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2488,6 +2538,7 @@ pub fn get_budget(req: GetBudgetRequest) -> GetBudgetResponse
     distilled.push_label(mut target, "budgetId", req.budget_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetBudget", method: "deadline/GetBudget", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/budgets/{budgetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("budgetId", distilled.to_value(req.budget_id))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_budget_match(f) }, { res, mode => distilled.json_body<GetBudgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2527,6 +2578,7 @@ pub fn get_farm(req: GetFarmRequest) -> GetFarmResponse
     distilled.push_label(mut target, "farmId", req.farm_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetFarm", method: "deadline/GetFarm", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_farm_match(f) }, { res, mode => distilled.json_body<GetFarmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2568,6 +2620,7 @@ pub fn get_fleet(req: GetFleetRequest) -> GetFleetResponse
     distilled.push_label(mut target, "fleetId", req.fleet_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetFleet", method: "deadline/GetFleet", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id))], [], ["description", "scriptBody"], []) }
     match move distilled.execute(op, to, call, { f => get_fleet_match(f) }, { res, mode => distilled.json_body<GetFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2611,6 +2664,7 @@ pub fn get_job(req: GetJobRequest) -> GetJobResponse
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetJob", method: "deadline/GetJob", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id))], [], ["description", "manifests", "parameters"], []) }
     match move distilled.execute(op, to, call, { f => get_job_match(f) }, { res, mode => distilled.json_body<GetJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2650,6 +2704,7 @@ pub fn get_license_endpoint(req: GetLicenseEndpointRequest) -> GetLicenseEndpoin
     distilled.push_label(mut target, "licenseEndpointId", req.license_endpoint_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetLicenseEndpoint", method: "deadline/GetLicenseEndpoint", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/license-endpoints/{licenseEndpointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("licenseEndpointId", distilled.to_value(req.license_endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_license_endpoint_match(f) }, { res, mode => distilled.json_body<GetLicenseEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2691,6 +2746,7 @@ pub fn get_limit(req: GetLimitRequest) -> GetLimitResponse
     distilled.push_label(mut target, "limitId", req.limit_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetLimit", method: "deadline/GetLimit", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/limits/{limitId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("limitId", distilled.to_value(req.limit_id))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_limit_match(f) }, { res, mode => distilled.json_body<GetLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2730,6 +2786,7 @@ pub fn get_monitor(req: GetMonitorRequest) -> GetMonitorResponse
     distilled.push_label(mut target, "monitorId", req.monitor_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetMonitor", method: "deadline/GetMonitor", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/monitors/{monitorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorId", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_match(f) }, { res, mode => distilled.json_body<GetMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2770,6 +2827,7 @@ pub fn get_monitor_settings(req: GetMonitorSettingsRequest) -> GetMonitorSetting
     target.push("/settings")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetMonitorSettings", method: "deadline/GetMonitorSettings", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/monitors/{monitorId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorId", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_monitor_settings_match(f) }, { res, mode => distilled.json_body<GetMonitorSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2811,6 +2869,7 @@ pub fn get_queue(req: GetQueueRequest) -> GetQueueResponse
     distilled.push_label(mut target, "queueId", req.queue_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetQueue", method: "deadline/GetQueue", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_queue_match(f) }, { res, mode => distilled.json_body<GetQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2854,6 +2913,7 @@ pub fn get_queue_environment(req: GetQueueEnvironmentRequest) -> GetQueueEnviron
     distilled.push_label(mut target, "queueEnvironmentId", req.queue_environment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetQueueEnvironment", method: "deadline/GetQueueEnvironment", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("queueEnvironmentId", distilled.to_value(req.queue_environment_id))], [], ["template"], []) }
     match move distilled.execute(op, to, call, { f => get_queue_environment_match(f) }, { res, mode => distilled.json_body<GetQueueEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2897,6 +2957,7 @@ pub fn get_queue_fleet_association(req: GetQueueFleetAssociationRequest) -> GetQ
     distilled.push_label(mut target, "fleetId", req.fleet_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetQueueFleetAssociation", method: "deadline/GetQueueFleetAssociation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("fleetId", distilled.to_value(req.fleet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queue_fleet_association_match(f) }, { res, mode => distilled.json_body<GetQueueFleetAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2940,6 +3001,7 @@ pub fn get_queue_limit_association(req: GetQueueLimitAssociationRequest) -> GetQ
     distilled.push_label(mut target, "limitId", req.limit_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetQueueLimitAssociation", method: "deadline/GetQueueLimitAssociation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("limitId", distilled.to_value(req.limit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_queue_limit_association_match(f) }, { res, mode => distilled.json_body<GetQueueLimitAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2985,6 +3047,7 @@ pub fn get_session(req: GetSessionRequest) -> GetSessionResponse
     distilled.push_label(mut target, "sessionId", req.session_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetSession", method: "deadline/GetSession", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("sessionId", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3030,6 +3093,7 @@ pub fn get_session_action(req: GetSessionActionRequest) -> GetSessionActionRespo
     distilled.push_label(mut target, "sessionActionId", req.session_action_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetSessionAction", method: "deadline/GetSessionAction", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/session-actions/{sessionActionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("sessionActionId", distilled.to_value(req.session_action_id))], [], ["parameters", "progressMessage"], []) }
     match move distilled.execute(op, to, call, { f => get_session_action_match(f) }, { res, mode => distilled.json_body<GetSessionActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3080,6 +3144,7 @@ pub fn get_sessions_statistics_aggregation(req: GetSessionsStatisticsAggregation
     distilled.push_query(mut target, "aggregationId", req.aggregation_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetSessionsStatisticsAggregation", method: "deadline/GetSessionsStatisticsAggregation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/sessions-statistics-aggregation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("aggregationId", distilled.to_value(req.aggregation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sessions_statistics_aggregation_match(f) }, { res, mode => distilled.json_body<GetSessionsStatisticsAggregationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3159,6 +3224,7 @@ pub fn get_step(req: GetStepRequest) -> GetStepResponse
     distilled.push_label(mut target, "stepId", req.step_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetStep", method: "deadline/GetStep", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("stepId", distilled.to_value(req.step_id))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => get_step_match(f) }, { res, mode => distilled.json_body<GetStepResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3200,6 +3266,7 @@ pub fn get_storage_profile(req: GetStorageProfileRequest) -> GetStorageProfileRe
     distilled.push_label(mut target, "storageProfileId", req.storage_profile_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetStorageProfile", method: "deadline/GetStorageProfile", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("storageProfileId", distilled.to_value(req.storage_profile_id))], [], ["fileSystemLocations"], []) }
     match move distilled.execute(op, to, call, { f => get_storage_profile_match(f) }, { res, mode => distilled.json_body<GetStorageProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3243,6 +3310,7 @@ pub fn get_storage_profile_for_queue(req: GetStorageProfileForQueueRequest) -> G
     distilled.push_label(mut target, "storageProfileId", req.storage_profile_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetStorageProfileForQueue", method: "deadline/GetStorageProfileForQueue", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/storage-profiles/{storageProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("storageProfileId", distilled.to_value(req.storage_profile_id))], [], ["fileSystemLocations"], []) }
     match move distilled.execute(op, to, call, { f => get_storage_profile_for_queue_match(f) }, { res, mode => distilled.json_body<GetStorageProfileForQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3290,6 +3358,7 @@ pub fn get_task(req: GetTaskRequest) -> GetTaskResponse
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetTask", method: "deadline/GetTask", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks/{taskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("stepId", distilled.to_value(req.step_id)), ("taskId", distilled.to_value(req.task_id))], [], ["parameters"], []) }
     match move distilled.execute(op, to, call, { f => get_task_match(f) }, { res, mode => distilled.json_body<GetTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3333,6 +3402,7 @@ pub fn get_volume(req: GetVolumeRequest) -> GetVolumeResponse
     distilled.push_label(mut target, "volumeId", req.volume_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetVolume", method: "deadline/GetVolume", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes/{volumeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_match(f) }, { res, mode => distilled.json_body<GetVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3376,6 +3446,7 @@ pub fn get_worker(req: GetWorkerRequest) -> GetWorkerResponse
     distilled.push_label(mut target, "workerId", req.worker_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.GetWorker", method: "deadline/GetWorker", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("workerId", distilled.to_value(req.worker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_worker_match(f) }, { res, mode => distilled.json_body<GetWorkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3414,6 +3485,7 @@ pub fn list_available_metered_products(req: ListAvailableMeteredProductsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListAvailableMeteredProducts", method: "deadline/ListAvailableMeteredProducts", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/metered-products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_available_metered_products_match(f) }, { res, mode => distilled.json_body<ListAvailableMeteredProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3494,6 +3566,7 @@ pub fn list_budgets(req: ListBudgetsRequest) -> ListBudgetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListBudgets", method: "deadline/ListBudgets", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/budgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("status", distilled.told(req.status))], [], ["description"], []) }
     match move distilled.execute(op, to, call, { f => list_budgets_match(f) }, { res, mode => distilled.json_body<ListBudgetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3574,6 +3647,7 @@ pub fn list_farm_members(req: ListFarmMembersRequest) -> ListFarmMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListFarmMembers", method: "deadline/ListFarmMembers", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_farm_members_match(f) }, { res, mode => distilled.json_body<ListFarmMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3653,6 +3727,7 @@ pub fn list_farms(req: ListFarmsRequest) -> ListFarmsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListFarms", method: "deadline/ListFarms", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("principalId", distilled.told(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_farms_match(f) }, { res, mode => distilled.json_body<ListFarmsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3734,6 +3809,7 @@ pub fn list_fleet_members(req: ListFleetMembersRequest) -> ListFleetMembersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListFleetMembers", method: "deadline/ListFleetMembers", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fleet_members_match(f) }, { res, mode => distilled.json_body<ListFleetMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3823,6 +3899,7 @@ pub fn list_fleets(req: ListFleetsRequest) -> ListFleetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListFleets", method: "deadline/ListFleets", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("principalId", distilled.told(req.principal_id)), ("displayName", distilled.told(req.display_name)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fleets_match(f) }, { res, mode => distilled.json_body<ListFleetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3907,6 +3984,7 @@ pub fn list_job_members(req: ListJobMembersRequest) -> ListJobMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListJobMembers", method: "deadline/ListJobMembers", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_job_members_match(f) }, { res, mode => distilled.json_body<ListJobMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3991,6 +4069,7 @@ pub fn list_job_parameter_definitions(req: ListJobParameterDefinitionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListJobParameterDefinitions", method: "deadline/ListJobParameterDefinitions", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/parameter-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_job_parameter_definitions_match(f) }, { res, mode => distilled.json_body<ListJobParameterDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4076,6 +4155,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListJobs", method: "deadline/ListJobs", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("principalId", distilled.told(req.principal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4154,6 +4234,7 @@ pub fn list_license_endpoints(req: ListLicenseEndpointsRequest) -> ListLicenseEn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListLicenseEndpoints", method: "deadline/ListLicenseEndpoints", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/license-endpoints"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_license_endpoints_match(f) }, { res, mode => distilled.json_body<ListLicenseEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4234,6 +4315,7 @@ pub fn list_limits(req: ListLimitsRequest) -> ListLimitsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListLimits", method: "deadline/ListLimits", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_limits_match(f) }, { res, mode => distilled.json_body<ListLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4323,6 +4405,7 @@ pub fn list_memberships(req: ListMembershipsRequest) -> ListMembershipsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListMemberships", method: "deadline/ListMemberships", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("principalId", distilled.to_value(req.principal_id)), ("identityStoreId", distilled.told(req.identity_store_id)), ("identityCenterRegion", distilled.told(req.identity_center_region)), ("resourceTypes", distilled.told(req.resource_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_memberships_match(f) }, { res, mode => distilled.json_body<ListMembershipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4403,6 +4486,7 @@ pub fn list_metered_products(req: ListMeteredProductsRequest) -> ListMeteredProd
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListMeteredProducts", method: "deadline/ListMeteredProducts", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products"))] })
+    if distilled.Telemetry.verbose() { op.tell([("licenseEndpointId", distilled.to_value(req.license_endpoint_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_metered_products_match(f) }, { res, mode => distilled.json_body<ListMeteredProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4479,6 +4563,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> ListMonitorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListMonitors", method: "deadline/ListMonitors", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_monitors_match(f) }, { res, mode => distilled.json_body<ListMonitorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4560,6 +4645,7 @@ pub fn list_queue_environments(req: ListQueueEnvironmentsRequest) -> ListQueueEn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListQueueEnvironments", method: "deadline/ListQueueEnvironments", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queue_environments_match(f) }, { res, mode => distilled.json_body<ListQueueEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4644,6 +4730,7 @@ pub fn list_queue_fleet_associations(req: ListQueueFleetAssociationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListQueueFleetAssociations", method: "deadline/ListQueueFleetAssociations", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-fleet-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("queueId", distilled.told(req.queue_id)), ("fleetId", distilled.told(req.fleet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queue_fleet_associations_match(f) }, { res, mode => distilled.json_body<ListQueueFleetAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4727,6 +4814,7 @@ pub fn list_queue_limit_associations(req: ListQueueLimitAssociationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListQueueLimitAssociations", method: "deadline/ListQueueLimitAssociations", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-limit-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("queueId", distilled.told(req.queue_id)), ("limitId", distilled.told(req.limit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queue_limit_associations_match(f) }, { res, mode => distilled.json_body<ListQueueLimitAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4808,6 +4896,7 @@ pub fn list_queue_members(req: ListQueueMembersRequest) -> ListQueueMembersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListQueueMembers", method: "deadline/ListQueueMembers", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queue_members_match(f) }, { res, mode => distilled.json_body<ListQueueMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4894,6 +4983,7 @@ pub fn list_queues(req: ListQueuesRequest) -> ListQueuesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListQueues", method: "deadline/ListQueues", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("principalId", distilled.told(req.principal_id)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queues_match(f) }, { res, mode => distilled.json_body<ListQueuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4984,6 +5074,7 @@ pub fn list_session_actions(req: ListSessionActionsRequest) -> ListSessionAction
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListSessionActions", method: "deadline/ListSessionActions", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/session-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("sessionId", distilled.told(req.session_id)), ("taskId", distilled.told(req.task_id))], [], ["parameters"], []) }
     match move distilled.execute(op, to, call, { f => list_session_actions_match(f) }, { res, mode => distilled.json_body<ListSessionActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5068,6 +5159,7 @@ pub fn list_sessions(req: ListSessionsRequest) -> ListSessionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListSessions", method: "deadline/ListSessions", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5152,6 +5244,7 @@ pub fn list_sessions_for_worker(req: ListSessionsForWorkerRequest) -> ListSessio
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListSessionsForWorker", method: "deadline/ListSessionsForWorker", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("workerId", distilled.to_value(req.worker_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_for_worker_match(f) }, { res, mode => distilled.json_body<ListSessionsForWorkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5238,6 +5331,7 @@ pub fn list_step_consumers(req: ListStepConsumersRequest) -> ListStepConsumersRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListStepConsumers", method: "deadline/ListStepConsumers", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/consumers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("stepId", distilled.to_value(req.step_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_step_consumers_match(f) }, { res, mode => distilled.json_body<ListStepConsumersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5324,6 +5418,7 @@ pub fn list_step_dependencies(req: ListStepDependenciesRequest) -> ListStepDepen
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListStepDependencies", method: "deadline/ListStepDependencies", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/dependencies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("stepId", distilled.to_value(req.step_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_step_dependencies_match(f) }, { res, mode => distilled.json_body<ListStepDependenciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5408,6 +5503,7 @@ pub fn list_steps(req: ListStepsRequest) -> ListStepsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListSteps", method: "deadline/ListSteps", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_steps_match(f) }, { res, mode => distilled.json_body<ListStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5488,6 +5584,7 @@ pub fn list_storage_profiles(req: ListStorageProfilesRequest) -> ListStorageProf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListStorageProfiles", method: "deadline/ListStorageProfiles", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/storage-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_storage_profiles_match(f) }, { res, mode => distilled.json_body<ListStorageProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5570,6 +5667,7 @@ pub fn list_storage_profiles_for_queue(req: ListStorageProfilesForQueueRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListStorageProfilesForQueue", method: "deadline/ListStorageProfilesForQueue", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/storage-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_storage_profiles_for_queue_match(f) }, { res, mode => distilled.json_body<ListStorageProfilesForQueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5643,6 +5741,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListTagsForResource", method: "deadline/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5695,6 +5794,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListTasks", method: "deadline/ListTasks", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("stepId", distilled.to_value(req.step_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["parameters"], []) }
     match move distilled.execute(op, to, call, { f => list_tasks_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5777,6 +5877,7 @@ pub fn list_volumes(req: ListVolumesRequest) -> ListVolumesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListVolumes", method: "deadline/ListVolumes", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/volumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_volumes_match(f) }, { res, mode => distilled.json_body<ListVolumesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5859,6 +5960,7 @@ pub fn list_workers(req: ListWorkersRequest) -> ListWorkersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.ListWorkers", method: "deadline/ListWorkers", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workers_match(f) }, { res, mode => distilled.json_body<ListWorkersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5934,6 +6036,7 @@ pub fn put_metered_product(req: PutMeteredProductRequest) -> ()
     distilled.push_label(mut target, "productId", req.product_id)?
     let call = distilled.Call { method: http.Method.Put, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.PutMeteredProduct", method: "deadline/PutMeteredProduct", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/license-endpoints/{licenseEndpointId}/metered-products/{productId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("licenseEndpointId", distilled.to_value(req.license_endpoint_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_metered_product_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5984,6 +6087,7 @@ pub fn search_jobs(req: SearchJobsRequest) -> SearchJobsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.SearchJobs", method: "deadline/SearchJobs", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/search/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], [], ["jobParameters"], []) }
     match move distilled.execute(op, to, call, { f => search_jobs_match(f) }, { res, mode => distilled.json_body<SearchJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6035,6 +6139,7 @@ pub fn search_steps(req: SearchStepsRequest) -> SearchStepsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.SearchSteps", method: "deadline/SearchSteps", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/search/steps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_steps_match(f) }, { res, mode => distilled.json_body<SearchStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6086,6 +6191,7 @@ pub fn search_tasks(req: SearchTasksRequest) -> SearchTasksResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.SearchTasks", method: "deadline/SearchTasks", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/search/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], [], ["parameters"], []) }
     match move distilled.execute(op, to, call, { f => search_tasks_match(f) }, { res, mode => distilled.json_body<SearchTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6136,6 +6242,7 @@ pub fn search_workers(req: SearchWorkersRequest) -> SearchWorkersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.SearchWorkers", method: "deadline/SearchWorkers", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/search/workers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_workers_match(f) }, { res, mode => distilled.json_body<SearchWorkersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6193,6 +6300,7 @@ pub fn start_sessions_statistics_aggregation(req: StartSessionsStatisticsAggrega
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.StartSessionsStatisticsAggregation", method: "deadline/StartSessionsStatisticsAggregation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/sessions-statistics-aggregation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_sessions_statistics_aggregation_match(f) }, { res, mode => distilled.json_body<StartSessionsStatisticsAggregationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6240,6 +6348,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.TagResource", method: "deadline/TagResource", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6283,6 +6392,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UntagResource", method: "deadline/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6342,6 +6452,7 @@ pub fn update_budget(req: UpdateBudgetRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateBudget", method: "deadline/UpdateBudget", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/budgets/{budgetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("budgetId", distilled.to_value(req.budget_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_budget_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6393,6 +6504,7 @@ pub fn update_farm(req: UpdateFarmRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateFarm", method: "deadline/UpdateFarm", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_farm_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6458,6 +6570,7 @@ pub fn update_fleet(req: UpdateFleetRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateFleet", method: "deadline/UpdateFleet", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["description", "scriptBody"], [], []) }
     match move distilled.execute(op, to, call, { f => update_fleet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6522,6 +6635,7 @@ pub fn update_job(req: UpdateJobRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateJob", method: "deadline/UpdateJob", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6572,6 +6686,7 @@ pub fn update_limit(req: UpdateLimitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateLimit", method: "deadline/UpdateLimit", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/limits/{limitId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("limitId", distilled.to_value(req.limit_id))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_limit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6622,6 +6737,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateMonitor", method: "deadline/UpdateMonitor", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/monitors/{monitorId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorId", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6670,6 +6786,7 @@ pub fn update_monitor_settings(req: UpdateMonitorSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateMonitorSettings", method: "deadline/UpdateMonitorSettings", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/monitors/{monitorId}/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("monitorId", distilled.to_value(req.monitor_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitor_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6731,6 +6848,7 @@ pub fn update_queue(req: UpdateQueueRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateQueue", method: "deadline/UpdateQueue", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["description"], [], []) }
     match move distilled.execute(op, to, call, { f => update_queue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6785,6 +6903,7 @@ pub fn update_queue_environment(req: UpdateQueueEnvironmentRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateQueueEnvironment", method: "deadline/UpdateQueueEnvironment", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/environments/{queueEnvironmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("queueEnvironmentId", distilled.to_value(req.queue_environment_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["template"], [], []) }
     match move distilled.execute(op, to, call, { f => update_queue_environment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6834,6 +6953,7 @@ pub fn update_queue_fleet_association(req: UpdateQueueFleetAssociationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateQueueFleetAssociation", method: "deadline/UpdateQueueFleetAssociation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-fleet-associations/{queueId}/{fleetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("fleetId", distilled.to_value(req.fleet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_queue_fleet_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6885,6 +7005,7 @@ pub fn update_queue_limit_association(req: UpdateQueueLimitAssociationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateQueueLimitAssociation", method: "deadline/UpdateQueueLimitAssociation", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queue-limit-associations/{queueId}/{limitId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("limitId", distilled.to_value(req.limit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_queue_limit_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6940,6 +7061,7 @@ pub fn update_session(req: UpdateSessionRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateSession", method: "deadline/UpdateSession", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/sessions/{sessionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("sessionId", distilled.to_value(req.session_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6996,6 +7118,7 @@ pub fn update_step(req: UpdateStepRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateStep", method: "deadline/UpdateStep", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("stepId", distilled.to_value(req.step_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_step_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7051,6 +7174,7 @@ pub fn update_storage_profile(req: UpdateStorageProfileRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateStorageProfile", method: "deadline/UpdateStorageProfile", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/storage-profiles/{storageProfileId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("storageProfileId", distilled.to_value(req.storage_profile_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], ["fileSystemLocationsToAdd", "fileSystemLocationsToRemove"], [], []) }
     match move distilled.execute(op, to, call, { f => update_storage_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7109,6 +7233,7 @@ pub fn update_task(req: UpdateTaskRequest) -> ()
     headers.push(("X-Amz-Client-Token", distilled.idempotency_key(req.client_token)?))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateTask", method: "deadline/UpdateTask", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/queues/{queueId}/jobs/{jobId}/steps/{stepId}/tasks/{taskId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("queueId", distilled.to_value(req.queue_id)), ("jobId", distilled.to_value(req.job_id)), ("stepId", distilled.to_value(req.step_id)), ("taskId", distilled.to_value(req.task_id)), ("X-Amz-Client-Token", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7163,6 +7288,7 @@ pub fn update_worker(req: UpdateWorkerRequest) -> UpdateWorkerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateWorker", method: "deadline/UpdateWorker", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("workerId", distilled.to_value(req.worker_id))], [], ["scriptBody"], []) }
     match move distilled.execute(op, to, call, { f => update_worker_match(f) }, { res, mode => distilled.json_body<UpdateWorkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7216,6 +7342,7 @@ pub fn update_worker_schedule(req: UpdateWorkerScheduleRequest) -> UpdateWorkerS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "deadline.UpdateWorkerSchedule", method: "deadline/UpdateWorkerSchedule", system: "aws-api", attributes: [("url.template", .Str("/2023-10-12/farms/{farmId}/fleets/{fleetId}/workers/{workerId}/schedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("farmId", distilled.to_value(req.farm_id)), ("fleetId", distilled.to_value(req.fleet_id)), ("workerId", distilled.to_value(req.worker_id))], ["progressMessage"], ["parameters"], []) }
     match move distilled.execute(op, to, call, { f => update_worker_schedule_match(f) }, { res, mode => distilled.json_body<UpdateWorkerScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

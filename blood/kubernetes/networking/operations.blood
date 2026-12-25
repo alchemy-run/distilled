@@ -42,6 +42,7 @@ pub fn create_networking_v1_ingress_class(req: CreateNetworkingV1IngressClassReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateNetworkingV1IngressClass", method: "Networking/CreateNetworkingV1IngressClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ingressclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_networking_v1_ingress_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IngressClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn create_networking_v1_ip_address(req: CreateNetworkingV1IPAddressRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateNetworkingV1IPAddress", method: "Networking/CreateNetworkingV1IPAddress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ipaddresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_networking_v1_ip_address_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IPAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn create_networking_v1_namespaced_ingress(req: CreateNetworkingV1Namespaced
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateNetworkingV1NamespacedIngress", method: "Networking/CreateNetworkingV1NamespacedIngress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_networking_v1_namespaced_ingress_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1Ingress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -182,6 +185,7 @@ pub fn create_networking_v1_namespaced_network_policy(req: CreateNetworkingV1Nam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateNetworkingV1NamespacedNetworkPolicy", method: "Networking/CreateNetworkingV1NamespacedNetworkPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/networkpolicies")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_networking_v1_namespaced_network_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1NetworkPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +232,7 @@ pub fn create_networking_v1_service_cidr(req: CreateNetworkingV1ServiceCIDRReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateNetworkingV1ServiceCIDR", method: "Networking/CreateNetworkingV1ServiceCIDR", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_networking_v1_service_cidr_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1ServiceCIDR>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +304,7 @@ pub fn delete_networking_v1_collection_ingress_class(req: DeleteNetworkingV1Coll
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1CollectionIngressClass", method: "Networking/DeleteNetworkingV1CollectionIngressClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ingressclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -366,6 +372,7 @@ pub fn delete_networking_v1_collection_ip_address(req: DeleteNetworkingV1Collect
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1CollectionIPAddress", method: "Networking/DeleteNetworkingV1CollectionIPAddress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ipaddresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -435,6 +442,7 @@ pub fn delete_networking_v1_collection_namespaced_ingress(req: DeleteNetworkingV
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1CollectionNamespacedIngress", method: "Networking/DeleteNetworkingV1CollectionNamespacedIngress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -504,6 +512,7 @@ pub fn delete_networking_v1_collection_namespaced_network_policy(req: DeleteNetw
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1CollectionNamespacedNetworkPolicy", method: "Networking/DeleteNetworkingV1CollectionNamespacedNetworkPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/networkpolicies")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -571,6 +580,7 @@ pub fn delete_networking_v1_collection_service_cidr(req: DeleteNetworkingV1Colle
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1CollectionServiceCIDR", method: "Networking/DeleteNetworkingV1CollectionServiceCIDR", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -618,6 +628,7 @@ pub fn delete_networking_v1_ingress_class(req: DeleteNetworkingV1IngressClassReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1IngressClass", method: "Networking/DeleteNetworkingV1IngressClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ingressclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_networking_v1_ingress_class_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +680,7 @@ pub fn delete_networking_v1_ip_address(req: DeleteNetworkingV1IPAddressRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1IPAddress", method: "Networking/DeleteNetworkingV1IPAddress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ipaddresses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_networking_v1_ip_address_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +734,7 @@ pub fn delete_networking_v1_namespaced_ingress(req: DeleteNetworkingV1Namespaced
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1NamespacedIngress", method: "Networking/DeleteNetworkingV1NamespacedIngress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_networking_v1_namespaced_ingress_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +788,7 @@ pub fn delete_networking_v1_namespaced_network_policy(req: DeleteNetworkingV1Nam
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1NamespacedNetworkPolicy", method: "Networking/DeleteNetworkingV1NamespacedNetworkPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/networkpolicies/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_networking_v1_namespaced_network_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +840,7 @@ pub fn delete_networking_v1_service_cidr(req: DeleteNetworkingV1ServiceCIDRReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteNetworkingV1ServiceCIDR", method: "Networking/DeleteNetworkingV1ServiceCIDR", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_networking_v1_service_cidr_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -844,6 +859,7 @@ pub fn get_networking_api_group(req: GetNetworkingAPIGroupRequest) -> IoK8sApima
     let target: str = "/apis/networking.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetNetworkingAPIGroup", method: "Networking/GetNetworkingAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -858,6 +874,7 @@ pub fn get_networking_v1_api_resources(req: GetNetworkingV1APIResourcesRequest) 
     let target: str = "/apis/networking.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetNetworkingV1APIResources", method: "Networking/GetNetworkingV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -908,6 +925,7 @@ pub fn list_networking_v1_ingress_class(req: ListNetworkingV1IngressClassRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListNetworkingV1IngressClass", method: "Networking/ListNetworkingV1IngressClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ingressclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IngressClassList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -958,6 +976,7 @@ pub fn list_networking_v1_ingress_for_all_namespaces(req: ListNetworkingV1Ingres
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListNetworkingV1IngressForAllNamespaces", method: "Networking/ListNetworkingV1IngressForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ingresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IngressList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1008,6 +1027,7 @@ pub fn list_networking_v1_ip_address(req: ListNetworkingV1IPAddressRequest) -> I
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListNetworkingV1IPAddress", method: "Networking/ListNetworkingV1IPAddress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ipaddresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IPAddressList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1060,6 +1080,7 @@ pub fn list_networking_v1_namespaced_ingress(req: ListNetworkingV1NamespacedIngr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListNetworkingV1NamespacedIngress", method: "Networking/ListNetworkingV1NamespacedIngress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IngressList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1112,6 +1133,7 @@ pub fn list_networking_v1_namespaced_network_policy(req: ListNetworkingV1Namespa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListNetworkingV1NamespacedNetworkPolicy", method: "Networking/ListNetworkingV1NamespacedNetworkPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/networkpolicies")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1NetworkPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1162,6 +1184,7 @@ pub fn list_networking_v1_network_policy_for_all_namespaces(req: ListNetworkingV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListNetworkingV1NetworkPolicyForAllNamespaces", method: "Networking/ListNetworkingV1NetworkPolicyForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/networkpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1NetworkPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1212,6 +1235,7 @@ pub fn list_networking_v1_service_cidr(req: ListNetworkingV1ServiceCIDRRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListNetworkingV1ServiceCIDR", method: "Networking/ListNetworkingV1ServiceCIDR", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1ServiceCIDRList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1263,6 +1287,7 @@ pub fn patch_networking_v1_ingress_class(req: PatchNetworkingV1IngressClassReque
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchNetworkingV1IngressClass", method: "Networking/PatchNetworkingV1IngressClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ingressclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_networking_v1_ingress_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IngressClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1344,7 @@ pub fn patch_networking_v1_ip_address(req: PatchNetworkingV1IPAddressRequest) ->
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchNetworkingV1IPAddress", method: "Networking/PatchNetworkingV1IPAddress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ipaddresses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_networking_v1_ip_address_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IPAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1378,6 +1404,7 @@ pub fn patch_networking_v1_namespaced_ingress(req: PatchNetworkingV1NamespacedIn
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchNetworkingV1NamespacedIngress", method: "Networking/PatchNetworkingV1NamespacedIngress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_networking_v1_namespaced_ingress_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1Ingress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1438,6 +1465,7 @@ pub fn patch_networking_v1_namespaced_ingress_status(req: PatchNetworkingV1Names
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchNetworkingV1NamespacedIngressStatus", method: "Networking/PatchNetworkingV1NamespacedIngressStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_networking_v1_namespaced_ingress_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1Ingress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1496,6 +1524,7 @@ pub fn patch_networking_v1_namespaced_network_policy(req: PatchNetworkingV1Names
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchNetworkingV1NamespacedNetworkPolicy", method: "Networking/PatchNetworkingV1NamespacedNetworkPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/networkpolicies/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_networking_v1_namespaced_network_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1NetworkPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1553,6 +1582,7 @@ pub fn patch_networking_v1_service_cidr(req: PatchNetworkingV1ServiceCIDRRequest
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchNetworkingV1ServiceCIDR", method: "Networking/PatchNetworkingV1ServiceCIDR", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_networking_v1_service_cidr_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1ServiceCIDR>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1611,6 +1641,7 @@ pub fn patch_networking_v1_service_cidr_status(req: PatchNetworkingV1ServiceCIDR
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchNetworkingV1ServiceCIDRStatus", method: "Networking/PatchNetworkingV1ServiceCIDRStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_networking_v1_service_cidr_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1ServiceCIDR>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1639,6 +1670,7 @@ pub fn read_networking_v1_ingress_class(req: ReadNetworkingV1IngressClassRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadNetworkingV1IngressClass", method: "Networking/ReadNetworkingV1IngressClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ingressclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_networking_v1_ingress_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IngressClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1665,6 +1697,7 @@ pub fn read_networking_v1_ip_address(req: ReadNetworkingV1IPAddressRequest) -> I
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadNetworkingV1IPAddress", method: "Networking/ReadNetworkingV1IPAddress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ipaddresses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_networking_v1_ip_address_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IPAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1726,7 @@ pub fn read_networking_v1_namespaced_ingress(req: ReadNetworkingV1NamespacedIngr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadNetworkingV1NamespacedIngress", method: "Networking/ReadNetworkingV1NamespacedIngress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_networking_v1_namespaced_ingress_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1Ingress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1722,6 +1756,7 @@ pub fn read_networking_v1_namespaced_ingress_status(req: ReadNetworkingV1Namespa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadNetworkingV1NamespacedIngressStatus", method: "Networking/ReadNetworkingV1NamespacedIngressStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_networking_v1_namespaced_ingress_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1Ingress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1785,7 @@ pub fn read_networking_v1_namespaced_network_policy(req: ReadNetworkingV1Namespa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadNetworkingV1NamespacedNetworkPolicy", method: "Networking/ReadNetworkingV1NamespacedNetworkPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/networkpolicies/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_networking_v1_namespaced_network_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1NetworkPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1776,6 +1812,7 @@ pub fn read_networking_v1_service_cidr(req: ReadNetworkingV1ServiceCIDRRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadNetworkingV1ServiceCIDR", method: "Networking/ReadNetworkingV1ServiceCIDR", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_networking_v1_service_cidr_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1ServiceCIDR>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1803,6 +1840,7 @@ pub fn read_networking_v1_service_cidr_status(req: ReadNetworkingV1ServiceCIDRSt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadNetworkingV1ServiceCIDRStatus", method: "Networking/ReadNetworkingV1ServiceCIDRStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_networking_v1_service_cidr_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1ServiceCIDR>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1849,6 +1887,7 @@ pub fn replace_networking_v1_ingress_class(req: ReplaceNetworkingV1IngressClassR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceNetworkingV1IngressClass", method: "Networking/ReplaceNetworkingV1IngressClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ingressclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_networking_v1_ingress_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IngressClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1897,6 +1936,7 @@ pub fn replace_networking_v1_ip_address(req: ReplaceNetworkingV1IPAddressRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceNetworkingV1IPAddress", method: "Networking/ReplaceNetworkingV1IPAddress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/ipaddresses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_networking_v1_ip_address_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1IPAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1948,6 +1988,7 @@ pub fn replace_networking_v1_namespaced_ingress(req: ReplaceNetworkingV1Namespac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceNetworkingV1NamespacedIngress", method: "Networking/ReplaceNetworkingV1NamespacedIngress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_networking_v1_namespaced_ingress_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1Ingress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2000,6 +2041,7 @@ pub fn replace_networking_v1_namespaced_ingress_status(req: ReplaceNetworkingV1N
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceNetworkingV1NamespacedIngressStatus", method: "Networking/ReplaceNetworkingV1NamespacedIngressStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/ingresses/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_networking_v1_namespaced_ingress_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1Ingress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2050,6 +2092,7 @@ pub fn replace_networking_v1_namespaced_network_policy(req: ReplaceNetworkingV1N
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceNetworkingV1NamespacedNetworkPolicy", method: "Networking/ReplaceNetworkingV1NamespacedNetworkPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/namespaces/{namespace}/networkpolicies/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_networking_v1_namespaced_network_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1NetworkPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2099,6 +2142,7 @@ pub fn replace_networking_v1_service_cidr(req: ReplaceNetworkingV1ServiceCIDRReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceNetworkingV1ServiceCIDR", method: "Networking/ReplaceNetworkingV1ServiceCIDR", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_networking_v1_service_cidr_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1ServiceCIDR>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2149,6 +2193,7 @@ pub fn replace_networking_v1_service_cidr_status(req: ReplaceNetworkingV1Service
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceNetworkingV1ServiceCIDRStatus", method: "Networking/ReplaceNetworkingV1ServiceCIDRStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/servicecidrs/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_networking_v1_service_cidr_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiNetworkingV1ServiceCIDR>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2206,6 +2251,7 @@ pub fn watch_networking_v1_ingress_class(req: WatchNetworkingV1IngressClassReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1IngressClass", method: "Networking/WatchNetworkingV1IngressClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/ingressclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2257,6 +2303,7 @@ pub fn watch_networking_v1_ingress_class_list(req: WatchNetworkingV1IngressClass
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1IngressClassList", method: "Networking/WatchNetworkingV1IngressClassList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/ingressclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2308,6 +2355,7 @@ pub fn watch_networking_v1_ingress_list_for_all_namespaces(req: WatchNetworkingV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1IngressListForAllNamespaces", method: "Networking/WatchNetworkingV1IngressListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/ingresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2360,6 +2408,7 @@ pub fn watch_networking_v1_ip_address(req: WatchNetworkingV1IPAddressRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1IPAddress", method: "Networking/WatchNetworkingV1IPAddress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/ipaddresses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2411,6 +2460,7 @@ pub fn watch_networking_v1_ip_address_list(req: WatchNetworkingV1IPAddressListRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1IPAddressList", method: "Networking/WatchNetworkingV1IPAddressList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/ipaddresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2465,6 +2515,7 @@ pub fn watch_networking_v1_namespaced_ingress(req: WatchNetworkingV1NamespacedIn
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1NamespacedIngress", method: "Networking/WatchNetworkingV1NamespacedIngress", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/namespaces/{namespace}/ingresses/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2518,6 +2569,7 @@ pub fn watch_networking_v1_namespaced_ingress_list(req: WatchNetworkingV1Namespa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1NamespacedIngressList", method: "Networking/WatchNetworkingV1NamespacedIngressList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/namespaces/{namespace}/ingresses")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2572,6 +2624,7 @@ pub fn watch_networking_v1_namespaced_network_policy(req: WatchNetworkingV1Names
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1NamespacedNetworkPolicy", method: "Networking/WatchNetworkingV1NamespacedNetworkPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/namespaces/{namespace}/networkpolicies/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2625,6 +2678,7 @@ pub fn watch_networking_v1_namespaced_network_policy_list(req: WatchNetworkingV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1NamespacedNetworkPolicyList", method: "Networking/WatchNetworkingV1NamespacedNetworkPolicyList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/namespaces/{namespace}/networkpolicies")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2676,6 +2730,7 @@ pub fn watch_networking_v1_network_policy_list_for_all_namespaces(req: WatchNetw
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1NetworkPolicyListForAllNamespaces", method: "Networking/WatchNetworkingV1NetworkPolicyListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/networkpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2728,6 +2783,7 @@ pub fn watch_networking_v1_service_cidr(req: WatchNetworkingV1ServiceCIDRRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1ServiceCIDR", method: "Networking/WatchNetworkingV1ServiceCIDR", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/servicecidrs/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2779,6 +2835,7 @@ pub fn watch_networking_v1_service_cidr_list(req: WatchNetworkingV1ServiceCIDRLi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchNetworkingV1ServiceCIDRList", method: "Networking/WatchNetworkingV1ServiceCIDRList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/networking.k8s.io/v1/watch/servicecidrs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

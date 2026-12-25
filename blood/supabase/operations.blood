@@ -24,6 +24,7 @@ pub fn v1_accept_invite_external_jit_access(req: V1AcceptInviteExternalJitAccess
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1AcceptInviteExternalJitAccess", method: "Supabase/V1AcceptInviteExternalJitAccess", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/jit/invite/accept")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => supabase.api_match(f) }, { res, mode => distilled.json_body<JitAccessResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail supabase.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn v1_apply_a_migration(req: V1ApplyAMigrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1ApplyAMigration", method: "Supabase/V1ApplyAMigration", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/migrations")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_apply_a_migration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn v1_apply_project_addon(req: V1ApplyProjectAddonRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1ApplyProjectAddon", method: "Supabase/V1ApplyProjectAddon", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/billing/addons")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_apply_project_addon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +128,7 @@ pub fn v1_authorize_jit_access(req: V1AuthorizeJitAccessRequest) -> JitAuthorize
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1AuthorizeJitAccess", method: "Supabase/V1AuthorizeJitAccess", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/jit")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_authorize_jit_access_match(f) }, { res, mode => distilled.json_body<JitAuthorizeAccessResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +159,7 @@ pub fn v1_bulk_create_secrets(req: V1BulkCreateSecretsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1BulkCreateSecrets", method: "Supabase/V1BulkCreateSecrets", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/secrets")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => v1_bulk_create_secrets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +190,7 @@ pub fn v1_bulk_delete_secrets(req: V1BulkDeleteSecretsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1BulkDeleteSecrets", method: "Supabase/V1BulkDeleteSecrets", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/secrets")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_bulk_delete_secrets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +222,7 @@ pub fn v1_bulk_update_functions(req: V1BulkUpdateFunctionsRequest) -> BulkUpdate
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1BulkUpdateFunctions", method: "Supabase/V1BulkUpdateFunctions", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/functions")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_bulk_update_functions_match(f) }, { res, mode => distilled.json_body<BulkUpdateFunctionResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +250,7 @@ pub fn v1_cancel_a_project_restoration(req: V1CancelAProjectRestorationRequest) 
     target.push("/restore/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1CancelAProjectRestoration", method: "Supabase/V1CancelAProjectRestoration", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/restore/cancel")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_cancel_a_project_restoration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +280,7 @@ pub fn v1_claim_project_for_organization(req: V1ClaimProjectForOrganizationReque
     distilled.push_label(mut target, "token", req.token)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1ClaimProjectForOrganization", method: "Supabase/V1ClaimProjectForOrganization", system: "supabase-api", attributes: [("url.template", .Str("/v1/organizations/{slug}/project-claim/{token}")), ("supabase.slug", .Str(req.slug.clone())), ("supabase.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_claim_project_for_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +326,7 @@ pub fn v1_create_a_branch(req: V1CreateABranchRequest) -> BranchResponseOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1CreateABranch", method: "Supabase/V1CreateABranch", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/branches")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_create_a_branch_match(f) }, { res, mode => distilled.json_body<BranchResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +360,7 @@ pub fn v1_create_an_organization(req: V1CreateAnOrganizationRequest) -> Organiza
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1CreateAnOrganization", method: "Supabase/V1CreateAnOrganization", system: "supabase-api", attributes: [("url.template", .Str("/v1/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_create_an_organization_match(f) }, { res, mode => distilled.json_body<OrganizationResponseV1Output>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +412,7 @@ pub fn v1_create_a_project(req: V1CreateAProjectRequest) -> V1ProjectResponseOut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1CreateAProject", method: "Supabase/V1CreateAProject", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["db_pass"], [], []) }
     match move distilled.execute(op, to, call, { f => v1_create_a_project_match(f) }, { res, mode => distilled.json_body<V1ProjectResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +453,7 @@ pub fn v1_create_a_sso_provider(req: V1CreateASsoProviderRequest) -> CreateProvi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1CreateASsoProvider", method: "Supabase/V1CreateASsoProvider", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/sso/providers")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_create_a_sso_provider_match(f) }, { res, mode => distilled.json_body<CreateProviderResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +483,7 @@ pub fn v1_create_legacy_signing_key(req: V1CreateLegacySigningKeyRequest) -> Sig
     target.push("/config/auth/signing-keys/legacy")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1CreateLegacySigningKey", method: "Supabase/V1CreateLegacySigningKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/signing-keys/legacy")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_create_legacy_signing_key_match(f) }, { res, mode => distilled.json_body<SigningKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +523,7 @@ pub fn v1_create_project_api_key(req: V1CreateProjectApiKeyRequest) -> ApiKeyRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1CreateProjectApiKey", method: "Supabase/V1CreateProjectApiKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/api-keys")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("reveal", distilled.told(req.reveal))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => v1_create_project_api_key_match(f) }, { res, mode => distilled.json_body<ApiKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +551,7 @@ pub fn v1_create_project_claim_token(req: V1CreateProjectClaimTokenRequest) -> C
     target.push("/claim-token")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1CreateProjectClaimToken", method: "Supabase/V1CreateProjectClaimToken", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/claim-token")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => v1_create_project_claim_token_match(f) }, { res, mode => distilled.json_body<CreateProjectClaimTokenResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +587,7 @@ pub fn v1_create_project_signing_key(req: V1CreateProjectSigningKeyRequest) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1CreateProjectSigningKey", method: "Supabase/V1CreateProjectSigningKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/signing-keys")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_create_project_signing_key_match(f) }, { res, mode => distilled.json_body<SigningKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +623,7 @@ pub fn v1_create_project_tpa_integration(req: V1CreateProjectTpaIntegrationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1CreateProjectTpaIntegration", method: "Supabase/V1CreateProjectTpaIntegration", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/third-party-auth")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_create_project_tpa_integration_match(f) }, { res, mode => distilled.json_body<ThirdPartyAuthOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +657,7 @@ pub fn v1_create_restore_point(req: V1CreateRestorePointRequest) -> V1RestorePoi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1CreateRestorePoint", method: "Supabase/V1CreateRestorePoint", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/backups/restore-point")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_create_restore_point_match(f) }, { res, mode => distilled.json_body<V1RestorePointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +690,7 @@ pub fn v1_delete_a_branch(req: V1DeleteABranchRequest) -> BranchDeleteResponseOu
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteABranch", method: "Supabase/V1DeleteABranch", system: "supabase-api", attributes: [("url.template", .Str("/v1/branches/{branch_id_or_ref}")), ("supabase.branch_id_or_ref", .Str(req.branch_id_or_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branch_id_or_ref", distilled.to_value(req.branch_id_or_ref)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_a_branch_match(f) }, { res, mode => distilled.json_body<BranchDeleteResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +721,7 @@ pub fn v1_delete_a_function(req: V1DeleteAFunctionRequest) -> ()
     distilled.push_label(mut target, "function_slug", req.function_slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteAFunction", method: "Supabase/V1DeleteAFunction", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/functions/{function_slug}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.function_slug", .Str(req.function_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("function_slug", distilled.to_value(req.function_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_a_function_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +749,7 @@ pub fn v1_delete_all_functions(req: V1DeleteAllFunctionsRequest) -> ()
     target.push("/functions")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteAllFunctions", method: "Supabase/V1DeleteAllFunctions", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/functions")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_all_functions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +775,7 @@ pub fn v1_delete_a_project(req: V1DeleteAProjectRequest) -> V1ProjectRefResponse
     distilled.push_label(mut target, "ref", req.ref)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteAProject", method: "Supabase/V1DeleteAProject", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_a_project_match(f) }, { res, mode => distilled.json_body<V1ProjectRefResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +805,7 @@ pub fn v1_delete_a_sso_provider(req: V1DeleteASsoProviderRequest) -> DeleteProvi
     distilled.push_label(mut target, "provider_id", req.provider_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteASsoProvider", method: "Supabase/V1DeleteASsoProvider", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/sso/providers/{provider_id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.provider_id", .Str(req.provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("provider_id", distilled.to_value(req.provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_a_sso_provider_match(f) }, { res, mode => distilled.json_body<DeleteProviderResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +835,7 @@ pub fn v1_delete_invite_external_jit_access(req: V1DeleteInviteExternalJitAccess
     distilled.push_label(mut target, "invite_id", req.invite_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteInviteExternalJitAccess", method: "Supabase/V1DeleteInviteExternalJitAccess", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/jit/invite/{invite_id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.invite_id", .Str(req.invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("invite_id", distilled.to_value(req.invite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_invite_external_jit_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +864,7 @@ pub fn v1_delete_jit_access(req: V1DeleteJitAccessRequest) -> ()
     distilled.push_label(mut target, "user_id", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteJitAccess", method: "Supabase/V1DeleteJitAccess", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/jit/{user_id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_jit_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -878,6 +904,7 @@ pub fn v1_delete_project_api_key(req: V1DeleteProjectApiKeyRequest) -> ApiKeyRes
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteProjectApiKey", method: "Supabase/V1DeleteProjectApiKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/api-keys/{id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("id", distilled.to_value(req.id)), ("reveal", distilled.told(req.reveal)), ("was_compromised", distilled.told(req.was_compromised)), ("reason", distilled.told(req.reason))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_project_api_key_match(f) }, { res, mode => distilled.json_body<ApiKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +933,7 @@ pub fn v1_delete_project_claim_token(req: V1DeleteProjectClaimTokenRequest) -> (
     target.push("/claim-token")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteProjectClaimToken", method: "Supabase/V1DeleteProjectClaimToken", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/claim-token")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_project_claim_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -935,6 +963,7 @@ pub fn v1_delete_project_tpa_integration(req: V1DeleteProjectTpaIntegrationReque
     distilled.push_label(mut target, "tpa_id", req.tpa_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DeleteProjectTpaIntegration", method: "Supabase/V1DeleteProjectTpaIntegration", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/third-party-auth/{tpa_id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.tpa_id", .Str(req.tpa_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("tpa_id", distilled.to_value(req.tpa_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_delete_project_tpa_integration_match(f) }, { res, mode => distilled.json_body<ThirdPartyAuthOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +1008,7 @@ pub fn v1_deploy_a_function(req: V1DeployAFunctionRequest) -> DeployFunctionResp
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1DeployAFunction", method: "Supabase/V1DeployAFunction", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/functions/deploy")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("slug", distilled.told(req.slug)), ("bundleOnly", distilled.told(req.bundle_only)), ("forceBundle", distilled.told(req.force_bundle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_deploy_a_function_match(f) }, { res, mode => distilled.json_body<DeployFunctionResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1007,6 +1037,7 @@ pub fn v1_disable_preview_branching(req: V1DisablePreviewBranchingRequest) -> ()
     target.push("/branches")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1DisablePreviewBranching", method: "Supabase/V1DisablePreviewBranching", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/branches")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_disable_preview_branching_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1035,6 +1066,7 @@ pub fn v1_disable_readonly_mode_temporarily(req: V1DisableReadonlyModeTemporaril
     target.push("/readonly/temporary-disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1DisableReadonlyModeTemporarily", method: "Supabase/V1DisableReadonlyModeTemporarily", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/readonly/temporary-disable")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_disable_readonly_mode_temporarily_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1097,7 @@ pub fn v1_generate_typescript_types(req: V1GenerateTypescriptTypesRequest) -> Ty
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GenerateTypescriptTypes", method: "Supabase/V1GenerateTypescriptTypes", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/types/typescript")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("included_schemas", distilled.told(req.included_schemas))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_generate_typescript_types_match(f) }, { res, mode => distilled.json_body<TypescriptResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1127,7 @@ pub fn v1_get_a_branch(req: V1GetABranchRequest) -> BranchResponseOutput
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetABranch", method: "Supabase/V1GetABranch", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/branches/{name}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_a_branch_match(f) }, { res, mode => distilled.json_body<BranchResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1156,7 @@ pub fn v1_get_a_branch_config(req: V1GetABranchConfigRequest) -> BranchDetailRes
     distilled.push_label(mut target, "branch_id_or_ref", req.branch_id_or_ref)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetABranchConfig", method: "Supabase/V1GetABranchConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/branches/{branch_id_or_ref}")), ("supabase.branch_id_or_ref", .Str(req.branch_id_or_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branch_id_or_ref", distilled.to_value(req.branch_id_or_ref))], [], ["db_pass", "jwt_secret"], []) }
     match move distilled.execute(op, to, call, { f => v1_get_a_branch_config_match(f) }, { res, mode => distilled.json_body<BranchDetailResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1152,6 +1187,7 @@ pub fn v1_get_action_run(req: V1GetActionRunRequest) -> ActionRunResponseOutput
     distilled.push_label(mut target, "run_id", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetActionRun", method: "Supabase/V1GetActionRun", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/actions/{run_id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_action_run_match(f) }, { res, mode => distilled.json_body<ActionRunResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1183,6 +1219,7 @@ pub fn v1_get_action_run_logs(req: V1GetActionRunLogsRequest) -> ()
     target.push("/logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetActionRunLogs", method: "Supabase/V1GetActionRunLogs", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/actions/{run_id}/logs")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_action_run_logs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1213,6 +1250,7 @@ pub fn v1_get_a_function(req: V1GetAFunctionRequest) -> FunctionSlugResponseOutp
     distilled.push_label(mut target, "function_slug", req.function_slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetAFunction", method: "Supabase/V1GetAFunction", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/functions/{function_slug}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.function_slug", .Str(req.function_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("function_slug", distilled.to_value(req.function_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_a_function_match(f) }, { res, mode => distilled.json_body<FunctionSlugResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1282,7 @@ pub fn v1_get_a_function_body(req: V1GetAFunctionBodyRequest) -> std.json.Value
     target.push("/body")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetAFunctionBody", method: "Supabase/V1GetAFunctionBody", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/functions/{function_slug}/body")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.function_slug", .Str(req.function_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("function_slug", distilled.to_value(req.function_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_a_function_body_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1291,6 +1330,7 @@ pub fn v1_get_all_projects_for_organization(req: V1GetAllProjectsForOrganization
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetAllProjectsForOrganization", method: "Supabase/V1GetAllProjectsForOrganization", system: "supabase-api", attributes: [("url.template", .Str("/v1/organizations/{slug}/projects")), ("supabase.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort)), ("statuses", distilled.told(req.statuses))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_all_projects_for_organization_match(f) }, { res, mode => distilled.json_body<OrganizationProjectsResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1321,6 +1361,7 @@ pub fn v1_get_a_migration(req: V1GetAMigrationRequest) -> V1GetMigrationResponse
     distilled.push_label(mut target, "version", req.version)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetAMigration", method: "Supabase/V1GetAMigration", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/migrations/{version}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_a_migration_match(f) }, { res, mode => distilled.json_body<V1GetMigrationResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1349,6 +1390,7 @@ pub fn v1_get_an_organization(req: V1GetAnOrganizationRequest) -> V1Organization
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetAnOrganization", method: "Supabase/V1GetAnOrganization", system: "supabase-api", attributes: [("url.template", .Str("/v1/organizations/{slug}")), ("supabase.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_an_organization_match(f) }, { res, mode => distilled.json_body<V1OrganizationSlugResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1419,7 @@ pub fn v1_get_a_snippet(req: V1GetASnippetRequest) -> SnippetResponseOutput
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetASnippet", method: "Supabase/V1GetASnippet", system: "supabase-api", attributes: [("url.template", .Str("/v1/snippets/{id}")), ("supabase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_a_snippet_match(f) }, { res, mode => distilled.json_body<SnippetResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,6 +1450,7 @@ pub fn v1_get_a_sso_provider(req: V1GetASsoProviderRequest) -> GetProviderRespon
     distilled.push_label(mut target, "provider_id", req.provider_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetASsoProvider", method: "Supabase/V1GetASsoProvider", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/sso/providers/{provider_id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.provider_id", .Str(req.provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("provider_id", distilled.to_value(req.provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_a_sso_provider_match(f) }, { res, mode => distilled.json_body<GetProviderResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1435,6 +1479,7 @@ pub fn v1_get_auth_service_config(req: V1GetAuthServiceConfigRequest) -> AuthCon
     target.push("/config/auth")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetAuthServiceConfig", method: "Supabase/V1GetAuthServiceConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], ["external_apple_secret", "external_azure_secret", "external_bitbucket_secret", "external_discord_secret", "external_facebook_secret", "external_figma_secret", "external_github_secret", "external_gitlab_secret", "external_google_secret", "external_kakao_secret", "external_keycloak_secret", "external_linkedin_oidc_secret", "external_notion_secret", "external_slack_oidc_secret", "external_slack_secret", "external_spotify_secret", "external_twitch_secret", "external_twitter_secret", "external_workos_secret", "external_x_secret", "external_zoom_secret", "hook_password_verification_attempt_secrets", "hook_password_verification_attempt_uri", "mailer_subjects_password_changed_notification", "mailer_templates_password_changed_notification_content", "nimbus_oauth_client_secret", "security_captcha_secret", "sms_test_otp", "sms_textlocal_api_key", "sms_twilio_auth_token", "sms_twilio_verify_auth_token", "sms_vonage_api_key", "sms_vonage_api_secret"], []) }
     match move distilled.execute(op, to, call, { f => v1_get_auth_service_config_match(f) }, { res, mode => distilled.json_body<AuthConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1462,6 +1507,7 @@ pub fn v1_get_backup_schedule(req: V1GetBackupScheduleRequest) -> V1BackupSchedu
     target.push("/database/backups/schedule")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetBackupSchedule", method: "Supabase/V1GetBackupSchedule", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/backups/schedule")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_backup_schedule_match(f) }, { res, mode => distilled.json_body<V1BackupScheduleResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1489,6 +1535,7 @@ pub fn v1_get_database_disk(req: V1GetDatabaseDiskRequest) -> DiskResponseOutput
     target.push("/config/disk")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetDatabaseDisk", method: "Supabase/V1GetDatabaseDisk", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/disk")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_database_disk_match(f) }, { res, mode => distilled.json_body<DiskResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1566,7 @@ pub fn v1_get_database_openapi(req: V1GetDatabaseOpenapiRequest) -> std.json.Val
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetDatabaseOpenapi", method: "Supabase/V1GetDatabaseOpenapi", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/openapi")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("schema", distilled.told(req.schema))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_database_openapi_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1593,7 @@ pub fn v1_get_disk_utilization(req: V1GetDiskUtilizationRequest) -> DiskUtilMetr
     target.push("/config/disk/util")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetDiskUtilization", method: "Supabase/V1GetDiskUtilization", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/disk/util")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_disk_utilization_match(f) }, { res, mode => distilled.json_body<DiskUtilMetricsResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1573,6 +1622,7 @@ pub fn v1_get_jit_access(req: V1GetJitAccessRequest) -> JitAccessResponseOutput
     target.push("/database/jit")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetJitAccess", method: "Supabase/V1GetJitAccess", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/jit")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_jit_access_match(f) }, { res, mode => distilled.json_body<JitAccessResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1650,7 @@ pub fn v1_get_jit_access_config(req: V1GetJitAccessConfigRequest) -> V1GetJitAcc
     target.push("/jit-access")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetJitAccessConfig", method: "Supabase/V1GetJitAccessConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/jit-access")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_jit_access_config_match(f) }, { res, mode => distilled.json_body<V1GetJitAccessConfigResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1628,6 +1679,7 @@ pub fn v1_get_legacy_signing_key(req: V1GetLegacySigningKeyRequest) -> SigningKe
     target.push("/config/auth/signing-keys/legacy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetLegacySigningKey", method: "Supabase/V1GetLegacySigningKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/signing-keys/legacy")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_legacy_signing_key_match(f) }, { res, mode => distilled.json_body<SigningKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1655,6 +1707,7 @@ pub fn v1_get_organization_entitlements(req: V1GetOrganizationEntitlementsReques
     target.push("/entitlements")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetOrganizationEntitlements", method: "Supabase/V1GetOrganizationEntitlements", system: "supabase-api", attributes: [("url.template", .Str("/v1/organizations/{slug}/entitlements")), ("supabase.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_organization_entitlements_match(f) }, { res, mode => distilled.json_body<V1ListEntitlementsResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1736,7 @@ pub fn v1_get_organization_project_claim(req: V1GetOrganizationProjectClaimReque
     distilled.push_label(mut target, "token", req.token)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetOrganizationProjectClaim", method: "Supabase/V1GetOrganizationProjectClaim", system: "supabase-api", attributes: [("url.template", .Str("/v1/organizations/{slug}/project-claim/{token}")), ("supabase.slug", .Str(req.slug.clone())), ("supabase.token", .Str(req.token.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("token", distilled.to_value(req.token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_organization_project_claim_match(f) }, { res, mode => distilled.json_body<OrganizationProjectClaimResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1711,6 +1765,7 @@ pub fn v1_get_pooler_config(req: V1GetPoolerConfigRequest) -> Vec<SupavisorConfi
     target.push("/config/database/pooler")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetPoolerConfig", method: "Supabase/V1GetPoolerConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/database/pooler")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], ["connectionString", "connection_string"], []) }
     match move distilled.execute(op, to, call, { f => v1_get_pooler_config_match(f) }, { res, mode => distilled.json_body<Vec<SupavisorConfigResponseOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1738,6 +1793,7 @@ pub fn v1_get_postgres_config(req: V1GetPostgresConfigRequest) -> PostgresConfig
     target.push("/config/database/postgres")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetPostgresConfig", method: "Supabase/V1GetPostgresConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/database/postgres")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_postgres_config_match(f) }, { res, mode => distilled.json_body<PostgresConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1765,6 +1821,7 @@ pub fn v1_get_postgrest_service_config(req: V1GetPostgrestServiceConfigRequest) 
     target.push("/postgrest")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetPostgrestServiceConfig", method: "Supabase/V1GetPostgrestServiceConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/postgrest")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], ["jwt_secret"], []) }
     match move distilled.execute(op, to, call, { f => v1_get_postgrest_service_config_match(f) }, { res, mode => distilled.json_body<PostgrestConfigWithJWTSecretResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1783,6 +1840,7 @@ pub fn v1_get_profile(req: V1GetProfileRequest) -> V1ProfileResponseOutput
     let target: str = "/v1/profile"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProfile", method: "Supabase/V1GetProfile", system: "supabase-api", attributes: [("url.template", .Str("/v1/profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => supabase.api_match(f) }, { res, mode => distilled.json_body<V1ProfileResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail supabase.api_error(found.id, failure)
@@ -1805,6 +1863,7 @@ pub fn v1_get_project(req: V1GetProjectRequest) -> V1ProjectWithDatabaseResponse
     distilled.push_label(mut target, "ref", req.ref)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProject", method: "Supabase/V1GetProject", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_match(f) }, { res, mode => distilled.json_body<V1ProjectWithDatabaseResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1896,7 @@ pub fn v1_get_project_api_key(req: V1GetProjectApiKeyRequest) -> ApiKeyResponseO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectApiKey", method: "Supabase/V1GetProjectApiKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/api-keys/{id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("id", distilled.to_value(req.id)), ("reveal", distilled.told(req.reveal))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_api_key_match(f) }, { res, mode => distilled.json_body<ApiKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1868,6 +1928,7 @@ pub fn v1_get_project_api_keys(req: V1GetProjectApiKeysRequest) -> Vec<ApiKeyRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectApiKeys", method: "Supabase/V1GetProjectApiKeys", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/api-keys")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("reveal", distilled.told(req.reveal))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_api_keys_match(f) }, { res, mode => distilled.json_body<Vec<ApiKeyResponseOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1895,6 +1956,7 @@ pub fn v1_get_project_claim_token(req: V1GetProjectClaimTokenRequest) -> Project
     target.push("/claim-token")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectClaimToken", method: "Supabase/V1GetProjectClaimToken", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/claim-token")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_claim_token_match(f) }, { res, mode => distilled.json_body<ProjectClaimTokenResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1922,6 +1984,7 @@ pub fn v1_get_project_disk_autoscale_config(req: V1GetProjectDiskAutoscaleConfig
     target.push("/config/disk/autoscale")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectDiskAutoscaleConfig", method: "Supabase/V1GetProjectDiskAutoscaleConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/disk/autoscale")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_disk_autoscale_config_match(f) }, { res, mode => distilled.json_body<DiskAutoscaleConfigOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1951,6 +2014,7 @@ pub fn v1_get_project_function_combined_stats(req: V1GetProjectFunctionCombinedS
     distilled.push_query(mut target, "function_id", req.function_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectFunctionCombinedStats", method: "Supabase/V1GetProjectFunctionCombinedStats", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/analytics/endpoints/functions.combined-stats")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("interval", distilled.to_value(req.interval)), ("function_id", distilled.to_value(req.function_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_function_combined_stats_match(f) }, { res, mode => distilled.json_body<AnalyticsResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1979,6 +2043,7 @@ pub fn v1_get_project_legacy_api_keys(req: V1GetProjectLegacyApiKeysRequest) -> 
     target.push("/api-keys/legacy")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectLegacyApiKeys", method: "Supabase/V1GetProjectLegacyApiKeys", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/api-keys/legacy")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_legacy_api_keys_match(f) }, { res, mode => distilled.json_body<LegacyApiKeysResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2023,6 +2088,7 @@ pub fn v1_get_project_logs(req: V1GetProjectLogsRequest) -> AnalyticsResponseOut
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectLogs", method: "Supabase/V1GetProjectLogs", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/analytics/endpoints/logs")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("sql", distilled.told(req.sql)), ("lql", distilled.told(req.lql)), ("iso_timestamp_start", distilled.told(req.iso_timestamp_start)), ("iso_timestamp_end", distilled.told(req.iso_timestamp_end))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_logs_match(f) }, { res, mode => distilled.json_body<AnalyticsResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2115,7 @@ pub fn v1_get_project_pgbouncer_config(req: V1GetProjectPgbouncerConfigRequest) 
     target.push("/config/database/pgbouncer")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectPgbouncerConfig", method: "Supabase/V1GetProjectPgbouncerConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/database/pgbouncer")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], ["connection_string"], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_pgbouncer_config_match(f) }, { res, mode => distilled.json_body<V1PgbouncerConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2145,7 @@ pub fn v1_get_project_signing_key(req: V1GetProjectSigningKeyRequest) -> Signing
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectSigningKey", method: "Supabase/V1GetProjectSigningKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/signing-keys/{id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_signing_key_match(f) }, { res, mode => distilled.json_body<SigningKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2106,6 +2174,7 @@ pub fn v1_get_project_signing_keys(req: V1GetProjectSigningKeysRequest) -> Signi
     target.push("/config/auth/signing-keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectSigningKeys", method: "Supabase/V1GetProjectSigningKeys", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/signing-keys")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_signing_keys_match(f) }, { res, mode => distilled.json_body<SigningKeysResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2135,6 +2204,7 @@ pub fn v1_get_project_tpa_integration(req: V1GetProjectTpaIntegrationRequest) ->
     distilled.push_label(mut target, "tpa_id", req.tpa_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectTpaIntegration", method: "Supabase/V1GetProjectTpaIntegration", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/third-party-auth/{tpa_id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.tpa_id", .Str(req.tpa_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("tpa_id", distilled.to_value(req.tpa_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_tpa_integration_match(f) }, { res, mode => distilled.json_body<ThirdPartyAuthOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2166,6 +2236,7 @@ pub fn v1_get_project_usage_api_count(req: V1GetProjectUsageApiCountRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectUsageApiCount", method: "Supabase/V1GetProjectUsageApiCount", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/analytics/endpoints/usage.api-counts")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("interval", distilled.told(req.interval))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_usage_api_count_match(f) }, { res, mode => distilled.json_body<V1GetUsageApiCountResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2193,6 +2264,7 @@ pub fn v1_get_project_usage_request_count(req: V1GetProjectUsageRequestCountRequ
     target.push("/analytics/endpoints/usage.api-requests-count")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetProjectUsageRequestCount", method: "Supabase/V1GetProjectUsageRequestCount", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/analytics/endpoints/usage.api-requests-count")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_project_usage_request_count_match(f) }, { res, mode => distilled.json_body<V1GetUsageApiRequestsCountResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2220,6 +2292,7 @@ pub fn v1_get_readonly_mode_status(req: V1GetReadonlyModeStatusRequest) -> ReadO
     target.push("/readonly")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetReadonlyModeStatus", method: "Supabase/V1GetReadonlyModeStatus", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/readonly")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_readonly_mode_status_match(f) }, { res, mode => distilled.json_body<ReadOnlyStatusResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2247,6 +2320,7 @@ pub fn v1_get_realtime_config(req: V1GetRealtimeConfigRequest) -> RealtimeConfig
     target.push("/config/realtime")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetRealtimeConfig", method: "Supabase/V1GetRealtimeConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/realtime")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_realtime_config_match(f) }, { res, mode => distilled.json_body<RealtimeConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2277,6 +2351,7 @@ pub fn v1_get_restore_point(req: V1GetRestorePointRequest) -> V1RestorePointResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetRestorePoint", method: "Supabase/V1GetRestorePoint", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/backups/restore-point")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_restore_point_match(f) }, { res, mode => distilled.json_body<V1RestorePointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2308,6 +2383,7 @@ pub fn v1_get_services_health(req: V1GetServicesHealthRequest) -> Vec<V1ServiceH
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetServicesHealth", method: "Supabase/V1GetServicesHealth", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/health")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("services", distilled.to_value(req.services)), ("timeout_ms", distilled.told(req.timeout_ms))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_services_health_match(f) }, { res, mode => distilled.json_body<Vec<V1ServiceHealthResponseOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2335,6 +2411,7 @@ pub fn v1_get_storage_config(req: V1GetStorageConfigRequest) -> StorageConfigRes
     target.push("/config/storage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1GetStorageConfig", method: "Supabase/V1GetStorageConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/storage")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_get_storage_config_match(f) }, { res, mode => distilled.json_body<StorageConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2369,6 +2446,7 @@ pub fn v1_invite_external_jit_access(req: V1InviteExternalJitAccessRequest) -> I
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1InviteExternalJitAccess", method: "Supabase/V1InviteExternalJitAccess", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/jit/invite")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_invite_external_jit_access_match(f) }, { res, mode => distilled.json_body<InviteExternalUserJitResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2401,6 +2479,7 @@ pub fn v1_list_action_runs(req: V1ListActionRunsRequest) -> Vec<ListActionRunRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListActionRuns", method: "Supabase/V1ListActionRuns", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/actions")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_action_runs_match(f) }, { res, mode => distilled.json_body<Vec<ListActionRunResponseOutputItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2507,7 @@ pub fn v1_list_all_backups(req: V1ListAllBackupsRequest) -> V1BackupsResponseOut
     target.push("/database/backups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAllBackups", method: "Supabase/V1ListAllBackups", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/backups")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_all_backups_match(f) }, { res, mode => distilled.json_body<V1BackupsResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2456,6 +2536,7 @@ pub fn v1_list_all_branches(req: V1ListAllBranchesRequest) -> Vec<BranchResponse
     target.push("/branches")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAllBranches", method: "Supabase/V1ListAllBranches", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/branches")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_all_branches_match(f) }, { res, mode => distilled.json_body<Vec<BranchResponseOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2484,6 +2565,7 @@ pub fn v1_list_all_buckets(req: V1ListAllBucketsRequest) -> Vec<V1StorageBucketR
     target.push("/storage/buckets")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAllBuckets", method: "Supabase/V1ListAllBuckets", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/storage/buckets")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_all_buckets_match(f) }, { res, mode => distilled.json_body<Vec<V1StorageBucketResponseOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2511,6 +2593,7 @@ pub fn v1_list_all_functions(req: V1ListAllFunctionsRequest) -> Vec<FunctionResp
     target.push("/functions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAllFunctions", method: "Supabase/V1ListAllFunctions", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/functions")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_all_functions_match(f) }, { res, mode => distilled.json_body<Vec<FunctionResponseOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2535,6 +2618,7 @@ pub fn v1_list_all_organizations(req: V1ListAllOrganizationsRequest) -> Vec<Orga
     let target: str = "/v1/organizations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAllOrganizations", method: "Supabase/V1ListAllOrganizations", system: "supabase-api", attributes: [("url.template", .Str("/v1/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_all_organizations_match(f) }, { res, mode => distilled.json_body<Vec<OrganizationResponseV1Output>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2558,6 +2642,7 @@ pub fn v1_list_all_projects(req: V1ListAllProjectsRequest) -> Vec<V1ProjectWithD
     let target: str = "/v1/projects"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAllProjects", method: "Supabase/V1ListAllProjects", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_all_projects_match(f) }, { res, mode => distilled.json_body<Vec<V1ProjectWithDatabaseResponseOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2584,6 +2669,7 @@ pub fn v1_list_all_secrets(req: V1ListAllSecretsRequest) -> Vec<SecretResponseOu
     target.push("/secrets")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAllSecrets", method: "Supabase/V1ListAllSecrets", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/secrets")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => v1_list_all_secrets_match(f) }, { res, mode => distilled.json_body<Vec<SecretResponseOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2623,6 +2709,7 @@ pub fn v1_list_all_snippets(req: V1ListAllSnippetsRequest) -> SnippetListOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAllSnippets", method: "Supabase/V1ListAllSnippets", system: "supabase-api", attributes: [("url.template", .Str("/v1/snippets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_ref", distilled.told(req.project_ref)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("sort_by", distilled.told(req.sort_by)), ("sort_order", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_all_snippets_match(f) }, { res, mode => distilled.json_body<SnippetListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2650,6 +2737,7 @@ pub fn v1_list_all_sso_provider(req: V1ListAllSsoProviderRequest) -> ListProvide
     target.push("/config/auth/sso/providers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAllSsoProvider", method: "Supabase/V1ListAllSsoProvider", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/sso/providers")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_all_sso_provider_match(f) }, { res, mode => distilled.json_body<ListProvidersResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2678,6 +2766,7 @@ pub fn v1_list_available_restore_versions(req: V1ListAvailableRestoreVersionsReq
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListAvailableRestoreVersions", method: "Supabase/V1ListAvailableRestoreVersions", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/restore")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_available_restore_versions_match(f) }, { res, mode => distilled.json_body<GetProjectAvailableRestoreVersionsResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2706,6 +2795,7 @@ pub fn v1_list_jit_access(req: V1ListJitAccessRequest) -> JitListAccessResponseO
     target.push("/database/jit/list")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListJitAccess", method: "Supabase/V1ListJitAccess", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/jit/list")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_jit_access_match(f) }, { res, mode => distilled.json_body<JitListAccessResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2733,6 +2823,7 @@ pub fn v1_list_migration_history(req: V1ListMigrationHistoryRequest) -> Vec<V1Li
     target.push("/database/migrations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListMigrationHistory", method: "Supabase/V1ListMigrationHistory", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/migrations")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_migration_history_match(f) }, { res, mode => distilled.json_body<Vec<V1ListMigrationsResponseOutputItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2761,6 +2852,7 @@ pub fn v1_list_organization_members(req: V1ListOrganizationMembersRequest) -> Ve
     target.push("/members")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListOrganizationMembers", method: "Supabase/V1ListOrganizationMembers", system: "supabase-api", attributes: [("url.template", .Str("/v1/organizations/{slug}/members")), ("supabase.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_organization_members_match(f) }, { res, mode => distilled.json_body<Vec<V1OrganizationMemberResponseOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2791,6 +2883,7 @@ pub fn v1_list_project_addons(req: V1ListProjectAddonsRequest) -> ListProjectAdd
     target.push("/billing/addons")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListProjectAddons", method: "Supabase/V1ListProjectAddons", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/billing/addons")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_project_addons_match(f) }, { res, mode => distilled.json_body<ListProjectAddonsResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2818,6 +2911,7 @@ pub fn v1_list_project_tpa_integrations(req: V1ListProjectTpaIntegrationsRequest
     target.push("/config/auth/third-party-auth")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ListProjectTpaIntegrations", method: "Supabase/V1ListProjectTpaIntegrations", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/third-party-auth")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_list_project_tpa_integrations_match(f) }, { res, mode => distilled.json_body<Vec<ThirdPartyAuthOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2852,6 +2946,7 @@ pub fn v1_merge_a_branch(req: V1MergeABranchRequest) -> BranchUpdateResponseOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1MergeABranch", method: "Supabase/V1MergeABranch", system: "supabase-api", attributes: [("url.template", .Str("/v1/branches/{branch_id_or_ref}/merge")), ("supabase.branch_id_or_ref", .Str(req.branch_id_or_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branch_id_or_ref", distilled.to_value(req.branch_id_or_ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_merge_a_branch_match(f) }, { res, mode => distilled.json_body<BranchUpdateResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2886,6 +2981,7 @@ pub fn v1_modify_database_disk(req: V1ModifyDatabaseDiskRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1ModifyDatabaseDisk", method: "Supabase/V1ModifyDatabaseDisk", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/disk")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_modify_database_disk_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2928,6 +3024,7 @@ pub fn v1_oauth_authorize_project_claim(req: V1OauthAuthorizeProjectClaimRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1OauthAuthorizeProjectClaim", method: "Supabase/V1OauthAuthorizeProjectClaim", system: "supabase-api", attributes: [("url.template", .Str("/v1/oauth/authorize/project-claim"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_ref", distilled.to_value(req.project_ref)), ("client_id", distilled.to_value(req.client_id)), ("response_type", distilled.to_value(req.response_type)), ("redirect_uri", distilled.to_value(req.redirect_uri)), ("state", distilled.told(req.state)), ("response_mode", distilled.told(req.response_mode)), ("code_challenge", distilled.told(req.code_challenge)), ("code_challenge_method", distilled.told(req.code_challenge_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_oauth_authorize_project_claim_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2963,6 +3060,7 @@ pub fn v1_patch_a_migration(req: V1PatchAMigrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1PatchAMigration", method: "Supabase/V1PatchAMigration", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/migrations/{version}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_patch_a_migration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3038,6 +3136,7 @@ pub fn v1_patch_postgres_config(req: V1PatchPostgresConfigRequest) -> PostgresCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1PatchPostgresConfig", method: "Supabase/V1PatchPostgresConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/database/postgres")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_patch_postgres_config_match(f) }, { res, mode => distilled.json_body<PostgresConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3064,6 +3163,7 @@ pub fn v1_pause_a_project(req: V1PauseAProjectRequest) -> ()
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1PauseAProject", method: "Supabase/V1PauseAProject", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/pause")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_pause_a_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3105,6 +3205,7 @@ pub fn v1_post_project_logs(req: V1PostProjectLogsRequest) -> AnalyticsResponseO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1PostProjectLogs", method: "Supabase/V1PostProjectLogs", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/analytics/endpoints/logs")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_post_project_logs_match(f) }, { res, mode => distilled.json_body<AnalyticsResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3138,6 +3239,7 @@ pub fn v1_push_a_branch(req: V1PushABranchRequest) -> BranchUpdateResponseOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1PushABranch", method: "Supabase/V1PushABranch", system: "supabase-api", attributes: [("url.template", .Str("/v1/branches/{branch_id_or_ref}/push")), ("supabase.branch_id_or_ref", .Str(req.branch_id_or_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branch_id_or_ref", distilled.to_value(req.branch_id_or_ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_push_a_branch_match(f) }, { res, mode => distilled.json_body<BranchUpdateResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3169,6 +3271,7 @@ pub fn v1_remove_project_addon(req: V1RemoveProjectAddonRequest) -> ()
     distilled.push_label(mut target, "addon_variant", req.addon_variant)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1RemoveProjectAddon", method: "Supabase/V1RemoveProjectAddon", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/billing/addons/{addon_variant}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.addon_variant", .Str(req.addon_variant.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("addon_variant", distilled.to_value(req.addon_variant))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_remove_project_addon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3200,6 +3303,7 @@ pub fn v1_remove_project_signing_key(req: V1RemoveProjectSigningKeyRequest) -> S
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1RemoveProjectSigningKey", method: "Supabase/V1RemoveProjectSigningKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/signing-keys/{id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_remove_project_signing_key_match(f) }, { res, mode => distilled.json_body<SigningKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3235,6 +3339,7 @@ pub fn v1_reset_a_branch(req: V1ResetABranchRequest) -> BranchUpdateResponseOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1ResetABranch", method: "Supabase/V1ResetABranch", system: "supabase-api", attributes: [("url.template", .Str("/v1/branches/{branch_id_or_ref}/reset")), ("supabase.branch_id_or_ref", .Str(req.branch_id_or_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branch_id_or_ref", distilled.to_value(req.branch_id_or_ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_reset_a_branch_match(f) }, { res, mode => distilled.json_body<BranchUpdateResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3262,6 +3367,7 @@ pub fn v1_restart_a_project(req: V1RestartAProjectRequest) -> ()
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1RestartAProject", method: "Supabase/V1RestartAProject", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/restart")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_restart_a_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3290,6 +3396,7 @@ pub fn v1_restore_a_branch(req: V1RestoreABranchRequest) -> BranchRestoreRespons
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1RestoreABranch", method: "Supabase/V1RestoreABranch", system: "supabase-api", attributes: [("url.template", .Str("/v1/branches/{branch_id_or_ref}/restore")), ("supabase.branch_id_or_ref", .Str(req.branch_id_or_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branch_id_or_ref", distilled.to_value(req.branch_id_or_ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_restore_a_branch_match(f) }, { res, mode => distilled.json_body<BranchRestoreResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3318,6 +3425,7 @@ pub fn v1_restore_a_project(req: V1RestoreAProjectRequest) -> ()
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1RestoreAProject", method: "Supabase/V1RestoreAProject", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/restore")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_restore_a_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3350,6 +3458,7 @@ pub fn v1_restore_physical_backup(req: V1RestorePhysicalBackupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1RestorePhysicalBackup", method: "Supabase/V1RestorePhysicalBackup", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/backups/restore")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_restore_physical_backup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3382,6 +3491,7 @@ pub fn v1_restore_pitr_backup(req: V1RestorePitrBackupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1RestorePitrBackup", method: "Supabase/V1RestorePitrBackup", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/backups/restore-pitr")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_restore_pitr_backup_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3410,6 +3520,7 @@ pub fn v1_rollback_migrations(req: V1RollbackMigrationsRequest) -> ()
     distilled.push_query(mut target, "gte", req.gte)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Supabase.V1RollbackMigrations", method: "Supabase/V1RollbackMigrations", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/migrations")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("gte", distilled.to_value(req.gte))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_rollback_migrations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3463,6 +3574,7 @@ pub fn v1_scrape_project_metrics(req: V1ScrapeProjectMetricsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Supabase.V1ScrapeProjectMetrics", method: "Supabase/V1ScrapeProjectMetrics", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/analytics/metrics")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("instance_id", distilled.told(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_scrape_project_metrics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3492,6 +3604,7 @@ pub fn v1_shutdown_realtime(req: V1ShutdownRealtimeRequest) -> ()
     target.push("/config/realtime/shutdown")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Supabase.V1ShutdownRealtime", method: "Supabase/V1ShutdownRealtime", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/realtime/shutdown")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_shutdown_realtime_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3526,6 +3639,7 @@ pub fn v1_undo(req: V1UndoRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1Undo", method: "Supabase/V1Undo", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/backups/undo")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_undo_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3565,6 +3679,7 @@ pub fn v1_update_a_branch_config(req: V1UpdateABranchConfigRequest) -> BranchRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateABranchConfig", method: "Supabase/V1UpdateABranchConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/branches/{branch_id_or_ref}")), ("supabase.branch_id_or_ref", .Str(req.branch_id_or_ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("branch_id_or_ref", distilled.to_value(req.branch_id_or_ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_a_branch_config_match(f) }, { res, mode => distilled.json_body<BranchResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3609,6 +3724,7 @@ pub fn v1_update_action_run_status(req: V1UpdateActionRunStatusRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateActionRunStatus", method: "Supabase/V1UpdateActionRunStatus", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/actions/{run_id}/status")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_action_run_status_match(f) }, { res, mode => distilled.json_body<UpdateRunStatusResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3669,6 +3785,7 @@ pub fn v1_update_a_function(req: V1UpdateAFunctionRequest) -> FunctionSlugRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateAFunction", method: "Supabase/V1UpdateAFunction", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/functions/{function_slug}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.function_slug", .Str(req.function_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("function_slug", distilled.to_value(req.function_slug)), ("slug", distilled.told(req.slug)), ("name", distilled.told(req.name)), ("verify_jwt", distilled.told(req.verify_jwt)), ("import_map", distilled.told(req.import_map)), ("entrypoint_path", distilled.told(req.entrypoint_path)), ("import_map_path", distilled.told(req.import_map_path)), ("source_sha256", distilled.told(req.source_sha256)), ("ezbr_sha256", distilled.told(req.ezbr_sha256))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_a_function_match(f) }, { res, mode => distilled.json_body<FunctionSlugResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3702,6 +3819,7 @@ pub fn v1_update_a_project(req: V1UpdateAProjectRequest) -> V1ProjectRefResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateAProject", method: "Supabase/V1UpdateAProject", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_a_project_match(f) }, { res, mode => distilled.json_body<V1ProjectRefResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3741,6 +3859,7 @@ pub fn v1_update_a_sso_provider(req: V1UpdateASsoProviderRequest) -> UpdateProvi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateASsoProvider", method: "Supabase/V1UpdateASsoProvider", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/sso/providers/{provider_id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.provider_id", .Str(req.provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("provider_id", distilled.to_value(req.provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_a_sso_provider_match(f) }, { res, mode => distilled.json_body<UpdateProviderResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4010,6 +4129,7 @@ pub fn v1_update_auth_service_config(req: V1UpdateAuthServiceConfigRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateAuthServiceConfig", method: "Supabase/V1UpdateAuthServiceConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], ["external_apple_secret", "external_azure_secret", "external_bitbucket_secret", "external_discord_secret", "external_facebook_secret", "external_figma_secret", "external_github_secret", "external_gitlab_secret", "external_google_secret", "external_kakao_secret", "external_keycloak_secret", "external_linkedin_oidc_secret", "external_notion_secret", "external_slack_oidc_secret", "external_slack_secret", "external_spotify_secret", "external_twitch_secret", "external_twitter_secret", "external_workos_secret", "external_x_secret", "external_zoom_secret", "hook_password_verification_attempt_secrets", "hook_password_verification_attempt_uri", "mailer_subjects_password_changed_notification", "mailer_templates_password_changed_notification_content", "nimbus_oauth_client_secret", "security_captcha_secret", "sms_test_otp", "sms_textlocal_api_key", "sms_twilio_auth_token", "sms_twilio_verify_auth_token", "sms_vonage_api_key", "sms_vonage_api_secret"], ["external_apple_secret", "external_azure_secret", "external_bitbucket_secret", "external_discord_secret", "external_facebook_secret", "external_figma_secret", "external_github_secret", "external_gitlab_secret", "external_google_secret", "external_kakao_secret", "external_keycloak_secret", "external_linkedin_oidc_secret", "external_notion_secret", "external_slack_oidc_secret", "external_slack_secret", "external_spotify_secret", "external_twitch_secret", "external_twitter_secret", "external_workos_secret", "external_x_secret", "external_zoom_secret", "hook_password_verification_attempt_secrets", "hook_password_verification_attempt_uri", "mailer_subjects_password_changed_notification", "mailer_templates_password_changed_notification_content", "nimbus_oauth_client_secret", "security_captcha_secret", "sms_test_otp", "sms_textlocal_api_key", "sms_twilio_auth_token", "sms_twilio_verify_auth_token", "sms_vonage_api_key", "sms_vonage_api_secret"], []) }
     match move distilled.execute(op, to, call, { f => v1_update_auth_service_config_match(f) }, { res, mode => distilled.json_body<AuthConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4047,6 +4167,7 @@ pub fn v1_update_backup_schedule(req: V1UpdateBackupScheduleRequest) -> V1Backup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateBackupSchedule", method: "Supabase/V1UpdateBackupSchedule", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/backups/schedule")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_backup_schedule_match(f) }, { res, mode => distilled.json_body<V1BackupScheduleResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4081,6 +4202,7 @@ pub fn v1_update_database_password(req: V1UpdateDatabasePasswordRequest) -> V1Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateDatabasePassword", method: "Supabase/V1UpdateDatabasePassword", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/password")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_database_password_match(f) }, { res, mode => distilled.json_body<V1UpdatePasswordResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4115,6 +4237,7 @@ pub fn v1_update_jit_access(req: V1UpdateJitAccessRequest) -> JitAccessResponseO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateJitAccess", method: "Supabase/V1UpdateJitAccess", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/jit")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_jit_access_match(f) }, { res, mode => distilled.json_body<JitAccessResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4148,6 +4271,7 @@ pub fn v1_update_jit_access_config(req: V1UpdateJitAccessConfigRequest) -> V1Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateJitAccessConfig", method: "Supabase/V1UpdateJitAccessConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/jit-access")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_jit_access_config_match(f) }, { res, mode => distilled.json_body<V1UpdateJitAccessConfigResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4182,6 +4306,7 @@ pub fn v1_update_pooler_config(req: V1UpdatePoolerConfigRequest) -> UpdateSupavi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdatePoolerConfig", method: "Supabase/V1UpdatePoolerConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/database/pooler")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_pooler_config_match(f) }, { res, mode => distilled.json_body<UpdateSupavisorConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4257,6 +4382,7 @@ pub fn v1_update_postgres_config(req: V1UpdatePostgresConfigRequest) -> Postgres
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdatePostgresConfig", method: "Supabase/V1UpdatePostgresConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/database/postgres")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_postgres_config_match(f) }, { res, mode => distilled.json_body<PostgresConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4296,6 +4422,7 @@ pub fn v1_update_postgrest_service_config(req: V1UpdatePostgrestServiceConfigReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdatePostgrestServiceConfig", method: "Supabase/V1UpdatePostgrestServiceConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/postgrest")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_postgrest_service_config_match(f) }, { res, mode => distilled.json_body<V1PostgrestConfigResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4336,6 +4463,7 @@ pub fn v1_update_project_api_key(req: V1UpdateProjectApiKeyRequest) -> ApiKeyRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateProjectApiKey", method: "Supabase/V1UpdateProjectApiKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/api-keys/{id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("id", distilled.to_value(req.id)), ("reveal", distilled.told(req.reveal))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => v1_update_project_api_key_match(f) }, { res, mode => distilled.json_body<ApiKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4366,6 +4494,7 @@ pub fn v1_update_project_legacy_api_keys(req: V1UpdateProjectLegacyApiKeysReques
     distilled.push_query(mut target, "enabled", req.enabled)
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateProjectLegacyApiKeys", method: "Supabase/V1UpdateProjectLegacyApiKeys", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/api-keys/legacy")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("enabled", distilled.to_value(req.enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_project_legacy_api_keys_match(f) }, { res, mode => distilled.json_body<LegacyApiKeysResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4401,6 +4530,7 @@ pub fn v1_update_project_signing_key(req: V1UpdateProjectSigningKeyRequest) -> S
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateProjectSigningKey", method: "Supabase/V1UpdateProjectSigningKey", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/auth/signing-keys/{id}")), ("supabase.ref", .Str(req.ref.clone())), ("supabase.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_project_signing_key_match(f) }, { res, mode => distilled.json_body<SigningKeyResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4446,6 +4576,7 @@ pub fn v1_update_realtime_config(req: V1UpdateRealtimeConfigRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateRealtimeConfig", method: "Supabase/V1UpdateRealtimeConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/realtime")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_realtime_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4481,6 +4612,7 @@ pub fn v1_update_storage_config(req: V1UpdateStorageConfigRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpdateStorageConfig", method: "Supabase/V1UpdateStorageConfig", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/config/storage")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_update_storage_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4516,6 +4648,7 @@ pub fn v1_upsert_a_migration(req: V1UpsertAMigrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Supabase.V1UpsertAMigration", method: "Supabase/V1UpsertAMigration", system: "supabase-api", attributes: [("url.template", .Str("/v1/projects/{ref}/database/migrations")), ("supabase.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ref", distilled.to_value(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => v1_upsert_a_migration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

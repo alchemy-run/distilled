@@ -39,6 +39,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ids.CancelProjectsLocationsOperations", method: "ids/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_projects_locations_endpoints(req: CreateProjectsLocationsEndpoints
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ids.CreateProjectsLocationsEndpoints", method: "ids/CreateProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+parent}/endpoints")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("endpointId", distilled.told(req.endpoint_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn delete_projects_locations_endpoints(req: DeleteProjectsLocationsEndpoints
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ids.DeleteProjectsLocationsEndpoints", method: "ids/DeleteProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ids.DeleteProjectsLocationsOperations", method: "ids/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ids.GetProjectsLocations", method: "ids/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +229,7 @@ pub fn get_projects_locations_endpoints(req: GetProjectsLocationsEndpointsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ids.GetProjectsLocationsEndpoints", method: "ids/GetProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<Endpoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +259,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ids.GetProjectsLocationsOperations", method: "ids/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +309,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ids.ListProjectsLocations", method: "ids/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +367,7 @@ pub fn list_projects_locations_endpoints(req: ListProjectsLocationsEndpointsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ids.ListProjectsLocationsEndpoints", method: "ids/ListProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+parent}/endpoints")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(250), cap_ms: .Some(32000), factor: .Some(1.30) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<ListEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +426,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ids.ListProjectsLocationsOperations", method: "ids/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +497,7 @@ pub fn patch_projects_locations_endpoints(req: PatchProjectsLocationsEndpointsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Ids.PatchProjectsLocationsEndpoints", method: "ids/PatchProjectsLocationsEndpoints", system: "gcp-api", attributes: [("gcp.client.service", .Str("ids")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_endpoints_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

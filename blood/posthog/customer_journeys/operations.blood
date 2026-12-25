@@ -24,6 +24,7 @@ pub fn create_customer_journey(req: CreateCustomerJourneyRequest) -> CustomerJou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateCustomerJourney", method: "CustomerJourneys/CreateCustomerJourney", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/customer_journeys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomerJourney>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn customer_journeys_destroy(req: CustomerJourneysDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.CustomerJourneysDestroy", method: "CustomerJourneys/CustomerJourneysDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/customer_journeys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_customer_journey(req: GetCustomerJourneyRequest) -> CustomerJourney
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetCustomerJourney", method: "CustomerJourneys/GetCustomerJourney", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/customer_journeys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomerJourney>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn list_customer_journeys(req: ListCustomerJourneysRequest) -> PaginatedCust
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListCustomerJourneys", method: "CustomerJourneys/ListCustomerJourneys", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/customer_journeys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedCustomerJourneyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -104,6 +108,7 @@ pub fn update_customer_journey(req: UpdateCustomerJourneyRequest) -> CustomerJou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateCustomerJourney", method: "CustomerJourneys/UpdateCustomerJourney", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/customer_journeys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomerJourney>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn update_customer_journeys_partial(req: UpdateCustomerJourneysPartialReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateCustomerJourneysPartial", method: "CustomerJourneys/UpdateCustomerJourneysPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/customer_journeys/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomerJourney>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

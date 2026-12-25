@@ -34,6 +34,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Lustre.CancelProjectsLocationsOperations", method: "lustre/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn create_projects_locations_instances(req: CreateProjectsLocationsInstances
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.CreateProjectsLocationsInstances", method: "lustre/CreateProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("instanceId", distilled.told(req.instance_id)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_projects_locations_instances_directory_policies(req: CreateProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.CreateProjectsLocationsInstancesDirectoryPolicies", method: "lustre/CreateProjectsLocationsInstancesDirectoryPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+parent}/directoryPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("directoryPolicyId", distilled.told(req.directory_policy_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_instances_directory_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +205,7 @@ pub fn create_projects_locations_instances_mirrors(req: CreateProjectsLocationsI
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.CreateProjectsLocationsInstancesMirrors", method: "lustre/CreateProjectsLocationsInstancesMirrors", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+parent}/mirrors")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("mirrorId", distilled.told(req.mirror_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_instances_mirrors_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +244,7 @@ pub fn delete_projects_locations_instances(req: DeleteProjectsLocationsInstances
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Lustre.DeleteProjectsLocationsInstances", method: "lustre/DeleteProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +277,7 @@ pub fn delete_projects_locations_instances_directory_policies(req: DeleteProject
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Lustre.DeleteProjectsLocationsInstancesDirectoryPolicies", method: "lustre/DeleteProjectsLocationsInstancesDirectoryPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_instances_directory_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +313,7 @@ pub fn delete_projects_locations_instances_mirrors(req: DeleteProjectsLocationsI
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Lustre.DeleteProjectsLocationsInstancesMirrors", method: "lustre/DeleteProjectsLocationsInstancesMirrors", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_instances_mirrors_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +348,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Lustre.DeleteProjectsLocationsOperations", method: "lustre/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +391,7 @@ pub fn export_data_projects_locations_instances(req: ExportDataProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.ExportDataProjectsLocationsInstances", method: "lustre/ExportDataProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}:exportData")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_data_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +427,7 @@ pub fn get_iam_policy_projects_locations_instances(req: GetIamPolicyProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.GetIamPolicyProjectsLocationsInstances", method: "lustre/GetIamPolicyProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +461,7 @@ pub fn get_iam_policy_projects_locations_instances_directory_policies(req: GetIa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.GetIamPolicyProjectsLocationsInstancesDirectoryPolicies", method: "lustre/GetIamPolicyProjectsLocationsInstancesDirectoryPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_instances_directory_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +490,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.GetProjectsLocations", method: "lustre/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -507,6 +519,7 @@ pub fn get_projects_locations_instances(req: GetProjectsLocationsInstancesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.GetProjectsLocationsInstances", method: "lustre/GetProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +548,7 @@ pub fn get_projects_locations_instances_directory_policies(req: GetProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.GetProjectsLocationsInstancesDirectoryPolicies", method: "lustre/GetProjectsLocationsInstancesDirectoryPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_directory_policies_match(f) }, { res, mode => distilled.json_body<DirectoryPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +577,7 @@ pub fn get_projects_locations_instances_mirrors(req: GetProjectsLocationsInstanc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.GetProjectsLocationsInstancesMirrors", method: "lustre/GetProjectsLocationsInstancesMirrors", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_instances_mirrors_match(f) }, { res, mode => distilled.json_body<Mirror>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +607,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.GetProjectsLocationsOperations", method: "lustre/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -632,6 +648,7 @@ pub fn import_data_projects_locations_instances(req: ImportDataProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.ImportDataProjectsLocationsInstances", method: "lustre/ImportDataProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}:importData")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_data_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -683,6 +700,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.ListProjectsLocations", method: "lustre/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("extraLocationTypes", distilled.told(req.extra_location_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +758,7 @@ pub fn list_projects_locations_instances(req: ListProjectsLocationsInstancesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.ListProjectsLocationsInstances", method: "lustre/ListProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +810,7 @@ pub fn list_projects_locations_instances_directory_policies(req: ListProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.ListProjectsLocationsInstancesDirectoryPolicies", method: "lustre/ListProjectsLocationsInstancesDirectoryPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+parent}/directoryPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_directory_policies_match(f) }, { res, mode => distilled.json_body<ListDirectoryPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +868,7 @@ pub fn list_projects_locations_instances_mirrors(req: ListProjectsLocationsInsta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.ListProjectsLocationsInstancesMirrors", method: "lustre/ListProjectsLocationsInstancesMirrors", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+parent}/mirrors")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_instances_mirrors_match(f) }, { res, mode => distilled.json_body<ListMirrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +927,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Lustre.ListProjectsLocationsOperations", method: "lustre/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -985,6 +1007,7 @@ pub fn patch_projects_locations_instances(req: PatchProjectsLocationsInstancesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.PatchProjectsLocationsInstances", method: "lustre/PatchProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1061,7 @@ pub fn patch_projects_locations_instances_mirrors(req: PatchProjectsLocationsIns
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.PatchProjectsLocationsInstancesMirrors", method: "lustre/PatchProjectsLocationsInstancesMirrors", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_instances_mirrors_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1102,7 @@ pub fn reschedule_maintenance_projects_locations_instances(req: RescheduleMainte
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.RescheduleMaintenanceProjectsLocationsInstances", method: "lustre/RescheduleMaintenanceProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+name}:rescheduleMaintenance")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reschedule_maintenance_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1119,6 +1144,7 @@ pub fn set_iam_policy_projects_locations_instances(req: SetIamPolicyProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.SetIamPolicyProjectsLocationsInstances", method: "lustre/SetIamPolicyProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1186,7 @@ pub fn set_iam_policy_projects_locations_instances_directory_policies(req: SetIa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.SetIamPolicyProjectsLocationsInstancesDirectoryPolicies", method: "lustre/SetIamPolicyProjectsLocationsInstancesDirectoryPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_instances_directory_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1229,7 @@ pub fn test_iam_permissions_projects_locations_instances(req: TestIamPermissions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.TestIamPermissionsProjectsLocationsInstances", method: "lustre/TestIamPermissionsProjectsLocationsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_instances_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1272,7 @@ pub fn test_iam_permissions_projects_locations_instances_directory_policies(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Lustre.TestIamPermissionsProjectsLocationsInstancesDirectoryPolicies", method: "lustre/TestIamPermissionsProjectsLocationsInstancesDirectoryPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("lustre")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_instances_directory_policies_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

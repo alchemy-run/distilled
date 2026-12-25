@@ -48,6 +48,7 @@ pub fn add_stream_group_locations(req: AddStreamGroupLocationsInput) -> AddStrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.AddStreamGroupLocations", method: "GameLiftStreams/AddStreamGroupLocations", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/locations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_stream_group_locations_match(f) }, { res, mode => distilled.json_body<AddStreamGroupLocationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn associate_applications(req: AssociateApplicationsInput) -> AssociateAppli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.AssociateApplications", method: "GameLiftStreams/AssociateApplications", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_applications_match(f) }, { res, mode => distilled.json_body<AssociateApplicationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +171,7 @@ pub fn create_application(req: CreateApplicationInput) -> CreateApplicationOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.CreateApplication", method: "GameLiftStreams/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +257,7 @@ pub fn create_stream_group(req: CreateStreamGroupInput) -> CreateStreamGroupOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.CreateStreamGroup", method: "GameLiftStreams/CreateStreamGroup", system: "aws-api", attributes: [("url.template", .Str("/streamgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stream_group_match(f) }, { res, mode => distilled.json_body<CreateStreamGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +316,7 @@ pub fn create_stream_session_admin_shell(req: CreateStreamSessionAdminShellInput
     target.push("/access")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.CreateStreamSessionAdminShell", method: "GameLiftStreams/CreateStreamSessionAdminShell", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}/access"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("StreamSessionIdentifier", distilled.to_value(req.stream_session_identifier))], [], ["TokenValue"], []) }
     match move distilled.execute(op, to, call, { f => create_stream_session_admin_shell_match(f) }, { res, mode => distilled.json_body<CreateStreamSessionAdminShellOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +388,7 @@ pub fn create_stream_session_connection(req: CreateStreamSessionConnectionInput)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.CreateStreamSessionConnection", method: "GameLiftStreams/CreateStreamSessionConnection", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("StreamSessionIdentifier", distilled.to_value(req.stream_session_identifier))], ["SignalRequest"], ["SignalResponse"], []) }
     match move distilled.execute(op, to, call, { f => create_stream_session_connection_match(f) }, { res, mode => distilled.json_body<CreateStreamSessionConnectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -448,6 +454,7 @@ pub fn create_stream_url(req: CreateStreamUrlInput) -> CreateStreamUrlOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.CreateStreamUrl", method: "GameLiftStreams/CreateStreamUrl", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamurls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], ["RoleArn"], ["RoleArn", "StreamUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_stream_url_match(f) }, { res, mode => distilled.json_body<CreateStreamUrlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +513,7 @@ pub fn delete_application(req: DeleteApplicationInput) -> ()
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.DeleteApplication", method: "GameLiftStreams/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +561,7 @@ pub fn delete_stream_group(req: DeleteStreamGroupInput) -> ()
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.DeleteStreamGroup", method: "GameLiftStreams/DeleteStreamGroup", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stream_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +617,7 @@ pub fn disassociate_applications(req: DisassociateApplicationsInput) -> Disassoc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.DisassociateApplications", method: "GameLiftStreams/DisassociateApplications", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/disassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_applications_match(f) }, { res, mode => distilled.json_body<DisassociateApplicationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +681,7 @@ pub fn export_stream_session_files(req: ExportStreamSessionFilesInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.ExportStreamSessionFiles", method: "GameLiftStreams/ExportStreamSessionFiles", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}/exportfiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("StreamSessionIdentifier", distilled.to_value(req.stream_session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_stream_session_files_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +721,7 @@ pub fn get_application(req: GetApplicationInput) -> GetApplicationOutput
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.GetApplication", method: "GameLiftStreams/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -749,6 +761,7 @@ pub fn get_stream_group(req: GetStreamGroupInput) -> GetStreamGroupOutput
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.GetStreamGroup", method: "GameLiftStreams/GetStreamGroup", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_group_match(f) }, { res, mode => distilled.json_body<GetStreamGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +803,7 @@ pub fn get_stream_session(req: GetStreamSessionInput) -> GetStreamSessionOutput
     distilled.push_label(mut target, "StreamSessionIdentifier", req.stream_session_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.GetStreamSession", method: "GameLiftStreams/GetStreamSession", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("StreamSessionIdentifier", distilled.to_value(req.stream_session_identifier))], [], ["RoleArn", "SignalRequest", "SignalResponse"], []) }
     match move distilled.execute(op, to, call, { f => get_stream_session_match(f) }, { res, mode => distilled.json_body<GetStreamSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +845,7 @@ pub fn get_stream_url(req: GetStreamUrlInput) -> GetStreamUrlOutput
     distilled.push_label(mut target, "StreamUrlIdentifier", req.stream_url_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.GetStreamUrl", method: "GameLiftStreams/GetStreamUrl", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamurls/{StreamUrlIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("StreamUrlIdentifier", distilled.to_value(req.stream_url_identifier))], [], ["RoleArn", "StreamUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_stream_url_match(f) }, { res, mode => distilled.json_body<GetStreamUrlOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +888,7 @@ pub fn list_applications(req: ListApplicationsInput) -> ListApplicationsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.ListApplications", method: "GameLiftStreams/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -947,6 +963,7 @@ pub fn list_application_shader_caches(req: ListApplicationShaderCachesInput) -> 
     target.push("/shadercaches")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.ListApplicationShaderCaches", method: "GameLiftStreams/ListApplicationShaderCaches", system: "aws-api", attributes: [("url.template", .Str("/applications/{Identifier}/shadercaches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_shader_caches_match(f) }, { res, mode => distilled.json_body<ListApplicationShaderCachesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -989,6 +1006,7 @@ pub fn list_stream_groups(req: ListStreamGroupsInput) -> ListStreamGroupsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.ListStreamGroups", method: "GameLiftStreams/ListStreamGroups", system: "aws-api", attributes: [("url.template", .Str("/streamgroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stream_groups_match(f) }, { res, mode => distilled.json_body<ListStreamGroupsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1075,6 +1093,7 @@ pub fn list_stream_sessions(req: ListStreamSessionsInput) -> ListStreamSessionsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.ListStreamSessions", method: "GameLiftStreams/ListStreamSessions", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamsessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Status", distilled.told(req.status)), ("ExportFilesStatus", distilled.told(req.export_files_status)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results)), ("Identifier", distilled.to_value(req.identifier))], [], ["RoleArn"], []) }
     match move distilled.execute(op, to, call, { f => list_stream_sessions_match(f) }, { res, mode => distilled.json_body<ListStreamSessionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1162,6 +1181,7 @@ pub fn list_stream_sessions_by_account(req: ListStreamSessionsByAccountInput) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.ListStreamSessionsByAccount", method: "GameLiftStreams/ListStreamSessionsByAccount", system: "aws-api", attributes: [("url.template", .Str("/streamsessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Status", distilled.told(req.status)), ("ExportFilesStatus", distilled.told(req.export_files_status)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], ["RoleArn"], []) }
     match move distilled.execute(op, to, call, { f => list_stream_sessions_by_account_match(f) }, { res, mode => distilled.json_body<ListStreamSessionsByAccountOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1265,7 @@ pub fn list_stream_urls(req: ListStreamUrlsInput) -> ListStreamUrlsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.ListStreamUrls", method: "GameLiftStreams/ListStreamUrls", system: "aws-api", attributes: [("url.template", .Str("/streamurls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Status", distilled.told(req.status)), ("StreamGroupIdentifier", distilled.told(req.stream_group_identifier)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], ["StreamUrl"], []) }
     match move distilled.execute(op, to, call, { f => list_stream_urls_match(f) }, { res, mode => distilled.json_body<ListStreamUrlsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1339,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.ListTagsForResource", method: "GameLiftStreams/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1364,6 +1386,7 @@ pub fn remove_stream_group_locations(req: RemoveStreamGroupLocationsInput) -> ()
     for item in req.locations { distilled.push_query(mut target, "locations", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.RemoveStreamGroupLocations", method: "GameLiftStreams/RemoveStreamGroupLocations", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/locations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("locations", distilled.to_value(req.locations))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_stream_group_locations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1414,6 +1437,7 @@ pub fn revoke_stream_url(req: RevokeStreamUrlInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.RevokeStreamUrl", method: "GameLiftStreams/RevokeStreamUrl", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamurls/{StreamUrlIdentifier}/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("StreamUrlIdentifier", distilled.to_value(req.stream_url_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_stream_url_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1548,7 @@ pub fn start_stream_session(req: StartStreamSessionInput) -> StartStreamSessionO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.StartStreamSession", method: "GameLiftStreams/StartStreamSession", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamsessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], ["RoleArn", "SignalRequest"], ["RoleArn", "SignalRequest", "SignalResponse"], []) }
     match move distilled.execute(op, to, call, { f => start_stream_session_match(f) }, { res, mode => distilled.json_body<StartStreamSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1573,6 +1598,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.TagResource", method: "GameLiftStreams/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1640,7 @@ pub fn terminate_stream_session(req: TerminateStreamSessionInput) -> ()
     distilled.push_label(mut target, "StreamSessionIdentifier", req.stream_session_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.TerminateStreamSession", method: "GameLiftStreams/TerminateStreamSession", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}/streamsessions/{StreamSessionIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("StreamSessionIdentifier", distilled.to_value(req.stream_session_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_stream_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1651,6 +1678,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.UntagResource", method: "GameLiftStreams/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1699,6 +1727,7 @@ pub fn update_application(req: UpdateApplicationInput) -> UpdateApplicationOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.UpdateApplication", method: "GameLiftStreams/UpdateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<UpdateApplicationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1766,6 +1795,7 @@ pub fn update_stream_group(req: UpdateStreamGroupInput) -> UpdateStreamGroupOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "GameLiftStreams.UpdateStreamGroup", method: "GameLiftStreams/UpdateStreamGroup", system: "aws-api", attributes: [("url.template", .Str("/streamgroups/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stream_group_match(f) }, { res, mode => distilled.json_body<UpdateStreamGroupOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

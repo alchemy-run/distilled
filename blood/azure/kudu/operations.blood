@@ -58,6 +58,7 @@ pub fn deploy_artifact(req: DeployArtifactRequest) -> DeployArtifactResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kudu.DeployArtifact", method: "Kudu/DeployArtifact", system: "azure-api", attributes: [("url.template", .Str("/api/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scmHostName", distilled.to_value(req.scm_host_name)), ("Content-Type", distilled.told(req.content_type)), ("type", distilled.told(req.r#type)), ("path", distilled.told(req.path)), ("restart", distilled.told(req.restart)), ("clean", distilled.told(req.clean)), ("ignorestack", distilled.told(req.ignorestack)), ("RemoteBuild", distilled.told(req.remote_build)), ("Deployer", distilled.told(req.deployer))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => deploy_artifact_match(f) }, { res, mode => deploy_artifact_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn deploy_zip(req: DeployZipRequest) -> DeployZipResponse
     headers.push(("Content-Type", "application/zip"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kudu.DeployZip", method: "Kudu/DeployZip", system: "azure-api", attributes: [("url.template", .Str("/api/zipdeploy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scmHostName", distilled.to_value(req.scm_host_name)), ("isAsync", distilled.told(req.is_async)), ("Deployer", distilled.told(req.deployer))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => deploy_zip_match(f) }, { res, mode => deploy_zip_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +126,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> GetDeploymentResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kudu.GetDeployment", method: "Kudu/GetDeployment", system: "azure-api", attributes: [("url.template", .Str("/api/deployments/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scmHostName", distilled.to_value(req.scm_host_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -140,6 +143,7 @@ pub fn get_latest_deployment(req: GetLatestDeploymentRequest) -> GetLatestDeploy
     let target: str = "/api/deployments/latest"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kudu.GetLatestDeployment", method: "Kudu/GetLatestDeployment", system: "azure-api", attributes: [("url.template", .Str("/api/deployments/latest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scmHostName", distilled.to_value(req.scm_host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLatestDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -156,6 +160,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> Option<Vec<DeployResult>
     let target: str = "/api/deployments"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kudu.ListDeployments", method: "Kudu/ListDeployments", system: "azure-api", attributes: [("url.template", .Str("/api/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scmHostName", distilled.to_value(req.scm_host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<DeployResult>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

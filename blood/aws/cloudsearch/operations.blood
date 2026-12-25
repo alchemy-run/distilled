@@ -32,6 +32,7 @@ pub fn build_suggesters(req: BuildSuggestersRequest) -> BuildSuggestersResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.BuildSuggesters", method: "CloudSearch/BuildSuggesters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => build_suggesters_match(f) }, { res, mode => aws.xml_body<BuildSuggestersResponse>(res, ["BuildSuggestersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.CreateDomain", method: "CloudSearch/CreateDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => aws.xml_body<CreateDomainResponse>(res, ["CreateDomainResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn define_analysis_scheme(req: DefineAnalysisSchemeRequest) -> DefineAnalysi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DefineAnalysisScheme", method: "CloudSearch/DefineAnalysisScheme", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => define_analysis_scheme_match(f) }, { res, mode => aws.xml_body<DefineAnalysisSchemeResponse>(res, ["DefineAnalysisSchemeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn define_expression(req: DefineExpressionRequest) -> DefineExpressionRespon
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DefineExpression", method: "CloudSearch/DefineExpression", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => define_expression_match(f) }, { res, mode => aws.xml_body<DefineExpressionResponse>(res, ["DefineExpressionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +215,7 @@ pub fn define_index_field(req: DefineIndexFieldRequest) -> DefineIndexFieldRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DefineIndexField", method: "CloudSearch/DefineIndexField", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => define_index_field_match(f) }, { res, mode => aws.xml_body<DefineIndexFieldResponse>(res, ["DefineIndexFieldResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +263,7 @@ pub fn define_suggester(req: DefineSuggesterRequest) -> DefineSuggesterResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DefineSuggester", method: "CloudSearch/DefineSuggester", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => define_suggester_match(f) }, { res, mode => aws.xml_body<DefineSuggesterResponse>(res, ["DefineSuggesterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +306,7 @@ pub fn delete_analysis_scheme(req: DeleteAnalysisSchemeRequest) -> DeleteAnalysi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DeleteAnalysisScheme", method: "CloudSearch/DeleteAnalysisScheme", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_analysis_scheme_match(f) }, { res, mode => aws.xml_body<DeleteAnalysisSchemeResponse>(res, ["DeleteAnalysisSchemeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +343,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DeleteDomain", method: "CloudSearch/DeleteDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => aws.xml_body<DeleteDomainResponse>(res, ["DeleteDomainResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +383,7 @@ pub fn delete_expression(req: DeleteExpressionRequest) -> DeleteExpressionRespon
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DeleteExpression", method: "CloudSearch/DeleteExpression", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_expression_match(f) }, { res, mode => aws.xml_body<DeleteExpressionResponse>(res, ["DeleteExpressionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +426,7 @@ pub fn delete_index_field(req: DeleteIndexFieldRequest) -> DeleteIndexFieldRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DeleteIndexField", method: "CloudSearch/DeleteIndexField", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_index_field_match(f) }, { res, mode => aws.xml_body<DeleteIndexFieldResponse>(res, ["DeleteIndexFieldResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +468,7 @@ pub fn delete_suggester(req: DeleteSuggesterRequest) -> DeleteSuggesterResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DeleteSuggester", method: "CloudSearch/DeleteSuggester", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_suggester_match(f) }, { res, mode => aws.xml_body<DeleteSuggesterResponse>(res, ["DeleteSuggesterResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -501,6 +512,7 @@ pub fn describe_analysis_schemes(req: DescribeAnalysisSchemesRequest) -> Describ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DescribeAnalysisSchemes", method: "CloudSearch/DescribeAnalysisSchemes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_analysis_schemes_match(f) }, { res, mode => aws.xml_body<DescribeAnalysisSchemesResponse>(res, ["DescribeAnalysisSchemesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +557,7 @@ pub fn describe_availability_options(req: DescribeAvailabilityOptionsRequest) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DescribeAvailabilityOptions", method: "CloudSearch/DescribeAvailabilityOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_availability_options_match(f) }, { res, mode => aws.xml_body<DescribeAvailabilityOptionsResponse>(res, ["DescribeAvailabilityOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +602,7 @@ pub fn describe_domain_endpoint_options(req: DescribeDomainEndpointOptionsReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DescribeDomainEndpointOptions", method: "CloudSearch/DescribeDomainEndpointOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_endpoint_options_match(f) }, { res, mode => aws.xml_body<DescribeDomainEndpointOptionsResponse>(res, ["DescribeDomainEndpointOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +641,7 @@ pub fn describe_domains(req: DescribeDomainsRequest) -> DescribeDomainsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DescribeDomains", method: "CloudSearch/DescribeDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domains_match(f) }, { res, mode => aws.xml_body<DescribeDomainsResponse>(res, ["DescribeDomainsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -666,6 +681,7 @@ pub fn describe_expressions(req: DescribeExpressionsRequest) -> DescribeExpressi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DescribeExpressions", method: "CloudSearch/DescribeExpressions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_expressions_match(f) }, { res, mode => aws.xml_body<DescribeExpressionsResponse>(res, ["DescribeExpressionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +722,7 @@ pub fn describe_index_fields(req: DescribeIndexFieldsRequest) -> DescribeIndexFi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DescribeIndexFields", method: "CloudSearch/DescribeIndexFields", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_index_fields_match(f) }, { res, mode => aws.xml_body<DescribeIndexFieldsResponse>(res, ["DescribeIndexFieldsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +759,7 @@ pub fn describe_scaling_parameters(req: DescribeScalingParametersRequest) -> Des
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DescribeScalingParameters", method: "CloudSearch/DescribeScalingParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_scaling_parameters_match(f) }, { res, mode => aws.xml_body<DescribeScalingParametersResponse>(res, ["DescribeScalingParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -781,6 +799,7 @@ pub fn describe_service_access_policies(req: DescribeServiceAccessPoliciesReques
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DescribeServiceAccessPolicies", method: "CloudSearch/DescribeServiceAccessPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_service_access_policies_match(f) }, { res, mode => aws.xml_body<DescribeServiceAccessPoliciesResponse>(res, ["DescribeServiceAccessPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +841,7 @@ pub fn describe_suggesters(req: DescribeSuggestersRequest) -> DescribeSuggesters
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.DescribeSuggesters", method: "CloudSearch/DescribeSuggesters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_suggesters_match(f) }, { res, mode => aws.xml_body<DescribeSuggestersResponse>(res, ["DescribeSuggestersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +877,7 @@ pub fn index_documents(req: IndexDocumentsRequest) -> IndexDocumentsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.IndexDocuments", method: "CloudSearch/IndexDocuments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => index_documents_match(f) }, { res, mode => aws.xml_body<IndexDocumentsResponse>(res, ["IndexDocumentsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -886,6 +907,7 @@ pub fn list_domain_names(req: ListDomainNamesRequest) -> ListDomainNamesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.ListDomainNames", method: "CloudSearch/ListDomainNames", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_names_match(f) }, { res, mode => aws.xml_body<ListDomainNamesResponse>(res, ["ListDomainNamesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +952,7 @@ pub fn update_availability_options(req: UpdateAvailabilityOptionsRequest) -> Upd
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.UpdateAvailabilityOptions", method: "CloudSearch/UpdateAvailabilityOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_availability_options_match(f) }, { res, mode => aws.xml_body<UpdateAvailabilityOptionsResponse>(res, ["UpdateAvailabilityOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -978,6 +1001,7 @@ pub fn update_domain_endpoint_options(req: UpdateDomainEndpointOptionsRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.UpdateDomainEndpointOptions", method: "CloudSearch/UpdateDomainEndpointOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_domain_endpoint_options_match(f) }, { res, mode => aws.xml_body<UpdateDomainEndpointOptionsResponse>(res, ["UpdateDomainEndpointOptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1051,7 @@ pub fn update_scaling_parameters(req: UpdateScalingParametersRequest) -> UpdateS
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.UpdateScalingParameters", method: "CloudSearch/UpdateScalingParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_scaling_parameters_match(f) }, { res, mode => aws.xml_body<UpdateScalingParametersResponse>(res, ["UpdateScalingParametersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1096,7 @@ pub fn update_service_access_policies(req: UpdateServiceAccessPoliciesRequest) -
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudSearch.UpdateServiceAccessPolicies", method: "CloudSearch/UpdateServiceAccessPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_access_policies_match(f) }, { res, mode => aws.xml_body<UpdateServiceAccessPoliciesResponse>(res, ["UpdateServiceAccessPoliciesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

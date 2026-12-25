@@ -31,6 +31,7 @@ pub fn batch_repos(req: BatchReposRequest) -> ReposListOutputBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.BatchRepos", method: "RepoDetails/BatchRepos", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ReposListOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn get_repo_activity(req: GetRepoActivityRequest) -> ActivityBucketsOutputBo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoActivity", method: "RepoDetails/GetRepoActivity", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/activity")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("granularity", distilled.told(req.granularity)), ("timeframe", distilled.told(req.timeframe)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ActivityBucketsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -94,6 +96,7 @@ pub fn get_repo_meta(req: GetRepoMetaRequest) -> RepoListItem
     distilled.push_label(mut target, "repo_id", req.repo_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoMeta", method: "RepoDetails/GetRepoMeta", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repo_meta_match(f) }, { res, mode => distilled.json_body<RepoListItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +128,7 @@ pub fn get_repo_summary(req: GetRepoSummaryRequest) -> RepoSummaryOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoSummary", method: "RepoDetails/GetRepoSummary", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/summary")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("timeframe", distilled.told(req.timeframe)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoSummaryOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -152,6 +156,7 @@ pub fn list_check_runs(req: ListCheckRunsRequest) -> CheckRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListCheckRuns", method: "RepoDetails/ListCheckRuns", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/commits/{sha}/check-runs")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("sha", distilled.to_value(req.sha)), ("suite_key", distilled.told(req.suite_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CheckRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -176,6 +181,7 @@ pub fn list_check_suites(req: ListCheckSuitesRequest) -> CheckSuitesResponse
     target.push("/check-suites")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListCheckSuites", method: "RepoDetails/ListCheckSuites", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/commits/{sha}/check-suites")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CheckSuitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -200,6 +206,7 @@ pub fn list_repo_collaborators(req: ListRepoCollaboratorsRequest) -> RepoCollabo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListRepoCollaborators", method: "RepoDetails/ListRepoCollaborators", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/collaborators")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoCollaboratorsBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -265,6 +272,7 @@ pub fn list_repo_contributors(req: ListRepoContributorsRequest) -> ContributorsO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListRepoContributors", method: "RepoDetails/ListRepoContributors", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/contributors")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("sort", distilled.told(req.sort)), ("timeframe", distilled.told(req.timeframe)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ContributorsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -293,6 +301,7 @@ pub fn resolve_repo_checkpoint_storage(req: ResolveRepoCheckpointStorageRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ResolveRepoCheckpointStorage", method: "RepoDetails/ResolveRepoCheckpointStorage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/checkpoint-storage/resolve"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoCheckpointStorageOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -324,6 +333,7 @@ pub fn write_check_runs(req: WriteCheckRunsRequest) -> CheckRunsWriteResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.WriteCheckRuns", method: "RepoDetails/WriteCheckRuns", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/commits/{sha}/check-runs")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("sha", distilled.to_value(req.sha))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CheckRunsWriteResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

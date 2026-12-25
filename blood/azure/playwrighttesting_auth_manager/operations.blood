@@ -33,6 +33,7 @@ pub fn access_tokens_create_or_replace(req: AccessTokensCreateOrReplaceRequest) 
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "PlaywrighttestingAuthManager.AccessTokensCreateOrReplace", method: "PlaywrighttestingAuthManager/AccessTokensCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/accounts/{accountId}/access-tokens/{accessTokenId}")), ("azure.account_id", .Str(req.account_id.clone())), ("azure.access_token_id", .Str(req.access_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountId", distilled.to_value(req.account_id)), ("accessTokenId", distilled.to_value(req.access_token_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["jwtToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn delete_access_token(req: DeleteAccessTokenRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "PlaywrighttestingAuthManager.DeleteAccessToken", method: "PlaywrighttestingAuthManager/DeleteAccessToken", system: "azure-api", attributes: [("url.template", .Str("/accounts/{accountId}/access-tokens/{accessTokenId}")), ("azure.account_id", .Str(req.account_id.clone())), ("azure.access_token_id", .Str(req.access_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountId", distilled.to_value(req.account_id)), ("accessTokenId", distilled.to_value(req.access_token_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn get_access_token(req: GetAccessTokenRequest) -> AccessToken
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "PlaywrighttestingAuthManager.GetAccessToken", method: "PlaywrighttestingAuthManager/GetAccessToken", system: "azure-api", attributes: [("url.template", .Str("/accounts/{accountId}/access-tokens/{accessTokenId}")), ("azure.account_id", .Str(req.account_id.clone())), ("azure.access_token_id", .Str(req.access_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountId", distilled.to_value(req.account_id)), ("accessTokenId", distilled.to_value(req.access_token_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["jwtToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn get_account(req: GetAccountRequest) -> MicrosoftPlaywrightTestingSharedAc
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "PlaywrighttestingAuthManager.GetAccount", method: "PlaywrighttestingAuthManager/GetAccount", system: "azure-api", attributes: [("url.template", .Str("/accounts/{accountId}")), ("azure.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountId", distilled.to_value(req.account_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MicrosoftPlaywrightTestingSharedAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn get_account_browsers(req: GetAccountBrowsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "PlaywrighttestingAuthManager.GetAccountBrowsers", method: "PlaywrighttestingAuthManager/GetAccountBrowsers", system: "azure-api", attributes: [("url.template", .Str("/accounts/{accountId}/browsers")), ("azure.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountId", distilled.to_value(req.account_id)), ("runId", distilled.told(req.run_id)), ("os", distilled.told(req.os)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -164,6 +169,7 @@ pub fn list_access_tokens(req: ListAccessTokensRequest) -> PagedAccessToken
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-12-01")? }
     let op = described(distilled.Operation { name: "PlaywrighttestingAuthManager.ListAccessTokens", method: "PlaywrighttestingAuthManager/ListAccessTokens", system: "azure-api", attributes: [("url.template", .Str("/accounts/{accountId}/access-tokens")), ("azure.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("accountId", distilled.to_value(req.account_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["jwtToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

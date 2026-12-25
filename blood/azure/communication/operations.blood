@@ -37,6 +37,7 @@ pub fn cancel_domain_verification(req: CancelDomainVerificationRequest) -> Cance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Communication.CancelDomainVerification", method: "Communication/CancelDomainVerification", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/cancelVerification")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cancel_domain_verification_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn check_communication_service_name_availability(req: CheckCommunicationServ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Communication.CheckCommunicationServiceNameAvailability", method: "Communication/CheckCommunicationServiceNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Communication/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckCommunicationServiceNameAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn communication_services_create_or_update(req: CommunicationServicesCreateO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Communication.CommunicationServicesCreateOrUpdate", method: "Communication/CommunicationServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => communication_services_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -127,6 +130,7 @@ pub fn communication_services_link_notification_hub(req: CommunicationServicesLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Communication.CommunicationServicesLinkNotificationHub", method: "Communication/CommunicationServicesLinkNotificationHub", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}/linkNotificationHub")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name))], ["connectionString"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LinkedNotificationHub>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -154,6 +158,7 @@ pub fn delete_communication_service(req: DeleteCommunicationServiceRequest) -> D
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Communication.DeleteCommunicationService", method: "Communication/DeleteCommunicationService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_communication_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Communication.DeleteDomain", method: "Communication/DeleteDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -210,6 +216,7 @@ pub fn delete_email_service(req: DeleteEmailServiceRequest) -> DeleteEmailServic
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Communication.DeleteEmailService", method: "Communication/DeleteEmailService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_email_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -234,6 +241,7 @@ pub fn delete_sender_username(req: DeleteSenderUsernameRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Communication.DeleteSenderUsername", method: "Communication/DeleteSenderUsername", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/senderUsernames/{senderUsername}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.sender_username", .Str(req.sender_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("senderUsername", distilled.to_value(req.sender_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -256,6 +264,7 @@ pub fn delete_smtp_username(req: DeleteSmtpUsernameRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Communication.DeleteSmtpUsername", method: "Communication/DeleteSmtpUsername", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}/smtpUsernames/{smtpUsername}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone())), ("azure.smtp_username", .Str(req.smtp_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name)), ("smtpUsername", distilled.to_value(req.smtp_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -280,6 +289,7 @@ pub fn delete_suppression_list(req: DeleteSuppressionListRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Communication.DeleteSuppressionList", method: "Communication/DeleteSuppressionList", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/suppressionLists/{suppressionListName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.suppression_list_name", .Str(req.suppression_list_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("suppressionListName", distilled.to_value(req.suppression_list_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -306,6 +316,7 @@ pub fn delete_suppression_list_address(req: DeleteSuppressionListAddressRequest)
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Communication.DeleteSuppressionListAddress", method: "Communication/DeleteSuppressionListAddress", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/suppressionLists/{suppressionListName}/suppressionListAddresses/{addressId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.suppression_list_name", .Str(req.suppression_list_name.clone())), ("azure.address_id", .Str(req.address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("suppressionListName", distilled.to_value(req.suppression_list_name)), ("addressId", distilled.to_value(req.address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -345,6 +356,7 @@ pub fn domains_create_or_update(req: DomainsCreateOrUpdateRequest) -> DomainsCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Communication.DomainsCreateOrUpdate", method: "Communication/DomainsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => domains_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -381,6 +393,7 @@ pub fn domains_initiate_verification(req: DomainsInitiateVerificationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Communication.DomainsInitiateVerification", method: "Communication/DomainsInitiateVerification", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/initiateVerification")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => domains_initiate_verification_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -417,6 +430,7 @@ pub fn email_services_create_or_update(req: EmailServicesCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Communication.EmailServicesCreateOrUpdate", method: "Communication/EmailServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => email_services_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -437,6 +451,7 @@ pub fn get_communication_service(req: GetCommunicationServiceRequest) -> GetComm
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Communication.GetCommunicationService", method: "Communication/GetCommunicationService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCommunicationServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -459,6 +474,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Communication.GetDomain", method: "Communication/GetDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -479,6 +495,7 @@ pub fn get_email_service(req: GetEmailServiceRequest) -> GetEmailServiceResponse
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Communication.GetEmailService", method: "Communication/GetEmailService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEmailServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -503,6 +520,7 @@ pub fn get_sender_username(req: GetSenderUsernameRequest) -> GetSenderUsernameRe
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Communication.GetSenderUsername", method: "Communication/GetSenderUsername", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/senderUsernames/{senderUsername}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.sender_username", .Str(req.sender_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("senderUsername", distilled.to_value(req.sender_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSenderUsernameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -525,6 +543,7 @@ pub fn get_smtp_username(req: GetSmtpUsernameRequest) -> GetSmtpUsernameResponse
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Communication.GetSmtpUsername", method: "Communication/GetSmtpUsername", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}/smtpUsernames/{smtpUsername}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone())), ("azure.smtp_username", .Str(req.smtp_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name)), ("smtpUsername", distilled.to_value(req.smtp_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSmtpUsernameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -549,6 +568,7 @@ pub fn get_suppression_list(req: GetSuppressionListRequest) -> GetSuppressionLis
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Communication.GetSuppressionList", method: "Communication/GetSuppressionList", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/suppressionLists/{suppressionListName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.suppression_list_name", .Str(req.suppression_list_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("suppressionListName", distilled.to_value(req.suppression_list_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSuppressionListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -575,6 +595,7 @@ pub fn get_suppression_list_address(req: GetSuppressionListAddressRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Communication.GetSuppressionListAddress", method: "Communication/GetSuppressionListAddress", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/suppressionLists/{suppressionListName}/suppressionListAddresses/{addressId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.suppression_list_name", .Str(req.suppression_list_name.clone())), ("azure.address_id", .Str(req.address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("suppressionListName", distilled.to_value(req.suppression_list_name)), ("addressId", distilled.to_value(req.address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSuppressionListAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -595,6 +616,7 @@ pub fn list_communication_service_by_resource_group(req: ListCommunicationServic
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListCommunicationServiceByResourceGroup", method: "Communication/ListCommunicationServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunicationServiceResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -647,6 +669,7 @@ pub fn list_communication_service_by_subscription(req: ListCommunicationServiceB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListCommunicationServiceBySubscription", method: "Communication/ListCommunicationServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Communication/communicationServices")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunicationServiceResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -702,6 +725,7 @@ pub fn list_communication_service_keys(req: ListCommunicationServiceKeysRequest)
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Communication.ListCommunicationServiceKeys", method: "Communication/ListCommunicationServiceKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name))], [], ["primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunicationServiceKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -725,6 +749,7 @@ pub fn list_domain_by_email_service_resource(req: ListDomainByEmailServiceResour
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListDomainByEmailServiceResource", method: "Communication/ListDomainByEmailServiceResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DomainResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -779,6 +804,7 @@ pub fn list_email_service_by_resource_group(req: ListEmailServiceByResourceGroup
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListEmailServiceByResourceGroup", method: "Communication/ListEmailServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EmailServiceResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -831,6 +857,7 @@ pub fn list_email_service_by_subscription(req: ListEmailServiceBySubscriptionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListEmailServiceBySubscription", method: "Communication/ListEmailServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Communication/emailServices")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EmailServiceResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -883,6 +910,7 @@ pub fn list_email_service_verified_exchange_online_domains(req: ListEmailService
     distilled.push_query(mut target, "api-version", "2026-03-18")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Communication.ListEmailServiceVerifiedExchangeOnlineDomains", method: "Communication/ListEmailServiceVerifiedExchangeOnlineDomains", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Communication/listVerifiedExchangeOnlineDomains")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -900,6 +928,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListOperations", method: "Communication/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Communication/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -958,6 +987,7 @@ pub fn list_sender_username_by_domains(req: ListSenderUsernameByDomainsRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListSenderUsernameByDomains", method: "Communication/ListSenderUsernameByDomains", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/senderUsernames")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SenderUsernameResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1014,6 +1044,7 @@ pub fn list_smtp_usernames(req: ListSmtpUsernamesRequest) -> SmtpUsernameResourc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListSmtpUsernames", method: "Communication/ListSmtpUsernames", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}/smtpUsernames")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SmtpUsernameResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1074,6 +1105,7 @@ pub fn list_suppression_list_addresses(req: ListSuppressionListAddressesRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListSuppressionListAddresses", method: "Communication/ListSuppressionListAddresses", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/suppressionLists/{suppressionListName}/suppressionListAddresses")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.suppression_list_name", .Str(req.suppression_list_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("suppressionListName", distilled.to_value(req.suppression_list_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SuppressionListAddressResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1132,6 +1164,7 @@ pub fn list_suppression_list_by_domain(req: ListSuppressionListByDomainRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-18")? }
     let op = described(distilled.Operation { name: "Communication.ListSuppressionListByDomain", method: "Communication/ListSuppressionListByDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/suppressionLists")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SuppressionListResourceCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1194,6 +1227,7 @@ pub fn regenerate_communication_service_key(req: RegenerateCommunicationServiceK
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Communication.RegenerateCommunicationServiceKey", method: "Communication/RegenerateCommunicationServiceKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}/regenerateKey")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name))], [], ["primaryConnectionString", "secondaryConnectionString"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CommunicationServiceKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1225,6 +1259,7 @@ pub fn sender_usernames_create_or_update(req: SenderUsernamesCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Communication.SenderUsernamesCreateOrUpdate", method: "Communication/SenderUsernamesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/senderUsernames/{senderUsername}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.sender_username", .Str(req.sender_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("senderUsername", distilled.to_value(req.sender_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SenderUsernamesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1253,6 +1288,7 @@ pub fn smtp_usernames_create_or_update(req: SmtpUsernamesCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Communication.SmtpUsernamesCreateOrUpdate", method: "Communication/SmtpUsernamesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}/smtpUsernames/{smtpUsername}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone())), ("azure.smtp_username", .Str(req.smtp_username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name)), ("smtpUsername", distilled.to_value(req.smtp_username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SmtpUsernamesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1285,6 +1321,7 @@ pub fn suppression_list_addresses_create_or_update(req: SuppressionListAddresses
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Communication.SuppressionListAddressesCreateOrUpdate", method: "Communication/SuppressionListAddressesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/suppressionLists/{suppressionListName}/suppressionListAddresses/{addressId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.suppression_list_name", .Str(req.suppression_list_name.clone())), ("azure.address_id", .Str(req.address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("suppressionListName", distilled.to_value(req.suppression_list_name)), ("addressId", distilled.to_value(req.address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SuppressionListAddressesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1316,6 +1353,7 @@ pub fn suppression_lists_create_or_update(req: SuppressionListsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Communication.SuppressionListsCreateOrUpdate", method: "Communication/SuppressionListsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}/suppressionLists/{suppressionListName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone())), ("azure.suppression_list_name", .Str(req.suppression_list_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name)), ("suppressionListName", distilled.to_value(req.suppression_list_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SuppressionListsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1344,6 +1382,7 @@ pub fn update_communication_service(req: UpdateCommunicationServiceRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Communication.UpdateCommunicationService", method: "Communication/UpdateCommunicationService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/communicationServices/{communicationServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.communication_service_name", .Str(req.communication_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("communicationServiceName", distilled.to_value(req.communication_service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateCommunicationServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1381,6 +1420,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> UpdateDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Communication.UpdateDomain", method: "Communication/UpdateDomain", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}/domains/{domainName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone())), ("azure.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name)), ("domainName", distilled.to_value(req.domain_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_domain_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1415,6 +1455,7 @@ pub fn update_email_service(req: UpdateEmailServiceRequest) -> UpdateEmailServic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Communication.UpdateEmailService", method: "Communication/UpdateEmailService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Communication/emailServices/{emailServiceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Communication")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.email_service_name", .Str(req.email_service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("emailServiceName", distilled.to_value(req.email_service_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_email_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

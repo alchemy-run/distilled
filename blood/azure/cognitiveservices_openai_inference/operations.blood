@@ -48,6 +48,7 @@ pub fn create_chat_completion(req: CreateChatCompletionRequest) -> CreateChatCom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiInference.CreateChatCompletion", method: "CognitiveservicesOpenaiInference/CreateChatCompletion", system: "azure-api", attributes: [("url.template", .Str("/deployments/{deploymentId}/chat/completions")), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("deploymentId", distilled.to_value(req.deployment_id))], ["connection_string"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateChatCompletionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -89,6 +90,7 @@ pub fn create_completion(req: CreateCompletionRequest) -> CreateCompletionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiInference.CreateCompletion", method: "CognitiveservicesOpenaiInference/CreateCompletion", system: "azure-api", attributes: [("url.template", .Str("/deployments/{deploymentId}/completions")), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateCompletionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -120,6 +122,7 @@ pub fn create_embedding(req: CreateEmbeddingRequest) -> CreateEmbeddingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiInference.CreateEmbedding", method: "CognitiveservicesOpenaiInference/CreateEmbedding", system: "azure-api", attributes: [("url.template", .Str("/deployments/{deploymentId}/embeddings")), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateEmbeddingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -152,6 +155,7 @@ pub fn create_image_generation(req: CreateImageGenerationRequest) -> GenerateIma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiInference.CreateImageGeneration", method: "CognitiveservicesOpenaiInference/CreateImageGeneration", system: "azure-api", attributes: [("url.template", .Str("/deployments/{deploymentId}/images/generations")), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GenerateImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -190,6 +194,7 @@ pub fn create_transcription(req: CreateTranscriptionRequest) -> CreateTranscript
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiInference.CreateTranscription", method: "CognitiveservicesOpenaiInference/CreateTranscription", system: "azure-api", attributes: [("url.template", .Str("/deployments/{deploymentId}/audio/transcriptions")), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateTranscriptionResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +230,7 @@ pub fn create_translation(req: CreateTranslationRequest) -> CreateTranslationRes
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesOpenaiInference.CreateTranslation", method: "CognitiveservicesOpenaiInference/CreateTranslation", system: "azure-api", attributes: [("url.template", .Str("/deployments/{deploymentId}/audio/translations")), ("azure.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateTranslationResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

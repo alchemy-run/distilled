@@ -28,6 +28,7 @@ pub fn backup_secret(req: BackupSecretRequest) -> BackupSecretResult
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.BackupSecret", method: "KeyvaultSecrets/BackupSecret", system: "azure-api", attributes: [("url.template", .Str("/secrets/{secretName}/backup")), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("secretName", distilled.to_value(req.secret_name))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => backup_secret_match(f) }, { res, mode => distilled.json_body<BackupSecretResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> DeletedSecretBundle
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.DeleteSecret", method: "KeyvaultSecrets/DeleteSecret", system: "azure-api", attributes: [("url.template", .Str("/secrets/{secretName}")), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("secretName", distilled.to_value(req.secret_name))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => delete_secret_match(f) }, { res, mode => distilled.json_body<DeletedSecretBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +85,7 @@ pub fn get_deleted_secret(req: GetDeletedSecretRequest) -> DeletedSecretBundle
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.GetDeletedSecret", method: "KeyvaultSecrets/GetDeletedSecret", system: "azure-api", attributes: [("url.template", .Str("/deletedsecrets/{secretName}")), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("secretName", distilled.to_value(req.secret_name))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_deleted_secret_match(f) }, { res, mode => distilled.json_body<DeletedSecretBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +112,7 @@ pub fn get_deleted_secrets(req: GetDeletedSecretsRequest) -> DeletedSecretListRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.GetDeletedSecrets", method: "KeyvaultSecrets/GetDeletedSecrets", system: "azure-api", attributes: [("url.template", .Str("/deletedsecrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("maxresults", distilled.told(req.maxresults)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeletedSecretListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -178,6 +182,7 @@ pub fn get_secret(req: GetSecretRequest) -> SecretBundle
         distilled.set_fact(mut facts, "azure.secret_version", .Str(v.clone()))
     }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.GetSecret", method: "KeyvaultSecrets/GetSecret", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("secretName", distilled.to_value(req.secret_name)), ("secretVersion", distilled.told(req.secret_version)), ("outContentType", distilled.told(req.out_content_type))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_secret_match(f) }, { res, mode => distilled.json_body<SecretBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +210,7 @@ pub fn get_secrets(req: GetSecretsRequest) -> SecretListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.GetSecrets", method: "KeyvaultSecrets/GetSecrets", system: "azure-api", attributes: [("url.template", .Str("/secrets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("maxresults", distilled.told(req.maxresults)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SecretListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -269,6 +275,7 @@ pub fn get_secret_versions(req: GetSecretVersionsRequest) -> SecretListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.GetSecretVersions", method: "KeyvaultSecrets/GetSecretVersions", system: "azure-api", attributes: [("url.template", .Str("/secrets/{secretName}/versions")), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("secretName", distilled.to_value(req.secret_name)), ("maxresults", distilled.told(req.maxresults)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_secret_versions_match(f) }, { res, mode => distilled.json_body<SecretListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +338,7 @@ pub fn purge_deleted_secret(req: PurgeDeletedSecretRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.PurgeDeletedSecret", method: "KeyvaultSecrets/PurgeDeletedSecret", system: "azure-api", attributes: [("url.template", .Str("/deletedsecrets/{secretName}")), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("secretName", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_deleted_secret_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +369,7 @@ pub fn recover_deleted_secret(req: RecoverDeletedSecretRequest) -> SecretBundle
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.RecoverDeletedSecret", method: "KeyvaultSecrets/RecoverDeletedSecret", system: "azure-api", attributes: [("url.template", .Str("/deletedsecrets/{secretName}/recover")), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("secretName", distilled.to_value(req.secret_name))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => recover_deleted_secret_match(f) }, { res, mode => distilled.json_body<SecretBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +397,7 @@ pub fn restore_secret(req: RestoreSecretRequest) -> SecretBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.RestoreSecret", method: "KeyvaultSecrets/RestoreSecret", system: "azure-api", attributes: [("url.template", .Str("/secrets/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SecretBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -422,6 +432,7 @@ pub fn set_secret(req: SetSecretRequest) -> SecretBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.SetSecret", method: "KeyvaultSecrets/SetSecret", system: "azure-api", attributes: [("url.template", .Str("/secrets/{secretName}")), ("azure.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("secretName", distilled.to_value(req.secret_name))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => set_secret_match(f) }, { res, mode => distilled.json_body<SecretBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +472,7 @@ pub fn update_secret(req: UpdateSecretRequest) -> SecretBundle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "KeyvaultSecrets.UpdateSecret", method: "KeyvaultSecrets/UpdateSecret", system: "azure-api", attributes: [("url.template", .Str("/secrets/{secretName}/{secretVersion}")), ("azure.secret_name", .Str(req.secret_name.clone())), ("azure.secret_version", .Str(req.secret_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultBaseUrl", distilled.to_value(req.vault_base_url)), ("secretName", distilled.to_value(req.secret_name)), ("secretVersion", distilled.to_value(req.secret_version))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => update_secret_match(f) }, { res, mode => distilled.json_body<SecretBundle>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

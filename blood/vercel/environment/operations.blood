@@ -41,6 +41,7 @@ pub fn create_custom_environment(req: CreateCustomEnvironmentRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateCustomEnvironment", method: "Environment/CreateCustomEnvironment", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/custom-environments")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_environment_match(f) }, { res, mode => distilled.json_body<CreateCustomEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn create_shared_env_variable(req: CreateSharedEnvVariableRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateSharedEnvVariable", method: "Environment/CreateSharedEnvVariable", system: "vercel-api", attributes: [("url.template", .Str("/v1/env"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_shared_env_variable_match(f) }, { res, mode => distilled.json_body<CreateSharedEnvVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn delete_shared_env_variable(req: DeleteSharedEnvVariableRequest) -> Delete
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.DeleteSharedEnvVariable", method: "Environment/DeleteSharedEnvVariable", system: "vercel-api", attributes: [("url.template", .Str("/v1/env"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_shared_env_variable_match(f) }, { res, mode => distilled.json_body<DeleteSharedEnvVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn get_custom_environment(req: GetCustomEnvironmentRequest) -> GetCustomEnvi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetCustomEnvironment", method: "Environment/GetCustomEnvironment", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/custom-environments/{environmentSlugOrId}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.environment_slug_or_id", .Str(req.environment_slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("environmentSlugOrId", distilled.to_value(req.environment_slug_or_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_environment_match(f) }, { res, mode => distilled.json_body<GetCustomEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +205,7 @@ pub fn get_project_custom_environments(req: GetProjectCustomEnvironmentsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProjectCustomEnvironments", method: "Environment/GetProjectCustomEnvironments", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/custom-environments")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("gitBranch", distilled.told(req.git_branch)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_custom_environments_match(f) }, { res, mode => distilled.json_body<GetProjectCustomEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn get_shared_env_var(req: GetSharedEnvVarRequest) -> GetSharedEnvVarRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetSharedEnvVar", method: "Environment/GetSharedEnvVar", system: "vercel-api", attributes: [("url.template", .Str("/v1/env/{id}")), ("vercel.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_shared_env_var_match(f) }, { res, mode => distilled.json_body<GetSharedEnvVarResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn list_shared_env_variable(req: ListSharedEnvVariableRequest) -> ListShared
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListSharedEnvVariable", method: "Environment/ListSharedEnvVariable", system: "vercel-api", attributes: [("url.template", .Str("/v1/env"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("projectId", distilled.told(req.project_id)), ("ids", distilled.told(req.ids)), ("exclude_ids", distilled.told(req.exclude_ids)), ("exclude_projectId", distilled.told(req.exclude_project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => list_shared_env_variable_match(f) }, { res, mode => distilled.json_body<ListSharedEnvVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +332,7 @@ pub fn remove_custom_environment(req: RemoveCustomEnvironmentRequest) -> RemoveC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RemoveCustomEnvironment", method: "Environment/RemoveCustomEnvironment", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/custom-environments/{environmentSlugOrId}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.environment_slug_or_id", .Str(req.environment_slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("environmentSlugOrId", distilled.to_value(req.environment_slug_or_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_custom_environment_match(f) }, { res, mode => distilled.json_body<RemoveCustomEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +369,7 @@ pub fn unlink_shared_env_variable(req: UnlinkSharedEnvVariableRequest) -> Unlink
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Vercel.UnlinkSharedEnvVariable", method: "Environment/UnlinkSharedEnvVariable", system: "vercel-api", attributes: [("url.template", .Str("/v1/env/{id}/unlink/{projectId}")), ("vercel.id", .Str(req.id.clone())), ("vercel.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_shared_env_variable_match(f) }, { res, mode => distilled.json_body<UnlinkSharedEnvVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +414,7 @@ pub fn update_custom_environment(req: UpdateCustomEnvironmentRequest) -> UpdateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateCustomEnvironment", method: "Environment/UpdateCustomEnvironment", system: "vercel-api", attributes: [("url.template", .Str("/v9/projects/{idOrName}/custom-environments/{environmentSlugOrId}")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.environment_slug_or_id", .Str(req.environment_slug_or_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("environmentSlugOrId", distilled.to_value(req.environment_slug_or_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_custom_environment_match(f) }, { res, mode => distilled.json_body<UpdateCustomEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +456,7 @@ pub fn update_shared_env_variable(req: UpdateSharedEnvVariableRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateSharedEnvVariable", method: "Environment/UpdateSharedEnvVariable", system: "vercel-api", attributes: [("url.template", .Str("/v1/env"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => update_shared_env_variable_match(f) }, { res, mode => distilled.json_body<UpdateSharedEnvVariableResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

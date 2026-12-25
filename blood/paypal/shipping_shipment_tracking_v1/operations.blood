@@ -19,6 +19,7 @@ pub fn get_tracker(req: GetTrackerRequest) -> Tracker
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetTracker", method: "ShippingShipmentTrackingV1/GetTracker", system: "paypal-api", attributes: [("url.template", .Str("/v1/shipping/trackers/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<Tracker>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn get_tracker_batch(req: GetTrackerBatchRequest) -> Tracker
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetTrackerBatch", method: "ShippingShipmentTrackingV1/GetTrackerBatch", system: "paypal-api", attributes: [("url.template", .Str("/v1/shipping/trackers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("transaction_id", distilled.to_value(req.transaction_id)), ("tracking_number", distilled.told(req.tracking_number)), ("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<Tracker>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn post_tracker(req: PostTrackerRequest) -> TrackerIdentifierCollection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PostTracker", method: "ShippingShipmentTrackingV1/PostTracker", system: "paypal-api", attributes: [("url.template", .Str("/v1/shipping/trackers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<TrackerIdentifierCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn post_tracker_batch(req: PostTrackerBatchRequest) -> BatchTrackerCollectio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PostTrackerBatch", method: "ShippingShipmentTrackingV1/PostTrackerBatch", system: "paypal-api", attributes: [("url.template", .Str("/v1/shipping/trackers-batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => post_tracker_batch_match(f) }, { res, mode => distilled.json_body<BatchTrackerCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +142,7 @@ pub fn put_tracker(req: PutTrackerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.PutTracker", method: "ShippingShipmentTrackingV1/PutTracker", system: "paypal-api", attributes: [("url.template", .Str("/v1/shipping/trackers/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)

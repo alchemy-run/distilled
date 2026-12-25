@@ -61,6 +61,7 @@ pub fn create_identity_token(req: CreateIdentityTokenRequest) -> CreateIdentityT
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateIdentityToken", method: "IdentityTokens/CreateIdentityToken", system: "whop-api", attributes: [("url.template", .Str("/access_tokens/identity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_identity_token_match(f) }, { res, mode => distilled.json_body<CreateIdentityTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

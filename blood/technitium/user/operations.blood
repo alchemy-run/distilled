@@ -26,6 +26,7 @@ pub fn change_password(req: ChangePasswordRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ChangePassword", method: "Service/ChangePassword", system: "technitium-api", attributes: [("url.template", .Str("/api/user/changePassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["newPass", "pass", "totp"], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn check_for_update(req: CheckForUpdateRequest) -> CheckForUpdateResponse
     let target: str = "/api/user/checkForUpdate"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.CheckForUpdate", method: "Service/CheckForUpdate", system: "technitium-api", attributes: [("url.template", .Str("/api/user/checkForUpdate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<CheckForUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn create_api_token(req: CreateApiTokenRequest) -> CreateApiTokenResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.CreateApiToken", method: "Service/CreateApiToken", system: "technitium-api", attributes: [("url.template", .Str("/api/user/createToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["pass", "totp"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<CreateApiTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn create_single_use_api_token(req: CreateSingleUseApiTokenRequest) -> Creat
     let target: str = "/api/user/createSingleUseToken"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.CreateSingleUseApiToken", method: "Service/CreateSingleUseApiToken", system: "technitium-api", attributes: [("url.template", .Str("/api/user/createSingleUseToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<CreateSingleUseApiTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn delete_user_session(req: DeleteUserSessionRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteUserSession", method: "Service/DeleteUserSession", system: "technitium-api", attributes: [("url.template", .Str("/api/user/session/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -115,6 +120,7 @@ pub fn disable2fa(req: Disable2faRequest) -> ()
     let target: str = "/api/user/2fa/disable"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.Disable2fa", method: "Service/Disable2fa", system: "technitium-api", attributes: [("url.template", .Str("/api/user/2fa/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -137,6 +143,7 @@ pub fn enable2fa(req: Enable2faRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.Enable2fa", method: "Service/Enable2fa", system: "technitium-api", attributes: [("url.template", .Str("/api/user/2fa/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["totp"], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -151,6 +158,7 @@ pub fn get_session_info(req: GetSessionInfoRequest) -> GetSessionInfoResponse
     let target: str = "/api/user/session/get"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.GetSessionInfo", method: "Service/GetSessionInfo", system: "technitium-api", attributes: [("url.template", .Str("/api/user/session/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetSessionInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -165,6 +173,7 @@ pub fn get_user_profile_details(req: GetUserProfileDetailsRequest) -> GetUserPro
     let target: str = "/api/user/profile/get"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.GetUserProfileDetails", method: "Service/GetUserProfileDetails", system: "technitium-api", attributes: [("url.template", .Str("/api/user/profile/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetUserProfileDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -179,6 +188,7 @@ pub fn initialize2fa(req: Initialize2faRequest) -> Initialize2faResponse
     let target: str = "/api/user/2fa/init"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.Initialize2fa", method: "Service/Initialize2fa", system: "technitium-api", attributes: [("url.template", .Str("/api/user/2fa/init"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["qrCodePngImage", "secret"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<Initialize2faResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -204,6 +214,7 @@ pub fn login(req: LoginRequest) -> LoginResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.Login", method: "Service/Login", system: "technitium-api", attributes: [("url.template", .Str("/api/user/login"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["pass", "totp"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<LoginResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -218,6 +229,7 @@ pub fn logout(req: LogoutRequest) -> ()
     let target: str = "/api/user/logout"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Technitium.Logout", method: "Service/Logout", system: "technitium-api", attributes: [("url.template", .Str("/api/user/logout"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -241,6 +253,7 @@ pub fn set_user_profile_details(req: SetUserProfileDetailsRequest) -> SetUserPro
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetUserProfileDetails", method: "Service/SetUserProfileDetails", system: "technitium-api", attributes: [("url.template", .Str("/api/user/profile/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<SetUserProfileDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)

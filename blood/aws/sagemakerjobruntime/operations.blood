@@ -48,6 +48,7 @@ pub fn complete_rollout(req: CompleteRolloutRequest) -> ()
     headers.push(("X-Amzn-SageMaker-Job-Arn", req.job_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SagemakerJobRuntime.CompleteRollout", method: "SagemakerJobRuntime/CompleteRollout", system: "aws-api", attributes: [("url.template", .Str("/complete-rollout"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amzn-SageMaker-Job-Arn", distilled.to_value(req.job_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_rollout_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn sample(req: SampleRequest, f: ([u8]) -> () fails E) -> http.ClientHeaders
     headers.push(("X-Amzn-SageMaker-Trajectory-Id", req.trajectory_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SagemakerJobRuntime.Sample", method: "SagemakerJobRuntime/Sample", system: "aws-api", attributes: [("url.template", .Str("/sample"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amzn-SageMaker-Job-Arn", distilled.to_value(req.job_arn)), ("X-Amzn-SageMaker-Trajectory-Id", distilled.to_value(req.trajectory_id))], ["*"], ["*"], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => sample_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn sample_with_response_stream(req: SampleWithResponseStreamRequest, f: ([u8
     headers.push(("X-Amzn-SageMaker-Trajectory-Id", req.trajectory_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SagemakerJobRuntime.SampleWithResponseStream", method: "SagemakerJobRuntime/SampleWithResponseStream", system: "aws-api", attributes: [("url.template", .Str("/sample-with-response-stream"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amzn-SageMaker-Job-Arn", distilled.to_value(req.job_arn)), ("X-Amzn-SageMaker-Trajectory-Id", distilled.to_value(req.trajectory_id))], ["*"], ["*"], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => sample_with_response_stream_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -198,6 +201,7 @@ pub fn update_reward(req: UpdateRewardRequest) -> ()
     headers.push(("X-Amzn-SageMaker-Job-Arn", req.job_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SagemakerJobRuntime.UpdateReward", method: "SagemakerJobRuntime/UpdateReward", system: "aws-api", attributes: [("url.template", .Str("/update-reward"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Amzn-SageMaker-Job-Arn", distilled.to_value(req.job_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reward_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

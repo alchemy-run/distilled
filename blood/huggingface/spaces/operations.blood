@@ -26,6 +26,7 @@ pub fn assign_resource_group(req: AssignResourceGroupRequest) -> AssignResourceG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.AssignResourceGroup", method: "Spaces/AssignResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/resource-group")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<AssignResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn check_upload_method(req: CheckUploadMethodRequest) -> CheckUploadMethodRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CheckUploadMethod", method: "Spaces/CheckUploadMethod", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/preupload/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_upload_method_match(f) }, { res, mode => distilled.json_body<CheckUploadMethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +113,7 @@ pub fn commit(req: CommitRequest) -> CommitResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "HuggingFace.Commit", method: "Spaces/Commit", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/commit/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev)), ("create_pr", distilled.told(req.create_pr)), ("hot_reload", distilled.told(req.hot_reload)), ("Content-Type", distilled.told(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CommitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -138,6 +141,7 @@ pub fn create_branch(req: CreateBranchRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateBranch", method: "Spaces/CreateBranch", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/branch/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -164,6 +168,7 @@ pub fn create_tag(req: CreateTagRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateTag", method: "Spaces/CreateTag", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/tag/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -183,6 +188,7 @@ pub fn delete_branch(req: DeleteBranchRequest) -> ()
     distilled.push_label(mut target, "rev", req.rev)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteBranch", method: "Spaces/DeleteBranch", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/branch/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -205,6 +211,7 @@ pub fn delete_large_file(req: DeleteLargeFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteLargeFile", method: "Spaces/DeleteLargeFile", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/lfs-files/{sha}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.sha", .Str(req.sha.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("sha", distilled.to_value(req.sha)), ("rewriteHistory", distilled.told(req.rewrite_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -229,6 +236,7 @@ pub fn delete_large_files(req: DeleteLargeFilesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteLargeFiles", method: "Spaces/DeleteLargeFiles", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/lfs-files/batch")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -253,6 +261,7 @@ pub fn delete_secret(req: DeleteSecretRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteSecret", method: "Spaces/DeleteSecret", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/secrets")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -271,6 +280,7 @@ pub fn delete_space_volumes(req: DeleteSpaceVolumesRequest) -> ()
     target.push("/volumes")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteSpaceVolumes", method: "Spaces/DeleteSpaceVolumes", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/volumes")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -290,6 +300,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> ()
     distilled.push_label(mut target, "rev", req.rev)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteTag", method: "Spaces/DeleteTag", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/tag/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -314,6 +325,7 @@ pub fn delete_variable(req: DeleteVariableRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteVariable", method: "Spaces/DeleteVariable", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/variables")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -341,6 +353,7 @@ pub fn duplicate_xet_files(req: DuplicateXetFilesRequest) -> DuplicateXetFilesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.DuplicateXetFiles", method: "Spaces/DuplicateXetFiles", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/lfs-files/duplicate")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<DuplicateXetFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -358,6 +371,7 @@ pub fn featured_spaces(req: FeaturedSpacesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.FeaturedSpaces", method: "Spaces/FeaturedSpaces", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/featured"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.told(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -398,6 +412,7 @@ pub fn generate_jwt(req: GenerateJwtRequest) -> GenerateJwtResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GenerateJwt", method: "Spaces/GenerateJwt", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/jwt")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("write", distilled.told(req.write)), ("expiration", distilled.told(req.expiration)), ("expires_in", distilled.told(req.expires_in)), ("encrypted", distilled.told(req.encrypted)), ("inference_api", distilled.told(req.inference_api)), ("include_pro_status", distilled.told(req.include_pro_status)), ("billing_details", distilled.told(req.billing_details))], [], ["accessToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GenerateJwtResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -420,6 +435,7 @@ pub fn get_compare_rev(req: GetCompareRevRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "HuggingFace.GetCompareRev", method: "Spaces/GetCompareRev", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/compare/{compare}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.compare", .Str(req.compare.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("compare", distilled.to_value(req.compare)), ("raw", distilled.told(req.raw))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -443,6 +459,7 @@ pub fn get_folder_size(req: GetFolderSizeRequest) -> GetFolderSizeResponse
     distilled.push_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetFolderSize", method: "Spaces/GetFolderSize", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/treesize/{rev}/{path}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone())), ("huggingface.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetFolderSizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -464,6 +481,7 @@ pub fn get_notebook_url(req: GetNotebookUrlRequest) -> GetNotebookUrlResponseBod
     distilled.push_label(mut target, "path", req.path)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetNotebookUrl", method: "Spaces/GetNotebookUrl", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/notebook/{rev}/{path}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone())), ("huggingface.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev)), ("path", distilled.to_value(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetNotebookUrlResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -482,6 +500,7 @@ pub fn get_resource_group(req: GetResourceGroupRequest) -> GetResourceGroupRespo
     target.push("/resource-group")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetResourceGroup", method: "Spaces/GetResourceGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/resource-group")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -500,6 +519,7 @@ pub fn get_security_status(req: GetSecurityStatusRequest) -> GetSecurityStatusRe
     target.push("/scan")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetSecurityStatus", method: "Spaces/GetSecurityStatus", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/scan")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetSecurityStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -514,6 +534,7 @@ pub fn get_zero_gpu_quota(req: GetZeroGPUQuotaRequest) -> GetZeroGPUQuotaRespons
     let target: str = "/api/spaces/zero-gpu/quota"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetZeroGPUQuota", method: "Spaces/GetZeroGPUQuota", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/zero-gpu/quota"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetZeroGPUQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -542,6 +563,7 @@ pub fn list_commits(req: ListCommitsRequest) -> Vec<ListCommitsResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListCommits", method: "Spaces/ListCommits", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/commits/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev)), ("p", distilled.told(req.p)), ("expand", distilled.told(req.expand)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListCommitsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -575,6 +597,7 @@ pub fn list_folder_content(req: ListFolderContentRequest) -> Vec<ListFolderConte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListFolderContent", method: "Spaces/ListFolderContent", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/tree/{rev}/{path}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone())), ("huggingface.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev)), ("path", distilled.to_value(req.path)), ("expand", distilled.told(req.expand)), ("recursive", distilled.told(req.recursive)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListFolderContentResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -608,6 +631,7 @@ pub fn list_large_files(req: ListLargeFilesRequest) -> Vec<ListLargeFilesRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListLargeFiles", method: "Spaces/ListLargeFiles", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/lfs-files")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("cursor", distilled.told(req.cursor)), ("direction", distilled.told(req.direction)), ("limit", distilled.told(req.limit)), ("sort", distilled.told(req.sort)), ("xet", distilled.told(req.xet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListLargeFilesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -635,6 +659,7 @@ pub fn list_likers(req: ListLikersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListLikers", method: "Spaces/ListLikers", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/likers")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -661,6 +686,7 @@ pub fn list_paths_info(req: ListPathsInfoRequest) -> Vec<ListPathsInfoResponseBo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ListPathsInfo", method: "Spaces/ListPathsInfo", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/paths-info/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListPathsInfoResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -682,6 +708,7 @@ pub fn list_references(req: ListReferencesRequest) -> ListReferencesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListReferences", method: "Spaces/ListReferences", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/refs")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("include_prs", distilled.told(req.include_prs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ListReferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -700,6 +727,7 @@ pub fn list_secrets(req: ListSecretsRequest) -> Map<str, ListSecretsResponseBody
     target.push("/secrets")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListSecrets", method: "Spaces/ListSecrets", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/secrets")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Map<str, ListSecretsResponseBodyValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -714,6 +742,7 @@ pub fn list_space_hardware(req: ListSpaceHardwareRequest) -> Vec<ListSpaceHardwa
     let target: str = "/api/spaces/hardware"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListSpaceHardware", method: "Spaces/ListSpaceHardware", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/hardware"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListSpaceHardwareResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -729,6 +758,7 @@ pub fn list_space_templates(req: ListSpaceTemplatesRequest) -> ListSpaceTemplate
     let target: str = "/api/spaces/templates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListSpaceTemplates", method: "Spaces/ListSpaceTemplates", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ListSpaceTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -747,6 +777,7 @@ pub fn list_variables(req: ListVariablesRequest) -> Map<str, ListVariablesRespon
     target.push("/variables")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListVariables", method: "Spaces/ListVariables", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/variables")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Map<str, ListVariablesResponseBodyValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -775,6 +806,7 @@ pub fn resolve_file(req: ResolveFileRequest) -> ResolveFileResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "HuggingFace.ResolveFile", method: "Spaces/ResolveFile", system: "huggingface-api", attributes: [("url.template", .Str("/spaces/{namespace}/{repo}/resolve/{rev}/{path}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone())), ("huggingface.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev)), ("path", distilled.to_value(req.path)), ("Range", distilled.told(req.range)), ("Accept", distilled.told(req.accept))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ResolveFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -803,6 +835,7 @@ pub fn resolve_file_cached(req: ResolveFileCachedRequest) -> ResolveFileCachedRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "HuggingFace.ResolveFileCached", method: "Spaces/ResolveFileCached", system: "huggingface-api", attributes: [("url.template", .Str("/api/resolve-cache/spaces/{namespace}/{repo}/{rev}/{path}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone())), ("huggingface.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev)), ("path", distilled.to_value(req.path)), ("Range", distilled.told(req.range)), ("Accept", distilled.told(req.accept))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ResolveFileCachedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -835,6 +868,7 @@ pub fn search_semantic(req: SearchSemanticRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.SearchSemantic", method: "Spaces/SearchSemantic", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/semantic-search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("category", distilled.told(req.category)), ("includeNonRunning", distilled.told(req.include_non_running)), ("sdk", distilled.told(req.sdk)), ("filter", distilled.told(req.filter)), ("agents", distilled.told(req.agents))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -859,6 +893,7 @@ pub fn set_custom_domain(req: SetCustomDomainRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.SetCustomDomain", method: "Spaces/SetCustomDomain", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/custom-domain")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -883,6 +918,7 @@ pub fn set_sleep_time(req: SetSleepTimeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.SetSleepTime", method: "Spaces/SetSleepTime", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/sleeptime")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -907,6 +943,7 @@ pub fn set_space_volumes(req: SetSpaceVolumesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.SetSpaceVolumes", method: "Spaces/SetSpaceVolumes", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/volumes")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -933,6 +970,7 @@ pub fn squash_ref(req: SquashRefRequest) -> SquashRefResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.SquashRef", method: "Spaces/SquashRef", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/super-squash/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<SquashRefResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -954,6 +992,7 @@ pub fn stream_events(req: StreamEventsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.StreamEvents", method: "Spaces/StreamEvents", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/events")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("session_uuid", distilled.told(req.session_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -978,6 +1017,7 @@ pub fn stream_logs(req: StreamLogsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/spaces/{namespace}/{repo}/logs/{logType}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "huggingface.log_type", .Str(req.log_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.StreamLogs", method: "Spaces/StreamLogs", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("logType", distilled.to_value(req.log_type)), ("tail", distilled.told(req.tail))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -997,6 +1037,7 @@ pub fn stream_metrics(req: StreamMetricsRequest) -> ()
     target.push("/metrics")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.StreamMetrics", method: "Spaces/StreamMetrics", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/metrics")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -1021,6 +1062,7 @@ pub fn toggle_dev_mode(req: ToggleDevModeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ToggleDevMode", method: "Spaces/ToggleDevMode", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/dev-mode")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -1046,6 +1088,7 @@ pub fn update_hardware_flavor(req: UpdateHardwareFlavorRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateHardwareFlavor", method: "Spaces/UpdateHardwareFlavor", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/hardware")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -1078,6 +1121,7 @@ pub fn update_repo_settings(req: UpdateRepoSettingsRequest) -> UpdateRepoSetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateRepoSettings", method: "Spaces/UpdateRepoSettings", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/settings")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateRepoSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -1104,6 +1148,7 @@ pub fn upsert_secret(req: UpsertSecretRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpsertSecret", method: "Spaces/UpsertSecret", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/secrets")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -1130,6 +1175,7 @@ pub fn upsert_variable(req: UpsertVariableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpsertVariable", method: "Spaces/UpsertVariable", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/variables")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -1149,6 +1195,7 @@ pub fn xet_read_token(req: XetReadTokenRequest) -> XetReadTokenResponse
     distilled.push_label(mut target, "rev", req.rev)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.XetReadToken", method: "Spaces/XetReadToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/xet-read-token/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<XetReadTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -1168,6 +1215,7 @@ pub fn xet_write_token(req: XetWriteTokenRequest) -> XetWriteTokenResponse
     distilled.push_label(mut target, "rev", req.rev)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.XetWriteToken", method: "Spaces/XetWriteToken", system: "huggingface-api", attributes: [("url.template", .Str("/api/spaces/{namespace}/{repo}/xet-write-token/{rev}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.rev", .Str(req.rev.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("rev", distilled.to_value(req.rev))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<XetWriteTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

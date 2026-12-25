@@ -39,6 +39,7 @@ pub fn create_plugin(req: CreatePluginRequest) -> Plugin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreatePlugin", method: "GrafanaPluginsV0alpha1/CreatePlugin", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -100,6 +101,7 @@ pub fn deletecollection_plugin(req: DeletecollectionPluginRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeletecollectionPlugin", method: "GrafanaPluginsV0alpha1/DeletecollectionPlugin", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -135,6 +137,7 @@ pub fn delete_plugin(req: DeletePluginRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeletePlugin", method: "GrafanaPluginsV0alpha1/DeletePlugin", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -149,6 +152,7 @@ pub fn get_api_resources(req: GetAPIResourcesRequest) -> APIResourceList
     let target: str = "/apis/plugins.grafana.app/v0alpha1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetAPIResources", method: "GrafanaPluginsV0alpha1/GetAPIResources", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -169,6 +173,7 @@ pub fn get_meta(req: GetMetaRequest) -> Meta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetMeta", method: "GrafanaPluginsV0alpha1/GetMeta", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/metas/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], ["client_secret", "private_key"], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Meta>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -190,6 +195,7 @@ pub fn get_meta_status(req: GetMetaStatusRequest) -> Meta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetMetaStatus", method: "GrafanaPluginsV0alpha1/GetMetaStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/metas/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], ["client_secret", "private_key"], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Meta>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -210,6 +216,7 @@ pub fn get_plugin(req: GetPluginRequest) -> Plugin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetPlugin", method: "GrafanaPluginsV0alpha1/GetPlugin", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -231,6 +238,7 @@ pub fn get_plugin_status(req: GetPluginStatusRequest) -> Plugin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetPluginStatus", method: "GrafanaPluginsV0alpha1/GetPluginStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -283,6 +291,7 @@ pub fn list_meta2(req: ListMetaRequest) -> MetaList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListMeta2", method: "GrafanaPluginsV0alpha1/ListMeta2", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/metas")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], ["client_secret", "private_key"], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<MetaList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -323,6 +332,7 @@ pub fn list_plugin(req: ListPluginRequest) -> PluginList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListPlugin", method: "GrafanaPluginsV0alpha1/ListPlugin", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<PluginList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -363,6 +373,7 @@ pub fn replace_meta_status(req: ReplaceMetaStatusRequest) -> Meta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceMetaStatus", method: "GrafanaPluginsV0alpha1/ReplaceMetaStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/metas/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], ["client_secret", "private_key"], ["client_secret", "private_key"], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Meta>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -402,6 +413,7 @@ pub fn replace_plugin(req: ReplacePluginRequest) -> Plugin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplacePlugin", method: "GrafanaPluginsV0alpha1/ReplacePlugin", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -442,6 +454,7 @@ pub fn replace_plugin_status(req: ReplacePluginStatusRequest) -> Plugin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplacePluginStatus", method: "GrafanaPluginsV0alpha1/ReplacePluginStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -475,6 +488,7 @@ pub fn update_meta_status(req: UpdateMetaStatusRequest) -> Meta
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Grafana.UpdateMetaStatus", method: "GrafanaPluginsV0alpha1/UpdateMetaStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/metas/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force))], [], ["client_secret", "private_key"], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Meta>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -507,6 +521,7 @@ pub fn update_plugin(req: UpdatePluginRequest) -> Plugin
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Grafana.UpdatePlugin", method: "GrafanaPluginsV0alpha1/UpdatePlugin", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -540,6 +555,7 @@ pub fn update_plugin_status(req: UpdatePluginStatusRequest) -> Plugin
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Grafana.UpdatePluginStatus", method: "GrafanaPluginsV0alpha1/UpdatePluginStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/plugins.grafana.app/v0alpha1/namespaces/{namespace}/plugins/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)

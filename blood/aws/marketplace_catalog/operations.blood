@@ -37,6 +37,7 @@ pub fn batch_describe_entities(req: BatchDescribeEntitiesRequest) -> BatchDescri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.BatchDescribeEntities", method: "MarketplaceCatalog/BatchDescribeEntities", system: "aws-api", attributes: [("url.template", .Str("/BatchDescribeEntities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_describe_entities_match(f) }, { res, mode => distilled.json_body<BatchDescribeEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn cancel_change_set(req: CancelChangeSetRequest) -> CancelChangeSetResponse
     distilled.push_query(mut target, "changeSetId", req.change_set_id)
     let call = distilled.Call { method: http.Method.Patch, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.CancelChangeSet", method: "MarketplaceCatalog/CancelChangeSet", system: "aws-api", attributes: [("url.template", .Str("/CancelChangeSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog", distilled.to_value(req.catalog)), ("changeSetId", distilled.to_value(req.change_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_change_set_match(f) }, { res, mode => distilled.json_body<CancelChangeSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.DeleteResourcePolicy", method: "MarketplaceCatalog/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/DeleteResourcePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +167,7 @@ pub fn describe_assessment(req: DescribeAssessmentRequest) -> DescribeAssessment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.DescribeAssessment", method: "MarketplaceCatalog/DescribeAssessment", system: "aws-api", attributes: [("url.template", .Str("/DescribeAssessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_assessment_match(f) }, { res, mode => distilled.json_body<DescribeAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +240,7 @@ pub fn describe_change_set(req: DescribeChangeSetRequest) -> DescribeChangeSetRe
     distilled.push_query(mut target, "changeSetId", req.change_set_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.DescribeChangeSet", method: "MarketplaceCatalog/DescribeChangeSet", system: "aws-api", attributes: [("url.template", .Str("/DescribeChangeSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog", distilled.to_value(req.catalog)), ("changeSetId", distilled.to_value(req.change_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_change_set_match(f) }, { res, mode => distilled.json_body<DescribeChangeSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +281,7 @@ pub fn describe_entity(req: DescribeEntityRequest) -> DescribeEntityResponse
     distilled.push_query(mut target, "entityId", req.entity_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.DescribeEntity", method: "MarketplaceCatalog/DescribeEntity", system: "aws-api", attributes: [("url.template", .Str("/DescribeEntity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("catalog", distilled.to_value(req.catalog)), ("entityId", distilled.to_value(req.entity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_entity_match(f) }, { res, mode => distilled.json_body<DescribeEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +320,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.GetResourcePolicy", method: "MarketplaceCatalog/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/GetResourcePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +372,7 @@ pub fn list_assessments(req: ListAssessmentsRequest) -> ListAssessmentsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.ListAssessments", method: "MarketplaceCatalog/ListAssessments", system: "aws-api", attributes: [("url.template", .Str("/ListAssessments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assessments_match(f) }, { res, mode => distilled.json_body<ListAssessmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +454,7 @@ pub fn list_change_sets(req: ListChangeSetsRequest) -> ListChangeSetsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.ListChangeSets", method: "MarketplaceCatalog/ListChangeSets", system: "aws-api", attributes: [("url.template", .Str("/ListChangeSets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_change_sets_match(f) }, { res, mode => distilled.json_body<ListChangeSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +538,7 @@ pub fn list_entities(req: ListEntitiesRequest) -> ListEntitiesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.ListEntities", method: "MarketplaceCatalog/ListEntities", system: "aws-api", attributes: [("url.template", .Str("/ListEntities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entities_match(f) }, { res, mode => distilled.json_body<ListEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +619,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.ListTagsForResource", method: "MarketplaceCatalog/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +664,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.PutResourcePolicy", method: "MarketplaceCatalog/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/PutResourcePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +722,7 @@ pub fn start_assessment(req: StartAssessmentRequest) -> StartAssessmentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.StartAssessment", method: "MarketplaceCatalog/StartAssessment", system: "aws-api", attributes: [("url.template", .Str("/StartAssessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_assessment_match(f) }, { res, mode => distilled.json_body<StartAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +798,7 @@ pub fn start_change_set(req: StartChangeSetRequest) -> StartChangeSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.StartChangeSet", method: "MarketplaceCatalog/StartChangeSet", system: "aws-api", attributes: [("url.template", .Str("/StartChangeSet"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_change_set_match(f) }, { res, mode => distilled.json_body<StartChangeSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +848,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.TagResource", method: "MarketplaceCatalog/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +896,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "MarketplaceCatalog.UntagResource", method: "MarketplaceCatalog/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

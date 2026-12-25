@@ -16,6 +16,7 @@ pub fn get_all_templates(req: GetAllTemplatesRequest) -> Vec<str>
     let target: str = "/gitignore/templates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAllTemplates", method: "Gitignore/GetAllTemplates", system: "github-api", attributes: [("url.template", .Str("/gitignore/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -34,6 +35,7 @@ pub fn get_template(req: GetTemplateRequest) -> GitignoreTemplate
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetTemplate", method: "Gitignore/GetTemplate", system: "github-api", attributes: [("url.template", .Str("/gitignore/templates/{name}")), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GitignoreTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

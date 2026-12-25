@@ -24,6 +24,7 @@ pub fn create_embedded_account(req: CreateEmbeddedAccountRequest) -> WithdrawerR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateEmbeddedAccount", method: "MerchantAccounts/CreateEmbeddedAccount", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/embedded-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<WithdrawerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn create_embedded_group(req: CreateEmbeddedGroupRequest) -> EmbeddedGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateEmbeddedGroup", method: "MerchantAccounts/CreateEmbeddedGroup", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/embedded-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<EmbeddedGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn create_transfer(req: CreateTransferRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateTransfer", method: "MerchantAccounts/CreateTransfer", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn create_withdrawal(req: CreateWithdrawalRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateWithdrawal", method: "MerchantAccounts/CreateWithdrawal", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/withdraws"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn get_account_transfers(req: GetAccountTransfersRequest) -> ManagedTransfer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetAccountTransfers", method: "MerchantAccounts/GetAccountTransfers", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/transfers/{addressId}")), ("coinflow.address_id", .Str(req.address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("addressId", distilled.to_value(req.address_id)), ("skip", distilled.told(req.skip)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<ManagedTransferPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -125,6 +130,7 @@ pub fn get_embedded_accounts(req: GetEmbeddedAccountsRequest) -> Vec<ManagedAcco
     let target: str = "/merchant/accounts/embedded-accounts"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetEmbeddedAccounts", method: "MerchantAccounts/GetEmbeddedAccounts", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/embedded-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAccount>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -141,6 +147,7 @@ pub fn get_embedded_group_accounts(req: GetEmbeddedGroupAccountsRequest) -> Vec<
     target.push("/accounts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetEmbeddedGroupAccounts", method: "MerchantAccounts/GetEmbeddedGroupAccounts", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/embedded-groups/{groupId}/accounts")), ("coinflow.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAccount>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -155,6 +162,7 @@ pub fn get_embedded_groups(req: GetEmbeddedGroupsRequest) -> Vec<EmbeddedGroup>
     let target: str = "/merchant/accounts/embedded-groups"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetEmbeddedGroups", method: "MerchantAccounts/GetEmbeddedGroups", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/embedded-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<EmbeddedGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -169,6 +177,7 @@ pub fn get_primary_account(req: GetPrimaryAccountRequest) -> ManagedAccount
     let target: str = "/merchant/accounts/primary-account"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetPrimaryAccount", method: "MerchantAccounts/GetPrimaryAccount", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/primary-account"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<ManagedAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -184,6 +193,7 @@ pub fn get_withdrawal_options(req: GetWithdrawalOptionsRequest) -> Vec<EmbeddedW
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetWithdrawalOptions", method: "MerchantAccounts/GetWithdrawalOptions", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/withdraws/options/{accountId}")), ("coinflow.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<EmbeddedWithdrawalOption>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -199,6 +209,7 @@ pub fn remove_embedded_account(req: RemoveEmbeddedAccountRequest) -> ()
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Coinflow.RemoveEmbeddedAccount", method: "MerchantAccounts/RemoveEmbeddedAccount", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/embedded-accounts/{accountId}")), ("coinflow.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -214,6 +225,7 @@ pub fn search_embedded_accounts(req: SearchEmbeddedAccountsRequest) -> Vec<Manag
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.SearchEmbeddedAccounts", method: "MerchantAccounts/SearchEmbeddedAccounts", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/accounts/embedded-accounts/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<ManagedAccountLookup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn create_federated_identity_provider(req: CreateFederatedIdentityProviderRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateFederatedIdentityProvider", method: "ServiceAccount/CreateFederatedIdentityProvider", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/federations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_federated_identity_provider_match(f) }, { res, mode => distilled.json_body<FederatedIdentityProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> ServiceAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateServiceAccount", method: "ServiceAccount/CreateServiceAccount", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_account_match(f) }, { res, mode => distilled.json_body<ServiceAccount2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn create_service_account_key(req: CreateServiceAccountKeyRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateServiceAccountKey", method: "ServiceAccount/CreateServiceAccountKey", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/keys")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => create_service_account_key_match(f) }, { res, mode => distilled.json_body<CreateServiceAccountKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn create_short_lived_access_token(req: CreateShortLivedAccessTokenRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateShortLivedAccessToken", method: "ServiceAccount/CreateShortLivedAccessToken", system: "stackit-api", attributes: [("url.template", .Str("/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["refresh_token"], ["access_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => create_short_lived_access_token_match(f) }, { res, mode => distilled.json_body<CreateShortLivedAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +181,7 @@ pub fn delete_service_account(req: DeleteServiceAccountRequest) -> ()
     distilled.push_label(mut target, "serviceAccountEmail", req.service_account_email)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteServiceAccount", method: "ServiceAccount/DeleteServiceAccount", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +212,7 @@ pub fn delete_service_account_key(req: DeleteServiceAccountKeyRequest) -> ()
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteServiceAccountKey", method: "ServiceAccount/DeleteServiceAccountKey", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/keys/{keyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone())), ("stackit.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_account_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +242,7 @@ pub fn delete_service_federated_identity_provider(req: DeleteServiceFederatedIde
     distilled.push_label(mut target, "federationId", req.federation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteServiceFederatedIdentityProvider", method: "ServiceAccount/DeleteServiceFederatedIdentityProvider", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/federations/{federationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone())), ("stackit.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email)), ("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_federated_identity_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +274,7 @@ pub fn get_federated_identity_provider(req: GetFederatedIdentityProviderRequest)
     distilled.push_label(mut target, "federationId", req.federation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetFederatedIdentityProvider", method: "ServiceAccount/GetFederatedIdentityProvider", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/federations/{federationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone())), ("stackit.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email)), ("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_federated_identity_provider_match(f) }, { res, mode => distilled.json_body<FederatedIdentityProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +295,7 @@ pub fn get_jwks(req: GetJWKSRequest) -> JWKS
     distilled.push_label(mut target, "serviceAccountEmail", req.service_account_email)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetJWKS", method: "ServiceAccount/GetJWKS", system: "stackit-api", attributes: [("url.template", .Str("/v2/service-accounts/public/jwk/{serviceAccountEmail}")), ("stackit.service_account_email", .Str(req.service_account_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceAccountEmail", distilled.to_value(req.service_account_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<JWKS>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -315,6 +324,7 @@ pub fn get_service_account_key(req: GetServiceAccountKeyRequest) -> GetServiceAc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetServiceAccountKey", method: "ServiceAccount/GetServiceAccountKey", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/keys/{keyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone())), ("stackit.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email)), ("keyId", distilled.to_value(req.key_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_account_key_match(f) }, { res, mode => distilled.json_body<GetServiceAccountKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -344,6 +354,7 @@ pub fn list_federated_identity_providers(req: ListFederatedIdentityProvidersRequ
     target.push("/federations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListFederatedIdentityProviders", method: "ServiceAccount/ListFederatedIdentityProviders", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/federations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_federated_identity_providers_match(f) }, { res, mode => distilled.json_body<FederatedListFederatedIdentityProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +384,7 @@ pub fn list_service_account_keys(req: ListServiceAccountKeysRequest) -> ListServ
     target.push("/keys")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListServiceAccountKeys", method: "ServiceAccount/ListServiceAccountKeys", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/keys")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_account_keys_match(f) }, { res, mode => distilled.json_body<ListServiceAccountKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +412,7 @@ pub fn list_service_accounts(req: ListServiceAccountsRequest) -> ListServiceAcco
     target.push("/service-accounts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListServiceAccounts", method: "ServiceAccount/ListServiceAccounts", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_accounts_match(f) }, { res, mode => distilled.json_body<ListServiceAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +451,7 @@ pub fn partial_update_service_account_federated_identity_provider(req: PartialUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateServiceAccountFederatedIdentityProvider", method: "ServiceAccount/PartialUpdateServiceAccountFederatedIdentityProvider", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/federations/{federationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone())), ("stackit.federation_id", .Str(req.federation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email)), ("federationId", distilled.to_value(req.federation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_service_account_federated_identity_provider_match(f) }, { res, mode => distilled.json_body<FederatedIdentityProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -478,6 +492,7 @@ pub fn partial_update_service_account_key(req: PartialUpdateServiceAccountKeyReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateServiceAccountKey", method: "ServiceAccount/PartialUpdateServiceAccountKey", system: "stackit-api", attributes: [("url.template", .Str("/v2/projects/{projectId}/service-accounts/{serviceAccountEmail}/keys/{keyId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.service_account_email", .Str(req.service_account_email.clone())), ("stackit.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("serviceAccountEmail", distilled.to_value(req.service_account_email)), ("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_service_account_key_match(f) }, { res, mode => distilled.json_body<PartialUpdateServiceAccountKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -39,6 +39,7 @@ pub fn accept_buyers_proposals(req: AcceptBuyersProposalsRequest) -> Proposal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.AcceptBuyersProposals", method: "authorizedbuyersmarketplace/AcceptBuyersProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:accept")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_buyers_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn activate_buyers_clients(req: ActivateBuyersClientsRequest) -> Client
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ActivateBuyersClients", method: "authorizedbuyersmarketplace/ActivateBuyersClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_buyers_clients_match(f) }, { res, mode => distilled.json_body<Client>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn activate_buyers_clients_users(req: ActivateBuyersClientsUsersRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ActivateBuyersClientsUsers", method: "authorizedbuyersmarketplace/ActivateBuyersClientsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_buyers_clients_users_match(f) }, { res, mode => distilled.json_body<ClientUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn activate_buyers_data_segments(req: ActivateBuyersDataSegmentsRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ActivateBuyersDataSegments", method: "authorizedbuyersmarketplace/ActivateBuyersDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_buyers_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +198,7 @@ pub fn activate_curators_curated_packages(req: ActivateCuratorsCuratedPackagesRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ActivateCuratorsCuratedPackages", method: "authorizedbuyersmarketplace/ActivateCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:activate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +243,7 @@ pub fn add_creative_buyers_finalized_deals(req: AddCreativeBuyersFinalizedDealsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.AddCreativeBuyersFinalizedDeals", method: "authorizedbuyersmarketplace/AddCreativeBuyersFinalizedDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+deal}:addCreative")), ("gcp.deal", .Str(req.deal.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deal", distilled.to_value(req.deal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_creative_buyers_finalized_deals_match(f) }, { res, mode => distilled.json_body<FinalizedDeal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +284,7 @@ pub fn add_note_buyers_proposals(req: AddNoteBuyersProposalsRequest) -> Proposal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.AddNoteBuyersProposals", method: "authorizedbuyersmarketplace/AddNoteBuyersProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+proposal}:addNote")), ("gcp.proposal", .Str(req.proposal.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("proposal", distilled.to_value(req.proposal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_note_buyers_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +324,7 @@ pub fn batch_update_buyers_proposals_deals(req: BatchUpdateBuyersProposalsDealsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.BatchUpdateBuyersProposalsDeals", method: "authorizedbuyersmarketplace/BatchUpdateBuyersProposalsDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/deals:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_buyers_proposals_deals_match(f) }, { res, mode => distilled.json_body<BatchUpdateDealsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +368,7 @@ pub fn cancel_negotiation_buyers_proposals(req: CancelNegotiationBuyersProposals
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.CancelNegotiationBuyersProposals", method: "authorizedbuyersmarketplace/CancelNegotiationBuyersProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+proposal}:cancelNegotiation")), ("gcp.proposal", .Str(req.proposal.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("proposal", distilled.to_value(req.proposal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_negotiation_buyers_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -404,6 +413,7 @@ pub fn create_buyers_clients(req: CreateBuyersClientsRequest) -> Client
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.CreateBuyersClients", method: "authorizedbuyersmarketplace/CreateBuyersClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/clients")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_buyers_clients_match(f) }, { res, mode => distilled.json_body<Client>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +456,7 @@ pub fn create_buyers_clients_users(req: CreateBuyersClientsUsersRequest) -> Clie
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.CreateBuyersClientsUsers", method: "authorizedbuyersmarketplace/CreateBuyersClientsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_buyers_clients_users_match(f) }, { res, mode => distilled.json_body<ClientUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +504,7 @@ pub fn create_buyers_data_segments(req: CreateBuyersDataSegmentsRequest) -> Data
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.CreateBuyersDataSegments", method: "authorizedbuyersmarketplace/CreateBuyersDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/dataSegments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_buyers_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +555,7 @@ pub fn create_curators_curated_packages(req: CreateCuratorsCuratedPackagesReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.CreateCuratorsCuratedPackages", method: "authorizedbuyersmarketplace/CreateCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/curatedPackages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -582,6 +595,7 @@ pub fn deactivate_buyers_clients(req: DeactivateBuyersClientsRequest) -> Client
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.DeactivateBuyersClients", method: "authorizedbuyersmarketplace/DeactivateBuyersClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:deactivate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_buyers_clients_match(f) }, { res, mode => distilled.json_body<Client>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -622,6 +636,7 @@ pub fn deactivate_buyers_clients_users(req: DeactivateBuyersClientsUsersRequest)
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.DeactivateBuyersClientsUsers", method: "authorizedbuyersmarketplace/DeactivateBuyersClientsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:deactivate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_buyers_clients_users_match(f) }, { res, mode => distilled.json_body<ClientUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +675,7 @@ pub fn deactivate_buyers_data_segments(req: DeactivateBuyersDataSegmentsRequest)
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.DeactivateBuyersDataSegments", method: "authorizedbuyersmarketplace/DeactivateBuyersDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:deactivate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_buyers_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -698,6 +714,7 @@ pub fn deactivate_curators_curated_packages(req: DeactivateCuratorsCuratedPackag
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.DeactivateCuratorsCuratedPackages", method: "authorizedbuyersmarketplace/DeactivateCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:deactivate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -732,6 +749,7 @@ pub fn delete_buyers_clients_users(req: DeleteBuyersClientsUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.DeleteBuyersClientsUsers", method: "authorizedbuyersmarketplace/DeleteBuyersClientsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_buyers_clients_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +780,7 @@ pub fn get_buyers_auction_packages(req: GetBuyersAuctionPackagesRequest) -> Auct
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.GetBuyersAuctionPackages", method: "authorizedbuyersmarketplace/GetBuyersAuctionPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_auction_packages_match(f) }, { res, mode => distilled.json_body<AuctionPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +809,7 @@ pub fn get_buyers_clients(req: GetBuyersClientsRequest) -> Client
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.GetBuyersClients", method: "authorizedbuyersmarketplace/GetBuyersClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_clients_match(f) }, { res, mode => distilled.json_body<Client>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +838,7 @@ pub fn get_buyers_clients_users(req: GetBuyersClientsUsersRequest) -> ClientUser
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.GetBuyersClientsUsers", method: "authorizedbuyersmarketplace/GetBuyersClientsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_clients_users_match(f) }, { res, mode => distilled.json_body<ClientUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +867,7 @@ pub fn get_buyers_data_segments(req: GetBuyersDataSegmentsRequest) -> DataSegmen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.GetBuyersDataSegments", method: "authorizedbuyersmarketplace/GetBuyersDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +896,7 @@ pub fn get_buyers_finalized_deals(req: GetBuyersFinalizedDealsRequest) -> Finali
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.GetBuyersFinalizedDeals", method: "authorizedbuyersmarketplace/GetBuyersFinalizedDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_finalized_deals_match(f) }, { res, mode => distilled.json_body<FinalizedDeal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -902,6 +925,7 @@ pub fn get_buyers_proposals(req: GetBuyersProposalsRequest) -> Proposal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.GetBuyersProposals", method: "authorizedbuyersmarketplace/GetBuyersProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +954,7 @@ pub fn get_buyers_proposals_deals(req: GetBuyersProposalsDealsRequest) -> Deal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.GetBuyersProposalsDeals", method: "authorizedbuyersmarketplace/GetBuyersProposalsDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_proposals_deals_match(f) }, { res, mode => distilled.json_body<Deal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +983,7 @@ pub fn get_buyers_publisher_profiles(req: GetBuyersPublisherProfilesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.GetBuyersPublisherProfiles", method: "authorizedbuyersmarketplace/GetBuyersPublisherProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_publisher_profiles_match(f) }, { res, mode => distilled.json_body<PublisherProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1012,7 @@ pub fn get_curators_curated_packages(req: GetCuratorsCuratedPackagesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.GetCuratorsCuratedPackages", method: "authorizedbuyersmarketplace/GetCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1057,7 @@ pub fn list_bidders_auction_packages(req: ListBiddersAuctionPackagesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBiddersAuctionPackages", method: "authorizedbuyersmarketplace/ListBiddersAuctionPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/auctionPackages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_auction_packages_match(f) }, { res, mode => distilled.json_body<ListAuctionPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1090,6 +1118,7 @@ pub fn list_bidders_finalized_deals(req: ListBiddersFinalizedDealsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBiddersFinalizedDeals", method: "authorizedbuyersmarketplace/ListBiddersFinalizedDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/finalizedDeals")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_finalized_deals_match(f) }, { res, mode => distilled.json_body<ListFinalizedDealsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1179,7 @@ pub fn list_buyers_auction_packages(req: ListBuyersAuctionPackagesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBuyersAuctionPackages", method: "authorizedbuyersmarketplace/ListBuyersAuctionPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/auctionPackages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_auction_packages_match(f) }, { res, mode => distilled.json_body<ListAuctionPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1234,7 @@ pub fn list_buyers_clients(req: ListBuyersClientsRequest) -> ListClientsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBuyersClients", method: "authorizedbuyersmarketplace/ListBuyersClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/clients")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_clients_match(f) }, { res, mode => distilled.json_body<ListClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1255,6 +1286,7 @@ pub fn list_buyers_clients_users(req: ListBuyersClientsUsersRequest) -> ListClie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBuyersClientsUsers", method: "authorizedbuyersmarketplace/ListBuyersClientsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_clients_users_match(f) }, { res, mode => distilled.json_body<ListClientUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1306,6 +1338,7 @@ pub fn list_buyers_data_segments(req: ListBuyersDataSegmentsRequest) -> ListData
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBuyersDataSegments", method: "authorizedbuyersmarketplace/ListBuyersDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/dataSegments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_data_segments_match(f) }, { res, mode => distilled.json_body<ListDataSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1366,6 +1399,7 @@ pub fn list_buyers_finalized_deals(req: ListBuyersFinalizedDealsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBuyersFinalizedDeals", method: "authorizedbuyersmarketplace/ListBuyersFinalizedDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/finalizedDeals")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_finalized_deals_match(f) }, { res, mode => distilled.json_body<ListFinalizedDealsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1422,6 +1456,7 @@ pub fn list_buyers_proposals(req: ListBuyersProposalsRequest) -> ListProposalsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBuyersProposals", method: "authorizedbuyersmarketplace/ListBuyersProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/proposals")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_proposals_match(f) }, { res, mode => distilled.json_body<ListProposalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1474,6 +1509,7 @@ pub fn list_buyers_proposals_deals(req: ListBuyersProposalsDealsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBuyersProposalsDeals", method: "authorizedbuyersmarketplace/ListBuyersProposalsDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/deals")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_proposals_deals_match(f) }, { res, mode => distilled.json_body<ListDealsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1530,6 +1566,7 @@ pub fn list_buyers_publisher_profiles(req: ListBuyersPublisherProfilesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListBuyersPublisherProfiles", method: "authorizedbuyersmarketplace/ListBuyersPublisherProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/publisherProfiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_publisher_profiles_match(f) }, { res, mode => distilled.json_body<ListPublisherProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1584,6 +1621,7 @@ pub fn list_curators_curated_packages(req: ListCuratorsCuratedPackagesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListCuratorsCuratedPackages", method: "authorizedbuyersmarketplace/ListCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+parent}/curatedPackages")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<ListCuratedPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1638,6 +1676,7 @@ pub fn list_media_planners(req: ListMediaPlannersRequest) -> ListMediaPlannersRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ListMediaPlanners", method: "authorizedbuyersmarketplace/ListMediaPlanners", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/mediaPlanners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_media_planners_match(f) }, { res, mode => distilled.json_body<ListMediaPlannersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1697,6 +1736,7 @@ pub fn patch_buyers_clients(req: PatchBuyersClientsRequest) -> Client
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.PatchBuyersClients", method: "authorizedbuyersmarketplace/PatchBuyersClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_buyers_clients_match(f) }, { res, mode => distilled.json_body<Client>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1743,6 +1783,7 @@ pub fn patch_buyers_data_segments(req: PatchBuyersDataSegmentsRequest) -> DataSe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.PatchBuyersDataSegments", method: "authorizedbuyersmarketplace/PatchBuyersDataSegments", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_buyers_data_segments_match(f) }, { res, mode => distilled.json_body<DataSegment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1806,6 +1847,7 @@ pub fn patch_buyers_proposals(req: PatchBuyersProposalsRequest) -> Proposal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.PatchBuyersProposals", method: "authorizedbuyersmarketplace/PatchBuyersProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_buyers_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1876,6 +1918,7 @@ pub fn patch_buyers_proposals_deals(req: PatchBuyersProposalsDealsRequest) -> De
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.PatchBuyersProposalsDeals", method: "authorizedbuyersmarketplace/PatchBuyersProposalsDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_buyers_proposals_deals_match(f) }, { res, mode => distilled.json_body<Deal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1927,6 +1970,7 @@ pub fn patch_curators_curated_packages(req: PatchCuratorsCuratedPackagesRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.PatchCuratorsCuratedPackages", method: "authorizedbuyersmarketplace/PatchCuratorsCuratedPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_curators_curated_packages_match(f) }, { res, mode => distilled.json_body<CuratedPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1968,6 +2012,7 @@ pub fn pause_buyers_finalized_deals(req: PauseBuyersFinalizedDealsRequest) -> Fi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.PauseBuyersFinalizedDeals", method: "authorizedbuyersmarketplace/PauseBuyersFinalizedDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:pause")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_buyers_finalized_deals_match(f) }, { res, mode => distilled.json_body<FinalizedDeal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2009,6 +2054,7 @@ pub fn resume_buyers_finalized_deals(req: ResumeBuyersFinalizedDealsRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.ResumeBuyersFinalizedDeals", method: "authorizedbuyersmarketplace/ResumeBuyersFinalizedDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:resume")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_buyers_finalized_deals_match(f) }, { res, mode => distilled.json_body<FinalizedDeal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2048,6 +2094,7 @@ pub fn search_media_planners(req: SearchMediaPlannersRequest) -> SearchMediaPlan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.SearchMediaPlanners", method: "authorizedbuyersmarketplace/SearchMediaPlanners", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/mediaPlanners:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("dspSeatId", distilled.told(req.dsp_seat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_media_planners_match(f) }, { res, mode => distilled.json_body<SearchMediaPlannersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2116,6 +2163,7 @@ pub fn send_rfp_buyers_proposals(req: SendRfpBuyersProposalsRequest) -> Proposal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.SendRfpBuyersProposals", method: "authorizedbuyersmarketplace/SendRfpBuyersProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+buyer}/proposals:sendRfp")), ("gcp.buyer", .Str(req.buyer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("buyer", distilled.to_value(req.buyer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_rfp_buyers_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2163,6 +2211,7 @@ pub fn set_ready_to_serve_bidders_finalized_deals(req: SetReadyToServeBiddersFin
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.SetReadyToServeBiddersFinalizedDeals", method: "authorizedbuyersmarketplace/SetReadyToServeBiddersFinalizedDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+deal}:setReadyToServe")), ("gcp.deal", .Str(req.deal.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deal", distilled.to_value(req.deal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_ready_to_serve_bidders_finalized_deals_match(f) }, { res, mode => distilled.json_body<FinalizedDeal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2210,6 +2259,7 @@ pub fn set_ready_to_serve_buyers_finalized_deals(req: SetReadyToServeBuyersFinal
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.SetReadyToServeBuyersFinalizedDeals", method: "authorizedbuyersmarketplace/SetReadyToServeBuyersFinalizedDeals", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+deal}:setReadyToServe")), ("gcp.deal", .Str(req.deal.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deal", distilled.to_value(req.deal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_ready_to_serve_buyers_finalized_deals_match(f) }, { res, mode => distilled.json_body<FinalizedDeal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2250,6 +2300,7 @@ pub fn subscribe_buyers_auction_packages(req: SubscribeBuyersAuctionPackagesRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.SubscribeBuyersAuctionPackages", method: "authorizedbuyersmarketplace/SubscribeBuyersAuctionPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:subscribe")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscribe_buyers_auction_packages_match(f) }, { res, mode => distilled.json_body<AuctionPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2292,6 +2343,7 @@ pub fn subscribe_clients_buyers_auction_packages(req: SubscribeClientsBuyersAuct
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.SubscribeClientsBuyersAuctionPackages", method: "authorizedbuyersmarketplace/SubscribeClientsBuyersAuctionPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+auctionPackage}:subscribeClients")), ("gcp.auction_package", .Str(req.auction_package.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("auctionPackage", distilled.to_value(req.auction_package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscribe_clients_buyers_auction_packages_match(f) }, { res, mode => distilled.json_body<AuctionPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2331,6 +2383,7 @@ pub fn unsubscribe_buyers_auction_packages(req: UnsubscribeBuyersAuctionPackages
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.UnsubscribeBuyersAuctionPackages", method: "authorizedbuyersmarketplace/UnsubscribeBuyersAuctionPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+name}:unsubscribe")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unsubscribe_buyers_auction_packages_match(f) }, { res, mode => distilled.json_body<AuctionPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2371,6 +2424,7 @@ pub fn unsubscribe_clients_buyers_auction_packages(req: UnsubscribeClientsBuyers
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Authorizedbuyersmarketplace.UnsubscribeClientsBuyersAuctionPackages", method: "authorizedbuyersmarketplace/UnsubscribeClientsBuyersAuctionPackages", system: "gcp-api", attributes: [("gcp.client.service", .Str("authorizedbuyersmarketplace")), ("url.template", .Str("v1alpha/{+auctionPackage}:unsubscribeClients")), ("gcp.auction_package", .Str(req.auction_package.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("auctionPackage", distilled.to_value(req.auction_package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unsubscribe_clients_buyers_auction_packages_match(f) }, { res, mode => distilled.json_body<AuctionPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

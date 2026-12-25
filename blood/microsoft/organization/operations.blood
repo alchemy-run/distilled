@@ -30,6 +30,7 @@ pub fn check_member_groups(req: CheckMemberGroupsRequest) -> CheckMemberGroupsRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberGroups", method: "Organization/CheckMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/checkMemberGroups")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -87,6 +88,7 @@ pub fn check_member_objects(req: CheckMemberObjectsRequest) -> CheckMemberObject
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CheckMemberObjects", method: "Organization/CheckMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/checkMemberObjects")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CheckMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -145,6 +147,7 @@ pub fn create_certificate_based_auth_configuration(req: CreateCertificateBasedAu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateCertificateBasedAuthConfiguration", method: "Organization/CreateCertificateBasedAuthConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/certificateBasedAuthConfiguration")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateCertificateBasedAuthConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -168,6 +171,7 @@ pub fn create_extensions(req: CreateExtensionsRequest) -> CreateExtensionsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateExtensions", method: "Organization/CreateExtensions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/extensions")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -226,6 +230,7 @@ pub fn create_localizations(req: CreateLocalizationsRequest) -> CreateLocalizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateLocalizations", method: "Organization/CreateLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], ["customForgotMyPasswordText"], ["customForgotMyPasswordText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateLocalizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -272,6 +277,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> CreateOrganization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateOrganization", method: "Organization/CreateOrganization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -293,6 +299,7 @@ pub fn delete_branding(req: DeleteBrandingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBranding", method: "Organization/DeleteBranding", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -316,6 +323,7 @@ pub fn delete_branding_background_image(req: DeleteBrandingBackgroundImageReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBrandingBackgroundImage", method: "Organization/DeleteBrandingBackgroundImage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/backgroundImage")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -338,6 +346,7 @@ pub fn delete_branding_banner_logo(req: DeleteBrandingBannerLogoRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBrandingBannerLogo", method: "Organization/DeleteBrandingBannerLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/bannerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -359,6 +368,7 @@ pub fn delete_branding_custom_css(req: DeleteBrandingCustomCSSRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBrandingCustomCSS", method: "Organization/DeleteBrandingCustomCSS", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/customCSS")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -380,6 +390,7 @@ pub fn delete_branding_favicon(req: DeleteBrandingFaviconRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBrandingFavicon", method: "Organization/DeleteBrandingFavicon", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/favicon")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -402,6 +413,7 @@ pub fn delete_branding_header_logo(req: DeleteBrandingHeaderLogoRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBrandingHeaderLogo", method: "Organization/DeleteBrandingHeaderLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/headerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -426,6 +438,7 @@ pub fn delete_branding_square_logo(req: DeleteBrandingSquareLogoRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBrandingSquareLogo", method: "Organization/DeleteBrandingSquareLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/squareLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -450,6 +463,7 @@ pub fn delete_branding_square_logo_dark(req: DeleteBrandingSquareLogoDarkRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBrandingSquareLogoDark", method: "Organization/DeleteBrandingSquareLogoDark", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/squareLogoDark")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -471,6 +485,7 @@ pub fn delete_certificate_based_auth_configuration(req: DeleteCertificateBasedAu
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteCertificateBasedAuthConfiguration", method: "Organization/DeleteCertificateBasedAuthConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/certificateBasedAuthConfiguration/{certificateBasedAuthConfigurationId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.certificate_based_auth_configuration_id", .Str(req.certificate_based_auth_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("certificateBasedAuthConfigurationId", distilled.to_value(req.certificate_based_auth_configuration_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -492,6 +507,7 @@ pub fn delete_extensions(req: DeleteExtensionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteExtensions", method: "Organization/DeleteExtensions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/extensions/{extensionId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.extension_id", .Str(req.extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("extensionId", distilled.to_value(req.extension_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -515,6 +531,7 @@ pub fn delete_localizations(req: DeleteLocalizationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizations", method: "Organization/DeleteLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -540,6 +557,7 @@ pub fn delete_localizations_background_image(req: DeleteLocalizationsBackgroundI
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizationsBackgroundImage", method: "Organization/DeleteLocalizationsBackgroundImage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/backgroundImage")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -564,6 +582,7 @@ pub fn delete_localizations_banner_logo(req: DeleteLocalizationsBannerLogoReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizationsBannerLogo", method: "Organization/DeleteLocalizationsBannerLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/bannerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -587,6 +606,7 @@ pub fn delete_localizations_custom_css(req: DeleteLocalizationsCustomCSSRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizationsCustomCSS", method: "Organization/DeleteLocalizationsCustomCSS", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/customCSS")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -610,6 +630,7 @@ pub fn delete_localizations_favicon(req: DeleteLocalizationsFaviconRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizationsFavicon", method: "Organization/DeleteLocalizationsFavicon", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/favicon")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -634,6 +655,7 @@ pub fn delete_localizations_header_logo(req: DeleteLocalizationsHeaderLogoReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizationsHeaderLogo", method: "Organization/DeleteLocalizationsHeaderLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/headerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -660,6 +682,7 @@ pub fn delete_localizations_square_logo(req: DeleteLocalizationsSquareLogoReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizationsSquareLogo", method: "Organization/DeleteLocalizationsSquareLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/squareLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -686,6 +709,7 @@ pub fn delete_localizations_square_logo_dark(req: DeleteLocalizationsSquareLogoD
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLocalizationsSquareLogoDark", method: "Organization/DeleteLocalizationsSquareLogoDark", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/squareLogoDark")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -705,6 +729,7 @@ pub fn delete_organization(req: DeleteOrganizationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteOrganization", method: "Organization/DeleteOrganization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -752,6 +777,7 @@ pub fn delta(req: DeltaRequest) -> DeltaResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Delta", method: "Organization/Delta", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/delta()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<DeltaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -809,6 +835,7 @@ pub fn get_available_extension_properties(req: GetAvailableExtensionPropertiesRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAvailableExtensionProperties", method: "Organization/GetAvailableExtensionProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/getAvailableExtensionProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAvailableExtensionPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -875,6 +902,7 @@ pub fn get_branding(req: GetBrandingRequest) -> GetBrandingResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBranding", method: "Organization/GetBranding", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["customForgotMyPasswordText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBrandingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -894,6 +922,7 @@ pub fn get_branding_background_image(req: GetBrandingBackgroundImageRequest) -> 
     target.push("/branding/backgroundImage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBrandingBackgroundImage", method: "Organization/GetBrandingBackgroundImage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/backgroundImage")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -912,6 +941,7 @@ pub fn get_branding_banner_logo(req: GetBrandingBannerLogoRequest) -> ()
     target.push("/branding/bannerLogo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBrandingBannerLogo", method: "Organization/GetBrandingBannerLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/bannerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -929,6 +959,7 @@ pub fn get_branding_custom_css(req: GetBrandingCustomCSSRequest) -> ()
     target.push("/branding/customCSS")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBrandingCustomCSS", method: "Organization/GetBrandingCustomCSS", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/customCSS")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -946,6 +977,7 @@ pub fn get_branding_favicon(req: GetBrandingFaviconRequest) -> ()
     target.push("/branding/favicon")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBrandingFavicon", method: "Organization/GetBrandingFavicon", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/favicon")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -964,6 +996,7 @@ pub fn get_branding_header_logo(req: GetBrandingHeaderLogoRequest) -> ()
     target.push("/branding/headerLogo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBrandingHeaderLogo", method: "Organization/GetBrandingHeaderLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/headerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -984,6 +1017,7 @@ pub fn get_branding_square_logo(req: GetBrandingSquareLogoRequest) -> ()
     target.push("/branding/squareLogo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBrandingSquareLogo", method: "Organization/GetBrandingSquareLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/squareLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1004,6 +1038,7 @@ pub fn get_branding_square_logo_dark(req: GetBrandingSquareLogoDarkRequest) -> (
     target.push("/branding/squareLogoDark")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBrandingSquareLogoDark", method: "Organization/GetBrandingSquareLogoDark", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/squareLogoDark")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1027,6 +1062,7 @@ pub fn get_by_ids(req: GetByIdsRequest) -> GetByIdsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetByIds", method: "Organization/GetByIds", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/getByIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetByIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1089,6 +1125,7 @@ pub fn get_certificate_based_auth_configuration(req: GetCertificateBasedAuthConf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCertificateBasedAuthConfiguration", method: "Organization/GetCertificateBasedAuthConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/certificateBasedAuthConfiguration/{certificateBasedAuthConfigurationId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.certificate_based_auth_configuration_id", .Str(req.certificate_based_auth_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("certificateBasedAuthConfigurationId", distilled.to_value(req.certificate_based_auth_configuration_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetCertificateBasedAuthConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1111,6 +1148,7 @@ pub fn get_certificate_based_auth_configuration_count(req: GetCertificateBasedAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCertificateBasedAuthConfigurationCount", method: "Organization/GetCertificateBasedAuthConfigurationCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/certificateBasedAuthConfiguration/$$count")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1131,6 +1169,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Organization/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1159,6 +1198,7 @@ pub fn get_extensions(req: GetExtensionsRequest) -> GetExtensionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetExtensions", method: "Organization/GetExtensions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/extensions/{extensionId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.extension_id", .Str(req.extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("extensionId", distilled.to_value(req.extension_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1181,6 +1221,7 @@ pub fn get_extensions_count(req: GetExtensionsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetExtensionsCount", method: "Organization/GetExtensionsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/extensions/$$count")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1210,6 +1251,7 @@ pub fn get_localizations(req: GetLocalizationsRequest) -> GetLocalizationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizations", method: "Organization/GetLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["customForgotMyPasswordText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLocalizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1231,6 +1273,7 @@ pub fn get_localizations_background_image(req: GetLocalizationsBackgroundImageRe
     target.push("/backgroundImage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsBackgroundImage", method: "Organization/GetLocalizationsBackgroundImage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/backgroundImage")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1255,6 +1298,7 @@ pub fn get_localizations_banner_logo(req: GetLocalizationsBannerLogoRequest) -> 
     target.push("/bannerLogo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsBannerLogo", method: "Organization/GetLocalizationsBannerLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/bannerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1277,6 +1321,7 @@ pub fn get_localizations_count(req: GetLocalizationsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsCount", method: "Organization/GetLocalizationsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/$$count")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1296,6 +1341,7 @@ pub fn get_localizations_custom_css(req: GetLocalizationsCustomCSSRequest) -> ()
     target.push("/customCSS")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsCustomCSS", method: "Organization/GetLocalizationsCustomCSS", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/customCSS")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1315,6 +1361,7 @@ pub fn get_localizations_favicon(req: GetLocalizationsFaviconRequest) -> ()
     target.push("/favicon")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsFavicon", method: "Organization/GetLocalizationsFavicon", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/favicon")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1335,6 +1382,7 @@ pub fn get_localizations_header_logo(req: GetLocalizationsHeaderLogoRequest) -> 
     target.push("/headerLogo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsHeaderLogo", method: "Organization/GetLocalizationsHeaderLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/headerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1357,6 +1405,7 @@ pub fn get_localizations_square_logo(req: GetLocalizationsSquareLogoRequest) -> 
     target.push("/squareLogo")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsSquareLogo", method: "Organization/GetLocalizationsSquareLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/squareLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1379,6 +1428,7 @@ pub fn get_localizations_square_logo_dark(req: GetLocalizationsSquareLogoDarkReq
     target.push("/squareLogoDark")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLocalizationsSquareLogoDark", method: "Organization/GetLocalizationsSquareLogoDark", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/squareLogoDark")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1407,6 +1457,7 @@ pub fn get_member_groups(req: GetMemberGroupsRequest) -> GetMemberGroupsResponse
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberGroups", method: "Organization/GetMemberGroups", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/getMemberGroups")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1467,6 +1518,7 @@ pub fn get_member_objects(req: GetMemberObjectsRequest) -> GetMemberObjectsRespo
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMemberObjects", method: "Organization/GetMemberObjects", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/getMemberObjects")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMemberObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1528,6 +1580,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> GetOrganizationResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOrganization", method: "Organization/GetOrganization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1575,6 +1628,7 @@ pub fn list_certificate_based_auth_configuration(req: ListCertificateBasedAuthCo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListCertificateBasedAuthConfiguration", method: "Organization/ListCertificateBasedAuthConfiguration", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/certificateBasedAuthConfiguration")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListCertificateBasedAuthConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1657,6 +1711,7 @@ pub fn list_extensions(req: ListExtensionsRequest) -> ListExtensionsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListExtensions", method: "Organization/ListExtensions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/extensions")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1738,6 +1793,7 @@ pub fn list_localizations(req: ListLocalizationsRequest) -> ListLocalizationsRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListLocalizations", method: "Organization/ListLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], ["customForgotMyPasswordText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListLocalizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1818,6 +1874,7 @@ pub fn list_organization(req: ListOrganizationRequest) -> ListOrganizationRespon
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOrganization", method: "Organization/ListOrganization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1875,6 +1932,7 @@ pub fn restore(req: RestoreRequest) -> Option<DirectoryObject>
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Restore", method: "Organization/Restore", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/restore")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<DirectoryObject>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1891,6 +1949,7 @@ pub fn set_mobile_device_management_authority(req: SetMobileDeviceManagementAuth
     target.push("/setMobileDeviceManagementAuthority")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.SetMobileDeviceManagementAuthority", method: "Organization/SetMobileDeviceManagementAuthority", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/setMobileDeviceManagementAuthority")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<SetMobileDeviceManagementAuthorityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1946,6 +2005,7 @@ pub fn update_branding(req: UpdateBrandingRequest) -> UpdateBrandingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBranding", method: "Organization/UpdateBranding", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], ["customForgotMyPasswordText"], ["customForgotMyPasswordText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBrandingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1965,6 +2025,7 @@ pub fn update_branding_background_image(req: UpdateBrandingBackgroundImageReques
     target.push("/branding/backgroundImage")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBrandingBackgroundImage", method: "Organization/UpdateBrandingBackgroundImage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/backgroundImage")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1983,6 +2044,7 @@ pub fn update_branding_banner_logo(req: UpdateBrandingBannerLogoRequest) -> ()
     target.push("/branding/bannerLogo")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBrandingBannerLogo", method: "Organization/UpdateBrandingBannerLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/bannerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2000,6 +2062,7 @@ pub fn update_branding_custom_css(req: UpdateBrandingCustomCSSRequest) -> ()
     target.push("/branding/customCSS")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBrandingCustomCSS", method: "Organization/UpdateBrandingCustomCSS", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/customCSS")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2017,6 +2080,7 @@ pub fn update_branding_favicon(req: UpdateBrandingFaviconRequest) -> ()
     target.push("/branding/favicon")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBrandingFavicon", method: "Organization/UpdateBrandingFavicon", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/favicon")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2035,6 +2099,7 @@ pub fn update_branding_header_logo(req: UpdateBrandingHeaderLogoRequest) -> ()
     target.push("/branding/headerLogo")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBrandingHeaderLogo", method: "Organization/UpdateBrandingHeaderLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/headerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2055,6 +2120,7 @@ pub fn update_branding_square_logo(req: UpdateBrandingSquareLogoRequest) -> ()
     target.push("/branding/squareLogo")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBrandingSquareLogo", method: "Organization/UpdateBrandingSquareLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/squareLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2075,6 +2141,7 @@ pub fn update_branding_square_logo_dark(req: UpdateBrandingSquareLogoDarkRequest
     target.push("/branding/squareLogoDark")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBrandingSquareLogoDark", method: "Organization/UpdateBrandingSquareLogoDark", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/squareLogoDark")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2099,6 +2166,7 @@ pub fn update_extensions(req: UpdateExtensionsRequest) -> UpdateExtensionsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateExtensions", method: "Organization/UpdateExtensions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/extensions/{extensionId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.extension_id", .Str(req.extension_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("extensionId", distilled.to_value(req.extension_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2155,6 +2223,7 @@ pub fn update_localizations(req: UpdateLocalizationsRequest) -> UpdateLocalizati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizations", method: "Organization/UpdateLocalizations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], ["customForgotMyPasswordText"], ["customForgotMyPasswordText"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLocalizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2176,6 +2245,7 @@ pub fn update_localizations_background_image(req: UpdateLocalizationsBackgroundI
     target.push("/backgroundImage")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizationsBackgroundImage", method: "Organization/UpdateLocalizationsBackgroundImage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/backgroundImage")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2195,6 +2265,7 @@ pub fn update_localizations_banner_logo(req: UpdateLocalizationsBannerLogoReques
     target.push("/bannerLogo")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizationsBannerLogo", method: "Organization/UpdateLocalizationsBannerLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/bannerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2214,6 +2285,7 @@ pub fn update_localizations_custom_css(req: UpdateLocalizationsCustomCSSRequest)
     target.push("/customCSS")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizationsCustomCSS", method: "Organization/UpdateLocalizationsCustomCSS", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/customCSS")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2233,6 +2305,7 @@ pub fn update_localizations_favicon(req: UpdateLocalizationsFaviconRequest) -> (
     target.push("/favicon")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizationsFavicon", method: "Organization/UpdateLocalizationsFavicon", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/favicon")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2253,6 +2326,7 @@ pub fn update_localizations_header_logo(req: UpdateLocalizationsHeaderLogoReques
     target.push("/headerLogo")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizationsHeaderLogo", method: "Organization/UpdateLocalizationsHeaderLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/headerLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2275,6 +2349,7 @@ pub fn update_localizations_square_logo(req: UpdateLocalizationsSquareLogoReques
     target.push("/squareLogo")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizationsSquareLogo", method: "Organization/UpdateLocalizationsSquareLogo", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/squareLogo")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2297,6 +2372,7 @@ pub fn update_localizations_square_logo_dark(req: UpdateLocalizationsSquareLogoD
     target.push("/squareLogoDark")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLocalizationsSquareLogoDark", method: "Organization/UpdateLocalizationsSquareLogoDark", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}/branding/localizations/{organizationalBrandingLocalizationId}/squareLogoDark")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone())), ("microsoft_graph.organizational_branding_localization_id", .Str(req.organizational_branding_localization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("organizationalBrandingLocalizationId", distilled.to_value(req.organizational_branding_localization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2346,6 +2422,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> UpdateOrganization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateOrganization", method: "Organization/UpdateOrganization", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/{organizationId}")), ("microsoft_graph.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2379,6 +2456,7 @@ pub fn validate_properties(req: ValidatePropertiesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ValidateProperties", method: "Organization/ValidateProperties", system: "microsoft-graph-api", attributes: [("url.template", .Str("/organization/validateProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

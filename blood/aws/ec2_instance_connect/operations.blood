@@ -59,6 +59,7 @@ pub fn send_serial_console_ssh_public_key(req: SendSerialConsoleSSHPublicKeyRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EC2InstanceConnect.SendSerialConsoleSSHPublicKey", method: "EC2InstanceConnect/SendSerialConsoleSSHPublicKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_serial_console_ssh_public_key_match(f) }, { res, mode => distilled.json_body<SendSerialConsoleSSHPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +121,7 @@ pub fn send_ssh_public_key(req: SendSSHPublicKeyRequest) -> SendSSHPublicKeyResp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EC2InstanceConnect.SendSSHPublicKey", method: "EC2InstanceConnect/SendSSHPublicKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_ssh_public_key_match(f) }, { res, mode => distilled.json_body<SendSSHPublicKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

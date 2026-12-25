@@ -34,6 +34,7 @@ pub fn create_user_profile(req: CreateUserProfileRequest) -> UserProfile
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateUserProfile", method: "UserProfiles/CreateUserProfile", system: "anthropic-api", attributes: [("url.template", .Str("/v1/user_profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<UserProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -66,6 +67,7 @@ pub fn create_user_profile_action_url(req: CreateUserProfileActionUrlRequest) ->
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateUserProfileActionUrl", method: "UserProfiles/CreateUserProfileActionUrl", system: "anthropic-api", attributes: [("url.template", .Str("/v1/user_profiles/{user_profile_id}/action_urls")), ("anthropic.user_profile_id", .Str(req.user_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_profile_id", distilled.to_value(req.user_profile_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<UserProfileActionUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -91,6 +93,7 @@ pub fn delete_user_profile(req: DeleteUserProfileRequest) -> DeletedUserProfile
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteUserProfile", method: "UserProfiles/DeleteUserProfile", system: "anthropic-api", attributes: [("url.template", .Str("/v1/user_profiles/{user_profile_id}")), ("anthropic.user_profile_id", .Str(req.user_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_profile_id", distilled.to_value(req.user_profile_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeletedUserProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -115,6 +118,7 @@ pub fn get_user_profile(req: GetUserProfileRequest) -> UserProfile
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetUserProfile", method: "UserProfiles/GetUserProfile", system: "anthropic-api", attributes: [("url.template", .Str("/v1/user_profiles/{user_profile_id}")), ("anthropic.user_profile_id", .Str(req.user_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_profile_id", distilled.to_value(req.user_profile_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<UserProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -153,6 +157,7 @@ pub fn list_user_profiles(req: ListUserProfilesRequest) -> ListUserProfilesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListUserProfiles", method: "UserProfiles/ListUserProfiles", system: "anthropic-api", attributes: [("url.template", .Str("/v1/user_profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("order", distilled.told(req.order)), ("order_by", distilled.told(req.order_by)), ("enforcement_status[]", distilled.told(req.enforcement_status_)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListUserProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -221,6 +226,7 @@ pub fn update_user_profile(req: UpdateUserProfileRequest) -> UserProfile
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateUserProfile", method: "UserProfiles/UpdateUserProfile", system: "anthropic-api", attributes: [("url.template", .Str("/v1/user_profiles/{user_profile_id}")), ("anthropic.user_profile_id", .Str(req.user_profile_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_profile_id", distilled.to_value(req.user_profile_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<UserProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

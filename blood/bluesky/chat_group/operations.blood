@@ -41,6 +41,7 @@ pub fn add_members(req: AddMembersRequest) -> AddMembersResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.AddMembers", method: "ChatGroup/AddMembers", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.addMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_members_match(f) }, { res, mode => distilled.json_body<AddMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn approve_join_request(req: ApproveJoinRequestRequest) -> ApproveJoinReques
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.ApproveJoinRequest", method: "ChatGroup/ApproveJoinRequest", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.approveJoinRequest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_join_request_match(f) }, { res, mode => distilled.json_body<ApproveJoinRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateGroup", method: "ChatGroup/CreateGroup", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.createGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn create_join_link(req: CreateJoinLinkRequest) -> CreateJoinLinkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateJoinLink", method: "ChatGroup/CreateJoinLink", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.createJoinLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_join_link_match(f) }, { res, mode => distilled.json_body<CreateJoinLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +211,7 @@ pub fn disable_join_link(req: DisableJoinLinkRequest) -> DisableJoinLinkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DisableJoinLink", method: "ChatGroup/DisableJoinLink", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.disableJoinLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_join_link_match(f) }, { res, mode => distilled.json_body<DisableJoinLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn edit_group(req: EditGroupRequest) -> EditGroupResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.EditGroup", method: "ChatGroup/EditGroup", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.editGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_group_match(f) }, { res, mode => distilled.json_body<EditGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -282,6 +288,7 @@ pub fn edit_join_link(req: EditJoinLinkRequest) -> EditJoinLinkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.EditJoinLink", method: "ChatGroup/EditJoinLink", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.editJoinLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_join_link_match(f) }, { res, mode => distilled.json_body<EditJoinLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn enable_join_link(req: EnableJoinLinkRequest) -> EnableJoinLinkResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.EnableJoinLink", method: "ChatGroup/EnableJoinLink", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.enableJoinLink"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_join_link_match(f) }, { res, mode => distilled.json_body<EnableJoinLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +355,7 @@ pub fn get_join_link_previews(req: GetJoinLinkPreviewsRequest) -> GetJoinLinkPre
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetJoinLinkPreviews", method: "ChatGroup/GetJoinLinkPreviews", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.getJoinLinkPreviews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("codes", distilled.to_value(req.codes)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetJoinLinkPreviewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -379,6 +388,7 @@ pub fn list_join_requests(req: ListJoinRequestsRequest) -> ListJoinRequestsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListJoinRequests", method: "ChatGroup/ListJoinRequests", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.listJoinRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("convoId", distilled.to_value(req.convo_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_join_requests_match(f) }, { res, mode => distilled.json_body<ListJoinRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +453,7 @@ pub fn list_mutual_groups(req: ListMutualGroupsRequest) -> ListMutualGroupsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.ListMutualGroups", method: "ChatGroup/ListMutualGroups", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.listMutualGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("subject", distilled.to_value(req.subject)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<ListMutualGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -509,6 +520,7 @@ pub fn reject_join_request(req: RejectJoinRequestRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.RejectJoinRequest", method: "ChatGroup/RejectJoinRequest", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.rejectJoinRequest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_join_request_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +556,7 @@ pub fn remove_members(req: RemoveMembersRequest) -> RemoveMembersResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.RemoveMembers", method: "ChatGroup/RemoveMembers", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.removeMembers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_members_match(f) }, { res, mode => distilled.json_body<RemoveMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +596,7 @@ pub fn request_join(req: RequestJoinRequest) -> RequestJoinResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.RequestJoin", method: "ChatGroup/RequestJoin", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.requestJoin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_join_match(f) }, { res, mode => distilled.json_body<RequestJoinResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -621,6 +635,7 @@ pub fn update_join_requests_read(req: UpdateJoinRequestsReadRequest) -> std.json
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpdateJoinRequestsRead", method: "ChatGroup/UpdateJoinRequestsRead", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.updateJoinRequestsRead"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_join_requests_read_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +670,7 @@ pub fn withdraw_join_request(req: WithdrawJoinRequestRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.WithdrawJoinRequest", method: "ChatGroup/WithdrawJoinRequest", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/chat.bsky.group.withdrawJoinRequest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => withdraw_join_request_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -36,6 +36,7 @@ pub fn create_agent_registrations(req: CreateAgentRegistrationsRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAgentRegistrations", method: "Copilot/CreateAgentRegistrations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/agentRegistrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAgentRegistrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn create_ai_insights(req: CreateAiInsightsRequest) -> CreateAiInsightsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateAiInsights", method: "Copilot/CreateAiInsights", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}/aiInsights")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone())), ("microsoft_graph.ai_online_meeting_id", .Str(req.ai_online_meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("aiOnlineMeetingId", distilled.to_value(req.ai_online_meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateAiInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -91,6 +93,7 @@ pub fn create_online_meetings(req: CreateOnlineMeetingsRequest) -> CreateOnlineM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateOnlineMeetings", method: "Copilot/CreateOnlineMeetings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateOnlineMeetingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -112,6 +115,7 @@ pub fn create_users(req: CreateUsersRequest) -> CreateUsersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateUsers", method: "Copilot/CreateUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -130,6 +134,7 @@ pub fn delete_admin(req: DeleteAdminRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAdmin", method: "Copilot/DeleteAdmin", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -149,6 +154,7 @@ pub fn delete_agent_registrations(req: DeleteAgentRegistrationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAgentRegistrations", method: "Copilot/DeleteAgentRegistrations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/agentRegistrations/{agentRegistrationId}")), ("microsoft_graph.agent_registration_id", .Str(req.agent_registration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentRegistrationId", distilled.to_value(req.agent_registration_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -172,6 +178,7 @@ pub fn delete_ai_insights(req: DeleteAiInsightsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAiInsights", method: "Copilot/DeleteAiInsights", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}/aiInsights/{callAiInsightId}")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone())), ("microsoft_graph.ai_online_meeting_id", .Str(req.ai_online_meeting_id.clone())), ("microsoft_graph.call_ai_insight_id", .Str(req.call_ai_insight_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("aiOnlineMeetingId", distilled.to_value(req.ai_online_meeting_id)), ("callAiInsightId", distilled.to_value(req.call_ai_insight_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -190,6 +197,7 @@ pub fn delete_catalog(req: DeleteCatalogRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteCatalog", method: "Copilot/DeleteCatalog", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -208,6 +216,7 @@ pub fn delete_interaction_history(req: DeleteInteractionHistoryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteInteractionHistory", method: "Copilot/DeleteInteractionHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/interactionHistory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -226,6 +235,7 @@ pub fn delete_limited_mode(req: DeleteLimitedModeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteLimitedMode", method: "Copilot/DeleteLimitedMode", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/settings/limitedMode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -247,6 +257,7 @@ pub fn delete_online_meetings(req: DeleteOnlineMeetingsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteOnlineMeetings", method: "Copilot/DeleteOnlineMeetings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone())), ("microsoft_graph.ai_online_meeting_id", .Str(req.ai_online_meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("aiOnlineMeetingId", distilled.to_value(req.ai_online_meeting_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -267,6 +278,7 @@ pub fn delete_packages_zip_file(req: DeletePackagesZipFileRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePackagesZipFile", method: "Copilot/DeletePackagesZipFile", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/catalog/packages/{copilotPackageDetailId}/zipFile")), ("microsoft_graph.copilot_package_detail_id", .Str(req.copilot_package_detail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("copilotPackageDetailId", distilled.to_value(req.copilot_package_detail_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -285,6 +297,7 @@ pub fn delete_reports(req: DeleteReportsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteReports", method: "Copilot/DeleteReports", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -303,6 +316,7 @@ pub fn delete_settings(req: DeleteSettingsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSettings", method: "Copilot/DeleteSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -322,6 +336,7 @@ pub fn delete_users(req: DeleteUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteUsers", method: "Copilot/DeleteUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -342,6 +357,7 @@ pub fn delete_users_interaction_history(req: DeleteUsersInteractionHistoryReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteUsersInteractionHistory", method: "Copilot/DeleteUsersInteractionHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/interactionHistory")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -366,6 +382,7 @@ pub fn get_admin(req: GetAdminRequest) -> GetAdminResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAdmin", method: "Copilot/GetAdmin", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAdminResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -392,6 +409,7 @@ pub fn get_agent_registrations(req: GetAgentRegistrationsRequest) -> GetAgentReg
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAgentRegistrations", method: "Copilot/GetAgentRegistrations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/agentRegistrations/{agentRegistrationId}")), ("microsoft_graph.agent_registration_id", .Str(req.agent_registration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentRegistrationId", distilled.to_value(req.agent_registration_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAgentRegistrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -421,6 +439,7 @@ pub fn get_ai_insights(req: GetAiInsightsRequest) -> GetAiInsightsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAiInsights", method: "Copilot/GetAiInsights", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}/aiInsights/{callAiInsightId}")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone())), ("microsoft_graph.ai_online_meeting_id", .Str(req.ai_online_meeting_id.clone())), ("microsoft_graph.call_ai_insight_id", .Str(req.call_ai_insight_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("aiOnlineMeetingId", distilled.to_value(req.ai_online_meeting_id)), ("callAiInsightId", distilled.to_value(req.call_ai_insight_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAiInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -445,6 +464,7 @@ pub fn get_ai_insights_count(req: GetAiInsightsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAiInsightsCount", method: "Copilot/GetAiInsightsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}/aiInsights/$$count")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone())), ("microsoft_graph.ai_online_meeting_id", .Str(req.ai_online_meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("aiOnlineMeetingId", distilled.to_value(req.ai_online_meeting_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -490,6 +510,7 @@ pub fn get_all_enterprise_interactions(req: GetAllEnterpriseInteractionsRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAllEnterpriseInteractions", method: "Copilot/GetAllEnterpriseInteractions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/interactionHistory/getAllEnterpriseInteractions()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAllEnterpriseInteractionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -548,6 +569,7 @@ pub fn get_catalog(req: GetCatalogRequest) -> GetCatalogResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCatalog", method: "Copilot/GetCatalog", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -572,6 +594,7 @@ pub fn get_copilot_root(req: GetCopilotRootRequest) -> CopilotRoot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCopilotRoot", method: "Copilot/GetCopilotRoot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CopilotRoot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -592,6 +615,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Copilot/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -616,6 +640,7 @@ pub fn get_interaction_history(req: GetInteractionHistoryRequest) -> GetInteract
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetInteractionHistory", method: "Copilot/GetInteractionHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/interactionHistory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetInteractionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -663,6 +688,7 @@ pub fn get_interaction_history_all_enterprise_interactions(req: GetInteractionHi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetInteractionHistoryAllEnterpriseInteractions", method: "Copilot/GetInteractionHistoryAllEnterpriseInteractions", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/interactionHistory/getAllEnterpriseInteractions()")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetInteractionHistoryAllEnterpriseInteractionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -721,6 +747,7 @@ pub fn get_limited_mode(req: GetLimitedModeRequest) -> GetLimitedModeResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetLimitedMode", method: "Copilot/GetLimitedMode", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/settings/limitedMode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetLimitedModeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -740,6 +767,7 @@ pub fn get_microsoft365_copilot_usage_user_detail(req: GetMicrosoft365CopilotUsa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMicrosoft365CopilotUsageUserDetail", method: "Copilot/GetMicrosoft365CopilotUsageUserDetail", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period='{period}',version='@version')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -759,6 +787,7 @@ pub fn get_microsoft365_copilot_user_count_summary(req: GetMicrosoft365CopilotUs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMicrosoft365CopilotUserCountSummary", method: "Copilot/GetMicrosoft365CopilotUserCountSummary", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/reports/getMicrosoft365CopilotUserCountSummary(period='{period}',version='@version')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -778,6 +807,7 @@ pub fn get_microsoft365_copilot_user_count_trend(req: GetMicrosoft365CopilotUser
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMicrosoft365CopilotUserCountTrend", method: "Copilot/GetMicrosoft365CopilotUserCountTrend", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/reports/getMicrosoft365CopilotUserCountTrend(period='{period}',version='@version')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -805,6 +835,7 @@ pub fn get_online_meetings(req: GetOnlineMeetingsRequest) -> GetOnlineMeetingsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOnlineMeetings", method: "Copilot/GetOnlineMeetings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone())), ("microsoft_graph.ai_online_meeting_id", .Str(req.ai_online_meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("aiOnlineMeetingId", distilled.to_value(req.ai_online_meeting_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOnlineMeetingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -827,6 +858,7 @@ pub fn get_online_meetings_count(req: GetOnlineMeetingsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOnlineMeetingsCount", method: "Copilot/GetOnlineMeetingsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/$$count")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -852,6 +884,7 @@ pub fn get_packages(req: GetPackagesRequest) -> GetPackagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPackages", method: "Copilot/GetPackages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/catalog/packages/{copilotPackageDetailId}")), ("microsoft_graph.copilot_package_detail_id", .Str(req.copilot_package_detail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("copilotPackageDetailId", distilled.to_value(req.copilot_package_detail_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -872,6 +905,7 @@ pub fn get_packages_count(req: GetPackagesCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPackagesCount", method: "Copilot/GetPackagesCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/catalog/packages/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -888,6 +922,7 @@ pub fn get_packages_zip_file(req: GetPackagesZipFileRequest) -> ()
     target.push("/zipFile")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPackagesZipFile", method: "Copilot/GetPackagesZipFile", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/catalog/packages/{copilotPackageDetailId}/zipFile")), ("microsoft_graph.copilot_package_detail_id", .Str(req.copilot_package_detail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("copilotPackageDetailId", distilled.to_value(req.copilot_package_detail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -912,6 +947,7 @@ pub fn get_reports(req: GetReportsRequest) -> GetReportsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetReports", method: "Copilot/GetReports", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -936,6 +972,7 @@ pub fn get_settings(req: GetSettingsRequest) -> GetSettingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSettings", method: "Copilot/GetSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -961,6 +998,7 @@ pub fn get_users(req: GetUsersRequest) -> GetUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUsers", method: "Copilot/GetUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -987,6 +1025,7 @@ pub fn get_users_interaction_history(req: GetUsersInteractionHistoryRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUsersInteractionHistory", method: "Copilot/GetUsersInteractionHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/interactionHistory")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetUsersInteractionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1036,6 +1075,7 @@ pub fn list_ai_insights(req: ListAiInsightsRequest) -> ListAiInsightsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListAiInsights", method: "Copilot/ListAiInsights", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}/aiInsights")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone())), ("microsoft_graph.ai_online_meeting_id", .Str(req.ai_online_meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("aiOnlineMeetingId", distilled.to_value(req.ai_online_meeting_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListAiInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1117,6 +1157,7 @@ pub fn list_online_meetings(req: ListOnlineMeetingsRequest) -> ListOnlineMeeting
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOnlineMeetings", method: "Copilot/ListOnlineMeetings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOnlineMeetingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1196,6 +1237,7 @@ pub fn list_packages(req: ListPackagesRequest) -> ListPackagesResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListPackages", method: "Copilot/ListPackages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/catalog/packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListPackagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1275,6 +1317,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListUsers", method: "Copilot/ListUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1330,6 +1373,7 @@ pub fn update_admin(req: UpdateAdminRequest) -> UpdateAdminResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAdmin", method: "Copilot/UpdateAdmin", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAdminResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1366,6 +1410,7 @@ pub fn update_agent_registrations(req: UpdateAgentRegistrationsRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAgentRegistrations", method: "Copilot/UpdateAgentRegistrations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/agentRegistrations/{agentRegistrationId}")), ("microsoft_graph.agent_registration_id", .Str(req.agent_registration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentRegistrationId", distilled.to_value(req.agent_registration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAgentRegistrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1399,6 +1444,7 @@ pub fn update_ai_insights(req: UpdateAiInsightsRequest) -> UpdateAiInsightsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAiInsights", method: "Copilot/UpdateAiInsights", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}/aiInsights/{callAiInsightId}")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone())), ("microsoft_graph.ai_online_meeting_id", .Str(req.ai_online_meeting_id.clone())), ("microsoft_graph.call_ai_insight_id", .Str(req.call_ai_insight_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("aiOnlineMeetingId", distilled.to_value(req.ai_online_meeting_id)), ("callAiInsightId", distilled.to_value(req.call_ai_insight_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAiInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1420,6 +1466,7 @@ pub fn update_catalog(req: UpdateCatalogRequest) -> UpdateCatalogResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateCatalog", method: "Copilot/UpdateCatalog", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/catalog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1440,6 +1487,7 @@ pub fn update_copilot_root(req: UpdateCopilotRootRequest) -> CopilotRoot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateCopilotRoot", method: "Copilot/UpdateCopilotRoot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CopilotRoot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1461,6 +1509,7 @@ pub fn update_interaction_history(req: UpdateInteractionHistoryRequest) -> Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateInteractionHistory", method: "Copilot/UpdateInteractionHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/interactionHistory"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateInteractionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1484,6 +1533,7 @@ pub fn update_limited_mode(req: UpdateLimitedModeRequest) -> UpdateLimitedModeRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateLimitedMode", method: "Copilot/UpdateLimitedMode", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/settings/limitedMode"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateLimitedModeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1508,6 +1558,7 @@ pub fn update_online_meetings(req: UpdateOnlineMeetingsRequest) -> UpdateOnlineM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateOnlineMeetings", method: "Copilot/UpdateOnlineMeetings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/onlineMeetings/{aiOnlineMeetingId}")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone())), ("microsoft_graph.ai_online_meeting_id", .Str(req.ai_online_meeting_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id)), ("aiOnlineMeetingId", distilled.to_value(req.ai_online_meeting_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateOnlineMeetingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1524,6 +1575,7 @@ pub fn update_packages_zip_file(req: UpdatePackagesZipFileRequest) -> ()
     target.push("/zipFile")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePackagesZipFile", method: "Copilot/UpdatePackagesZipFile", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/catalog/packages/{copilotPackageDetailId}/zipFile")), ("microsoft_graph.copilot_package_detail_id", .Str(req.copilot_package_detail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("copilotPackageDetailId", distilled.to_value(req.copilot_package_detail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1545,6 +1597,7 @@ pub fn update_reports(req: UpdateReportsRequest) -> UpdateReportsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateReports", method: "Copilot/UpdateReports", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1566,6 +1619,7 @@ pub fn update_settings(req: UpdateSettingsRequest) -> UpdateSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSettings", method: "Copilot/UpdateSettings", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/admin/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1588,6 +1642,7 @@ pub fn update_users(req: UpdateUsersRequest) -> UpdateUsersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateUsers", method: "Copilot/UpdateUsers", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1611,6 +1666,7 @@ pub fn update_users_interaction_history(req: UpdateUsersInteractionHistoryReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateUsersInteractionHistory", method: "Copilot/UpdateUsersInteractionHistory", system: "microsoft-graph-api", attributes: [("url.template", .Str("/copilot/users/{aiUserId}/interactionHistory")), ("microsoft_graph.ai_user_id", .Str(req.ai_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aiUserId", distilled.to_value(req.ai_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateUsersInteractionHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

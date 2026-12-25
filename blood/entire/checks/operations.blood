@@ -34,6 +34,7 @@ pub fn get_branch_checks(req: GetBranchChecksRequest) -> BranchChecksSnapshot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetBranchChecks", method: "Checks/GetBranchChecks", system: "entire-api", attributes: [("url.template", .Str("/api/v1/ci/repos/{id}/branch-checks")), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repo_group_id", distilled.told(req.repo_group_id)), ("branch", distilled.told(req.branch)), ("commits", distilled.told(req.commits))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<BranchChecksSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn get_checks(req: GetChecksRequest) -> ChecksSnapshot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChecks", method: "Checks/GetChecks", system: "entire-api", attributes: [("url.template", .Str("/api/v1/ci/repos/{id}/checks")), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("repo_group_id", distilled.told(req.repo_group_id)), ("commit", distilled.told(req.commit)), ("branch", distilled.told(req.branch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ChecksSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

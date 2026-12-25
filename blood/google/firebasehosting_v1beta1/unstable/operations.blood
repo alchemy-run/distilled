@@ -37,6 +37,7 @@ pub fn clone_projects_sites_versions(req: CloneProjectsSitesVersionsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CloneProjectsSitesVersions", method: "firebasehosting/CloneProjectsSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/versions:clone")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clone_projects_sites_versions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn clone_sites_versions(req: CloneSitesVersionsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CloneSitesVersions", method: "firebasehosting/CloneSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/versions:clone")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clone_sites_versions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn create_projects_sites(req: CreateProjectsSitesRequest) -> Site
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateProjectsSites", method: "firebasehosting/CreateProjectsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/sites")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("siteId", distilled.told(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_sites_match(f) }, { res, mode => distilled.json_body<Site>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn create_projects_sites_channels(req: CreateProjectsSitesChannelsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateProjectsSitesChannels", method: "firebasehosting/CreateProjectsSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/channels")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("channelId", distilled.told(req.channel_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_sites_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +231,7 @@ pub fn create_projects_sites_channels_releases(req: CreateProjectsSitesChannelsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateProjectsSitesChannelsReleases", method: "firebasehosting/CreateProjectsSitesChannelsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("versionName", distilled.told(req.version_name)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_sites_channels_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +292,7 @@ pub fn create_projects_sites_custom_domains(req: CreateProjectsSitesCustomDomain
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateProjectsSitesCustomDomains", method: "firebasehosting/CreateProjectsSitesCustomDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/customDomains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customDomainId", distilled.told(req.custom_domain_id)), ("parent", distilled.to_value(req.parent)), ("validateOnly", distilled.told(req.validate_only))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_sites_custom_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +337,7 @@ pub fn create_projects_sites_domains(req: CreateProjectsSitesDomainsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateProjectsSitesDomains", method: "firebasehosting/CreateProjectsSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/domains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_sites_domains_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +386,7 @@ pub fn create_projects_sites_releases(req: CreateProjectsSitesReleasesRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateProjectsSitesReleases", method: "firebasehosting/CreateProjectsSitesReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("versionName", distilled.told(req.version_name)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_sites_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -435,6 +443,7 @@ pub fn create_projects_sites_versions(req: CreateProjectsSitesVersionsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateProjectsSitesVersions", method: "firebasehosting/CreateProjectsSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("sizeBytes", distilled.told(req.size_bytes)), ("versionId", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_sites_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +494,7 @@ pub fn create_sites_channels(req: CreateSitesChannelsRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateSitesChannels", method: "firebasehosting/CreateSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/channels")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("channelId", distilled.told(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sites_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +543,7 @@ pub fn create_sites_channels_releases(req: CreateSitesChannelsReleasesRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateSitesChannelsReleases", method: "firebasehosting/CreateSitesChannelsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("versionName", distilled.told(req.version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sites_channels_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -577,6 +588,7 @@ pub fn create_sites_domains(req: CreateSitesDomainsRequest) -> Domain
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateSitesDomains", method: "firebasehosting/CreateSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/domains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_sites_domains_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -625,6 +637,7 @@ pub fn create_sites_releases(req: CreateSitesReleasesRequest) -> Release
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateSitesReleases", method: "firebasehosting/CreateSitesReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("versionName", distilled.told(req.version_name)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sites_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +694,7 @@ pub fn create_sites_versions(req: CreateSitesVersionsRequest) -> Version
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.CreateSitesVersions", method: "firebasehosting/CreateSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("sizeBytes", distilled.told(req.size_bytes)), ("versionId", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sites_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +727,7 @@ pub fn delete_projects_sites(req: DeleteProjectsSitesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasehosting.DeleteProjectsSites", method: "firebasehosting/DeleteProjectsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_sites_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +760,7 @@ pub fn delete_projects_sites_channels(req: DeleteProjectsSitesChannelsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasehosting.DeleteProjectsSitesChannels", method: "firebasehosting/DeleteProjectsSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_sites_channels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -786,6 +802,7 @@ pub fn delete_projects_sites_custom_domains(req: DeleteProjectsSitesCustomDomain
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasehosting.DeleteProjectsSitesCustomDomains", method: "firebasehosting/DeleteProjectsSitesCustomDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("allowMissing", distilled.told(req.allow_missing)), ("etag", distilled.told(req.etag)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_sites_custom_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +835,7 @@ pub fn delete_projects_sites_domains(req: DeleteProjectsSitesDomainsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasehosting.DeleteProjectsSitesDomains", method: "firebasehosting/DeleteProjectsSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_sites_domains_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +868,7 @@ pub fn delete_projects_sites_versions(req: DeleteProjectsSitesVersionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasehosting.DeleteProjectsSitesVersions", method: "firebasehosting/DeleteProjectsSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_sites_versions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +901,7 @@ pub fn delete_sites_channels(req: DeleteSitesChannelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasehosting.DeleteSitesChannels", method: "firebasehosting/DeleteSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sites_channels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +934,7 @@ pub fn delete_sites_domains(req: DeleteSitesDomainsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasehosting.DeleteSitesDomains", method: "firebasehosting/DeleteSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sites_domains_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +967,7 @@ pub fn delete_sites_versions(req: DeleteSitesVersionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebasehosting.DeleteSitesVersions", method: "firebasehosting/DeleteSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sites_versions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +998,7 @@ pub fn get_config_projects_sites(req: GetConfigProjectsSitesRequest) -> SiteConf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetConfigProjectsSites", method: "firebasehosting/GetConfigProjectsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_projects_sites_match(f) }, { res, mode => distilled.json_body<SiteConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1027,7 @@ pub fn get_config_sites(req: GetConfigSitesRequest) -> SiteConfig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetConfigSites", method: "firebasehosting/GetConfigSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_config_sites_match(f) }, { res, mode => distilled.json_body<SiteConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1057,7 @@ pub fn get_projects_operations(req: GetProjectsOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetProjectsOperations", method: "firebasehosting/GetProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1061,6 +1086,7 @@ pub fn get_projects_sites(req: GetProjectsSitesRequest) -> Site
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetProjectsSites", method: "firebasehosting/GetProjectsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_sites_match(f) }, { res, mode => distilled.json_body<Site>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1089,6 +1115,7 @@ pub fn get_projects_sites_channels(req: GetProjectsSitesChannelsRequest) -> Chan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetProjectsSitesChannels", method: "firebasehosting/GetProjectsSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_sites_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1119,6 +1146,7 @@ pub fn get_projects_sites_channels_releases(req: GetProjectsSitesChannelsRelease
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetProjectsSitesChannelsReleases", method: "firebasehosting/GetProjectsSitesChannelsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_sites_channels_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1147,6 +1175,7 @@ pub fn get_projects_sites_custom_domains(req: GetProjectsSitesCustomDomainsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetProjectsSitesCustomDomains", method: "firebasehosting/GetProjectsSitesCustomDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_sites_custom_domains_match(f) }, { res, mode => distilled.json_body<CustomDomain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1176,6 +1205,7 @@ pub fn get_projects_sites_custom_domains_operations(req: GetProjectsSitesCustomD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetProjectsSitesCustomDomainsOperations", method: "firebasehosting/GetProjectsSitesCustomDomainsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_sites_custom_domains_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1234,7 @@ pub fn get_projects_sites_domains(req: GetProjectsSitesDomainsRequest) -> Domain
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetProjectsSitesDomains", method: "firebasehosting/GetProjectsSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_sites_domains_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1234,6 +1265,7 @@ pub fn get_projects_sites_releases(req: GetProjectsSitesReleasesRequest) -> Rele
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetProjectsSitesReleases", method: "firebasehosting/GetProjectsSitesReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_sites_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1264,6 +1296,7 @@ pub fn get_projects_sites_versions(req: GetProjectsSitesVersionsRequest) -> Vers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetProjectsSitesVersions", method: "firebasehosting/GetProjectsSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_sites_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1292,6 +1325,7 @@ pub fn get_sites_channels(req: GetSitesChannelsRequest) -> Channel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetSitesChannels", method: "firebasehosting/GetSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sites_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1356,7 @@ pub fn get_sites_channels_releases(req: GetSitesChannelsReleasesRequest) -> Rele
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetSitesChannelsReleases", method: "firebasehosting/GetSitesChannelsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sites_channels_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1350,6 +1385,7 @@ pub fn get_sites_domains(req: GetSitesDomainsRequest) -> Domain
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetSitesDomains", method: "firebasehosting/GetSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_sites_domains_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1380,6 +1416,7 @@ pub fn get_sites_releases(req: GetSitesReleasesRequest) -> Release
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetSitesReleases", method: "firebasehosting/GetSitesReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sites_releases_match(f) }, { res, mode => distilled.json_body<Release>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1410,6 +1447,7 @@ pub fn get_sites_versions(req: GetSitesVersionsRequest) -> Version
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.GetSitesVersions", method: "firebasehosting/GetSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sites_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1445,6 +1483,7 @@ pub fn list_projects_sites(req: ListProjectsSitesRequest) -> ListSitesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListProjectsSites", method: "firebasehosting/ListProjectsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/sites")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_sites_match(f) }, { res, mode => distilled.json_body<ListSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1496,6 +1535,7 @@ pub fn list_projects_sites_channels(req: ListProjectsSitesChannelsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListProjectsSitesChannels", method: "firebasehosting/ListProjectsSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/channels")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_sites_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1549,6 +1589,7 @@ pub fn list_projects_sites_channels_releases(req: ListProjectsSitesChannelsRelea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListProjectsSitesChannelsReleases", method: "firebasehosting/ListProjectsSitesChannelsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_sites_channels_releases_match(f) }, { res, mode => distilled.json_body<ListReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1604,6 +1645,7 @@ pub fn list_projects_sites_custom_domains(req: ListProjectsSitesCustomDomainsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListProjectsSitesCustomDomains", method: "firebasehosting/ListProjectsSitesCustomDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/customDomains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("showDeleted", distilled.told(req.show_deleted)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_sites_custom_domains_match(f) }, { res, mode => distilled.json_body<ListCustomDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1661,6 +1703,7 @@ pub fn list_projects_sites_custom_domains_operations(req: ListProjectsSitesCusto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListProjectsSitesCustomDomainsOperations", method: "firebasehosting/ListProjectsSitesCustomDomainsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_sites_custom_domains_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1712,6 +1755,7 @@ pub fn list_projects_sites_domains(req: ListProjectsSitesDomainsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListProjectsSitesDomains", method: "firebasehosting/ListProjectsSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/domains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_sites_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1765,6 +1809,7 @@ pub fn list_projects_sites_releases(req: ListProjectsSitesReleasesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListProjectsSitesReleases", method: "firebasehosting/ListProjectsSitesReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_sites_releases_match(f) }, { res, mode => distilled.json_body<ListReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1865,7 @@ pub fn list_projects_sites_versions(req: ListProjectsSitesVersionsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListProjectsSitesVersions", method: "firebasehosting/ListProjectsSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_sites_versions_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1874,6 +1920,7 @@ pub fn list_projects_sites_versions_files(req: ListProjectsSitesVersionsFilesReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListProjectsSitesVersionsFiles", method: "firebasehosting/ListProjectsSitesVersionsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/files")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("status", distilled.told(req.status)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_sites_versions_files_match(f) }, { res, mode => distilled.json_body<ListVersionFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1925,6 +1972,7 @@ pub fn list_sites_channels(req: ListSitesChannelsRequest) -> ListChannelsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListSitesChannels", method: "firebasehosting/ListSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/channels")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sites_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2026,7 @@ pub fn list_sites_channels_releases(req: ListSitesChannelsReleasesRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListSitesChannelsReleases", method: "firebasehosting/ListSitesChannelsReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sites_channels_releases_match(f) }, { res, mode => distilled.json_body<ListReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2029,6 +2078,7 @@ pub fn list_sites_domains(req: ListSitesDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListSitesDomains", method: "firebasehosting/ListSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/domains")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => list_sites_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2082,6 +2132,7 @@ pub fn list_sites_releases(req: ListSitesReleasesRequest) -> ListReleasesRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListSitesReleases", method: "firebasehosting/ListSitesReleases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/releases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sites_releases_match(f) }, { res, mode => distilled.json_body<ListReleasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2137,6 +2188,7 @@ pub fn list_sites_versions(req: ListSitesVersionsRequest) -> ListVersionsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListSitesVersions", method: "firebasehosting/ListSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sites_versions_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2191,6 +2243,7 @@ pub fn list_sites_versions_files(req: ListSitesVersionsFilesRequest) -> ListVers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasehosting.ListSitesVersionsFiles", method: "firebasehosting/ListSitesVersionsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}/files")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("status", distilled.told(req.status)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sites_versions_files_match(f) }, { res, mode => distilled.json_body<ListVersionFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2249,6 +2302,7 @@ pub fn patch_projects_sites(req: PatchProjectsSitesRequest) -> Site
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.PatchProjectsSites", method: "firebasehosting/PatchProjectsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_sites_match(f) }, { res, mode => distilled.json_body<Site>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2298,6 +2352,7 @@ pub fn patch_projects_sites_channels(req: PatchProjectsSitesChannelsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.PatchProjectsSitesChannels", method: "firebasehosting/PatchProjectsSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_sites_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2359,6 +2414,7 @@ pub fn patch_projects_sites_custom_domains(req: PatchProjectsSitesCustomDomainsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.PatchProjectsSitesCustomDomains", method: "firebasehosting/PatchProjectsSitesCustomDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("allowMissing", distilled.told(req.allow_missing))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_sites_custom_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2413,6 +2469,7 @@ pub fn patch_projects_sites_versions(req: PatchProjectsSitesVersionsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.PatchProjectsSitesVersions", method: "firebasehosting/PatchProjectsSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_sites_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2462,6 +2519,7 @@ pub fn patch_sites_channels(req: PatchSitesChannelsRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.PatchSitesChannels", method: "firebasehosting/PatchSitesChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_sites_channels_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2516,6 +2574,7 @@ pub fn patch_sites_versions(req: PatchSitesVersionsRequest) -> Version
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.PatchSitesVersions", method: "firebasehosting/PatchSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_sites_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2555,6 +2614,7 @@ pub fn populate_files_projects_sites_versions(req: PopulateFilesProjectsSitesVer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.PopulateFilesProjectsSitesVersions", method: "firebasehosting/PopulateFilesProjectsSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}:populateFiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => populate_files_projects_sites_versions_match(f) }, { res, mode => distilled.json_body<PopulateVersionFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2594,6 +2654,7 @@ pub fn populate_files_sites_versions(req: PopulateFilesSitesVersionsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.PopulateFilesSitesVersions", method: "firebasehosting/PopulateFilesSitesVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+parent}:populateFiles")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => populate_files_sites_versions_match(f) }, { res, mode => distilled.json_body<PopulateVersionFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2635,6 +2696,7 @@ pub fn undelete_projects_sites_custom_domains(req: UndeleteProjectsSitesCustomDo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.UndeleteProjectsSitesCustomDomains", method: "firebasehosting/UndeleteProjectsSitesCustomDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}:undelete")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_projects_sites_custom_domains_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2677,6 +2739,7 @@ pub fn update_config_projects_sites(req: UpdateConfigProjectsSitesRequest) -> Si
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.UpdateConfigProjectsSites", method: "firebasehosting/UpdateConfigProjectsSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_projects_sites_match(f) }, { res, mode => distilled.json_body<SiteConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2719,6 +2782,7 @@ pub fn update_config_sites(req: UpdateConfigSitesRequest) -> SiteConfig
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.UpdateConfigSites", method: "firebasehosting/UpdateConfigSites", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_config_sites_match(f) }, { res, mode => distilled.json_body<SiteConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2762,6 +2826,7 @@ pub fn update_projects_sites_domains(req: UpdateProjectsSitesDomainsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.UpdateProjectsSitesDomains", method: "firebasehosting/UpdateProjectsSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => update_projects_sites_domains_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2805,6 +2870,7 @@ pub fn update_sites_domains(req: UpdateSitesDomainsRequest) -> Domain
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Firebasehosting.UpdateSitesDomains", method: "firebasehosting/UpdateSitesDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasehosting")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => update_sites_domains_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

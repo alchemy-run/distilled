@@ -31,6 +31,7 @@ pub fn create_draft(req: CreateDraftRequest) -> CreateDraftResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.CreateDraft", method: "BskyDraft/CreateDraft", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.draft.createDraft"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_draft_match(f) }, { res, mode => distilled.json_body<CreateDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn delete_draft(req: DeleteDraftRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.DeleteDraft", method: "BskyDraft/DeleteDraft", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.draft.deleteDraft"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn get_drafts(req: GetDraftsRequest) -> GetDraftsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetDrafts", method: "BskyDraft/GetDrafts", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.draft.getDrafts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetDraftsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -142,6 +145,7 @@ pub fn update_draft(req: UpdateDraftRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UpdateDraft", method: "BskyDraft/UpdateDraft", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.draft.updateDraft"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)

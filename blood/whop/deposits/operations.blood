@@ -39,6 +39,7 @@ pub fn create_deposit(req: CreateDepositRequest) -> CreateDepositResponse
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateDeposit", method: "Deposits/CreateDeposit", system: "whop-api", attributes: [("url.template", .Str("/deposits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_deposit_match(f) }, { res, mode => distilled.json_body<CreateDepositResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn reverse_deposit(req: ReverseDepositRequest) -> LedgerActivity
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ReverseDeposit", method: "Deposits/ReverseDeposit", system: "whop-api", attributes: [("url.template", .Str("/deposits/{id}/reverse")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reverse_deposit_match(f) }, { res, mode => distilled.json_body<LedgerActivity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

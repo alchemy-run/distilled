@@ -47,6 +47,7 @@ pub fn batch_get_event(req: BatchGetEventInput) -> BatchGetEventOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.BatchGetEvent", method: "OpenSearchMemory/BatchGetEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["source", "text"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_event_match(f) }, { res, mode => distilled.json_body<BatchGetEventOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn create_event(req: CreateEventInput) -> CreateEventOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.CreateEvent", method: "OpenSearchMemory/CreateEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["source", "text"], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_match(f) }, { res, mode => distilled.json_body<CreateEventOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +168,7 @@ pub fn create_memory(req: CreateMemoryInput) -> CreateMemoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.CreateMemory", method: "OpenSearchMemory/CreateMemory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["content"], [], []) }
     match move distilled.execute(op, to, call, { f => create_memory_match(f) }, { res, mode => distilled.json_body<CreateMemoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +223,7 @@ pub fn create_space(req: CreateSpaceRequest) -> CreateSpaceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.CreateSpace", method: "OpenSearchMemory/CreateSpace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["extractionPrompt"], [], []) }
     match move distilled.execute(op, to, call, { f => create_space_match(f) }, { res, mode => distilled.json_body<CreateSpaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +277,7 @@ pub fn delete_event(req: DeleteEventInput) -> DeleteEventOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.DeleteEvent", method: "OpenSearchMemory/DeleteEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_match(f) }, { res, mode => distilled.json_body<DeleteEventOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +331,7 @@ pub fn delete_memory(req: DeleteMemoryInput) -> DeleteMemoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.DeleteMemory", method: "OpenSearchMemory/DeleteMemory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_memory_match(f) }, { res, mode => distilled.json_body<DeleteMemoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +379,7 @@ pub fn delete_space(req: DeleteSpaceRequest) -> DeleteSpaceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.DeleteSpace", method: "OpenSearchMemory/DeleteSpace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_space_match(f) }, { res, mode => distilled.json_body<DeleteSpaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -422,6 +429,7 @@ pub fn get_event(req: GetEventInput) -> GetEventOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.GetEvent", method: "OpenSearchMemory/GetEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["source", "text"], []) }
     match move distilled.execute(op, to, call, { f => get_event_match(f) }, { res, mode => distilled.json_body<GetEventOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +483,7 @@ pub fn get_memory(req: GetMemoryInput) -> GetMemoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.GetMemory", method: "OpenSearchMemory/GetMemory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["content"], []) }
     match move distilled.execute(op, to, call, { f => get_memory_match(f) }, { res, mode => distilled.json_body<GetMemoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -514,6 +523,7 @@ pub fn get_space(req: GetSpaceRequest) -> GetSpaceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.GetSpace", method: "OpenSearchMemory/GetSpace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["extractionPrompt"], []) }
     match move distilled.execute(op, to, call, { f => get_space_match(f) }, { res, mode => distilled.json_body<GetSpaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +580,7 @@ pub fn list_events(req: ListEventsInput) -> ListEventsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.ListEvents", method: "OpenSearchMemory/ListEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_events_match(f) }, { res, mode => distilled.json_body<ListEventsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +676,7 @@ pub fn list_memories(req: ListMemoriesInput) -> ListMemoriesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.ListMemories", method: "OpenSearchMemory/ListMemories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_memories_match(f) }, { res, mode => distilled.json_body<ListMemoriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +750,7 @@ pub fn list_spaces(req: ListSpacesRequest) -> ListSpacesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.ListSpaces", method: "OpenSearchMemory/ListSpaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_match(f) }, { res, mode => distilled.json_body<ListSpacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +823,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.ListTagsForResource", method: "OpenSearchMemory/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +885,7 @@ pub fn search_events(req: SearchEventsInput) -> SearchEventsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.SearchEvents", method: "OpenSearchMemory/SearchEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["query", "sort"], ["matchedContent"], []) }
     match move distilled.execute(op, to, call, { f => search_events_match(f) }, { res, mode => distilled.json_body<SearchEventsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -967,6 +982,7 @@ pub fn search_memories(req: SearchMemoriesInput) -> SearchMemoriesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.SearchMemories", method: "OpenSearchMemory/SearchMemories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["query", "sort"], ["content"], []) }
     match move distilled.execute(op, to, call, { f => search_memories_match(f) }, { res, mode => distilled.json_body<SearchMemoriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1041,6 +1057,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.TagResource", method: "OpenSearchMemory/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1081,6 +1098,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.UntagResource", method: "OpenSearchMemory/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1163,7 @@ pub fn update_memory(req: UpdateMemoryInput) -> UpdateMemoryOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.UpdateMemory", method: "OpenSearchMemory/UpdateMemory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["content"], ["content"], []) }
     match move distilled.execute(op, to, call, { f => update_memory_match(f) }, { res, mode => distilled.json_body<UpdateMemoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1221,7 @@ pub fn update_space(req: UpdateSpaceRequest) -> UpdateSpaceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchMemory.UpdateSpace", method: "OpenSearchMemory/UpdateSpace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["extractionPrompt"], [], []) }
     match move distilled.execute(op, to, call, { f => update_space_match(f) }, { res, mode => distilled.json_body<UpdateSpaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

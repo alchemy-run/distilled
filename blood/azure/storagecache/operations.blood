@@ -22,6 +22,7 @@ pub fn aml_filesystems_cancel_archive(req: AmlFilesystemsCancelArchiveRequest) -
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.AmlFilesystemsCancelArchive", method: "Storagecache/AmlFilesystemsCancelArchive", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/cancelArchive")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn aml_filesystems_create_or_update(req: AmlFilesystemsCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.AmlFilesystemsCreateOrUpdate", method: "Storagecache/AmlFilesystemsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => aml_filesystems_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn archive_aml_filesystem(req: ArchiveAmlFilesystemRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.ArchiveAmlFilesystem", method: "Storagecache/ArchiveAmlFilesystem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/archive")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -126,6 +129,7 @@ pub fn auto_export_jobs_create_or_update(req: AutoExportJobsCreateOrUpdateReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.AutoExportJobsCreateOrUpdate", method: "Storagecache/AutoExportJobsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoExportJobs/{autoExportJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.auto_export_job_name", .Str(req.auto_export_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("autoExportJobName", distilled.to_value(req.auto_export_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => auto_export_jobs_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -164,6 +168,7 @@ pub fn auto_import_jobs_create_or_update(req: AutoImportJobsCreateOrUpdateReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.AutoImportJobsCreateOrUpdate", method: "Storagecache/AutoImportJobsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoImportJobs/{autoImportJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.auto_import_job_name", .Str(req.auto_import_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("autoImportJobName", distilled.to_value(req.auto_import_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => auto_import_jobs_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -202,6 +207,7 @@ pub fn caches_create_or_update(req: CachesCreateOrUpdateRequest) -> CachesCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.CachesCreateOrUpdate", method: "Storagecache/CachesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], ["bindPassword", "password", "primingManifestUrl"], ["bindPassword", "password", "primingManifestUrl"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => caches_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -231,6 +237,7 @@ pub fn caches_debug_info(req: CachesDebugInfoRequest) -> CachesDebugInfoResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.CachesDebugInfo", method: "Storagecache/CachesDebugInfo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/debugInfo")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => caches_debug_info_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -265,6 +272,7 @@ pub fn caches_space_allocation(req: CachesSpaceAllocationRequest) -> CachesSpace
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.CachesSpaceAllocation", method: "Storagecache/CachesSpaceAllocation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/spaceAllocation")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => caches_space_allocation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -295,6 +303,7 @@ pub fn caches_upgrade_firmware(req: CachesUpgradeFirmwareRequest) -> CachesUpgra
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.CachesUpgradeFirmware", method: "Storagecache/CachesUpgradeFirmware", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/upgrade")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => caches_upgrade_firmware_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -321,6 +330,7 @@ pub fn check_aml_fs_subnets(req: CheckAmlFSSubnetsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.CheckAmlFSSubnets", method: "Storagecache/CheckAmlFSSubnets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/checkAmlFSSubnets")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -349,6 +359,7 @@ pub fn delete_aml_filesystem(req: DeleteAmlFilesystemRequest) -> DeleteAmlFilesy
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagecache.DeleteAmlFilesystem", method: "Storagecache/DeleteAmlFilesystem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_aml_filesystem_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -379,6 +390,7 @@ pub fn delete_auto_export_job(req: DeleteAutoExportJobRequest) -> DeleteAutoExpo
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagecache.DeleteAutoExportJob", method: "Storagecache/DeleteAutoExportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoExportJobs/{autoExportJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.auto_export_job_name", .Str(req.auto_export_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("autoExportJobName", distilled.to_value(req.auto_export_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_auto_export_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -409,6 +421,7 @@ pub fn delete_auto_import_job(req: DeleteAutoImportJobRequest) -> DeleteAutoImpo
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagecache.DeleteAutoImportJob", method: "Storagecache/DeleteAutoImportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoImportJobs/{autoImportJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.auto_import_job_name", .Str(req.auto_import_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("autoImportJobName", distilled.to_value(req.auto_import_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_auto_import_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -437,6 +450,7 @@ pub fn delete_cach(req: DeleteCachRequest) -> DeleteCachResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagecache.DeleteCach", method: "Storagecache/DeleteCach", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cach_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -467,6 +481,7 @@ pub fn delete_expansion_job(req: DeleteExpansionJobRequest) -> DeleteExpansionJo
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagecache.DeleteExpansionJob", method: "Storagecache/DeleteExpansionJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/expansionJobs/{expansionJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.expansion_job_name", .Str(req.expansion_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("expansionJobName", distilled.to_value(req.expansion_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_expansion_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -497,6 +512,7 @@ pub fn delete_import_job(req: DeleteImportJobRequest) -> DeleteImportJobResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagecache.DeleteImportJob", method: "Storagecache/DeleteImportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/importJobs/{importJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.import_job_name", .Str(req.import_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("importJobName", distilled.to_value(req.import_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_import_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -527,6 +543,7 @@ pub fn delete_rebalance_job(req: DeleteRebalanceJobRequest) -> DeleteRebalanceJo
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagecache.DeleteRebalanceJob", method: "Storagecache/DeleteRebalanceJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/rebalanceJobs/{rebalanceJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.rebalance_job_name", .Str(req.rebalance_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("rebalanceJobName", distilled.to_value(req.rebalance_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_rebalance_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -563,6 +580,7 @@ pub fn delete_storage_target(req: DeleteStorageTargetRequest) -> DeleteStorageTa
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagecache.DeleteStorageTarget", method: "Storagecache/DeleteStorageTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets/{storageTargetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone())), ("azure.storage_target_name", .Str(req.storage_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("storageTargetName", distilled.to_value(req.storage_target_name)), ("force", distilled.told(req.force))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_storage_target_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -602,6 +620,7 @@ pub fn expansion_jobs_create_or_update(req: ExpansionJobsCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.ExpansionJobsCreateOrUpdate", method: "Storagecache/ExpansionJobsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/expansionJobs/{expansionJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.expansion_job_name", .Str(req.expansion_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("expansionJobName", distilled.to_value(req.expansion_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => expansion_jobs_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -632,6 +651,7 @@ pub fn flush_cach(req: FlushCachRequest) -> FlushCachResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.FlushCach", method: "Storagecache/FlushCach", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/flush")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => flush_cach_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -664,6 +684,7 @@ pub fn flush_storage_target(req: FlushStorageTargetRequest) -> FlushStorageTarge
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.FlushStorageTarget", method: "Storagecache/FlushStorageTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets/{storageTargetName}/flush")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone())), ("azure.storage_target_name", .Str(req.storage_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("storageTargetName", distilled.to_value(req.storage_target_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => flush_storage_target_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -684,6 +705,7 @@ pub fn get_aml_filesystem(req: GetAmlFilesystemRequest) -> GetAmlFilesystemRespo
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagecache.GetAmlFilesystem", method: "Storagecache/GetAmlFilesystem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAmlFilesystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -704,6 +726,7 @@ pub fn get_asc_operation(req: GetAscOperationRequest) -> AscOperation
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagecache.GetAscOperation", method: "Storagecache/GetAscOperation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/locations/{location}/ascOperations/{operationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AscOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -726,6 +749,7 @@ pub fn get_auto_export_job(req: GetAutoExportJobRequest) -> GetAutoExportJobResp
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagecache.GetAutoExportJob", method: "Storagecache/GetAutoExportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoExportJobs/{autoExportJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.auto_export_job_name", .Str(req.auto_export_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("autoExportJobName", distilled.to_value(req.auto_export_job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAutoExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -748,6 +772,7 @@ pub fn get_auto_import_job(req: GetAutoImportJobRequest) -> GetAutoImportJobResp
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagecache.GetAutoImportJob", method: "Storagecache/GetAutoImportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoImportJobs/{autoImportJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.auto_import_job_name", .Str(req.auto_import_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("autoImportJobName", distilled.to_value(req.auto_import_job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAutoImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -768,6 +793,7 @@ pub fn get_cach(req: GetCachRequest) -> GetCachResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagecache.GetCach", method: "Storagecache/GetCach", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], ["bindPassword", "password", "primingManifestUrl"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCachResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -790,6 +816,7 @@ pub fn get_expansion_job(req: GetExpansionJobRequest) -> GetExpansionJobResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagecache.GetExpansionJob", method: "Storagecache/GetExpansionJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/expansionJobs/{expansionJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.expansion_job_name", .Str(req.expansion_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("expansionJobName", distilled.to_value(req.expansion_job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetExpansionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -812,6 +839,7 @@ pub fn get_import_job(req: GetImportJobRequest) -> GetImportJobResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagecache.GetImportJob", method: "Storagecache/GetImportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/importJobs/{importJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.import_job_name", .Str(req.import_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("importJobName", distilled.to_value(req.import_job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -834,6 +862,7 @@ pub fn get_rebalance_job(req: GetRebalanceJobRequest) -> GetRebalanceJobResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagecache.GetRebalanceJob", method: "Storagecache/GetRebalanceJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/rebalanceJobs/{rebalanceJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.rebalance_job_name", .Str(req.rebalance_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("rebalanceJobName", distilled.to_value(req.rebalance_job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRebalanceJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -858,6 +887,7 @@ pub fn get_required_aml_fs_subnets_size(req: GetRequiredAmlFSSubnetsSizeRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.GetRequiredAmlFSSubnetsSize", method: "Storagecache/GetRequiredAmlFSSubnetsSize", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/getRequiredAmlFSSubnetsSize")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RequiredAmlFilesystemSubnetsSize>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -880,6 +910,7 @@ pub fn get_storage_target(req: GetStorageTargetRequest) -> GetStorageTargetRespo
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagecache.GetStorageTarget", method: "Storagecache/GetStorageTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets/{storageTargetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone())), ("azure.storage_target_name", .Str(req.storage_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("storageTargetName", distilled.to_value(req.storage_target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStorageTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -918,6 +949,7 @@ pub fn import_jobs_create_or_update(req: ImportJobsCreateOrUpdateRequest) -> Imp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.ImportJobsCreateOrUpdate", method: "Storagecache/ImportJobsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/importJobs/{importJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.import_job_name", .Str(req.import_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("importJobName", distilled.to_value(req.import_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => import_jobs_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -950,6 +982,7 @@ pub fn invalidate_storage_target(req: InvalidateStorageTargetRequest) -> Invalid
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.InvalidateStorageTarget", method: "Storagecache/InvalidateStorageTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets/{storageTargetName}/invalidate")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone())), ("azure.storage_target_name", .Str(req.storage_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("storageTargetName", distilled.to_value(req.storage_target_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => invalidate_storage_target_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -970,6 +1003,7 @@ pub fn list_aml_filesystem_by_resource_group(req: ListAmlFilesystemByResourceGro
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListAmlFilesystemByResourceGroup", method: "Storagecache/ListAmlFilesystemByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AmlFilesystemsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1022,6 +1056,7 @@ pub fn list_aml_filesystems(req: ListAmlFilesystemsRequest) -> AmlFilesystemsLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListAmlFilesystems", method: "Storagecache/ListAmlFilesystems", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/amlFilesystems")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AmlFilesystemsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1076,6 +1111,7 @@ pub fn list_asc_usages(req: ListAscUsagesRequest) -> ResourceUsagesListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListAscUsages", method: "Storagecache/ListAscUsages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/locations/{location}/usages")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceUsagesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1132,6 +1168,7 @@ pub fn list_auto_export_job_by_aml_filesystem(req: ListAutoExportJobByAmlFilesys
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListAutoExportJobByAmlFilesystem", method: "Storagecache/ListAutoExportJobByAmlFilesystem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoExportJobs")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AutoExportJobsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1188,6 +1225,7 @@ pub fn list_auto_import_job_by_aml_filesystem(req: ListAutoImportJobByAmlFilesys
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListAutoImportJobByAmlFilesystem", method: "Storagecache/ListAutoImportJobByAmlFilesystem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoImportJobs")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AutoImportJobsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1242,6 +1280,7 @@ pub fn list_cach_by_resource_group(req: ListCachByResourceGroupRequest) -> Cache
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListCachByResourceGroup", method: "Storagecache/ListCachByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["bindPassword", "password", "primingManifestUrl"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CachesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1294,6 +1333,7 @@ pub fn list_caches(req: ListCachesRequest) -> CachesListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListCaches", method: "Storagecache/ListCaches", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/caches")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["bindPassword", "password", "primingManifestUrl"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CachesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1350,6 +1390,7 @@ pub fn list_expansion_job_by_aml_filesystem(req: ListExpansionJobByAmlFilesystem
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListExpansionJobByAmlFilesystem", method: "Storagecache/ListExpansionJobByAmlFilesystem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/expansionJobs")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExpansionJobsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1406,6 +1447,7 @@ pub fn list_import_job_by_aml_filesystem(req: ListImportJobByAmlFilesystemReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListImportJobByAmlFilesystem", method: "Storagecache/ListImportJobByAmlFilesystem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/importJobs")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImportJobsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1456,6 +1498,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ApiOperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListOperations", method: "Storagecache/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.StorageCache/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApiOperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1512,6 +1555,7 @@ pub fn list_rebalance_job_by_aml_filesystem(req: ListRebalanceJobByAmlFilesystem
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListRebalanceJobByAmlFilesystem", method: "Storagecache/ListRebalanceJobByAmlFilesystem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/rebalanceJobs")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RebalanceJobsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1564,6 +1608,7 @@ pub fn list_skus(req: ListSkusRequest) -> ResourceSkusResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListSkus", method: "Storagecache/ListSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceSkusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1620,6 +1665,7 @@ pub fn list_storage_target_by_cache(req: ListStorageTargetByCacheRequest) -> Sto
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListStorageTargetByCache", method: "Storagecache/ListStorageTargetByCache", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StorageTargetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1672,6 +1718,7 @@ pub fn list_usage_models(req: ListUsageModelsRequest) -> UsageModelsResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-08-01")? }
     let op = described(distilled.Operation { name: "Storagecache.ListUsageModels", method: "Storagecache/ListUsageModels", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StorageCache/usageModels")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UsageModelsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1741,6 +1788,7 @@ pub fn pause_cach_priming_job(req: PauseCachPrimingJobRequest) -> PauseCachPrimi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.PauseCachPrimingJob", method: "Storagecache/PauseCachPrimingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/pausePrimingJob")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => pause_cach_priming_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1772,6 +1820,7 @@ pub fn refresh_storage_targets_dns(req: RefreshStorageTargetsDnsRequest) -> Refr
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.RefreshStorageTargetsDns", method: "Storagecache/RefreshStorageTargetsDns", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets/{storageTargetName}/dnsRefresh")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone())), ("azure.storage_target_name", .Str(req.storage_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("storageTargetName", distilled.to_value(req.storage_target_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => refresh_storage_targets_dns_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1803,6 +1852,7 @@ pub fn restore_storage_target_defaults(req: RestoreStorageTargetDefaultsRequest)
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.RestoreStorageTargetDefaults", method: "Storagecache/RestoreStorageTargetDefaults", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets/{storageTargetName}/restoreDefaults")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone())), ("azure.storage_target_name", .Str(req.storage_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("storageTargetName", distilled.to_value(req.storage_target_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restore_storage_target_defaults_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1838,6 +1888,7 @@ pub fn resume_cach_priming_job(req: ResumeCachPrimingJobRequest) -> ResumeCachPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.ResumeCachPrimingJob", method: "Storagecache/ResumeCachPrimingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/resumePrimingJob")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => resume_cach_priming_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1869,6 +1920,7 @@ pub fn resume_storage_target(req: ResumeStorageTargetRequest) -> ResumeStorageTa
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.ResumeStorageTarget", method: "Storagecache/ResumeStorageTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets/{storageTargetName}/resume")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone())), ("azure.storage_target_name", .Str(req.storage_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("storageTargetName", distilled.to_value(req.storage_target_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => resume_storage_target_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1898,6 +1950,7 @@ pub fn start_cach(req: StartCachRequest) -> StartCachResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.StartCach", method: "Storagecache/StartCach", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_cach_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1934,6 +1987,7 @@ pub fn start_cach_priming_job(req: StartCachPrimingJobRequest) -> StartCachPrimi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.StartCachPrimingJob", method: "Storagecache/StartCachPrimingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/startPrimingJob")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], ["primingManifestUrl"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_cach_priming_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1963,6 +2017,7 @@ pub fn stop_cach(req: StopCachRequest) -> StopCachResponse
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.StopCach", method: "Storagecache/StopCach", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_cach_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1998,6 +2053,7 @@ pub fn stop_cach_priming_job(req: StopCachPrimingJobRequest) -> StopCachPrimingJ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.StopCachPrimingJob", method: "Storagecache/StopCachPrimingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/stopPrimingJob")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => stop_cach_priming_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2036,6 +2092,7 @@ pub fn storage_targets_create_or_update(req: StorageTargetsCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.StorageTargetsCreateOrUpdate", method: "Storagecache/StorageTargetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets/{storageTargetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone())), ("azure.storage_target_name", .Str(req.storage_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("storageTargetName", distilled.to_value(req.storage_target_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => storage_targets_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2067,6 +2124,7 @@ pub fn suspend_storage_target(req: SuspendStorageTargetRequest) -> SuspendStorag
     distilled.push_query(mut target, "api-version", "2026-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagecache.SuspendStorageTarget", method: "Storagecache/SuspendStorageTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}/storageTargets/{storageTargetName}/suspend")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone())), ("azure.storage_target_name", .Str(req.storage_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name)), ("storageTargetName", distilled.to_value(req.storage_target_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => suspend_storage_target_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2103,6 +2161,7 @@ pub fn update_aml_filesystem(req: UpdateAmlFilesystemRequest) -> UpdateAmlFilesy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.UpdateAmlFilesystem", method: "Storagecache/UpdateAmlFilesystem", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_aml_filesystem_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2141,6 +2200,7 @@ pub fn update_auto_export_job(req: UpdateAutoExportJobRequest) -> UpdateAutoExpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.UpdateAutoExportJob", method: "Storagecache/UpdateAutoExportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoExportJobs/{autoExportJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.auto_export_job_name", .Str(req.auto_export_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("autoExportJobName", distilled.to_value(req.auto_export_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_auto_export_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2179,6 +2239,7 @@ pub fn update_auto_import_job(req: UpdateAutoImportJobRequest) -> UpdateAutoImpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.UpdateAutoImportJob", method: "Storagecache/UpdateAutoImportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/autoImportJobs/{autoImportJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.auto_import_job_name", .Str(req.auto_import_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("autoImportJobName", distilled.to_value(req.auto_import_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_auto_import_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2218,6 +2279,7 @@ pub fn update_cach(req: UpdateCachRequest) -> UpdateCachResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.UpdateCach", method: "Storagecache/UpdateCach", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/caches/{cacheName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cache_name", .Str(req.cache_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("cacheName", distilled.to_value(req.cache_name))], ["bindPassword", "password", "primingManifestUrl"], ["bindPassword", "password", "primingManifestUrl"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_cach_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2255,6 +2317,7 @@ pub fn update_expansion_job(req: UpdateExpansionJobRequest) -> UpdateExpansionJo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.UpdateExpansionJob", method: "Storagecache/UpdateExpansionJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/expansionJobs/{expansionJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.expansion_job_name", .Str(req.expansion_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("expansionJobName", distilled.to_value(req.expansion_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_expansion_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2293,6 +2356,7 @@ pub fn update_import_job(req: UpdateImportJobRequest) -> UpdateImportJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.UpdateImportJob", method: "Storagecache/UpdateImportJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/importJobs/{importJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.import_job_name", .Str(req.import_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("importJobName", distilled.to_value(req.import_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_import_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2330,6 +2394,7 @@ pub fn update_rebalance_job(req: UpdateRebalanceJobRequest) -> UpdateRebalanceJo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagecache.UpdateRebalanceJob", method: "Storagecache/UpdateRebalanceJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StorageCache/amlFilesystems/{amlFilesystemName}/rebalanceJobs/{rebalanceJobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StorageCache")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.aml_filesystem_name", .Str(req.aml_filesystem_name.clone())), ("azure.rebalance_job_name", .Str(req.rebalance_job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("amlFilesystemName", distilled.to_value(req.aml_filesystem_name)), ("rebalanceJobName", distilled.to_value(req.rebalance_job_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_rebalance_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

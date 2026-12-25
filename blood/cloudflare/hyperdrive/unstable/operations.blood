@@ -28,6 +28,7 @@ pub fn bind_mtl(req: BindMtlRequest) -> BindMtlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BindMtl", method: "Hyperdrive/BindMtl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/hyperdrive/mtls/bind")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BindMtlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_hyperdrive_database_signature(req: CreateHyperdriveDatabaseSignatu
     target.push("/hyperdrive/integrationsOperations/planetScale/createDatabaseSignature")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateHyperdriveDatabaseSignature", method: "Hyperdrive/CreateHyperdriveDatabaseSignature", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/hyperdrive/integrationsOperations/planetScale/createDatabaseSignature")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], ["signature"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateHyperdriveDatabaseSignatureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

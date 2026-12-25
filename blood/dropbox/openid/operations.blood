@@ -34,6 +34,7 @@ pub fn userinfo(req: UserinfoRequest) -> OpenidUserInfoResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Dropbox.Userinfo", method: "Openid/Userinfo", system: "dropbox-api", attributes: [("url.template", .Str("/2/openid/userinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => userinfo_match(f) }, { res, mode => distilled.json_body<OpenidUserInfoResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -54,6 +54,7 @@ pub fn list_api_logs(req: ListApiLogsRequest) -> ListApiLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListApiLogs", method: "ApiLogs/ListApiLogs", system: "whop-api", attributes: [("url.template", .Str("/api_logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("operation_name", distilled.told(req.operation_name)), ("http_method", distilled.told(req.http_method)), ("status", distilled.told(req.status)), ("api_key_id", distilled.told(req.api_key_id)), ("min_duration_ms", distilled.told(req.min_duration_ms)), ("max_duration_ms", distilled.told(req.max_duration_ms)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_api_logs_match(f) }, { res, mode => distilled.json_body<ListApiLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

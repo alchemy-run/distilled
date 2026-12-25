@@ -16,6 +16,7 @@ pub fn cancel_subscription(req: CancelSubscriptionRequest) -> ()
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Coinflow.CancelSubscription", method: "MerchantSubscription/CancelSubscription", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/subscription/subscribers/{subscriptionId}")), ("coinflow.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn create_plan(req: CreatePlanRequest) -> SubscriptionPlan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreatePlan", method: "MerchantSubscription/CreatePlan", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/subscription/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<SubscriptionPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn deactivate_plan(req: DeactivatePlanRequest) -> ()
     distilled.push_label(mut target, "planId", req.plan_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Coinflow.DeactivatePlan", method: "MerchantSubscription/DeactivatePlan", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/subscription/plans/{planId}")), ("coinflow.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -75,6 +78,7 @@ pub fn get_plans(req: GetPlansRequest) -> Vec<SubscriptionPlan>
     let target: str = "/merchant/subscription/plans"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetPlans", method: "MerchantSubscription/GetPlans", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/subscription/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<SubscriptionPlan>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -90,6 +94,7 @@ pub fn get_subscription_payments(req: GetSubscriptionPaymentsRequest) -> Vec<Sub
     distilled.push_label(mut target, "subscriptionId", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetSubscriptionPayments", method: "MerchantSubscription/GetSubscriptionPayments", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/subscription/subscribers/{subscriptionId}")), ("coinflow.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<SubscriptionPayment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -106,6 +111,7 @@ pub fn get_subscriptions(req: GetSubscriptionsRequest) -> Vec<SubscriptionDispla
     target.push("/subscribers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetSubscriptions", method: "MerchantSubscription/GetSubscriptions", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/subscription/plans/{planId}/subscribers")), ("coinflow.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<SubscriptionDisplay>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -136,6 +142,7 @@ pub fn update_plan(req: UpdatePlanRequest) -> SubscriptionPlan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.UpdatePlan", method: "MerchantSubscription/UpdatePlan", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/subscription/plans/{planId}")), ("coinflow.plan_id", .Str(req.plan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<SubscriptionPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

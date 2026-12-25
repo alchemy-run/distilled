@@ -18,6 +18,7 @@ pub fn delete_image(req: DeleteImageRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/images/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.DeleteImage", method: "Images/DeleteImage", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn get_image(req: GetImageRequest) -> GetImageResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/images/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetImage", method: "Images/GetImage", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListImages", method: "Images/ListImages", system: "hetzner-api", attributes: [("url.template", .Str("/images"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sort", distilled.told(req.sort)), ("type", distilled.told(req.r#type)), ("status", distilled.told(req.status)), ("bound_to", distilled.told(req.bound_to)), ("include_deprecated", distilled.told(req.include_deprecated)), ("name", distilled.told(req.name)), ("label_selector", distilled.told(req.label_selector)), ("architecture", distilled.told(req.architecture)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -141,6 +144,7 @@ pub fn update_image(req: UpdateImageRequest) -> UpdateImageResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/images/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.UpdateImage", method: "Images/UpdateImage", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<UpdateImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

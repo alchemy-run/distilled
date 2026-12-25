@@ -36,6 +36,7 @@ pub fn create_notification_custom(req: CreateNotificationCustomRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationCustom", method: "Notification/CreateNotificationCustom", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createCustom"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_custom_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn create_notification_discord(req: CreateNotificationDiscordRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationDiscord", method: "Notification/CreateNotificationDiscord", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createDiscord"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_discord_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn create_notification_email(req: CreateNotificationEmailRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationEmail", method: "Notification/CreateNotificationEmail", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createEmail"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_email_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn create_notification_gotify(req: CreateNotificationGotifyRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationGotify", method: "Notification/CreateNotificationGotify", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createGotify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["appToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_gotify_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +201,7 @@ pub fn create_notification_lark(req: CreateNotificationLarkRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationLark", method: "Notification/CreateNotificationLark", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createLark"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_lark_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +242,7 @@ pub fn create_notification_mattermost(req: CreateNotificationMattermostRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationMattermost", method: "Notification/CreateNotificationMattermost", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createMattermost"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_mattermost_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +284,7 @@ pub fn create_notification_ntfy(req: CreateNotificationNtfyRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationNtfy", method: "Notification/CreateNotificationNtfy", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createNtfy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_ntfy_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +327,7 @@ pub fn create_notification_pushover(req: CreateNotificationPushoverRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationPushover", method: "Notification/CreateNotificationPushover", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createPushover"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_pushover_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +368,7 @@ pub fn create_notification_resend(req: CreateNotificationResendRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationResend", method: "Notification/CreateNotificationResend", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createResend"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_resend_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +408,7 @@ pub fn create_notification_slack(req: CreateNotificationSlackRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationSlack", method: "Notification/CreateNotificationSlack", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createSlack"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_slack_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +447,7 @@ pub fn create_notification_teams(req: CreateNotificationTeamsRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationTeams", method: "Notification/CreateNotificationTeams", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createTeams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_teams_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +488,7 @@ pub fn create_notification_telegram(req: CreateNotificationTelegramRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateNotificationTelegram", method: "Notification/CreateNotificationTelegram", system: "dokploy-api", attributes: [("url.template", .Str("/notification.createTelegram"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["botToken"], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_telegram_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +518,7 @@ pub fn delete_notification(req: DeleteNotificationRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteNotification", method: "Notification/DeleteNotification", system: "dokploy-api", attributes: [("url.template", .Str("/notification.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +544,7 @@ pub fn get_notification(req: GetNotificationRequest) -> std.json.Value
     distilled.push_query(mut target, "notificationId", req.notification_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetNotification", method: "Notification/GetNotification", system: "dokploy-api", attributes: [("url.template", .Str("/notification.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("notificationId", distilled.to_value(req.notification_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +570,7 @@ pub fn get_notification_email_providers(req: GetNotificationEmailProvidersReques
     let target: str = "/notification.getEmailProviders"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetNotificationEmailProviders", method: "Notification/GetNotificationEmailProviders", system: "dokploy-api", attributes: [("url.template", .Str("/notification.getEmailProviders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_email_providers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +596,7 @@ pub fn list_notifications(req: ListNotificationsRequest) -> std.json.Value
     let target: str = "/notification.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListNotifications", method: "Notification/ListNotifications", system: "dokploy-api", attributes: [("url.template", .Str("/notification.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notifications_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +628,7 @@ pub fn test_notification_custom_connection(req: TestNotificationCustomConnection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationCustomConnection", method: "Notification/TestNotificationCustomConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testCustomConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_custom_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +659,7 @@ pub fn test_notification_discord_connection(req: TestNotificationDiscordConnecti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationDiscordConnection", method: "Notification/TestNotificationDiscordConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testDiscordConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_discord_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -676,6 +694,7 @@ pub fn test_notification_email_connection(req: TestNotificationEmailConnectionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationEmailConnection", method: "Notification/TestNotificationEmailConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testEmailConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_email_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +727,7 @@ pub fn test_notification_gotify_connection(req: TestNotificationGotifyConnection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationGotifyConnection", method: "Notification/TestNotificationGotifyConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testGotifyConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["appToken"], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_gotify_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -737,6 +757,7 @@ pub fn test_notification_lark_connection(req: TestNotificationLarkConnectionRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationLarkConnection", method: "Notification/TestNotificationLarkConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testLarkConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_lark_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +789,7 @@ pub fn test_notification_mattermost_connection(req: TestNotificationMattermostCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationMattermostConnection", method: "Notification/TestNotificationMattermostConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testMattermostConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_mattermost_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -800,6 +822,7 @@ pub fn test_notification_ntfy_connection(req: TestNotificationNtfyConnectionRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationNtfyConnection", method: "Notification/TestNotificationNtfyConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testNtfyConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_ntfy_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -833,6 +856,7 @@ pub fn test_notification_pushover_connection(req: TestNotificationPushoverConnec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationPushoverConnection", method: "Notification/TestNotificationPushoverConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testPushoverConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiToken"], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_pushover_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -864,6 +888,7 @@ pub fn test_notification_resend_connection(req: TestNotificationResendConnection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationResendConnection", method: "Notification/TestNotificationResendConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testResendConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_resend_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +919,7 @@ pub fn test_notification_slack_connection(req: TestNotificationSlackConnectionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationSlackConnection", method: "Notification/TestNotificationSlackConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testSlackConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_slack_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +949,7 @@ pub fn test_notification_teams_connection(req: TestNotificationTeamsConnectionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationTeamsConnection", method: "Notification/TestNotificationTeamsConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testTeamsConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_teams_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +981,7 @@ pub fn test_notification_telegram_connection(req: TestNotificationTelegramConnec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.TestNotificationTelegramConnection", method: "Notification/TestNotificationTelegramConnection", system: "dokploy-api", attributes: [("url.template", .Str("/notification.testTelegramConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["botToken"], [], []) }
     match move distilled.execute(op, to, call, { f => test_notification_telegram_connection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1024,7 @@ pub fn update_notification_custom(req: UpdateNotificationCustomRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationCustom", method: "Notification/UpdateNotificationCustom", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateCustom"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_custom_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1067,7 @@ pub fn update_notification_discord(req: UpdateNotificationDiscordRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationDiscord", method: "Notification/UpdateNotificationDiscord", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateDiscord"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_discord_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1114,7 @@ pub fn update_notification_email(req: UpdateNotificationEmailRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationEmail", method: "Notification/UpdateNotificationEmail", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateEmail"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_email_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1128,6 +1159,7 @@ pub fn update_notification_gotify(req: UpdateNotificationGotifyRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationGotify", method: "Notification/UpdateNotificationGotify", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateGotify"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["appToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_gotify_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1201,7 @@ pub fn update_notification_lark(req: UpdateNotificationLarkRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationLark", method: "Notification/UpdateNotificationLark", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateLark"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_lark_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1245,7 @@ pub fn update_notification_mattermost(req: UpdateNotificationMattermostRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationMattermost", method: "Notification/UpdateNotificationMattermost", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateMattermost"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_mattermost_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1290,7 @@ pub fn update_notification_ntfy(req: UpdateNotificationNtfyRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationNtfy", method: "Notification/UpdateNotificationNtfy", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateNtfy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["accessToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_ntfy_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1301,6 +1336,7 @@ pub fn update_notification_pushover(req: UpdateNotificationPushoverRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationPushover", method: "Notification/UpdateNotificationPushover", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updatePushover"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_pushover_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1344,6 +1380,7 @@ pub fn update_notification_resend(req: UpdateNotificationResendRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationResend", method: "Notification/UpdateNotificationResend", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateResend"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_resend_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1423,7 @@ pub fn update_notification_slack(req: UpdateNotificationSlackRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationSlack", method: "Notification/UpdateNotificationSlack", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateSlack"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_slack_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1465,7 @@ pub fn update_notification_teams(req: UpdateNotificationTeamsRequest) -> std.jso
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationTeams", method: "Notification/UpdateNotificationTeams", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateTeams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_teams_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1470,6 +1509,7 @@ pub fn update_notification_telegram(req: UpdateNotificationTelegramRequest) -> s
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateNotificationTelegram", method: "Notification/UpdateNotificationTelegram", system: "dokploy-api", attributes: [("url.template", .Str("/notification.updateTelegram"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["botToken"], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_telegram_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

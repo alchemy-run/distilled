@@ -32,6 +32,7 @@ pub fn accept_information_request_evidence(req: AcceptInformationRequestEvidence
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.AcceptInformationRequestEvidence", method: "AuditorApi/AcceptInformationRequestEvidence", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/accept-evidence")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<InformationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_auditor(req: CreateAuditorRequest) -> Auditor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.CreateAuditor", method: "AuditorApi/CreateAuditor", system: "vanta-api", attributes: [("url.template", .Str("/auditors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<Auditor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn create_comment_for_audit_evidence(req: CreateCommentForAuditEvidenceReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.CreateCommentForAuditEvidence", method: "AuditorApi/CreateCommentForAuditEvidence", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/evidence/{auditEvidenceId}/comments")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.audit_evidence_id", .Str(req.audit_evidence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("auditEvidenceId", distilled.to_value(req.audit_evidence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn create_comment_for_control(req: CreateCommentForControlRequest) -> AuditC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.CreateCommentForControl", method: "AuditorApi/CreateCommentForControl", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/controls/{controlId}/comments")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.control_id", .Str(req.control_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("controlId", distilled.to_value(req.control_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<AuditControlComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn create_comment_for_information_request(req: CreateCommentForInformationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.CreateCommentForInformationRequest", method: "AuditorApi/CreateCommentForInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/comments")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<InformationRequestComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -169,6 +174,7 @@ pub fn create_custom_control(req: CreateCustomControlRequest) -> AuditorApiContr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.CreateCustomControl", method: "AuditorApi/CreateCustomControl", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/controls/custom-controls")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<AuditorApiControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -198,6 +204,7 @@ pub fn create_custom_evidence_request(req: CreateCustomEvidenceRequestRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.CreateCustomEvidenceRequest", method: "AuditorApi/CreateCustomEvidenceRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/evidence/custom-evidence-requests")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<CustomEvidenceRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -234,6 +241,7 @@ pub fn create_information_request(req: CreateInformationRequestRequest) -> Infor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.CreateInformationRequest", method: "AuditorApi/CreateInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<InformationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -262,6 +270,7 @@ pub fn delete_comment_for_control(req: DeleteCommentForControlRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.DeleteCommentForControl", method: "AuditorApi/DeleteCommentForControl", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/controls/{controlId}/comments/{commentId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.control_id", .Str(req.control_id.clone())), ("vanta.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("controlId", distilled.to_value(req.control_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -290,6 +299,7 @@ pub fn delete_comment_for_information_request(req: DeleteCommentForInformationRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.DeleteCommentForInformationRequest", method: "AuditorApi/DeleteCommentForInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/comments/{commentId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone())), ("vanta.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -314,6 +324,7 @@ pub fn delete_information_request(req: DeleteInformationRequestRequest) -> ()
     distilled.push_label(mut target, "requestId", req.request_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vanta.DeleteInformationRequest", method: "AuditorApi/DeleteInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -346,6 +357,7 @@ pub fn delete_information_request_auditor_file(req: DeleteInformationRequestAudi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.DeleteInformationRequestAuditorFile", method: "AuditorApi/DeleteInformationRequestAuditorFile", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/auditor-files/{auditorFileId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone())), ("vanta.auditor_file_id", .Str(req.auditor_file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("auditorFileId", distilled.to_value(req.auditor_file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -382,6 +394,7 @@ pub fn duplicate(req: DuplicateRequest) -> Audit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.Duplicate", method: "AuditorApi/Duplicate", system: "vanta-api", attributes: [("url.template", .Str("/audits/duplicate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<Audit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -416,6 +429,7 @@ pub fn flag_information_request_evidence(req: FlagInformationRequestEvidenceRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.FlagInformationRequestEvidence", method: "AuditorApi/FlagInformationRequestEvidence", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/flag-evidence")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<InformationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -437,6 +451,7 @@ pub fn get_audit(req: GetAuditRequest) -> Audit
     distilled.push_label(mut target, "auditId", req.audit_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetAudit", method: "AuditorApi/GetAudit", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<Audit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -461,6 +476,7 @@ pub fn get_audit_evidence(req: GetAuditEvidenceRequest) -> Evidence
     distilled.push_label(mut target, "auditEvidenceId", req.audit_evidence_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetAuditEvidence", method: "AuditorApi/GetAuditEvidence", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/evidence/{auditEvidenceId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.audit_evidence_id", .Str(req.audit_evidence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("auditEvidenceId", distilled.to_value(req.audit_evidence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<Evidence>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -486,6 +502,7 @@ pub fn get_audit_evidence_comment(req: GetAuditEvidenceCommentRequest) -> Commen
     distilled.push_label(mut target, "commentId", req.comment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetAuditEvidenceComment", method: "AuditorApi/GetAuditEvidenceComment", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/evidence/{auditEvidenceId}/comments/{commentId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.audit_evidence_id", .Str(req.audit_evidence_id.clone())), ("vanta.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("auditEvidenceId", distilled.to_value(req.audit_evidence_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -513,6 +530,7 @@ pub fn get_comment_for_information_request(req: GetCommentForInformationRequestR
     distilled.push_label(mut target, "commentId", req.comment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetCommentForInformationRequest", method: "AuditorApi/GetCommentForInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/comments/{commentId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone())), ("vanta.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<InformationRequestComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -534,6 +552,7 @@ pub fn get_framework_codes(req: GetFrameworkCodesRequest) -> FrameworkCodes
     target.push("/framework-codes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetFrameworkCodes", method: "AuditorApi/GetFrameworkCodes", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/framework-codes")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<FrameworkCodes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -556,6 +575,7 @@ pub fn get_information_request(req: GetInformationRequestRequest) -> Information
     distilled.push_label(mut target, "requestId", req.request_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetInformationRequest", method: "AuditorApi/GetInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<InformationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -584,6 +604,7 @@ pub fn get_information_request_evidence(req: GetInformationRequestEvidenceReques
     distilled.push_label(mut target, "evidenceId", req.evidence_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetInformationRequestEvidence", method: "AuditorApi/GetInformationRequestEvidence", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/evidence/{evidenceId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone())), ("vanta.evidence_id", .Str(req.evidence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("evidenceId", distilled.to_value(req.evidence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<InformationRequestEvidence>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -612,6 +633,7 @@ pub fn get_information_request_test_snapshot_evidence_detail(req: GetInformation
     target.push("/test-snapshot")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetInformationRequestTestSnapshotEvidenceDetail", method: "AuditorApi/GetInformationRequestTestSnapshotEvidenceDetail", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/evidence/{evidenceId}/test-snapshot")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone())), ("vanta.evidence_id", .Str(req.evidence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("evidenceId", distilled.to_value(req.evidence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<VantaTestSnapshotEvidenceDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -633,6 +655,7 @@ pub fn get_organization_information(req: GetOrganizationInformationRequest) -> A
     target.push("/organization/information")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetOrganizationInformation", method: "AuditorApi/GetOrganizationInformation", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/organization/information")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<AuditOrganizationInformation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -656,6 +679,7 @@ pub fn get_organization_notifications(req: GetOrganizationNotificationsRequest) 
     target.push("/organization/notifications")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.GetOrganizationNotifications", method: "AuditorApi/GetOrganizationNotifications", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/organization/notifications")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<AuditOrganizationNotifications>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -690,6 +714,7 @@ pub fn list_account_access_services(req: ListAccountAccessServicesRequest) -> Pa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListAccountAccessServices", method: "AuditorApi/ListAccountAccessServices", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/personnel/account-access/services")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseAccountAccessService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -716,6 +741,7 @@ pub fn list_audit_comments(req: ListAuditCommentsRequest) -> PaginatedResponseCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListAuditComments", method: "AuditorApi/ListAuditComments", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/comments")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("changedSinceDate", distilled.told(req.changed_since_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -745,6 +771,7 @@ pub fn list_audit_controls(req: ListAuditControlsRequest) -> PaginatedResponseAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListAuditControls", method: "AuditorApi/ListAuditControls", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/controls")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("externalIdMatchesAny", distilled.told(req.external_id_matches_any)), ("segmentIdsMatchesAny", distilled.told(req.segment_ids_matches_any))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseAuditorControl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -771,6 +798,7 @@ pub fn list_audit_evidence(req: ListAuditEvidenceRequest) -> PaginatedResponseEv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListAuditEvidence", method: "AuditorApi/ListAuditEvidence", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/evidence")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("changedSinceDate", distilled.told(req.changed_since_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseEvidence>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -800,6 +828,7 @@ pub fn list_audit_evidence_urls(req: ListAuditEvidenceUrlsRequest) -> PaginatedR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListAuditEvidenceUrls", method: "AuditorApi/ListAuditEvidenceUrls", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/evidence/{auditEvidenceId}/urls")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.audit_evidence_id", .Str(req.audit_evidence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("auditEvidenceId", distilled.to_value(req.audit_evidence_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseEvidenceUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -861,6 +890,7 @@ pub fn list_audit_issues(req: ListAuditIssuesRequest) -> PaginatedResponseIssueS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListAuditIssues", method: "AuditorApi/ListAuditIssues", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/issues/items")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("search", distilled.told(req.search)), ("snapshotIdMatchesAny", distilled.told(req.snapshot_id_matches_any)), ("createdAfterDate", distilled.told(req.created_after_date)), ("createdBeforeDate", distilled.told(req.created_before_date)), ("detectedAfterDate", distilled.told(req.detected_after_date)), ("detectedBeforeDate", distilled.told(req.detected_before_date)), ("orderBy", distilled.told(req.order_by)), ("orderDirection", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseIssueSnapshotItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -906,6 +936,7 @@ pub fn list_audit_risks(req: ListAuditRisksRequest) -> PaginatedResponseAuditRis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListAuditRisks", method: "AuditorApi/ListAuditRisks", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/risks/{snapshotId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.snapshot_id", .Str(req.snapshot_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("snapshotId", distilled.to_value(req.snapshot_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("search", distilled.told(req.search)), ("orderBy", distilled.told(req.order_by)), ("orderDirection", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseAuditRisk>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -939,6 +970,7 @@ pub fn list_audits(req: ListAuditsRequest) -> PaginatedResponseAudit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListAudits", method: "AuditorApi/ListAudits", system: "vanta-api", attributes: [("url.template", .Str("/audits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("changedSinceDate", distilled.told(req.changed_since_date)), ("isActiveAudit", distilled.told(req.is_active_audit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseAudit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -971,6 +1003,7 @@ pub fn list_audit_snapshots(req: ListAuditSnapshotsRequest) -> PaginatedResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListAuditSnapshots", method: "AuditorApi/ListAuditSnapshots", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/issues/snapshots")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseIssueSnapshotMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1018,6 +1051,7 @@ pub fn list_code_changes(req: ListCodeChangesRequest) -> PaginatedResponseCodeCh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListCodeChanges", method: "AuditorApi/ListCodeChanges", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/assets/code-changes")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("search", distilled.told(req.search)), ("sourcesMatchesAny", distilled.told(req.sources_matches_any)), ("closedAfterDate", distilled.told(req.closed_after_date)), ("closedBeforeDate", distilled.told(req.closed_before_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseCodeChange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1057,6 +1091,7 @@ pub fn list_comments_for_control(req: ListCommentsForControlRequest) -> Paginate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListCommentsForControl", method: "AuditorApi/ListCommentsForControl", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/controls/{controlId}/comments")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.control_id", .Str(req.control_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("controlId", distilled.to_value(req.control_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("changedSinceDate", distilled.told(req.changed_since_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseAuditControlComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1097,6 +1132,7 @@ pub fn list_comments_for_information_request(req: ListCommentsForInformationRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListCommentsForInformationRequest", method: "AuditorApi/ListCommentsForInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/comments")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("changedSinceDate", distilled.told(req.changed_since_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseInformationRequestComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1139,6 +1175,7 @@ pub fn list_information_request_activity(req: ListInformationRequestActivityRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListInformationRequestActivity", method: "AuditorApi/ListInformationRequestActivity", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/activity")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("changedSinceDate", distilled.told(req.changed_since_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseInformationRequestActivityLog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1167,6 +1204,7 @@ pub fn list_information_request_auditor_files(req: ListInformationRequestAuditor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListInformationRequestAuditorFiles", method: "AuditorApi/ListInformationRequestAuditorFiles", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/auditor-files")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseInformationRequestAuditorFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1216,6 +1254,7 @@ pub fn list_information_request_evidence(req: ListInformationRequestEvidenceRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListInformationRequestEvidence", method: "AuditorApi/ListInformationRequestEvidence", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/evidence")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("changedSinceDate", distilled.told(req.changed_since_date)), ("evidenceTypeMatchesAny", distilled.told(req.evidence_type_matches_any))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseInformationRequestEvidence>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1267,6 +1306,7 @@ pub fn list_information_requests(req: ListInformationRequestsRequest) -> Paginat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListInformationRequests", method: "AuditorApi/ListInformationRequests", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("changedSinceDate", distilled.told(req.changed_since_date)), ("segmentIdsMatchesAny", distilled.told(req.segment_ids_matches_any))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseInformationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1300,6 +1340,7 @@ pub fn list_information_requests_for_control(req: ListInformationRequestsForCont
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListInformationRequestsForControl", method: "AuditorApi/ListInformationRequestsForControl", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/controls/{controlId}/information-requests")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.control_id", .Str(req.control_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("controlId", distilled.to_value(req.control_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseInformationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1330,6 +1371,7 @@ pub fn list_information_request_test_snapshot_raw_data(req: ListInformationReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListInformationRequestTestSnapshotRawData", method: "AuditorApi/ListInformationRequestTestSnapshotRawData", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/evidence/{evidenceId}/test-snapshot/raw-data")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone())), ("vanta.evidence_id", .Str(req.evidence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("evidenceId", distilled.to_value(req.evidence_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseVantaTestSnapshotRawTestDataPageRow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1373,6 +1415,7 @@ pub fn list_integrations(req: ListIntegrationsRequest) -> PaginatedResponseAudit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListIntegrations", method: "AuditorApi/ListIntegrations", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/integrations")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("search", distilled.told(req.search)), ("tagsMatchesAny", distilled.told(req.tags_matches_any)), ("categoriesMatchesAny", distilled.told(req.categories_matches_any))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseAuditIntegration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1424,6 +1467,7 @@ pub fn list_personnel_account_access(req: ListPersonnelAccountAccessRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListPersonnelAccountAccess", method: "AuditorApi/ListPersonnelAccountAccess", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/personnel/account-access/{serviceId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("serviceId", distilled.to_value(req.service_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseAccountAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1470,6 +1514,7 @@ pub fn list_personnel_groups(req: ListPersonnelGroupsRequest) -> PaginatedRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListPersonnelGroups", method: "AuditorApi/ListPersonnelGroups", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/personnel/groups")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("search", distilled.told(req.search)), ("sourcesMatchesAny", distilled.told(req.sources_matches_any)), ("orderBy", distilled.told(req.order_by)), ("orderDirection", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponsePersonnelGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1518,6 +1563,7 @@ pub fn list_personnel_people(req: ListPersonnelPeopleRequest) -> PaginatedRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListPersonnelPeople", method: "AuditorApi/ListPersonnelPeople", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/personnel/people")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("search", distilled.told(req.search)), ("status", distilled.told(req.status)), ("groupsMatchesAny", distilled.told(req.groups_matches_any)), ("orderBy", distilled.told(req.order_by)), ("orderDirection", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponsePersonnelPerson>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1551,6 +1597,7 @@ pub fn list_risk_snapshots(req: ListRiskSnapshotsRequest) -> PaginatedResponseRi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListRiskSnapshots", method: "AuditorApi/ListRiskSnapshots", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/risks/snapshots")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseRiskSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1570,6 +1617,7 @@ pub fn list_share_information_request(req: ListShareInformationRequestRequest) -
     target.push("/share-information-request-list")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vanta.ListShareInformationRequest", method: "AuditorApi/ListShareInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/share-information-request-list")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<Audit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1618,6 +1666,7 @@ pub fn list_vendors(req: ListVendorsRequest) -> PaginatedResponseAuditVendor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vanta.ListVendors", method: "AuditorApi/ListVendors", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/managed-vendors")), ("vanta.audit_id", .Str(req.audit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("pageSize", distilled.told(req.page_size)), ("pageCursor", distilled.told(req.page_cursor)), ("search", distilled.told(req.search)), ("vendorStatusesMatchesAny", distilled.told(req.vendor_statuses_matches_any)), ("inherentRiskMatchesAny", distilled.told(req.inherent_risk_matches_any)), ("orderBy", distilled.told(req.order_by)), ("orderDirection", distilled.told(req.order_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponseAuditVendor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1641,6 +1690,7 @@ pub fn update_audit_evidence(req: UpdateAuditEvidenceRequest) -> Evidence
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.UpdateAuditEvidence", method: "AuditorApi/UpdateAuditEvidence", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/evidence/{auditEvidenceId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.audit_evidence_id", .Str(req.audit_evidence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("auditEvidenceId", distilled.to_value(req.audit_evidence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<Evidence>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1670,6 +1720,7 @@ pub fn update_comment_for_control(req: UpdateCommentForControlRequest) -> AuditC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.UpdateCommentForControl", method: "AuditorApi/UpdateCommentForControl", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/controls/{controlId}/comments/{commentId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.control_id", .Str(req.control_id.clone())), ("vanta.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("controlId", distilled.to_value(req.control_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<AuditControlComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1699,6 +1750,7 @@ pub fn update_comment_for_information_request(req: UpdateCommentForInformationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.UpdateCommentForInformationRequest", method: "AuditorApi/UpdateCommentForInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/comments/{commentId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone())), ("vanta.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<InformationRequestComment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1735,6 +1787,7 @@ pub fn update_information_request(req: UpdateInformationRequestRequest) -> Infor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.UpdateInformationRequest", method: "AuditorApi/UpdateInformationRequest", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<InformationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -1786,6 +1839,7 @@ pub fn upload_finalize_information_request_auditor_file(req: UploadFinalizeInfor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.UploadFinalizeInformationRequestAuditorFile", method: "AuditorApi/UploadFinalizeInformationRequestAuditorFile", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/auditor-files/uploads/finalize")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_finalize_information_request_auditor_file_match(f) }, { res, mode => distilled.json_body<UploadedAuditorFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1846,6 +1900,7 @@ pub fn upload_initiate_information_request_auditor_file(req: UploadInitiateInfor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.UploadInitiateInformationRequestAuditorFile", method: "AuditorApi/UploadInitiateInformationRequestAuditorFile", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/information-requests/{requestId}/auditor-files/uploads")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.request_id", .Str(req.request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_initiate_information_request_auditor_file_match(f) }, { res, mode => distilled.json_body<AuditorFileUploadGrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1891,6 +1946,7 @@ pub fn upsert_assessment_for_control(req: UpsertAssessmentForControlRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.UpsertAssessmentForControl", method: "AuditorApi/UpsertAssessmentForControl", system: "vanta-api", attributes: [("url.template", .Str("/audits/{auditId}/controls/{controlId}/assessment")), ("vanta.audit_id", .Str(req.audit_id.clone())), ("vanta.control_id", .Str(req.control_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("auditId", distilled.to_value(req.audit_id)), ("controlId", distilled.to_value(req.control_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { res, mode => distilled.json_body<AuditorControlAssessment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)

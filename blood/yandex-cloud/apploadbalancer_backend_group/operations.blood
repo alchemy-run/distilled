@@ -25,6 +25,7 @@ pub fn add_backend(req: AddBackendRequest) -> AddBackendResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddBackend", method: "BackendGroupService/AddBackend", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/backendGroups/{backendGroupId}:addBackend")), ("yandex_cloud.backend_group_id", .Str(req.backend_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backendGroupId", distilled.to_value(req.backend_group_id))], ["plaintext"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddBackendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn create_backend_group(req: CreateBackendGroupRequest) -> CreateBackendGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateBackendGroup", method: "BackendGroupService/CreateBackendGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/backendGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["plaintext"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateBackendGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn delete_backend_group(req: DeleteBackendGroupRequest) -> DeleteBackendGrou
     distilled.push_label(mut target, "backendGroupId", req.backend_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteBackendGroup", method: "BackendGroupService/DeleteBackendGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/backendGroups/{backendGroupId}")), ("yandex_cloud.backend_group_id", .Str(req.backend_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backendGroupId", distilled.to_value(req.backend_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteBackendGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn get_backend_group(req: GetBackendGroupRequest) -> GetBackendGroupResponse
     distilled.push_label(mut target, "backendGroupId", req.backend_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetBackendGroup", method: "BackendGroupService/GetBackendGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/backendGroups/{backendGroupId}")), ("yandex_cloud.backend_group_id", .Str(req.backend_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backendGroupId", distilled.to_value(req.backend_group_id))], [], ["plaintext"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetBackendGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -108,6 +112,7 @@ pub fn list_backend_groups(req: ListBackendGroupsRequest) -> ListBackendGroupsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBackendGroups", method: "BackendGroupService/ListBackendGroups", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/backendGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], ["plaintext"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBackendGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -164,6 +169,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "BackendGroupService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/backendGroups/{backendGroupId}/operations")), ("yandex_cloud.backend_group_id", .Str(req.backend_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backendGroupId", distilled.to_value(req.backend_group_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -220,6 +226,7 @@ pub fn remove_backend(req: RemoveBackendRequest) -> RemoveBackendResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveBackend", method: "BackendGroupService/RemoveBackend", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/backendGroups/{backendGroupId}:removeBackend")), ("yandex_cloud.backend_group_id", .Str(req.backend_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backendGroupId", distilled.to_value(req.backend_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveBackendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -245,6 +252,7 @@ pub fn update_backend(req: UpdateBackendRequest) -> UpdateBackendResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateBackend", method: "BackendGroupService/UpdateBackend", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/backendGroups/{backendGroupId}:updateBackend")), ("yandex_cloud.backend_group_id", .Str(req.backend_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backendGroupId", distilled.to_value(req.backend_group_id))], ["plaintext"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateBackendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -272,6 +280,7 @@ pub fn update_backend_group(req: UpdateBackendGroupRequest) -> UpdateBackendGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateBackendGroup", method: "BackendGroupService/UpdateBackendGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/backendGroups/{backendGroupId}")), ("yandex_cloud.backend_group_id", .Str(req.backend_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backendGroupId", distilled.to_value(req.backend_group_id))], ["plaintext"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateBackendGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

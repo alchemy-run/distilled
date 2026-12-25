@@ -30,6 +30,7 @@ pub fn create_node(req: CreateNodeRequest) -> CreateNodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateNode", method: "Mesh/CreateNode", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_node_match(f) }, { res, mode => distilled.json_body<CreateNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn create_node_hostname(req: CreateNodeHostnameRequest) -> CreateNodeHostnam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateNodeHostname", method: "Mesh/CreateNodeHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateNodeHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn delete_node(req: DeleteNodeRequest) -> DeleteNodeResponse
     distilled.push_label(mut target, "tunnel_id", req.tunnel_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteNode", method: "Mesh/DeleteNode", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_node_match(f) }, { res, mode => distilled.json_body<DeleteNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +110,7 @@ pub fn delete_node_hostname(req: DeleteNodeHostnameRequest) -> DeleteNodeHostnam
     distilled.push_label(mut target, "hostname_id", req.hostname_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteNodeHostname", method: "Mesh/DeleteNodeHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone())), ("cloudflare.hostname_id", .Str(req.hostname_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id)), ("hostname_id", distilled.to_value(req.hostname_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteNodeHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn edit_node(req: EditNodeRequest) -> EditNodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditNode", method: "Mesh/EditNode", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id))], ["tunnel_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => edit_node_match(f) }, { res, mode => distilled.json_body<EditNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +176,7 @@ pub fn edit_node_hostname(req: EditNodeHostnameRequest) -> EditNodeHostnameRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditNodeHostname", method: "Mesh/EditNodeHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone())), ("cloudflare.hostname_id", .Str(req.hostname_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id)), ("hostname_id", distilled.to_value(req.hostname_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditNodeHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -197,6 +203,7 @@ pub fn failover_node(req: FailoverNodeRequest) -> Option<std.json.Value>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.FailoverNode", method: "Mesh/FailoverNode", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/failover")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -221,6 +228,7 @@ pub fn get_node(req: GetNodeRequest) -> GetNodeResponse
     distilled.push_label(mut target, "tunnel_id", req.tunnel_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNode", method: "Mesh/GetNode", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_match(f) }, { res, mode => distilled.json_body<GetNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +251,7 @@ pub fn get_node_configuration(req: GetNodeConfigurationRequest) -> GetNodeConfig
     target.push("/configurations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNodeConfiguration", method: "Mesh/GetNodeConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/configurations")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetNodeConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -262,6 +271,7 @@ pub fn get_node_connector(req: GetNodeConnectorRequest) -> GetNodeConnectorRespo
     distilled.push_label(mut target, "connector_id", req.connector_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNodeConnector", method: "Mesh/GetNodeConnector", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/connectors/{connector_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone())), ("cloudflare.connector_id", .Str(req.connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id)), ("connector_id", distilled.to_value(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetNodeConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -281,6 +291,7 @@ pub fn get_node_hostname(req: GetNodeHostnameRequest) -> GetNodeHostnameResponse
     distilled.push_label(mut target, "hostname_id", req.hostname_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetNodeHostname", method: "Mesh/GetNodeHostname", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames/{hostname_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone())), ("cloudflare.hostname_id", .Str(req.hostname_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id)), ("hostname_id", distilled.to_value(req.hostname_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetNodeHostnameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -306,6 +317,7 @@ pub fn get_node_token(req: GetNodeTokenRequest) -> Option<str>
     target.push("/token")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Cloudflare.GetNodeToken", method: "Mesh/GetNodeToken", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/token")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_node_token_match(f) }, { res, mode => distilled.optional_text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +340,7 @@ pub fn list_node_connections(req: ListNodeConnectionsRequest) -> Option<Vec<Tunn
     target.push("/connections")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNodeConnections", method: "Mesh/ListNodeConnections", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/connections")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<TunnelWarpConnectorClient>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -365,6 +378,7 @@ priv fn list_node_hostnames_linked(req: ListNodeHostnamesRequest) -> (Option<Vec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNodeHostnames", method: "Mesh/ListNodeHostnames", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/hostnames")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id)), ("hostname", distilled.told(req.hostname)), ("canonical", distilled.told(req.canonical)), ("is_deleted", distilled.told(req.is_deleted)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_node_hostnames_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -464,6 +478,7 @@ priv fn list_nodes_linked(req: ListNodesRequest) -> (Option<Vec<WarpConnectorTun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNodes", method: "Mesh/ListNodes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("name", distilled.told(req.name)), ("is_deleted", distilled.told(req.is_deleted)), ("existed_at", distilled.told(req.existed_at)), ("uuid", distilled.told(req.uuid)), ("was_active_at", distilled.told(req.was_active_at)), ("was_inactive_at", distilled.told(req.was_inactive_at)), ("include_prefix", distilled.told(req.include_prefix)), ("exclude_prefix", distilled.told(req.exclude_prefix)), ("status", distilled.told(req.status)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_nodes_match(f) }, { res, mode => list_nodes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +549,7 @@ pub fn replace_node_configuration(req: ReplaceNodeConfigurationRequest) -> Repla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceNodeConfiguration", method: "Mesh/ReplaceNodeConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/warp_connector/{tunnel_id}/configurations")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.tunnel_id", .Str(req.tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("tunnel_id", distilled.to_value(req.tunnel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceNodeConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

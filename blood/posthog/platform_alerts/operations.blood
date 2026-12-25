@@ -31,6 +31,7 @@ pub fn create_platform_alert(req: CreatePlatformAlertRequest) -> PlatformAlertCo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreatePlatformAlert", method: "PlatformAlerts/CreatePlatformAlert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platform_alert_match(f) }, { res, mode => distilled.json_body<PlatformAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn create_platform_alerts_destination(req: CreatePlatformAlertsDestinationRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreatePlatformAlertsDestination", method: "PlatformAlerts/CreatePlatformAlertsDestination", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/destinations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platform_alerts_destination_match(f) }, { res, mode => distilled.json_body<PlatformAlertDestination>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn create_platform_alerts_snooze(req: CreatePlatformAlertsSnoozeRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreatePlatformAlertsSnooze", method: "PlatformAlerts/CreatePlatformAlertsSnooze", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/snooze/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platform_alerts_snooze_match(f) }, { res, mode => distilled.json_body<PlatformAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn create_platform_alerts_snooze_group(req: CreatePlatformAlertsSnoozeGroupR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreatePlatformAlertsSnoozeGroup", method: "PlatformAlerts/CreatePlatformAlertsSnoozeGroup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/snooze_group/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platform_alerts_snooze_group_match(f) }, { res, mode => distilled.json_body<PlatformAlert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +213,7 @@ pub fn create_platform_alerts_test(req: CreatePlatformAlertsTestRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreatePlatformAlertsTest", method: "PlatformAlerts/CreatePlatformAlertsTest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/test/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platform_alerts_test_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +248,7 @@ pub fn get_platform_alert(req: GetPlatformAlertRequest) -> PlatformAlertConfigur
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetPlatformAlert", method: "PlatformAlerts/GetPlatformAlert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_platform_alert_match(f) }, { res, mode => distilled.json_body<PlatformAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +269,7 @@ pub fn get_platform_alerts_facet(req: GetPlatformAlertsFacetRequest) -> Platform
     target.push("/platform_alerts/facets/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetPlatformAlertsFacet", method: "PlatformAlerts/GetPlatformAlertsFacet", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/facets/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PlatformAlertFacets>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -294,6 +301,7 @@ pub fn list_platform_alerts(req: ListPlatformAlertsRequest) -> PaginatedPlatform
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListPlatformAlerts", method: "PlatformAlerts/ListPlatformAlerts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by", distilled.told(req.created_by)), ("legacy_configuration_id", distilled.told(req.legacy_configuration_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedPlatformAlertConfigurationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -323,6 +331,7 @@ pub fn list_platform_alerts_destinations(req: ListPlatformAlertsDestinationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListPlatformAlertsDestinations", method: "PlatformAlerts/ListPlatformAlertsDestinations", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/destinations/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platform_alerts_destinations_match(f) }, { res, mode => distilled.json_body<Vec<PlatformAlertDestination>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +369,7 @@ pub fn list_platform_alerts_events(req: ListPlatformAlertsEventsRequest) -> Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListPlatformAlertsEvents", method: "PlatformAlerts/ListPlatformAlertsEvents", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/events/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platform_alerts_events_match(f) }, { res, mode => distilled.json_body<Vec<PlatformAlertEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +409,7 @@ pub fn platform_alerts_destinations_delete_create(req: PlatformAlertsDestination
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.PlatformAlertsDestinationsDeleteCreate", method: "PlatformAlerts/PlatformAlertsDestinationsDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/destinations/delete/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => platform_alerts_destinations_delete_create_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +445,7 @@ pub fn platform_alerts_destroy(req: PlatformAlertsDestroyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.PlatformAlertsDestroy", method: "PlatformAlerts/PlatformAlertsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => platform_alerts_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +482,7 @@ pub fn platform_alerts_reset_create(req: PlatformAlertsResetCreateRequest) -> Pl
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.PlatformAlertsResetCreate", method: "PlatformAlerts/PlatformAlertsResetCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/reset/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => platform_alerts_reset_create_match(f) }, { res, mode => distilled.json_body<PlatformAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +525,7 @@ pub fn update_platform_alert(req: UpdatePlatformAlertRequest) -> PlatformAlertCo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdatePlatformAlert", method: "PlatformAlerts/UpdatePlatformAlert", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_platform_alert_match(f) }, { res, mode => distilled.json_body<PlatformAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +567,7 @@ pub fn update_platform_alerts_partial(req: UpdatePlatformAlertsPartialRequest) -
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdatePlatformAlertsPartial", method: "PlatformAlerts/UpdatePlatformAlertsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/platform_alerts/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("source_kind", distilled.told(req.source_kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_platform_alerts_partial_match(f) }, { res, mode => distilled.json_body<PlatformAlertConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

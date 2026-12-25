@@ -23,6 +23,7 @@ pub fn add_recent_repo(req: AddRecentRepoRequest) -> RepoPreferencesOutputBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.AddRecentRepo", method: "Preferences/AddRecentRepo", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/repos/recent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoPreferencesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn dismiss_notice(req: DismissNoticeRequest) -> DismissalPreferences
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.DismissNotice", method: "Preferences/DismissNotice", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/dismissals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DismissalPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn favorite_project(req: FavoriteProjectRequest) -> ProjectPreferences
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.FavoriteProject", method: "Preferences/FavoriteProject", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/projects/favorites"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn get_diff_view(req: GetDiffViewRequest) -> DiffViewResponse
     let target: str = "/api/v1/preferences/diff-view"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDiffView", method: "Preferences/GetDiffView", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/diff-view"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DiffViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -98,6 +102,7 @@ pub fn get_dismissals(req: GetDismissalsRequest) -> DismissalPreferences
     let target: str = "/api/v1/preferences/dismissals"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDismissals", method: "Preferences/GetDismissals", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/dismissals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DismissalPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -112,6 +117,7 @@ pub fn get_filter_tabs(req: GetFilterTabsRequest) -> FilterTabsResponse
     let target: str = "/api/v1/preferences/filter-tabs"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetFilterTabs", method: "Preferences/GetFilterTabs", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/filter-tabs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<FilterTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -128,6 +134,7 @@ pub fn get_project_preferences(req: GetProjectPreferencesRequest) -> ProjectPref
     let target: str = "/api/v1/preferences/projects"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetProjectPreferences", method: "Preferences/GetProjectPreferences", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -144,6 +151,7 @@ pub fn get_repo_preferences(req: GetRepoPreferencesRequest) -> RepoPreferencesOu
     let target: str = "/api/v1/preferences/repos"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRepoPreferences", method: "Preferences/GetRepoPreferences", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/repos"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoPreferencesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -158,6 +166,7 @@ pub fn get_session_detail_filters(req: GetSessionDetailFiltersRequest) -> Sessio
     let target: str = "/api/v1/preferences/session-detail-filters"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetSessionDetailFilters", method: "Preferences/GetSessionDetailFilters", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/session-detail-filters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<SessionDetailFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -180,6 +189,7 @@ pub fn migrate_project_preferences(req: MigrateProjectPreferencesRequest) -> Pro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.MigrateProjectPreferences", method: "Preferences/MigrateProjectPreferences", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/projects/migrate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -200,6 +210,7 @@ pub fn pin_repo(req: PinRepoRequest) -> RepoPreferencesOutputBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.PinRepo", method: "Preferences/PinRepo", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/repos/pinned"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoPreferencesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -222,6 +233,7 @@ pub fn record_recent_project(req: RecordRecentProjectRequest) -> ProjectPreferen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.RecordRecentProject", method: "Preferences/RecordRecentProject", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/projects/recent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ProjectPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -237,6 +249,7 @@ pub fn remove_recent_repo(req: RemoveRecentRepoRequest) -> RepoPreferencesOutput
     distilled.push_label(mut target, "repo_id", req.repo_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RemoveRecentRepo", method: "Preferences/RemoveRecentRepo", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/repos/recent/{repo_id}")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoPreferencesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -259,6 +272,7 @@ pub fn set_diff_view(req: SetDiffViewRequest) -> DiffViewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetDiffView", method: "Preferences/SetDiffView", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/diff-view"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DiffViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -281,6 +295,7 @@ pub fn set_filter_tabs(req: SetFilterTabsRequest) -> FilterTabsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetFilterTabs", method: "Preferences/SetFilterTabs", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/filter-tabs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["storage_key"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<FilterTabsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -302,6 +317,7 @@ pub fn set_session_detail_filters(req: SetSessionDetailFiltersRequest) -> Sessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetSessionDetailFilters", method: "Preferences/SetSessionDetailFilters", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/session-detail-filters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<SessionDetailFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -318,6 +334,7 @@ pub fn unfavorite_project(req: UnfavoriteProjectRequest) -> ()
     distilled.push_label(mut target, "project_id", req.project_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.UnfavoriteProject", method: "Preferences/UnfavoriteProject", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/projects/favorites/{project_id}")), ("entire.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -333,6 +350,7 @@ pub fn unpin_repo(req: UnpinRepoRequest) -> RepoPreferencesOutputBody
     distilled.push_label(mut target, "repo_id", req.repo_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.UnpinRepo", method: "Preferences/UnpinRepo", system: "entire-api", attributes: [("url.template", .Str("/api/v1/preferences/repos/pinned/{repo_id}")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoPreferencesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

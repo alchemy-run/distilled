@@ -35,6 +35,7 @@ pub fn activate_event_source(req: ActivateEventSourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ActivateEventSource", method: "CloudWatchEvents/ActivateEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_event_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn cancel_replay(req: CancelReplayRequest) -> CancelReplayResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.CancelReplay", method: "CloudWatchEvents/CancelReplay", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_replay_match(f) }, { res, mode => distilled.json_body<CancelReplayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn create_api_destination(req: CreateApiDestinationRequest) -> CreateApiDest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.CreateApiDestination", method: "CloudWatchEvents/CreateApiDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_api_destination_match(f) }, { res, mode => distilled.json_body<CreateApiDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn create_archive(req: CreateArchiveRequest) -> CreateArchiveResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.CreateArchive", method: "CloudWatchEvents/CreateArchive", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_archive_match(f) }, { res, mode => distilled.json_body<CreateArchiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> CreateConnectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.CreateConnection", method: "CloudWatchEvents/CreateConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ApiKeyValue", "ClientSecret", "Password", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => create_connection_match(f) }, { res, mode => distilled.json_body<CreateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +253,7 @@ pub fn create_event_bus(req: CreateEventBusRequest) -> CreateEventBusResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.CreateEventBus", method: "CloudWatchEvents/CreateEventBus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_bus_match(f) }, { res, mode => distilled.json_body<CreateEventBusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +311,7 @@ pub fn create_partner_event_source(req: CreatePartnerEventSourceRequest) -> Crea
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.CreatePartnerEventSource", method: "CloudWatchEvents/CreatePartnerEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_partner_event_source_match(f) }, { res, mode => distilled.json_body<CreatePartnerEventSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +355,7 @@ pub fn deactivate_event_source(req: DeactivateEventSourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DeactivateEventSource", method: "CloudWatchEvents/DeactivateEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_event_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +394,7 @@ pub fn deauthorize_connection(req: DeauthorizeConnectionRequest) -> DeauthorizeC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DeauthorizeConnection", method: "CloudWatchEvents/DeauthorizeConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deauthorize_connection_match(f) }, { res, mode => distilled.json_body<DeauthorizeConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +430,7 @@ pub fn delete_api_destination(req: DeleteApiDestinationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DeleteApiDestination", method: "CloudWatchEvents/DeleteApiDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_api_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +466,7 @@ pub fn delete_archive(req: DeleteArchiveRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DeleteArchive", method: "CloudWatchEvents/DeleteArchive", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_archive_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +502,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> DeleteConnectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DeleteConnection", method: "CloudWatchEvents/DeleteConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { res, mode => distilled.json_body<DeleteConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +538,7 @@ pub fn delete_event_bus(req: DeleteEventBusRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DeleteEventBus", method: "CloudWatchEvents/DeleteEventBus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_bus_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -564,6 +577,7 @@ pub fn delete_partner_event_source(req: DeletePartnerEventSourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DeletePartnerEventSource", method: "CloudWatchEvents/DeletePartnerEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_partner_event_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +626,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DeleteRule", method: "CloudWatchEvents/DeleteRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -647,6 +662,7 @@ pub fn describe_api_destination(req: DescribeApiDestinationRequest) -> DescribeA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DescribeApiDestination", method: "CloudWatchEvents/DescribeApiDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_api_destination_match(f) }, { res, mode => distilled.json_body<DescribeApiDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +697,7 @@ pub fn describe_archive(req: DescribeArchiveRequest) -> DescribeArchiveResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DescribeArchive", method: "CloudWatchEvents/DescribeArchive", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_archive_match(f) }, { res, mode => distilled.json_body<DescribeArchiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -715,6 +732,7 @@ pub fn describe_connection(req: DescribeConnectionRequest) -> DescribeConnection
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DescribeConnection", method: "CloudWatchEvents/DescribeConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => describe_connection_match(f) }, { res, mode => distilled.json_body<DescribeConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -755,6 +773,7 @@ pub fn describe_event_bus(req: DescribeEventBusRequest) -> DescribeEventBusRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DescribeEventBus", method: "CloudWatchEvents/DescribeEventBus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_bus_match(f) }, { res, mode => distilled.json_body<DescribeEventBusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +809,7 @@ pub fn describe_event_source(req: DescribeEventSourceRequest) -> DescribeEventSo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DescribeEventSource", method: "CloudWatchEvents/DescribeEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_source_match(f) }, { res, mode => distilled.json_body<DescribeEventSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +849,7 @@ pub fn describe_partner_event_source(req: DescribePartnerEventSourceRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DescribePartnerEventSource", method: "CloudWatchEvents/DescribePartnerEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_partner_event_source_match(f) }, { res, mode => distilled.json_body<DescribePartnerEventSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +891,7 @@ pub fn describe_replay(req: DescribeReplayRequest) -> DescribeReplayResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DescribeReplay", method: "CloudWatchEvents/DescribeReplay", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replay_match(f) }, { res, mode => distilled.json_body<DescribeReplayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +928,7 @@ pub fn describe_rule(req: DescribeRuleRequest) -> DescribeRuleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DescribeRule", method: "CloudWatchEvents/DescribeRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_rule_match(f) }, { res, mode => distilled.json_body<DescribeRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +967,7 @@ pub fn disable_rule(req: DisableRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.DisableRule", method: "CloudWatchEvents/DisableRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -984,6 +1008,7 @@ pub fn enable_rule(req: EnableRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.EnableRule", method: "CloudWatchEvents/EnableRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1046,7 @@ pub fn list_api_destinations(req: ListApiDestinationsRequest) -> ListApiDestinat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListApiDestinations", method: "CloudWatchEvents/ListApiDestinations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_api_destinations_match(f) }, { res, mode => distilled.json_body<ListApiDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1084,7 @@ pub fn list_archives(req: ListArchivesRequest) -> ListArchivesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListArchives", method: "CloudWatchEvents/ListArchives", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_archives_match(f) }, { res, mode => distilled.json_body<ListArchivesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1093,6 +1120,7 @@ pub fn list_connections(req: ListConnectionsRequest) -> ListConnectionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListConnections", method: "CloudWatchEvents/ListConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connections_match(f) }, { res, mode => distilled.json_body<ListConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1127,6 +1155,7 @@ pub fn list_event_buses(req: ListEventBusesRequest) -> ListEventBusesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListEventBuses", method: "CloudWatchEvents/ListEventBuses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_buses_match(f) }, { res, mode => distilled.json_body<ListEventBusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1192,7 @@ pub fn list_event_sources(req: ListEventSourcesRequest) -> ListEventSourcesRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListEventSources", method: "CloudWatchEvents/ListEventSources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_sources_match(f) }, { res, mode => distilled.json_body<ListEventSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1201,6 +1231,7 @@ pub fn list_partner_event_source_accounts(req: ListPartnerEventSourceAccountsReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListPartnerEventSourceAccounts", method: "CloudWatchEvents/ListPartnerEventSourceAccounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partner_event_source_accounts_match(f) }, { res, mode => distilled.json_body<ListPartnerEventSourceAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1238,6 +1269,7 @@ pub fn list_partner_event_sources(req: ListPartnerEventSourcesRequest) -> ListPa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListPartnerEventSources", method: "CloudWatchEvents/ListPartnerEventSources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_partner_event_sources_match(f) }, { res, mode => distilled.json_body<ListPartnerEventSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1275,6 +1307,7 @@ pub fn list_replays(req: ListReplaysRequest) -> ListReplaysResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListReplays", method: "CloudWatchEvents/ListReplays", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_replays_match(f) }, { res, mode => distilled.json_body<ListReplaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1311,6 +1344,7 @@ pub fn list_rule_names_by_target(req: ListRuleNamesByTargetRequest) -> ListRuleN
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListRuleNamesByTarget", method: "CloudWatchEvents/ListRuleNamesByTarget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rule_names_by_target_match(f) }, { res, mode => distilled.json_body<ListRuleNamesByTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1350,6 +1384,7 @@ pub fn list_rules(req: ListRulesRequest) -> ListRulesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListRules", method: "CloudWatchEvents/ListRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rules_match(f) }, { res, mode => distilled.json_body<ListRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1384,6 +1419,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListTagsForResource", method: "CloudWatchEvents/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1456,7 @@ pub fn list_targets_by_rule(req: ListTargetsByRuleRequest) -> ListTargetsByRuleR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.ListTargetsByRule", method: "CloudWatchEvents/ListTargetsByRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_targets_by_rule_match(f) }, { res, mode => distilled.json_body<ListTargetsByRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1481,7 @@ pub fn put_events(req: PutEventsRequest) -> PutEventsResponse
     let facts: Vec<(str, distilled.Attr)> = [("messaging.operation.name", .Str("send")), ("messaging.operation.type", .Str("send"))]
     distilled.set_fact(mut facts, "messaging.batch.message_count", .Int(req.entries.len().to_i64()))
     let op = described(distilled.Operation { name: "CloudWatchEvents.PutEvents", method: "CloudWatchEvents/PutEvents", system: "aws-api", kind: .Producer, attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("Entries", distilled.to_value(req.entries))], [], [], []) }
     let trace = distilled.Telemetry.start(op)
     op.begun = .Some(trace.clone())
     let req = req.clone()
@@ -1495,6 +1533,7 @@ pub fn put_partner_events(req: PutPartnerEventsRequest) -> PutPartnerEventsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.PutPartnerEvents", method: "CloudWatchEvents/PutPartnerEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_partner_events_match(f) }, { res, mode => distilled.json_body<PutPartnerEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1551,6 +1590,7 @@ pub fn put_permission(req: PutPermissionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.PutPermission", method: "CloudWatchEvents/PutPermission", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1639,6 +1679,7 @@ pub fn put_rule(req: PutRuleRequest) -> PutRuleResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.PutRule", method: "CloudWatchEvents/PutRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_rule_match(f) }, { res, mode => distilled.json_body<PutRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1749,6 +1790,7 @@ pub fn put_targets(req: PutTargetsRequest) -> PutTargetsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.PutTargets", method: "CloudWatchEvents/PutTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_targets_match(f) }, { res, mode => distilled.json_body<PutTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1793,6 +1835,7 @@ pub fn remove_permission(req: RemovePermissionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.RemovePermission", method: "CloudWatchEvents/RemovePermission", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1838,6 +1881,7 @@ pub fn remove_targets(req: RemoveTargetsRequest) -> RemoveTargetsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.RemoveTargets", method: "CloudWatchEvents/RemoveTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_targets_match(f) }, { res, mode => distilled.json_body<RemoveTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1888,6 +1932,7 @@ pub fn start_replay(req: StartReplayRequest) -> StartReplayResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.StartReplay", method: "CloudWatchEvents/StartReplay", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_replay_match(f) }, { res, mode => distilled.json_body<StartReplayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1936,6 +1981,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.TagResource", method: "CloudWatchEvents/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1976,6 +2022,7 @@ pub fn test_event_pattern(req: TestEventPatternRequest) -> TestEventPatternRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.TestEventPattern", method: "CloudWatchEvents/TestEventPattern", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_event_pattern_match(f) }, { res, mode => distilled.json_body<TestEventPatternResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2013,6 +2060,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.UntagResource", method: "CloudWatchEvents/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2055,6 +2103,7 @@ pub fn update_api_destination(req: UpdateApiDestinationRequest) -> UpdateApiDest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.UpdateApiDestination", method: "CloudWatchEvents/UpdateApiDestination", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_api_destination_match(f) }, { res, mode => distilled.json_body<UpdateApiDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2096,6 +2145,7 @@ pub fn update_archive(req: UpdateArchiveRequest) -> UpdateArchiveResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.UpdateArchive", method: "CloudWatchEvents/UpdateArchive", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_archive_match(f) }, { res, mode => distilled.json_body<UpdateArchiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2137,6 +2187,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> UpdateConnectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudWatchEvents.UpdateConnection", method: "CloudWatchEvents/UpdateConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ApiKeyValue", "ClientSecret", "Password", "Value"], [], []) }
     match move distilled.execute(op, to, call, { f => update_connection_match(f) }, { res, mode => distilled.json_body<UpdateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

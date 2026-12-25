@@ -36,6 +36,7 @@ pub fn clone_zone(req: CloneZoneRequest) -> ZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CloneZone", method: "Dns/CloneZone", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/clone")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clone_zone_match(f) }, { res, mode => distilled.json_body<ZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn create_move_code(req: CreateMoveCodeRequest) -> MoveCodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateMoveCode", method: "Dns/CreateMoveCode", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/move-code")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_move_code_match(f) }, { res, mode => distilled.json_body<MoveCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn create_record_set(req: CreateRecordSetRequest) -> RecordSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateRecordSet", method: "Dns/CreateRecordSet", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/rrsets")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_record_set_match(f) }, { res, mode => distilled.json_body<RecordSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn create_zone(req: CreateZoneRequest) -> ZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateZone", method: "Dns/CreateZone", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_zone_match(f) }, { res, mode => distilled.json_body<ZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +191,7 @@ pub fn delete_move_code(req: DeleteMoveCodeRequest) -> Message
     target.push("/move-code")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteMoveCode", method: "Dns/DeleteMoveCode", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/move-code")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_move_code_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +221,7 @@ pub fn delete_record_set(req: DeleteRecordSetRequest) -> Message
     distilled.push_label(mut target, "rrSetId", req.rr_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteRecordSet", method: "Dns/DeleteRecordSet", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/rrsets/{rrSetId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone())), ("stackit.rr_set_id", .Str(req.rr_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id)), ("rrSetId", distilled.to_value(req.rr_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_record_set_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +249,7 @@ pub fn delete_zone(req: DeleteZoneRequest) -> Message
     distilled.push_label(mut target, "zoneId", req.zone_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteZone", method: "Dns/DeleteZone", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_zone_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +285,7 @@ pub fn export_record_sets(req: ExportRecordSetsRequest) -> ZoneDataExchange
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.ExportRecordSets", method: "Dns/ExportRecordSets", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/export")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_record_sets_match(f) }, { res, mode => distilled.json_body<ZoneDataExchange>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +316,7 @@ pub fn flush_domain(req: FlushDomainRequest) -> FlushDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.FlushDomain", method: "Dns/FlushDomain", system: "stackit-api", attributes: [("url.template", .Str("/v1/resolver/flush"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => flush_domain_match(f) }, { res, mode => distilled.json_body<FlushDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +345,7 @@ pub fn get_record_set(req: GetRecordSetRequest) -> RecordSetResponse
     distilled.push_label(mut target, "rrSetId", req.rr_set_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetRecordSet", method: "Dns/GetRecordSet", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/rrsets/{rrSetId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone())), ("stackit.rr_set_id", .Str(req.rr_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id)), ("rrSetId", distilled.to_value(req.rr_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_record_set_match(f) }, { res, mode => distilled.json_body<RecordSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +373,7 @@ pub fn get_zone(req: GetZoneRequest) -> ZoneResponse
     distilled.push_label(mut target, "zoneId", req.zone_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetZone", method: "Dns/GetZone", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_zone_match(f) }, { res, mode => distilled.json_body<ZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +408,7 @@ pub fn get_zone2(req: GetZoneRequest2) -> Message
     target.push("/retrieve")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.GetZone2", method: "Dns/GetZone2", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/retrieve")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_zone2_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +448,7 @@ pub fn import_record_sets(req: ImportRecordSetsRequest) -> ImportRecordSetsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.ImportRecordSets", method: "Dns/ImportRecordSets", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/import")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id)), ("format", distilled.told(req.format)), ("importType", distilled.told(req.import_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_record_sets_match(f) }, { res, mode => distilled.json_body<ImportRecordSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +575,7 @@ pub fn list_record_sets(req: ListRecordSetsRequest) -> ListRecordSetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListRecordSets", method: "Dns/ListRecordSets", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/rrsets")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("pageSize", distilled.told(req.page_size)), ("name[eq]", distilled.told(req.name_eq_)), ("name[like]", distilled.told(req.name_like_)), ("type[eq]", distilled.told(req.type_eq_)), ("state[eq]", distilled.told(req.state_eq_)), ("state[neq]", distilled.told(req.state_neq_)), ("active[eq]", distilled.told(req.active_eq_)), ("creationStarted[gt]", distilled.told(req.creation_started_gt_)), ("creationStarted[lt]", distilled.told(req.creation_started_lt_)), ("creationStarted[gte]", distilled.told(req.creation_started_gte_)), ("creationStarted[lte]", distilled.told(req.creation_started_lte_)), ("creationFinished[gt]", distilled.told(req.creation_finished_gt_)), ("creationFinished[lt]", distilled.told(req.creation_finished_lt_)), ("creationFinished[gte]", distilled.told(req.creation_finished_gte_)), ("creationFinished[lte]", distilled.told(req.creation_finished_lte_)), ("updateStarted[gt]", distilled.told(req.update_started_gt_)), ("updateStarted[lt]", distilled.told(req.update_started_lt_)), ("updateStarted[gte]", distilled.told(req.update_started_gte_)), ("updateStarted[lte]", distilled.told(req.update_started_lte_)), ("updateFinished[gt]", distilled.told(req.update_finished_gt_)), ("updateFinished[lt]", distilled.told(req.update_finished_lt_)), ("updateFinished[gte]", distilled.told(req.update_finished_gte_)), ("updateFinished[lte]", distilled.told(req.update_finished_lte_)), ("orderBy[name]", distilled.told(req.order_by_name_)), ("orderBy[creationStarted]", distilled.told(req.order_by_creation_started_)), ("orderBy[creationFinished]", distilled.told(req.order_by_creation_finished_)), ("orderBy[updateStarted]", distilled.told(req.order_by_update_started_)), ("orderBy[updateFinished]", distilled.told(req.order_by_update_finished_)), ("orderBy[type]", distilled.told(req.order_by_type_)), ("orderBy[state]", distilled.told(req.order_by_state_)), ("orderBy[recordCount]", distilled.told(req.order_by_record_count_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_record_sets_match(f) }, { res, mode => distilled.json_body<ListRecordSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +774,7 @@ pub fn list_zones(req: ListZonesRequest) -> ListZonesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListZones", method: "Dns/ListZones", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("page", distilled.told(req.page)), ("pageSize", distilled.told(req.page_size)), ("dnsName[eq]", distilled.told(req.dns_name_eq_)), ("dnsName[like]", distilled.told(req.dns_name_like_)), ("type[eq]", distilled.told(req.type_eq_)), ("name[eq]", distilled.told(req.name_eq_)), ("name[neq]", distilled.told(req.name_neq_)), ("name[like]", distilled.told(req.name_like_)), ("description[eq]", distilled.told(req.description_eq_)), ("description[neq]", distilled.told(req.description_neq_)), ("description[like]", distilled.told(req.description_like_)), ("state[eq]", distilled.told(req.state_eq_)), ("state[neq]", distilled.told(req.state_neq_)), ("primaryNameServer[eq]", distilled.told(req.primary_name_server_eq_)), ("primaryNameServer[like]", distilled.told(req.primary_name_server_like_)), ("isReverseZone[eq]", distilled.told(req.is_reverse_zone_eq_)), ("active[eq]", distilled.told(req.active_eq_)), ("creationStarted[gt]", distilled.told(req.creation_started_gt_)), ("creationStarted[lt]", distilled.told(req.creation_started_lt_)), ("creationStarted[gte]", distilled.told(req.creation_started_gte_)), ("creationStarted[lte]", distilled.told(req.creation_started_lte_)), ("creationFinished[gt]", distilled.told(req.creation_finished_gt_)), ("creationFinished[lt]", distilled.told(req.creation_finished_lt_)), ("creationFinished[gte]", distilled.told(req.creation_finished_gte_)), ("creationFinished[lte]", distilled.told(req.creation_finished_lte_)), ("updateStarted[gt]", distilled.told(req.update_started_gt_)), ("updateStarted[lt]", distilled.told(req.update_started_lt_)), ("updateStarted[gte]", distilled.told(req.update_started_gte_)), ("updateStarted[lte]", distilled.told(req.update_started_lte_)), ("updateFinished[gt]", distilled.told(req.update_finished_gt_)), ("updateFinished[lt]", distilled.told(req.update_finished_lt_)), ("updateFinished[gte]", distilled.told(req.update_finished_gte_)), ("updateFinished[lte]", distilled.told(req.update_finished_lte_)), ("labelKey[eq]", distilled.told(req.label_key_eq_)), ("labelValue[eq]", distilled.told(req.label_value_eq_)), ("orderBy[dnsName]", distilled.told(req.order_by_dns_name_)), ("orderBy[name]", distilled.told(req.order_by_name_)), ("orderBy[recordCount]", distilled.told(req.order_by_record_count_)), ("orderBy[type]", distilled.told(req.order_by_type_)), ("orderBy[description]", distilled.told(req.order_by_description_)), ("orderBy[creationStarted]", distilled.told(req.order_by_creation_started_)), ("orderBy[creationFinished]", distilled.told(req.order_by_creation_finished_)), ("orderBy[updateStarted]", distilled.told(req.order_by_update_started_)), ("orderBy[updateFinished]", distilled.told(req.order_by_update_finished_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_zones_match(f) }, { res, mode => distilled.json_body<ListZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +842,7 @@ pub fn lookup_domain(req: LookupDomainRequest) -> LookupDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.LookupDomain", method: "Dns/LookupDomain", system: "stackit-api", attributes: [("url.template", .Str("/v1/dnslookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_domain_match(f) }, { res, mode => distilled.json_body<LookupDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +875,7 @@ pub fn move_zone(req: MoveZoneRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.MoveZone", method: "Dns/MoveZone", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/move-zone")), ("stackit.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_zone_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -896,6 +913,7 @@ pub fn partial_update_record(req: PartialUpdateRecordRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateRecord", method: "Dns/PartialUpdateRecord", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/rrsets/{rrSetId}/records")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone())), ("stackit.rr_set_id", .Str(req.rr_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id)), ("rrSetId", distilled.to_value(req.rr_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_record_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +952,7 @@ pub fn partial_update_record_set(req: PartialUpdateRecordSetRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateRecordSet", method: "Dns/PartialUpdateRecordSet", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/rrsets/{rrSetId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone())), ("stackit.rr_set_id", .Str(req.rr_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id)), ("rrSetId", distilled.to_value(req.rr_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_record_set_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -978,6 +997,7 @@ pub fn partial_update_zone(req: PartialUpdateZoneRequest) -> ZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.PartialUpdateZone", method: "Dns/PartialUpdateZone", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partial_update_zone_match(f) }, { res, mode => distilled.json_body<ZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1028,7 @@ pub fn restore_record_set(req: RestoreRecordSetRequest) -> Message
     target.push("/restores")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.RestoreRecordSet", method: "Dns/RestoreRecordSet", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/rrsets/{rrSetId}/restores")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone())), ("stackit.rr_set_id", .Str(req.rr_set_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id)), ("rrSetId", distilled.to_value(req.rr_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_record_set_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1035,6 +1056,7 @@ pub fn restore_zone(req: RestoreZoneRequest) -> Message
     target.push("/restores")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.RestoreZone", method: "Dns/RestoreZone", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/restores")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_zone_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1068,6 +1090,7 @@ pub fn validate_move_code(req: ValidateMoveCodeRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.ValidateMoveCode", method: "Dns/ValidateMoveCode", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/zones/{zoneId}/move-code-validation")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_move_code_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

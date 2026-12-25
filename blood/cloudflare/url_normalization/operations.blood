@@ -23,6 +23,7 @@ pub fn delete_url_normalization(req: DeleteUrlNormalizationRequest) -> ()
     target.push("/url_normalization")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteUrlNormalization", method: "UrlNormalization/DeleteUrlNormalization", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/url_normalization")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_url_normalization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -48,6 +49,7 @@ pub fn get_url_normalization(req: GetUrlNormalizationRequest) -> GetUrlNormaliza
     target.push("/url_normalization")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetUrlNormalization", method: "UrlNormalization/GetUrlNormalization", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/url_normalization")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_url_normalization_match(f) }, { res, mode => distilled.json_body<GetUrlNormalizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +84,7 @@ pub fn update_url_normalization(req: UpdateUrlNormalizationRequest) -> UpdateUrl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateUrlNormalization", method: "UrlNormalization/UpdateUrlNormalization", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/url_normalization")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_url_normalization_match(f) }, { res, mode => distilled.json_body<UpdateUrlNormalizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

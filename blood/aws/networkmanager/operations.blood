@@ -36,6 +36,7 @@ pub fn accept_attachment(req: AcceptAttachmentRequest) -> AcceptAttachmentRespon
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.AcceptAttachment", method: "NetworkManager/AcceptAttachment", system: "aws-api", attributes: [("url.template", .Str("/attachments/{AttachmentId}/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_attachment_match(f) }, { res, mode => distilled.json_body<AcceptAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn associate_connect_peer(req: AssociateConnectPeerRequest) -> AssociateConn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.AssociateConnectPeer", method: "NetworkManager/AssociateConnectPeer", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/connect-peer-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_connect_peer_match(f) }, { res, mode => distilled.json_body<AssociateConnectPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn associate_context_store(req: AssociateContextStoreRequest) -> AssociateCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.AssociateContextStore", method: "NetworkManager/AssociateContextStore", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_context_store_match(f) }, { res, mode => distilled.json_body<AssociateContextStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +204,7 @@ pub fn associate_customer_gateway(req: AssociateCustomerGatewayRequest) -> Assoc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.AssociateCustomerGateway", method: "NetworkManager/AssociateCustomerGateway", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/customer-gateway-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_customer_gateway_match(f) }, { res, mode => distilled.json_body<AssociateCustomerGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +258,7 @@ pub fn associate_link(req: AssociateLinkRequest) -> AssociateLinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.AssociateLink", method: "NetworkManager/AssociateLink", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/link-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_link_match(f) }, { res, mode => distilled.json_body<AssociateLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +317,7 @@ pub fn associate_network_scope_principal(req: AssociateNetworkScopePrincipalRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.AssociateNetworkScopePrincipal", method: "NetworkManager/AssociateNetworkScopePrincipal", system: "aws-api", attributes: [("url.template", .Str("/network-scopes/{NetworkScopeId}/principals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkScopeId", distilled.to_value(req.network_scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_network_scope_principal_match(f) }, { res, mode => distilled.json_body<AssociateNetworkScopePrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +374,7 @@ pub fn associate_transit_gateway_connect_peer(req: AssociateTransitGatewayConnec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.AssociateTransitGatewayConnectPeer", method: "NetworkManager/AssociateTransitGatewayConnectPeer", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_transit_gateway_connect_peer_match(f) }, { res, mode => distilled.json_body<AssociateTransitGatewayConnectPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +433,7 @@ pub fn create_connect_attachment(req: CreateConnectAttachmentRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateConnectAttachment", method: "NetworkManager/CreateConnectAttachment", system: "aws-api", attributes: [("url.template", .Str("/connect-attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connect_attachment_match(f) }, { res, mode => distilled.json_body<CreateConnectAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -480,6 +488,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> CreateConnectionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateConnection", method: "NetworkManager/CreateConnection", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connection_match(f) }, { res, mode => distilled.json_body<CreateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +544,7 @@ pub fn create_connect_peer(req: CreateConnectPeerRequest) -> CreateConnectPeerRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateConnectPeer", method: "NetworkManager/CreateConnectPeer", system: "aws-api", attributes: [("url.template", .Str("/connect-peers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connect_peer_match(f) }, { res, mode => distilled.json_body<CreateConnectPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +600,7 @@ pub fn create_context_store(req: CreateContextStoreRequest) -> CreateContextStor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateContextStore", method: "NetworkManager/CreateContextStore", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/context-stores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_context_store_match(f) }, { res, mode => distilled.json_body<CreateContextStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +653,7 @@ pub fn create_core_network(req: CreateCoreNetworkRequest) -> CreateCoreNetworkRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateCoreNetwork", method: "NetworkManager/CreateCoreNetwork", system: "aws-api", attributes: [("url.template", .Str("/core-networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_core_network_match(f) }, { res, mode => distilled.json_body<CreateCoreNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -694,6 +706,7 @@ pub fn create_core_network_prefix_list_association(req: CreateCoreNetworkPrefixL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateCoreNetworkPrefixListAssociation", method: "NetworkManager/CreateCoreNetworkPrefixListAssociation", system: "aws-api", attributes: [("url.template", .Str("/prefix-list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_core_network_prefix_list_association_match(f) }, { res, mode => distilled.json_body<CreateCoreNetworkPrefixListAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +766,7 @@ pub fn create_device(req: CreateDeviceRequest) -> CreateDeviceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateDevice", method: "NetworkManager/CreateDevice", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], ["Location"], ["Location"], []) }
     match move distilled.execute(op, to, call, { f => create_device_match(f) }, { res, mode => distilled.json_body<CreateDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +822,7 @@ pub fn create_direct_connect_gateway_attachment(req: CreateDirectConnectGatewayA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateDirectConnectGatewayAttachment", method: "NetworkManager/CreateDirectConnectGatewayAttachment", system: "aws-api", attributes: [("url.template", .Str("/direct-connect-gateway-attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_direct_connect_gateway_attachment_match(f) }, { res, mode => distilled.json_body<CreateDirectConnectGatewayAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +869,7 @@ pub fn create_global_network(req: CreateGlobalNetworkRequest) -> CreateGlobalNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateGlobalNetwork", method: "NetworkManager/CreateGlobalNetwork", system: "aws-api", attributes: [("url.template", .Str("/global-networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_global_network_match(f) }, { res, mode => distilled.json_body<CreateGlobalNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -908,6 +924,7 @@ pub fn create_link(req: CreateLinkRequest) -> CreateLinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateLink", method: "NetworkManager/CreateLink", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/links"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_link_match(f) }, { res, mode => distilled.json_body<CreateLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -965,6 +982,7 @@ pub fn create_network_scope(req: CreateNetworkScopeRequest) -> CreateNetworkScop
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateNetworkScope", method: "NetworkManager/CreateNetworkScope", system: "aws-api", attributes: [("url.template", .Str("/network-scopes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_scope_match(f) }, { res, mode => distilled.json_body<CreateNetworkScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1034,7 @@ pub fn create_site(req: CreateSiteRequest) -> CreateSiteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateSite", method: "NetworkManager/CreateSite", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/sites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], ["Location"], ["Location"], []) }
     match move distilled.execute(op, to, call, { f => create_site_match(f) }, { res, mode => distilled.json_body<CreateSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1090,7 @@ pub fn create_site_to_site_vpn_attachment(req: CreateSiteToSiteVpnAttachmentRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateSiteToSiteVpnAttachment", method: "NetworkManager/CreateSiteToSiteVpnAttachment", system: "aws-api", attributes: [("url.template", .Str("/site-to-site-vpn-attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_site_to_site_vpn_attachment_match(f) }, { res, mode => distilled.json_body<CreateSiteToSiteVpnAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1150,7 @@ pub fn create_sse_connect(req: CreateSseConnectRequest) -> CreateSseConnectRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateSseConnect", method: "NetworkManager/CreateSseConnect", system: "aws-api", attributes: [("url.template", .Str("/sse-connects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sse_connect_match(f) }, { res, mode => distilled.json_body<CreateSseConnectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1206,7 @@ pub fn create_sse_connect_attachment(req: CreateSseConnectAttachmentRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateSseConnectAttachment", method: "NetworkManager/CreateSseConnectAttachment", system: "aws-api", attributes: [("url.template", .Str("/sse-connect-attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sse_connect_attachment_match(f) }, { res, mode => distilled.json_body<CreateSseConnectAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1243,6 +1265,7 @@ pub fn create_sse_connect_transit_gateway_attachment(req: CreateSseConnectTransi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateSseConnectTransitGatewayAttachment", method: "NetworkManager/CreateSseConnectTransitGatewayAttachment", system: "aws-api", attributes: [("url.template", .Str("/sse-connect-tgw-attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sse_connect_transit_gateway_attachment_match(f) }, { res, mode => distilled.json_body<CreateSseConnectTransitGatewayAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1294,6 +1317,7 @@ pub fn create_transit_gateway_peering(req: CreateTransitGatewayPeeringRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateTransitGatewayPeering", method: "NetworkManager/CreateTransitGatewayPeering", system: "aws-api", attributes: [("url.template", .Str("/transit-gateway-peerings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_transit_gateway_peering_match(f) }, { res, mode => distilled.json_body<CreateTransitGatewayPeeringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1344,6 +1368,7 @@ pub fn create_transit_gateway_route_table_attachment(req: CreateTransitGatewayRo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateTransitGatewayRouteTableAttachment", method: "NetworkManager/CreateTransitGatewayRouteTableAttachment", system: "aws-api", attributes: [("url.template", .Str("/transit-gateway-route-table-attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_transit_gateway_route_table_attachment_match(f) }, { res, mode => distilled.json_body<CreateTransitGatewayRouteTableAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1398,6 +1423,7 @@ pub fn create_vpc_attachment(req: CreateVpcAttachmentRequest) -> CreateVpcAttach
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.CreateVpcAttachment", method: "NetworkManager/CreateVpcAttachment", system: "aws-api", attributes: [("url.template", .Str("/vpc-attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_attachment_match(f) }, { res, mode => distilled.json_body<CreateVpcAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1438,6 +1464,7 @@ pub fn delete_attachment(req: DeleteAttachmentRequest) -> DeleteAttachmentRespon
     distilled.push_label(mut target, "AttachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteAttachment", method: "NetworkManager/DeleteAttachment", system: "aws-api", attributes: [("url.template", .Str("/attachments/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_attachment_match(f) }, { res, mode => distilled.json_body<DeleteAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1480,6 +1507,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> DeleteConnectionRespon
     distilled.push_label(mut target, "ConnectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteConnection", method: "NetworkManager/DeleteConnection", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/connections/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { res, mode => distilled.json_body<DeleteConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1520,6 +1548,7 @@ pub fn delete_connect_peer(req: DeleteConnectPeerRequest) -> DeleteConnectPeerRe
     distilled.push_label(mut target, "ConnectPeerId", req.connect_peer_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteConnectPeer", method: "NetworkManager/DeleteConnectPeer", system: "aws-api", attributes: [("url.template", .Str("/connect-peers/{ConnectPeerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectPeerId", distilled.to_value(req.connect_peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connect_peer_match(f) }, { res, mode => distilled.json_body<DeleteConnectPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1561,6 +1590,7 @@ pub fn delete_context_store(req: DeleteContextStoreRequest) -> DeleteContextStor
     distilled.push_label(mut target, "ContextStoreId", req.context_store_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteContextStore", method: "NetworkManager/DeleteContextStore", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_context_store_match(f) }, { res, mode => distilled.json_body<DeleteContextStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1602,6 +1632,7 @@ pub fn delete_core_network(req: DeleteCoreNetworkRequest) -> DeleteCoreNetworkRe
     distilled.push_label(mut target, "CoreNetworkId", req.core_network_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteCoreNetwork", method: "NetworkManager/DeleteCoreNetwork", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_core_network_match(f) }, { res, mode => distilled.json_body<DeleteCoreNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1644,6 +1675,7 @@ pub fn delete_core_network_policy_version(req: DeleteCoreNetworkPolicyVersionReq
     distilled.push_label(mut target, "PolicyVersionId", "${req.policy_version_id}")?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteCoreNetworkPolicyVersion", method: "NetworkManager/DeleteCoreNetworkPolicyVersion", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("PolicyVersionId", distilled.to_value(req.policy_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_core_network_policy_version_match(f) }, { res, mode => distilled.json_body<DeleteCoreNetworkPolicyVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1688,6 +1720,7 @@ pub fn delete_core_network_prefix_list_association(req: DeleteCoreNetworkPrefixL
     distilled.push_label(mut target, "CoreNetworkId", req.core_network_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteCoreNetworkPrefixListAssociation", method: "NetworkManager/DeleteCoreNetworkPrefixListAssociation", system: "aws-api", attributes: [("url.template", .Str("/prefix-list/{PrefixListArn}/core-network/{CoreNetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("PrefixListArn", distilled.to_value(req.prefix_list_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_core_network_prefix_list_association_match(f) }, { res, mode => distilled.json_body<DeleteCoreNetworkPrefixListAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1732,6 +1765,7 @@ pub fn delete_device(req: DeleteDeviceRequest) -> DeleteDeviceResponse
     distilled.push_label(mut target, "DeviceId", req.device_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteDevice", method: "NetworkManager/DeleteDevice", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/devices/{DeviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("DeviceId", distilled.to_value(req.device_id))], [], ["Location"], []) }
     match move distilled.execute(op, to, call, { f => delete_device_match(f) }, { res, mode => distilled.json_body<DeleteDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1773,6 +1807,7 @@ pub fn delete_global_network(req: DeleteGlobalNetworkRequest) -> DeleteGlobalNet
     distilled.push_label(mut target, "GlobalNetworkId", req.global_network_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteGlobalNetwork", method: "NetworkManager/DeleteGlobalNetwork", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_global_network_match(f) }, { res, mode => distilled.json_body<DeleteGlobalNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1816,6 +1851,7 @@ pub fn delete_link(req: DeleteLinkRequest) -> DeleteLinkResponse
     distilled.push_label(mut target, "LinkId", req.link_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteLink", method: "NetworkManager/DeleteLink", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/links/{LinkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("LinkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_link_match(f) }, { res, mode => distilled.json_body<DeleteLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1865,6 +1901,7 @@ pub fn delete_network_scope(req: DeleteNetworkScopeRequest) -> DeleteNetworkScop
     distilled.push_label(mut target, "NetworkScopeId", req.network_scope_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteNetworkScope", method: "NetworkManager/DeleteNetworkScope", system: "aws-api", attributes: [("url.template", .Str("/network-scopes/{NetworkScopeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkScopeId", distilled.to_value(req.network_scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_scope_match(f) }, { res, mode => distilled.json_body<DeleteNetworkScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1905,6 +1942,7 @@ pub fn delete_peering(req: DeletePeeringRequest) -> DeletePeeringResponse
     distilled.push_label(mut target, "PeeringId", req.peering_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeletePeering", method: "NetworkManager/DeletePeering", system: "aws-api", attributes: [("url.template", .Str("/peerings/{PeeringId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PeeringId", distilled.to_value(req.peering_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_peering_match(f) }, { res, mode => distilled.json_body<DeletePeeringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1944,6 +1982,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteResourcePolicy", method: "NetworkManager/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resource-policy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1985,6 +2024,7 @@ pub fn delete_site(req: DeleteSiteRequest) -> DeleteSiteResponse
     distilled.push_label(mut target, "SiteId", req.site_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteSite", method: "NetworkManager/DeleteSite", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/sites/{SiteId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("SiteId", distilled.to_value(req.site_id))], [], ["Location"], []) }
     match move distilled.execute(op, to, call, { f => delete_site_match(f) }, { res, mode => distilled.json_body<DeleteSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2031,6 +2071,7 @@ pub fn delete_sse_connect(req: DeleteSseConnectRequest) -> DeleteSseConnectRespo
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteSseConnect", method: "NetworkManager/DeleteSseConnect", system: "aws-api", attributes: [("url.template", .Str("/sse-connects/{SseConnectId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SseConnectId", distilled.to_value(req.sse_connect_id)), ("dryRun", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sse_connect_match(f) }, { res, mode => distilled.json_body<DeleteSseConnectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2119,7 @@ pub fn delete_sse_connect_transit_gateway_attachment(req: DeleteSseConnectTransi
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeleteSseConnectTransitGatewayAttachment", method: "NetworkManager/DeleteSseConnectTransitGatewayAttachment", system: "aws-api", attributes: [("url.template", .Str("/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SseConnectTransitGatewayAttachmentId", distilled.to_value(req.sse_connect_transit_gateway_attachment_id)), ("dryRun", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sse_connect_transit_gateway_attachment_match(f) }, { res, mode => distilled.json_body<DeleteSseConnectTransitGatewayAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2123,6 +2165,7 @@ pub fn deregister_transit_gateway(req: DeregisterTransitGatewayRequest) -> Dereg
     distilled.push_label(mut target, "TransitGatewayArn", req.transit_gateway_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DeregisterTransitGateway", method: "NetworkManager/DeregisterTransitGateway", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/transit-gateway-registrations/{TransitGatewayArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("TransitGatewayArn", distilled.to_value(req.transit_gateway_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_transit_gateway_match(f) }, { res, mode => distilled.json_body<DeregisterTransitGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2172,6 +2215,7 @@ pub fn describe_global_networks(req: DescribeGlobalNetworksRequest) -> DescribeG
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DescribeGlobalNetworks", method: "NetworkManager/DescribeGlobalNetworks", system: "aws-api", attributes: [("url.template", .Str("/global-networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("globalNetworkIds", distilled.told(req.global_network_ids)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_global_networks_match(f) }, { res, mode => distilled.json_body<DescribeGlobalNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2247,6 +2291,7 @@ pub fn disassociate_connect_peer(req: DisassociateConnectPeerRequest) -> Disasso
     distilled.push_label(mut target, "ConnectPeerId", req.connect_peer_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DisassociateConnectPeer", method: "NetworkManager/DisassociateConnectPeer", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/connect-peer-associations/{ConnectPeerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("ConnectPeerId", distilled.to_value(req.connect_peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_connect_peer_match(f) }, { res, mode => distilled.json_body<DisassociateConnectPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2291,6 +2336,7 @@ pub fn disassociate_context_store(req: DisassociateContextStoreRequest) -> Disas
     distilled.push_label(mut target, "TransitGatewayArn", req.transit_gateway_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DisassociateContextStore", method: "NetworkManager/DisassociateContextStore", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}/associations/{TransitGatewayArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id)), ("TransitGatewayArn", distilled.to_value(req.transit_gateway_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_context_store_match(f) }, { res, mode => distilled.json_body<DisassociateContextStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2333,6 +2379,7 @@ pub fn disassociate_customer_gateway(req: DisassociateCustomerGatewayRequest) ->
     distilled.push_label(mut target, "CustomerGatewayArn", req.customer_gateway_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DisassociateCustomerGateway", method: "NetworkManager/DisassociateCustomerGateway", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/customer-gateway-associations/{CustomerGatewayArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("CustomerGatewayArn", distilled.to_value(req.customer_gateway_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_customer_gateway_match(f) }, { res, mode => distilled.json_body<DisassociateCustomerGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2377,6 +2424,7 @@ pub fn disassociate_link(req: DisassociateLinkRequest) -> DisassociateLinkRespon
     distilled.push_query(mut target, "linkId", req.link_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DisassociateLink", method: "NetworkManager/DisassociateLink", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/link-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("deviceId", distilled.to_value(req.device_id)), ("linkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_link_match(f) }, { res, mode => distilled.json_body<DisassociateLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2427,6 +2475,7 @@ pub fn disassociate_network_scope_principal(req: DisassociateNetworkScopePrincip
     distilled.push_label(mut target, "Principal", req.principal)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DisassociateNetworkScopePrincipal", method: "NetworkManager/DisassociateNetworkScopePrincipal", system: "aws-api", attributes: [("url.template", .Str("/network-scopes/{NetworkScopeId}/principals/{Principal}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkScopeId", distilled.to_value(req.network_scope_id)), ("Principal", distilled.to_value(req.principal))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_network_scope_principal_match(f) }, { res, mode => distilled.json_body<DisassociateNetworkScopePrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2469,6 +2518,7 @@ pub fn disassociate_transit_gateway_connect_peer(req: DisassociateTransitGateway
     distilled.push_label(mut target, "TransitGatewayConnectPeerArn", req.transit_gateway_connect_peer_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.DisassociateTransitGatewayConnectPeer", method: "NetworkManager/DisassociateTransitGatewayConnectPeer", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations/{TransitGatewayConnectPeerArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("TransitGatewayConnectPeerArn", distilled.to_value(req.transit_gateway_connect_peer_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_transit_gateway_connect_peer_match(f) }, { res, mode => distilled.json_body<DisassociateTransitGatewayConnectPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2513,6 +2563,7 @@ pub fn execute_core_network_change_set(req: ExecuteCoreNetworkChangeSetRequest) 
     target.push("/execute")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ExecuteCoreNetworkChangeSet", method: "NetworkManager/ExecuteCoreNetworkChangeSet", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-change-sets/{PolicyVersionId}/execute"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("PolicyVersionId", distilled.to_value(req.policy_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_core_network_change_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2551,6 +2602,7 @@ pub fn get_connect_attachment(req: GetConnectAttachmentRequest) -> GetConnectAtt
     distilled.push_label(mut target, "AttachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetConnectAttachment", method: "NetworkManager/GetConnectAttachment", system: "aws-api", attributes: [("url.template", .Str("/connect-attachments/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connect_attachment_match(f) }, { res, mode => distilled.json_body<GetConnectAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2601,6 +2653,7 @@ pub fn get_connections(req: GetConnectionsRequest) -> GetConnectionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetConnections", method: "NetworkManager/GetConnections", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("connectionIds", distilled.told(req.connection_ids)), ("deviceId", distilled.told(req.device_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connections_match(f) }, { res, mode => distilled.json_body<GetConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2672,6 +2725,7 @@ pub fn get_connect_peer(req: GetConnectPeerRequest) -> GetConnectPeerResponse
     distilled.push_label(mut target, "ConnectPeerId", req.connect_peer_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetConnectPeer", method: "NetworkManager/GetConnectPeer", system: "aws-api", attributes: [("url.template", .Str("/connect-peers/{ConnectPeerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConnectPeerId", distilled.to_value(req.connect_peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connect_peer_match(f) }, { res, mode => distilled.json_body<GetConnectPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2721,6 +2775,7 @@ pub fn get_connect_peer_associations(req: GetConnectPeerAssociationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetConnectPeerAssociations", method: "NetworkManager/GetConnectPeerAssociations", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/connect-peer-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("connectPeerIds", distilled.told(req.connect_peer_ids)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connect_peer_associations_match(f) }, { res, mode => distilled.json_body<GetConnectPeerAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2793,6 +2848,7 @@ pub fn get_context_store(req: GetContextStoreRequest) -> GetContextStoreResponse
     distilled.push_label(mut target, "ContextStoreId", req.context_store_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetContextStore", method: "NetworkManager/GetContextStore", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_store_match(f) }, { res, mode => distilled.json_body<GetContextStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2832,6 +2888,7 @@ pub fn get_context_store_association(req: GetContextStoreAssociationRequest) -> 
     distilled.push_label(mut target, "TransitGatewayArn", req.transit_gateway_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetContextStoreAssociation", method: "NetworkManager/GetContextStoreAssociation", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}/associations/{TransitGatewayArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id)), ("TransitGatewayArn", distilled.to_value(req.transit_gateway_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_store_association_match(f) }, { res, mode => distilled.json_body<GetContextStoreAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2871,6 +2928,7 @@ pub fn get_context_version(req: GetContextVersionRequest) -> GetContextVersionRe
     target.push("/context-version")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetContextVersion", method: "NetworkManager/GetContextVersion", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}/context-version"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_version_match(f) }, { res, mode => distilled.json_body<GetContextVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2908,6 +2966,7 @@ pub fn get_core_network(req: GetCoreNetworkRequest) -> GetCoreNetworkResponse
     distilled.push_label(mut target, "CoreNetworkId", req.core_network_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetCoreNetwork", method: "NetworkManager/GetCoreNetwork", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_core_network_match(f) }, { res, mode => distilled.json_body<GetCoreNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2953,6 +3012,7 @@ pub fn get_core_network_change_events(req: GetCoreNetworkChangeEventsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetCoreNetworkChangeEvents", method: "NetworkManager/GetCoreNetworkChangeEvents", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-change-events/{PolicyVersionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("PolicyVersionId", distilled.to_value(req.policy_version_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_core_network_change_events_match(f) }, { res, mode => distilled.json_body<GetCoreNetworkChangeEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3032,6 +3092,7 @@ pub fn get_core_network_change_set(req: GetCoreNetworkChangeSetRequest) -> GetCo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetCoreNetworkChangeSet", method: "NetworkManager/GetCoreNetworkChangeSet", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-change-sets/{PolicyVersionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("PolicyVersionId", distilled.to_value(req.policy_version_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_core_network_change_set_match(f) }, { res, mode => distilled.json_body<GetCoreNetworkChangeSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3111,6 +3172,7 @@ pub fn get_core_network_policy(req: GetCoreNetworkPolicyRequest) -> GetCoreNetwo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetCoreNetworkPolicy", method: "NetworkManager/GetCoreNetworkPolicy", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("policyVersionId", distilled.told(req.policy_version_id)), ("alias", distilled.told(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_core_network_policy_match(f) }, { res, mode => distilled.json_body<GetCoreNetworkPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3161,6 +3223,7 @@ pub fn get_customer_gateway_associations(req: GetCustomerGatewayAssociationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetCustomerGatewayAssociations", method: "NetworkManager/GetCustomerGatewayAssociations", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/customer-gateway-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("customerGatewayArns", distilled.told(req.customer_gateway_arns)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_gateway_associations_match(f) }, { res, mode => distilled.json_body<GetCustomerGatewayAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3246,6 +3309,7 @@ pub fn get_devices(req: GetDevicesRequest) -> GetDevicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetDevices", method: "NetworkManager/GetDevices", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("deviceIds", distilled.told(req.device_ids)), ("siteId", distilled.told(req.site_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["Location"], []) }
     match move distilled.execute(op, to, call, { f => get_devices_match(f) }, { res, mode => distilled.json_body<GetDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3318,6 +3382,7 @@ pub fn get_direct_connect_gateway_attachment(req: GetDirectConnectGatewayAttachm
     distilled.push_label(mut target, "AttachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetDirectConnectGatewayAttachment", method: "NetworkManager/GetDirectConnectGatewayAttachment", system: "aws-api", attributes: [("url.template", .Str("/direct-connect-gateway-attachments/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_direct_connect_gateway_attachment_match(f) }, { res, mode => distilled.json_body<GetDirectConnectGatewayAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3369,6 +3434,7 @@ pub fn get_link_associations(req: GetLinkAssociationsRequest) -> GetLinkAssociat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetLinkAssociations", method: "NetworkManager/GetLinkAssociations", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/link-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("deviceId", distilled.told(req.device_id)), ("linkId", distilled.told(req.link_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_link_associations_match(f) }, { res, mode => distilled.json_body<GetLinkAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3461,6 +3527,7 @@ pub fn get_links(req: GetLinksRequest) -> GetLinksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetLinks", method: "NetworkManager/GetLinks", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/links"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("linkIds", distilled.told(req.link_ids)), ("siteId", distilled.told(req.site_id)), ("type", distilled.told(req.r#type)), ("provider", distilled.told(req.provider)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_links_match(f) }, { res, mode => distilled.json_body<GetLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3540,6 +3607,7 @@ pub fn get_network_resource_counts(req: GetNetworkResourceCountsRequest) -> GetN
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetNetworkResourceCounts", method: "NetworkManager/GetNetworkResourceCounts", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/network-resource-count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("resourceType", distilled.told(req.resource_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_resource_counts_match(f) }, { res, mode => distilled.json_body<GetNetworkResourceCountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3635,6 +3703,7 @@ pub fn get_network_resource_relationships(req: GetNetworkResourceRelationshipsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetNetworkResourceRelationships", method: "NetworkManager/GetNetworkResourceRelationships", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/network-resource-relationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("coreNetworkId", distilled.told(req.core_network_id)), ("registeredGatewayArn", distilled.told(req.registered_gateway_arn)), ("awsRegion", distilled.told(req.aws_region)), ("accountId", distilled.told(req.account_id)), ("resourceType", distilled.told(req.resource_type)), ("resourceArn", distilled.told(req.resource_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_resource_relationships_match(f) }, { res, mode => distilled.json_body<GetNetworkResourceRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3733,6 +3802,7 @@ pub fn get_network_resources(req: GetNetworkResourcesRequest) -> GetNetworkResou
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetNetworkResources", method: "NetworkManager/GetNetworkResources", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/network-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("coreNetworkId", distilled.told(req.core_network_id)), ("registeredGatewayArn", distilled.told(req.registered_gateway_arn)), ("awsRegion", distilled.told(req.aws_region)), ("accountId", distilled.told(req.account_id)), ("resourceType", distilled.told(req.resource_type)), ("resourceArn", distilled.told(req.resource_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_resources_match(f) }, { res, mode => distilled.json_body<GetNetworkResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3821,6 +3891,7 @@ pub fn get_network_routes(req: GetNetworkRoutesRequest) -> GetNetworkRoutesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetNetworkRoutes", method: "NetworkManager/GetNetworkRoutes", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/network-routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_routes_match(f) }, { res, mode => distilled.json_body<GetNetworkRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3894,6 +3965,7 @@ pub fn get_network_scope(req: GetNetworkScopeRequest) -> GetNetworkScopeResponse
     distilled.push_label(mut target, "NetworkScopeId", req.network_scope_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetNetworkScope", method: "NetworkManager/GetNetworkScope", system: "aws-api", attributes: [("url.template", .Str("/network-scopes/{NetworkScopeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkScopeId", distilled.to_value(req.network_scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_scope_match(f) }, { res, mode => distilled.json_body<GetNetworkScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3956,6 +4028,7 @@ pub fn get_network_telemetry(req: GetNetworkTelemetryRequest) -> GetNetworkTelem
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetNetworkTelemetry", method: "NetworkManager/GetNetworkTelemetry", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/network-telemetry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("coreNetworkId", distilled.told(req.core_network_id)), ("registeredGatewayArn", distilled.told(req.registered_gateway_arn)), ("awsRegion", distilled.told(req.aws_region)), ("accountId", distilled.told(req.account_id)), ("resourceType", distilled.told(req.resource_type)), ("resourceArn", distilled.told(req.resource_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_telemetry_match(f) }, { res, mode => distilled.json_body<GetNetworkTelemetryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4025,6 +4098,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetResourcePolicy", method: "NetworkManager/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resource-policy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4063,6 +4137,7 @@ pub fn get_route_analysis(req: GetRouteAnalysisRequest) -> GetRouteAnalysisRespo
     distilled.push_label(mut target, "RouteAnalysisId", req.route_analysis_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetRouteAnalysis", method: "NetworkManager/GetRouteAnalysis", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/route-analyses/{RouteAnalysisId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("RouteAnalysisId", distilled.to_value(req.route_analysis_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_route_analysis_match(f) }, { res, mode => distilled.json_body<GetRouteAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4110,6 +4185,7 @@ pub fn get_sites(req: GetSitesRequest) -> GetSitesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetSites", method: "NetworkManager/GetSites", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/sites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("siteIds", distilled.told(req.site_ids)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["Location"], []) }
     match move distilled.execute(op, to, call, { f => get_sites_match(f) }, { res, mode => distilled.json_body<GetSitesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4181,6 +4257,7 @@ pub fn get_site_to_site_vpn_attachment(req: GetSiteToSiteVpnAttachmentRequest) -
     distilled.push_label(mut target, "AttachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetSiteToSiteVpnAttachment", method: "NetworkManager/GetSiteToSiteVpnAttachment", system: "aws-api", attributes: [("url.template", .Str("/site-to-site-vpn-attachments/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_site_to_site_vpn_attachment_match(f) }, { res, mode => distilled.json_body<GetSiteToSiteVpnAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4219,6 +4296,7 @@ pub fn get_sse_connect(req: GetSseConnectRequest) -> GetSseConnectResponse
     distilled.push_label(mut target, "SseConnectId", req.sse_connect_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetSseConnect", method: "NetworkManager/GetSseConnect", system: "aws-api", attributes: [("url.template", .Str("/sse-connects/{SseConnectId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SseConnectId", distilled.to_value(req.sse_connect_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sse_connect_match(f) }, { res, mode => distilled.json_body<GetSseConnectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4257,6 +4335,7 @@ pub fn get_sse_connect_attachment(req: GetSseConnectAttachmentRequest) -> GetSse
     distilled.push_label(mut target, "AttachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetSseConnectAttachment", method: "NetworkManager/GetSseConnectAttachment", system: "aws-api", attributes: [("url.template", .Str("/sse-connect-attachments/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sse_connect_attachment_match(f) }, { res, mode => distilled.json_body<GetSseConnectAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4307,6 +4386,7 @@ pub fn get_sse_connect_routes(req: GetSseConnectRoutesRequest) -> GetSseConnectR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetSseConnectRoutes", method: "NetworkManager/GetSseConnectRoutes", system: "aws-api", attributes: [("url.template", .Str("/sse-connects/{SseConnectId}/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SseConnectId", distilled.to_value(req.sse_connect_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sse_connect_routes_match(f) }, { res, mode => distilled.json_body<GetSseConnectRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4379,6 +4459,7 @@ pub fn get_sse_connect_transit_gateway_attachment(req: GetSseConnectTransitGatew
     distilled.push_label(mut target, "SseConnectTransitGatewayAttachmentId", req.sse_connect_transit_gateway_attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetSseConnectTransitGatewayAttachment", method: "NetworkManager/GetSseConnectTransitGatewayAttachment", system: "aws-api", attributes: [("url.template", .Str("/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SseConnectTransitGatewayAttachmentId", distilled.to_value(req.sse_connect_transit_gateway_attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sse_connect_transit_gateway_attachment_match(f) }, { res, mode => distilled.json_body<GetSseConnectTransitGatewayAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4429,6 +4510,7 @@ pub fn get_transit_gateway_connect_peer_associations(req: GetTransitGatewayConne
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetTransitGatewayConnectPeerAssociations", method: "NetworkManager/GetTransitGatewayConnectPeerAssociations", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("transitGatewayConnectPeerArns", distilled.told(req.transit_gateway_connect_peer_arns)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transit_gateway_connect_peer_associations_match(f) }, { res, mode => distilled.json_body<GetTransitGatewayConnectPeerAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4501,6 +4583,7 @@ pub fn get_transit_gateway_peering(req: GetTransitGatewayPeeringRequest) -> GetT
     distilled.push_label(mut target, "PeeringId", req.peering_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetTransitGatewayPeering", method: "NetworkManager/GetTransitGatewayPeering", system: "aws-api", attributes: [("url.template", .Str("/transit-gateway-peerings/{PeeringId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PeeringId", distilled.to_value(req.peering_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transit_gateway_peering_match(f) }, { res, mode => distilled.json_body<GetTransitGatewayPeeringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4548,6 +4631,7 @@ pub fn get_transit_gateway_registrations(req: GetTransitGatewayRegistrationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetTransitGatewayRegistrations", method: "NetworkManager/GetTransitGatewayRegistrations", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/transit-gateway-registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("transitGatewayArns", distilled.told(req.transit_gateway_arns)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transit_gateway_registrations_match(f) }, { res, mode => distilled.json_body<GetTransitGatewayRegistrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4619,6 +4703,7 @@ pub fn get_transit_gateway_route_table_attachment(req: GetTransitGatewayRouteTab
     distilled.push_label(mut target, "AttachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetTransitGatewayRouteTableAttachment", method: "NetworkManager/GetTransitGatewayRouteTableAttachment", system: "aws-api", attributes: [("url.template", .Str("/transit-gateway-route-table-attachments/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transit_gateway_route_table_attachment_match(f) }, { res, mode => distilled.json_body<GetTransitGatewayRouteTableAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4656,6 +4741,7 @@ pub fn get_vpc_attachment(req: GetVpcAttachmentRequest) -> GetVpcAttachmentRespo
     distilled.push_label(mut target, "AttachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.GetVpcAttachment", method: "NetworkManager/GetVpcAttachment", system: "aws-api", attributes: [("url.template", .Str("/vpc-attachments/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpc_attachment_match(f) }, { res, mode => distilled.json_body<GetVpcAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4703,6 +4789,7 @@ pub fn list_attachment_nat_configurations(req: ListAttachmentNatConfigurationsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListAttachmentNatConfigurations", method: "NetworkManager/ListAttachmentNatConfigurations", system: "aws-api", attributes: [("url.template", .Str("/nat-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attachment_nat_configurations_match(f) }, { res, mode => distilled.json_body<ListAttachmentNatConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4783,6 +4870,7 @@ pub fn list_attachment_routing_policy_associations(req: ListAttachmentRoutingPol
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListAttachmentRoutingPolicyAssociations", method: "NetworkManager/ListAttachmentRoutingPolicyAssociations", system: "aws-api", attributes: [("url.template", .Str("/routing-policy-label/core-network/{CoreNetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("attachmentId", distilled.told(req.attachment_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attachment_routing_policy_associations_match(f) }, { res, mode => distilled.json_body<ListAttachmentRoutingPolicyAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4869,6 +4957,7 @@ pub fn list_attachments(req: ListAttachmentsRequest) -> ListAttachmentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListAttachments", method: "NetworkManager/ListAttachments", system: "aws-api", attributes: [("url.template", .Str("/attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreNetworkId", distilled.told(req.core_network_id)), ("attachmentType", distilled.told(req.attachment_type)), ("edgeLocation", distilled.told(req.edge_location)), ("state", distilled.told(req.state)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attachments_match(f) }, { res, mode => distilled.json_body<ListAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4948,6 +5037,7 @@ pub fn list_connect_peers(req: ListConnectPeersRequest) -> ListConnectPeersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListConnectPeers", method: "NetworkManager/ListConnectPeers", system: "aws-api", attributes: [("url.template", .Str("/connect-peers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreNetworkId", distilled.told(req.core_network_id)), ("connectAttachmentId", distilled.told(req.connect_attachment_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connect_peers_match(f) }, { res, mode => distilled.json_body<ListConnectPeersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5027,6 +5117,7 @@ pub fn list_context_changes(req: ListContextChangesRequest) -> ListContextChange
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListContextChanges", method: "NetworkManager/ListContextChanges", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}/context-changes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id)), ("fromVersionId", distilled.to_value(req.from_version_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_context_changes_match(f) }, { res, mode => distilled.json_body<ListContextChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5108,6 +5199,7 @@ pub fn list_contexts(req: ListContextsRequest) -> ListContextsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListContexts", method: "NetworkManager/ListContexts", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}/contexts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contexts_match(f) }, { res, mode => distilled.json_body<ListContextsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5186,6 +5278,7 @@ pub fn list_context_store_associations(req: ListContextStoreAssociationsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListContextStoreAssociations", method: "NetworkManager/ListContextStoreAssociations", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_context_store_associations_match(f) }, { res, mode => distilled.json_body<ListContextStoreAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5266,6 +5359,7 @@ pub fn list_context_stores(req: ListContextStoresRequest) -> ListContextStoresRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListContextStores", method: "NetworkManager/ListContextStores", system: "aws-api", attributes: [("url.template", .Str("/context-stores"))] })
+    if distilled.Telemetry.verbose() { op.tell([("globalNetworkId", distilled.told(req.global_network_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_context_stores_match(f) }, { res, mode => distilled.json_body<ListContextStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5367,6 +5461,7 @@ pub fn list_core_network_dry_run_routes(req: ListCoreNetworkDryRunRoutesRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListCoreNetworkDryRunRoutes", method: "NetworkManager/ListCoreNetworkDryRunRoutes", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-dry-run-routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_core_network_dry_run_routes_match(f) }, { res, mode => distilled.json_body<ListCoreNetworkDryRunRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5445,6 +5540,7 @@ pub fn list_core_network_policy_versions(req: ListCoreNetworkPolicyVersionsReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListCoreNetworkPolicyVersions", method: "NetworkManager/ListCoreNetworkPolicyVersions", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-policy-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_core_network_policy_versions_match(f) }, { res, mode => distilled.json_body<ListCoreNetworkPolicyVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5525,6 +5621,7 @@ pub fn list_core_network_prefix_list_associations(req: ListCoreNetworkPrefixList
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListCoreNetworkPrefixListAssociations", method: "NetworkManager/ListCoreNetworkPrefixListAssociations", system: "aws-api", attributes: [("url.template", .Str("/prefix-list/core-network/{CoreNetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("prefixListArn", distilled.told(req.prefix_list_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_core_network_prefix_list_associations_match(f) }, { res, mode => distilled.json_body<ListCoreNetworkPrefixListAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5619,6 +5716,7 @@ pub fn list_core_network_routing_information(req: ListCoreNetworkRoutingInformat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListCoreNetworkRoutingInformation", method: "NetworkManager/ListCoreNetworkRoutingInformation", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-routing-information"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_core_network_routing_information_match(f) }, { res, mode => distilled.json_body<ListCoreNetworkRoutingInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5693,6 +5791,7 @@ pub fn list_core_networks(req: ListCoreNetworksRequest) -> ListCoreNetworksRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListCoreNetworks", method: "NetworkManager/ListCoreNetworks", system: "aws-api", attributes: [("url.template", .Str("/core-networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_core_networks_match(f) }, { res, mode => distilled.json_body<ListCoreNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5776,6 +5875,7 @@ pub fn list_network_scope_principals(req: ListNetworkScopePrincipalsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListNetworkScopePrincipals", method: "NetworkManager/ListNetworkScopePrincipals", system: "aws-api", attributes: [("url.template", .Str("/network-scopes/{NetworkScopeId}/principals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkScopeId", distilled.to_value(req.network_scope_id)), ("principals", distilled.told(req.principals)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_scope_principals_match(f) }, { res, mode => distilled.json_body<ListNetworkScopePrincipalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5853,6 +5953,7 @@ pub fn list_network_scopes(req: ListNetworkScopesRequest) -> ListNetworkScopesRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListNetworkScopes", method: "NetworkManager/ListNetworkScopes", system: "aws-api", attributes: [("url.template", .Str("/network-scopes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_scopes_match(f) }, { res, mode => distilled.json_body<ListNetworkScopesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5914,6 +6015,7 @@ pub fn list_organization_service_access_status(req: ListOrganizationServiceAcces
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListOrganizationServiceAccessStatus", method: "NetworkManager/ListOrganizationServiceAccessStatus", system: "aws-api", attributes: [("url.template", .Str("/organizations/service-access"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationServiceAccessStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -5959,6 +6061,7 @@ pub fn list_peerings(req: ListPeeringsRequest) -> ListPeeringsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListPeerings", method: "NetworkManager/ListPeerings", system: "aws-api", attributes: [("url.template", .Str("/peerings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coreNetworkId", distilled.told(req.core_network_id)), ("peeringType", distilled.told(req.peering_type)), ("edgeLocation", distilled.told(req.edge_location)), ("state", distilled.told(req.state)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_peerings_match(f) }, { res, mode => distilled.json_body<ListPeeringsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6033,6 +6136,7 @@ pub fn list_sse_connects(req: ListSseConnectsRequest) -> ListSseConnectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListSseConnects", method: "NetworkManager/ListSseConnects", system: "aws-api", attributes: [("url.template", .Str("/sse-connects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sse_connects_match(f) }, { res, mode => distilled.json_body<ListSseConnectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6113,6 +6217,7 @@ pub fn list_sse_connect_transit_gateway_attachments(req: ListSseConnectTransitGa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListSseConnectTransitGatewayAttachments", method: "NetworkManager/ListSseConnectTransitGatewayAttachments", system: "aws-api", attributes: [("url.template", .Str("/sse-connect-tgw-attachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sseConnectId", distilled.told(req.sse_connect_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sse_connect_transit_gateway_attachments_match(f) }, { res, mode => distilled.json_body<ListSseConnectTransitGatewayAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6190,6 +6295,7 @@ pub fn list_sse_regions(req: ListSSERegionsRequest) -> ListSSERegionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListSSERegions", method: "NetworkManager/ListSSERegions", system: "aws-api", attributes: [("url.template", .Str("/sse-regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sseVendor", distilled.to_value(req.sse_vendor)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sse_regions_match(f) }, { res, mode => distilled.json_body<ListSSERegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6266,6 +6372,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     aws.rules.drop_label(mut target, to, named)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.ListTagsForResource", method: "NetworkManager/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6316,6 +6423,7 @@ pub fn put_attachment_routing_policy_label(req: PutAttachmentRoutingPolicyLabelR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.PutAttachmentRoutingPolicyLabel", method: "NetworkManager/PutAttachmentRoutingPolicyLabel", system: "aws-api", attributes: [("url.template", .Str("/routing-policy-label"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_attachment_routing_policy_label_match(f) }, { res, mode => distilled.json_body<PutAttachmentRoutingPolicyLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6369,6 +6477,7 @@ pub fn put_core_network_policy(req: PutCoreNetworkPolicyRequest) -> PutCoreNetwo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.PutCoreNetworkPolicy", method: "NetworkManager/PutCoreNetworkPolicy", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_core_network_policy_match(f) }, { res, mode => distilled.json_body<PutCoreNetworkPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6416,6 +6525,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.PutResourcePolicy", method: "NetworkManager/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/resource-policy/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6469,6 +6579,7 @@ pub fn register_transit_gateway(req: RegisterTransitGatewayRequest) -> RegisterT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.RegisterTransitGateway", method: "NetworkManager/RegisterTransitGateway", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/transit-gateway-registrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_transit_gateway_match(f) }, { res, mode => distilled.json_body<RegisterTransitGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6510,6 +6621,7 @@ pub fn reject_attachment(req: RejectAttachmentRequest) -> RejectAttachmentRespon
     target.push("/reject")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.RejectAttachment", method: "NetworkManager/RejectAttachment", system: "aws-api", attributes: [("url.template", .Str("/attachments/{AttachmentId}/reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_attachment_match(f) }, { res, mode => distilled.json_body<RejectAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6554,6 +6666,7 @@ pub fn remove_attachment_routing_policy_label(req: RemoveAttachmentRoutingPolicy
     distilled.push_label(mut target, "AttachmentId", req.attachment_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.RemoveAttachmentRoutingPolicyLabel", method: "NetworkManager/RemoveAttachmentRoutingPolicyLabel", system: "aws-api", attributes: [("url.template", .Str("/routing-policy-label/core-network/{CoreNetworkId}/attachment/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_attachment_routing_policy_label_match(f) }, { res, mode => distilled.json_body<RemoveAttachmentRoutingPolicyLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6600,6 +6713,7 @@ pub fn restore_core_network_policy_version(req: RestoreCoreNetworkPolicyVersionR
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.RestoreCoreNetworkPolicyVersion", method: "NetworkManager/RestoreCoreNetworkPolicyVersion", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("PolicyVersionId", distilled.to_value(req.policy_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_core_network_policy_version_match(f) }, { res, mode => distilled.json_body<RestoreCoreNetworkPolicyVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6656,6 +6770,7 @@ pub fn start_core_network_policy_dry_run(req: StartCoreNetworkPolicyDryRunReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.StartCoreNetworkPolicyDryRun", method: "NetworkManager/StartCoreNetworkPolicyDryRun", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/dry-run"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id)), ("PolicyVersionId", distilled.to_value(req.policy_version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_core_network_policy_dry_run_match(f) }, { res, mode => distilled.json_body<StartCoreNetworkPolicyDryRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6702,6 +6817,7 @@ pub fn start_organization_service_access_update(req: StartOrganizationServiceAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.StartOrganizationServiceAccessUpdate", method: "NetworkManager/StartOrganizationServiceAccessUpdate", system: "aws-api", attributes: [("url.template", .Str("/organizations/service-access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_organization_service_access_update_match(f) }, { res, mode => distilled.json_body<StartOrganizationServiceAccessUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6754,6 +6870,7 @@ pub fn start_route_analysis(req: StartRouteAnalysisRequest) -> StartRouteAnalysi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.StartRouteAnalysis", method: "NetworkManager/StartRouteAnalysis", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/route-analyses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_route_analysis_match(f) }, { res, mode => distilled.json_body<StartRouteAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6808,6 +6925,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.TagResource", method: "NetworkManager/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6856,6 +6974,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     aws.rules.drop_label(mut target, to, named)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UntagResource", method: "NetworkManager/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6918,6 +7037,7 @@ pub fn update_attachment_nat_configuration(req: UpdateAttachmentNatConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateAttachmentNatConfiguration", method: "NetworkManager/UpdateAttachmentNatConfiguration", system: "aws-api", attributes: [("url.template", .Str("/attachments/{AttachmentId}/nat-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_attachment_nat_configuration_match(f) }, { res, mode => distilled.json_body<UpdateAttachmentNatConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6970,6 +7090,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> UpdateConnectionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateConnection", method: "NetworkManager/UpdateConnection", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/connections/{ConnectionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("ConnectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connection_match(f) }, { res, mode => distilled.json_body<UpdateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7017,6 +7138,7 @@ pub fn update_context_store(req: UpdateContextStoreRequest) -> UpdateContextStor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateContextStore", method: "NetworkManager/UpdateContextStore", system: "aws-api", attributes: [("url.template", .Str("/context-stores/{ContextStoreId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ContextStoreId", distilled.to_value(req.context_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_context_store_match(f) }, { res, mode => distilled.json_body<UpdateContextStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7063,6 +7185,7 @@ pub fn update_core_network(req: UpdateCoreNetworkRequest) -> UpdateCoreNetworkRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateCoreNetwork", method: "NetworkManager/UpdateCoreNetwork", system: "aws-api", attributes: [("url.template", .Str("/core-networks/{CoreNetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("CoreNetworkId", distilled.to_value(req.core_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_core_network_match(f) }, { res, mode => distilled.json_body<UpdateCoreNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7119,6 +7242,7 @@ pub fn update_device(req: UpdateDeviceRequest) -> UpdateDeviceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateDevice", method: "NetworkManager/UpdateDevice", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/devices/{DeviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("DeviceId", distilled.to_value(req.device_id))], ["Location"], ["Location"], []) }
     match move distilled.execute(op, to, call, { f => update_device_match(f) }, { res, mode => distilled.json_body<UpdateDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7166,6 +7290,7 @@ pub fn update_direct_connect_gateway_attachment(req: UpdateDirectConnectGatewayA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateDirectConnectGatewayAttachment", method: "NetworkManager/UpdateDirectConnectGatewayAttachment", system: "aws-api", attributes: [("url.template", .Str("/direct-connect-gateway-attachments/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_direct_connect_gateway_attachment_match(f) }, { res, mode => distilled.json_body<UpdateDirectConnectGatewayAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7213,6 +7338,7 @@ pub fn update_global_network(req: UpdateGlobalNetworkRequest) -> UpdateGlobalNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateGlobalNetwork", method: "NetworkManager/UpdateGlobalNetwork", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_global_network_match(f) }, { res, mode => distilled.json_body<UpdateGlobalNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7267,6 +7393,7 @@ pub fn update_link(req: UpdateLinkRequest) -> UpdateLinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateLink", method: "NetworkManager/UpdateLink", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/links/{LinkId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("LinkId", distilled.to_value(req.link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_link_match(f) }, { res, mode => distilled.json_body<UpdateLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7317,6 +7444,7 @@ pub fn update_network_resource_metadata(req: UpdateNetworkResourceMetadataReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateNetworkResourceMetadata", method: "NetworkManager/UpdateNetworkResourceMetadata", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/network-resources/{ResourceArn}/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_resource_metadata_match(f) }, { res, mode => distilled.json_body<UpdateNetworkResourceMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7371,6 +7499,7 @@ pub fn update_network_scope(req: UpdateNetworkScopeRequest) -> UpdateNetworkScop
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateNetworkScope", method: "NetworkManager/UpdateNetworkScope", system: "aws-api", attributes: [("url.template", .Str("/network-scopes/{NetworkScopeId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NetworkScopeId", distilled.to_value(req.network_scope_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_scope_match(f) }, { res, mode => distilled.json_body<UpdateNetworkScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7421,6 +7550,7 @@ pub fn update_site(req: UpdateSiteRequest) -> UpdateSiteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateSite", method: "NetworkManager/UpdateSite", system: "aws-api", attributes: [("url.template", .Str("/global-networks/{GlobalNetworkId}/sites/{SiteId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("GlobalNetworkId", distilled.to_value(req.global_network_id)), ("SiteId", distilled.to_value(req.site_id))], ["Location"], ["Location"], []) }
     match move distilled.execute(op, to, call, { f => update_site_match(f) }, { res, mode => distilled.json_body<UpdateSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7475,6 +7605,7 @@ pub fn update_sse_connect(req: UpdateSseConnectRequest) -> UpdateSseConnectRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateSseConnect", method: "NetworkManager/UpdateSseConnect", system: "aws-api", attributes: [("url.template", .Str("/sse-connects/{SseConnectId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SseConnectId", distilled.to_value(req.sse_connect_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sse_connect_match(f) }, { res, mode => distilled.json_body<UpdateSseConnectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7524,6 +7655,7 @@ pub fn update_vpc_attachment(req: UpdateVpcAttachmentRequest) -> UpdateVpcAttach
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NetworkManager.UpdateVpcAttachment", method: "NetworkManager/UpdateVpcAttachment", system: "aws-api", attributes: [("url.template", .Str("/vpc-attachments/{AttachmentId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AttachmentId", distilled.to_value(req.attachment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpc_attachment_match(f) }, { res, mode => distilled.json_body<UpdateVpcAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

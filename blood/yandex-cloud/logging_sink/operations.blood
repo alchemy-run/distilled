@@ -27,6 +27,7 @@ pub fn create_sink(req: CreateSinkRequest) -> CreateSinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateSink", method: "SinkService/CreateSink", system: "yandex-cloud-api", attributes: [("url.template", .Str("/logging/v1/sinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateSinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_sink(req: DeleteSinkRequest) -> DeleteSinkResponse
     distilled.push_label(mut target, "sinkId", req.sink_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteSink", method: "SinkService/DeleteSink", system: "yandex-cloud-api", attributes: [("url.template", .Str("/logging/v1/sinks/{sinkId}")), ("yandex_cloud.sink_id", .Str(req.sink_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sinkId", distilled.to_value(req.sink_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteSinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_sink(req: GetSinkRequest) -> GetSinkResponse
     distilled.push_label(mut target, "sinkId", req.sink_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSink", method: "SinkService/GetSink", system: "yandex-cloud-api", attributes: [("url.template", .Str("/logging/v1/sinks/{sinkId}")), ("yandex_cloud.sink_id", .Str(req.sink_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sinkId", distilled.to_value(req.sink_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "SinkService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/logging/v1/sinks/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "SinkService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/logging/v1/sinks/{sinkId}/operations")), ("yandex_cloud.sink_id", .Str(req.sink_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sinkId", distilled.to_value(req.sink_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -198,6 +203,7 @@ pub fn list_sinks(req: ListSinksRequest) -> ListSinksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSinks", method: "SinkService/ListSinks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/logging/v1/sinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -254,6 +260,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "SinkService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/logging/v1/sinks/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -276,6 +283,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "SinkService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/logging/v1/sinks/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -303,6 +311,7 @@ pub fn update_sink(req: UpdateSinkRequest) -> UpdateSinkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateSink", method: "SinkService/UpdateSink", system: "yandex-cloud-api", attributes: [("url.template", .Str("/logging/v1/sinks/{sinkId}")), ("yandex_cloud.sink_id", .Str(req.sink_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sinkId", distilled.to_value(req.sink_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateSinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

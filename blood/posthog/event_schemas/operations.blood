@@ -30,6 +30,7 @@ pub fn create_event_schema(req: CreateEventSchemaRequest) -> EventSchemaOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEventSchema", method: "EventSchemas/CreateEventSchema", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_schemas/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_schema_match(f) }, { res, mode => distilled.json_body<EventSchemaOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn event_schemas_destroy(req: EventSchemasDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.EventSchemasDestroy", method: "EventSchemas/EventSchemasDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_schemas/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => event_schemas_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +92,7 @@ pub fn list_event_schemas(req: ListEventSchemasRequest) -> PaginatedEventSchemaL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListEventSchemas", method: "EventSchemas/ListEventSchemas", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_schemas/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_schemas_match(f) }, { res, mode => distilled.json_body<PaginatedEventSchemaListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +129,7 @@ pub fn update_event_schema(req: UpdateEventSchemaRequest) -> EventSchemaOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEventSchema", method: "EventSchemas/UpdateEventSchema", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_schemas/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_schema_match(f) }, { res, mode => distilled.json_body<EventSchemaOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +166,7 @@ pub fn update_event_schemas_partial(req: UpdateEventSchemasPartialRequest) -> Ev
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEventSchemasPartial", method: "EventSchemas/UpdateEventSchemasPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_schemas/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_schemas_partial_match(f) }, { res, mode => distilled.json_body<EventSchemaOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

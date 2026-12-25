@@ -24,6 +24,7 @@ pub fn datasets_create_or_update_version(req: DatasetsCreateOrUpdateVersionReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiProjects.DatasetsCreateOrUpdateVersion", method: "AiProjects/DatasetsCreateOrUpdateVersion", system: "azure-api", attributes: [("url.template", .Str("/datasets/{name}/versions/{version}")), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatasetVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn datasets_start_pending_upload_version(req: DatasetsStartPendingUploadVers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiProjects.DatasetsStartPendingUploadVersion", method: "AiProjects/DatasetsStartPendingUploadVersion", system: "azure-api", attributes: [("url.template", .Str("/datasets/{name}/versions/{version}/startPendingUpload")), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], ["sasUri"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PendingUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn delete_dataset_version(req: DeleteDatasetVersionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiProjects.DeleteDatasetVersion", method: "AiProjects/DeleteDatasetVersion", system: "azure-api", attributes: [("url.template", .Str("/datasets/{name}/versions/{version}")), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn delete_index_version(req: DeleteIndexVersionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "AiProjects.DeleteIndexVersion", method: "AiProjects/DeleteIndexVersion", system: "azure-api", attributes: [("url.template", .Str("/indexes/{name}/versions/{version}")), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -117,6 +121,7 @@ pub fn get_connection(req: GetConnectionRequest) -> Connection
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiProjects.GetConnection", method: "AiProjects/GetConnection", system: "azure-api", attributes: [("url.template", .Str("/connections/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["SAS", "key"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn get_connection_with_credentials(req: GetConnectionWithCredentialsRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "AiProjects.GetConnectionWithCredentials", method: "AiProjects/GetConnectionWithCredentials", system: "azure-api", attributes: [("url.template", .Str("/connections/{name}/getConnectionWithCredentials")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], ["SAS", "key"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Connection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn get_dataset_credentials(req: GetDatasetCredentialsRequest) -> AssetCreden
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "AiProjects.GetDatasetCredentials", method: "AiProjects/GetDatasetCredentials", system: "azure-api", attributes: [("url.template", .Str("/datasets/{name}/versions/{version}/credentials")), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], ["sasUri"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AssetCredentialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -184,6 +191,7 @@ pub fn get_dataset_version(req: GetDatasetVersionRequest) -> DatasetVersion
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiProjects.GetDatasetVersion", method: "AiProjects/GetDatasetVersion", system: "azure-api", attributes: [("url.template", .Str("/datasets/{name}/versions/{version}")), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatasetVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -206,6 +214,7 @@ pub fn get_deployment(req: GetDeploymentRequest) -> ModelDeployment
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "AiProjects.GetDeployment", method: "AiProjects/GetDeployment", system: "azure-api", attributes: [("url.template", .Str("/deployments/{name}")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ModelDeployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -227,6 +236,7 @@ pub fn get_index_version(req: GetIndexVersionRequest) -> Index
     distilled.push_query(mut target, "api-version", "2025-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "AiProjects.GetIndexVersion", method: "AiProjects/GetIndexVersion", system: "azure-api", attributes: [("url.template", .Str("/indexes/{name}/versions/{version}")), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Index>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -250,6 +260,7 @@ pub fn indexes_create_or_update_version(req: IndexesCreateOrUpdateVersionRequest
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "AiProjects.IndexesCreateOrUpdateVersion", method: "AiProjects/IndexesCreateOrUpdateVersion", system: "azure-api", attributes: [("url.template", .Str("/indexes/{name}/versions/{version}")), ("azure.name", .Str(req.name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Index>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -278,6 +289,7 @@ pub fn list_connections(req: ListConnectionsRequest) -> PagedConnection
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "AiProjects.ListConnections", method: "AiProjects/ListConnections", system: "azure-api", attributes: [("url.template", .Str("/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("connectionType", distilled.told(req.connection_type)), ("defaultConnection", distilled.told(req.default_connection)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], ["SAS", "key"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedConnection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -330,6 +342,7 @@ pub fn list_dataset_latest(req: ListDatasetLatestRequest) -> PagedDatasetVersion
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "AiProjects.ListDatasetLatest", method: "AiProjects/ListDatasetLatest", system: "azure-api", attributes: [("url.template", .Str("/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDatasetVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -384,6 +397,7 @@ pub fn list_dataset_versions(req: ListDatasetVersionsRequest) -> PagedDatasetVer
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "AiProjects.ListDatasetVersions", method: "AiProjects/ListDatasetVersions", system: "azure-api", attributes: [("url.template", .Str("/datasets/{name}/versions")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDatasetVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -449,6 +463,7 @@ pub fn list_deployments(req: ListDeploymentsRequest) -> PagedDeployment
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "AiProjects.ListDeployments", method: "AiProjects/ListDeployments", system: "azure-api", attributes: [("url.template", .Str("/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("modelPublisher", distilled.told(req.model_publisher)), ("modelName", distilled.told(req.model_name)), ("deploymentType", distilled.told(req.deployment_type)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDeployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -501,6 +516,7 @@ pub fn list_index_latest(req: ListIndexLatestRequest) -> PagedIndex
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "AiProjects.ListIndexLatest", method: "AiProjects/ListIndexLatest", system: "azure-api", attributes: [("url.template", .Str("/indexes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -555,6 +571,7 @@ pub fn list_index_versions(req: ListIndexVersionsRequest) -> PagedIndex
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-05-01")? }
     let op = described(distilled.Operation { name: "AiProjects.ListIndexVersions", method: "AiProjects/ListIndexVersions", system: "azure-api", attributes: [("url.template", .Str("/indexes/{name}/versions")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("name", distilled.to_value(req.name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedIndex>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

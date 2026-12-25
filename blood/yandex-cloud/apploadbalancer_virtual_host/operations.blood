@@ -31,6 +31,7 @@ pub fn create_virtual_host(req: CreateVirtualHostRequest) -> CreateVirtualHostRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateVirtualHost", method: "VirtualHostService/CreateVirtualHost", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}/virtualHosts")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateVirtualHostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_virtual_host(req: DeleteVirtualHostRequest) -> DeleteVirtualHostRe
     distilled.push_label(mut target, "virtualHostName", req.virtual_host_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteVirtualHost", method: "VirtualHostService/DeleteVirtualHost", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}/virtualHosts/{virtualHostName}")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone())), ("yandex_cloud.virtual_host_name", .Str(req.virtual_host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id)), ("virtualHostName", distilled.to_value(req.virtual_host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteVirtualHostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -66,6 +68,7 @@ pub fn get_virtual_host(req: GetVirtualHostRequest) -> GetVirtualHostResponse
     distilled.push_label(mut target, "virtualHostName", req.virtual_host_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetVirtualHost", method: "VirtualHostService/GetVirtualHost", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}/virtualHosts/{virtualHostName}")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone())), ("yandex_cloud.virtual_host_name", .Str(req.virtual_host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id)), ("virtualHostName", distilled.to_value(req.virtual_host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetVirtualHostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn list_virtual_hosts(req: ListVirtualHostsRequest) -> ListVirtualHostsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListVirtualHosts", method: "VirtualHostService/ListVirtualHosts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}/virtualHosts")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListVirtualHostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -146,6 +150,7 @@ pub fn remove_route(req: RemoveRouteRequest) -> RemoveRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveRoute", method: "VirtualHostService/RemoveRoute", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}/virtualHosts/{virtualHostName}:removeRoute")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone())), ("yandex_cloud.virtual_host_name", .Str(req.virtual_host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id)), ("virtualHostName", distilled.to_value(req.virtual_host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -176,6 +181,7 @@ pub fn update_route(req: UpdateRouteRequest) -> UpdateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateRoute", method: "VirtualHostService/UpdateRoute", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}/virtualHosts/{virtualHostName}:updateRoute")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone())), ("yandex_cloud.virtual_host_name", .Str(req.virtual_host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id)), ("virtualHostName", distilled.to_value(req.virtual_host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -207,6 +213,7 @@ pub fn update_virtual_host(req: UpdateVirtualHostRequest) -> UpdateVirtualHostRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateVirtualHost", method: "VirtualHostService/UpdateVirtualHost", system: "yandex-cloud-api", attributes: [("url.template", .Str("/apploadbalancer/v1/httpRouters/{httpRouterId}/virtualHosts/{virtualHostName}")), ("yandex_cloud.http_router_id", .Str(req.http_router_id.clone())), ("yandex_cloud.virtual_host_name", .Str(req.virtual_host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("httpRouterId", distilled.to_value(req.http_router_id)), ("virtualHostName", distilled.to_value(req.virtual_host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateVirtualHostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

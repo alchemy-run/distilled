@@ -23,6 +23,7 @@ pub fn bind_access_policy(req: BindAccessPolicyRequest) -> BindAccessPolicyRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.BindAccessPolicy", method: "FolderService/BindAccessPolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{resourceId}:bindAccessPolicy")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<BindAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn create_folder(req: CreateFolderRequest) -> CreateFolderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateFolder", method: "FolderService/CreateFolder", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn delete_folder(req: DeleteFolderRequest) -> DeleteFolderResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteFolder", method: "FolderService/DeleteFolder", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{folderId}")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id)), ("deleteAfter", distilled.told(req.delete_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn get_folder(req: GetFolderRequest) -> GetFolderResponse
     distilled.push_label(mut target, "folderId", req.folder_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetFolder", method: "FolderService/GetFolder", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{folderId}")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -102,6 +106,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "FolderService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -158,6 +163,7 @@ pub fn list_access_policy_bindings(req: ListAccessPolicyBindingsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessPolicyBindings", method: "FolderService/ListAccessPolicyBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{resourceId}:listAccessPolicyBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessPolicyBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -218,6 +224,7 @@ pub fn list_folders(req: ListFoldersRequest) -> ListFoldersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListFolders", method: "FolderService/ListFolders", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.told(req.cloud_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListFoldersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -274,6 +281,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "FolderService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{folderId}/operations")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -330,6 +338,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "FolderService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -352,6 +361,7 @@ pub fn unbind_access_policy(req: UnbindAccessPolicyRequest) -> UnbindAccessPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UnbindAccessPolicy", method: "FolderService/UnbindAccessPolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{resourceId}:unbindAccessPolicy")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UnbindAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -374,6 +384,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "FolderService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -396,6 +407,7 @@ pub fn update_access_policy_binding_parameters(req: UpdateAccessPolicyBindingPar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessPolicyBindingParameters", method: "FolderService/UpdateAccessPolicyBindingParameters", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{resourceId}:updateAccessPolicyBindingParameters")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessPolicyBindingParametersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -420,6 +432,7 @@ pub fn update_folder(req: UpdateFolderRequest) -> UpdateFolderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateFolder", method: "FolderService/UpdateFolder", system: "yandex-cloud-api", attributes: [("url.template", .Str("/resource-manager/v1/folders/{folderId}")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateFolderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

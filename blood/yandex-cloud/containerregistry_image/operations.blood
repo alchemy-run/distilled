@@ -16,6 +16,7 @@ pub fn delete_image(req: DeleteImageRequest) -> DeleteImageResponse
     distilled.push_label(mut target, "imageId", req.image_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteImage", method: "ImageService/DeleteImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/container-registry/v1/images/{imageId}")), ("yandex_cloud.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -32,6 +33,7 @@ pub fn get_image(req: GetImageRequest) -> GetImageResponse
     distilled.push_label(mut target, "imageId", req.image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetImage", method: "ImageService/GetImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/container-registry/v1/images/{imageId}")), ("yandex_cloud.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListImages", method: "ImageService/ListImages", system: "yandex-cloud-api", attributes: [("url.template", .Str("/container-registry/v1/images"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.told(req.registry_id)), ("repositoryName", distilled.told(req.repository_name)), ("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

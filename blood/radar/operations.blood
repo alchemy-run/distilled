@@ -27,6 +27,7 @@ pub fn add_trip_leg(req: AddTripLegRequest) -> AddTripLegResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.AddTripLeg", method: "Radar/AddTripLeg", system: "radar-api", attributes: [("url.template", .Str("/v1/trips/{id}/legs")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<AddTripLegResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn autocomplete(req: AutocompleteRequest) -> AutocompleteResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.Autocomplete", method: "Radar/Autocomplete", system: "radar-api", attributes: [("url.template", .Str("/v1/search/autocomplete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("near", distilled.told(req.near)), ("layers", distilled.told(req.layers)), ("limit", distilled.told(req.limit)), ("countryCode", distilled.told(req.country_code)), ("postalCode", distilled.told(req.postal_code)), ("mailable", distilled.told(req.mailable)), ("lang", distilled.told(req.lang)), ("sessionToken", distilled.told_secret(req.session_token is .Some(_)))], ["sessionToken"], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<AutocompleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn block_users_and_devices(req: BlockUsersAndDevicesRequest) -> BlockUsersAn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.BlockUsersAndDevices", method: "Radar/BlockUsersAndDevices", system: "radar-api", attributes: [("url.template", .Str("/v1/fraud/block"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<BlockUsersAndDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn create_beacon(req: CreateBeaconRequest) -> CreateBeaconResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.CreateBeacon", method: "Radar/CreateBeacon", system: "radar-api", attributes: [("url.template", .Str("/v1/beacons"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<CreateBeaconResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -147,6 +151,7 @@ pub fn create_fraud_label(req: CreateFraudLabelRequest) -> CreateFraudLabelRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.CreateFraudLabel", method: "Radar/CreateFraudLabel", system: "radar-api", attributes: [("url.template", .Str("/v1/fraud/labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<CreateFraudLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -177,6 +182,7 @@ pub fn create_trip(req: CreateTripRequest) -> CreateTripResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.CreateTrip", method: "Radar/CreateTrip", system: "radar-api", attributes: [("url.template", .Str("/v1/trips"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<CreateTripResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -192,6 +198,7 @@ pub fn delete_beacon(req: DeleteBeaconRequest) -> DeleteBeaconResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Radar.DeleteBeacon", method: "Radar/DeleteBeacon", system: "radar-api", attributes: [("url.template", .Str("/v1/beacons/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<DeleteBeaconResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -208,6 +215,7 @@ pub fn delete_geofence(req: DeleteGeofenceRequest) -> DeleteGeofenceResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Radar.DeleteGeofence", method: "Radar/DeleteGeofence", system: "radar-api", attributes: [("url.template", .Str("/v1/geofences/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<DeleteGeofenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -226,6 +234,7 @@ pub fn delete_geofence_by_external_id(req: DeleteGeofenceByExternalIdRequest) ->
     distilled.push_label(mut target, "externalId", req.external_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Radar.DeleteGeofenceByExternalId", method: "Radar/DeleteGeofenceByExternalId", system: "radar-api", attributes: [("url.template", .Str("/v1/geofences/{tag}/{externalId}")), ("radar.tag", .Str(req.tag.clone())), ("radar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag", distilled.to_value(req.tag)), ("externalId", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<DeleteGeofenceByExternalIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -242,6 +251,7 @@ pub fn delete_trip(req: DeleteTripRequest) -> DeleteTripResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Radar.DeleteTrip", method: "Radar/DeleteTrip", system: "radar-api", attributes: [("url.template", .Str("/v1/trips/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<DeleteTripResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -260,6 +270,7 @@ pub fn delete_trip_leg(req: DeleteTripLegRequest) -> DeleteTripLegResponse
     distilled.push_label(mut target, "legId", req.leg_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Radar.DeleteTripLeg", method: "Radar/DeleteTripLeg", system: "radar-api", attributes: [("url.template", .Str("/v1/trips/{id}/legs/{legId}")), ("radar.id", .Str(req.id.clone())), ("radar.leg_id", .Str(req.leg_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("legId", distilled.to_value(req.leg_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<DeleteTripLegResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -276,6 +287,7 @@ pub fn delete_user(req: DeleteUserRequest) -> DeleteUserResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Radar.DeleteUser", method: "Radar/DeleteUser", system: "radar-api", attributes: [("url.template", .Str("/v1/users/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<DeleteUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -301,6 +313,7 @@ pub fn forward_geocode(req: ForwardGeocodeRequest) -> ForwardGeocodeResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.ForwardGeocode", method: "Radar/ForwardGeocode", system: "radar-api", attributes: [("url.template", .Str("/v1/geocode/forward"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("layers", distilled.told(req.layers)), ("country", distilled.told(req.country)), ("lang", distilled.told(req.lang))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<ForwardGeocodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -316,6 +329,7 @@ pub fn get_beacon(req: GetBeaconRequest) -> GetBeaconResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetBeacon", method: "Radar/GetBeacon", system: "radar-api", attributes: [("url.template", .Str("/v1/beacons/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetBeaconResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -356,6 +370,7 @@ pub fn get_directions(req: GetDirectionsRequest) -> GetDirectionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetDirections", method: "Radar/GetDirections", system: "radar-api", attributes: [("url.template", .Str("/v1/route/directions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("locations", distilled.to_value(req.locations)), ("mode", distilled.told(req.mode)), ("units", distilled.told(req.units)), ("avoid", distilled.told(req.avoid)), ("geometry", distilled.told(req.geometry)), ("departureTime", distilled.told(req.departure_time)), ("heading", distilled.told(req.heading)), ("alternatives", distilled.told(req.alternatives)), ("lang", distilled.told(req.lang))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetDirectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -386,6 +401,7 @@ pub fn get_distance(req: GetDistanceRequest) -> GetDistanceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetDistance", method: "Radar/GetDistance", system: "radar-api", attributes: [("url.template", .Str("/v1/route/distance"))] })
+    if distilled.Telemetry.verbose() { op.tell([("origin", distilled.to_value(req.origin)), ("destination", distilled.to_value(req.destination)), ("modes", distilled.to_value(req.modes)), ("units", distilled.told(req.units)), ("avoid", distilled.told(req.avoid)), ("geometry", distilled.told(req.geometry)), ("departureTime", distilled.told(req.departure_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetDistanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -403,6 +419,7 @@ pub fn get_fraud_action_status(req: GetFraudActionStatusRequest) -> GetFraudActi
     distilled.push_label(mut target, "actionId", req.action_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetFraudActionStatus", method: "Radar/GetFraudActionStatus", system: "radar-api", attributes: [("url.template", .Str("/v1/fraud/actions/{actionId}")), ("radar.action_id", .Str(req.action_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("actionId", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetFraudActionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -419,6 +436,7 @@ pub fn get_geofence(req: GetGeofenceRequest) -> GetGeofenceResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetGeofence", method: "Radar/GetGeofence", system: "radar-api", attributes: [("url.template", .Str("/v1/geofences/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetGeofenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -437,6 +455,7 @@ pub fn get_geofence_by_external_id(req: GetGeofenceByExternalIdRequest) -> GetGe
     distilled.push_label(mut target, "externalId", req.external_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetGeofenceByExternalId", method: "Radar/GetGeofenceByExternalId", system: "radar-api", attributes: [("url.template", .Str("/v1/geofences/{tag}/{externalId}")), ("radar.tag", .Str(req.tag.clone())), ("radar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag", distilled.to_value(req.tag)), ("externalId", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetGeofenceByExternalIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -461,6 +480,7 @@ pub fn get_map_style(req: GetMapStyleRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetMapStyle", method: "Radar/GetMapStyle", system: "radar-api", attributes: [("url.template", .Str("/maps/styles/{style}")), ("radar.style", .Str(req.style.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("style", distilled.to_value(req.style)), ("publishableKey", distilled.told(req.publishable_key)), ("language", distilled.told(req.language))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -488,6 +508,7 @@ pub fn get_matrix(req: GetMatrixRequest) -> GetMatrixResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetMatrix", method: "Radar/GetMatrix", system: "radar-api", attributes: [("url.template", .Str("/v1/route/matrix"))] })
+    if distilled.Telemetry.verbose() { op.tell([("origins", distilled.to_value(req.origins)), ("destinations", distilled.to_value(req.destinations)), ("mode", distilled.told(req.mode)), ("units", distilled.told(req.units)), ("avoid", distilled.told(req.avoid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetMatrixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -509,6 +530,7 @@ pub fn get_satellite_tile(req: GetSatelliteTileRequest, f: ([u8]) -> () fails E)
     distilled.push_label(mut target, "y", req.y)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Radar.GetSatelliteTile", method: "Radar/GetSatelliteTile", system: "radar-api", attributes: [("url.template", .Str("/maps/satellite/v1/{z}/{x}/{y}")), ("radar.z", .Str(req.z.clone())), ("radar.x", .Str(req.x.clone())), ("radar.y", .Str(req.y.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("z", distilled.to_value(req.z)), ("x", distilled.to_value(req.x)), ("y", distilled.to_value(req.y))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => radar.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -555,6 +577,7 @@ pub fn get_static_map(req: GetStaticMapRequest, f: ([u8]) -> () fails E) -> http
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Radar.GetStaticMap", method: "Radar/GetStaticMap", system: "radar-api", attributes: [("url.template", .Str("/maps/static"))] })
+    if distilled.Telemetry.verbose() { op.tell([("width", distilled.to_value(req.width)), ("height", distilled.to_value(req.height)), ("center", distilled.told(req.center)), ("zoom", distilled.told(req.zoom)), ("bbox", distilled.told(req.bbox)), ("scale", distilled.told(req.scale)), ("style", distilled.told(req.style)), ("language", distilled.told(req.language)), ("markers", distilled.told(req.markers)), ("path", distilled.told(req.path)), ("publishableKey", distilled.told(req.publishable_key))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => radar.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -571,6 +594,7 @@ pub fn get_trip(req: GetTripRequest) -> GetTripResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetTrip", method: "Radar/GetTrip", system: "radar-api", attributes: [("url.template", .Str("/v1/trips/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetTripResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -591,6 +615,7 @@ pub fn get_trip_route(req: GetTripRouteRequest) -> GetTripRouteResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetTripRoute", method: "Radar/GetTripRoute", system: "radar-api", attributes: [("url.template", .Str("/v1/trips/{id}/route")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("units", distilled.told(req.units))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetTripRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -607,6 +632,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetUser", method: "Radar/GetUser", system: "radar-api", attributes: [("url.template", .Str("/v1/users/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -633,6 +659,7 @@ pub fn get_users_in_geofence(req: GetUsersInGeofenceRequest) -> GetUsersInGeofen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetUsersInGeofence", method: "Radar/GetUsersInGeofence", system: "radar-api", attributes: [("url.template", .Str("/v1/geofences/{id}/users")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("updatedBefore", distilled.told(req.updated_before)), ("updatedAfter", distilled.told(req.updated_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetUsersInGeofenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -661,6 +688,7 @@ pub fn get_users_in_geofence_by_external_id(req: GetUsersInGeofenceByExternalIdR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetUsersInGeofenceByExternalId", method: "Radar/GetUsersInGeofenceByExternalId", system: "radar-api", attributes: [("url.template", .Str("/v1/geofences/{tag}/{externalId}/users")), ("radar.tag", .Str(req.tag.clone())), ("radar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag", distilled.to_value(req.tag)), ("externalId", distilled.to_value(req.external_id)), ("limit", distilled.told(req.limit)), ("updatedBefore", distilled.told(req.updated_before)), ("updatedAfter", distilled.told(req.updated_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<GetUsersInGeofenceByExternalIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -684,6 +712,7 @@ pub fn get_vector_tile(req: GetVectorTileRequest, f: ([u8]) -> () fails E) -> ht
     target.push(".pbf")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Radar.GetVectorTile", method: "Radar/GetVectorTile", system: "radar-api", attributes: [("url.template", .Str("/maps/tiles/v1/{z}/{x}/{y}.pbf")), ("radar.z", .Str(req.z.clone())), ("radar.x", .Str(req.x.clone())), ("radar.y", .Str(req.y.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("z", distilled.to_value(req.z)), ("x", distilled.to_value(req.x)), ("y", distilled.to_value(req.y))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => radar.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -700,6 +729,7 @@ pub fn get_vector_tile_json(req: GetVectorTileJsonRequest) -> Map<str, std.json.
     let target: str = "/maps/data/v1.json"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.GetVectorTileJson", method: "Radar/GetVectorTileJson", system: "radar-api", attributes: [("url.template", .Str("/maps/data/v1.json"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -715,6 +745,7 @@ pub fn ip_geocode(req: IpGeocodeRequest) -> IpGeocodeResponse
     let target: str = "/v1/geocode/ip"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.IpGeocode", method: "Radar/IpGeocode", system: "radar-api", attributes: [("url.template", .Str("/v1/geocode/ip"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<IpGeocodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -745,6 +776,7 @@ pub fn list_beacons(req: ListBeaconsRequest) -> ListBeaconsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.ListBeacons", method: "Radar/ListBeacons", system: "radar-api", attributes: [("url.template", .Str("/v1/beacons"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("createdBefore", distilled.told(req.created_before)), ("createdAfter", distilled.told(req.created_after)), ("tag", distilled.told(req.tag)), ("externalId", distilled.told(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<ListBeaconsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -818,6 +850,7 @@ pub fn list_geofences(req: ListGeofencesRequest) -> ListGeofencesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.ListGeofences", method: "Radar/ListGeofences", system: "radar-api", attributes: [("url.template", .Str("/v1/geofences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("createdBefore", distilled.told(req.created_before)), ("createdAfter", distilled.told(req.created_after)), ("updatedBefore", distilled.told(req.updated_before)), ("updatedAfter", distilled.told(req.updated_after)), ("tag", distilled.told(req.tag)), ("externalId", distilled.told(req.external_id)), ("metadata[key]", distilled.told(req.metadata_key_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<ListGeofencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -900,6 +933,7 @@ pub fn list_trips(req: ListTripsRequest) -> ListTripsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.ListTrips", method: "Radar/ListTrips", system: "radar-api", attributes: [("url.template", .Str("/v1/trips"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("destinationGeofenceTag", distilled.told(req.destination_geofence_tag)), ("destinationGeofenceExternalId", distilled.told(req.destination_geofence_external_id)), ("externalId", distilled.told(req.external_id)), ("userId", distilled.told(req.user_id)), ("includeLocations", distilled.told(req.include_locations)), ("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("sortBy", distilled.told(req.sort_by)), ("delayed", distilled.told(req.delayed)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<ListTripsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -935,6 +969,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.ListUsers", method: "Radar/ListUsers", system: "radar-api", attributes: [("url.template", .Str("/v1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("updatedBefore", distilled.told(req.updated_before)), ("updatedAfter", distilled.told(req.updated_after)), ("createdBefore", distilled.told(req.created_before)), ("createdAfter", distilled.told(req.created_after)), ("userId", distilled.told(req.user_id)), ("deviceId", distilled.told(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -998,6 +1033,7 @@ pub fn log_conversion(req: LogConversionRequest) -> LogConversionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.LogConversion", method: "Radar/LogConversion", system: "radar-api", attributes: [("url.template", .Str("/v1/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<LogConversionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1024,6 +1060,7 @@ pub fn match_route(req: MatchRouteRequest) -> MatchRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.MatchRoute", method: "Radar/MatchRoute", system: "radar-api", attributes: [("url.template", .Str("/v1/route/match"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<MatchRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1050,6 +1087,7 @@ pub fn optimize_route(req: OptimizeRouteRequest) -> OptimizeRouteResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.OptimizeRoute", method: "Radar/OptimizeRoute", system: "radar-api", attributes: [("url.template", .Str("/v1/route/optimize"))] })
+    if distilled.Telemetry.verbose() { op.tell([("locations", distilled.to_value(req.locations)), ("mode", distilled.told(req.mode)), ("units", distilled.told(req.units)), ("geometry", distilled.told(req.geometry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<OptimizeRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1073,6 +1111,7 @@ pub fn reorder_trip_legs(req: ReorderTripLegsRequest) -> ReorderTripLegsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Radar.ReorderTripLegs", method: "Radar/ReorderTripLegs", system: "radar-api", attributes: [("url.template", .Str("/v1/trips/{id}/legs")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<ReorderTripLegsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1092,6 +1131,7 @@ pub fn reverse_geocode(req: ReverseGeocodeRequest) -> ReverseGeocodeResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.ReverseGeocode", method: "Radar/ReverseGeocode", system: "radar-api", attributes: [("url.template", .Str("/v1/geocode/reverse"))] })
+    if distilled.Telemetry.verbose() { op.tell([("coordinates", distilled.to_value(req.coordinates)), ("layers", distilled.told(req.layers))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<ReverseGeocodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1123,6 +1163,7 @@ pub fn search_geofences(req: SearchGeofencesRequest) -> SearchGeofencesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.SearchGeofences", method: "Radar/SearchGeofences", system: "radar-api", attributes: [("url.template", .Str("/v1/search/geofences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("near", distilled.to_value(req.near)), ("limit", distilled.told(req.limit)), ("radius", distilled.told(req.radius)), ("tags", distilled.told(req.tags)), ("metadata[key]", distilled.told(req.metadata_key_)), ("includeGeometry", distilled.told(req.include_geometry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<SearchGeofencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1159,6 +1200,7 @@ pub fn search_places(req: SearchPlacesRequest) -> SearchPlacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.SearchPlaces", method: "Radar/SearchPlaces", system: "radar-api", attributes: [("url.template", .Str("/v1/search/places"))] })
+    if distilled.Telemetry.verbose() { op.tell([("near", distilled.told(req.near)), ("chains", distilled.told(req.chains)), ("categories", distilled.told(req.categories)), ("iataCode", distilled.told(req.iata_code)), ("chainMetadata[key]", distilled.told(req.chain_metadata_key_)), ("radius", distilled.told(req.radius)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<SearchPlacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1180,6 +1222,7 @@ pub fn select_autocomplete_result(req: SelectAutocompleteResultRequest) -> Selec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.SelectAutocompleteResult", method: "Radar/SelectAutocompleteResult", system: "radar-api", attributes: [("url.template", .Str("/v1/search/autocomplete/select"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<SelectAutocompleteResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1203,6 +1246,7 @@ pub fn send_remote_track_requests(req: SendRemoteTrackRequestsRequest) -> SendRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.SendRemoteTrackRequests", method: "Radar/SendRemoteTrackRequests", system: "radar-api", attributes: [("url.template", .Str("/v1/users/refresh"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<SendRemoteTrackRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1240,6 +1284,7 @@ pub fn track(req: TrackRequest) -> TrackResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.Track", method: "Radar/Track", system: "radar-api", attributes: [("url.template", .Str("/v1/track"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<TrackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1263,6 +1308,7 @@ pub fn unblock_users_and_devices(req: UnblockUsersAndDevicesRequest) -> UnblockU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Radar.UnblockUsersAndDevices", method: "Radar/UnblockUsersAndDevices", system: "radar-api", attributes: [("url.template", .Str("/v1/fraud/unblock"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<UnblockUsersAndDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1294,6 +1340,7 @@ pub fn update_trip(req: UpdateTripRequest) -> UpdateTripResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Radar.UpdateTrip", method: "Radar/UpdateTrip", system: "radar-api", attributes: [("url.template", .Str("/v1/trips/{id}/update")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<UpdateTripResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1321,6 +1368,7 @@ pub fn update_trip_leg(req: UpdateTripLegRequest) -> UpdateTripLegResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Radar.UpdateTripLeg", method: "Radar/UpdateTripLeg", system: "radar-api", attributes: [("url.template", .Str("/v1/trips/{id}/legs/{legId}")), ("radar.id", .Str(req.id.clone())), ("radar.leg_id", .Str(req.leg_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("legId", distilled.to_value(req.leg_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<UpdateTripLegResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1354,6 +1402,7 @@ pub fn upsert_beacon(req: UpsertBeaconRequest) -> UpsertBeaconResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Radar.UpsertBeacon", method: "Radar/UpsertBeacon", system: "radar-api", attributes: [("url.template", .Str("/v1/beacons/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<UpsertBeaconResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1389,6 +1438,7 @@ pub fn upsert_beacon_by_external_id(req: UpsertBeaconByExternalIdRequest) -> Ups
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Radar.UpsertBeaconByExternalId", method: "Radar/UpsertBeaconByExternalId", system: "radar-api", attributes: [("url.template", .Str("/v1/beacons/{tag}/{externalId}")), ("radar.tag", .Str(req.tag.clone())), ("radar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag", distilled.to_value(req.tag)), ("externalId", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<UpsertBeaconByExternalIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1430,6 +1480,7 @@ pub fn upsert_geofence(req: UpsertGeofenceRequest) -> UpsertGeofenceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Radar.UpsertGeofence", method: "Radar/UpsertGeofence", system: "radar-api", attributes: [("url.template", .Str("/v1/geofences/{id}")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<UpsertGeofenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1473,6 +1524,7 @@ pub fn upsert_geofence_by_external_id(req: UpsertGeofenceByExternalIdRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Radar.UpsertGeofenceByExternalId", method: "Radar/UpsertGeofenceByExternalId", system: "radar-api", attributes: [("url.template", .Str("/v1/geofences/{tag}/{externalId}")), ("radar.tag", .Str(req.tag.clone())), ("radar.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag", distilled.to_value(req.tag)), ("externalId", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<UpsertGeofenceByExternalIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1504,6 +1556,7 @@ pub fn validate_address(req: ValidateAddressRequest) -> ValidateAddressResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Radar.ValidateAddress", method: "Radar/ValidateAddress", system: "radar-api", attributes: [("url.template", .Str("/v1/addresses/validate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("city", distilled.to_value(req.city)), ("stateCode", distilled.to_value(req.state_code)), ("postalCode", distilled.to_value(req.postal_code)), ("countryCode", distilled.to_value(req.country_code)), ("number", distilled.told(req.number)), ("street", distilled.told(req.street)), ("unit", distilled.told(req.unit)), ("addressLabel", distilled.told(req.address_label))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<ValidateAddressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)
@@ -1529,6 +1582,7 @@ pub fn verify_event(req: VerifyEventRequest) -> VerifyEventResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Radar.VerifyEvent", method: "Radar/VerifyEvent", system: "radar-api", attributes: [("url.template", .Str("/v1/events/{id}/verification")), ("radar.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => radar.api_match(f) }, { res, mode => distilled.json_body<VerifyEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail radar.api_error(found.id, failure)

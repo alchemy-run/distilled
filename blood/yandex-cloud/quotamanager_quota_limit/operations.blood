@@ -19,6 +19,7 @@ pub fn get_quota_limit(req: GetQuotaLimitRequest) -> GetQuotaLimitResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetQuotaLimit", method: "QuotaLimitService/GetQuotaLimit", system: "yandex-cloud-api", attributes: [("url.template", .Str("/quota-manager/v1/quotaLimits/{quotaId}")), ("yandex_cloud.quota_id", .Str(req.quota_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource", distilled.told(req.resource)), ("quotaId", distilled.to_value(req.quota_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetQuotaLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn list_quota_limits(req: ListQuotaLimitsRequest) -> ListQuotaLimitsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListQuotaLimits", method: "QuotaLimitService/ListQuotaLimits", system: "yandex-cloud-api", attributes: [("url.template", .Str("/quota-manager/v1/quotaLimits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resource", distilled.told(req.resource)), ("service", distilled.told(req.r#service)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListQuotaLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -102,6 +104,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListServices", method: "QuotaLimitService/ListServices", system: "yandex-cloud-api", attributes: [("url.template", .Str("/quota-manager/v1/quotaLimits/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.told(req.resource_type)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

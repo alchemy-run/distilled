@@ -23,6 +23,7 @@ pub fn add_hosts(req: AddHostsRequest) -> AddHostsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddHosts", method: "ClusterService/AddHosts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}/hosts:batchCreate")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddHostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn backup_cluster(req: BackupClusterRequest) -> BackupClusterResponse
     target.push(":backup")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.BackupCluster", method: "ClusterService/BackupCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}:backup")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<BackupClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateCluster", method: "ClusterService/CreateCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["generatePassword", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     distilled.push_label(mut target, "clusterId", req.cluster_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteCluster", method: "ClusterService/DeleteCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn delete_hosts(req: DeleteHostsRequest) -> DeleteHostsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteHosts", method: "ClusterService/DeleteHosts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}/hosts:batchDelete")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteHostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn get_cluster(req: GetClusterRequest) -> GetClusterResponse
     distilled.push_label(mut target, "clusterId", req.cluster_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetCluster", method: "ClusterService/GetCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -151,6 +157,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "ClusterService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -208,6 +215,7 @@ pub fn list_backups(req: ListBackupsRequest) -> ListBackupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListBackups", method: "ClusterService/ListBackups", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}/backups")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -268,6 +276,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ListClustersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListClusters", method: "ClusterService/ListClusters", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -324,6 +333,7 @@ pub fn list_hosts(req: ListHostsRequest) -> ListHostsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListHosts", method: "ClusterService/ListHosts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}/hosts")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListHostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -401,6 +411,7 @@ pub fn list_logs(req: ListLogsRequest) -> ListLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListLogs", method: "ClusterService/ListLogs", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}:logs")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("columnFilter", distilled.told(req.column_filter)), ("serviceType", distilled.told(req.service_type)), ("fromTime", distilled.told(req.from_time)), ("toTime", distilled.told(req.to_time)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("alwaysNextPageToken", distilled.told(req.always_next_page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -457,6 +468,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "ClusterService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}/operations")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -513,6 +525,7 @@ pub fn move_cluster(req: MoveClusterRequest) -> MoveClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MoveCluster", method: "ClusterService/MoveCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}:move")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MoveClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -536,6 +549,7 @@ pub fn reschedule_maintenance(req: RescheduleMaintenanceRequest) -> RescheduleMa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RescheduleMaintenance", method: "ClusterService/RescheduleMaintenance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}:rescheduleMaintenance")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RescheduleMaintenanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -573,6 +587,7 @@ pub fn restore_cluster(req: RestoreClusterRequest) -> RestoreClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RestoreCluster", method: "ClusterService/RestoreCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters:restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RestoreClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -595,6 +610,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "ClusterService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -611,6 +627,7 @@ pub fn start_cluster(req: StartClusterRequest) -> StartClusterResponse
     target.push(":start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StartCluster", method: "ClusterService/StartCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}:start")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StartClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -633,6 +650,7 @@ pub fn start_failover(req: StartFailoverRequest) -> StartFailoverResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.StartFailover", method: "ClusterService/StartFailover", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}:startFailover")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StartFailoverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -649,6 +667,7 @@ pub fn stop_cluster(req: StopClusterRequest) -> StopClusterResponse
     target.push(":stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StopCluster", method: "ClusterService/StopCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}:stop")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -671,6 +690,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "ClusterService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -701,6 +721,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateCluster", method: "ClusterService/UpdateCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -723,6 +744,7 @@ pub fn update_hosts(req: UpdateHostsRequest) -> UpdateHostsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateHosts", method: "ClusterService/UpdateHosts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-mysql/v1/clusters/{clusterId}/hosts:batchUpdate")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateHostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

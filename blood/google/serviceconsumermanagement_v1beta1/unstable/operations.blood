@@ -52,6 +52,7 @@ pub fn create_services_consumer_quota_metrics_limits_producer_overrides(req: Cre
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.CreateServicesConsumerQuotaMetricsLimitsProducerOverrides", method: "serviceconsumermanagement/CreateServicesConsumerQuotaMetricsLimitsProducerOverrides", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+parent}/producerOverrides")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("forceOnly", distilled.told(req.force_only)), ("forceJustification", distilled.told(req.force_justification)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_services_consumer_quota_metrics_limits_producer_overrides_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +111,7 @@ pub fn create_services_consumer_quota_metrics_limits_producer_quota_policies(req
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.CreateServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies", method: "serviceconsumermanagement/CreateServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+parent}/producerQuotaPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("forceJustification", distilled.told(req.force_justification)), ("validateOnly", distilled.told(req.validate_only)), ("force", distilled.told(req.force)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_services_consumer_quota_metrics_limits_producer_quota_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +153,7 @@ pub fn delete_services_consumer_quota_metrics_limits_producer_overrides(req: Del
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.DeleteServicesConsumerQuotaMetricsLimitsProducerOverrides", method: "serviceconsumermanagement/DeleteServicesConsumerQuotaMetricsLimitsProducerOverrides", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("forceOnly", distilled.told(req.force_only)), ("force", distilled.told(req.force)), ("forceJustification", distilled.told(req.force_justification)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_services_consumer_quota_metrics_limits_producer_overrides_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +195,7 @@ pub fn delete_services_consumer_quota_metrics_limits_producer_quota_policies(req
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.DeleteServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies", method: "serviceconsumermanagement/DeleteServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("forceJustification", distilled.told(req.force_justification)), ("validateOnly", distilled.told(req.validate_only)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_services_consumer_quota_metrics_limits_producer_quota_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.GetOperations", method: "serviceconsumermanagement/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +259,7 @@ pub fn get_services_consumer_quota_metrics(req: GetServicesConsumerQuotaMetricsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.GetServicesConsumerQuotaMetrics", method: "serviceconsumermanagement/GetServicesConsumerQuotaMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_services_consumer_quota_metrics_match(f) }, { res, mode => distilled.json_body<V1Beta1ConsumerQuotaMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +291,7 @@ pub fn get_services_consumer_quota_metrics_limits(req: GetServicesConsumerQuotaM
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.GetServicesConsumerQuotaMetricsLimits", method: "serviceconsumermanagement/GetServicesConsumerQuotaMetricsLimits", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_services_consumer_quota_metrics_limits_match(f) }, { res, mode => distilled.json_body<V1Beta1ConsumerQuotaLimit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +333,7 @@ pub fn import_producer_overrides_services_consumer_quota_metrics(req: ImportProd
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.ImportProducerOverridesServicesConsumerQuotaMetrics", method: "serviceconsumermanagement/ImportProducerOverridesServicesConsumerQuotaMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+parent}/consumerQuotaMetrics:importProducerOverrides")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_producer_overrides_services_consumer_quota_metrics_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +378,7 @@ pub fn import_producer_quota_policies_services_consumer_quota_metrics(req: Impor
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.ImportProducerQuotaPoliciesServicesConsumerQuotaMetrics", method: "serviceconsumermanagement/ImportProducerQuotaPoliciesServicesConsumerQuotaMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+parent}/consumerQuotaMetrics:importProducerQuotaPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_producer_quota_policies_services_consumer_quota_metrics_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +423,7 @@ pub fn list_services_consumer_quota_metrics(req: ListServicesConsumerQuotaMetric
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.ListServicesConsumerQuotaMetrics", method: "serviceconsumermanagement/ListServicesConsumerQuotaMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+parent}/consumerQuotaMetrics")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("view", distilled.told(req.r#view)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_consumer_quota_metrics_match(f) }, { res, mode => distilled.json_body<V1Beta1ListConsumerQuotaMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +475,7 @@ pub fn list_services_consumer_quota_metrics_limits_producer_overrides(req: ListS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.ListServicesConsumerQuotaMetricsLimitsProducerOverrides", method: "serviceconsumermanagement/ListServicesConsumerQuotaMetricsLimitsProducerOverrides", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+parent}/producerOverrides")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_consumer_quota_metrics_limits_producer_overrides_match(f) }, { res, mode => distilled.json_body<V1Beta1ListProducerOverridesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +527,7 @@ pub fn list_services_consumer_quota_metrics_limits_producer_quota_policies(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.ListServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies", method: "serviceconsumermanagement/ListServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+parent}/producerQuotaPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_consumer_quota_metrics_limits_producer_quota_policies_match(f) }, { res, mode => distilled.json_body<V1Beta1ListProducerQuotaPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +596,7 @@ pub fn patch_services_consumer_quota_metrics_limits_producer_overrides(req: Patc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.PatchServicesConsumerQuotaMetricsLimitsProducerOverrides", method: "serviceconsumermanagement/PatchServicesConsumerQuotaMetricsLimitsProducerOverrides", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("forceOnly", distilled.told(req.force_only)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("forceJustification", distilled.told(req.force_justification)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_services_consumer_quota_metrics_limits_producer_overrides_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +651,7 @@ pub fn patch_services_consumer_quota_metrics_limits_producer_quota_policies(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Serviceconsumermanagement.PatchServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies", method: "serviceconsumermanagement/PatchServicesConsumerQuotaMetricsLimitsProducerQuotaPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("serviceconsumermanagement")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("forceJustification", distilled.told(req.force_justification)), ("validateOnly", distilled.told(req.validate_only)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_services_consumer_quota_metrics_limits_producer_quota_policies_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -30,6 +30,7 @@ pub fn change_rows_resolve(req: ChangeRowsResolveRequest) -> TrailRowsResolveOut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ChangeRowsResolve", method: "Trails/ChangeRowsResolve", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/resolve-rows")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailRowsResolveOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn changes_body_put_by_repo_id(req: ChangesBodyPutByRepoIDRequest) -> TrailB
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.ChangesBodyPutByRepoID", method: "Trails/ChangesBodyPutByRepoID", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/body")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailBodyDocumentJSON>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -104,6 +106,7 @@ pub fn create_change(req: CreateChangeRequest) -> TrailCreateResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateChange", method: "Trails/CreateChange", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailCreateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -124,6 +127,7 @@ pub fn create_change_ci_pr(req: CreateChangeCIPrRequest) -> TrailCIPrResponse
     target.push("/ci-pr")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.CreateChangeCIPr", method: "Trails/CreateChangeCIPr", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/ci-pr")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailCIPrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -162,6 +166,7 @@ pub fn create_trail_by_slug(req: CreateTrailBySlugRequest) -> TrailCreateRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateTrailBySlug", method: "Trails/CreateTrailBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailCreateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -188,6 +193,7 @@ pub fn create_trail_ci_pr_by_slug(req: CreateTrailCIPrBySlugRequest) -> TrailCIP
     target.push("/ci-pr")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.CreateTrailCIPrBySlug", method: "Trails/CreateTrailCIPrBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}/ci-pr")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailCIPrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -214,6 +220,7 @@ pub fn delete_change_branch(req: DeleteChangeBranchRequest) -> ()
     target.push("/branch")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteChangeBranch", method: "Trails/DeleteChangeBranch", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/branch")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -244,6 +251,7 @@ pub fn get_change(req: GetChangeRequest) -> TrailDetailResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChange", method: "Trails/GetChange", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("agent_history", distilled.told(req.agent_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -262,6 +270,7 @@ pub fn get_change_stack(req: GetChangeStackRequest) -> TrailStackResponse
     target.push("/stack")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeStack", method: "Trails/GetChangeStack", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/stack")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailStackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -288,6 +297,7 @@ pub fn get_change_stats(req: GetChangeStatsRequest) -> TrailsStatsBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetChangeStats", method: "Trails/GetChangeStats", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/stats")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("time_zone", distilled.told(req.time_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailsStatsBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -314,6 +324,7 @@ pub fn get_trail_by_slug(req: GetTrailBySlugRequest) -> TrailDetailResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetTrailBySlug", method: "Trails/GetTrailBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("agent_history", distilled.told(req.agent_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -331,6 +342,7 @@ pub fn list_change_linked_branches(req: ListChangeLinkedBranchesRequest) -> Trai
     target.push("/changes/linked-branches")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListChangeLinkedBranches", method: "Trails/ListChangeLinkedBranches", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/linked-branches")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailsLinkedBranchesBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -401,6 +413,7 @@ pub fn list_changes(req: ListChangesRequest) -> TrailsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListChanges", method: "Trails/ListChanges", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("id", distilled.told(req.id)), ("id[eq]", distilled.told(req.id_eq_)), ("id[ne]", distilled.told(req.id_ne_)), ("number", distilled.told(req.number)), ("number[eq]", distilled.told(req.number_eq_)), ("number[ne]", distilled.told(req.number_ne_)), ("status", distilled.told(req.status)), ("status[eq]", distilled.told(req.status_eq_)), ("status[ne]", distilled.told(req.status_ne_)), ("author", distilled.told(req.author)), ("author[eq]", distilled.told(req.author_eq_)), ("author[ne]", distilled.told(req.author_ne_)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -502,6 +515,7 @@ pub fn list_trails_by_slug(req: ListTrailsBySlugRequest) -> TrailsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListTrailsBySlug", method: "Trails/ListTrailsBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor)), ("id", distilled.told(req.id)), ("id[eq]", distilled.told(req.id_eq_)), ("id[ne]", distilled.told(req.id_ne_)), ("number", distilled.told(req.number)), ("number[eq]", distilled.told(req.number_eq_)), ("number[ne]", distilled.told(req.number_ne_)), ("status", distilled.told(req.status)), ("status[eq]", distilled.told(req.status_eq_)), ("status[ne]", distilled.told(req.status_ne_)), ("author", distilled.told(req.author)), ("author[eq]", distilled.told(req.author_eq_)), ("author[ne]", distilled.told(req.author_ne_)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -554,6 +568,7 @@ pub fn restore_change_branch(req: RestoreChangeBranchRequest) -> TrailRestoreBra
     target.push("/restore-branch")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.RestoreChangeBranch", method: "Trails/RestoreChangeBranch", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/restore-branch")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailRestoreBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -594,6 +609,7 @@ pub fn update_change(req: UpdateChangeRequest) -> TrailUpdateResponseBody
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateChange", method: "Trails/UpdateChange", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailUpdateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -625,6 +641,7 @@ pub fn update_change_branch(req: UpdateChangeBranchRequest) -> TrailUpdateBranch
     target.push("/update-branch")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.UpdateChangeBranch", method: "Trails/UpdateChangeBranch", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/changes/{number}/update-branch")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailUpdateBranchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -666,6 +683,7 @@ pub fn update_trail_by_slug(req: UpdateTrailBySlugRequest) -> TrailUpdateRespons
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.UpdateTrailBySlug", method: "Trails/UpdateTrailBySlug", system: "entire-api", attributes: [("url.template", .Str("/api/v1/trails/{host}/{owner}/{repo}/{number}")), ("entire.host", .Str(req.host.clone())), ("entire.owner", .Str(req.owner.clone())), ("entire.repo", .Str(req.repo.clone())), ("entire.number", .Str(req.number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("number", distilled.to_value(req.number)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<TrailUpdateResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

@@ -25,6 +25,7 @@ pub fn bots_info(req: BotsInfoRequest) -> BotsInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.BotsInfo", method: "Bots/BotsInfo", system: "slack-api", attributes: [("url.template", .Str("/bots.info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bot", distilled.told(req.bot)), ("team_id", distilled.told(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<BotsInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

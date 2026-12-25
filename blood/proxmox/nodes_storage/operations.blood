@@ -23,6 +23,7 @@ pub fn delete_nodes_by_node_storage_by_storage_content_by_volume(req: DeleteNode
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeStorageByStorageContentByVolume", method: "NodesStorage/DeleteNodesByNodeStorageByStorageContentByVolume", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/content/{volume}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone())), ("proxmox.volume", .Str(req.volume.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delay", distilled.told(req.delay)), ("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("volume", distilled.to_value(req.volume))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn delete_nodes_by_node_storage_by_storage_prunebackups(req: DeleteNodesByNo
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.DeleteNodesByNodeStorageByStoragePrunebackups", method: "NodesStorage/DeleteNodesByNodeStorageByStoragePrunebackups", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/prunebackups")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("prune-backups", distilled.told(req.prune_backups)), ("storage", distilled.to_value(req.storage)), ("type", distilled.told(req.r#type)), ("vmid", distilled.told(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn get_nodes_by_node_storage(req: GetNodesByNodeStorageRequest) -> Vec<GetNo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorage", method: "NodesStorage/GetNodesByNodeStorage", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("content", distilled.told(req.content)), ("enabled", distilled.told(req.enabled)), ("format", distilled.told(req.format)), ("node", distilled.to_value(req.node)), ("storage", distilled.told(req.storage)), ("target", distilled.told(req.target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeStorageResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn get_nodes_by_node_storage_by_storage(req: GetNodesByNodeStorageByStorageR
     distilled.push_label(mut target, "storage", req.storage)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorage", method: "NodesStorage/GetNodesByNodeStorageByStorage", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeStorageByStorageResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn get_nodes_by_node_storage_by_storage_content(req: GetNodesByNodeStorageBy
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorageContent", method: "NodesStorage/GetNodesByNodeStorageByStorageContent", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/content")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("content", distilled.told(req.content)), ("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("vmid", distilled.told(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeStorageByStorageContentResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn get_nodes_by_node_storage_by_storage_content_by_volume(req: GetNodesByNod
     distilled.push_label(mut target, "volume", req.volume)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorageContentByVolume", method: "NodesStorage/GetNodesByNodeStorageByStorageContentByVolume", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/content/{volume}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone())), ("proxmox.volume", .Str(req.volume.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("volume", distilled.to_value(req.volume))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeStorageByStorageContentByVolumeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -164,6 +170,7 @@ pub fn get_nodes_by_node_storage_by_storage_file_restore_download(req: GetNodesB
     distilled.push_query(mut target, "volume", req.volume)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorageFileRestoreDownload", method: "NodesStorage/GetNodesByNodeStorageByStorageFileRestoreDownload", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/file-restore/download")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("filepath", distilled.to_value(req.filepath)), ("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("tar", distilled.told(req.tar)), ("volume", distilled.to_value(req.volume))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -184,6 +191,7 @@ pub fn get_nodes_by_node_storage_by_storage_file_restore_list(req: GetNodesByNod
     distilled.push_query(mut target, "volume", req.volume)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorageFileRestoreList", method: "NodesStorage/GetNodesByNodeStorageByStorageFileRestoreList", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/file-restore/list")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("filepath", distilled.to_value(req.filepath)), ("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("volume", distilled.to_value(req.volume))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeStorageByStorageFileRestoreListResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -202,6 +210,7 @@ pub fn get_nodes_by_node_storage_by_storage_identity(req: GetNodesByNodeStorageB
     target.push("/identity")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorageIdentity", method: "NodesStorage/GetNodesByNodeStorageByStorageIdentity", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/identity")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeStorageByStorageIdentityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -221,6 +230,7 @@ pub fn get_nodes_by_node_storage_by_storage_import_metadata(req: GetNodesByNodeS
     distilled.push_query(mut target, "volume", req.volume)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorageImportMetadata", method: "NodesStorage/GetNodesByNodeStorageByStorageImportMetadata", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/import-metadata")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("volume", distilled.to_value(req.volume))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeStorageByStorageImportMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -248,6 +258,7 @@ pub fn get_nodes_by_node_storage_by_storage_prunebackups(req: GetNodesByNodeStor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStoragePrunebackups", method: "NodesStorage/GetNodesByNodeStorageByStoragePrunebackups", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/prunebackups")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("prune-backups", distilled.told(req.prune_backups)), ("storage", distilled.to_value(req.storage)), ("type", distilled.told(req.r#type)), ("vmid", distilled.told(req.vmid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeStorageByStoragePrunebackupsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -271,6 +282,7 @@ pub fn get_nodes_by_node_storage_by_storage_rrd(req: GetNodesByNodeStorageByStor
     distilled.push_query(mut target, "timeframe", req.timeframe.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorageRrd", method: "NodesStorage/GetNodesByNodeStorageByStorageRrd", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/rrd")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cf", distilled.told(req.cf)), ("ds", distilled.to_value(req.ds)), ("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("timeframe", distilled.to_value(req.timeframe))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeStorageByStorageRrdResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -293,6 +305,7 @@ pub fn get_nodes_by_node_storage_by_storage_rrddata(req: GetNodesByNodeStorageBy
     distilled.push_query(mut target, "timeframe", req.timeframe.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorageRrddata", method: "NodesStorage/GetNodesByNodeStorageByStorageRrddata", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/rrddata")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cf", distilled.told(req.cf)), ("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("timeframe", distilled.to_value(req.timeframe))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -311,6 +324,7 @@ pub fn get_nodes_by_node_storage_by_storage_status(req: GetNodesByNodeStorageByS
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeStorageByStorageStatus", method: "NodesStorage/GetNodesByNodeStorageByStorageStatus", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/status")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeStorageByStorageStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -338,6 +352,7 @@ pub fn post_nodes_by_node_storage_by_storage_content(req: PostNodesByNodeStorage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeStorageByStorageContent", method: "NodesStorage/PostNodesByNodeStorageByStorageContent", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/content")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -364,6 +379,7 @@ pub fn post_nodes_by_node_storage_by_storage_content_by_volume(req: PostNodesByN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeStorageByStorageContentByVolume", method: "NodesStorage/PostNodesByNodeStorageByStorageContentByVolume", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/content/{volume}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone())), ("proxmox.volume", .Str(req.volume.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("volume", distilled.to_value(req.volume))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -396,6 +412,7 @@ pub fn post_nodes_by_node_storage_by_storage_download_url(req: PostNodesByNodeSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeStorageByStorageDownloadUrl", method: "NodesStorage/PostNodesByNodeStorageByStorageDownloadUrl", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/download-url")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -421,6 +438,7 @@ pub fn post_nodes_by_node_storage_by_storage_oci_registry_pull(req: PostNodesByN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeStorageByStorageOciRegistryPull", method: "NodesStorage/PostNodesByNodeStorageByStorageOciRegistryPull", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/oci-registry-pull")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -449,6 +467,7 @@ pub fn post_nodes_by_node_storage_by_storage_upload(req: PostNodesByNodeStorageB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeStorageByStorageUpload", method: "NodesStorage/PostNodesByNodeStorageByStorageUpload", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/upload")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -477,6 +496,7 @@ pub fn put_nodes_by_node_storage_by_storage_content_by_volume(req: PutNodesByNod
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeStorageByStorageContentByVolume", method: "NodesStorage/PutNodesByNodeStorageByStorageContentByVolume", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/storage/{storage}/content/{volume}")), ("proxmox.node", .Str(req.node.clone())), ("proxmox.storage", .Str(req.storage.clone())), ("proxmox.volume", .Str(req.volume.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node)), ("storage", distilled.to_value(req.storage)), ("volume", distilled.to_value(req.volume))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

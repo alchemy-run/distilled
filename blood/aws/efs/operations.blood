@@ -61,6 +61,7 @@ pub fn create_access_point(req: CreateAccessPointRequest) -> AccessPointDescript
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.CreateAccessPoint", method: "EFS/CreateAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/access-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_point_match(f) }, { res, mode => distilled.json_body<AccessPointDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +161,7 @@ pub fn create_file_system(req: CreateFileSystemRequest) -> FileSystemDescription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.CreateFileSystem", method: "EFS/CreateFileSystem", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_file_system_match(f) }, { res, mode => distilled.json_body<FileSystemDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +215,7 @@ pub fn create_mount_session(req: CreateMountSessionRequest) -> CreateMountSessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.CreateMountSession", method: "EFS/CreateMountSession", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}/mount-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], ["MountToken"], []) }
     match move distilled.execute(op, to, call, { f => create_mount_session_match(f) }, { res, mode => distilled.json_body<CreateMountSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +307,7 @@ pub fn create_mount_target(req: CreateMountTargetRequest) -> MountTargetDescript
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.CreateMountTarget", method: "EFS/CreateMountTarget", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/mount-targets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mount_target_match(f) }, { res, mode => distilled.json_body<MountTargetDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +380,7 @@ pub fn create_replication_configuration(req: CreateReplicationConfigurationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.CreateReplicationConfiguration", method: "EFS/CreateReplicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{SourceFileSystemId}/replication-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceFileSystemId", distilled.to_value(req.source_file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_replication_configuration_match(f) }, { res, mode => distilled.json_body<ReplicationConfigurationDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +432,7 @@ pub fn create_tags(req: CreateTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.CreateTags", method: "EFS/CreateTags", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/create-tags/{FileSystemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +467,7 @@ pub fn delete_access_point(req: DeleteAccessPointRequest) -> ()
     distilled.push_label(mut target, "AccessPointId", req.access_point_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DeleteAccessPoint", method: "EFS/DeleteAccessPoint", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/access-points/{AccessPointId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AccessPointId", distilled.to_value(req.access_point_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_point_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +515,7 @@ pub fn delete_file_system(req: DeleteFileSystemRequest) -> ()
     distilled.push_label(mut target, "FileSystemId", req.file_system_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DeleteFileSystem", method: "EFS/DeleteFileSystem", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_system_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +556,7 @@ pub fn delete_file_system_policy(req: DeleteFileSystemPolicyRequest) -> ()
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DeleteFileSystemPolicy", method: "EFS/DeleteFileSystemPolicy", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_file_system_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +609,7 @@ pub fn delete_mount_target(req: DeleteMountTargetRequest) -> ()
     distilled.push_label(mut target, "MountTargetId", req.mount_target_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DeleteMountTarget", method: "EFS/DeleteMountTarget", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/mount-targets/{MountTargetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MountTargetId", distilled.to_value(req.mount_target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mount_target_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +655,7 @@ pub fn delete_replication_configuration(req: DeleteReplicationConfigurationReque
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DeleteReplicationConfiguration", method: "EFS/DeleteReplicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{SourceFileSystemId}/replication-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("SourceFileSystemId", distilled.to_value(req.source_file_system_id)), ("deletionMode", distilled.told(req.deletion_mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replication_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +702,7 @@ pub fn delete_tags(req: DeleteTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DeleteTags", method: "EFS/DeleteTags", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/delete-tags/{FileSystemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +750,7 @@ pub fn describe_access_points(req: DescribeAccessPointsRequest) -> DescribeAcces
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeAccessPoints", method: "EFS/DescribeAccessPoints", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/access-points"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token)), ("AccessPointId", distilled.told(req.access_point_id)), ("FileSystemId", distilled.told(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_access_points_match(f) }, { res, mode => distilled.json_body<DescribeAccessPointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -806,6 +819,7 @@ pub fn describe_account_preferences(req: DescribeAccountPreferencesRequest) -> D
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeAccountPreferences", method: "EFS/DescribeAccountPreferences", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/account-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_preferences_match(f) }, { res, mode => distilled.json_body<DescribeAccountPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +850,7 @@ pub fn describe_backup_policy(req: DescribeBackupPolicyRequest) -> BackupPolicyD
     target.push("/backup-policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeBackupPolicy", method: "EFS/DescribeBackupPolicy", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}/backup-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_backup_policy_match(f) }, { res, mode => distilled.json_body<BackupPolicyDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +887,7 @@ pub fn describe_file_system_policy(req: DescribeFileSystemPolicyRequest) -> File
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeFileSystemPolicy", method: "EFS/DescribeFileSystemPolicy", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_file_system_policy_match(f) }, { res, mode => distilled.json_body<FileSystemPolicyDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +947,7 @@ pub fn describe_file_systems(req: DescribeFileSystemsRequest) -> DescribeFileSys
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeFileSystems", method: "EFS/DescribeFileSystems", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxItems", distilled.told(req.max_items)), ("Marker", distilled.told(req.marker)), ("CreationToken", distilled.told(req.creation_token)), ("FileSystemId", distilled.told(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_file_systems_match(f) }, { res, mode => distilled.json_body<DescribeFileSystemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1019,7 @@ pub fn describe_lifecycle_configuration(req: DescribeLifecycleConfigurationReque
     target.push("/lifecycle-configuration")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeLifecycleConfiguration", method: "EFS/DescribeLifecycleConfiguration", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}/lifecycle-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_lifecycle_configuration_match(f) }, { res, mode => distilled.json_body<LifecycleConfigurationDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1072,7 @@ pub fn describe_mount_targets(req: DescribeMountTargetsRequest) -> DescribeMount
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeMountTargets", method: "EFS/DescribeMountTargets", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/mount-targets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxItems", distilled.told(req.max_items)), ("Marker", distilled.told(req.marker)), ("FileSystemId", distilled.told(req.file_system_id)), ("MountTargetId", distilled.told(req.mount_target_id)), ("AccessPointId", distilled.told(req.access_point_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_mount_targets_match(f) }, { res, mode => distilled.json_body<DescribeMountTargetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1149,7 @@ pub fn describe_mount_target_security_groups(req: DescribeMountTargetSecurityGro
     target.push("/security-groups")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeMountTargetSecurityGroups", method: "EFS/DescribeMountTargetSecurityGroups", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/mount-targets/{MountTargetId}/security-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MountTargetId", distilled.to_value(req.mount_target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_mount_target_security_groups_match(f) }, { res, mode => distilled.json_body<DescribeMountTargetSecurityGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1172,6 +1192,7 @@ pub fn describe_replication_configurations(req: DescribeReplicationConfiguration
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeReplicationConfigurations", method: "EFS/DescribeReplicationConfigurations", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/replication-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.told(req.file_system_id)), ("NextToken", distilled.told(req.next_token)), ("MaxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_configurations_match(f) }, { res, mode => distilled.json_body<DescribeReplicationConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1272,7 @@ pub fn describe_tags(req: DescribeTagsRequest) -> DescribeTagsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.DescribeTags", method: "EFS/DescribeTags", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/tags/{FileSystemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MaxItems", distilled.told(req.max_items)), ("Marker", distilled.told(req.marker)), ("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tags_match(f) }, { res, mode => distilled.json_body<DescribeTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1324,6 +1346,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.ListTagsForResource", method: "EFS/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/resource-tags/{ResourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceId", distilled.to_value(req.resource_id)), ("MaxResults", distilled.told(req.max_results)), ("NextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1396,6 +1419,7 @@ pub fn modify_mount_target_security_groups(req: ModifyMountTargetSecurityGroupsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.ModifyMountTargetSecurityGroups", method: "EFS/ModifyMountTargetSecurityGroups", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/mount-targets/{MountTargetId}/security-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("MountTargetId", distilled.to_value(req.mount_target_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_mount_target_security_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1467,7 @@ pub fn put_account_preferences(req: PutAccountPreferencesRequest) -> PutAccountP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.PutAccountPreferences", method: "EFS/PutAccountPreferences", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/account-preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_preferences_match(f) }, { res, mode => distilled.json_body<PutAccountPreferencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1508,7 @@ pub fn put_backup_policy(req: PutBackupPolicyRequest) -> BackupPolicyDescription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.PutBackupPolicy", method: "EFS/PutBackupPolicy", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}/backup-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_backup_policy_match(f) }, { res, mode => distilled.json_body<BackupPolicyDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1535,6 +1561,7 @@ pub fn put_file_system_policy(req: PutFileSystemPolicyRequest) -> FileSystemPoli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.PutFileSystemPolicy", method: "EFS/PutFileSystemPolicy", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_file_system_policy_match(f) }, { res, mode => distilled.json_body<FileSystemPolicyDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1607,6 +1634,7 @@ pub fn put_lifecycle_configuration(req: PutLifecycleConfigurationRequest) -> Lif
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.PutLifecycleConfiguration", method: "EFS/PutLifecycleConfiguration", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}/lifecycle-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_lifecycle_configuration_match(f) }, { res, mode => distilled.json_body<LifecycleConfigurationDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1647,6 +1675,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.TagResource", method: "EFS/TagResource", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/resource-tags/{ResourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1682,6 +1711,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "EFS.UntagResource", method: "EFS/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/resource-tags/{ResourceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceId", distilled.to_value(req.resource_id)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1728,6 +1758,7 @@ pub fn update_file_system(req: UpdateFileSystemRequest) -> FileSystemDescription
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.UpdateFileSystem", method: "EFS/UpdateFileSystem", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_system_match(f) }, { res, mode => distilled.json_body<FileSystemDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1777,6 +1808,7 @@ pub fn update_file_system_protection(req: UpdateFileSystemProtectionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "EFS.UpdateFileSystemProtection", method: "EFS/UpdateFileSystemProtection", system: "aws-api", attributes: [("url.template", .Str("/2015-02-01/file-systems/{FileSystemId}/protection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileSystemId", distilled.to_value(req.file_system_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_file_system_protection_match(f) }, { res, mode => distilled.json_body<FileSystemProtectionDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

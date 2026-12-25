@@ -62,6 +62,7 @@ pub fn batch_execute_statement(req: BatchExecuteStatementRequest) -> BatchExecut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDSData.BatchExecuteStatement", method: "RDSData/BatchExecuteStatement", system: "aws-api", attributes: [("url.template", .Str("/BatchExecute"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_execute_statement_match(f) }, { res, mode => distilled.json_body<BatchExecuteStatementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +132,7 @@ pub fn begin_transaction(req: BeginTransactionRequest) -> BeginTransactionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDSData.BeginTransaction", method: "RDSData/BeginTransaction", system: "aws-api", attributes: [("url.template", .Str("/BeginTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => begin_transaction_match(f) }, { res, mode => distilled.json_body<BeginTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +196,7 @@ pub fn commit_transaction(req: CommitTransactionRequest) -> CommitTransactionRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDSData.CommitTransaction", method: "RDSData/CommitTransaction", system: "aws-api", attributes: [("url.template", .Str("/CommitTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_transaction_match(f) }, { res, mode => distilled.json_body<CommitTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +252,7 @@ pub fn execute_sql(req: ExecuteSqlRequest) -> ExecuteSqlResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDSData.ExecuteSql", method: "RDSData/ExecuteSql", system: "aws-api", attributes: [("url.template", .Str("/ExecuteSql"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_sql_match(f) }, { res, mode => distilled.json_body<ExecuteSqlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +317,7 @@ pub fn execute_statement(req: ExecuteStatementRequest) -> ExecuteStatementRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDSData.ExecuteStatement", method: "RDSData/ExecuteStatement", system: "aws-api", attributes: [("url.template", .Str("/Execute"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_statement_match(f) }, { res, mode => distilled.json_body<ExecuteStatementResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +381,7 @@ pub fn rollback_transaction(req: RollbackTransactionRequest) -> RollbackTransact
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "RDSData.RollbackTransaction", method: "RDSData/RollbackTransaction", system: "aws-api", attributes: [("url.template", .Str("/RollbackTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_transaction_match(f) }, { res, mode => distilled.json_body<RollbackTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

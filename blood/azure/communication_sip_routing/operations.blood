@@ -18,6 +18,7 @@ pub fn get_sip_routing(req: GetSipRoutingRequest) -> SipConfiguration
     distilled.push_query(mut target, "api-version", "2023-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationSipRouting.GetSipRouting", method: "CommunicationSipRouting/GetSipRouting", system: "azure-api", attributes: [("url.template", .Str("/sip"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SipConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn update_sip_routing(req: UpdateSipRoutingRequest) -> SipConfiguration
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationSipRouting.UpdateSipRouting", method: "CommunicationSipRouting/UpdateSipRouting", system: "azure-api", attributes: [("url.template", .Str("/sip"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SipConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

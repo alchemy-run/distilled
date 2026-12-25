@@ -23,6 +23,7 @@ pub fn batch_create_mailboxes(req: BatchCreateMailboxesRequest) -> BatchCreateMa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.BatchCreateMailboxes", method: "MailboxV1alpha1/BatchCreateMailboxes", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/batch-create-mailboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<BatchCreateMailboxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn create_alias(req: CreateAliasRequest) -> Alias
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateAlias", method: "MailboxV1alpha1/CreateAlias", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Alias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn create_domain(req: CreateDomainRequest) -> Domain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateDomain", method: "MailboxV1alpha1/CreateDomain", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -90,6 +93,7 @@ pub fn create_forwarding(req: CreateForwardingRequest) -> Forwarding
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateForwarding", method: "MailboxV1alpha1/CreateForwarding", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/forwardings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Forwarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn delete_alias(req: DeleteAliasRequest) -> Alias
     distilled.push_label(mut target, "alias_id", req.alias_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteAlias", method: "MailboxV1alpha1/DeleteAlias", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/aliases/{alias_id}")), ("scaleway.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("alias_id", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Alias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> Domain
     distilled.push_label(mut target, "domain_id", req.domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteDomain", method: "MailboxV1alpha1/DeleteDomain", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/domains/{domain_id}")), ("scaleway.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -135,6 +141,7 @@ pub fn delete_forwarding(req: DeleteForwardingRequest) -> Forwarding
     distilled.push_label(mut target, "forwarding_id", req.forwarding_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteForwarding", method: "MailboxV1alpha1/DeleteForwarding", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/forwardings/{forwarding_id}")), ("scaleway.forwarding_id", .Str(req.forwarding_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("forwarding_id", distilled.to_value(req.forwarding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Forwarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -150,6 +157,7 @@ pub fn delete_mailbox(req: DeleteMailboxRequest) -> Mailbox
     distilled.push_label(mut target, "mailbox_id", req.mailbox_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteMailbox", method: "MailboxV1alpha1/DeleteMailbox", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/mailboxes/{mailbox_id}")), ("scaleway.mailbox_id", .Str(req.mailbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mailbox_id", distilled.to_value(req.mailbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Mailbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -165,6 +173,7 @@ pub fn get_alias(req: GetAliasRequest) -> Alias
     distilled.push_label(mut target, "alias_id", req.alias_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetAlias", method: "MailboxV1alpha1/GetAlias", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/aliases/{alias_id}")), ("scaleway.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("alias_id", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Alias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -180,6 +189,7 @@ pub fn get_domain(req: GetDomainRequest) -> Domain
     distilled.push_label(mut target, "domain_id", req.domain_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetDomain", method: "MailboxV1alpha1/GetDomain", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/domains/{domain_id}")), ("scaleway.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -196,6 +206,7 @@ pub fn get_domain_records(req: GetDomainRecordsRequest) -> GetDomainRecordsRespo
     target.push("/records")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetDomainRecords", method: "MailboxV1alpha1/GetDomainRecords", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/domains/{domain_id}/records")), ("scaleway.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GetDomainRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -211,6 +222,7 @@ pub fn get_forwarding(req: GetForwardingRequest) -> Forwarding
     distilled.push_label(mut target, "forwarding_id", req.forwarding_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetForwarding", method: "MailboxV1alpha1/GetForwarding", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/forwardings/{forwarding_id}")), ("scaleway.forwarding_id", .Str(req.forwarding_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("forwarding_id", distilled.to_value(req.forwarding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Forwarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -226,6 +238,7 @@ pub fn get_mailbox(req: GetMailboxRequest) -> Mailbox
     distilled.push_label(mut target, "mailbox_id", req.mailbox_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetMailbox", method: "MailboxV1alpha1/GetMailbox", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/mailboxes/{mailbox_id}")), ("scaleway.mailbox_id", .Str(req.mailbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mailbox_id", distilled.to_value(req.mailbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Mailbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -241,6 +254,7 @@ pub fn get_mailbox_forwarding(req: GetMailboxForwardingRequest) -> MailboxForwar
     target.push("/forwarding")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetMailboxForwarding", method: "MailboxV1alpha1/GetMailboxForwarding", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/mailboxes/{mailbox_id}/forwarding")), ("scaleway.mailbox_id", .Str(req.mailbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mailbox_id", distilled.to_value(req.mailbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<MailboxForwarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -271,6 +285,7 @@ pub fn list_aliases(req: ListAliasesRequest) -> ListAliasesResponse
     distilled.push_query(mut target, "project_id", req.project_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListAliases", method: "MailboxV1alpha1/ListAliases", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/aliases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("mailbox_id", distilled.told(req.mailbox_id)), ("status", distilled.told(req.status)), ("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -337,6 +352,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDomains", method: "MailboxV1alpha1/ListDomains", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id)), ("statuses", distilled.told(req.statuses)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -407,6 +423,7 @@ pub fn list_forwardings(req: ListForwardingsRequest) -> ListForwardingsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListForwardings", method: "MailboxV1alpha1/ListForwardings", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/forwardings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("mailbox_id", distilled.told(req.mailbox_id)), ("status", distilled.told(req.status)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListForwardingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -476,6 +493,7 @@ pub fn list_mailboxes(req: ListMailboxesRequest) -> ListMailboxesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListMailboxes", method: "MailboxV1alpha1/ListMailboxes", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/mailboxes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("domain_id", distilled.told(req.domain_id)), ("statuses", distilled.told(req.statuses)), ("search", distilled.told(req.search)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListMailboxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -526,6 +544,7 @@ pub fn restore_mailbox(req: RestoreMailboxRequest) -> Mailbox
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.RestoreMailbox", method: "MailboxV1alpha1/RestoreMailbox", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/mailboxes/{mailbox_id}/restore")), ("scaleway.mailbox_id", .Str(req.mailbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mailbox_id", distilled.to_value(req.mailbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Mailbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -547,6 +566,7 @@ pub fn update_alias(req: UpdateAliasRequest) -> Alias
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateAlias", method: "MailboxV1alpha1/UpdateAlias", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/aliases/{alias_id}")), ("scaleway.alias_id", .Str(req.alias_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("alias_id", distilled.to_value(req.alias_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Alias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -568,6 +588,7 @@ pub fn update_forwarding(req: UpdateForwardingRequest) -> Forwarding
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateForwarding", method: "MailboxV1alpha1/UpdateForwarding", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/forwardings/{forwarding_id}")), ("scaleway.forwarding_id", .Str(req.forwarding_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("forwarding_id", distilled.to_value(req.forwarding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Forwarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -590,6 +611,7 @@ pub fn update_mailbox(req: UpdateMailboxRequest) -> Mailbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateMailbox", method: "MailboxV1alpha1/UpdateMailbox", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/mailboxes/{mailbox_id}")), ("scaleway.mailbox_id", .Str(req.mailbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mailbox_id", distilled.to_value(req.mailbox_id))], ["new_password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Mailbox>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -612,6 +634,7 @@ pub fn update_mailbox_forwarding(req: UpdateMailboxForwardingRequest) -> Mailbox
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateMailboxForwarding", method: "MailboxV1alpha1/UpdateMailboxForwarding", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/mailboxes/{mailbox_id}/forwarding")), ("scaleway.mailbox_id", .Str(req.mailbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mailbox_id", distilled.to_value(req.mailbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<MailboxForwarding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -628,6 +651,7 @@ pub fn validate_domain_records(req: ValidateDomainRecordsRequest) -> ()
     target.push("/validate-records")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.ValidateDomainRecords", method: "MailboxV1alpha1/ValidateDomainRecords", system: "scaleway-api", attributes: [("url.template", .Str("/mailbox/v1alpha1/domains/{domain_id}/validate-records")), ("scaleway.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain_id", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

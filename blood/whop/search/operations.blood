@@ -49,6 +49,7 @@ pub fn list_search_results(req: ListSearchResultsRequest) -> ListSearchResultsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListSearchResults", method: "Search/ListSearchResults", system: "whop-api", attributes: [("url.template", .Str("/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("types", distilled.told(req.types)), ("account_id", distilled.to_value(req.account_id)), ("include_subaccounts", distilled.told(req.include_subaccounts)), ("first", distilled.told(req.first))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_search_results_match(f) }, { res, mode => distilled.json_body<ListSearchResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

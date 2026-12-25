@@ -17,6 +17,7 @@ pub fn cancel_backup(req: CancelBackupRequest) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.CancelBackup", method: "ConvexDeployment/CancelBackup", system: "convex-api", attributes: [("url.template", .Str("/backups/{id}/cancel")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn cancel_import_job(req: CancelImportJobRequest) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.CancelImportJob", method: "ConvexDeployment/CancelImportJob", system: "convex-api", attributes: [("url.template", .Str("/imports/{id}/cancel")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn complete_import_upload(req: CompleteImportUploadRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.CompleteImportUpload", method: "ConvexDeployment/CompleteImportUpload", system: "convex-api", attributes: [("url.template", .Str("/imports/{id}/complete_upload")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn confirm_import_job(req: ConfirmImportJobRequest) -> ()
     target.push("/confirm")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.ConfirmImportJob", method: "ConvexDeployment/ConfirmImportJob", system: "convex-api", attributes: [("url.template", .Str("/imports/{id}/confirm")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn create_import(req: CreateImportRequest) -> CreateImportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.CreateImport", method: "ConvexDeployment/CreateImport", system: "convex-api", attributes: [("url.template", .Str("/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<CreateImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn create_integration(req: CreateIntegrationRequest) -> CreateLogStreamRespo
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.CreateIntegration", method: "ConvexDeployment/CreateIntegration", system: "convex-api", attributes: [("url.template", .Str("/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["apiKey", "ddApiKey", "dsn"], ["hmacSecret"], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => distilled.json_body<CreateLogStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -201,6 +207,7 @@ pub fn create_usage_limit(req: CreateUsageLimitRequest) -> UsageLimitResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.CreateUsageLimit", method: "ConvexDeployment/CreateUsageLimit", system: "convex-api", attributes: [("url.template", .Str("/create_usage_limit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_usage_limit_match(f) }, { res, mode => distilled.json_body<UsageLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +229,7 @@ pub fn delete_backup(req: DeleteBackupRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Convex.DeleteBackup", method: "ConvexDeployment/DeleteBackup", system: "convex-api", attributes: [("url.template", .Str("/backups/{id}")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -236,6 +244,7 @@ pub fn delete_backup_schedule(req: DeleteBackupScheduleRequest) -> ()
     let target: str = "/backups/schedule"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Convex.DeleteBackupSchedule", method: "ConvexDeployment/DeleteBackupSchedule", system: "convex-api", attributes: [("url.template", .Str("/backups/schedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -260,6 +269,7 @@ pub fn delete_integration(req: DeleteIntegrationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Convex.DeleteIntegration", method: "ConvexDeployment/DeleteIntegration", system: "convex-api", attributes: [("url.template", .Str("/integrations/{id}")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +301,7 @@ pub fn delete_usage_limit(req: DeleteUsageLimitRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.DeleteUsageLimit", method: "ConvexDeployment/DeleteUsageLimit", system: "convex-api", attributes: [("url.template", .Str("/delete_usage_limit/{id}")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_usage_limit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +327,7 @@ pub fn download_backup(req: DownloadBackupRequest, f: ([u8]) -> () fails E) -> h
     target.push("/download")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Convex.DownloadBackup", method: "ConvexDeployment/DownloadBackup", system: "convex-api", attributes: [("url.template", .Str("/backups/{id}/download")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => convex.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -343,6 +355,7 @@ pub fn get_active_sync(req: GetActiveSyncRequest) -> ActiveDataSync
     distilled.push_label(mut target, "sync_id", req.sync_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetActiveSync", method: "ConvexDeployment/GetActiveSync", system: "convex-api", attributes: [("url.template", .Str("/data/sync/{sync_id}")), ("convex.sync_id", .Str(req.sync_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sync_id", distilled.to_value(req.sync_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_sync_match(f) }, { res, mode => distilled.json_body<ActiveDataSync>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +377,7 @@ pub fn get_backup(req: GetBackupRequest) -> Backup
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetBackup", method: "ConvexDeployment/GetBackup", system: "convex-api", attributes: [("url.template", .Str("/backups/{id}")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -379,6 +393,7 @@ pub fn get_backup_schedule(req: GetBackupScheduleRequest) -> Option<BackupSchedu
     let target: str = "/backups/schedule"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetBackupSchedule", method: "ConvexDeployment/GetBackupSchedule", system: "convex-api", attributes: [("url.template", .Str("/backups/schedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<Option<BackupSchedule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -400,6 +415,7 @@ pub fn get_canonical_urls(req: GetCanonicalUrlsRequest) -> GetCanonicalUrlsRespo
     let target: str = "/get_canonical_urls"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetCanonicalUrls", method: "ConvexDeployment/GetCanonicalUrls", system: "convex-api", attributes: [("url.template", .Str("/get_canonical_urls"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_canonical_urls_match(f) }, { res, mode => distilled.json_body<GetCanonicalUrlsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +442,7 @@ pub fn get_deployment_info(req: GetDeploymentInfoRequest) -> DeploymentInfoRespo
     let target: str = "/deployment_info"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetDeploymentInfo", method: "ConvexDeployment/GetDeploymentInfo", system: "convex-api", attributes: [("url.template", .Str("/deployment_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_info_match(f) }, { res, mode => distilled.json_body<DeploymentInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +468,7 @@ pub fn get_import(req: GetImportRequest) -> GetImportResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetImport", method: "ConvexDeployment/GetImport", system: "convex-api", attributes: [("url.template", .Str("/imports/{id}")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<GetImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -475,6 +493,7 @@ pub fn get_integration(req: GetIntegrationRequest) -> LogStreamConfig
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.GetIntegration", method: "ConvexDeployment/GetIntegration", system: "convex-api", attributes: [("url.template", .Str("/integrations/{id}")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["hmacSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_integration_match(f) }, { res, mode => distilled.json_body<LogStreamConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +531,7 @@ pub fn list_active_syncs(req: ListActiveSyncsRequest) -> ListActiveSyncsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListActiveSyncs", method: "ConvexDeployment/ListActiveSyncs", system: "convex-api", attributes: [("url.template", .Str("/data/list_active_syncs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_active_syncs_match(f) }, { res, mode => distilled.json_body<ListActiveSyncsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +569,7 @@ pub fn list_all_environment_variables(req: ListAllEnvironmentVariablesRequest) -
     let target: str = "/environment_variables"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListAllEnvironmentVariables", method: "ConvexDeployment/ListAllEnvironmentVariables", system: "convex-api", attributes: [("url.template", .Str("/environment_variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<ListAllEnvVarsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -579,6 +600,7 @@ pub fn list_audit_log_events(req: ListAuditLogEventsRequest) -> ListDeploymentAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListAuditLogEvents", method: "ConvexDeployment/ListAuditLogEvents", system: "convex-api", attributes: [("url.template", .Str("/list_audit_log_events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.to_value(req.r#from)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_audit_log_events_match(f) }, { res, mode => distilled.json_body<ListDeploymentAuditLogEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +662,7 @@ pub fn list_backups(req: ListBackupsRequest) -> ListBackupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListBackups", method: "ConvexDeployment/ListBackups", system: "convex-api", attributes: [("url.template", .Str("/backups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<ListBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -677,6 +700,7 @@ pub fn list_environment_variables(req: ListEnvironmentVariablesRequest) -> ListE
     let target: str = "/list_environment_variables"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListEnvironmentVariables", method: "ConvexDeployment/ListEnvironmentVariables", system: "convex-api", attributes: [("url.template", .Str("/list_environment_variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_environment_variables_match(f) }, { res, mode => distilled.json_body<ListEnvVarsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +727,7 @@ pub fn list_integrations(req: ListIntegrationsRequest) -> Vec<LogStreamConfig>
     let target: str = "/integrations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListIntegrations", method: "ConvexDeployment/ListIntegrations", system: "convex-api", attributes: [("url.template", .Str("/integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["hmacSecret"], []) }
     match move distilled.execute(op, to, call, { f => list_integrations_match(f) }, { res, mode => distilled.json_body<Vec<LogStreamConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +754,7 @@ pub fn list_usage_limits(req: ListUsageLimitsRequest) -> ListUsageLimitsResponse
     let target: str = "/list_usage_limits"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.ListUsageLimits", method: "ConvexDeployment/ListUsageLimits", system: "convex-api", attributes: [("url.template", .Str("/list_usage_limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_usage_limits_match(f) }, { res, mode => distilled.json_body<ListUsageLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +784,7 @@ pub fn patch_environment_variables(req: PatchEnvironmentVariablesRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Convex.PatchEnvironmentVariables", method: "ConvexDeployment/PatchEnvironmentVariables", system: "convex-api", attributes: [("url.template", .Str("/environment_variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<UpdateEnvVarsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -783,6 +810,7 @@ pub fn pause_deployment(req: PauseDeploymentRequest) -> ()
     let target: str = "/pause_deployment"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.PauseDeployment", method: "ConvexDeployment/PauseDeployment", system: "convex-api", attributes: [("url.template", .Str("/pause_deployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +844,7 @@ pub fn request_backup(req: RequestBackupRequest) -> Backup
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.RequestBackup", method: "ConvexDeployment/RequestBackup", system: "convex-api", attributes: [("url.template", .Str("/backups/request"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<Backup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -839,6 +868,7 @@ pub fn restore_backup(req: RestoreBackupRequest) -> RestoreBackupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.RestoreBackup", method: "ConvexDeployment/RestoreBackup", system: "convex-api", attributes: [("url.template", .Str("/backups/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<RestoreBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -865,6 +895,7 @@ pub fn rotate_integration_webhook_secret(req: RotateIntegrationWebhookSecretRequ
     target.push("/rotate_webhook_secret")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.RotateIntegrationWebhookSecret", method: "ConvexDeployment/RotateIntegrationWebhookSecret", system: "convex-api", attributes: [("url.template", .Str("/integrations/{id}/rotate_webhook_secret")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["hmacSecret"], []) }
     match move distilled.execute(op, to, call, { f => rotate_integration_webhook_secret_match(f) }, { res, mode => distilled.json_body<RotateLogStreamSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +930,7 @@ pub fn set_backup_schedule(req: SetBackupScheduleRequest) -> SetBackupScheduleRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Convex.SetBackupSchedule", method: "ConvexDeployment/SetBackupSchedule", system: "convex-api", attributes: [("url.template", .Str("/backups/schedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<SetBackupScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -936,6 +968,7 @@ pub fn start_data_sync(req: StartDataSyncRequest) -> DataSyncResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.StartDataSync", method: "ConvexDeployment/StartDataSync", system: "convex-api", attributes: [("url.template", .Str("/data/sync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_data_sync_match(f) }, { res, mode => distilled.json_body<DataSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1014,7 @@ pub fn unpause_deployment(req: UnpauseDeploymentRequest) -> ()
     let target: str = "/unpause_deployment"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.UnpauseDeployment", method: "ConvexDeployment/UnpauseDeployment", system: "convex-api", attributes: [("url.template", .Str("/unpause_deployment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unpause_deployment_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1051,7 @@ pub fn update_canonical_url(req: UpdateCanonicalUrlRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.UpdateCanonicalUrl", method: "ConvexDeployment/UpdateCanonicalUrl", system: "convex-api", attributes: [("url.template", .Str("/update_canonical_url"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_canonical_url_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1054,6 +1089,7 @@ pub fn update_environment_variables(req: UpdateEnvironmentVariablesRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.UpdateEnvironmentVariables", method: "ConvexDeployment/UpdateEnvironmentVariables", system: "convex-api", attributes: [("url.template", .Str("/update_environment_variables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_environment_variables_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1091,6 +1127,7 @@ pub fn update_integration(req: UpdateIntegrationRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Convex.UpdateIntegration", method: "ConvexDeployment/UpdateIntegration", system: "convex-api", attributes: [("url.template", .Str("/integrations/{id}")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["apiKey", "ddApiKey", "dsn"], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1169,7 @@ pub fn update_usage_limit(req: UpdateUsageLimitRequest) -> UsageLimitResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.UpdateUsageLimit", method: "ConvexDeployment/UpdateUsageLimit", system: "convex-api", attributes: [("url.template", .Str("/update_usage_limit/{id}")), ("convex.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_usage_limit_match(f) }, { res, mode => distilled.json_body<UsageLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1206,7 @@ pub fn upload_import_part(req: UploadImportPartRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/imports/{id}/parts/{number}")), ("convex.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "convex.number", .Int(req.number))
     let op = described(distilled.Operation { name: "Convex.UploadImportPart", method: "ConvexDeployment/UploadImportPart", system: "convex-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("number", distilled.to_value(req.number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)

@@ -19,6 +19,7 @@ pub fn get_image(req: GetImageRequest) -> GetImageResponse
     distilled.push_label(mut target, "imageId", req.image_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetImage", method: "ImageService/GetImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/folders/{folderId}/images/{imageId}")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.image_id", .Str(req.image_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id)), ("imageId", distilled.to_value(req.image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn list_compatible_images(req: ListCompatibleImagesRequest) -> ListCompatibl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ListCompatibleImages", method: "ImageService/ListCompatibleImages", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/folders/{folderId}/images:listCompatible")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListCompatibleImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -109,6 +111,7 @@ pub fn list_images(req: ListImagesRequest) -> ListImagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListImages", method: "ImageService/ListImages", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/folders/{folderId}/images")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -171,6 +174,7 @@ pub fn resolve_images(req: ResolveImagesRequest) -> ResolveImagesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ResolveImages", method: "ImageService/ResolveImages", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/folders/{folderId}/images:resolveImages")), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResolveImagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

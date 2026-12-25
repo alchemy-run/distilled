@@ -31,6 +31,7 @@ pub fn list_distribution_methods(req: ListDistributionMethodsRequest) -> Distrib
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListDistributionMethods", method: "DistributionsV1/ListDistributionMethods", system: "ticketco-api", attributes: [("url.template", .Str("/distributions/v1/{account_uuid}/methods")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_distribution_methods_match(f) }, { res, mode => distilled.json_body<DistributionsMethods>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn resolve_distribution_methods(req: ResolveDistributionMethodsRequest) -> D
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ResolveDistributionMethods", method: "DistributionsV1/ResolveDistributionMethods", system: "ticketco-api", attributes: [("url.template", .Str("/distributions/v1/{account_uuid}/methods/resolve")), ("ticketco.account_uuid", .Str(req.account_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_uuid", distilled.to_value(req.account_uuid)), ("order_uuid", distilled.to_value(req.order_uuid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_distribution_methods_match(f) }, { res, mode => distilled.json_body<DistributionsMethodsResolve>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

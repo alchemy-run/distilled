@@ -47,6 +47,7 @@ pub fn create_feature_flag(req: CreateFeatureFlagRequest) -> FeatureFlagOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureFlag", method: "FeatureFlags/CreateFeatureFlag", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_feature_flag_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn create_feature_flags_analyze_code(req: CreateFeatureFlagsAnalyzeCodeReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/analyze_code/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureFlagsAnalyzeCode", method: "FeatureFlags/CreateFeatureFlagsAnalyzeCode", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureFlagCodeAnalysis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -113,6 +115,7 @@ pub fn create_feature_flags_open_cleanup_pr(req: CreateFeatureFlagsOpenCleanupPr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/open_cleanup_pr/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureFlagsOpenCleanupPr", method: "FeatureFlags/CreateFeatureFlagsOpenCleanupPr", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureFlagCodeAnalysis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -160,6 +163,7 @@ pub fn create_feature_flags_roll_out_to_everyone(req: CreateFeatureFlagsRollOutT
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/roll_out_to_everyone/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureFlagsRollOutToEveryone", method: "FeatureFlags/CreateFeatureFlagsRollOutToEveryone", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_feature_flags_roll_out_to_everyone_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn create_feature_flags_set_release_condition_rollout(req: CreateFeatureFlag
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/set_release_condition_rollout/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureFlagsSetReleaseConditionRollout", method: "FeatureFlags/CreateFeatureFlagsSetReleaseConditionRollout", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_feature_flags_set_release_condition_rollout_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +237,7 @@ pub fn create_feature_flags_sync_replicas(req: CreateFeatureFlagsSyncReplicasReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/sync_replicas/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureFlagsSyncReplicas", method: "FeatureFlags/CreateFeatureFlagsSyncReplicas", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<FeatureFlagReplicationTarget>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -270,6 +276,7 @@ pub fn create_feature_flags_test_evaluation(req: CreateFeatureFlagsTestEvaluatio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/test_evaluation/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureFlagsTestEvaluation", method: "FeatureFlags/CreateFeatureFlagsTestEvaluation", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_feature_flags_test_evaluation_match(f) }, { res, mode => distilled.json_body<FeatureFlagTestEvaluationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +314,7 @@ pub fn create_feature_flags_user_blast_radius(req: CreateFeatureFlagsUserBlastRa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFeatureFlagsUserBlastRadius", method: "FeatureFlags/CreateFeatureFlagsUserBlastRadius", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/user_blast_radius/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_feature_flags_user_blast_radius_match(f) }, { res, mode => distilled.json_body<UserBlastRadiusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +350,7 @@ pub fn feature_flags_archive_create(req: FeatureFlagsArchiveCreateRequest) -> Fe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/archive/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsArchiveCreate", method: "FeatureFlags/FeatureFlagsArchiveCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_archive_create_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +392,7 @@ pub fn feature_flags_bulk_delete_create(req: FeatureFlagsBulkDeleteCreateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsBulkDeleteCreate", method: "FeatureFlags/FeatureFlagsBulkDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/bulk_delete/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_bulk_delete_create_match(f) }, { res, mode => distilled.json_body<BulkDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -419,6 +429,7 @@ pub fn feature_flags_bulk_keys_retrieve(req: FeatureFlagsBulkKeysRetrieveRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsBulkKeysRetrieve", method: "FeatureFlags/FeatureFlagsBulkKeysRetrieve", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/bulk_keys/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_bulk_keys_retrieve_match(f) }, { res, mode => distilled.json_body<BulkKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -463,6 +474,7 @@ pub fn feature_flags_bulk_update_tags_create(req: FeatureFlagsBulkUpdateTagsCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsBulkUpdateTagsCreate", method: "FeatureFlags/FeatureFlagsBulkUpdateTagsCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/bulk_update_tags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_bulk_update_tags_create_match(f) }, { res, mode => distilled.json_body<BulkUpdateTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +510,7 @@ pub fn feature_flags_create_static_cohort_for_flag_create(req: FeatureFlagsCreat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/create_static_cohort_for_flag/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsCreateStaticCohortForFlagCreate", method: "FeatureFlags/FeatureFlagsCreateStaticCohortForFlagCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_create_static_cohort_for_flag_create_match(f) }, { res, mode => distilled.json_body<CreateStaticCohortForFlagResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +542,7 @@ pub fn feature_flags_destroy(req: FeatureFlagsDestroyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsDestroy", method: "FeatureFlags/FeatureFlagsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +585,7 @@ pub fn feature_flags_disable_create(req: FeatureFlagsDisableCreateRequest) -> Fe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/disable/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsDisableCreate", method: "FeatureFlags/FeatureFlagsDisableCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_disable_create_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +628,7 @@ pub fn feature_flags_enable_create(req: FeatureFlagsEnableCreateRequest) -> Feat
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/enable/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsEnableCreate", method: "FeatureFlags/FeatureFlagsEnableCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_enable_create_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +661,7 @@ pub fn feature_flags_unarchive_create(req: FeatureFlagsUnarchiveCreateRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/unarchive/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsUnarchiveCreate", method: "FeatureFlags/FeatureFlagsUnarchiveCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_unarchive_create_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -695,6 +712,7 @@ pub fn feature_flags_versions_restore_create(req: FeatureFlagsVersionsRestoreCre
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     distilled.set_fact(mut facts, "posthog.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "PostHog.FeatureFlagsVersionsRestoreCreate", method: "FeatureFlags/FeatureFlagsVersionsRestoreCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("version_number", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => feature_flags_versions_restore_create_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +748,7 @@ pub fn get_feature_flag(req: GetFeatureFlagRequest) -> FeatureFlagOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlag", method: "FeatureFlags/GetFeatureFlag", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flag_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -770,6 +789,7 @@ pub fn get_feature_flags_activity(req: GetFeatureFlagsActivityRequest) -> Activi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/activity/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsActivity", method: "FeatureFlags/GetFeatureFlagsActivity", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flags_activity_match(f) }, { res, mode => distilled.json_body<ActivityLogPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +827,7 @@ pub fn get_feature_flags_all_activity(req: GetFeatureFlagsAllActivityRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsAllActivity", method: "FeatureFlags/GetFeatureFlagsAllActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flags_all_activity_match(f) }, { res, mode => distilled.json_body<ActivityLogPaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +855,7 @@ pub fn get_feature_flags_code_analysis(req: GetFeatureFlagsCodeAnalysisRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/code_analysis/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsCodeAnalysis", method: "FeatureFlags/GetFeatureFlagsCodeAnalysis", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureFlagCodeAnalysis>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -860,6 +882,7 @@ pub fn get_feature_flags_code_analysis_target(req: GetFeatureFlagsCodeAnalysisTa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/code_analysis_target/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsCodeAnalysisTarget", method: "FeatureFlags/GetFeatureFlagsCodeAnalysisTarget", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("repository", distilled.told(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureFlagCodeAnalysisTarget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -893,6 +916,7 @@ pub fn get_feature_flags_evaluation_reason(req: GetFeatureFlagsEvaluationReasonR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsEvaluationReason", method: "FeatureFlags/GetFeatureFlagsEvaluationReason", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/evaluation_reasons/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("distinct_id", distilled.to_value(req.distinct_id)), ("flag_keys", distilled.told(req.flag_keys)), ("groups", distilled.told(req.groups))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flags_evaluation_reason_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -921,6 +945,7 @@ pub fn get_feature_flags_matching_ids(req: GetFeatureFlagsMatchingIdsRequest) ->
     target.push("/feature_flags/matching_ids/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsMatchingIds", method: "FeatureFlags/GetFeatureFlagsMatchingIds", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/matching_ids/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flags_matching_ids_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -957,6 +982,7 @@ pub fn get_feature_flags_my_flag(req: GetFeatureFlagsMyFlagRequest) -> Vec<MyFla
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsMyFlag", method: "FeatureFlags/GetFeatureFlagsMyFlag", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/my_flags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("flag_keys", distilled.told(req.flag_keys)), ("groups", distilled.told(req.groups))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flags_my_flag_match(f) }, { res, mode => distilled.json_body<Vec<MyFlagsResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -991,6 +1017,7 @@ pub fn get_feature_flags_remote_config(req: GetFeatureFlagsRemoteConfigRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/remote_config/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsRemoteConfig", method: "FeatureFlags/GetFeatureFlagsRemoteConfig", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flags_remote_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1048,7 @@ pub fn get_feature_flags_replication_preview(req: GetFeatureFlagsReplicationPrev
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/replication_preview/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsReplicationPreview", method: "FeatureFlags/GetFeatureFlagsReplicationPreview", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("replicated_parts", distilled.told(req.replicated_parts)), ("target_project_id", distilled.to_value(req.target_project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<FeatureFlagReplicationPreview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -1050,6 +1078,7 @@ pub fn get_feature_flags_status(req: GetFeatureFlagsStatusRequest) -> FeatureFla
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/status/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsStatus", method: "FeatureFlags/GetFeatureFlagsStatus", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flags_status_match(f) }, { res, mode => distilled.json_body<FeatureFlagStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1117,7 @@ pub fn get_feature_flags_version(req: GetFeatureFlagsVersionRequest) -> FeatureF
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     distilled.set_fact(mut facts, "posthog.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "PostHog.GetFeatureFlagsVersion", method: "FeatureFlags/GetFeatureFlagsVersion", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("version_number", distilled.to_value(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flags_version_match(f) }, { res, mode => distilled.json_body<FeatureFlagVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1198,7 @@ pub fn list_feature_flags(req: ListFeatureFlagsRequest) -> PaginatedFeatureFlagL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFeatureFlags", method: "FeatureFlags/ListFeatureFlags", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/feature_flags/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("active", distilled.told(req.active)), ("archived", distilled.told(req.archived)), ("created_by_id", distilled.told(req.created_by_id)), ("deleted", distilled.told(req.deleted)), ("eligible_for_experiment", distilled.told(req.eligible_for_experiment)), ("evaluation_runtime", distilled.told(req.evaluation_runtime)), ("excluded_properties", distilled.told(req.excluded_properties)), ("excluded_tags", distilled.told(req.excluded_tags)), ("has_evaluation_contexts", distilled.told(req.has_evaluation_contexts)), ("ids", distilled.told(req.ids)), ("key", distilled.told(req.key)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_feature_flags_match(f) }, { res, mode => distilled.json_body<PaginatedFeatureFlagListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1230,7 @@ pub fn list_feature_flags_dependent_flags(req: ListFeatureFlagsDependentFlagsReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/dependent_flags/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.ListFeatureFlagsDependentFlags", method: "FeatureFlags/ListFeatureFlagsDependentFlags", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_feature_flags_dependent_flags_match(f) }, { res, mode => distilled.json_body<Vec<DependentFlag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1260,6 +1292,7 @@ pub fn update_feature_flag(req: UpdateFeatureFlagRequest) -> FeatureFlagOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateFeatureFlag", method: "FeatureFlags/UpdateFeatureFlag", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_feature_flag_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1352,7 @@ pub fn update_feature_flags_partial(req: UpdateFeatureFlagsPartialRequest) -> Fe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/feature_flags/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateFeatureFlagsPartial", method: "FeatureFlags/UpdateFeatureFlagsPartial", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_feature_flags_partial_match(f) }, { res, mode => distilled.json_body<FeatureFlagOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -28,6 +28,7 @@ pub fn add_allowlist_entry(req: AddAllowlistEntryRequest) -> AddAllowlistEntryRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddAllowlistEntry", method: "MailchimpTransactional/AddAllowlistEntry", system: "mailchimp-api", attributes: [("url.template", .Str("/allowlists/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_allowlist_entry_match(f) }, { res, mode => distilled.json_body<AddAllowlistEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -51,6 +52,7 @@ pub fn add_inbound_domain(req: AddInboundDomainRequest) -> AddInboundDomainRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddInboundDomain", method: "MailchimpTransactional/AddInboundDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/inbound/add-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<AddInboundDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn add_inbound_route(req: AddInboundRouteRequest) -> AddInboundRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddInboundRoute", method: "MailchimpTransactional/AddInboundRoute", system: "mailchimp-api", attributes: [("url.template", .Str("/inbound/add-route"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_inbound_route_match(f) }, { res, mode => distilled.json_body<AddInboundRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +112,7 @@ pub fn add_metadata_field(req: AddMetadataFieldRequest) -> AddMetadataFieldRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddMetadataField", method: "MailchimpTransactional/AddMetadataField", system: "mailchimp-api", attributes: [("url.template", .Str("/metadata/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_metadata_field_match(f) }, { res, mode => distilled.json_body<AddMetadataFieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +147,7 @@ pub fn add_reject(req: AddRejectRequest) -> AddRejectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddReject", method: "MailchimpTransactional/AddReject", system: "mailchimp-api", attributes: [("url.template", .Str("/rejects/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_reject_match(f) }, { res, mode => distilled.json_body<AddRejectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +173,7 @@ pub fn add_sender_domain(req: AddSenderDomainRequest) -> AddSenderDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddSenderDomain", method: "MailchimpTransactional/AddSenderDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/senders/add-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<AddSenderDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -198,6 +204,7 @@ pub fn add_sms_reject(req: AddSmsRejectRequest) -> AddSmsRejectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddSmsReject", method: "MailchimpTransactional/AddSmsReject", system: "mailchimp-api", attributes: [("url.template", .Str("/rejects/add-sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_sms_reject_match(f) }, { res, mode => distilled.json_body<AddSmsRejectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +237,7 @@ pub fn add_subaccount(req: AddSubaccountRequest) -> AddSubaccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddSubaccount", method: "MailchimpTransactional/AddSubaccount", system: "mailchimp-api", attributes: [("url.template", .Str("/subaccounts/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_subaccount_match(f) }, { res, mode => distilled.json_body<AddSubaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +273,7 @@ pub fn add_template(req: AddTemplateRequest) -> AddTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddTemplate", method: "MailchimpTransactional/AddTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/templates/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_template_match(f) }, { res, mode => distilled.json_body<AddTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +302,7 @@ pub fn add_tracking_domain(req: AddTrackingDomainRequest) -> AddTrackingDomainRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddTrackingDomain", method: "MailchimpTransactional/AddTrackingDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/urls/add-tracking-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tracking_domain_match(f) }, { res, mode => distilled.json_body<AddTrackingDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +328,7 @@ pub fn add_webhook(req: AddWebhookRequest) -> AddWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.AddWebhook", method: "MailchimpTransactional/AddWebhook", system: "mailchimp-api", attributes: [("url.template", .Str("/webhooks/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["auth_key"], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<AddWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -343,6 +354,7 @@ pub fn cancel_ip_warmup(req: CancelIpWarmupRequest) -> CancelIpWarmupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.CancelIpWarmup", method: "MailchimpTransactional/CancelIpWarmup", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/cancel-warmup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_ip_warmup_match(f) }, { res, mode => distilled.json_body<CancelIpWarmupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +383,7 @@ pub fn cancel_scheduled_message(req: CancelScheduledMessageRequest) -> Vec<Cance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.CancelScheduledMessage", method: "MailchimpTransactional/CancelScheduledMessage", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/cancel-scheduled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_scheduled_message_match(f) }, { res, mode => distilled.json_body<Vec<CancelScheduledMessageResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +413,7 @@ pub fn check_inbound_domain(req: CheckInboundDomainRequest) -> CheckInboundDomai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.CheckInboundDomain", method: "MailchimpTransactional/CheckInboundDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/inbound/check-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_inbound_domain_match(f) }, { res, mode => distilled.json_body<CheckInboundDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +444,7 @@ pub fn check_ip_custom_dns(req: CheckIpCustomDnsRequest) -> CheckIpCustomDnsResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.CheckIpCustomDns", method: "MailchimpTransactional/CheckIpCustomDns", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/check-custom-dns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_ip_custom_dns_match(f) }, { res, mode => distilled.json_body<CheckIpCustomDnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +470,7 @@ pub fn check_sender_domain(req: CheckSenderDomainRequest) -> CheckSenderDomainRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.CheckSenderDomain", method: "MailchimpTransactional/CheckSenderDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/senders/check-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<CheckSenderDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -481,6 +497,7 @@ pub fn check_tracking_domain(req: CheckTrackingDomainRequest) -> CheckTrackingDo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.CheckTrackingDomain", method: "MailchimpTransactional/CheckTrackingDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/urls/check-tracking-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_tracking_domain_match(f) }, { res, mode => distilled.json_body<CheckTrackingDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +522,7 @@ pub fn create_ip_pool(req: CreateIpPoolRequest) -> CreateIpPoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.CreateIpPool", method: "MailchimpTransactional/CreateIpPool", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/create-pool"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<CreateIpPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -530,6 +548,7 @@ pub fn delete_allowlist_entry(req: DeleteAllowlistEntryRequest) -> DeleteAllowli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteAllowlistEntry", method: "MailchimpTransactional/DeleteAllowlistEntry", system: "mailchimp-api", attributes: [("url.template", .Str("/allowlists/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_allowlist_entry_match(f) }, { res, mode => distilled.json_body<DeleteAllowlistEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +578,7 @@ pub fn delete_inbound_domain(req: DeleteInboundDomainRequest) -> DeleteInboundDo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteInboundDomain", method: "MailchimpTransactional/DeleteInboundDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/inbound/delete-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbound_domain_match(f) }, { res, mode => distilled.json_body<DeleteInboundDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -587,6 +607,7 @@ pub fn delete_inbound_route(req: DeleteInboundRouteRequest) -> DeleteInboundRout
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteInboundRoute", method: "MailchimpTransactional/DeleteInboundRoute", system: "mailchimp-api", attributes: [("url.template", .Str("/inbound/delete-route"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inbound_route_match(f) }, { res, mode => distilled.json_body<DeleteInboundRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +631,7 @@ pub fn delete_ip(req: DeleteIpRequest) -> DeleteIpResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteIp", method: "MailchimpTransactional/DeleteIp", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<DeleteIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -637,6 +659,7 @@ pub fn delete_ip_pool(req: DeleteIpPoolRequest) -> DeleteIpPoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteIpPool", method: "MailchimpTransactional/DeleteIpPool", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/delete-pool"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ip_pool_match(f) }, { res, mode => distilled.json_body<DeleteIpPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -668,6 +691,7 @@ pub fn delete_metadata_field(req: DeleteMetadataFieldRequest) -> DeleteMetadataF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteMetadataField", method: "MailchimpTransactional/DeleteMetadataField", system: "mailchimp-api", attributes: [("url.template", .Str("/metadata/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_metadata_field_match(f) }, { res, mode => distilled.json_body<DeleteMetadataFieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +724,7 @@ pub fn delete_reject(req: DeleteRejectRequest) -> DeleteRejectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteReject", method: "MailchimpTransactional/DeleteReject", system: "mailchimp-api", attributes: [("url.template", .Str("/rejects/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reject_match(f) }, { res, mode => distilled.json_body<DeleteRejectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +756,7 @@ pub fn delete_sender_domain(req: DeleteSenderDomainRequest) -> DeleteSenderDomai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteSenderDomain", method: "MailchimpTransactional/DeleteSenderDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/senders/delete-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sender_domain_match(f) }, { res, mode => distilled.json_body<DeleteSenderDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -764,6 +790,7 @@ pub fn delete_sms_reject(req: DeleteSmsRejectRequest) -> DeleteSmsRejectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteSmsReject", method: "MailchimpTransactional/DeleteSmsReject", system: "mailchimp-api", attributes: [("url.template", .Str("/rejects/delete-sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sms_reject_match(f) }, { res, mode => distilled.json_body<DeleteSmsRejectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -794,6 +821,7 @@ pub fn delete_subaccount(req: DeleteSubaccountRequest) -> DeleteSubaccountRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteSubaccount", method: "MailchimpTransactional/DeleteSubaccount", system: "mailchimp-api", attributes: [("url.template", .Str("/subaccounts/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subaccount_match(f) }, { res, mode => distilled.json_body<DeleteSubaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +852,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> DeleteTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteTag", method: "MailchimpTransactional/DeleteTag", system: "mailchimp-api", attributes: [("url.template", .Str("/tags/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tag_match(f) }, { res, mode => distilled.json_body<DeleteTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -852,6 +881,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> DeleteTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteTemplate", method: "MailchimpTransactional/DeleteTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/templates/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_match(f) }, { res, mode => distilled.json_body<DeleteTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -882,6 +912,7 @@ pub fn delete_tracking_domain(req: DeleteTrackingDomainRequest) -> DeleteTrackin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteTrackingDomain", method: "MailchimpTransactional/DeleteTrackingDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/urls/delete-tracking-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tracking_domain_match(f) }, { res, mode => distilled.json_body<DeleteTrackingDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +942,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.DeleteWebhook", method: "MailchimpTransactional/DeleteWebhook", system: "mailchimp-api", attributes: [("url.template", .Str("/webhooks/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["auth_key"], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<DeleteWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +976,7 @@ pub fn export_activity(req: ExportActivityRequest) -> ExportActivityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ExportActivity", method: "MailchimpTransactional/ExportActivity", system: "mailchimp-api", attributes: [("url.template", .Str("/exports/activity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<ExportActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -966,6 +999,7 @@ pub fn export_allowlist(req: ExportAllowlistRequest) -> ExportAllowlistResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ExportAllowlist", method: "MailchimpTransactional/ExportAllowlist", system: "mailchimp-api", attributes: [("url.template", .Str("/exports/allowlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<ExportAllowlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -988,6 +1022,7 @@ pub fn export_rejects(req: ExportRejectsRequest) -> ExportRejectsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ExportRejects", method: "MailchimpTransactional/ExportRejects", system: "mailchimp-api", attributes: [("url.template", .Str("/exports/rejects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<ExportRejectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1010,6 +1045,7 @@ pub fn export_whitelist(req: ExportWhitelistRequest) -> ExportWhitelistResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ExportWhitelist", method: "MailchimpTransactional/ExportWhitelist", system: "mailchimp-api", attributes: [("url.template", .Str("/exports/whitelist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<ExportWhitelistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1025,6 +1061,7 @@ pub fn get_all_tags_time_series(req: GetAllTagsTimeSeriesRequest) -> Vec<GetAllT
     let target: str = "/tags/all-time-series"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.GetAllTagsTimeSeries", method: "MailchimpTransactional/GetAllTagsTimeSeries", system: "mailchimp-api", attributes: [("url.template", .Str("/tags/all-time-series"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<GetAllTagsTimeSeriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1053,6 +1090,7 @@ pub fn get_export(req: GetExportRequest) -> GetExportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetExport", method: "MailchimpTransactional/GetExport", system: "mailchimp-api", attributes: [("url.template", .Str("/exports/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_match(f) }, { res, mode => distilled.json_body<GetExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1114,7 @@ pub fn get_ip(req: GetIpRequest) -> GetIpResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetIp", method: "MailchimpTransactional/GetIp", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<GetIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1101,6 +1140,7 @@ pub fn get_ip_pool(req: GetIpPoolRequest) -> GetIpPoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetIpPool", method: "MailchimpTransactional/GetIpPool", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/pool-info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ip_pool_match(f) }, { res, mode => distilled.json_body<GetIpPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1170,7 @@ pub fn get_mc_template(req: GetMcTemplateRequest) -> GetMcTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetMcTemplate", method: "MailchimpTransactional/GetMcTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/mctemplates/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mc_template_match(f) }, { res, mode => distilled.json_body<GetMcTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1201,7 @@ pub fn get_mc_template_time_series(req: GetMcTemplateTimeSeriesRequest) -> Vec<G
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetMcTemplateTimeSeries", method: "MailchimpTransactional/GetMcTemplateTimeSeries", system: "mailchimp-api", attributes: [("url.template", .Str("/mctemplates/time-series"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mc_template_time_series_match(f) }, { res, mode => distilled.json_body<Vec<GetMcTemplateTimeSeriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1188,6 +1230,7 @@ pub fn get_message(req: GetMessageRequest) -> GetMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetMessage", method: "MailchimpTransactional/GetMessage", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_message_match(f) }, { res, mode => distilled.json_body<GetMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1259,7 @@ pub fn get_message_content(req: GetMessageContentRequest) -> GetMessageContentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetMessageContent", method: "MailchimpTransactional/GetMessageContent", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/content"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_message_content_match(f) }, { res, mode => distilled.json_body<GetMessageContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1289,7 @@ pub fn get_sender(req: GetSenderRequest) -> GetSenderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetSender", method: "MailchimpTransactional/GetSender", system: "mailchimp-api", attributes: [("url.template", .Str("/senders/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sender_match(f) }, { res, mode => distilled.json_body<GetSenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1273,6 +1318,7 @@ pub fn get_sender_time_series(req: GetSenderTimeSeriesRequest) -> Vec<GetSenderT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetSenderTimeSeries", method: "MailchimpTransactional/GetSenderTimeSeries", system: "mailchimp-api", attributes: [("url.template", .Str("/senders/time-series"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sender_time_series_match(f) }, { res, mode => distilled.json_body<Vec<GetSenderTimeSeriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1301,6 +1347,7 @@ pub fn get_subaccount(req: GetSubaccountRequest) -> GetSubaccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetSubaccount", method: "MailchimpTransactional/GetSubaccount", system: "mailchimp-api", attributes: [("url.template", .Str("/subaccounts/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subaccount_match(f) }, { res, mode => distilled.json_body<GetSubaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1377,7 @@ pub fn get_tag(req: GetTagRequest) -> GetTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetTag", method: "MailchimpTransactional/GetTag", system: "mailchimp-api", attributes: [("url.template", .Str("/tags/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tag_match(f) }, { res, mode => distilled.json_body<GetTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1406,7 @@ pub fn get_tag_time_series(req: GetTagTimeSeriesRequest) -> Vec<GetTagTimeSeries
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetTagTimeSeries", method: "MailchimpTransactional/GetTagTimeSeries", system: "mailchimp-api", attributes: [("url.template", .Str("/tags/time-series"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tag_time_series_match(f) }, { res, mode => distilled.json_body<Vec<GetTagTimeSeriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1435,7 @@ pub fn get_template(req: GetTemplateRequest) -> GetTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetTemplate", method: "MailchimpTransactional/GetTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/templates/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_match(f) }, { res, mode => distilled.json_body<GetTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1415,6 +1465,7 @@ pub fn get_template_time_series(req: GetTemplateTimeSeriesRequest) -> Vec<GetTem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetTemplateTimeSeries", method: "MailchimpTransactional/GetTemplateTimeSeries", system: "mailchimp-api", attributes: [("url.template", .Str("/templates/time-series"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_time_series_match(f) }, { res, mode => distilled.json_body<Vec<GetTemplateTimeSeriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1483,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     let target: str = "/users/info"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.GetUser", method: "MailchimpTransactional/GetUser", system: "mailchimp-api", attributes: [("url.template", .Str("/users/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1457,6 +1509,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.GetWebhook", method: "MailchimpTransactional/GetWebhook", system: "mailchimp-api", attributes: [("url.template", .Str("/webhooks/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["auth_key"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1481,6 +1534,7 @@ pub fn list_allowlist_entries(req: ListAllowlistEntriesRequest) -> Vec<ListAllow
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ListAllowlistEntries", method: "MailchimpTransactional/ListAllowlistEntries", system: "mailchimp-api", attributes: [("url.template", .Str("/allowlists/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListAllowlistEntriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1495,6 +1549,7 @@ pub fn list_exports(req: ListExportsRequest) -> Vec<ListExportsResponseBodyItem>
     let target: str = "/exports/list"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListExports", method: "MailchimpTransactional/ListExports", system: "mailchimp-api", attributes: [("url.template", .Str("/exports/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListExportsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1509,6 +1564,7 @@ pub fn list_inbound_domains(req: ListInboundDomainsRequest) -> Vec<ListInboundDo
     let target: str = "/inbound/domains"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListInboundDomains", method: "MailchimpTransactional/ListInboundDomains", system: "mailchimp-api", attributes: [("url.template", .Str("/inbound/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListInboundDomainsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1536,6 +1592,7 @@ pub fn list_inbound_routes(req: ListInboundRoutesRequest) -> Vec<ListInboundRout
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ListInboundRoutes", method: "MailchimpTransactional/ListInboundRoutes", system: "mailchimp-api", attributes: [("url.template", .Str("/inbound/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inbound_routes_match(f) }, { res, mode => distilled.json_body<Vec<ListInboundRoutesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1553,6 +1610,7 @@ pub fn list_ip_pools(req: ListIpPoolsRequest) -> Vec<ListIpPoolsResponseBodyItem
     let target: str = "/ips/list-pools"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListIpPools", method: "MailchimpTransactional/ListIpPools", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/list-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListIpPoolsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1567,6 +1625,7 @@ pub fn list_ips(req: ListIpsRequest) -> Vec<ListIpsResponseBodyItem>
     let target: str = "/ips/list"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListIps", method: "MailchimpTransactional/ListIps", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListIpsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1588,6 +1647,7 @@ pub fn list_mc_templates(req: ListMcTemplatesRequest) -> Vec<ListMcTemplatesResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ListMcTemplates", method: "MailchimpTransactional/ListMcTemplates", system: "mailchimp-api", attributes: [("url.template", .Str("/mctemplates/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListMcTemplatesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1602,6 +1662,7 @@ pub fn list_metadata_fields(req: ListMetadataFieldsRequest) -> Vec<ListMetadataF
     let target: str = "/metadata/list"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListMetadataFields", method: "MailchimpTransactional/ListMetadataFields", system: "mailchimp-api", attributes: [("url.template", .Str("/metadata/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListMetadataFieldsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1631,6 +1692,7 @@ pub fn list_rejects(req: ListRejectsRequest) -> Vec<ListRejectsResponseBodyItem>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ListRejects", method: "MailchimpTransactional/ListRejects", system: "mailchimp-api", attributes: [("url.template", .Str("/rejects/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rejects_match(f) }, { res, mode => distilled.json_body<Vec<ListRejectsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1654,6 +1716,7 @@ pub fn list_scheduled_messages(req: ListScheduledMessagesRequest) -> Vec<ListSch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ListScheduledMessages", method: "MailchimpTransactional/ListScheduledMessages", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/list-scheduled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListScheduledMessagesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1668,6 +1731,7 @@ pub fn list_sender_domains(req: ListSenderDomainsRequest) -> Vec<ListSenderDomai
     let target: str = "/senders/domains"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListSenderDomains", method: "MailchimpTransactional/ListSenderDomains", system: "mailchimp-api", attributes: [("url.template", .Str("/senders/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListSenderDomainsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1682,6 +1746,7 @@ pub fn list_senders(req: ListSendersRequest) -> Vec<ListSendersResponseBodyItem>
     let target: str = "/senders/list"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListSenders", method: "MailchimpTransactional/ListSenders", system: "mailchimp-api", attributes: [("url.template", .Str("/senders/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListSendersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1711,6 +1776,7 @@ pub fn list_sms_rejects(req: ListSmsRejectsRequest) -> Vec<ListSmsRejectsRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ListSmsRejects", method: "MailchimpTransactional/ListSmsRejects", system: "mailchimp-api", attributes: [("url.template", .Str("/rejects/list-sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sms_rejects_match(f) }, { res, mode => distilled.json_body<Vec<ListSmsRejectsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1801,7 @@ pub fn list_subaccounts(req: ListSubaccountsRequest) -> Vec<ListSubaccountsRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ListSubaccounts", method: "MailchimpTransactional/ListSubaccounts", system: "mailchimp-api", attributes: [("url.template", .Str("/subaccounts/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListSubaccountsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1749,6 +1816,7 @@ pub fn list_tags(req: ListTagsRequest) -> Vec<ListTagsResponseBodyItem>
     let target: str = "/tags/list"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListTags", method: "MailchimpTransactional/ListTags", system: "mailchimp-api", attributes: [("url.template", .Str("/tags/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListTagsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1769,6 +1837,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> Vec<ListTemplatesResponseBod
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ListTemplates", method: "MailchimpTransactional/ListTemplates", system: "mailchimp-api", attributes: [("url.template", .Str("/templates/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListTemplatesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1783,6 +1852,7 @@ pub fn list_tracking_domains(req: ListTrackingDomainsRequest) -> Vec<ListTrackin
     let target: str = "/urls/tracking-domains"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListTrackingDomains", method: "MailchimpTransactional/ListTrackingDomains", system: "mailchimp-api", attributes: [("url.template", .Str("/urls/tracking-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListTrackingDomainsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1798,6 +1868,7 @@ pub fn list_user_senders(req: ListUserSendersRequest) -> Vec<ListUserSendersResp
     let target: str = "/users/senders"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListUserSenders", method: "MailchimpTransactional/ListUserSenders", system: "mailchimp-api", attributes: [("url.template", .Str("/users/senders"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListUserSendersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1812,6 +1883,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> Vec<ListWebhooksResponseBodyIt
     let target: str = "/webhooks/list"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.ListWebhooks", method: "MailchimpTransactional/ListWebhooks", system: "mailchimp-api", attributes: [("url.template", .Str("/webhooks/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["auth_key"], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<ListWebhooksResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1838,6 +1910,7 @@ pub fn parse_message(req: ParseMessageRequest) -> ParseMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ParseMessage", method: "MailchimpTransactional/ParseMessage", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/parse"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => parse_message_match(f) }, { res, mode => distilled.json_body<ParseMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1867,6 +1940,7 @@ pub fn pause_subaccount(req: PauseSubaccountRequest) -> PauseSubaccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.PauseSubaccount", method: "MailchimpTransactional/PauseSubaccount", system: "mailchimp-api", attributes: [("url.template", .Str("/subaccounts/pause"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_subaccount_match(f) }, { res, mode => distilled.json_body<PauseSubaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1884,6 +1958,7 @@ pub fn ping(req: PingRequest) -> str
     let target: str = "/users/ping"
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Mailchimp.Ping", method: "MailchimpTransactional/Ping", system: "mailchimp-api", attributes: [("url.template", .Str("/users/ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1898,6 +1973,7 @@ pub fn ping2(req: Ping2Request) -> Ping2Response
     let target: str = "/users/ping2"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mailchimp.Ping2", method: "MailchimpTransactional/Ping2", system: "mailchimp-api", attributes: [("url.template", .Str("/users/ping2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Ping2Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -1926,6 +2002,7 @@ pub fn provision_ip(req: ProvisionIpRequest) -> ProvisionIpResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ProvisionIp", method: "MailchimpTransactional/ProvisionIp", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/provision"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => provision_ip_match(f) }, { res, mode => distilled.json_body<ProvisionIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1956,6 +2033,7 @@ pub fn publish_template(req: PublishTemplateRequest) -> PublishTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.PublishTemplate", method: "MailchimpTransactional/PublishTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/templates/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_template_match(f) }, { res, mode => distilled.json_body<PublishTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1988,6 +2066,7 @@ pub fn render_mc_template(req: RenderMcTemplateRequest) -> RenderMcTemplateRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.RenderMcTemplate", method: "MailchimpTransactional/RenderMcTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/mctemplates/render"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => render_mc_template_match(f) }, { res, mode => distilled.json_body<RenderMcTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2020,6 +2099,7 @@ pub fn render_template(req: RenderTemplateRequest) -> RenderTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.RenderTemplate", method: "MailchimpTransactional/RenderTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/templates/render"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => render_template_match(f) }, { res, mode => distilled.json_body<RenderTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2049,6 +2129,7 @@ pub fn reschedule_message(req: RescheduleMessageRequest) -> Vec<RescheduleMessag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.RescheduleMessage", method: "MailchimpTransactional/RescheduleMessage", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/reschedule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reschedule_message_match(f) }, { res, mode => distilled.json_body<Vec<RescheduleMessageResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2077,6 +2158,7 @@ pub fn resume_subaccount(req: ResumeSubaccountRequest) -> ResumeSubaccountRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.ResumeSubaccount", method: "MailchimpTransactional/ResumeSubaccount", system: "mailchimp-api", attributes: [("url.template", .Str("/subaccounts/resume"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_subaccount_match(f) }, { res, mode => distilled.json_body<ResumeSubaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2110,6 +2192,7 @@ pub fn search_messages(req: SearchMessagesRequest) -> Vec<SearchMessagesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SearchMessages", method: "MailchimpTransactional/SearchMessages", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<SearchMessagesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -2135,6 +2218,7 @@ pub fn search_messages_time_series(req: SearchMessagesTimeSeriesRequest) -> Vec<
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SearchMessagesTimeSeries", method: "MailchimpTransactional/SearchMessagesTimeSeries", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/search-time-series"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<Vec<SearchMessagesTimeSeriesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)
@@ -2167,6 +2251,7 @@ pub fn send_mc_template(req: SendMcTemplateRequest) -> Vec<SendMcTemplateRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SendMcTemplate", method: "MailchimpTransactional/SendMcTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/send-mc-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_mc_template_match(f) }, { res, mode => distilled.json_body<Vec<SendMcTemplateResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2200,6 +2285,7 @@ pub fn send_message(req: SendMessageRequest) -> Vec<SendMessageResponseBodyItem>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SendMessage", method: "MailchimpTransactional/SendMessage", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_message_match(f) }, { res, mode => distilled.json_body<Vec<SendMessageResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2320,7 @@ pub fn send_raw_inbound(req: SendRawInboundRequest) -> Vec<SendRawInboundRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SendRawInbound", method: "MailchimpTransactional/SendRawInbound", system: "mailchimp-api", attributes: [("url.template", .Str("/inbound/send-raw"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_raw_inbound_match(f) }, { res, mode => distilled.json_body<Vec<SendRawInboundResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2271,6 +2358,7 @@ pub fn send_raw_message(req: SendRawMessageRequest) -> Vec<SendRawMessageRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SendRawMessage", method: "MailchimpTransactional/SendRawMessage", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/send-raw"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_raw_message_match(f) }, { res, mode => distilled.json_body<Vec<SendRawMessageResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2301,6 +2389,7 @@ pub fn send_sms(req: SendSmsRequest) -> Vec<SendSmsResponseBodyItem>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SendSms", method: "MailchimpTransactional/SendSms", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/send-sms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_sms_match(f) }, { res, mode => distilled.json_body<Vec<SendSmsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2336,6 +2425,7 @@ pub fn send_template(req: SendTemplateRequest) -> Vec<SendTemplateResponseBodyIt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SendTemplate", method: "MailchimpTransactional/SendTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/messages/send-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_template_match(f) }, { res, mode => distilled.json_body<Vec<SendTemplateResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2367,6 +2457,7 @@ pub fn set_ip_custom_dns(req: SetIpCustomDnsRequest) -> SetIpCustomDnsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SetIpCustomDns", method: "MailchimpTransactional/SetIpCustomDns", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/set-custom-dns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_ip_custom_dns_match(f) }, { res, mode => distilled.json_body<SetIpCustomDnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2399,6 +2490,7 @@ pub fn set_ip_pool(req: SetIpPoolRequest) -> SetIpPoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.SetIpPool", method: "MailchimpTransactional/SetIpPool", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/set-pool"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_ip_pool_match(f) }, { res, mode => distilled.json_body<SetIpPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2431,6 +2523,7 @@ pub fn start_ip_warmup(req: StartIpWarmupRequest) -> StartIpWarmupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.StartIpWarmup", method: "MailchimpTransactional/StartIpWarmup", system: "mailchimp-api", attributes: [("url.template", .Str("/ips/start-warmup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_ip_warmup_match(f) }, { res, mode => distilled.json_body<StartIpWarmupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2462,6 +2555,7 @@ pub fn update_inbound_route(req: UpdateInboundRouteRequest) -> UpdateInboundRout
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.UpdateInboundRoute", method: "MailchimpTransactional/UpdateInboundRoute", system: "mailchimp-api", attributes: [("url.template", .Str("/inbound/update-route"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_inbound_route_match(f) }, { res, mode => distilled.json_body<UpdateInboundRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2491,6 +2585,7 @@ pub fn update_metadata_field(req: UpdateMetadataFieldRequest) -> UpdateMetadataF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.UpdateMetadataField", method: "MailchimpTransactional/UpdateMetadataField", system: "mailchimp-api", attributes: [("url.template", .Str("/metadata/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_metadata_field_match(f) }, { res, mode => distilled.json_body<UpdateMetadataFieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2522,6 +2617,7 @@ pub fn update_subaccount(req: UpdateSubaccountRequest) -> UpdateSubaccountRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.UpdateSubaccount", method: "MailchimpTransactional/UpdateSubaccount", system: "mailchimp-api", attributes: [("url.template", .Str("/subaccounts/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subaccount_match(f) }, { res, mode => distilled.json_body<UpdateSubaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2558,6 +2654,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> UpdateTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.UpdateTemplate", method: "MailchimpTransactional/UpdateTemplate", system: "mailchimp-api", attributes: [("url.template", .Str("/templates/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_template_match(f) }, { res, mode => distilled.json_body<UpdateTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2589,6 +2686,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.UpdateWebhook", method: "MailchimpTransactional/UpdateWebhook", system: "mailchimp-api", attributes: [("url.template", .Str("/webhooks/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["auth_key"], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<UpdateWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2617,6 +2715,7 @@ pub fn verify_sender_domain(req: VerifySenderDomainRequest) -> VerifySenderDomai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mailchimp.VerifySenderDomain", method: "MailchimpTransactional/VerifySenderDomain", system: "mailchimp-api", attributes: [("url.template", .Str("/senders/verify-domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mailchimp.api_match(f) }, { res, mode => distilled.json_body<VerifySenderDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mailchimp.api_error(found.id, failure)

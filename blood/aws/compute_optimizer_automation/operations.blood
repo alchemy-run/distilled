@@ -50,6 +50,7 @@ pub fn associate_accounts(req: AssociateAccountsRequest) -> AssociateAccountsRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.AssociateAccounts", method: "ComputeOptimizerAutomation/AssociateAccounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_accounts_match(f) }, { res, mode => distilled.json_body<AssociateAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +113,7 @@ pub fn create_automation_rule(req: CreateAutomationRuleRequest) -> CreateAutomat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.CreateAutomationRule", method: "ComputeOptimizerAutomation/CreateAutomationRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_automation_rule_match(f) }, { res, mode => distilled.json_body<CreateAutomationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +167,7 @@ pub fn delete_automation_rule(req: DeleteAutomationRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.DeleteAutomationRule", method: "ComputeOptimizerAutomation/DeleteAutomationRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_automation_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +225,7 @@ pub fn delete_organization_enrollment_configuration(req: DeleteOrganizationEnrol
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.DeleteOrganizationEnrollmentConfiguration", method: "ComputeOptimizerAutomation/DeleteOrganizationEnrollmentConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_enrollment_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -278,6 +282,7 @@ pub fn disassociate_accounts(req: DisassociateAccountsRequest) -> DisassociateAc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.DisassociateAccounts", method: "ComputeOptimizerAutomation/DisassociateAccounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_accounts_match(f) }, { res, mode => distilled.json_body<DisassociateAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +330,7 @@ pub fn get_automation_event(req: GetAutomationEventRequest) -> GetAutomationEven
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.GetAutomationEvent", method: "ComputeOptimizerAutomation/GetAutomationEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automation_event_match(f) }, { res, mode => distilled.json_body<GetAutomationEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +376,7 @@ pub fn get_automation_rule(req: GetAutomationRuleRequest) -> GetAutomationRuleRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.GetAutomationRule", method: "ComputeOptimizerAutomation/GetAutomationRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automation_rule_match(f) }, { res, mode => distilled.json_body<GetAutomationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +417,7 @@ pub fn get_enrollment_configuration(req: GetEnrollmentConfigurationRequest) -> G
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.GetEnrollmentConfiguration", method: "ComputeOptimizerAutomation/GetEnrollmentConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_enrollment_configuration_match(f) }, { res, mode => distilled.json_body<GetEnrollmentConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +466,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> ListAccountsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListAccounts", method: "ComputeOptimizerAutomation/ListAccounts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_match(f) }, { res, mode => distilled.json_body<ListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +551,7 @@ pub fn list_automation_events(req: ListAutomationEventsRequest) -> ListAutomatio
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListAutomationEvents", method: "ComputeOptimizerAutomation/ListAutomationEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automation_events_match(f) }, { res, mode => distilled.json_body<ListAutomationEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +633,7 @@ pub fn list_automation_event_steps(req: ListAutomationEventStepsRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListAutomationEventSteps", method: "ComputeOptimizerAutomation/ListAutomationEventSteps", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automation_event_steps_match(f) }, { res, mode => distilled.json_body<ListAutomationEventStepsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -707,6 +718,7 @@ pub fn list_automation_event_summaries(req: ListAutomationEventSummariesRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListAutomationEventSummaries", method: "ComputeOptimizerAutomation/ListAutomationEventSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automation_event_summaries_match(f) }, { res, mode => distilled.json_body<ListAutomationEventSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -790,6 +802,7 @@ pub fn list_automation_rule_preview(req: ListAutomationRulePreviewRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListAutomationRulePreview", method: "ComputeOptimizerAutomation/ListAutomationRulePreview", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automation_rule_preview_match(f) }, { res, mode => distilled.json_body<ListAutomationRulePreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +886,7 @@ pub fn list_automation_rule_preview_summaries(req: ListAutomationRulePreviewSumm
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListAutomationRulePreviewSummaries", method: "ComputeOptimizerAutomation/ListAutomationRulePreviewSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automation_rule_preview_summaries_match(f) }, { res, mode => distilled.json_body<ListAutomationRulePreviewSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +966,7 @@ pub fn list_automation_rules(req: ListAutomationRulesRequest) -> ListAutomationR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListAutomationRules", method: "ComputeOptimizerAutomation/ListAutomationRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automation_rules_match(f) }, { res, mode => distilled.json_body<ListAutomationRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1049,7 @@ pub fn list_organizational_units(req: ListOrganizationalUnitsRequest) -> ListOrg
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListOrganizationalUnits", method: "ComputeOptimizerAutomation/ListOrganizationalUnits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizational_units_match(f) }, { res, mode => distilled.json_body<ListOrganizationalUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1131,7 @@ pub fn list_organization_enrollment_configurations(req: ListOrganizationEnrollme
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListOrganizationEnrollmentConfigurations", method: "ComputeOptimizerAutomation/ListOrganizationEnrollmentConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_enrollment_configurations_match(f) }, { res, mode => distilled.json_body<ListOrganizationEnrollmentConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1199,6 +1216,7 @@ pub fn list_recommended_actions(req: ListRecommendedActionsRequest) -> ListRecom
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListRecommendedActions", method: "ComputeOptimizerAutomation/ListRecommendedActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommended_actions_match(f) }, { res, mode => distilled.json_body<ListRecommendedActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1283,6 +1301,7 @@ pub fn list_recommended_action_summaries(req: ListRecommendedActionSummariesRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListRecommendedActionSummaries", method: "ComputeOptimizerAutomation/ListRecommendedActionSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recommended_action_summaries_match(f) }, { res, mode => distilled.json_body<ListRecommendedActionSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1380,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.ListTagsForResource", method: "ComputeOptimizerAutomation/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1420,6 +1440,7 @@ pub fn put_organization_enrollment_configuration(req: PutOrganizationEnrollmentC
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.PutOrganizationEnrollmentConfiguration", method: "ComputeOptimizerAutomation/PutOrganizationEnrollmentConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_organization_enrollment_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1496,7 @@ pub fn rollback_automation_event(req: RollbackAutomationEventRequest) -> Rollbac
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.RollbackAutomationEvent", method: "ComputeOptimizerAutomation/RollbackAutomationEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_automation_event_match(f) }, { res, mode => distilled.json_body<RollbackAutomationEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1553,7 @@ pub fn start_automation_event(req: StartAutomationEventRequest) -> StartAutomati
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.StartAutomationEvent", method: "ComputeOptimizerAutomation/StartAutomationEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_automation_event_match(f) }, { res, mode => distilled.json_body<StartAutomationEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1608,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.TagResource", method: "ComputeOptimizerAutomation/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1638,6 +1662,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.UntagResource", method: "ComputeOptimizerAutomation/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1699,6 +1724,7 @@ pub fn update_automation_rule(req: UpdateAutomationRuleRequest) -> UpdateAutomat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.UpdateAutomationRule", method: "ComputeOptimizerAutomation/UpdateAutomationRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_automation_rule_match(f) }, { res, mode => distilled.json_body<UpdateAutomationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1751,6 +1777,7 @@ pub fn update_enrollment_configuration(req: UpdateEnrollmentConfigurationRequest
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ComputeOptimizerAutomation.UpdateEnrollmentConfiguration", method: "ComputeOptimizerAutomation/UpdateEnrollmentConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_enrollment_configuration_match(f) }, { res, mode => distilled.json_body<UpdateEnrollmentConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

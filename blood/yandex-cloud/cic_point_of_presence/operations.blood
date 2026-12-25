@@ -17,6 +17,7 @@ pub fn get_point_of_presence(req: GetPointOfPresenceRequest) -> GetPointOfPresen
     distilled.push_label(mut target, "pointOfPresenceId", req.point_of_presence_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPointOfPresence", method: "PointOfPresenceService/GetPointOfPresence", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/pointOfPresences/{pointOfPresenceId}")), ("yandex_cloud.point_of_presence_id", .Str(req.point_of_presence_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("pointOfPresenceId", distilled.to_value(req.point_of_presence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPointOfPresenceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn list_point_of_presences(req: ListPointOfPresencesRequest) -> ListPointOfP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPointOfPresences", method: "PointOfPresenceService/ListPointOfPresences", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/pointOfPresences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPointOfPresencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

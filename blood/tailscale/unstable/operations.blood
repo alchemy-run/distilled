@@ -38,6 +38,7 @@ pub fn create_organization_tailnet(req: CreateOrganizationTailnetRequest) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tailscale.CreateOrganizationTailnet", method: "Tailscale/CreateOrganizationTailnet", system: "tailscale-api", attributes: [("url.template", .Str("/organizations/{organization}/tailnets")), ("tailscale.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_organization_tailnet_match(f) }, { res, mode => distilled.json_body<CreateOrganizationTailnetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn delete_tailnet(req: DeleteTailnetRequest) -> ()
     distilled.push_label(mut target, "tailnet", req.tailnet)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tailscale.DeleteTailnet", method: "Tailscale/DeleteTailnet", system: "tailscale-api", attributes: [("url.template", .Str("/tailnet/{tailnet}")), ("tailscale.tailnet", .Str(req.tailnet.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tailnet", distilled.to_value(req.tailnet))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tailnet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn list_organization_tailnets(req: ListOrganizationTailnetsRequest) -> ListO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tailscale.ListOrganizationTailnets", method: "Tailscale/ListOrganizationTailnets", system: "tailscale-api", attributes: [("url.template", .Str("/organizations/{organization}/tailnets")), ("tailscale.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_tailnets_match(f) }, { res, mode => distilled.json_body<ListOrganizationTailnetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

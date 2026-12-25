@@ -17,6 +17,7 @@ pub fn abort_vps_snapshot(req: AbortVpsSnapshotRequest) -> ()
     target.push("/abortSnapshot")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.AbortVpsSnapshot", method: "Vps/AbortVpsSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/abortSnapshot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn confirm_vps_termination(req: ConfirmVpsTerminationRequest) -> str
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmVpsTermination", method: "Vps/ConfirmVpsTermination", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/confirmTermination")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn create_vps_automated_backup_reschedule(req: CreateVpsAutomatedBackupResch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVpsAutomatedBackupReschedule", method: "Vps/CreateVpsAutomatedBackupReschedule", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/automatedBackup/reschedule")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn create_vps_backupftp_access(req: CreateVpsBackupftpAccessRequest) -> Dedi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVpsBackupftpAccess", method: "Vps/CreateVpsBackupftpAccess", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/backupftp/access")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn create_vps_backupftp_password(req: CreateVpsBackupftpPasswordRequest) -> 
     target.push("/backupftp/password")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateVpsBackupftpPassword", method: "Vps/CreateVpsBackupftpPassword", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/backupftp/password")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -129,6 +134,7 @@ pub fn create_vps_change_contact(req: CreateVpsChangeContactRequest) -> Vec<i64>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVpsChangeContact", method: "Vps/CreateVpsChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -151,6 +157,7 @@ pub fn create_vps_migration2018(req: CreateVpsMigration2018Request) -> VpsTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVpsMigration2018", method: "Vps/CreateVpsMigration2018", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/migration2018")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -173,6 +180,7 @@ pub fn create_vps_open_console_access(req: CreateVpsOpenConsoleAccessRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVpsOpenConsoleAccess", method: "Vps/CreateVpsOpenConsoleAccess", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/openConsoleAccess")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsVnc>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -200,6 +208,7 @@ pub fn create_vps_reinstall(req: CreateVpsReinstallRequest) -> VpsTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVpsReinstall", method: "Vps/CreateVpsReinstall", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/reinstall")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -223,6 +232,7 @@ pub fn create_vps_secondary_dns_domain(req: CreateVpsSecondaryDnsDomainRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVpsSecondaryDnsDomain", method: "Vps/CreateVpsSecondaryDnsDomain", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/secondaryDnsDomains")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -246,6 +256,7 @@ pub fn create_vps_snapshot(req: CreateVpsSnapshotRequest) -> VpsTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateVpsSnapshot", method: "Vps/CreateVpsSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/createSnapshot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -262,6 +273,7 @@ pub fn create_vps_snapshot_revert(req: CreateVpsSnapshotRevertRequest) -> VpsTas
     target.push("/snapshot/revert")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateVpsSnapshotRevert", method: "Vps/CreateVpsSnapshotRevert", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/snapshot/revert")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -279,6 +291,7 @@ pub fn delete_vps_backupftp_access(req: DeleteVpsBackupftpAccessRequest) -> Dedi
     distilled.push_label(mut target, "ipBlock", req.ip_block)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVpsBackupftpAccess", method: "Vps/DeleteVpsBackupftpAccess", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/backupftp/access/{ipBlock}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_block", .Str(req.ip_block.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipBlock", distilled.to_value(req.ip_block))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -296,6 +309,7 @@ pub fn delete_vps_ips(req: DeleteVpsIpsRequest) -> ()
     distilled.push_label(mut target, "ipAddress", req.ip_address)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVpsIps", method: "Vps/DeleteVpsIps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/ips/{ipAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_address", .Str(req.ip_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipAddress", distilled.to_value(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -313,6 +327,7 @@ pub fn delete_vps_secondary_dns_domain(req: DeleteVpsSecondaryDnsDomainRequest) 
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVpsSecondaryDnsDomain", method: "Vps/DeleteVpsSecondaryDnsDomain", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/secondaryDnsDomains/{domain}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -329,6 +344,7 @@ pub fn delete_vps_snapshot(req: DeleteVpsSnapshotRequest) -> VpsTask
     target.push("/snapshot")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVpsSnapshot", method: "Vps/DeleteVpsSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/snapshot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -345,6 +361,7 @@ pub fn delete_vps_veeam_restored_backup(req: DeleteVpsVeeamRestoredBackupRequest
     target.push("/veeam/restoredBackup")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteVpsVeeamRestoredBackup", method: "Vps/DeleteVpsVeeamRestoredBackup", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/veeam/restoredBackup")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -367,6 +384,7 @@ pub fn detach_vps_automated_backup_backup(req: DetachVpsAutomatedBackupBackupReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.DetachVpsAutomatedBackupBackup", method: "Vps/DetachVpsAutomatedBackupBackup", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/automatedBackup/detachBackup")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -382,6 +400,7 @@ pub fn get_vps(req: GetVpsRequest) -> VpsVPSWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVps", method: "Vps/GetVps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsVPSWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -398,6 +417,7 @@ pub fn get_vps_automated_backup(req: GetVpsAutomatedBackupRequest) -> VpsAutomat
     target.push("/automatedBackup")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsAutomatedBackup", method: "Vps/GetVpsAutomatedBackup", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/automatedBackup")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsAutomatedBackup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -414,6 +434,7 @@ pub fn get_vps_backupftp(req: GetVpsBackupftpRequest) -> VpsBackupFtp
     target.push("/backupftp")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsBackupftp", method: "Vps/GetVpsBackupftp", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/backupftp")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsBackupFtp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -431,6 +452,7 @@ pub fn get_vps_backupftp_access(req: GetVpsBackupftpAccessRequest) -> DedicatedS
     distilled.push_label(mut target, "ipBlock", req.ip_block)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsBackupftpAccess", method: "Vps/GetVpsBackupftpAccess", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/backupftp/access/{ipBlock}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_block", .Str(req.ip_block.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipBlock", distilled.to_value(req.ip_block))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DedicatedServerBackupFtpAcl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -447,6 +469,7 @@ pub fn get_vps_console_url(req: GetVpsConsoleUrlRequest) -> str
     target.push("/getConsoleUrl")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.GetVpsConsoleUrl", method: "Vps/GetVpsConsoleUrl", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/getConsoleUrl")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -463,6 +486,7 @@ pub fn get_vps_datacenter(req: GetVpsDatacenterRequest) -> VpsDatacenter
     target.push("/datacenter")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsDatacenter", method: "Vps/GetVpsDatacenter", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/datacenter")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsDatacenter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -482,6 +506,7 @@ pub fn get_vps_disk(req: GetVpsDiskRequest) -> VpsDisk
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/disks/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetVpsDisk", method: "Vps/GetVpsDisk", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsDisk>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -503,6 +528,7 @@ pub fn get_vps_disk_use(req: GetVpsDiskUseRequest) -> ComplexTypeUnitAndValueDou
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/disks/{id}/use")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetVpsDiskUse", method: "Vps/GetVpsDiskUse", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ComplexTypeUnitAndValueDouble>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -519,6 +545,7 @@ pub fn get_vps_distribution(req: GetVpsDistributionRequest) -> VpsTemplate
     target.push("/distribution")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsDistribution", method: "Vps/GetVpsDistribution", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/distribution")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -538,6 +565,7 @@ pub fn get_vps_distribution_software(req: GetVpsDistributionSoftwareRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/distribution/software/{softwareId}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.software_id", .Int(req.software_id))
     let op = described(distilled.Operation { name: "OVH.GetVpsDistributionSoftware", method: "Vps/GetVpsDistributionSoftware", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("softwareId", distilled.to_value(req.software_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsSoftware>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -555,6 +583,7 @@ pub fn get_vps_image_available(req: GetVpsImageAvailableRequest) -> VpsImage
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsImageAvailable", method: "Vps/GetVpsImageAvailable", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/images/available/{id}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -571,6 +600,7 @@ pub fn get_vps_image_current(req: GetVpsImageCurrentRequest) -> VpsImage
     target.push("/images/current")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsImageCurrent", method: "Vps/GetVpsImageCurrent", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/images/current")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -588,6 +618,7 @@ pub fn get_vps_ips(req: GetVpsIpsRequest) -> VpsIp
     distilled.push_label(mut target, "ipAddress", req.ip_address)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsIps", method: "Vps/GetVpsIps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/ips/{ipAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_address", .Str(req.ip_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipAddress", distilled.to_value(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsIp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -607,6 +638,7 @@ pub fn get_vps_option(req: GetVpsOptionRequest) -> VpsOption
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/option/{option}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.option", .Str(req.option.to_str()))
     let op = described(distilled.Operation { name: "OVH.GetVpsOption", method: "Vps/GetVpsOption", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("option", distilled.to_value(req.option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -624,6 +656,7 @@ pub fn get_vps_secondary_dns_domain(req: GetVpsSecondaryDnsDomainRequest) -> Sec
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsSecondaryDnsDomain", method: "Vps/GetVpsSecondaryDnsDomain", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/secondaryDnsDomains/{domain}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SecondaryDnsSecondaryDNS>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -642,6 +675,7 @@ pub fn get_vps_secondary_dns_domain_dns_server(req: GetVpsSecondaryDnsDomainDnsS
     target.push("/dnsServer")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsSecondaryDnsDomainDnsServer", method: "Vps/GetVpsSecondaryDnsDomainDnsServer", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/secondaryDnsDomains/{domain}/dnsServer")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SecondaryDnsSecondaryDNSNameServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -658,6 +692,7 @@ pub fn get_vps_secondary_dns_name_server_available(req: GetVpsSecondaryDnsNameSe
     target.push("/secondaryDnsNameServerAvailable")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsSecondaryDnsNameServerAvailable", method: "Vps/GetVpsSecondaryDnsNameServerAvailable", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/secondaryDnsNameServerAvailable")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<SecondaryDnsSecondaryDNSNameServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -674,6 +709,7 @@ pub fn get_vps_service_infos(req: GetVpsServiceInfosRequest) -> ServicesService
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsServiceInfos", method: "Vps/GetVpsServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -690,6 +726,7 @@ pub fn get_vps_snapshot(req: GetVpsSnapshotRequest) -> VpsSnapshot
     target.push("/snapshot")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsSnapshot", method: "Vps/GetVpsSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/snapshot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsSnapshot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -706,6 +743,7 @@ pub fn get_vps_snapshot_download(req: GetVpsSnapshotDownloadRequest) -> VpsDownl
     target.push("/snapshot/download")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsSnapshotDownload", method: "Vps/GetVpsSnapshotDownload", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/snapshot/download")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsDownloadSnapshotURL>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -722,6 +760,7 @@ pub fn get_vps_status(req: GetVpsStatusRequest) -> VpsIpServiceStatus
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsStatus", method: "Vps/GetVpsStatus", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/status")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsIpServiceStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -741,6 +780,7 @@ pub fn get_vps_task(req: GetVpsTaskRequest) -> VpsTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/tasks/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetVpsTask", method: "Vps/GetVpsTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -760,6 +800,7 @@ pub fn get_vps_template(req: GetVpsTemplateRequest) -> VpsTemplate
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/templates/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetVpsTemplate", method: "Vps/GetVpsTemplate", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -782,6 +823,7 @@ pub fn get_vps_template_software(req: GetVpsTemplateSoftwareRequest) -> VpsSoftw
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     distilled.set_fact(mut facts, "ovh.software_id", .Int(req.software_id))
     let op = described(distilled.Operation { name: "OVH.GetVpsTemplateSoftware", method: "Vps/GetVpsTemplateSoftware", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("softwareId", distilled.to_value(req.software_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsSoftware>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -798,6 +840,7 @@ pub fn get_vps_veeam(req: GetVpsVeeamRequest) -> VpsVeeam
     target.push("/veeam")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsVeeam", method: "Vps/GetVpsVeeam", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/veeam")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsVeeam>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -814,6 +857,7 @@ pub fn get_vps_veeam_restored_backup(req: GetVpsVeeamRestoredBackupRequest) -> V
     target.push("/veeam/restoredBackup")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsVeeamRestoredBackup", method: "Vps/GetVpsVeeamRestoredBackup", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/veeam/restoredBackup")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsVeeamRestoredBackup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -833,6 +877,7 @@ pub fn get_vps_veeam_restore_point(req: GetVpsVeeamRestorePointRequest) -> VpsVe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/veeam/restorePoints/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetVpsVeeamRestorePoint", method: "Vps/GetVpsVeeamRestorePoint", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsVeeamRestorePoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -849,6 +894,7 @@ pub fn get_vps_version(req: GetVpsVersionRequest) -> VpsVpsBillingVersion
     target.push("/version")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVpsVersion", method: "Vps/GetVpsVersion", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/version")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsVpsBillingVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -866,6 +912,7 @@ pub fn list_vps(req: ListVpsRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVps", method: "Vps/ListVps", system: "ovh-api", attributes: [("url.template", .Str("/vps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -882,6 +929,7 @@ pub fn list_vps_automated_backup_attached_backup(req: ListVpsAutomatedBackupAtta
     target.push("/automatedBackup/attachedBackup")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsAutomatedBackupAttachedBackup", method: "Vps/ListVpsAutomatedBackupAttachedBackup", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/automatedBackup/attachedBackup")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VpsAutomatedBackupAttached>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -899,6 +947,7 @@ pub fn list_vps_automated_backup_restore_points(req: ListVpsAutomatedBackupResto
     distilled.push_query(mut target, "state", req.state.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsAutomatedBackupRestorePoints", method: "Vps/ListVpsAutomatedBackupRestorePoints", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/automatedBackup/restorePoints")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("state", distilled.to_value(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -915,6 +964,7 @@ pub fn list_vps_available_upgrade(req: ListVpsAvailableUpgradeRequest) -> Vec<Vp
     target.push("/availableUpgrade")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsAvailableUpgrade", method: "Vps/ListVpsAvailableUpgrade", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/availableUpgrade")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VpsModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -931,6 +981,7 @@ pub fn list_vps_backupftp_access(req: ListVpsBackupftpAccessRequest) -> Vec<str>
     target.push("/backupftp/access")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsBackupftpAccess", method: "Vps/ListVpsBackupftpAccess", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/backupftp/access")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -947,6 +998,7 @@ pub fn list_vps_backupftp_authorizable_blocks(req: ListVpsBackupftpAuthorizableB
     target.push("/backupftp/authorizableBlocks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsBackupftpAuthorizableBlocks", method: "Vps/ListVpsBackupftpAuthorizableBlocks", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/backupftp/authorizableBlocks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -964,6 +1016,7 @@ pub fn list_vps_datacenter(req: ListVpsDatacenterRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsDatacenter", method: "Vps/ListVpsDatacenter", system: "ovh-api", attributes: [("url.template", .Str("/vps/datacenter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("country", distilled.told(req.country))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -986,6 +1039,7 @@ pub fn list_vps_disk_monitoring(req: ListVpsDiskMonitoringRequest) -> ComplexTyp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/disks/{id}/monitoring")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.ListVpsDiskMonitoring", method: "Vps/ListVpsDiskMonitoring", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id)), ("period", distilled.to_value(req.period)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ComplexTypeUnitAndValuesVpsVpsTimestampValue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1002,6 +1056,7 @@ pub fn list_vps_disks(req: ListVpsDisksRequest) -> Vec<i64>
     target.push("/disks")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsDisks", method: "Vps/ListVpsDisks", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/disks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1018,6 +1073,7 @@ pub fn list_vps_distribution_software(req: ListVpsDistributionSoftwareRequest) -
     target.push("/distribution/software")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsDistributionSoftware", method: "Vps/ListVpsDistributionSoftware", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/distribution/software")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1034,6 +1090,7 @@ pub fn list_vps_image_available(req: ListVpsImageAvailableRequest) -> Vec<str>
     target.push("/images/available")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsImageAvailable", method: "Vps/ListVpsImageAvailable", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/images/available")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1050,6 +1107,7 @@ pub fn list_vps_ip_country_available(req: ListVpsIpCountryAvailableRequest) -> V
     target.push("/ipCountryAvailable")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsIpCountryAvailable", method: "Vps/ListVpsIpCountryAvailable", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/ipCountryAvailable")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VpsIpGeolocationEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1066,6 +1124,7 @@ pub fn list_vps_ips(req: ListVpsIpsRequest) -> Vec<str>
     target.push("/ips")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsIps", method: "Vps/ListVpsIps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/ips")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1082,6 +1141,7 @@ pub fn list_vps_migration2018(req: ListVpsMigration2018Request) -> VpsMigrationV
     target.push("/migration2018")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsMigration2018", method: "Vps/ListVpsMigration2018", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/migration2018")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsMigrationVPS2018to2020>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1098,6 +1158,7 @@ pub fn list_vps_models(req: ListVpsModelsRequest) -> Vec<VpsModel>
     target.push("/models")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsModels", method: "Vps/ListVpsModels", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/models")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VpsModel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1114,6 +1175,7 @@ pub fn list_vps_option(req: ListVpsOptionRequest) -> Vec<VpsVpsOptionEnum>
     target.push("/option")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsOption", method: "Vps/ListVpsOption", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/option")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VpsVpsOptionEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1133,6 +1195,7 @@ pub fn list_vps_order_rule_datacenter(req: ListVpsOrderRuleDatacenterRequest) ->
     distilled.push_query(mut target, "planCode", req.plan_code)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsOrderRuleDatacenter", method: "Vps/ListVpsOrderRuleDatacenter", system: "ovh-api", attributes: [("url.template", .Str("/vps/order/rule/datacenter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("os", distilled.told(req.os)), ("ovhSubsidiary", distilled.to_value(req.ovh_subsidiary)), ("planCode", distilled.to_value(req.plan_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsOrderRuleDatacenters>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1149,6 +1212,7 @@ pub fn list_vps_order_rule_os_choices(req: ListVpsOrderRuleOsChoicesRequest) -> 
     distilled.push_query(mut target, "os", req.os)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsOrderRuleOsChoices", method: "Vps/ListVpsOrderRuleOsChoices", system: "ovh-api", attributes: [("url.template", .Str("/vps/order/rule/osChoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datacenter", distilled.to_value(req.datacenter)), ("os", distilled.to_value(req.os))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsOrderRuleOSChoices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1165,6 +1229,7 @@ pub fn list_vps_secondary_dns_domains(req: ListVpsSecondaryDnsDomainsRequest) ->
     target.push("/secondaryDnsDomains")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsSecondaryDnsDomains", method: "Vps/ListVpsSecondaryDnsDomains", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/secondaryDnsDomains")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1187,6 +1252,7 @@ pub fn list_vps_tasks(req: ListVpsTasksRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsTasks", method: "Vps/ListVpsTasks", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/tasks")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("state", distilled.told(req.state)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1203,6 +1269,7 @@ pub fn list_vps_templates(req: ListVpsTemplatesRequest) -> Vec<i64>
     target.push("/templates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsTemplates", method: "Vps/ListVpsTemplates", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/templates")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1223,6 +1290,7 @@ pub fn list_vps_template_software(req: ListVpsTemplateSoftwareRequest) -> Vec<i6
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/templates/{id}/software")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.ListVpsTemplateSoftware", method: "Vps/ListVpsTemplateSoftware", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1242,6 +1310,7 @@ pub fn list_vps_veeam_restore_points(req: ListVpsVeeamRestorePointsRequest) -> V
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVpsVeeamRestorePoints", method: "Vps/ListVpsVeeamRestorePoints", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/veeam/restorePoints")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("creationTime", distilled.told(req.creation_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1266,6 +1335,7 @@ pub fn put_vps(req: PutVpsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVps", method: "Vps/PutVps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1291,6 +1361,7 @@ pub fn put_vps_backupftp_access(req: PutVpsBackupftpAccessRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVpsBackupftpAccess", method: "Vps/PutVpsBackupftpAccess", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/backupftp/access/{ipBlock}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_block", .Str(req.ip_block.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipBlock", distilled.to_value(req.ip_block))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1317,6 +1388,7 @@ pub fn put_vps_disk(req: PutVpsDiskRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/disks/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.PutVpsDisk", method: "Vps/PutVpsDisk", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1340,6 +1412,7 @@ pub fn put_vps_ips(req: PutVpsIpsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVpsIps", method: "Vps/PutVpsIps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/ips/{ipAddress}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.ip_address", .Str(req.ip_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("ipAddress", distilled.to_value(req.ip_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1363,6 +1436,7 @@ pub fn put_vps_secondary_dns_domain(req: PutVpsSecondaryDnsDomainRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVpsSecondaryDnsDomain", method: "Vps/PutVpsSecondaryDnsDomain", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/secondaryDnsDomains/{domain}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1385,6 +1459,7 @@ pub fn put_vps_service_infos(req: PutVpsServiceInfosRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVpsServiceInfos", method: "Vps/PutVpsServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1407,6 +1482,7 @@ pub fn put_vps_snapshot(req: PutVpsSnapshotRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVpsSnapshot", method: "Vps/PutVpsSnapshot", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/snapshot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1423,6 +1499,7 @@ pub fn reboot_vps(req: RebootVpsRequest) -> VpsTask
     target.push("/reboot")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RebootVps", method: "Vps/RebootVps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/reboot")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1449,6 +1526,7 @@ pub fn rebuild_vps(req: RebuildVpsRequest) -> VpsTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RebuildVps", method: "Vps/RebuildVps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/rebuild")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1473,6 +1551,7 @@ pub fn restore_vps_automated_backup(req: RestoreVpsAutomatedBackupRequest) -> Vp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RestoreVpsAutomatedBackup", method: "Vps/RestoreVpsAutomatedBackup", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/automatedBackup/restore")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1501,6 +1580,7 @@ pub fn restore_vps_veeam_restore_point(req: RestoreVpsVeeamRestorePointRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/vps/{serviceName}/veeam/restorePoints/{id}/restore")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.RestoreVpsVeeamRestorePoint", method: "Vps/RestoreVpsVeeamRestorePoint", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1517,6 +1597,7 @@ pub fn set_vps_password(req: SetVpsPasswordRequest) -> VpsTask
     target.push("/setPassword")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.SetVpsPassword", method: "Vps/SetVpsPassword", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/setPassword")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1533,6 +1614,7 @@ pub fn start_vps(req: StartVpsRequest) -> VpsTask
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.StartVps", method: "Vps/StartVps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/start")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1549,6 +1631,7 @@ pub fn stop_vps(req: StopVpsRequest) -> VpsTask
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.StopVps", method: "Vps/StopVps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/stop")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VpsTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1565,6 +1648,7 @@ pub fn terminate_vps(req: TerminateVpsRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateVps", method: "Vps/TerminateVps", system: "ovh-api", attributes: [("url.template", .Str("/vps/{serviceName}/terminate")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

@@ -23,6 +23,7 @@ pub fn change_state(req: ChangeStateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ChangeState", method: "LifecyclePolicyService/ChangeState", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicies/{policyId}:changeState")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_lifecycle_policy(req: CreateLifecyclePolicyRequest) -> CreateLifec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateLifecyclePolicy", method: "LifecyclePolicyService/CreateLifecyclePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn delete_lifecycle_policy(req: DeleteLifecyclePolicyRequest) -> DeleteLifec
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteLifecyclePolicy", method: "LifecyclePolicyService/DeleteLifecyclePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicies/{policyId}")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn get_dry_run_result(req: GetDryRunResultRequest) -> GetDryRunResultRespons
     distilled.push_label(mut target, "dryRunId", req.dry_run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDryRunResult", method: "LifecyclePolicyService/GetDryRunResult", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicyDryRunResults/{dryRunId}")), ("yandex_cloud.dry_run_id", .Str(req.dry_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dryRunId", distilled.to_value(req.dry_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDryRunResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -92,6 +96,7 @@ pub fn get_lifecycle_policy(req: GetLifecyclePolicyRequest) -> GetLifecyclePolic
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetLifecyclePolicy", method: "LifecyclePolicyService/GetLifecyclePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicies/{policyId}")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -123,6 +128,7 @@ pub fn list_dry_run_artifacts(req: ListDryRunArtifactsRequest) -> ListDryRunArti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDryRunArtifacts", method: "LifecyclePolicyService/ListDryRunArtifacts", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicyDryRunResults/{dryRunId}:artifacts")), ("yandex_cloud.dry_run_id", .Str(req.dry_run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("dryRunId", distilled.to_value(req.dry_run_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("pathFilter", distilled.told(req.path_filter)), ("versionFilter", distilled.told(req.version_filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDryRunArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -189,6 +195,7 @@ pub fn list_dry_run_results(req: ListDryRunResultsRequest) -> ListDryRunResultsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDryRunResults", method: "LifecyclePolicyService/ListDryRunResults", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicyDryRunResults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.told(req.policy_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("runAfter", distilled.told(req.run_after)), ("runBefore", distilled.told(req.run_before)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDryRunResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -246,6 +253,7 @@ pub fn list_lifecycle_policy(req: ListLifecyclePolicyRequest) -> ListLifecyclePo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListLifecyclePolicy", method: "LifecyclePolicyService/ListLifecyclePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.told(req.registry_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -296,6 +304,7 @@ pub fn run_dry(req: RunDryRequest) -> RunDryResponse
     target.push(":dryRun")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.RunDry", method: "LifecyclePolicyService/RunDry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicies/{policyId}:dryRun")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RunDryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -321,6 +330,7 @@ pub fn update_lifecycle_policy(req: UpdateLifecyclePolicyRequest) -> UpdateLifec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateLifecyclePolicy", method: "LifecyclePolicyService/UpdateLifecyclePolicy", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cloud-registry/v1/lifecyclePolicies/{policyId}")), ("yandex_cloud.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

@@ -21,6 +21,7 @@ pub fn create_excluded_recipient(req: CreateExcludedRecipientRequest) -> CreateE
     target.push("/excluded-recipients")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CreateExcludedRecipient", method: "ResourceSharing/CreateExcludedRecipient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/excluded-recipients")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateExcludedRecipientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn create_recipient(req: CreateRecipientRequest) -> CreateRecipientResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRecipient", method: "ResourceSharing/CreateRecipient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/recipients")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recipient_match(f) }, { res, mode => distilled.json_body<CreateRecipientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn create_resource(req: CreateResourceRequest) -> CreateResourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateResource", method: "ResourceSharing/CreateResource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/resources")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_match(f) }, { res, mode => distilled.json_body<CreateResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +133,7 @@ pub fn create_resource_sharing(req: CreateResourceSharingRequest) -> CreateResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateResourceSharing", method: "ResourceSharing/CreateResourceSharing", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_sharing_match(f) }, { res, mode => distilled.json_body<CreateResourceSharingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +158,7 @@ pub fn delete_excluded_recipient(req: DeleteExcludedRecipientRequest) -> DeleteE
     distilled.push_label(mut target, "excluded_recipient_id", req.excluded_recipient_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteExcludedRecipient", method: "ResourceSharing/DeleteExcludedRecipient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone())), ("cloudflare.excluded_recipient_id", .Str(req.excluded_recipient_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("excluded_recipient_id", distilled.to_value(req.excluded_recipient_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteExcludedRecipientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -186,6 +191,7 @@ pub fn delete_recipient(req: DeleteRecipientRequest) -> DeleteRecipientResponse
     distilled.push_label(mut target, "recipient_id", req.recipient_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRecipient", method: "ResourceSharing/DeleteRecipient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/recipients/{recipient_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone())), ("cloudflare.recipient_id", .Str(req.recipient_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("recipient_id", distilled.to_value(req.recipient_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recipient_match(f) }, { res, mode => distilled.json_body<DeleteRecipientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +223,7 @@ pub fn delete_resource(req: DeleteResourceRequest) -> DeleteResourceResponse
     distilled.push_label(mut target, "share_resource_id", req.share_resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteResource", method: "ResourceSharing/DeleteResource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone())), ("cloudflare.share_resource_id", .Str(req.share_resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("share_resource_id", distilled.to_value(req.share_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_match(f) }, { res, mode => distilled.json_body<DeleteResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +253,7 @@ pub fn delete_resource_sharing(req: DeleteResourceSharingRequest) -> DeleteResou
     distilled.push_label(mut target, "share_id", req.share_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteResourceSharing", method: "ResourceSharing/DeleteResourceSharing", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_sharing_match(f) }, { res, mode => distilled.json_body<DeleteResourceSharingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +278,7 @@ pub fn get_excluded_recipient(req: GetExcludedRecipientRequest) -> GetExcludedRe
     distilled.push_label(mut target, "excluded_recipient_id", req.excluded_recipient_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetExcludedRecipient", method: "ResourceSharing/GetExcludedRecipient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/excluded-recipients/{excluded_recipient_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone())), ("cloudflare.excluded_recipient_id", .Str(req.excluded_recipient_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("excluded_recipient_id", distilled.to_value(req.excluded_recipient_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetExcludedRecipientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -299,6 +308,7 @@ pub fn get_recipient(req: GetRecipientRequest) -> GetRecipientResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRecipient", method: "ResourceSharing/GetRecipient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/recipients/{recipient_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone())), ("cloudflare.recipient_id", .Str(req.recipient_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("recipient_id", distilled.to_value(req.recipient_id)), ("include_resources", distilled.told(req.include_resources))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recipient_match(f) }, { res, mode => distilled.json_body<GetRecipientResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +339,7 @@ pub fn get_resource(req: GetResourceRequest) -> GetResourceResponse
     distilled.push_label(mut target, "share_resource_id", req.share_resource_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetResource", method: "ResourceSharing/GetResource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone())), ("cloudflare.share_resource_id", .Str(req.share_resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("share_resource_id", distilled.to_value(req.share_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_match(f) }, { res, mode => distilled.json_body<GetResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +377,7 @@ pub fn get_resource_sharing(req: GetResourceSharingRequest) -> GetResourceSharin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetResourceSharing", method: "ResourceSharing/GetResourceSharing", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("include_resources", distilled.told(req.include_resources)), ("include_recipient_counts", distilled.told(req.include_recipient_counts)), ("include_tags_from", distilled.told(req.include_tags_from))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_sharing_match(f) }, { res, mode => distilled.json_body<GetResourceSharingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +410,7 @@ priv fn list_excluded_recipients_linked(req: ListExcludedRecipientsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListExcludedRecipients", method: "ResourceSharing/ListExcludedRecipients", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/excluded-recipients")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_excluded_recipients_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -478,6 +491,7 @@ priv fn list_recipients_linked(req: ListRecipientsRequest) -> (Option<Vec<ShareR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRecipients", method: "ResourceSharing/ListRecipients", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/recipients")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("include_resources", distilled.told(req.include_resources)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_recipients_match(f) }, { res, mode => list_recipients_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +581,7 @@ priv fn list_resources_linked(req: ListResourcesRequest) -> (Option<Vec<ShareRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListResources", method: "ResourceSharing/ListResources", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/resources")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("status", distilled.told(req.status)), ("resource_type", distilled.told(req.resource_type)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_match(f) }, { res, mode => list_resources_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +688,7 @@ priv fn list_resource_sharing_linked(req: ListResourceSharingRequest) -> (Option
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListResourceSharing", method: "ResourceSharing/ListResourceSharing", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("status", distilled.told(req.status)), ("kind", distilled.told(req.kind)), ("target_type", distilled.told(req.target_type)), ("resource_types", distilled.told(req.resource_types)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("include_resources", distilled.told(req.include_resources)), ("include_recipient_counts", distilled.told(req.include_recipient_counts)), ("include_tags_from", distilled.told(req.include_tags_from)), ("tag", distilled.told(req.tag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_sharing_match(f) }, { res, mode => list_resource_sharing_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +755,7 @@ pub fn replace_excluded_recipient(req: ReplaceExcludedRecipientRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceExcludedRecipient", method: "ResourceSharing/ReplaceExcludedRecipient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/excluded-recipients")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -765,6 +782,7 @@ pub fn replace_recipient(req: ReplaceRecipientRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceRecipient", method: "ResourceSharing/ReplaceRecipient", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/recipients")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -798,6 +816,7 @@ pub fn update_resource(req: UpdateResourceRequest) -> UpdateResourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateResource", method: "ResourceSharing/UpdateResource", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}/resources/{share_resource_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone())), ("cloudflare.share_resource_id", .Str(req.share_resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id)), ("share_resource_id", distilled.to_value(req.share_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_match(f) }, { res, mode => distilled.json_body<UpdateResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -834,6 +853,7 @@ pub fn update_resource_sharing(req: UpdateResourceSharingRequest) -> UpdateResou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateResourceSharing", method: "ResourceSharing/UpdateResourceSharing", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/shares/{share_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.share_id", .Str(req.share_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("share_id", distilled.to_value(req.share_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_sharing_match(f) }, { res, mode => distilled.json_body<UpdateResourceSharingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

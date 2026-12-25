@@ -23,6 +23,7 @@ pub fn create_interpreter_context(req: CreateInterpreterContextRequest) -> Inter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateInterpreterContext", method: "Interpreter/CreateInterpreterContext", system: "daytona-api", attributes: [("url.template", .Str("/process/interpreter/context"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<InterpreterContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn delete_interpreter_context(req: DeleteInterpreterContextRequest) -> Map<s
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Daytona.DeleteInterpreterContext", method: "Interpreter/DeleteInterpreterContext", system: "daytona-api", attributes: [("url.template", .Str("/process/interpreter/context/{id}")), ("daytona.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn list_interpreter_contexts(req: ListInterpreterContextsRequest) -> ListCon
     let target: str = "/process/interpreter/context"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListInterpreterContexts", method: "Interpreter/ListInterpreterContexts", system: "daytona-api", attributes: [("url.template", .Str("/process/interpreter/context"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<ListContextsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

@@ -32,6 +32,7 @@ pub fn assign_database_user(req: AssignDatabaseUserRequest) -> DatabaseUser
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AssignDatabaseUser", method: "WebhostingDatabaseV1/AssignDatabaseUser", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DatabaseUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -63,6 +64,7 @@ pub fn change_database_user_password(req: ChangeDatabaseUserPasswordRequest) -> 
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ChangeDatabaseUserPassword", method: "WebhostingDatabaseV1/ChangeDatabaseUserPassword", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("username", distilled.to_value(req.username))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DatabaseUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -94,6 +96,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> Database
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateDatabase", method: "WebhostingDatabaseV1/CreateDatabase", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -124,6 +127,7 @@ pub fn create_database_user(req: CreateDatabaseUserRequest) -> DatabaseUser
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateDatabaseUser", method: "WebhostingDatabaseV1/CreateDatabaseUser", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DatabaseUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -148,6 +152,7 @@ pub fn delete_database(req: DeleteDatabaseRequest) -> Database
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteDatabase", method: "WebhostingDatabaseV1/DeleteDatabase", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn delete_database_user(req: DeleteDatabaseUserRequest) -> DatabaseUser
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteDatabaseUser", method: "WebhostingDatabaseV1/DeleteDatabaseUser", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DatabaseUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn get_database(req: GetDatabaseRequest) -> Database
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetDatabase", method: "WebhostingDatabaseV1/GetDatabase", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -220,6 +227,7 @@ pub fn get_database_user(req: GetDatabaseUserRequest) -> DatabaseUser
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetDatabaseUser", method: "WebhostingDatabaseV1/GetDatabaseUser", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DatabaseUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -252,6 +260,7 @@ pub fn list_databases(req: ListDatabasesRequest) -> ListDatabasesResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListDatabases", method: "WebhostingDatabaseV1/ListDatabases", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -318,6 +327,7 @@ pub fn list_database_users(req: ListDatabaseUsersRequest) -> ListDatabaseUsersRe
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListDatabaseUsers", method: "WebhostingDatabaseV1/ListDatabaseUsers", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDatabaseUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -383,6 +393,7 @@ pub fn unassign_database_user(req: UnassignDatabaseUserRequest) -> DatabaseUser
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UnassignDatabaseUser", method: "WebhostingDatabaseV1/UnassignDatabaseUser", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("database_name", distilled.to_value(req.database_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<DatabaseUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

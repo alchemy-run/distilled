@@ -19,6 +19,7 @@ pub fn get_organization_usage_aggregated(req: GetOrganizationUsageAggregatedRequ
     distilled.push_query(mut target, "to", req.to)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.GetOrganizationUsageAggregated", method: "Usage/GetOrganizationUsageAggregated", system: "daytona-api", attributes: [("url.template", .Str("/organization/{organizationId}/usage/aggregated")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<ModelsAggregatedUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn list_organization_sandbox_usage(req: ListOrganizationSandboxUsageRequest)
     distilled.push_query(mut target, "to", req.to)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationSandboxUsage", method: "Usage/ListOrganizationSandboxUsage", system: "daytona-api", attributes: [("url.template", .Str("/organization/{organizationId}/sandbox/{sandboxId}/usage")), ("daytona.organization_id", .Str(req.organization_id.clone())), ("daytona.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("sandboxId", distilled.to_value(req.sandbox_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<ModelsUsagePeriod>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn list_organization_usage_chart(req: ListOrganizationUsageChartRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationUsageChart", method: "Usage/ListOrganizationUsageChart", system: "daytona-api", attributes: [("url.template", .Str("/organization/{organizationId}/usage/chart")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<ModelsUsageChartPoint>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn list_organization_usage_sandbox(req: ListOrganizationUsageSandboxRequest)
     distilled.push_query(mut target, "to", req.to)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Daytona.ListOrganizationUsageSandbox", method: "Usage/ListOrganizationUsageSandbox", system: "daytona-api", attributes: [("url.template", .Str("/organization/{organizationId}/usage/sandbox")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<ModelsSandboxUsage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

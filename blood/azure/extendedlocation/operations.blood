@@ -31,6 +31,7 @@ pub fn custom_locations_create_or_update(req: CustomLocationsCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Extendedlocation.CustomLocationsCreateOrUpdate", method: "Extendedlocation/CustomLocationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ExtendedLocation")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomLocationsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn delete_custom_location(req: DeleteCustomLocationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Extendedlocation.DeleteCustomLocation", method: "Extendedlocation/DeleteCustomLocation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ExtendedLocation")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn get_custom_location(req: GetCustomLocationRequest) -> GetCustomLocationRe
     distilled.push_query(mut target, "api-version", "2021-08-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Extendedlocation.GetCustomLocation", method: "Extendedlocation/GetCustomLocation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ExtendedLocation")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCustomLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn list_custom_location_by_resource_group(req: ListCustomLocationByResourceG
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-15")? }
     let op = described(distilled.Operation { name: "Extendedlocation.ListCustomLocationByResourceGroup", method: "Extendedlocation/ListCustomLocationByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations")), ("azure.resource_provider.namespace", .Str("Microsoft.ExtendedLocation")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomLocationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -148,6 +152,7 @@ pub fn list_custom_location_by_subscription(req: ListCustomLocationBySubscriptio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-15")? }
     let op = described(distilled.Operation { name: "Extendedlocation.ListCustomLocationBySubscription", method: "Extendedlocation/ListCustomLocationBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ExtendedLocation/customLocations")), ("azure.resource_provider.namespace", .Str("Microsoft.ExtendedLocation")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomLocationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -204,6 +209,7 @@ pub fn list_custom_location_enabled_resource_types(req: ListCustomLocationEnable
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-15")? }
     let op = described(distilled.Operation { name: "Extendedlocation.ListCustomLocationEnabledResourceTypes", method: "Extendedlocation/ListCustomLocationEnabledResourceTypes", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}/enabledResourceTypes")), ("azure.resource_provider.namespace", .Str("Microsoft.ExtendedLocation")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnabledResourceTypesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -254,6 +260,7 @@ pub fn list_custom_location_operations(req: ListCustomLocationOperationsRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-15")? }
     let op = described(distilled.Operation { name: "Extendedlocation.ListCustomLocationOperations", method: "Extendedlocation/ListCustomLocationOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ExtendedLocation/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ExtendedLocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomLocationOperationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -317,6 +324,7 @@ pub fn update_custom_location(req: UpdateCustomLocationRequest) -> UpdateCustomL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Extendedlocation.UpdateCustomLocation", method: "Extendedlocation/UpdateCustomLocation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ExtendedLocation/customLocations/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ExtendedLocation")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateCustomLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

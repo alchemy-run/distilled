@@ -23,6 +23,7 @@ pub fn delete_all_logs(req: DeleteAllLogsRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteAllLogs", method: "Service/DeleteAllLogs", system: "technitium-api", attributes: [("url.template", .Str("/api/logs/deleteAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn delete_log(req: DeleteLogRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteLog", method: "Service/DeleteLog", system: "technitium-api", attributes: [("url.template", .Str("/api/logs/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn list_logs(req: ListLogsRequest) -> ListLogsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListLogs", method: "Service/ListLogs", system: "technitium-api", attributes: [("url.template", .Str("/api/logs/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn query_logs(req: QueryLogsRequest) -> QueryLogsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.QueryLogs", method: "Service/QueryLogs", system: "technitium-api", attributes: [("url.template", .Str("/api/logs/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<QueryLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)

@@ -42,6 +42,7 @@ pub fn create_compliance_inquiry(req: CreateComplianceInquiryRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.CreateComplianceInquiry", method: "Artifact/CreateComplianceInquiry", system: "aws-api", attributes: [("url.template", .Str("/v1/compliance-inquiry/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["inquiryContent", "name"], [], []) }
     match move distilled.execute(op, to, call, { f => create_compliance_inquiry_match(f) }, { res, mode => distilled.json_body<CreateComplianceInquiryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn export_compliance_inquiry(req: ExportComplianceInquiryRequest) -> ExportC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.ExportComplianceInquiry", method: "Artifact/ExportComplianceInquiry", system: "aws-api", attributes: [("url.template", .Str("/v1/compliance-inquiry/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["documentPresignedUrl"], []) }
     match move distilled.execute(op, to, call, { f => export_compliance_inquiry_match(f) }, { res, mode => distilled.json_body<ExportComplianceInquiryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn get_account_settings(req: GetAccountSettingsRequest) -> GetAccountSetting
     let target: str = "/v1/account-settings/get"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.GetAccountSettings", method: "Artifact/GetAccountSettings", system: "aws-api", attributes: [("url.template", .Str("/v1/account-settings/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_settings_match(f) }, { res, mode => distilled.json_body<GetAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn get_compliance_inquiry_metadata(req: GetComplianceInquiryMetadataRequest)
     distilled.push_query(mut target, "complianceInquiryId", req.compliance_inquiry_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.GetComplianceInquiryMetadata", method: "Artifact/GetComplianceInquiryMetadata", system: "aws-api", attributes: [("url.template", .Str("/v1/compliance-inquiry/getMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("complianceInquiryId", distilled.to_value(req.compliance_inquiry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compliance_inquiry_metadata_match(f) }, { res, mode => distilled.json_body<GetComplianceInquiryMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +214,7 @@ pub fn get_report(req: GetReportRequest) -> GetReportResponse
     distilled.push_query(mut target, "termToken", req.term_token)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.GetReport", method: "Artifact/GetReport", system: "aws-api", attributes: [("url.template", .Str("/v1/report/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id)), ("reportVersion", distilled.told(req.report_version)), ("termToken", distilled.to_value(req.term_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_report_match(f) }, { res, mode => distilled.json_body<GetReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +259,7 @@ pub fn get_report_metadata(req: GetReportMetadataRequest) -> GetReportMetadataRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.GetReportMetadata", method: "Artifact/GetReportMetadata", system: "aws-api", attributes: [("url.template", .Str("/v1/report/getMetadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id)), ("reportVersion", distilled.told(req.report_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_report_metadata_match(f) }, { res, mode => distilled.json_body<GetReportMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +305,7 @@ pub fn get_term_for_report(req: GetTermForReportRequest) -> GetTermForReportResp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.GetTermForReport", method: "Artifact/GetTermForReport", system: "aws-api", attributes: [("url.template", .Str("/v1/report/getTermForReport"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id)), ("reportVersion", distilled.told(req.report_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_term_for_report_match(f) }, { res, mode => distilled.json_body<GetTermForReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +350,7 @@ pub fn list_compliance_inquiries(req: ListComplianceInquiriesRequest) -> ListCom
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.ListComplianceInquiries", method: "Artifact/ListComplianceInquiries", system: "aws-api", attributes: [("url.template", .Str("/v1/compliance-inquiry/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_compliance_inquiries_match(f) }, { res, mode => distilled.json_body<ListComplianceInquiriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -420,6 +428,7 @@ pub fn list_compliance_inquiry_queries(req: ListComplianceInquiryQueriesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.ListComplianceInquiryQueries", method: "Artifact/ListComplianceInquiryQueries", system: "aws-api", attributes: [("url.template", .Str("/v1/compliance-inquiry/listQueries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("complianceInquiryId", distilled.to_value(req.compliance_inquiry_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_compliance_inquiry_queries_match(f) }, { res, mode => distilled.json_body<ListComplianceInquiryQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +503,7 @@ pub fn list_customer_agreements(req: ListCustomerAgreementsRequest) -> ListCusto
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.ListCustomerAgreements", method: "Artifact/ListCustomerAgreements", system: "aws-api", attributes: [("url.template", .Str("/v1/customer-agreement/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customer_agreements_match(f) }, { res, mode => distilled.json_body<ListCustomerAgreementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +581,7 @@ pub fn list_reports(req: ListReportsRequest) -> ListReportsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.ListReports", method: "Artifact/ListReports", system: "aws-api", attributes: [("url.template", .Str("/v1/report/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reports_match(f) }, { res, mode => distilled.json_body<ListReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +662,7 @@ pub fn list_report_versions(req: ListReportVersionsRequest) -> ListReportVersion
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.ListReportVersions", method: "Artifact/ListReportVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/report/listVersions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("reportId", distilled.to_value(req.report_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_report_versions_match(f) }, { res, mode => distilled.json_body<ListReportVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +735,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.ListTagsForResource", method: "Artifact/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +782,7 @@ pub fn put_account_settings(req: PutAccountSettingsRequest) -> PutAccountSetting
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.PutAccountSettings", method: "Artifact/PutAccountSettings", system: "aws-api", attributes: [("url.template", .Str("/v1/account-settings/put"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_settings_match(f) }, { res, mode => distilled.json_body<PutAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +836,7 @@ pub fn put_compliance_inquiry_feedback(req: PutComplianceInquiryFeedbackRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.PutComplianceInquiryFeedback", method: "Artifact/PutComplianceInquiryFeedback", system: "aws-api", attributes: [("url.template", .Str("/v1/compliance-inquiry/putFeedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["comment"], [], []) }
     match move distilled.execute(op, to, call, { f => put_compliance_inquiry_feedback_match(f) }, { res, mode => distilled.json_body<PutComplianceInquiryFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +881,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.TagResource", method: "Artifact/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +920,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Artifact.UntagResource", method: "Artifact/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

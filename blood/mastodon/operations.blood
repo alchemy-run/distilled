@@ -18,6 +18,7 @@ pub fn accept_follow_request(req: AcceptFollowRequestRequest) -> Relationship
     target.push("/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AcceptFollowRequest", method: "Mastodon/AcceptFollowRequest", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/follow_requests/{account_id}/authorize")), ("mastodon.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn accept_multiple_notification_requests(req: AcceptMultipleNotificationRequ
     let target: str = "/api/v1/notifications/requests/accept"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AcceptMultipleNotificationRequests", method: "Mastodon/AcceptMultipleNotificationRequests", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/requests/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn accept_single_notification_request(req: AcceptSingleNotificationRequestRe
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AcceptSingleNotificationRequest", method: "Mastodon/AcceptSingleNotificationRequest", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/requests/{id}/accept")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn add_accounts_to_list(req: AddAccountsToListRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AddAccountsToList", method: "Mastodon/AddAccountsToList", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/lists/{id}/accounts")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn add_account_to_collection(req: AddAccountToCollectionRequest) -> WrappedC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AddAccountToCollection", method: "Mastodon/AddAccountToCollection", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/collections/{collection_id}/items")), ("mastodon.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<WrappedCollectionItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -125,6 +130,7 @@ pub fn add_keyword_to_filter(req: AddKeywordToFilterRequest) -> FilterKeyword
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AddKeywordToFilter", method: "Mastodon/AddKeywordToFilter", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/{filter_id}/keywords")), ("mastodon.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<FilterKeyword>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -143,6 +149,7 @@ pub fn add_reaction_to_announcement(req: AddReactionToAnnouncementRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Mastodon.AddReactionToAnnouncement", method: "Mastodon/AddReactionToAnnouncement", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/announcements/{id}/reactions/{name}")), ("mastodon.id", .Str(req.id.clone())), ("mastodon.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -166,6 +173,7 @@ pub fn add_status_to_filter_group(req: AddStatusToFilterGroupRequest) -> FilterS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AddStatusToFilterGroup", method: "Mastodon/AddStatusToFilterGroup", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/{filter_id}/statuses")), ("mastodon.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<FilterStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -189,6 +197,7 @@ pub fn admin_allow_domain_to_federate(req: AdminAllowDomainToFederateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminAllowDomainToFederate", method: "Mastodon/AdminAllowDomainToFederate", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/domain_allows"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminDomainAllow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -207,6 +216,7 @@ pub fn admin_approve_pending_account(req: AdminApprovePendingAccountRequest) -> 
     target.push("/approve")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminApprovePendingAccount", method: "Mastodon/AdminApprovePendingAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts/{id}/approve")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -224,6 +234,7 @@ pub fn admin_assign_report_to_self(req: AdminAssignReportToSelfRequest) -> Admin
     target.push("/assign_to_self")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminAssignReportToSelf", method: "Mastodon/AdminAssignReportToSelf", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/reports/{id}/assign_to_self")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -246,6 +257,7 @@ pub fn admin_block_canonical_email(req: AdminBlockCanonicalEmailRequest) -> Admi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminBlockCanonicalEmail", method: "Mastodon/AdminBlockCanonicalEmail", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/canonical_email_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminCanonicalEmailBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -274,6 +286,7 @@ pub fn admin_block_domain_from_federating(req: AdminBlockDomainFromFederatingReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminBlockDomainFromFederating", method: "Mastodon/AdminBlockDomainFromFederating", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/domain_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminDomainBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -296,6 +309,7 @@ pub fn admin_block_email_domain_from_signups(req: AdminBlockEmailDomainFromSignu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminBlockEmailDomainFromSignups", method: "Mastodon/AdminBlockEmailDomainFromSignups", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/email_domain_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminEmailDomainBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -321,6 +335,7 @@ pub fn admin_block_ip_address_range_from_signing_up(req: AdminBlockIpAddressRang
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminBlockIpAddressRangeFromSigningUp", method: "Mastodon/AdminBlockIpAddressRangeFromSigningUp", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/ip_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminIpBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -345,6 +360,7 @@ pub fn admin_calculate_retention_data(req: AdminCalculateRetentionDataRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminCalculateRetentionData", method: "Mastodon/AdminCalculateRetentionData", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/retention"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<AdminCohort>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -361,6 +377,7 @@ pub fn admin_delete_account(req: AdminDeleteAccountRequest) -> AdminAccount
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminDeleteAccount", method: "Mastodon/AdminDeleteAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -378,6 +395,7 @@ pub fn admin_delete_allowed_domain(req: AdminDeleteAllowedDomainRequest) -> Admi
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminDeleteAllowedDomain", method: "Mastodon/AdminDeleteAllowedDomain", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/domain_allows/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminDomainAllow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -394,6 +412,7 @@ pub fn admin_delete_canonical_email_block(req: AdminDeleteCanonicalEmailBlockReq
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminDeleteCanonicalEmailBlock", method: "Mastodon/AdminDeleteCanonicalEmailBlock", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/canonical_email_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminCanonicalEmailBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -411,6 +430,7 @@ pub fn admin_delete_email_domain_block(req: AdminDeleteEmailDomainBlockRequest) 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminDeleteEmailDomainBlock", method: "Mastodon/AdminDeleteEmailDomainBlock", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/email_domain_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminEmailDomainBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -427,6 +447,7 @@ pub fn admin_delete_ip_block(req: AdminDeleteIpBlockRequest) -> AdminIpBlock
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminDeleteIpBlock", method: "Mastodon/AdminDeleteIpBlock", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/ip_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminIpBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -445,6 +466,7 @@ pub fn admin_enable_currently_disabled_account(req: AdminEnableCurrentlyDisabled
     target.push("/enable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminEnableCurrentlyDisabledAccount", method: "Mastodon/AdminEnableCurrentlyDisabledAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts/{id}/enable")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -474,6 +496,7 @@ pub fn admin_get_dimensional_data(req: AdminGetDimensionalDataRequest) -> Vec<Ad
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminGetDimensionalData", method: "Mastodon/AdminGetDimensionalData", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/dimensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<AdminDimension>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -506,6 +529,7 @@ pub fn admin_get_measurable_data(req: AdminGetMeasurableDataRequest) -> Vec<Admi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminGetMeasurableData", method: "Mastodon/AdminGetMeasurableData", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/measures"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<AdminMeasure>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -523,6 +547,7 @@ pub fn admin_get_single_allowed_domain(req: AdminGetSingleAllowedDomainRequest) 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminGetSingleAllowedDomain", method: "Mastodon/AdminGetSingleAllowedDomain", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/domain_allows/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminDomainAllow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -540,6 +565,7 @@ pub fn admin_get_single_blocked_domain(req: AdminGetSingleBlockedDomainRequest) 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminGetSingleBlockedDomain", method: "Mastodon/AdminGetSingleBlockedDomain", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/domain_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminDomainBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -557,6 +583,7 @@ pub fn admin_get_single_blocked_email_domain(req: AdminGetSingleBlockedEmailDoma
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminGetSingleBlockedEmailDomain", method: "Mastodon/AdminGetSingleBlockedEmailDomain", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/email_domain_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminEmailDomainBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -573,6 +600,7 @@ pub fn admin_get_single_ip_block(req: AdminGetSingleIpBlockRequest) -> AdminIpBl
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminGetSingleIpBlock", method: "Mastodon/AdminGetSingleIpBlock", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/ip_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminIpBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -603,6 +631,7 @@ priv fn admin_list_all_allowed_domains_linked(req: AdminListAllAllowedDomainsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminListAllAllowedDomains", method: "Mastodon/AdminListAllAllowedDomains", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/domain_allows"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => admin_list_all_allowed_domains_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -675,6 +704,7 @@ priv fn admin_list_all_blocked_domains_linked(req: AdminListAllBlockedDomainsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminListAllBlockedDomains", method: "Mastodon/AdminListAllBlockedDomains", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/domain_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => admin_list_all_blocked_domains_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -747,6 +777,7 @@ priv fn admin_list_all_blocked_email_domains_linked(req: AdminListAllBlockedEmai
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminListAllBlockedEmailDomains", method: "Mastodon/AdminListAllBlockedEmailDomains", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/email_domain_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => admin_list_all_blocked_email_domains_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -820,6 +851,7 @@ priv fn admin_list_all_canonical_email_blocks_linked(req: AdminListAllCanonicalE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminListAllCanonicalEmailBlocks", method: "Mastodon/AdminListAllCanonicalEmailBlocks", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/canonical_email_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => admin_list_all_canonical_email_blocks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -892,6 +924,7 @@ priv fn admin_list_all_ip_blocks_linked(req: AdminListAllIpBlocksRequest) -> (Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminListAllIpBlocks", method: "Mastodon/AdminListAllIpBlocks", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/ip_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => admin_list_all_ip_blocks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -951,6 +984,7 @@ pub fn admin_mark_report_as_resolved(req: AdminMarkReportAsResolvedRequest) -> A
     target.push("/resolve")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminMarkReportAsResolved", method: "Mastodon/AdminMarkReportAsResolved", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/reports/{id}/resolve")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -980,6 +1014,7 @@ pub fn admin_perform_action_against_account(req: AdminPerformActionAgainstAccoun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminPerformActionAgainstAccount", method: "Mastodon/AdminPerformActionAgainstAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts/{id}/action")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -998,6 +1033,7 @@ pub fn admin_reject_pending_account(req: AdminRejectPendingAccountRequest) -> Ad
     target.push("/reject")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminRejectPendingAccount", method: "Mastodon/AdminRejectPendingAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts/{id}/reject")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1015,6 +1051,7 @@ pub fn admin_remove_domain_block(req: AdminRemoveDomainBlockRequest) -> AdminDom
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminRemoveDomainBlock", method: "Mastodon/AdminRemoveDomainBlock", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/domain_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminDomainBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1032,6 +1069,7 @@ pub fn admin_reopen_closed_report(req: AdminReopenClosedReportRequest) -> AdminR
     target.push("/reopen")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminReopenClosedReport", method: "Mastodon/AdminReopenClosedReport", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/reports/{id}/reopen")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1048,6 +1086,7 @@ pub fn admin_show_single_canonical_email_block(req: AdminShowSingleCanonicalEmai
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminShowSingleCanonicalEmailBlock", method: "Mastodon/AdminShowSingleCanonicalEmailBlock", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/canonical_email_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminCanonicalEmailBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1070,6 +1109,7 @@ pub fn admin_test_canonical_email_block(req: AdminTestCanonicalEmailBlockRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminTestCanonicalEmailBlock", method: "Mastodon/AdminTestCanonicalEmailBlock", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/canonical_email_blocks/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<AdminCanonicalEmailBlock>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1087,6 +1127,7 @@ pub fn admin_unassign_report(req: AdminUnassignReportRequest) -> AdminReport
     target.push("/unassign")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminUnassignReport", method: "Mastodon/AdminUnassignReport", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/reports/{id}/unassign")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1105,6 +1146,7 @@ pub fn admin_unmark_account_as_sensitive(req: AdminUnmarkAccountAsSensitiveReque
     target.push("/unsensitive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminUnmarkAccountAsSensitive", method: "Mastodon/AdminUnmarkAccountAsSensitive", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts/{id}/unsensitive")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1122,6 +1164,7 @@ pub fn admin_unsilence_account(req: AdminUnsilenceAccountRequest) -> AdminAccoun
     target.push("/unsilence")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminUnsilenceAccount", method: "Mastodon/AdminUnsilenceAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts/{id}/unsilence")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1139,6 +1182,7 @@ pub fn admin_unsuspend_account(req: AdminUnsuspendAccountRequest) -> AdminAccoun
     target.push("/unsuspend")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminUnsuspendAccount", method: "Mastodon/AdminUnsuspendAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts/{id}/unsuspend")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1167,6 +1211,7 @@ pub fn admin_update_domain_block(req: AdminUpdateDomainBlockRequest) -> AdminDom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminUpdateDomainBlock", method: "Mastodon/AdminUpdateDomainBlock", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/domain_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminDomainBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1192,6 +1237,7 @@ pub fn admin_update_ip_block(req: AdminUpdateIpBlockRequest) -> AdminIpBlock
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminUpdateIpBlock", method: "Mastodon/AdminUpdateIpBlock", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/ip_blocks/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminIpBlock>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1215,6 +1261,7 @@ pub fn admin_update_report(req: AdminUpdateReportRequest) -> AdminReport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.AdminUpdateReport", method: "Mastodon/AdminUpdateReport", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/reports/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1287,6 +1334,7 @@ priv fn admin_view_accounts_v1_linked(req: AdminViewAccountsV1Request) -> (Vec<A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminViewAccountsV1", method: "Mastodon/AdminViewAccountsV1", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("local", distilled.told(req.local)), ("remote", distilled.told(req.remote)), ("active", distilled.told(req.active)), ("pending", distilled.told(req.pending)), ("disabled", distilled.told(req.disabled)), ("silenced", distilled.told(req.silenced)), ("suspended", distilled.told(req.suspended)), ("sensitized", distilled.told(req.sensitized)), ("username", distilled.told(req.username)), ("display_name", distilled.told(req.display_name)), ("by_domain", distilled.told(req.by_domain)), ("email", distilled.told(req.email)), ("ip", distilled.told(req.ip)), ("staff", distilled.told(req.staff)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => admin_view_accounts_v1_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1392,6 +1440,7 @@ priv fn admin_view_accounts_v2_linked(req: AdminViewAccountsV2Request) -> (Vec<A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminViewAccountsV2", method: "Mastodon/AdminViewAccountsV2", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/admin/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("origin", distilled.told(req.origin)), ("status", distilled.told(req.status)), ("permissions", distilled.told(req.permissions)), ("role_ids[]", distilled.told(req.role_ids)), ("invited_by", distilled.told(req.invited_by)), ("username", distilled.told(req.username)), ("display_name", distilled.told(req.display_name)), ("by_domain", distilled.told(req.by_domain)), ("email", distilled.told(req.email)), ("ip", distilled.told(req.ip)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => admin_view_accounts_v2_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1479,6 +1528,7 @@ priv fn admin_view_all_reports_linked(req: AdminViewAllReportsRequest) -> (Vec<A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminViewAllReports", method: "Mastodon/AdminViewAllReports", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resolved", distilled.told(req.resolved)), ("unresolved", distilled.told(req.unresolved)), ("account_id", distilled.told(req.account_id)), ("target_account_id", distilled.told(req.target_account_id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => admin_view_all_reports_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1537,6 +1587,7 @@ pub fn admin_view_single_report(req: AdminViewSingleReportRequest) -> AdminRepor
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminViewSingleReport", method: "Mastodon/AdminViewSingleReport", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/reports/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1553,6 +1604,7 @@ pub fn admin_view_specific_account(req: AdminViewSpecificAccountRequest) -> Admi
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminViewSpecificAccount", method: "Mastodon/AdminViewSpecificAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/accounts/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<AdminAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1569,6 +1621,7 @@ pub fn admin_view_trending_links(req: AdminViewTrendingLinksRequest) -> Vec<Tren
     let target: str = "/api/v1/admin/trends/links"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminViewTrendingLinks", method: "Mastodon/AdminViewTrendingLinks", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/trends/links"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<TrendsLink>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1585,6 +1638,7 @@ pub fn admin_view_trending_statuses(req: AdminViewTrendingStatusesRequest) -> Ve
     let target: str = "/api/v1/admin/trends/statuses"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminViewTrendingStatuses", method: "Mastodon/AdminViewTrendingStatuses", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/trends/statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Status>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1601,6 +1655,7 @@ pub fn admin_view_trending_tags(req: AdminViewTrendingTagsRequest) -> Vec<AdminT
     let target: str = "/api/v1/admin/trends/tags"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.AdminViewTrendingTags", method: "Mastodon/AdminViewTrendingTags", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/admin/trends/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<AdminTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1646,6 +1701,7 @@ pub fn authorize_user(req: AuthorizeUserRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Mastodon.AuthorizeUser", method: "Mastodon/AuthorizeUser", system: "mastodon-api", attributes: [("url.template", .Str("/oauth/authorize"))] })
+    if distilled.Telemetry.verbose() { op.tell([("response_type", distilled.to_value(req.response_type)), ("client_id", distilled.to_value(req.client_id)), ("redirect_uri", distilled.to_value(req.redirect_uri)), ("scope", distilled.told(req.r#scope)), ("state", distilled.told(req.state)), ("code_challenge", distilled.told(req.code_challenge)), ("code_challenge_method", distilled.told(req.code_challenge_method)), ("force_login", distilled.told(req.force_login)), ("lang", distilled.told(req.lang)), ("prompt", distilled.told(req.prompt)), ("invite_code", distilled.told(req.invite_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1666,6 +1722,7 @@ pub fn block_account(req: BlockAccountRequest) -> Relationship
     target.push("/block")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.BlockAccount", method: "Mastodon/BlockAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/block")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1690,6 +1747,7 @@ pub fn block_domain(req: BlockDomainRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.BlockDomain", method: "Mastodon/BlockDomain", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/domain_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1707,6 +1765,7 @@ pub fn bookmark_status(req: BookmarkStatusRequest) -> Status
     target.push("/bookmark")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.BookmarkStatus", method: "Mastodon/BookmarkStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/bookmark")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1730,6 +1789,7 @@ pub fn boost_status(req: BoostStatusRequest) -> Status
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.BoostStatus", method: "Mastodon/BoostStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/reblog")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1746,6 +1806,7 @@ pub fn cancel_scheduled_status(req: CancelScheduledStatusRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.CancelScheduledStatus", method: "Mastodon/CancelScheduledStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/scheduled_statuses/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1769,6 +1830,7 @@ pub fn change_types_of_notifications(req: ChangeTypesOfNotificationsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.ChangeTypesOfNotifications", method: "Mastodon/ChangeTypesOfNotifications", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/push/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<WebPushSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1795,6 +1857,7 @@ pub fn check_if_accepted_notification_requests_have_been_merged(req: CheckIfAcce
     let target: str = "/api/v1/notifications/requests/merged"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.CheckIfAcceptedNotificationRequestsHaveBeenMerged", method: "Mastodon/CheckIfAcceptedNotificationRequestsHaveBeenMerged", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/requests/merged"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1810,6 +1873,7 @@ pub fn check_if_server_is_alive(req: CheckIfServerIsAliveRequest) -> str
     let target: str = "/api/v1/streaming/health"
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Mastodon.CheckIfServerIsAlive", method: "Mastodon/CheckIfServerIsAlive", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/streaming/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1832,6 +1896,7 @@ pub fn check_relationships_to_other_accounts(req: CheckRelationshipsToOtherAccou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.CheckRelationshipsToOtherAccounts", method: "Mastodon/CheckRelationshipsToOtherAccounts", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/relationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id[]", distilled.told(req.id)), ("with_suspended", distilled.told(req.with_suspended))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Relationship>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1869,6 +1934,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CredentialApplicatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.CreateApplication", method: "Mastodon/CreateApplication", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<CredentialApplication>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1896,6 +1962,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> WrappedCollection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.CreateCollection", method: "Mastodon/CreateCollection", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<WrappedCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1921,6 +1988,7 @@ pub fn create_filter(req: CreateFilterRequest) -> Filter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.CreateFilter", method: "Mastodon/CreateFilter", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Filter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1944,6 +2012,7 @@ pub fn create_list(req: CreateListRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.CreateList", method: "Mastodon/CreateList", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<List>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1960,6 +2029,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.DeleteCollection", method: "Mastodon/DeleteCollection", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/collections/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1976,6 +2046,7 @@ pub fn delete_filter(req: DeleteFilterRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.DeleteFilter", method: "Mastodon/DeleteFilter", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -1992,6 +2063,7 @@ pub fn delete_list(req: DeleteListRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.DeleteList", method: "Mastodon/DeleteList", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/lists/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2008,6 +2080,7 @@ pub fn delete_media_attachment(req: DeleteMediaAttachmentRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.DeleteMediaAttachment", method: "Mastodon/DeleteMediaAttachment", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/media/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2023,6 +2096,7 @@ pub fn delete_profile_avatar(req: DeleteProfileAvatarRequest) -> CredentialAccou
     let target: str = "/api/v1/profile/avatar"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.DeleteProfileAvatar", method: "Mastodon/DeleteProfileAvatar", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/profile/avatar"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<CredentialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2038,6 +2112,7 @@ pub fn delete_profile_header(req: DeleteProfileHeaderRequest) -> CredentialAccou
     let target: str = "/api/v1/profile/header"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.DeleteProfileHeader", method: "Mastodon/DeleteProfileHeader", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/profile/header"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<CredentialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2057,6 +2132,7 @@ pub fn delete_status(req: DeleteStatusRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.DeleteStatus", method: "Mastodon/DeleteStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("delete_media", distilled.told(req.delete_media))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2083,6 +2159,7 @@ pub fn discover_oauth_server_configuration(req: DiscoverOauthServerConfiguration
     let target: str = "/.well-known/oauth-authorization-server"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.DiscoverOauthServerConfiguration", method: "Mastodon/DiscoverOauthServerConfiguration", system: "mastodon-api", attributes: [("url.template", .Str("/.well-known/oauth-authorization-server"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2098,6 +2175,7 @@ pub fn dismiss_all_notifications(req: DismissAllNotificationsRequest) -> ()
     let target: str = "/api/v1/notifications/clear"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.DismissAllNotifications", method: "Mastodon/DismissAllNotifications", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/clear"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2115,6 +2193,7 @@ pub fn dismiss_announcement(req: DismissAnnouncementRequest) -> ()
     target.push("/dismiss")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.DismissAnnouncement", method: "Mastodon/DismissAnnouncement", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/announcements/{id}/dismiss")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2132,6 +2211,7 @@ pub fn dismiss_multiple_notification_requests(req: DismissMultipleNotificationRe
     let target: str = "/api/v1/notifications/requests/dismiss"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.DismissMultipleNotificationRequests", method: "Mastodon/DismissMultipleNotificationRequests", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/requests/dismiss"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2149,6 +2229,7 @@ pub fn dismiss_single_notification(req: DismissSingleNotificationRequest) -> ()
     target.push("/dismiss")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.DismissSingleNotification", method: "Mastodon/DismissSingleNotification", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/{id}/dismiss")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2167,6 +2248,7 @@ pub fn dismiss_single_notification_group(req: DismissSingleNotificationGroupRequ
     target.push("/dismiss")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.DismissSingleNotificationGroup", method: "Mastodon/DismissSingleNotificationGroup", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/notifications/{group_key}/dismiss")), ("mastodon.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_key", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2185,6 +2267,7 @@ pub fn dismiss_single_notification_request2(req: DismissSingleNotificationReques
     target.push("/dismiss")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.DismissSingleNotificationRequest2", method: "Mastodon/DismissSingleNotificationRequest2", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/requests/{id}/dismiss")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2208,6 +2291,7 @@ pub fn edit_keyword_within_filter(req: EditKeywordWithinFilterRequest) -> Filter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.EditKeywordWithinFilter", method: "Mastodon/EditKeywordWithinFilter", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/keywords/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<FilterKeyword>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2242,6 +2326,7 @@ pub fn edit_status(req: EditStatusRequest) -> Status
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.EditStatus", method: "Mastodon/EditStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2266,6 +2351,7 @@ pub fn edit_status_interaction_policies(req: EditStatusInteractionPoliciesReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.EditStatusInteractionPolicies", method: "Mastodon/EditStatusInteractionPolicies", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/interaction_policy")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2283,6 +2369,7 @@ pub fn favourite_status(req: FavouriteStatusRequest) -> Status
     target.push("/favourite")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.FavouriteStatus", method: "Mastodon/FavouriteStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/favourite")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2300,6 +2387,7 @@ pub fn feature_account_on_profile(req: FeatureAccountOnProfileRequest) -> Relati
     target.push("/endorse")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.FeatureAccountOnProfile", method: "Mastodon/FeatureAccountOnProfile", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/endorse")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2317,6 +2405,7 @@ pub fn feature_hashtag(req: FeatureHashtagRequest) -> Tag
     target.push("/feature")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.FeatureHashtag", method: "Mastodon/FeatureHashtag", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/tags/{id}/feature")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2338,6 +2427,7 @@ pub fn feature_tag(req: FeatureTagRequest) -> FeaturedTag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.FeatureTag", method: "Mastodon/FeatureTag", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/featured_tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<FeaturedTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2365,6 +2455,7 @@ pub fn file_report(req: FileReportRequest) -> Report
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.FileReport", method: "Mastodon/FileReport", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Report>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2384,6 +2475,7 @@ pub fn find_familiar_followers(req: FindFamiliarFollowersRequest) -> Vec<Familia
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.FindFamiliarFollowers", method: "Mastodon/FindFamiliarFollowers", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/familiar_followers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id[]", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<FamiliarFollowers>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2410,6 +2502,7 @@ pub fn follow_account(req: FollowAccountRequest) -> Relationship
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.FollowAccount", method: "Mastodon/FollowAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/follow")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2428,6 +2521,7 @@ pub fn follow_hashtag(req: FollowHashtagRequest) -> Tag
     target.push("/follow")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.FollowHashtag", method: "Mastodon/FollowHashtag", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/tags/{name}/follow")), ("mastodon.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2446,6 +2540,7 @@ pub fn generate_new_annual_report(req: GenerateNewAnnualReportRequest) -> ()
     target.push("/generate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.GenerateNewAnnualReport", method: "Mastodon/GenerateNewAnnualReport", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/annual_reports/{year}/generate")), ("mastodon.year", .Str(req.year.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("year", distilled.to_value(req.year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2462,6 +2557,7 @@ pub fn get_account(req: GetAccountRequest) -> Account
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAccount", method: "Mastodon/GetAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2479,6 +2575,7 @@ pub fn get_account_featured_tags(req: GetAccountFeaturedTagsRequest) -> Vec<Feat
     target.push("/featured_tags")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAccountFeaturedTags", method: "Mastodon/GetAccountFeaturedTags", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/featured_tags")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<FeaturedTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2511,6 +2608,7 @@ priv fn get_account_followers_linked(req: GetAccountFollowersRequest) -> (Vec<Ac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAccountFollowers", method: "Mastodon/GetAccountFollowers", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/followers")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => get_account_followers_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2585,6 +2683,7 @@ priv fn get_account_following_linked(req: GetAccountFollowingRequest) -> (Vec<Ac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAccountFollowing", method: "Mastodon/GetAccountFollowing", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/following")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => get_account_following_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2646,6 +2745,7 @@ pub fn get_accounts_of_all_notifications_in_notification_group(req: GetAccountsO
     target.push("/accounts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAccountsOfAllNotificationsInNotificationGroup", method: "Mastodon/GetAccountsOfAllNotificationsInNotificationGroup", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/notifications/{group_key}/accounts")), ("mastodon.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_key", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Account>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2693,6 +2793,7 @@ priv fn get_account_statuses_linked(req: GetAccountStatusesRequest) -> (Vec<Stat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAccountStatuses", method: "Mastodon/GetAccountStatuses", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/statuses")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit)), ("only_media", distilled.told(req.only_media)), ("exclude_replies", distilled.told(req.exclude_replies)), ("exclude_reblogs", distilled.told(req.exclude_reblogs)), ("pinned", distilled.told(req.pinned)), ("tagged", distilled.told(req.tagged))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => get_account_statuses_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2752,6 +2853,7 @@ pub fn get_all_annual_reports(req: GetAllAnnualReportsRequest) -> WrappedAnnualR
     let target: str = "/api/v1/annual_reports"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAllAnnualReports", method: "Mastodon/GetAllAnnualReports", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/annual_reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<WrappedAnnualReports>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2775,6 +2877,7 @@ pub fn get_all_collections_current_account_is_featured_in(req: GetAllCollections
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAllCollectionsCurrentAccountIsFeaturedIn", method: "Mastodon/GetAllCollectionsCurrentAccountIsFeaturedIn", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{account_id}/in_collections")), ("mastodon.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Collections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2798,6 +2901,7 @@ pub fn get_all_collections_from_given_account(req: GetAllCollectionsFromGivenAcc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAllCollectionsFromGivenAccount", method: "Mastodon/GetAllCollectionsFromGivenAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{account_id}/collections")), ("mastodon.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Collections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2860,6 +2964,7 @@ pub fn get_all_grouped_notifications(req: GetAllGroupedNotificationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAllGroupedNotifications", method: "Mastodon/GetAllGroupedNotifications", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit)), ("types[]", distilled.told(req.types)), ("exclude_types[]", distilled.told(req.exclude_types)), ("account_id", distilled.told(req.account_id)), ("expand_accounts", distilled.told(req.expand_accounts)), ("grouped_types[]", distilled.told(req.grouped_types)), ("include_filtered", distilled.told(req.include_filtered)), ("supported_types[]", distilled.told(req.supported_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<GroupedNotificationsResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2890,6 +2995,7 @@ priv fn get_all_notification_requests_linked(req: GetAllNotificationRequestsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAllNotificationRequests", method: "Mastodon/GetAllNotificationRequests", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => get_all_notification_requests_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -2979,6 +3085,7 @@ priv fn get_all_notifications_linked(req: GetAllNotificationsRequest) -> (Vec<No
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetAllNotifications", method: "Mastodon/GetAllNotifications", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit)), ("types[]", distilled.told(req.types)), ("exclude_types[]", distilled.told(req.exclude_types)), ("account_id", distilled.told(req.account_id)), ("include_filtered", distilled.told(req.include_filtered)), ("supported_types[]", distilled.told(req.supported_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => get_all_notifications_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3045,6 +3152,7 @@ pub fn get_basic_health_status_as_json(req: GetBasicHealthStatusAsJsonRequest) -
     let target: str = "/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetBasicHealthStatusAsJson", method: "Mastodon/GetBasicHealthStatusAsJson", system: "mastodon-api", attributes: [("url.template", .Str("/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3060,6 +3168,7 @@ pub fn get_current_subscription(req: GetCurrentSubscriptionRequest) -> WebPushSu
     let target: str = "/api/v1/push/subscription"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetCurrentSubscription", method: "Mastodon/GetCurrentSubscription", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/push/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<WebPushSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3075,6 +3184,7 @@ pub fn get_current_user_profile(req: GetCurrentUserProfileRequest) -> Profile
     let target: str = "/api/v1/profile"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetCurrentUserProfile", method: "Mastodon/GetCurrentUserProfile", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3105,6 +3215,7 @@ priv fn get_domain_blocks_linked(req: GetDomainBlocksRequest) -> (Vec<str>, Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetDomainBlocks", method: "Mastodon/GetDomainBlocks", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/domain_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => get_domain_blocks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3176,6 +3287,7 @@ priv fn get_featured_accounts_linked(req: GetFeaturedAccountsRequest) -> (Vec<Ac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetFeaturedAccounts", method: "Mastodon/GetFeaturedAccounts", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/endorsements")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => get_featured_accounts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3234,6 +3346,7 @@ pub fn get_filtering_policy_for_notifications(req: GetFilteringPolicyForNotifica
     let target: str = "/api/v2/notifications/policy"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetFilteringPolicyForNotifications", method: "Mastodon/GetFilteringPolicyForNotifications", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/notifications/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<NotificationPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3251,6 +3364,7 @@ pub fn get_lists_containing_account(req: GetListsContainingAccountRequest) -> Ve
     target.push("/lists")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetListsContainingAccount", method: "Mastodon/GetListsContainingAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/lists")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<List>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3269,6 +3383,7 @@ pub fn get_media_attachment(req: GetMediaAttachmentRequest) -> MediaAttachment
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetMediaAttachment", method: "Mastodon/GetMediaAttachment", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/media/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<MediaAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3287,6 +3402,7 @@ pub fn get_multiple_accounts(req: GetMultipleAccountsRequest) -> Vec<Account>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetMultipleAccounts", method: "Mastodon/GetMultipleAccounts", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id[]", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Account>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3322,6 +3438,7 @@ pub fn get_number_of_unread_notification_groups(req: GetNumberOfUnreadNotificati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetNumberOfUnreadNotificationGroups", method: "Mastodon/GetNumberOfUnreadNotificationGroups", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/notifications/unread_count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("types[]", distilled.told(req.types)), ("exclude_types[]", distilled.told(req.exclude_types)), ("account_id", distilled.told(req.account_id)), ("grouped_types[]", distilled.told(req.grouped_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3354,6 +3471,7 @@ pub fn get_number_of_unread_notifications(req: GetNumberOfUnreadNotificationsReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetNumberOfUnreadNotifications", method: "Mastodon/GetNumberOfUnreadNotifications", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/unread_count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("types[]", distilled.told(req.types)), ("exclude_types[]", distilled.told(req.exclude_types)), ("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3375,6 +3493,7 @@ pub fn get_oembed_info_as_json(req: GetOembedInfoAsJsonRequest) -> std.json.Valu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetOembedInfoAsJson", method: "Mastodon/GetOembedInfoAsJson", system: "mastodon-api", attributes: [("url.template", .Str("/api/oembed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("maxwidth", distilled.told(req.maxwidth)), ("maxheight", distilled.told(req.maxheight))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3399,6 +3518,7 @@ pub fn get_parent_and_child_statuses_in_context(req: GetParentAndChildStatusesIn
     target.push("/context")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetParentAndChildStatusesInContext", method: "Mastodon/GetParentAndChildStatusesInContext", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/context")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Context>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3417,6 +3537,7 @@ pub fn get_saved_timeline_positions(req: GetSavedTimelinePositionsRequest) -> Ma
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetSavedTimelinePositions", method: "Mastodon/GetSavedTimelinePositions", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/markers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeline[]", distilled.told(req.timeline))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3434,6 +3555,7 @@ pub fn get_single_annual_report(req: GetSingleAnnualReportRequest) -> WrappedAnn
     distilled.push_label(mut target, "year", req.year)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetSingleAnnualReport", method: "Mastodon/GetSingleAnnualReport", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/annual_reports/{year}")), ("mastodon.year", .Str(req.year.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("year", distilled.to_value(req.year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<WrappedAnnualReports>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3450,6 +3572,7 @@ pub fn get_single_collection(req: GetSingleCollectionRequest) -> CollectionWithA
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetSingleCollection", method: "Mastodon/GetSingleCollection", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/collections/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<CollectionWithAccounts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3469,6 +3592,7 @@ pub fn get_single_notification(req: GetSingleNotificationRequest) -> Notificatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetSingleNotification", method: "Mastodon/GetSingleNotification", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("supported_types[]", distilled.told(req.supported_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Notification>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3489,6 +3613,7 @@ pub fn get_single_notification_group(req: GetSingleNotificationGroupRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetSingleNotificationGroup", method: "Mastodon/GetSingleNotificationGroup", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/notifications/{group_key}")), ("mastodon.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("group_key", distilled.to_value(req.group_key)), ("supported_types[]", distilled.told(req.supported_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<GroupedNotificationsResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3506,6 +3631,7 @@ pub fn get_single_notification_request2(req: GetSingleNotificationRequestRequest
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetSingleNotificationRequest2", method: "Mastodon/GetSingleNotificationRequest2", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/notifications/requests/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<NotificationRequest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3524,6 +3650,7 @@ pub fn get_state_of_annual_report(req: GetStateOfAnnualReportRequest) -> Map<str
     target.push("/state")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetStateOfAnnualReport", method: "Mastodon/GetStateOfAnnualReport", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/annual_reports/{year}/state")), ("mastodon.year", .Str(req.year.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("year", distilled.to_value(req.year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3563,6 +3690,7 @@ pub fn get_status_of_async_refresh(req: GetStatusOfAsyncRefreshRequest) -> Map<s
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.GetStatusOfAsyncRefresh", method: "Mastodon/GetStatusOfAsyncRefresh", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1_alpha/async_refreshes/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3578,6 +3706,7 @@ pub fn list_of_connected_domains(req: ListOfConnectedDomainsRequest) -> Vec<str>
     let target: str = "/api/v1/instance/peers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ListOfConnectedDomains", method: "Mastodon/ListOfConnectedDomains", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/instance/peers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3593,6 +3722,7 @@ pub fn list_of_rules(req: ListOfRulesRequest) -> Vec<Rule>
     let target: str = "/api/v1/instance/rules"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ListOfRules", method: "Mastodon/ListOfRules", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/instance/rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Rule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3610,6 +3740,7 @@ pub fn lookup_account_id_from_webfinger_address(req: LookupAccountIdFromWebfinge
     distilled.push_query(mut target, "acct", req.acct)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.LookupAccountIdFromWebfingerAddress", method: "Mastodon/LookupAccountIdFromWebfingerAddress", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("acct", distilled.to_value(req.acct))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3628,6 +3759,7 @@ pub fn mark_annual_report_as_read(req: MarkAnnualReportAsReadRequest) -> ()
     target.push("/read")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.MarkAnnualReportAsRead", method: "Mastodon/MarkAnnualReportAsRead", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/annual_reports/{year}/read")), ("mastodon.year", .Str(req.year.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("year", distilled.to_value(req.year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3645,6 +3777,7 @@ pub fn mark_conversation_as_read(req: MarkConversationAsReadRequest) -> Conversa
     target.push("/read")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.MarkConversationAsRead", method: "Mastodon/MarkConversationAsRead", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/conversations/{id}/read")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3670,6 +3803,7 @@ pub fn mute_account(req: MuteAccountRequest) -> Relationship
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.MuteAccount", method: "Mastodon/MuteAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/mute")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3688,6 +3822,7 @@ pub fn mute_conversation(req: MuteConversationRequest) -> Status
     target.push("/mute")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.MuteConversation", method: "Mastodon/MuteConversation", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/mute")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3715,6 +3850,7 @@ pub fn obtain_token(req: ObtainTokenRequest) -> Token
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.ObtainToken", method: "Mastodon/ObtainToken", system: "mastodon-api", attributes: [("url.template", .Str("/oauth/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "code", "code_verifier"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Token>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3763,6 +3899,7 @@ pub fn perform_search(req: PerformSearchRequest) -> Search
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.PerformSearch", method: "Mastodon/PerformSearch", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("type", distilled.told(req.r#type)), ("resolve", distilled.told(req.resolve)), ("following", distilled.told(req.following)), ("account_id", distilled.told(req.account_id)), ("exclude_unreviewed", distilled.told(req.exclude_unreviewed)), ("max_id", distilled.told(req.max_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Search>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3780,6 +3917,7 @@ pub fn pin_status_to_profile(req: PinStatusToProfileRequest) -> Status
     target.push("/pin")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.PinStatusToProfile", method: "Mastodon/PinStatusToProfile", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/pin")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3813,6 +3951,7 @@ pub fn post_new_status(req: PostNewStatusRequest) -> Status
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mastodon.PostNewStatus", method: "Mastodon/PostNewStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3830,6 +3969,7 @@ pub fn reject_follow_request(req: RejectFollowRequestRequest) -> Relationship
     target.push("/reject")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.RejectFollowRequest", method: "Mastodon/RejectFollowRequest", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/follow_requests/{account_id}/reject")), ("mastodon.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3848,6 +3988,7 @@ pub fn remove_account_from_collection(req: RemoveAccountFromCollectionRequest) -
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.RemoveAccountFromCollection", method: "Mastodon/RemoveAccountFromCollection", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/collections/{collection_id}/items/{id}")), ("mastodon.collection_id", .Str(req.collection_id.clone())), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3865,6 +4006,7 @@ pub fn remove_account_from_followers(req: RemoveAccountFromFollowersRequest) -> 
     target.push("/remove_from_followers")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.RemoveAccountFromFollowers", method: "Mastodon/RemoveAccountFromFollowers", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/remove_from_followers")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3888,6 +4030,7 @@ pub fn remove_accounts_from_list(req: RemoveAccountsFromListRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.RemoveAccountsFromList", method: "Mastodon/RemoveAccountsFromList", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/lists/{id}/accounts")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3904,6 +4047,7 @@ pub fn remove_conversation(req: RemoveConversationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.RemoveConversation", method: "Mastodon/RemoveConversation", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/conversations/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3919,6 +4063,7 @@ pub fn remove_current_subscription(req: RemoveCurrentSubscriptionRequest) -> ()
     let target: str = "/api/v1/push/subscription"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.RemoveCurrentSubscription", method: "Mastodon/RemoveCurrentSubscription", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/push/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3935,6 +4080,7 @@ pub fn remove_keywords_from_filter(req: RemoveKeywordsFromFilterRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.RemoveKeywordsFromFilter", method: "Mastodon/RemoveKeywordsFromFilter", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/keywords/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3953,6 +4099,7 @@ pub fn remove_reaction_from_announcement(req: RemoveReactionFromAnnouncementRequ
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.RemoveReactionFromAnnouncement", method: "Mastodon/RemoveReactionFromAnnouncement", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/announcements/{id}/reactions/{name}")), ("mastodon.id", .Str(req.id.clone())), ("mastodon.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3970,6 +4117,7 @@ pub fn remove_status_from_filter_group(req: RemoveStatusFromFilterGroupRequest) 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.RemoveStatusFromFilterGroup", method: "Mastodon/RemoveStatusFromFilterGroup", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/statuses/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<FilterStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -3986,6 +4134,7 @@ pub fn remove_suggestion(req: RemoveSuggestionRequest) -> ()
     distilled.push_label(mut target, "account_id", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.RemoveSuggestion", method: "Mastodon/RemoveSuggestion", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/suggestions/{account_id}")), ("mastodon.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4009,6 +4158,7 @@ pub fn resend_confirmation_email(req: ResendConfirmationEmailRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.ResendConfirmationEmail", method: "Mastodon/ResendConfirmationEmail", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/emails/confirmations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4047,6 +4197,7 @@ pub fn retrieve_user_information(req: RetrieveUserInformationRequest) -> std.jso
     let target: str = "/oauth/userinfo"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.RetrieveUserInformation", method: "Mastodon/RetrieveUserInformation", system: "mastodon-api", attributes: [("url.template", .Str("/oauth/userinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4067,6 +4218,7 @@ pub fn revoke_inclusion_in_collection(req: RevokeInclusionInCollectionRequest) -
     target.push("/revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.RevokeInclusionInCollection", method: "Mastodon/RevokeInclusionInCollection", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/collections/{collection_id}/items/{id}/revoke")), ("mastodon.collection_id", .Str(req.collection_id.clone())), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4087,6 +4239,7 @@ pub fn revoke_quote_post(req: RevokeQuotePostRequest) -> Status
     target.push("/revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.RevokeQuotePost", method: "Mastodon/RevokeQuotePost", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/quotes/{quoting_status_id}/revoke")), ("mastodon.id", .Str(req.id.clone())), ("mastodon.quoting_status_id", .Str(req.quoting_status_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("quoting_status_id", distilled.to_value(req.quoting_status_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4110,6 +4263,7 @@ pub fn revoke_token(req: RevokeTokenRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.RevokeToken", method: "Mastodon/RevokeToken", system: "mastodon-api", attributes: [("url.template", .Str("/oauth/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4132,6 +4286,7 @@ pub fn save_position_in_timeline(req: SavePositionInTimelineRequest) -> Map<str,
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.SavePositionInTimeline", method: "Mastodon/SavePositionInTimeline", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/markers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4160,6 +4315,7 @@ pub fn search_for_matching_accounts(req: SearchForMatchingAccountsRequest) -> Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.SearchForMatchingAccounts", method: "Mastodon/SearchForMatchingAccounts", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.to_value(req.q)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("resolve", distilled.told(req.resolve)), ("following", distilled.told(req.following))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Account>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4189,6 +4345,7 @@ priv fn see_quotes_of_status_linked(req: SeeQuotesOfStatusRequest) -> (Vec<Statu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.SeeQuotesOfStatus", method: "Mastodon/SeeQuotesOfStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/quotes")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => see_quotes_of_status_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4260,6 +4417,7 @@ priv fn see_who_boosted_status_linked(req: SeeWhoBoostedStatusRequest) -> (Vec<A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.SeeWhoBoostedStatus", method: "Mastodon/SeeWhoBoostedStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/reblogged_by")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => see_who_boosted_status_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4332,6 +4490,7 @@ priv fn see_who_favourited_status_linked(req: SeeWhoFavouritedStatusRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.SeeWhoFavouritedStatus", method: "Mastodon/SeeWhoFavouritedStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/favourited_by")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => see_who_favourited_status_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4398,6 +4557,7 @@ pub fn set_private_note_on_profile(req: SetPrivateNoteOnProfileRequest) -> Relat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.SetPrivateNoteOnProfile", method: "Mastodon/SetPrivateNoteOnProfile", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/note")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4414,6 +4574,7 @@ pub fn show_single_list(req: ShowSingleListRequest) -> List
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ShowSingleList", method: "Mastodon/ShowSingleList", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/lists/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<List>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4438,6 +4599,7 @@ pub fn subscribe_to_push_notifications(req: SubscribeToPushNotificationsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.SubscribeToPushNotifications", method: "Mastodon/SubscribeToPushNotifications", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/push/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["auth"], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<WebPushSubscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4462,6 +4624,7 @@ pub fn translate_status(req: TranslateStatusRequest) -> Translation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.TranslateStatus", method: "Mastodon/TranslateStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/translate")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Translation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4479,6 +4642,7 @@ pub fn unblock_account(req: UnblockAccountRequest) -> Relationship
     target.push("/unblock")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UnblockAccount", method: "Mastodon/UnblockAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/unblock")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4501,6 +4665,7 @@ pub fn unblock_domain(req: UnblockDomainRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.UnblockDomain", method: "Mastodon/UnblockDomain", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/domain_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4518,6 +4683,7 @@ pub fn undo_bookmark_of_status(req: UndoBookmarkOfStatusRequest) -> Status
     target.push("/unbookmark")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UndoBookmarkOfStatus", method: "Mastodon/UndoBookmarkOfStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/unbookmark")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4535,6 +4701,7 @@ pub fn undo_boost_of_status(req: UndoBoostOfStatusRequest) -> Status
     target.push("/unreblog")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UndoBoostOfStatus", method: "Mastodon/UndoBoostOfStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/unreblog")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4552,6 +4719,7 @@ pub fn undo_favourite_of_status(req: UndoFavouriteOfStatusRequest) -> Status
     target.push("/unfavourite")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UndoFavouriteOfStatus", method: "Mastodon/UndoFavouriteOfStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/unfavourite")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4569,6 +4737,7 @@ pub fn unfeature_account_from_profile(req: UnfeatureAccountFromProfileRequest) -
     target.push("/unendorse")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UnfeatureAccountFromProfile", method: "Mastodon/UnfeatureAccountFromProfile", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/unendorse")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4586,6 +4755,7 @@ pub fn unfeature_hashtag(req: UnfeatureHashtagRequest) -> Tag
     target.push("/unfeature")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UnfeatureHashtag", method: "Mastodon/UnfeatureHashtag", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/tags/{id}/unfeature")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4602,6 +4772,7 @@ pub fn unfeature_tag(req: UnfeatureTagRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mastodon.UnfeatureTag", method: "Mastodon/UnfeatureTag", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/featured_tags/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4619,6 +4790,7 @@ pub fn unfollow_account(req: UnfollowAccountRequest) -> Relationship
     target.push("/unfollow")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UnfollowAccount", method: "Mastodon/UnfollowAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/unfollow")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4637,6 +4809,7 @@ pub fn unfollow_hashtag(req: UnfollowHashtagRequest) -> Tag
     target.push("/unfollow")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UnfollowHashtag", method: "Mastodon/UnfollowHashtag", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/tags/{name}/unfollow")), ("mastodon.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4654,6 +4827,7 @@ pub fn unmute_account(req: UnmuteAccountRequest) -> Relationship
     target.push("/unmute")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UnmuteAccount", method: "Mastodon/UnmuteAccount", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/{id}/unmute")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Relationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4672,6 +4846,7 @@ pub fn unmute_conversation(req: UnmuteConversationRequest) -> Status
     target.push("/unmute")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UnmuteConversation", method: "Mastodon/UnmuteConversation", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/unmute")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4689,6 +4864,7 @@ pub fn unpin_status_from_profile(req: UnpinStatusFromProfileRequest) -> Status
     target.push("/unpin")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mastodon.UnpinStatusFromProfile", method: "Mastodon/UnpinStatusFromProfile", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/unpin")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4769,6 +4945,7 @@ pub fn update_account_credentials(req: UpdateAccountCredentialsRequest) -> Crede
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mastodon.UpdateAccountCredentials", method: "Mastodon/UpdateAccountCredentials", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/update_credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<CredentialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4796,6 +4973,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> WrappedCollection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.UpdateCollection", method: "Mastodon/UpdateCollection", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/collections/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<WrappedCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4870,6 +5048,7 @@ pub fn update_current_user_profile(req: UpdateCurrentUserProfileRequest) -> Prof
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mastodon.UpdateCurrentUserProfile", method: "Mastodon/UpdateCurrentUserProfile", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Profile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4896,6 +5075,7 @@ pub fn update_filter(req: UpdateFilterRequest) -> Filter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.UpdateFilter", method: "Mastodon/UpdateFilter", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Filter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4912,6 +5092,7 @@ pub fn update_filtering_policy_for_notifications(req: UpdateFilteringPolicyForNo
     let target: str = "/api/v2/notifications/policy"
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Mastodon.UpdateFilteringPolicyForNotifications", method: "Mastodon/UpdateFilteringPolicyForNotifications", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/notifications/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<NotificationPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4936,6 +5117,7 @@ pub fn update_list(req: UpdateListRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.UpdateList", method: "Mastodon/UpdateList", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/lists/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<List>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4967,6 +5149,7 @@ pub fn update_media_attachment(req: UpdateMediaAttachmentRequest) -> MediaAttach
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mastodon.UpdateMediaAttachment", method: "Mastodon/UpdateMediaAttachment", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/media/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<MediaAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -4989,6 +5172,7 @@ pub fn update_scheduled_status_publishing_date(req: UpdateScheduledStatusPublish
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.UpdateScheduledStatusPublishingDate", method: "Mastodon/UpdateScheduledStatusPublishingDate", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/scheduled_statuses/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<ScheduledStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5020,6 +5204,7 @@ pub fn upload_media_as_attachment_async(req: UploadMediaAsAttachmentAsyncRequest
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Mastodon.UploadMediaAsAttachmentAsync", method: "Mastodon/UploadMediaAsAttachmentAsync", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/media"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<MediaAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5039,6 +5224,7 @@ pub fn verify_account_credentials(req: VerifyAccountCredentialsRequest) -> Crede
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.VerifyAccountCredentials", method: "Mastodon/VerifyAccountCredentials", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/accounts/verify_credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allow_nonfunctional", distilled.told(req.allow_nonfunctional))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<CredentialAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5054,6 +5240,7 @@ pub fn verify_app_works(req: VerifyAppWorksRequest) -> Application
     let target: str = "/api/v1/apps/verify_credentials"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.VerifyAppWorks", method: "Mastodon/VerifyAppWorks", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/apps/verify_credentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5086,6 +5273,7 @@ priv fn view_accounts_in_list_linked(req: ViewAccountsInListRequest) -> (Vec<Acc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewAccountsInList", method: "Mastodon/ViewAccountsInList", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/lists/{id}/accounts")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_accounts_in_list_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5143,6 +5331,7 @@ pub fn view_all_announcements(req: ViewAllAnnouncementsRequest) -> Vec<Announcem
     let target: str = "/api/v1/announcements"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewAllAnnouncements", method: "Mastodon/ViewAllAnnouncements", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/announcements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Announcement>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5173,6 +5362,7 @@ priv fn view_all_conversations_linked(req: ViewAllConversationsRequest) -> (Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewAllConversations", method: "Mastodon/ViewAllConversations", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/conversations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_all_conversations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5230,6 +5420,7 @@ pub fn view_all_custom_emoji(req: ViewAllCustomEmojiRequest) -> Vec<CustomEmoji>
     let target: str = "/api/v1/custom_emojis"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewAllCustomEmoji", method: "Mastodon/ViewAllCustomEmoji", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/custom_emojis"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<CustomEmoji>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5245,6 +5436,7 @@ pub fn view_all_filters(req: ViewAllFiltersRequest) -> Vec<Filter>
     let target: str = "/api/v2/filters"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewAllFilters", method: "Mastodon/ViewAllFilters", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Filter>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5275,6 +5467,7 @@ priv fn view_all_followed_tags_linked(req: ViewAllFollowedTagsRequest) -> (Vec<T
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewAllFollowedTags", method: "Mastodon/ViewAllFollowedTags", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/followed_tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_all_followed_tags_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5334,6 +5527,7 @@ pub fn view_all_status_filters(req: ViewAllStatusFiltersRequest) -> Vec<FilterSt
     target.push("/statuses")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewAllStatusFilters", method: "Mastodon/ViewAllStatusFilters", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/{filter_id}/statuses")), ("mastodon.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<FilterStatus>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5364,6 +5558,7 @@ priv fn view_blocked_users_linked(req: ViewBlockedUsersRequest) -> (Vec<Account>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewBlockedUsers", method: "Mastodon/ViewBlockedUsers", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_blocked_users_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5436,6 +5631,7 @@ priv fn view_bookmarked_statuses_linked(req: ViewBookmarkedStatusesRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewBookmarkedStatuses", method: "Mastodon/ViewBookmarkedStatuses", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/bookmarks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_bookmarked_statuses_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5505,6 +5701,7 @@ priv fn view_currently_featured_profiles_linked(req: ViewCurrentlyFeaturedProfil
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewCurrentlyFeaturedProfiles", method: "Mastodon/ViewCurrentlyFeaturedProfiles", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/endorsements"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_currently_featured_profiles_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5566,6 +5763,7 @@ pub fn view_edit_history_of_status(req: ViewEditHistoryOfStatusRequest) -> Vec<S
     target.push("/history")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewEditHistoryOfStatus", method: "Mastodon/ViewEditHistoryOfStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/history")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<StatusEdit>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5581,6 +5779,7 @@ pub fn view_extended_description(req: ViewExtendedDescriptionRequest) -> Extende
     let target: str = "/api/v1/instance/extended_description"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewExtendedDescription", method: "Mastodon/ViewExtendedDescription", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/instance/extended_description"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<ExtendedDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5611,6 +5810,7 @@ priv fn view_favourited_statuses_linked(req: ViewFavouritedStatusesRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewFavouritedStatuses", method: "Mastodon/ViewFavouritedStatuses", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/favourites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_favourited_statuses_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5668,6 +5868,7 @@ pub fn view_featured_tags(req: ViewFeaturedTagsRequest) -> Vec<FeaturedTag>
     let target: str = "/api/v1/featured_tags"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewFeaturedTags", method: "Mastodon/ViewFeaturedTags", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/featured_tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<FeaturedTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5687,6 +5888,7 @@ pub fn view_follow_suggestions_v2(req: ViewFollowSuggestionsV2Request) -> Vec<Su
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewFollowSuggestionsV2", method: "Mastodon/ViewFollowSuggestionsV2", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Suggestion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5736,6 +5938,7 @@ priv fn view_hashtag_timeline_linked(req: ViewHashtagTimelineRequest) -> (Vec<St
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewHashtagTimeline", method: "Mastodon/ViewHashtagTimeline", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/timelines/tag/{hashtag}")), ("mastodon.hashtag", .Str(req.hashtag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hashtag", distilled.to_value(req.hashtag)), ("any[]", distilled.told(req.any)), ("all[]", distilled.told(req.r#all)), ("none[]", distilled.told(req.none)), ("local", distilled.told(req.local)), ("remote", distilled.told(req.remote)), ("only_media", distilled.told(req.only_media)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_hashtag_timeline_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5821,6 +6024,7 @@ priv fn view_home_timeline_linked(req: ViewHomeTimelineRequest) -> (Vec<Status>,
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewHomeTimeline", method: "Mastodon/ViewHomeTimeline", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/timelines/home"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit)), ("exclude_direct", distilled.told(req.exclude_direct)), ("exclude_reblogs", distilled.told(req.exclude_reblogs)), ("exclude_quotes", distilled.told(req.exclude_quotes)), ("exclude_replies", distilled.told(req.exclude_replies))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_home_timeline_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5879,6 +6083,7 @@ pub fn view_information_about_single_tag(req: ViewInformationAboutSingleTagReque
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewInformationAboutSingleTag", method: "Mastodon/ViewInformationAboutSingleTag", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/tags/{name}")), ("mastodon.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5896,6 +6101,7 @@ pub fn view_keywords_added_to_filter(req: ViewKeywordsAddedToFilterRequest) -> V
     target.push("/keywords")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewKeywordsAddedToFilter", method: "Mastodon/ViewKeywordsAddedToFilter", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/{filter_id}/keywords")), ("mastodon.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<FilterKeyword>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5927,6 +6133,7 @@ priv fn view_link_timeline_linked(req: ViewLinkTimelineRequest) -> (Vec<Status>,
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewLinkTimeline", method: "Mastodon/ViewLinkTimeline", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/timelines/link"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_link_timeline_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -5986,6 +6193,7 @@ pub fn view_lists(req: ViewListsRequest) -> Vec<List>
     let target: str = "/api/v1/lists"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewLists", method: "Mastodon/ViewLists", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<List>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6017,6 +6225,7 @@ priv fn view_list_timeline_linked(req: ViewListTimelineRequest) -> (Vec<Status>,
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewListTimeline", method: "Mastodon/ViewListTimeline", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/timelines/list/{list_id}")), ("mastodon.list_id", .Str(req.list_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("list_id", distilled.to_value(req.list_id)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_list_timeline_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6074,6 +6283,7 @@ pub fn view_moderated_servers(req: ViewModeratedServersRequest) -> Vec<DomainBlo
     let target: str = "/api/v1/instance/domain_blocks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewModeratedServers", method: "Mastodon/ViewModeratedServers", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/instance/domain_blocks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainBlock>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6093,6 +6303,7 @@ pub fn view_multiple_statuses(req: ViewMultipleStatusesRequest) -> Vec<Status>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewMultipleStatuses", method: "Mastodon/ViewMultipleStatuses", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id[]", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Status>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6120,6 +6331,7 @@ priv fn view_muted_accounts_linked(req: ViewMutedAccountsRequest) -> (Vec<MutedA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewMutedAccounts", method: "Mastodon/ViewMutedAccounts", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/mutes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_muted_accounts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6189,6 +6401,7 @@ priv fn view_pending_follow_requests_linked(req: ViewPendingFollowRequestsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewPendingFollowRequests", method: "Mastodon/ViewPendingFollowRequests", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/follow_requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_pending_follow_requests_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6248,6 +6461,7 @@ pub fn view_poll(req: ViewPollRequest) -> Poll
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewPoll", method: "Mastodon/ViewPoll", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/polls/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Poll>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6263,6 +6477,7 @@ pub fn view_privacy_policy(req: ViewPrivacyPolicyRequest) -> PrivacyPolicy
     let target: str = "/api/v1/instance/privacy_policy"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewPrivacyPolicy", method: "Mastodon/ViewPrivacyPolicy", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/instance/privacy_policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<PrivacyPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6290,6 +6505,7 @@ pub fn view_profile_directory(req: ViewProfileDirectoryRequest) -> Vec<Account>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewProfileDirectory", method: "Mastodon/ViewProfileDirectory", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/directory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("offset", distilled.told(req.offset)), ("limit", distilled.told(req.limit)), ("order", distilled.told(req.order)), ("local", distilled.told(req.local))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Account>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6329,6 +6545,7 @@ priv fn view_public_timeline_linked(req: ViewPublicTimelineRequest) -> (Vec<Stat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewPublicTimeline", method: "Mastodon/ViewPublicTimeline", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/timelines/public"))] })
+    if distilled.Telemetry.verbose() { op.tell([("local", distilled.told(req.local)), ("remote", distilled.told(req.remote)), ("only_media", distilled.told(req.only_media)), ("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_public_timeline_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6402,6 +6619,7 @@ priv fn view_scheduled_statuses_linked(req: ViewScheduledStatusesRequest) -> (Ve
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewScheduledStatuses", method: "Mastodon/ViewScheduledStatuses", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/scheduled_statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("max_id", distilled.told(req.max_id)), ("since_id", distilled.told(req.since_id)), ("min_id", distilled.told(req.min_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => view_scheduled_statuses_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6459,6 +6677,7 @@ pub fn view_server_information(req: ViewServerInformationRequest) -> Instance
     let target: str = "/api/v2/instance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewServerInformation", method: "Mastodon/ViewServerInformation", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/instance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Instance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6475,6 +6694,7 @@ pub fn view_single_keyword(req: ViewSingleKeywordRequest) -> FilterKeyword
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewSingleKeyword", method: "Mastodon/ViewSingleKeyword", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/keywords/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<FilterKeyword>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6491,6 +6711,7 @@ pub fn view_single_scheduled_status(req: ViewSingleScheduledStatusRequest) -> Sc
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewSingleScheduledStatus", method: "Mastodon/ViewSingleScheduledStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/scheduled_statuses/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<ScheduledStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6508,6 +6729,7 @@ pub fn view_single_status(req: ViewSingleStatusRequest) -> Status
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewSingleStatus", method: "Mastodon/ViewSingleStatus", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6524,6 +6746,7 @@ pub fn view_single_status_filter(req: ViewSingleStatusFilterRequest) -> FilterSt
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewSingleStatusFilter", method: "Mastodon/ViewSingleStatusFilter", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/statuses/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<FilterStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6540,6 +6763,7 @@ pub fn view_specific_filter(req: ViewSpecificFilterRequest) -> Filter
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewSpecificFilter", method: "Mastodon/ViewSpecificFilter", system: "mastodon-api", attributes: [("url.template", .Str("/api/v2/filters/{id}")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Filter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6557,6 +6781,7 @@ pub fn view_specific_version_of_terms_of_service(req: ViewSpecificVersionOfTerms
     distilled.push_label(mut target, "date", req.date)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewSpecificVersionOfTermsOfService", method: "Mastodon/ViewSpecificVersionOfTermsOfService", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/instance/terms_of_service/{date}")), ("mastodon.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<TermsOfService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6574,6 +6799,7 @@ pub fn view_status_source(req: ViewStatusSourceRequest) -> StatusSource
     target.push("/source")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewStatusSource", method: "Mastodon/ViewStatusSource", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/statuses/{id}/source")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<StatusSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6589,6 +6815,7 @@ pub fn view_suggested_tags_to_feature(req: ViewSuggestedTagsToFeatureRequest) ->
     let target: str = "/api/v1/featured_tags/suggestions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewSuggestedTagsToFeature", method: "Mastodon/ViewSuggestedTagsToFeature", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/featured_tags/suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Tag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6604,6 +6831,7 @@ pub fn view_terms_of_service(req: ViewTermsOfServiceRequest) -> TermsOfService
     let target: str = "/api/v1/instance/terms_of_service"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewTermsOfService", method: "Mastodon/ViewTermsOfService", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/instance/terms_of_service"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<TermsOfService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6620,6 +6848,7 @@ pub fn view_translation_languages(req: ViewTranslationLanguagesRequest) -> Map<s
     let target: str = "/api/v1/instance/translation_languages"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewTranslationLanguages", method: "Mastodon/ViewTranslationLanguages", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/instance/translation_languages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6641,6 +6870,7 @@ pub fn view_trending_links(req: ViewTrendingLinksRequest) -> Vec<TrendsLink>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewTrendingLinks", method: "Mastodon/ViewTrendingLinks", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/trends/links"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<TrendsLink>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6662,6 +6892,7 @@ pub fn view_trending_statuses(req: ViewTrendingStatusesRequest) -> Vec<Status>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewTrendingStatuses", method: "Mastodon/ViewTrendingStatuses", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/trends/statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Status>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6683,6 +6914,7 @@ pub fn view_trending_tags(req: ViewTrendingTagsRequest) -> Vec<Tag>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewTrendingTags", method: "Mastodon/ViewTrendingTags", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/trends/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Tag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6698,6 +6930,7 @@ pub fn view_user_preferences(req: ViewUserPreferencesRequest) -> std.json.Value
     let target: str = "/api/v1/preferences"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.ViewUserPreferences", method: "Mastodon/ViewUserPreferences", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/preferences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6721,6 +6954,7 @@ pub fn vote_on_poll(req: VoteOnPollRequest) -> Poll
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mastodon.VoteOnPoll", method: "Mastodon/VoteOnPoll", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/polls/{id}/votes")), ("mastodon.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Poll>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)
@@ -6736,6 +6970,7 @@ pub fn weekly_activity(req: WeeklyActivityRequest) -> Vec<Map<str, std.json.Valu
     let target: str = "/api/v1/instance/activity"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mastodon.WeeklyActivity", method: "Mastodon/WeeklyActivity", system: "mastodon-api", attributes: [("url.template", .Str("/api/v1/instance/activity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => mastodon.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail mastodon.api_error(found.id, failure)

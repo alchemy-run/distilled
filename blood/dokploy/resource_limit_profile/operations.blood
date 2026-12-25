@@ -27,6 +27,7 @@ pub fn assign_resource_limit_profile(req: AssignResourceLimitProfileRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.AssignResourceLimitProfile", method: "ResourceLimitProfile/AssignResourceLimitProfile", system: "dokploy-api", attributes: [("url.template", .Str("/resourceLimitProfile.assign"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => assign_resource_limit_profile_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn create_resource_limit_profile(req: CreateResourceLimitProfileRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateResourceLimitProfile", method: "ResourceLimitProfile/CreateResourceLimitProfile", system: "dokploy-api", attributes: [("url.template", .Str("/resourceLimitProfile.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_limit_profile_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn delete_resource_limit_profile(req: DeleteResourceLimitProfileRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteResourceLimitProfile", method: "ResourceLimitProfile/DeleteResourceLimitProfile", system: "dokploy-api", attributes: [("url.template", .Str("/resourceLimitProfile.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_limit_profile_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +115,7 @@ pub fn get_resource_limit_profile_for_service(req: GetResourceLimitProfileForSer
     distilled.push_query(mut target, "type", req.r#type.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetResourceLimitProfileForService", method: "ResourceLimitProfile/GetResourceLimitProfileForService", system: "dokploy-api", attributes: [("url.template", .Str("/resourceLimitProfile.forService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_limit_profile_for_service_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +141,7 @@ pub fn get_resource_limit_profile_servers(req: GetResourceLimitProfileServersReq
     let target: str = "/resourceLimitProfile.servers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetResourceLimitProfileServers", method: "ResourceLimitProfile/GetResourceLimitProfileServers", system: "dokploy-api", attributes: [("url.template", .Str("/resourceLimitProfile.servers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_limit_profile_servers_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +167,7 @@ pub fn list_resource_limit_profiles(req: ListResourceLimitProfilesRequest) -> st
     let target: str = "/resourceLimitProfile.all"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ListResourceLimitProfiles", method: "ResourceLimitProfile/ListResourceLimitProfiles", system: "dokploy-api", attributes: [("url.template", .Str("/resourceLimitProfile.all"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_limit_profiles_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +202,7 @@ pub fn set_resource_limit_profile_override(req: SetResourceLimitProfileOverrideR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SetResourceLimitProfileOverride", method: "ResourceLimitProfile/SetResourceLimitProfileOverride", system: "dokploy-api", attributes: [("url.template", .Str("/resourceLimitProfile.setOverride"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_resource_limit_profile_override_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -227,6 +234,7 @@ pub fn update_resource_limit_profile(req: UpdateResourceLimitProfileRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateResourceLimitProfile", method: "ResourceLimitProfile/UpdateResourceLimitProfile", system: "dokploy-api", attributes: [("url.template", .Str("/resourceLimitProfile.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_limit_profile_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

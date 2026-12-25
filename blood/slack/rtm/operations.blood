@@ -24,6 +24,7 @@ pub fn connect_rtm(req: ConnectRtmRequest) -> ConnectRtmResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.ConnectRtm", method: "Rtm/ConnectRtm", system: "slack-api", attributes: [("url.template", .Str("/rtm.connect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("batch_presence_aware", distilled.told(req.batch_presence_aware)), ("presence_sub", distilled.told(req.presence_sub))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ConnectRtmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn start_rtm(req: StartRtmRequest) -> StartRtmResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slack.StartRtm", method: "Rtm/StartRtm", system: "slack-api", attributes: [("url.template", .Str("/rtm.start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("simple_latest", distilled.told(req.simple_latest)), ("no_unreads", distilled.told(req.no_unreads)), ("mpim_aware", distilled.told(req.mpim_aware)), ("presence_sub", distilled.told(req.presence_sub)), ("batch_presence_aware", distilled.told(req.batch_presence_aware)), ("no_latest", distilled.told(req.no_latest)), ("include_locale", distilled.told(req.include_locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<StartRtmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

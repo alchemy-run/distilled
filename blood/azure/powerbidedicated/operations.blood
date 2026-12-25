@@ -27,6 +27,7 @@ pub fn check_capacity_name_availability(req: CheckCapacityNameAvailabilityReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Powerbidedicated.CheckCapacityNameAvailability", method: "Powerbidedicated/CheckCapacityNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PowerBIDedicated/locations/{location}/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CheckCapacityNameAvailabilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_auto_scale_v_core(req: CreateAutoScaleVCoreRequest) -> CreateAutoS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Powerbidedicated.CreateAutoScaleVCore", method: "Powerbidedicated/CreateAutoScaleVCore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/autoScaleVCores/{vcoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vcore_name", .Str(req.vcore_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vcoreName", distilled.to_value(req.vcore_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateAutoScaleVCoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn create_capacity(req: CreateCapacityRequest) -> CreateCapacityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Powerbidedicated.CreateCapacity", method: "Powerbidedicated/CreateCapacity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/capacities/{dedicatedCapacityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dedicated_capacity_name", .Str(req.dedicated_capacity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dedicatedCapacityName", distilled.to_value(req.dedicated_capacity_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_capacity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -113,6 +116,7 @@ pub fn delete_auto_scale_v_core(req: DeleteAutoScaleVCoreRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Powerbidedicated.DeleteAutoScaleVCore", method: "Powerbidedicated/DeleteAutoScaleVCore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/autoScaleVCores/{vcoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vcore_name", .Str(req.vcore_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vcoreName", distilled.to_value(req.vcore_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -140,6 +144,7 @@ pub fn delete_capacity(req: DeleteCapacityRequest) -> DeleteCapacityResponse
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Powerbidedicated.DeleteCapacity", method: "Powerbidedicated/DeleteCapacity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/capacities/{dedicatedCapacityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dedicated_capacity_name", .Str(req.dedicated_capacity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dedicatedCapacityName", distilled.to_value(req.dedicated_capacity_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_capacity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -160,6 +165,7 @@ pub fn get_auto_scale_v_core(req: GetAutoScaleVCoreRequest) -> GetAutoScaleVCore
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbidedicated.GetAutoScaleVCore", method: "Powerbidedicated/GetAutoScaleVCore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/autoScaleVCores/{vcoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vcore_name", .Str(req.vcore_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vcoreName", distilled.to_value(req.vcore_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAutoScaleVCoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -180,6 +186,7 @@ pub fn get_capacity_details(req: GetCapacityDetailsRequest) -> GetCapacityDetail
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbidedicated.GetCapacityDetails", method: "Powerbidedicated/GetCapacityDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/capacities/{dedicatedCapacityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dedicated_capacity_name", .Str(req.dedicated_capacity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dedicatedCapacityName", distilled.to_value(req.dedicated_capacity_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCapacityDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -200,6 +207,7 @@ pub fn list_auto_scale_v_core_by_resource_group(req: ListAutoScaleVCoreByResourc
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-01-01")? }
     let op = described(distilled.Operation { name: "Powerbidedicated.ListAutoScaleVCoreByResourceGroup", method: "Powerbidedicated/ListAutoScaleVCoreByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/autoScaleVCores")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AutoScaleVCoreListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -252,6 +260,7 @@ pub fn list_auto_scale_v_core_by_subscription(req: ListAutoScaleVCoreBySubscript
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-01-01")? }
     let op = described(distilled.Operation { name: "Powerbidedicated.ListAutoScaleVCoreBySubscription", method: "Powerbidedicated/ListAutoScaleVCoreBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PowerBIDedicated/autoScaleVCores")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AutoScaleVCoreListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -304,6 +313,7 @@ pub fn list_capacities(req: ListCapacitiesRequest) -> DedicatedCapacities
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-01-01")? }
     let op = described(distilled.Operation { name: "Powerbidedicated.ListCapacities", method: "Powerbidedicated/ListCapacities", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PowerBIDedicated/capacities")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DedicatedCapacities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -358,6 +368,7 @@ pub fn list_capacity_by_resource_group(req: ListCapacityByResourceGroupRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-01-01")? }
     let op = described(distilled.Operation { name: "Powerbidedicated.ListCapacityByResourceGroup", method: "Powerbidedicated/ListCapacityByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/capacities")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DedicatedCapacities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -409,6 +420,7 @@ pub fn list_capacity_skus(req: ListCapacitySkusRequest) -> SkuEnumerationForNewR
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbidedicated.ListCapacitySkus", method: "Powerbidedicated/ListCapacitySkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.PowerBIDedicated/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SkuEnumerationForNewResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -430,6 +442,7 @@ pub fn list_capacity_skus_for_capacity(req: ListCapacitySkusForCapacityRequest) 
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Powerbidedicated.ListCapacitySkusForCapacity", method: "Powerbidedicated/ListCapacitySkusForCapacity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/capacities/{dedicatedCapacityName}/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dedicated_capacity_name", .Str(req.dedicated_capacity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dedicatedCapacityName", distilled.to_value(req.dedicated_capacity_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SkuEnumerationForExistingResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -446,6 +459,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-01-01")? }
     let op = described(distilled.Operation { name: "Powerbidedicated.ListOperations", method: "Powerbidedicated/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.PowerBIDedicated/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -508,6 +522,7 @@ pub fn resume_capacity(req: ResumeCapacityRequest) -> ResumeCapacityResponse
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Powerbidedicated.ResumeCapacity", method: "Powerbidedicated/ResumeCapacity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/capacities/{dedicatedCapacityName}/resume")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dedicated_capacity_name", .Str(req.dedicated_capacity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dedicatedCapacityName", distilled.to_value(req.dedicated_capacity_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => resume_capacity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -536,6 +551,7 @@ pub fn suspend_capacity(req: SuspendCapacityRequest) -> SuspendCapacityResponse
     distilled.push_query(mut target, "api-version", "2021-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Powerbidedicated.SuspendCapacity", method: "Powerbidedicated/SuspendCapacity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/capacities/{dedicatedCapacityName}/suspend")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dedicated_capacity_name", .Str(req.dedicated_capacity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dedicatedCapacityName", distilled.to_value(req.dedicated_capacity_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => suspend_capacity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -564,6 +580,7 @@ pub fn update_auto_scale_v_core(req: UpdateAutoScaleVCoreRequest) -> UpdateAutoS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Powerbidedicated.UpdateAutoScaleVCore", method: "Powerbidedicated/UpdateAutoScaleVCore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/autoScaleVCores/{vcoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.vcore_name", .Str(req.vcore_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("vcoreName", distilled.to_value(req.vcore_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAutoScaleVCoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -600,6 +617,7 @@ pub fn update_capacity(req: UpdateCapacityRequest) -> UpdateCapacityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Powerbidedicated.UpdateCapacity", method: "Powerbidedicated/UpdateCapacity", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.PowerBIDedicated/capacities/{dedicatedCapacityName}")), ("azure.resource_provider.namespace", .Str("Microsoft.PowerBIDedicated")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.dedicated_capacity_name", .Str(req.dedicated_capacity_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("dedicatedCapacityName", distilled.to_value(req.dedicated_capacity_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_capacity_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

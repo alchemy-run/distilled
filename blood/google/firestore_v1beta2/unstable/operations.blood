@@ -36,6 +36,7 @@ pub fn create_projects_databases_collection_groups_indexes(req: CreateProjectsDa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.CreateProjectsDatabasesCollectionGroupsIndexes", method: "firestore/CreateProjectsDatabasesCollectionGroupsIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta2/{+parent}/indexes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_databases_collection_groups_indexes_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn delete_projects_databases_collection_groups_indexes(req: DeleteProjectsDa
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firestore.DeleteProjectsDatabasesCollectionGroupsIndexes", method: "firestore/DeleteProjectsDatabasesCollectionGroupsIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_databases_collection_groups_indexes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn export_documents_projects_databases(req: ExportDocumentsProjectsDatabases
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.ExportDocumentsProjectsDatabases", method: "firestore/ExportDocumentsProjectsDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta2/{+name}:exportDocuments")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_documents_projects_databases_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn get_projects_databases_collection_groups_fields(req: GetProjectsDatabases
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firestore.GetProjectsDatabasesCollectionGroupsFields", method: "firestore/GetProjectsDatabasesCollectionGroupsFields", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_databases_collection_groups_fields_match(f) }, { res, mode => distilled.json_body<GoogleFirestoreAdminV1beta2Field>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +175,7 @@ pub fn get_projects_databases_collection_groups_indexes(req: GetProjectsDatabase
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firestore.GetProjectsDatabasesCollectionGroupsIndexes", method: "firestore/GetProjectsDatabasesCollectionGroupsIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_databases_collection_groups_indexes_match(f) }, { res, mode => distilled.json_body<GoogleFirestoreAdminV1beta2Index>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -212,6 +217,7 @@ pub fn import_documents_projects_databases(req: ImportDocumentsProjectsDatabases
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.ImportDocumentsProjectsDatabases", method: "firestore/ImportDocumentsProjectsDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta2/{+name}:importDocuments")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_documents_projects_databases_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +261,7 @@ pub fn list_projects_databases_collection_groups_fields(req: ListProjectsDatabas
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firestore.ListProjectsDatabasesCollectionGroupsFields", method: "firestore/ListProjectsDatabasesCollectionGroupsFields", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta2/{+parent}/fields")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_databases_collection_groups_fields_match(f) }, { res, mode => distilled.json_body<GoogleFirestoreAdminV1beta2ListFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +316,7 @@ pub fn list_projects_databases_collection_groups_indexes(req: ListProjectsDataba
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firestore.ListProjectsDatabasesCollectionGroupsIndexes", method: "firestore/ListProjectsDatabasesCollectionGroupsIndexes", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta2/{+parent}/indexes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_databases_collection_groups_indexes_match(f) }, { res, mode => distilled.json_body<GoogleFirestoreAdminV1beta2ListIndexesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -371,6 +379,7 @@ pub fn patch_projects_databases_collection_groups_fields(req: PatchProjectsDatab
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firestore.PatchProjectsDatabasesCollectionGroupsFields", method: "firestore/PatchProjectsDatabasesCollectionGroupsFields", system: "gcp-api", attributes: [("gcp.client.service", .Str("firestore")), ("url.template", .Str("v1beta2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_databases_collection_groups_fields_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

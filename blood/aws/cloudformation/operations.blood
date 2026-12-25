@@ -28,6 +28,7 @@ pub fn activate_organizations_access(req: ActivateOrganizationsAccessInput) -> (
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ActivateOrganizationsAccess", method: "CloudFormation/ActivateOrganizationsAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_organizations_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn activate_type(req: ActivateTypeInput) -> ActivateTypeOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ActivateType", method: "CloudFormation/ActivateType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_type_match(f) }, { res, mode => aws.xml_body<ActivateTypeOutput>(res, ["ActivateTypeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn batch_describe_type_configurations(req: BatchDescribeTypeConfigurationsIn
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.BatchDescribeTypeConfigurations", method: "CloudFormation/BatchDescribeTypeConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_describe_type_configurations_match(f) }, { res, mode => aws.xml_body<BatchDescribeTypeConfigurationsOutput>(res, ["BatchDescribeTypeConfigurationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +149,7 @@ pub fn cancel_update_stack(req: CancelUpdateStackInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.CancelUpdateStack", method: "CloudFormation/CancelUpdateStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_update_stack_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +196,7 @@ pub fn continue_update_rollback(req: ContinueUpdateRollbackInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ContinueUpdateRollback", method: "CloudFormation/ContinueUpdateRollback", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => continue_update_rollback_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -259,6 +264,7 @@ pub fn create_change_set(req: CreateChangeSetInput) -> CreateChangeSetOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.CreateChangeSet", method: "CloudFormation/CreateChangeSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_change_set_match(f) }, { res, mode => aws.xml_body<CreateChangeSetOutput>(res, ["CreateChangeSetResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +302,7 @@ pub fn create_generated_template(req: CreateGeneratedTemplateInput) -> CreateGen
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.CreateGeneratedTemplate", method: "CloudFormation/CreateGeneratedTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_generated_template_match(f) }, { res, mode => aws.xml_body<CreateGeneratedTemplateOutput>(res, ["CreateGeneratedTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +359,7 @@ pub fn create_stack(req: CreateStackInput) -> CreateStackOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.CreateStack", method: "CloudFormation/CreateStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stack_match(f) }, { res, mode => aws.xml_body<CreateStackOutput>(res, ["CreateStackResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -403,6 +411,7 @@ pub fn create_stack_instances(req: CreateStackInstancesInput) -> CreateStackInst
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.CreateStackInstances", method: "CloudFormation/CreateStackInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stack_instances_match(f) }, { res, mode => aws.xml_body<CreateStackInstancesOutput>(res, ["CreateStackInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +443,7 @@ pub fn create_stack_refactor(req: CreateStackRefactorInput) -> CreateStackRefact
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.CreateStackRefactor", method: "CloudFormation/CreateStackRefactor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<CreateStackRefactorOutput>(res, ["CreateStackRefactorResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -477,6 +487,7 @@ pub fn create_stack_set(req: CreateStackSetInput) -> CreateStackSetOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.CreateStackSet", method: "CloudFormation/CreateStackSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stack_set_match(f) }, { res, mode => aws.xml_body<CreateStackSetOutput>(res, ["CreateStackSetResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +519,7 @@ pub fn deactivate_organizations_access(req: DeactivateOrganizationsAccessInput) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DeactivateOrganizationsAccess", method: "CloudFormation/DeactivateOrganizationsAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_organizations_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +561,7 @@ pub fn deactivate_type(req: DeactivateTypeInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DeactivateType", method: "CloudFormation/DeactivateType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deactivate_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +597,7 @@ pub fn delete_change_set(req: DeleteChangeSetInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DeleteChangeSet", method: "CloudFormation/DeleteChangeSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_change_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +628,7 @@ pub fn delete_generated_template(req: DeleteGeneratedTemplateInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DeleteGeneratedTemplate", method: "CloudFormation/DeleteGeneratedTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_generated_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +666,7 @@ pub fn delete_stack(req: DeleteStackInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DeleteStack", method: "CloudFormation/DeleteStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stack_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -695,6 +711,7 @@ pub fn delete_stack_instances(req: DeleteStackInstancesInput) -> DeleteStackInst
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DeleteStackInstances", method: "CloudFormation/DeleteStackInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stack_instances_match(f) }, { res, mode => aws.xml_body<DeleteStackInstancesOutput>(res, ["DeleteStackInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +746,7 @@ pub fn delete_stack_set(req: DeleteStackSetInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DeleteStackSet", method: "CloudFormation/DeleteStackSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stack_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +787,7 @@ pub fn delete_type_policy(req: DeleteTypePolicyInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DeleteTypePolicy", method: "CloudFormation/DeleteTypePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_type_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +833,7 @@ pub fn deregister_type(req: DeregisterTypeInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DeregisterType", method: "CloudFormation/DeregisterType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +860,7 @@ pub fn describe_account_limits(req: DescribeAccountLimitsInput) -> DescribeAccou
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeAccountLimits", method: "CloudFormation/DescribeAccountLimits", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeAccountLimitsOutput>(res, ["DescribeAccountLimitsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -909,6 +930,7 @@ pub fn describe_change_set(req: DescribeChangeSetInput) -> DescribeChangeSetOutp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeChangeSet", method: "CloudFormation/DescribeChangeSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_change_set_match(f) }, { res, mode => aws.xml_body<DescribeChangeSetOutput>(res, ["DescribeChangeSetResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +1001,7 @@ pub fn describe_change_set_hooks(req: DescribeChangeSetHooksInput) -> DescribeCh
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeChangeSetHooks", method: "CloudFormation/DescribeChangeSetHooks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_change_set_hooks_match(f) }, { res, mode => aws.xml_body<DescribeChangeSetHooksOutput>(res, ["DescribeChangeSetHooksResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1039,7 @@ pub fn describe_events(req: DescribeEventsInput) -> DescribeEventsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeEvents", method: "CloudFormation/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeEventsOutput>(res, ["DescribeEventsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1082,6 +1106,7 @@ pub fn describe_generated_template(req: DescribeGeneratedTemplateInput) -> Descr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeGeneratedTemplate", method: "CloudFormation/DescribeGeneratedTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_generated_template_match(f) }, { res, mode => aws.xml_body<DescribeGeneratedTemplateOutput>(res, ["DescribeGeneratedTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1138,7 @@ pub fn describe_organizations_access(req: DescribeOrganizationsAccessInput) -> D
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeOrganizationsAccess", method: "CloudFormation/DescribeOrganizationsAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organizations_access_match(f) }, { res, mode => aws.xml_body<DescribeOrganizationsAccessOutput>(res, ["DescribeOrganizationsAccessResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1175,7 @@ pub fn describe_publisher(req: DescribePublisherInput) -> DescribePublisherOutpu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribePublisher", method: "CloudFormation/DescribePublisher", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_publisher_match(f) }, { res, mode => aws.xml_body<DescribePublisherOutput>(res, ["DescribePublisherResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1177,6 +1204,7 @@ pub fn describe_resource_scan(req: DescribeResourceScanInput) -> DescribeResourc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeResourceScan", method: "CloudFormation/DescribeResourceScan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_scan_match(f) }, { res, mode => aws.xml_body<DescribeResourceScanOutput>(res, ["DescribeResourceScanResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1210,6 +1238,7 @@ pub fn describe_stack_drift_detection_status(req: DescribeStackDriftDetectionSta
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStackDriftDetectionStatus", method: "CloudFormation/DescribeStackDriftDetectionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeStackDriftDetectionStatusOutput>(res, ["DescribeStackDriftDetectionStatusResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1235,6 +1264,7 @@ pub fn describe_stack_events(req: DescribeStackEventsInput) -> DescribeStackEven
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStackEvents", method: "CloudFormation/DescribeStackEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeStackEventsOutput>(res, ["DescribeStackEventsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1303,6 +1333,7 @@ pub fn describe_stack_instance(req: DescribeStackInstanceInput) -> DescribeStack
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStackInstance", method: "CloudFormation/DescribeStackInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stack_instance_match(f) }, { res, mode => aws.xml_body<DescribeStackInstanceOutput>(res, ["DescribeStackInstanceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1331,6 +1362,7 @@ pub fn describe_stack_refactor(req: DescribeStackRefactorInput) -> DescribeStack
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStackRefactor", method: "CloudFormation/DescribeStackRefactor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stack_refactor_match(f) }, { res, mode => aws.xml_body<DescribeStackRefactorOutput>(res, ["DescribeStackRefactorResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1356,6 +1388,7 @@ pub fn describe_stack_resource(req: DescribeStackResourceInput) -> DescribeStack
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStackResource", method: "CloudFormation/DescribeStackResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeStackResourceOutput>(res, ["DescribeStackResourceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1388,6 +1421,7 @@ pub fn describe_stack_resource_drifts(req: DescribeStackResourceDriftsInput) -> 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStackResourceDrifts", method: "CloudFormation/DescribeStackResourceDrifts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeStackResourceDriftsOutput>(res, ["DescribeStackResourceDriftsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1439,6 +1473,7 @@ pub fn describe_stack_resources(req: DescribeStackResourcesInput) -> DescribeSta
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStackResources", method: "CloudFormation/DescribeStackResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DescribeStackResourcesOutput>(res, ["DescribeStackResourcesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1469,6 +1504,7 @@ pub fn describe_stacks(req: DescribeStacksInput) -> DescribeStacksOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStacks", method: "CloudFormation/DescribeStacks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stacks_match(f) }, { res, mode => aws.xml_body<DescribeStacksOutput>(res, ["DescribeStacksResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1537,6 +1573,7 @@ pub fn describe_stack_set(req: DescribeStackSetInput) -> DescribeStackSetOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStackSet", method: "CloudFormation/DescribeStackSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stack_set_match(f) }, { res, mode => aws.xml_body<DescribeStackSetOutput>(res, ["DescribeStackSetResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1571,6 +1608,7 @@ pub fn describe_stack_set_operation(req: DescribeStackSetOperationInput) -> Desc
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeStackSetOperation", method: "CloudFormation/DescribeStackSetOperation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stack_set_operation_match(f) }, { res, mode => aws.xml_body<DescribeStackSetOperationOutput>(res, ["DescribeStackSetOperationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1611,6 +1649,7 @@ pub fn describe_type(req: DescribeTypeInput) -> DescribeTypeOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeType", method: "CloudFormation/DescribeType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_type_match(f) }, { res, mode => aws.xml_body<DescribeTypeOutput>(res, ["DescribeTypeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1643,6 +1682,7 @@ pub fn describe_type_registration(req: DescribeTypeRegistrationInput) -> Describ
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DescribeTypeRegistration", method: "CloudFormation/DescribeTypeRegistration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_type_registration_match(f) }, { res, mode => aws.xml_body<DescribeTypeRegistrationOutput>(res, ["DescribeTypeRegistrationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1686,6 +1726,7 @@ pub fn detect_stack_drift(req: DetectStackDriftInput) -> DetectStackDriftOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DetectStackDrift", method: "CloudFormation/DetectStackDrift", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DetectStackDriftOutput>(res, ["DetectStackDriftResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1719,6 +1760,7 @@ pub fn detect_stack_resource_drift(req: DetectStackResourceDriftInput) -> Detect
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DetectStackResourceDrift", method: "CloudFormation/DetectStackResourceDrift", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<DetectStackResourceDriftOutput>(res, ["DetectStackResourceDriftResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1766,6 +1808,7 @@ pub fn detect_stack_set_drift(req: DetectStackSetDriftInput) -> DetectStackSetDr
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.DetectStackSetDrift", method: "CloudFormation/DetectStackSetDrift", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_stack_set_drift_match(f) }, { res, mode => aws.xml_body<DetectStackSetDriftOutput>(res, ["DetectStackSetDriftResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1794,6 +1837,7 @@ pub fn estimate_template_cost(req: EstimateTemplateCostInput) -> EstimateTemplat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.EstimateTemplateCost", method: "CloudFormation/EstimateTemplateCost", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<EstimateTemplateCostOutput>(res, ["EstimateTemplateCostResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1834,6 +1878,7 @@ pub fn execute_change_set(req: ExecuteChangeSetInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ExecuteChangeSet", method: "CloudFormation/ExecuteChangeSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_change_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1859,6 +1904,7 @@ pub fn execute_stack_refactor(req: ExecuteStackRefactorInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ExecuteStackRefactor", method: "CloudFormation/ExecuteStackRefactor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1888,6 +1934,7 @@ pub fn get_generated_template(req: GetGeneratedTemplateInput) -> GetGeneratedTem
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.GetGeneratedTemplate", method: "CloudFormation/GetGeneratedTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_generated_template_match(f) }, { res, mode => aws.xml_body<GetGeneratedTemplateOutput>(res, ["GetGeneratedTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1921,6 +1968,7 @@ pub fn get_hook_result(req: GetHookResultInput) -> GetHookResultOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.GetHookResult", method: "CloudFormation/GetHookResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hook_result_match(f) }, { res, mode => aws.xml_body<GetHookResultOutput>(res, ["GetHookResultResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1944,6 +1992,7 @@ pub fn get_stack_policy(req: GetStackPolicyInput) -> GetStackPolicyOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.GetStackPolicy", method: "CloudFormation/GetStackPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<GetStackPolicyOutput>(res, ["GetStackPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1974,6 +2023,7 @@ pub fn get_template(req: GetTemplateInput) -> GetTemplateOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.GetTemplate", method: "CloudFormation/GetTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_match(f) }, { res, mode => aws.xml_body<GetTemplateOutput>(res, ["GetTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2013,6 +2063,7 @@ pub fn get_template_summary(req: GetTemplateSummaryInput) -> GetTemplateSummaryO
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.GetTemplateSummary", method: "CloudFormation/GetTemplateSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_template_summary_match(f) }, { res, mode => aws.xml_body<GetTemplateSummaryOutput>(res, ["GetTemplateSummaryResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2048,6 +2099,7 @@ pub fn get_type_policy(req: GetTypePolicyInput) -> GetTypePolicyOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.GetTypePolicy", method: "CloudFormation/GetTypePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_type_policy_match(f) }, { res, mode => aws.xml_body<GetTypePolicyOutput>(res, ["GetTypePolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2092,6 +2144,7 @@ pub fn import_stacks_to_stack_set(req: ImportStacksToStackSetInput) -> ImportSta
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ImportStacksToStackSet", method: "CloudFormation/ImportStacksToStackSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_stacks_to_stack_set_match(f) }, { res, mode => aws.xml_body<ImportStacksToStackSetOutput>(res, ["ImportStacksToStackSetResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2123,6 +2176,7 @@ pub fn list_change_sets(req: ListChangeSetsInput) -> ListChangeSetsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListChangeSets", method: "CloudFormation/ListChangeSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListChangeSetsOutput>(res, ["ListChangeSetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2186,6 +2240,7 @@ pub fn list_exports(req: ListExportsInput) -> ListExportsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListExports", method: "CloudFormation/ListExports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListExportsOutput>(res, ["ListExportsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2244,6 +2299,7 @@ pub fn list_generated_templates(req: ListGeneratedTemplatesInput) -> ListGenerat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListGeneratedTemplates", method: "CloudFormation/ListGeneratedTemplates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListGeneratedTemplatesOutput>(res, ["ListGeneratedTemplatesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2325,6 +2381,7 @@ pub fn list_hook_results(req: ListHookResultsInput) -> ListHookResultsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListHookResults", method: "CloudFormation/ListHookResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hook_results_match(f) }, { res, mode => aws.xml_body<ListHookResultsOutput>(res, ["ListHookResultsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2353,6 +2410,7 @@ pub fn list_imports(req: ListImportsInput) -> ListImportsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListImports", method: "CloudFormation/ListImports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListImportsOutput>(res, ["ListImportsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2422,6 +2480,7 @@ pub fn list_resource_scan_related_resources(req: ListResourceScanRelatedResource
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListResourceScanRelatedResources", method: "CloudFormation/ListResourceScanRelatedResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_scan_related_resources_match(f) }, { res, mode => aws.xml_body<ListResourceScanRelatedResourcesOutput>(res, ["ListResourceScanRelatedResourcesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2500,6 +2559,7 @@ pub fn list_resource_scan_resources(req: ListResourceScanResourcesInput) -> List
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListResourceScanResources", method: "CloudFormation/ListResourceScanResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_scan_resources_match(f) }, { res, mode => aws.xml_body<ListResourceScanResourcesOutput>(res, ["ListResourceScanResourcesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2564,6 +2624,7 @@ pub fn list_resource_scans(req: ListResourceScansInput) -> ListResourceScansOutp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListResourceScans", method: "CloudFormation/ListResourceScans", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListResourceScansOutput>(res, ["ListResourceScansResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2638,6 +2699,7 @@ pub fn list_stack_instance_resource_drifts(req: ListStackInstanceResourceDriftsI
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStackInstanceResourceDrifts", method: "CloudFormation/ListStackInstanceResourceDrifts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stack_instance_resource_drifts_match(f) }, { res, mode => aws.xml_body<ListStackInstanceResourceDriftsOutput>(res, ["ListStackInstanceResourceDriftsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2675,6 +2737,7 @@ pub fn list_stack_instances(req: ListStackInstancesInput) -> ListStackInstancesO
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStackInstances", method: "CloudFormation/ListStackInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stack_instances_match(f) }, { res, mode => aws.xml_body<ListStackInstancesOutput>(res, ["ListStackInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2738,6 +2801,7 @@ pub fn list_stack_refactor_actions(req: ListStackRefactorActionsInput) -> ListSt
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStackRefactorActions", method: "CloudFormation/ListStackRefactorActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListStackRefactorActionsOutput>(res, ["ListStackRefactorActionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2795,6 +2859,7 @@ pub fn list_stack_refactors(req: ListStackRefactorsInput) -> ListStackRefactorsO
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStackRefactors", method: "CloudFormation/ListStackRefactors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListStackRefactorsOutput>(res, ["ListStackRefactorsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2853,6 +2918,7 @@ pub fn list_stack_resources(req: ListStackResourcesInput) -> ListStackResourcesO
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStackResources", method: "CloudFormation/ListStackResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListStackResourcesOutput>(res, ["ListStackResourcesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2915,6 +2981,7 @@ pub fn list_stacks(req: ListStacksInput) -> ListStacksOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStacks", method: "CloudFormation/ListStacks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListStacksOutput>(res, ["ListStacksResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2980,6 +3047,7 @@ pub fn list_stack_set_auto_deployment_targets(req: ListStackSetAutoDeploymentTar
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStackSetAutoDeploymentTargets", method: "CloudFormation/ListStackSetAutoDeploymentTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stack_set_auto_deployment_targets_match(f) }, { res, mode => aws.xml_body<ListStackSetAutoDeploymentTargetsOutput>(res, ["ListStackSetAutoDeploymentTargetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3015,6 +3083,7 @@ pub fn list_stack_set_operation_results(req: ListStackSetOperationResultsInput) 
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStackSetOperationResults", method: "CloudFormation/ListStackSetOperationResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stack_set_operation_results_match(f) }, { res, mode => aws.xml_body<ListStackSetOperationResultsOutput>(res, ["ListStackSetOperationResultsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3089,6 +3158,7 @@ pub fn list_stack_set_operations(req: ListStackSetOperationsInput) -> ListStackS
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStackSetOperations", method: "CloudFormation/ListStackSetOperations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stack_set_operations_match(f) }, { res, mode => aws.xml_body<ListStackSetOperationsOutput>(res, ["ListStackSetOperationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3163,6 +3233,7 @@ pub fn list_stack_sets(req: ListStackSetsInput) -> ListStackSetsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListStackSets", method: "CloudFormation/ListStackSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ListStackSetsOutput>(res, ["ListStackSetsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3230,6 +3301,7 @@ pub fn list_type_registrations(req: ListTypeRegistrationsInput) -> ListTypeRegis
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListTypeRegistrations", method: "CloudFormation/ListTypeRegistrations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_type_registrations_match(f) }, { res, mode => aws.xml_body<ListTypeRegistrationsOutput>(res, ["ListTypeRegistrationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3282,6 +3354,7 @@ pub fn list_types(req: ListTypesInput) -> ListTypesOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListTypes", method: "CloudFormation/ListTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_types_match(f) }, { res, mode => aws.xml_body<ListTypesOutput>(res, ["ListTypesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3353,6 +3426,7 @@ pub fn list_type_versions(req: ListTypeVersionsInput) -> ListTypeVersionsOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ListTypeVersions", method: "CloudFormation/ListTypeVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_type_versions_match(f) }, { res, mode => aws.xml_body<ListTypeVersionsOutput>(res, ["ListTypeVersionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3408,6 +3482,7 @@ pub fn publish_type(req: PublishTypeInput) -> PublishTypeOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.PublishType", method: "CloudFormation/PublishType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_type_match(f) }, { res, mode => aws.xml_body<PublishTypeOutput>(res, ["PublishTypeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3492,6 +3567,7 @@ pub fn put_type_policy(req: PutTypePolicyInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.PutTypePolicy", method: "CloudFormation/PutTypePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_type_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3532,6 +3608,7 @@ pub fn record_handler_progress(req: RecordHandlerProgressInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.RecordHandlerProgress", method: "CloudFormation/RecordHandlerProgress", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => record_handler_progress_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3567,6 +3644,7 @@ pub fn register_publisher(req: RegisterPublisherInput) -> RegisterPublisherOutpu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.RegisterPublisher", method: "CloudFormation/RegisterPublisher", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_publisher_match(f) }, { res, mode => aws.xml_body<RegisterPublisherOutput>(res, ["RegisterPublisherResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3618,6 +3696,7 @@ pub fn register_type(req: RegisterTypeInput) -> RegisterTypeOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.RegisterType", method: "CloudFormation/RegisterType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_type_match(f) }, { res, mode => aws.xml_body<RegisterTypeOutput>(res, ["RegisterTypeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3641,6 +3720,7 @@ pub fn remove_alias(req: RemoveAliasInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.RemoveAlias", method: "CloudFormation/RemoveAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3678,6 +3758,7 @@ pub fn rollback_stack(req: RollbackStackInput) -> RollbackStackOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.RollbackStack", method: "CloudFormation/RollbackStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_stack_match(f) }, { res, mode => aws.xml_body<RollbackStackOutput>(res, ["RollbackStackResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3713,6 +3794,7 @@ pub fn set_alias(req: SetAliasInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.SetAlias", method: "CloudFormation/SetAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3738,6 +3820,7 @@ pub fn set_stack_policy(req: SetStackPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.SetStackPolicy", method: "CloudFormation/SetStackPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3785,6 +3868,7 @@ pub fn set_type_configuration(req: SetTypeConfigurationInput) -> SetTypeConfigur
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.SetTypeConfiguration", method: "CloudFormation/SetTypeConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_type_configuration_match(f) }, { res, mode => aws.xml_body<SetTypeConfigurationOutput>(res, ["SetTypeConfigurationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3818,6 +3902,7 @@ pub fn set_type_default_version(req: SetTypeDefaultVersionInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.SetTypeDefaultVersion", method: "CloudFormation/SetTypeDefaultVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_type_default_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3849,6 +3934,7 @@ pub fn signal_resource(req: SignalResourceInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.SignalResource", method: "CloudFormation/SignalResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3878,6 +3964,7 @@ pub fn start_resource_scan(req: StartResourceScanInput) -> StartResourceScanOutp
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.StartResourceScan", method: "CloudFormation/StartResourceScan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_resource_scan_match(f) }, { res, mode => aws.xml_body<StartResourceScanOutput>(res, ["StartResourceScanResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3912,6 +3999,7 @@ pub fn stop_stack_set_operation(req: StopStackSetOperationInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.StopStackSetOperation", method: "CloudFormation/StopStackSetOperation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_stack_set_operation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3966,6 +4054,7 @@ pub fn test_type(req: TestTypeInput) -> TestTypeOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.TestType", method: "CloudFormation/TestType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_type_match(f) }, { res, mode => aws.xml_body<TestTypeOutput>(res, ["TestTypeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4005,6 +4094,7 @@ pub fn update_generated_template(req: UpdateGeneratedTemplateInput) -> UpdateGen
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.UpdateGeneratedTemplate", method: "CloudFormation/UpdateGeneratedTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_generated_template_match(f) }, { res, mode => aws.xml_body<UpdateGeneratedTemplateOutput>(res, ["UpdateGeneratedTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4062,6 +4152,7 @@ pub fn update_stack(req: UpdateStackInput) -> UpdateStackOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.UpdateStack", method: "CloudFormation/UpdateStack", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stack_match(f) }, { res, mode => aws.xml_body<UpdateStackOutput>(res, ["UpdateStackResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4123,6 +4214,7 @@ pub fn update_stack_instances(req: UpdateStackInstancesInput) -> UpdateStackInst
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.UpdateStackInstances", method: "CloudFormation/UpdateStackInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stack_instances_match(f) }, { res, mode => aws.xml_body<UpdateStackInstancesOutput>(res, ["UpdateStackInstancesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4191,6 +4283,7 @@ pub fn update_stack_set(req: UpdateStackSetInput) -> UpdateStackSetOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.UpdateStackSet", method: "CloudFormation/UpdateStackSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stack_set_match(f) }, { res, mode => aws.xml_body<UpdateStackSetOutput>(res, ["UpdateStackSetResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4227,6 +4320,7 @@ pub fn update_termination_protection(req: UpdateTerminationProtectionInput) -> U
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.UpdateTerminationProtection", method: "CloudFormation/UpdateTerminationProtection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<UpdateTerminationProtectionOutput>(res, ["UpdateTerminationProtectionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -4249,6 +4343,7 @@ pub fn validate_template(req: ValidateTemplateInput) -> ValidateTemplateOutput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudFormation.ValidateTemplate", method: "CloudFormation/ValidateTemplate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => aws.xml_body<ValidateTemplateOutput>(res, ["ValidateTemplateResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)

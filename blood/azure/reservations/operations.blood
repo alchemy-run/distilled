@@ -20,6 +20,7 @@ pub fn archive_reservation(req: ArchiveReservationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Reservations.ArchiveReservation", method: "Reservations/ArchiveReservation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/archive")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone())), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id)), ("reservationId", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn get_applied_reservation_list(req: GetAppliedReservationListRequest) -> Ap
     distilled.push_query(mut target, "api-version", "2022-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reservations.GetAppliedReservationList", method: "Reservations/GetAppliedReservationList", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Capacity/appliedReservations")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppliedReservations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn get_catalog(req: GetCatalogRequest) -> CatalogsResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Reservations.GetCatalog", method: "Reservations/GetCatalog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Capacity/catalogs")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("reservedResourceType", distilled.told(req.reserved_resource_type)), ("location", distilled.told(req.location)), ("publisherId", distilled.told(req.publisher_id)), ("offerId", distilled.told(req.offer_id)), ("planId", distilled.told(req.plan_id)), ("$$filter", distilled.told(req.filter)), ("$$skip", distilled.told(req.skip)), ("$$take", distilled.told(req.take)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CatalogsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -137,6 +140,7 @@ pub fn get_reservation(req: GetReservationRequest) -> GetReservationResponse
     distilled.push_query(mut target, "api-version", "2022-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reservations.GetReservation", method: "Reservations/GetReservation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone())), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id)), ("reservationId", distilled.to_value(req.reservation_id)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetReservationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -156,6 +160,7 @@ pub fn get_reservation_order(req: GetReservationOrderRequest) -> GetReservationO
     distilled.push_query(mut target, "api-version", "2022-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Reservations.GetReservationOrder", method: "Reservations/GetReservationOrder", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetReservationOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn list_operation(req: ListOperationRequest) -> OperationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Reservations.ListOperation", method: "Reservations/ListOperation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +231,7 @@ pub fn list_reservation(req: ListReservationRequest) -> ReservationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Reservations.ListReservation", method: "Reservations/ListReservation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReservationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -294,6 +301,7 @@ pub fn list_reservation_all(req: ListReservationAllRequest) -> ReservationsListR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Reservations.ListReservationAll", method: "Reservations/ListReservationAll", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservations")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("refreshSummary", distilled.told(req.refresh_summary)), ("$$skiptoken", distilled.told(req.skiptoken)), ("selectedState", distilled.told(req.selected_state)), ("take", distilled.told(req.take)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReservationsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -345,6 +353,7 @@ pub fn list_reservation_order(req: ListReservationOrderRequest) -> ReservationOr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Reservations.ListReservationOrder", method: "Reservations/ListReservationOrder", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReservationOrderList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -399,6 +408,7 @@ pub fn list_reservation_revisions(req: ListReservationRevisionsRequest) -> Reser
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-11-01")? }
     let op = described(distilled.Operation { name: "Reservations.ListReservationRevisions", method: "Reservations/ListReservationRevisions", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/revisions")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone())), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id)), ("reservationId", distilled.to_value(req.reservation_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReservationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -457,6 +467,7 @@ pub fn merge_reservation(req: MergeReservationRequest) -> Vec<ReservationRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.MergeReservation", method: "Reservations/MergeReservation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/merge")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<ReservationResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -488,6 +499,7 @@ pub fn post_calculate_exchange(req: PostCalculateExchangeRequest) -> CalculateEx
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.PostCalculateExchange", method: "Reservations/PostCalculateExchange", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/calculateExchange")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => post_calculate_exchange_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -513,6 +525,7 @@ pub fn post_calculate_refund(req: PostCalculateRefundRequest) -> CalculateRefund
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.PostCalculateRefund", method: "Reservations/PostCalculateRefund", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/calculateRefund")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CalculateRefundResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -544,6 +557,7 @@ pub fn post_exchange(req: PostExchangeRequest) -> ExchangeOperationResultRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.PostExchange", method: "Reservations/PostExchange", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/exchange")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => post_exchange_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -575,6 +589,7 @@ pub fn post_return(req: PostReturnRequest) -> PostReturnResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.PostReturn", method: "Reservations/PostReturn", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/return")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => post_return_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -609,6 +624,7 @@ pub fn reservation_available_scopes(req: ReservationAvailableScopesRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.ReservationAvailableScopes", method: "Reservations/ReservationAvailableScopes", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/availableScopes")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone())), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id)), ("reservationId", distilled.to_value(req.reservation_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => reservation_available_scopes_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -632,6 +648,7 @@ pub fn reservation_order_calculate(req: ReservationOrderCalculateRequest) -> Cal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.ReservationOrderCalculate", method: "Reservations/ReservationOrderCalculate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/calculatePrice")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CalculatePriceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -656,6 +673,7 @@ pub fn reservation_order_change_directory(req: ReservationOrderChangeDirectoryRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.ReservationOrderChangeDirectory", method: "Reservations/ReservationOrderChangeDirectory", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/changeDirectory")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ChangeDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -689,6 +707,7 @@ pub fn reservation_order_purchase(req: ReservationOrderPurchaseRequest) -> Reser
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.ReservationOrderPurchase", method: "Reservations/ReservationOrderPurchase", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => reservation_order_purchase_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -713,6 +732,7 @@ pub fn reservation_split(req: ReservationSplitRequest) -> Vec<ReservationRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.ReservationSplit", method: "Reservations/ReservationSplit", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/split")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vec<ReservationResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -732,6 +752,7 @@ pub fn unarchive_reservation(req: UnarchiveReservationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Reservations.UnarchiveReservation", method: "Reservations/UnarchiveReservation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}/unarchive")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone())), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id)), ("reservationId", distilled.to_value(req.reservation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -765,6 +786,7 @@ pub fn update_reservation(req: UpdateReservationRequest) -> UpdateReservationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Reservations.UpdateReservation", method: "Reservations/UpdateReservation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Capacity/reservationOrders/{reservationOrderId}/reservations/{reservationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Capacity")), ("azure.reservation_order_id", .Str(req.reservation_order_id.clone())), ("azure.reservation_id", .Str(req.reservation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reservationOrderId", distilled.to_value(req.reservation_order_id)), ("reservationId", distilled.to_value(req.reservation_id))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_reservation_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

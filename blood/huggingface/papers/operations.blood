@@ -23,6 +23,7 @@ pub fn claim_paper_authorship(req: ClaimPaperAuthorshipRequest) -> ClaimPaperAut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ClaimPaperAuthorship", method: "Papers/ClaimPaperAuthorship", system: "huggingface-api", attributes: [("url.template", .Str("/api/settings/papers/claim"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ClaimPaperAuthorshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn get_daily_papers(req: GetDailyPapersRequest) -> Vec<GetDailyPapersRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetDailyPapers", method: "Papers/GetDailyPapers", system: "huggingface-api", attributes: [("url.template", .Str("/api/daily_papers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("p", distilled.told(req.p)), ("limit", distilled.told(req.limit)), ("date", distilled.told(req.date)), ("week", distilled.told(req.week)), ("month", distilled.told(req.month)), ("submitter", distilled.told(req.submitter)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<GetDailyPapersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn get_paper(req: GetPaperRequest) -> GetPaperResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetPaper", method: "Papers/GetPaper", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/{paperId}")), ("huggingface.paper_id", .Str(req.paper_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paperId", distilled.to_value(req.paper_id)), ("field", distilled.told(req.field))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetPaperResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn index_paper(req: IndexPaperRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.IndexPaper", method: "Papers/IndexPaper", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/index"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -117,6 +121,7 @@ pub fn list_papers(req: ListPapersRequest) -> Vec<ListPapersResponseBodyItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListPapers", method: "Papers/ListPapers", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<ListPapersResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn search_papers(req: SearchPapersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.SearchPapers", method: "Papers/SearchPapers", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn update_paper_links(req: UpdatePaperLinksRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdatePaperLinks", method: "Papers/UpdatePaperLinks", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/{paperId}/links")), ("huggingface.paper_id", .Str(req.paper_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paperId", distilled.to_value(req.paper_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -186,6 +193,7 @@ pub fn update_paper_media(req: UpdatePaperMediaRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdatePaperMedia", method: "Papers/UpdatePaperMedia", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/{paperId}/media")), ("huggingface.paper_id", .Str(req.paper_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paperId", distilled.to_value(req.paper_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

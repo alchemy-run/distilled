@@ -41,6 +41,7 @@ pub fn batch_get_assets_history_organizations(req: BatchGetAssetsHistoryOrganiza
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudasset.BatchGetAssetsHistoryOrganizations", method: "cloudasset/BatchGetAssetsHistoryOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudasset")), ("url.template", .Str("v1beta1/{+parent}:batchGetAssetsHistory")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("assetNames", distilled.told(req.asset_names)), ("parent", distilled.to_value(req.parent)), ("readTimeWindow.endTime", distilled.told(req.read_time_window_end_time)), ("contentType", distilled.told(req.content_type)), ("readTimeWindow.startTime", distilled.told(req.read_time_window_start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_assets_history_organizations_match(f) }, { res, mode => distilled.json_body<BatchGetAssetsHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn batch_get_assets_history_projects(req: BatchGetAssetsHistoryProjectsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudasset.BatchGetAssetsHistoryProjects", method: "cloudasset/BatchGetAssetsHistoryProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudasset")), ("url.template", .Str("v1beta1/{+parent}:batchGetAssetsHistory")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("contentType", distilled.told(req.content_type)), ("parent", distilled.to_value(req.parent)), ("assetNames", distilled.told(req.asset_names)), ("readTimeWindow.startTime", distilled.told(req.read_time_window_start_time)), ("readTimeWindow.endTime", distilled.told(req.read_time_window_end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_assets_history_projects_match(f) }, { res, mode => distilled.json_body<BatchGetAssetsHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn export_assets_folders(req: ExportAssetsFoldersRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudasset.ExportAssetsFolders", method: "cloudasset/ExportAssetsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudasset")), ("url.template", .Str("v1beta1/{+parent}:exportAssets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_assets_folders_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +178,7 @@ pub fn export_assets_organizations(req: ExportAssetsOrganizationsRequest) -> Ope
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudasset.ExportAssetsOrganizations", method: "cloudasset/ExportAssetsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudasset")), ("url.template", .Str("v1beta1/{+parent}:exportAssets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_assets_organizations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +225,7 @@ pub fn export_assets_projects(req: ExportAssetsProjectsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudasset.ExportAssetsProjects", method: "cloudasset/ExportAssetsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudasset")), ("url.template", .Str("v1beta1/{+parent}:exportAssets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_assets_projects_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +257,7 @@ pub fn get_folders_operations(req: GetFoldersOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudasset.GetFoldersOperations", method: "cloudasset/GetFoldersOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudasset")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_folders_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +287,7 @@ pub fn get_organizations_operations(req: GetOrganizationsOperationsRequest) -> O
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudasset.GetOrganizationsOperations", method: "cloudasset/GetOrganizationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudasset")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +317,7 @@ pub fn get_projects_operations(req: GetProjectsOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudasset.GetProjectsOperations", method: "cloudasset/GetProjectsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudasset")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

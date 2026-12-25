@@ -36,6 +36,7 @@ priv fn list_namespace_objects_linked(req: ListNamespaceObjectsRequest) -> (Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaceObjects", method: "DurableObjects/ListNamespaceObjects", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/durable_objects/namespaces/{id}/objects")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_namespace_objects_match(f) }, { res, mode => list_namespace_objects_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +115,7 @@ priv fn list_namespaces_linked(req: ListNamespacesRequest) -> (Option<Vec<Worker
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListNamespaces", method: "DurableObjects/ListNamespaces", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/durable_objects/namespaces")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_namespaces_match(f) }, { res, mode => list_namespaces_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +187,7 @@ pub fn query_namespace(req: QueryNamespaceRequest) -> QueryNamespaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.QueryNamespace", method: "DurableObjects/QueryNamespace", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/durable_objects/namespaces/{id}/query/v2")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<QueryNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

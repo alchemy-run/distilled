@@ -25,6 +25,7 @@ pub fn append_block_children(req: AppendBlockChildrenRequest) -> AppendBlockChil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.AppendBlockChildren", method: "Blocks/AppendBlockChildren", system: "notion-api", attributes: [("url.template", .Str("/v1/blocks/{block_id}/children")), ("notion.block_id", .Str(req.block_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<AppendBlockChildrenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_block(req: DeleteBlockRequest) -> DeleteBlockResponseBody
     distilled.push_label(mut target, "block_id", req.block_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Notion.DeleteBlock", method: "Blocks/DeleteBlock", system: "notion-api", attributes: [("url.template", .Str("/v1/blocks/{block_id}")), ("notion.block_id", .Str(req.block_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<DeleteBlockResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn get_block(req: GetBlockRequest) -> GetBlockResponseBody
     distilled.push_label(mut target, "block_id", req.block_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetBlock", method: "Blocks/GetBlock", system: "notion-api", attributes: [("url.template", .Str("/v1/blocks/{block_id}")), ("notion.block_id", .Str(req.block_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<GetBlockResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn list_block_children(req: ListBlockChildrenRequest) -> ListBlockChildrenRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.ListBlockChildren", method: "Blocks/ListBlockChildren", system: "notion-api", attributes: [("url.template", .Str("/v1/blocks/{block_id}/children")), ("notion.block_id", .Str(req.block_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id)), ("start_cursor", distilled.told(req.start_cursor)), ("page_size", distilled.told(req.page_size))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<ListBlockChildrenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -129,6 +133,7 @@ pub fn update_block(req: UpdateBlockRequest) -> UpdateBlockResponseBody
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Notion.UpdateBlock", method: "Blocks/UpdateBlock", system: "notion-api", attributes: [("url.template", .Str("/v1/blocks/{block_id}")), ("notion.block_id", .Str(req.block_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("block_id", distilled.to_value(req.block_id))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<UpdateBlockResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

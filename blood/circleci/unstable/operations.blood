@@ -30,6 +30,7 @@ pub fn delete_notification_links(req: DeleteNotificationLinksRequest) -> ()
     distilled.push_query(mut target, "filter[user_id]", req.filter_user_id_)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Circleci.DeleteNotificationLinks", method: "CircleCI/DeleteNotificationLinks", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/notification/links"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[connection_type]", distilled.to_value(req.filter_connection_type_)), ("filter[team_id]", distilled.to_value(req.filter_team_id_)), ("filter[user_id]", distilled.to_value(req.filter_user_id_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn generate_config_prompt(req: GenerateConfigPromptRequest) -> GenerateConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.GenerateConfigPrompt", method: "CircleCI/GenerateConfigPrompt", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/configs/generate-prompt"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_config_prompt_match(f) }, { res, mode => distilled.json_body<GenerateConfigPromptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn get_deploy_component(req: GetDeployComponentRequest) -> GetDeployComponen
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.GetDeployComponent", method: "CircleCI/GetDeployComponent", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/deploy/components/{id}")), ("circleci.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deploy_component_match(f) }, { res, mode => distilled.json_body<GetDeployComponentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn get_deploy_environment(req: GetDeployEnvironmentRequest) -> GetDeployEnvi
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.GetDeployEnvironment", method: "CircleCI/GetDeployEnvironment", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/deploy/environments/{id}")), ("circleci.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deploy_environment_match(f) }, { res, mode => distilled.json_body<GetDeployEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +167,7 @@ pub fn get_deploy_settings(req: GetDeploySettingsRequest) -> GetDeploySettingsRe
     distilled.push_query(mut target, "filter[project_id]", req.filter_project_id_)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.GetDeploySettings", method: "CircleCI/GetDeploySettings", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/deploy/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[project_id]", distilled.to_value(req.filter_project_id_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deploy_settings_match(f) }, { res, mode => distilled.json_body<GetDeploySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +199,7 @@ pub fn get_job_test_atoms(req: GetJobTestAtomsRequest, f: ([u8]) -> () fails E) 
     target.push("/test-atoms")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Circleci.GetJobTestAtoms", method: "CircleCI/GetJobTestAtoms", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/jobs/{id}/test-atoms")), ("circleci.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_job_test_atoms_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -225,6 +231,7 @@ pub fn get_job_testsuite_metadata(req: GetJobTestsuiteMetadataRequest, f: ([u8])
     target.push("/testsuite-metadata")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Circleci.GetJobTestsuiteMetadata", method: "CircleCI/GetJobTestsuiteMetadata", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/jobs/{id}/testsuite-metadata")), ("circleci.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_job_testsuite_metadata_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -263,6 +270,7 @@ pub fn get_webhook_delivery(req: GetWebhookDeliveryRequest) -> GetWebhookDeliver
     distilled.push_query(mut target, "filter[webhook_endpoint_id]", req.filter_webhook_endpoint_id_)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.GetWebhookDelivery", method: "CircleCI/GetWebhookDelivery", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/webhook/deliveries/{id}")), ("circleci.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("filter[webhook_endpoint_id]", distilled.to_value(req.filter_webhook_endpoint_id_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_delivery_match(f) }, { res, mode => distilled.json_body<GetWebhookDeliveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +312,7 @@ pub fn list_deploy_components(req: ListDeployComponentsRequest) -> ListDeployCom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.ListDeployComponents", method: "CircleCI/ListDeployComponents", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/deploy/components"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[org_id]", distilled.to_value(req.filter_org_id_)), ("filter[project_id]", distilled.told(req.filter_project_id_)), ("page[cursor]", distilled.told(req.page_cursor_)), ("page[limit]", distilled.told(req.page_limit_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deploy_components_match(f) }, { res, mode => distilled.json_body<ListDeployComponentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +390,7 @@ pub fn list_deploy_component_versions(req: ListDeployComponentVersionsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.ListDeployComponentVersions", method: "CircleCI/ListDeployComponentVersions", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/deploy/components/{id}/versions")), ("circleci.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("filter[environment_id]", distilled.told(req.filter_environment_id_)), ("page[cursor]", distilled.told(req.page_cursor_)), ("page[limit]", distilled.told(req.page_limit_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deploy_component_versions_match(f) }, { res, mode => distilled.json_body<ListDeployComponentVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -459,6 +469,7 @@ pub fn list_deploy_deployments(req: ListDeployDeploymentsRequest) -> ListDeployD
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.ListDeployDeployments", method: "CircleCI/ListDeployDeployments", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/deploy/deployments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[label]", distilled.told(req.filter_label_)), ("filter[org_id]", distilled.to_value(req.filter_org_id_)), ("page[cursor]", distilled.told(req.page_cursor_)), ("page[limit]", distilled.told(req.page_limit_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deploy_deployments_match(f) }, { res, mode => distilled.json_body<ListDeployDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +541,7 @@ pub fn list_deploy_environments(req: ListDeployEnvironmentsRequest) -> ListDeplo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.ListDeployEnvironments", method: "CircleCI/ListDeployEnvironments", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/deploy/environments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[org_id]", distilled.to_value(req.filter_org_id_)), ("page[cursor]", distilled.told(req.page_cursor_)), ("page[limit]", distilled.told(req.page_limit_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deploy_environments_match(f) }, { res, mode => distilled.json_body<ListDeployEnvironmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +624,7 @@ pub fn list_notification_links(req: ListNotificationLinksRequest) -> ListNotific
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.ListNotificationLinks", method: "CircleCI/ListNotificationLinks", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/notification/links"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[connection_type]", distilled.told(req.filter_connection_type_)), ("filter[team_id]", distilled.told(req.filter_team_id_)), ("filter[user_id]", distilled.to_value(req.filter_user_id_)), ("page[cursor]", distilled.told(req.page_cursor_)), ("page[limit]", distilled.told(req.page_limit_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_links_match(f) }, { res, mode => distilled.json_body<ListNotificationLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +701,7 @@ pub fn list_run_facet_values(req: ListRunFacetValuesRequest) -> ListRunFacetValu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.ListRunFacetValues", method: "CircleCI/ListRunFacetValues", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/runs/facet-values"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[facet]", distilled.to_value(req.filter_facet_)), ("filter[project_id]", distilled.to_value(req.filter_project_id_)), ("page[cursor]", distilled.told(req.page_cursor_)), ("page[limit]", distilled.told(req.page_limit_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_run_facet_values_match(f) }, { res, mode => distilled.json_body<ListRunFacetValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +775,7 @@ pub fn list_test_flakes(req: ListTestFlakesRequest) -> ListTestFlakesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.ListTestFlakes", method: "CircleCI/ListTestFlakes", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/test-flakes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[project_id]", distilled.to_value(req.filter_project_id_)), ("page[cursor]", distilled.told(req.page_cursor_)), ("page[limit]", distilled.told(req.page_limit_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_flakes_match(f) }, { res, mode => distilled.json_body<ListTestFlakesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +846,7 @@ pub fn list_test_results(req: ListTestResultsRequest) -> ListTestResultsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.ListTestResults", method: "CircleCI/ListTestResults", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/test-results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[job_id]", distilled.to_value(req.filter_job_id_)), ("page[cursor]", distilled.told(req.page_cursor_)), ("page[limit]", distilled.told(req.page_limit_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_results_match(f) }, { res, mode => distilled.json_body<ListTestResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -919,6 +935,7 @@ pub fn list_webhook_deliveries(req: ListWebhookDeliveriesRequest) -> ListWebhook
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Circleci.ListWebhookDeliveries", method: "CircleCI/ListWebhookDeliveries", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/webhook/deliveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter[current_outcome]", distilled.told(req.filter_current_outcome_)), ("filter[event_type]", distilled.told(req.filter_event_type_)), ("filter[from]", distilled.told(req.filter_from_)), ("filter[to]", distilled.told(req.filter_to_)), ("filter[webhook_endpoint_id]", distilled.to_value(req.filter_webhook_endpoint_id_)), ("page[cursor]", distilled.told(req.page_cursor_)), ("page[limit]", distilled.told(req.page_limit_))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_webhook_deliveries_match(f) }, { res, mode => distilled.json_body<ListWebhookDeliveriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -998,6 +1015,7 @@ pub fn query_analysis_charges(req: QueryAnalysisChargesRequest) -> QueryAnalysis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.QueryAnalysisCharges", method: "CircleCI/QueryAnalysisCharges", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/analysis/charges"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_analysis_charges_match(f) }, { res, mode => distilled.json_body<QueryAnalysisChargesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1033,6 +1051,7 @@ pub fn query_analysis_test_jobs(req: QueryAnalysisTestJobsRequest) -> QueryAnaly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.QueryAnalysisTestJobs", method: "CircleCI/QueryAnalysisTestJobs", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/analysis/test-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_analysis_test_jobs_match(f) }, { res, mode => distilled.json_body<QueryAnalysisTestJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1079,6 +1098,7 @@ pub fn query_analysis_tests(req: QueryAnalysisTestsRequest) -> QueryAnalysisTest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.QueryAnalysisTests", method: "CircleCI/QueryAnalysisTests", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/analysis/tests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_analysis_tests_match(f) }, { res, mode => distilled.json_body<QueryAnalysisTestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1128,6 +1148,7 @@ pub fn query_analysis_usage(req: QueryAnalysisUsageRequest) -> QueryAnalysisUsag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.QueryAnalysisUsage", method: "CircleCI/QueryAnalysisUsage", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/analysis/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_analysis_usage_match(f) }, { res, mode => distilled.json_body<QueryAnalysisUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1199,7 @@ pub fn query_metric_counts(req: QueryMetricCountsRequest) -> QueryMetricCountsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.QueryMetricCounts", method: "CircleCI/QueryMetricCounts", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/metric/counts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_metric_counts_match(f) }, { res, mode => distilled.json_body<QueryMetricCountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1230,6 +1252,7 @@ pub fn query_metric_distributions(req: QueryMetricDistributionsRequest) -> Query
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.QueryMetricDistributions", method: "CircleCI/QueryMetricDistributions", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/metric/distributions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_metric_distributions_match(f) }, { res, mode => distilled.json_body<QueryMetricDistributionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1285,6 +1308,7 @@ pub fn rollback_project(req: RollbackProjectRequest) -> RollbackProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.RollbackProject", method: "CircleCI/RollbackProject", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/projects/{id}/rollback")), ("circleci.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_project_match(f) }, { res, mode => distilled.json_body<RollbackProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1335,6 +1359,7 @@ pub fn search_run_facet_values(req: SearchRunFacetValuesRequest) -> SearchRunFac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.SearchRunFacetValues", method: "CircleCI/SearchRunFacetValues", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/runs/facet-values/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_run_facet_values_match(f) }, { res, mode => distilled.json_body<SearchRunFacetValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1374,6 +1399,7 @@ pub fn search_test_flakes(req: SearchTestFlakesRequest) -> SearchTestFlakesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.SearchTestFlakes", method: "CircleCI/SearchTestFlakes", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/test-flakes/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_test_flakes_match(f) }, { res, mode => distilled.json_body<SearchTestFlakesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1411,6 +1437,7 @@ pub fn search_test_results(req: SearchTestResultsRequest) -> SearchTestResultsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.SearchTestResults", method: "CircleCI/SearchTestResults", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/test-results/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_test_results_match(f) }, { res, mode => distilled.json_body<SearchTestResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1450,6 +1477,7 @@ pub fn send_tool_feedback(req: SendToolFeedbackRequest) -> SendToolFeedbackRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.SendToolFeedback", method: "CircleCI/SendToolFeedback", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/tool/send-feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_tool_feedback_match(f) }, { res, mode => distilled.json_body<SendToolFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1485,6 +1513,7 @@ pub fn set_webhook_endpoint_payload_version(req: SetWebhookEndpointPayloadVersio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Circleci.SetWebhookEndpointPayloadVersion", method: "CircleCI/SetWebhookEndpointPayloadVersion", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/webhook/endpoints/{id}/set-payload-version")), ("circleci.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_webhook_endpoint_payload_version_match(f) }, { res, mode => distilled.json_body<SetWebhookEndpointPayloadVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1527,6 +1556,7 @@ pub fn validate_deploy_hook(req: ValidateDeployHookRequest) -> ()
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Circleci.ValidateDeployHook", method: "CircleCI/ValidateDeployHook", system: "circleci-api", attributes: [("url.template", .Str("/api/v3/deploy/hooks/{id}/validate")), ("circleci.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_deploy_hook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

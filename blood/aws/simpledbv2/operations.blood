@@ -28,6 +28,7 @@ pub fn get_export(req: GetExportRequest) -> GetExportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SimpleDBv2.GetExport", method: "SimpleDBv2/GetExport", system: "aws-api", attributes: [("url.template", .Str("/v2/GetExport"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_match(f) }, { res, mode => distilled.json_body<GetExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn list_exports(req: ListExportsRequest) -> ListExportsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SimpleDBv2.ListExports", method: "SimpleDBv2/ListExports", system: "aws-api", attributes: [("url.template", .Str("/v2/ListExports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_exports_match(f) }, { res, mode => distilled.json_body<ListExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +141,7 @@ pub fn start_domain_export(req: StartDomainExportRequest) -> StartDomainExportRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SimpleDBv2.StartDomainExport", method: "SimpleDBv2/StartDomainExport", system: "aws-api", attributes: [("url.template", .Str("/v2/StartDomainExport"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_domain_export_match(f) }, { res, mode => distilled.json_body<StartDomainExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

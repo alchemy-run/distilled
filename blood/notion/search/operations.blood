@@ -28,6 +28,7 @@ pub fn search_by_title(req: SearchByTitleRequest) -> PageOrDataSourceListRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.SearchByTitle", method: "Search/SearchByTitle", system: "notion-api", attributes: [("url.template", .Str("/v1/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter_properties", distilled.told(req.filter_properties))], [], ["plain_text"], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<PageOrDataSourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

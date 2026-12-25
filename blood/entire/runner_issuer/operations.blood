@@ -16,6 +16,7 @@ pub fn get_runner_issuer_discovery(req: GetRunnerIssuerDiscoveryRequest) -> Disc
     let target: str = "/api/v1/runner/.well-known/openid-configuration"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRunnerIssuerDiscovery", method: "RunnerIssuer/GetRunnerIssuerDiscovery", system: "entire-api", attributes: [("url.template", .Str("/api/v1/runner/.well-known/openid-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DiscoveryDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn get_runner_issuer_jwks(req: GetRunnerIssuerJWKSRequest) -> JSONWebKeySet
     let target: str = "/api/v1/runner/.well-known/jwks.json"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetRunnerIssuerJWKS", method: "RunnerIssuer/GetRunnerIssuerJWKS", system: "entire-api", attributes: [("url.template", .Str("/api/v1/runner/.well-known/jwks.json"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<JSONWebKeySet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

@@ -23,6 +23,7 @@ pub fn bulk_delete_origin_cloud_regions(req: BulkDeleteOriginCloudRegionsRequest
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteOriginCloudRegions", method: "Cache/BulkDeleteOriginCloudRegions", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin/cloud_regions/batch")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteOriginCloudRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn bulk_delete_origin_cloud_regions_v1(req: BulkDeleteOriginCloudRegionsV1Re
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteOriginCloudRegionsV1", method: "Cache/BulkDeleteOriginCloudRegionsV1", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_cloud_regions/batch")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteOriginCloudRegionsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn bulk_edit_origin_cloud_regions_v1(req: BulkEditOriginCloudRegionsV1Reques
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkEditOriginCloudRegionsV1", method: "Cache/BulkEditOriginCloudRegionsV1", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_cloud_regions/batch")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkEditOriginCloudRegionsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn bulk_replace_origin_cloud_regions(req: BulkReplaceOriginCloudRegionsReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkReplaceOriginCloudRegions", method: "Cache/BulkReplaceOriginCloudRegions", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin/cloud_regions/batch")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkReplaceOriginCloudRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn clear_settings_reserve(req: ClearSettingsReserveRequest) -> ClearSettings
     target.push("/cache/cache_reserve_clear")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.ClearSettingsReserve", method: "Cache/ClearSettingsReserve", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/cache_reserve_clear")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ClearSettingsReserveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn create_origin_cloud_region_v1(req: CreateOriginCloudRegionV1Request) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateOriginCloudRegionV1", method: "Cache/CreateOriginCloudRegionV1", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_cloud_regions")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateOriginCloudRegionV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -166,6 +172,7 @@ pub fn create_settings_smart_tiered_cache(req: CreateSettingsSmartTieredCacheReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSettingsSmartTieredCache", method: "Cache/CreateSettingsSmartTieredCache", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/tiered_cache_smart_topology_enable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSettingsSmartTieredCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn delete_origin_cloud_region(req: DeleteOriginCloudRegionRequest) -> Delete
     distilled.push_label(mut target, "originIP", req.origin_ip)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOriginCloudRegion", method: "Cache/DeleteOriginCloudRegion", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin/cloud_regions/{originIP}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.origin_ip", .Str(req.origin_ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("originIP", distilled.to_value(req.origin_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_origin_cloud_region_match(f) }, { res, mode => distilled.json_body<DeleteOriginCloudRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +224,7 @@ pub fn delete_origin_cloud_region_v1(req: DeleteOriginCloudRegionV1Request) -> D
     distilled.push_label(mut target, "origin_ip", req.origin_ip)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteOriginCloudRegionV1", method: "Cache/DeleteOriginCloudRegionV1", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_cloud_regions/{origin_ip}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.origin_ip", .Str(req.origin_ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("origin_ip", distilled.to_value(req.origin_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteOriginCloudRegionV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -237,6 +246,7 @@ pub fn delete_settings_smart_tiered_cache(req: DeleteSettingsSmartTieredCacheReq
     target.push("/cache/tiered_cache_smart_topology_enable")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSettingsSmartTieredCache", method: "Cache/DeleteSettingsSmartTieredCache", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/tiered_cache_smart_topology_enable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSettingsSmartTieredCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -263,6 +273,7 @@ pub fn delete_settings_variant(req: DeleteSettingsVariantRequest) -> DeleteSetti
     target.push("/cache/variants")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSettingsVariant", method: "Cache/DeleteSettingsVariant", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/variants")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_settings_variant_match(f) }, { res, mode => distilled.json_body<DeleteSettingsVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +305,7 @@ pub fn edit_origin_cloud_region_v1(req: EditOriginCloudRegionV1Request) -> EditO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditOriginCloudRegionV1", method: "Cache/EditOriginCloudRegionV1", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_cloud_regions")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditOriginCloudRegionV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -325,6 +337,7 @@ pub fn edit_settings_regional_tiered_cache(req: EditSettingsRegionalTieredCacheR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettingsRegionalTieredCache", method: "Cache/EditSettingsRegionalTieredCache", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/regional_tiered_cache")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_settings_regional_tiered_cache_match(f) }, { res, mode => distilled.json_body<EditSettingsRegionalTieredCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +375,7 @@ pub fn edit_settings_reserve(req: EditSettingsReserveRequest) -> EditSettingsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettingsReserve", method: "Cache/EditSettingsReserve", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/cache_reserve")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_settings_reserve_match(f) }, { res, mode => distilled.json_body<EditSettingsReserveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +412,7 @@ pub fn edit_settings_smart_tiered_cache(req: EditSettingsSmartTieredCacheRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettingsSmartTieredCache", method: "Cache/EditSettingsSmartTieredCache", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/tiered_cache_smart_topology_enable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_settings_smart_tiered_cache_match(f) }, { res, mode => distilled.json_body<EditSettingsSmartTieredCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +447,7 @@ pub fn edit_settings_variant(req: EditSettingsVariantRequest) -> EditSettingsVar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSettingsVariant", method: "Cache/EditSettingsVariant", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/variants")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_settings_variant_match(f) }, { res, mode => distilled.json_body<EditSettingsVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +476,7 @@ pub fn get_origin_cloud_region(req: GetOriginCloudRegionRequest) -> GetOriginClo
     distilled.push_label(mut target, "originIP", req.origin_ip)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginCloudRegion", method: "Cache/GetOriginCloudRegion", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin/cloud_regions/{originIP}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.origin_ip", .Str(req.origin_ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("originIP", distilled.to_value(req.origin_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_origin_cloud_region_match(f) }, { res, mode => distilled.json_body<GetOriginCloudRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +500,7 @@ pub fn get_origin_cloud_region_supported_regions_v1(req: GetOriginCloudRegionSup
     target.push("/cache/origin_cloud_regions/supported_regions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginCloudRegionSupportedRegionsV1", method: "Cache/GetOriginCloudRegionSupportedRegionsV1", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_cloud_regions/supported_regions")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetOriginCloudRegionSupportedRegionsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -502,6 +520,7 @@ pub fn get_origin_cloud_region_v1(req: GetOriginCloudRegionV1Request) -> GetOrig
     distilled.push_label(mut target, "origin_ip", req.origin_ip)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetOriginCloudRegionV1", method: "Cache/GetOriginCloudRegionV1", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_cloud_regions/{origin_ip}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.origin_ip", .Str(req.origin_ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("origin_ip", distilled.to_value(req.origin_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetOriginCloudRegionV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -528,6 +547,7 @@ pub fn get_settings_regional_tiered_cache(req: GetSettingsRegionalTieredCacheReq
     target.push("/cache/regional_tiered_cache")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettingsRegionalTieredCache", method: "Cache/GetSettingsRegionalTieredCache", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/regional_tiered_cache")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_regional_tiered_cache_match(f) }, { res, mode => distilled.json_body<GetSettingsRegionalTieredCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +580,7 @@ pub fn get_settings_reserve(req: GetSettingsReserveRequest) -> GetSettingsReserv
     target.push("/cache/cache_reserve")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettingsReserve", method: "Cache/GetSettingsReserve", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/cache_reserve")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_reserve_match(f) }, { res, mode => distilled.json_body<GetSettingsReserveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +604,7 @@ pub fn get_settings_reserve_status(req: GetSettingsReserveStatusRequest) -> GetS
     target.push("/cache/cache_reserve_clear")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettingsReserveStatus", method: "Cache/GetSettingsReserveStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/cache_reserve_clear")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSettingsReserveStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -609,6 +631,7 @@ pub fn get_settings_smart_tiered_cache(req: GetSettingsSmartTieredCacheRequest) 
     target.push("/cache/tiered_cache_smart_topology_enable")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettingsSmartTieredCache", method: "Cache/GetSettingsSmartTieredCache", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/tiered_cache_smart_topology_enable")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_smart_tiered_cache_match(f) }, { res, mode => distilled.json_body<GetSettingsSmartTieredCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +661,7 @@ pub fn get_settings_variant(req: GetSettingsVariantRequest) -> GetSettingsVarian
     target.push("/cache/variants")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSettingsVariant", method: "Cache/GetSettingsVariant", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/variants")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_variant_match(f) }, { res, mode => distilled.json_body<GetSettingsVariantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +720,7 @@ pub fn invalidate_cache(req: InvalidateCacheRequest) -> InvalidateCacheResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.InvalidateCache", method: "Cache/InvalidateCache", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/invalidate_cache")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<InvalidateCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -736,6 +761,7 @@ pub fn invalidate_cache_environment(req: InvalidateCacheEnvironmentRequest) -> I
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.InvalidateCacheEnvironment", method: "Cache/InvalidateCacheEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/environments/{environment_id}/invalidate_cache")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<InvalidateCacheEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -767,6 +793,7 @@ priv fn list_origin_cloud_regions_linked(req: ListOriginCloudRegionsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOriginCloudRegions", method: "Cache/ListOriginCloudRegions", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin/cloud_regions")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_origin_cloud_regions_match(f) }, { res, mode => list_origin_cloud_regions_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -833,6 +860,7 @@ pub fn list_origin_cloud_regions_supported(req: ListOriginCloudRegionsSupportedR
     target.push("/origin/cloud_regions/supported_regions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOriginCloudRegionsSupported", method: "Cache/ListOriginCloudRegionsSupported", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin/cloud_regions/supported_regions")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListOriginCloudRegionsSupportedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -852,6 +880,7 @@ pub fn list_origin_cloud_regions_v1(req: ListOriginCloudRegionsV1Request) -> Lis
     target.push("/cache/origin_cloud_regions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListOriginCloudRegionsV1", method: "Cache/ListOriginCloudRegionsV1", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/cache/origin_cloud_regions")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListOriginCloudRegionsV1Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -893,6 +922,7 @@ pub fn purge_cache(req: PurgeCacheRequest) -> PurgeCacheResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PurgeCache", method: "Cache/PurgeCache", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/purge_cache")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PurgeCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -923,6 +953,7 @@ pub fn purge_cache_delete(req: PurgeCacheDeleteRequest) -> PurgeCacheDeleteRespo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PurgeCacheDelete", method: "Cache/PurgeCacheDelete", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/purge_cache")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PurgeCacheDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -962,6 +993,7 @@ pub fn purge_cache_environment(req: PurgeCacheEnvironmentRequest) -> PurgeCacheE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PurgeCacheEnvironment", method: "Cache/PurgeCacheEnvironment", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/environments/{environment_id}/purge_cache")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PurgeCacheEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -994,6 +1026,7 @@ pub fn purge_cache_environment_delete(req: PurgeCacheEnvironmentDeleteRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PurgeCacheEnvironmentDelete", method: "Cache/PurgeCacheEnvironmentDelete", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/environments/{environment_id}/purge_cache")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.environment_id", .Str(req.environment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PurgeCacheEnvironmentDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1030,6 +1063,7 @@ pub fn update_origin_cloud_region(req: UpdateOriginCloudRegionRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateOriginCloudRegion", method: "Cache/UpdateOriginCloudRegion", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/origin/cloud_regions/{originIP}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.origin_ip", .Str(req.origin_ip.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("originIP", distilled.to_value(req.origin_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_origin_cloud_region_match(f) }, { res, mode => distilled.json_body<UpdateOriginCloudRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

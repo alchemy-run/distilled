@@ -24,6 +24,7 @@ pub fn get_metadata(req: GetMetadataRequest) -> MetadataGetResponse
     let target: str = "/metadata"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Rivet.GetMetadata", method: "Metadata/GetMetadata", system: "rivet-api", attributes: [("url.template", .Str("/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_match(f) }, { res, mode => distilled.json_body<MetadataGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

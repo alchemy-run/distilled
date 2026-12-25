@@ -36,6 +36,7 @@ pub fn add_federation_rule_workspace(req: AddFederationRuleWorkspaceRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.AddFederationRuleWorkspace", method: "Organizations/AddFederationRuleWorkspace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_rules/{federation_rule_id}/workspaces")), ("anthropic.federation_rule_id", .Str(req.federation_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federation_rule_id", distilled.to_value(req.federation_rule_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationRuleWorkspace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn add_rbac_group_member(req: AddRbacGroupMemberRequest) -> RbacGroupMember
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.AddRbacGroupMember", method: "Organizations/AddRbacGroupMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_groups/{rbac_group_id}/members")), ("anthropic.rbac_group_id", .Str(req.rbac_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rbac_group_id", distilled.to_value(req.rbac_group_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RbacGroupMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn add_telemetry_destination_workspace(req: AddTelemetryDestinationWorkspace
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.AddTelemetryDestinationWorkspace", method: "Organizations/AddTelemetryDestinationWorkspace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}")), ("anthropic.destination_id", .Str(req.destination_id.clone())), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destination_id", distilled.to_value(req.destination_id)), ("workspace_id", distilled.to_value(req.workspace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<TelemetryDestinationWorkspace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -127,6 +130,7 @@ pub fn add_workspace_to_service_account(req: AddWorkspaceToServiceAccountRequest
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.AddWorkspaceToServiceAccount", method: "Organizations/AddWorkspaceToServiceAccount", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/service_accounts/{service_account_id}/workspaces")), ("anthropic.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account_id", distilled.to_value(req.service_account_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountWorkspaceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -158,6 +162,7 @@ pub fn approve_spend_limit_increase_request(req: ApproveSpendLimitIncreaseReques
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.ApproveSpendLimitIncreaseRequest", method: "Organizations/ApproveSpendLimitIncreaseRequest", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/approve")), ("anthropic.spend_limit_increase_request_id", .Str(req.spend_limit_increase_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spend_limit_increase_request_id", distilled.to_value(req.spend_limit_increase_request_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ApproveSpendLimitIncreaseRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -184,6 +189,7 @@ pub fn archive_federation_issuer(req: ArchiveFederationIssuerRequest) -> Federat
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveFederationIssuer", method: "Organizations/ArchiveFederationIssuer", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_issuers/{federation_issuer_id}/archive")), ("anthropic.federation_issuer_id", .Str(req.federation_issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federation_issuer_id", distilled.to_value(req.federation_issuer_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationIssuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -211,6 +217,7 @@ pub fn archive_federation_rule(req: ArchiveFederationRuleRequest) -> FederationR
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveFederationRule", method: "Organizations/ArchiveFederationRule", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_rules/{federation_rule_id}/archive")), ("anthropic.federation_rule_id", .Str(req.federation_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federation_rule_id", distilled.to_value(req.federation_rule_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -237,6 +244,7 @@ pub fn archive_service_account(req: ArchiveServiceAccountRequest) -> ServiceAcco
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveServiceAccount", method: "Organizations/ArchiveServiceAccount", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/service_accounts/{service_account_id}/archive")), ("anthropic.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account_id", distilled.to_value(req.service_account_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -257,6 +265,7 @@ pub fn archive_workspace(req: ArchiveWorkspaceRequest) -> Workspace
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveWorkspace", method: "Organizations/ArchiveWorkspace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/archive")), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<Workspace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -284,6 +293,7 @@ pub fn create_external_key(req: CreateExternalKeyRequest) -> ExternalKey
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateExternalKey", method: "Organizations/CreateExternalKey", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/external_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ExternalKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -321,6 +331,7 @@ pub fn create_federation_issuer(req: CreateFederationIssuerRequest) -> Federatio
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateFederationIssuer", method: "Organizations/CreateFederationIssuer", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_issuers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationIssuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -366,6 +377,7 @@ pub fn create_federation_rule(req: CreateFederationRuleRequest) -> FederationRul
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateFederationRule", method: "Organizations/CreateFederationRule", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -395,6 +407,7 @@ pub fn create_invite(req: CreateInviteRequest) -> InviteSchema
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateInvite", method: "Organizations/CreateInvite", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<InviteSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -445,6 +458,7 @@ pub fn create_plugin(req: CreatePluginRequest) -> Plugin
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreatePlugin", method: "Organizations/CreatePlugin", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -491,6 +505,7 @@ pub fn create_plugin_version(req: CreatePluginVersionRequest) -> PluginVersion
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreatePluginVersion", method: "Organizations/CreatePluginVersion", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}/versions")), ("anthropic.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -517,6 +532,7 @@ pub fn create_rbac_group(req: CreateRbacGroupRequest) -> RbacGroup
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateRbacGroup", method: "Organizations/CreateRbacGroup", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RbacGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -550,6 +566,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> ServiceAccoun
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateServiceAccount", method: "Organizations/CreateServiceAccount", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/service_accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -586,6 +603,7 @@ pub fn create_service_account_workspace_member(req: CreateServiceAccountWorkspac
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateServiceAccountWorkspaceMember", method: "Organizations/CreateServiceAccountWorkspaceMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/service_accounts")), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountWorkspaceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -618,6 +636,7 @@ pub fn create_telemetry_destination(req: CreateTelemetryDestinationRequest) -> T
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateTelemetryDestination", method: "Organizations/CreateTelemetryDestination", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/telemetry_destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<TelemetryDestination>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -647,6 +666,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> Workspace
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateWorkspace", method: "Organizations/CreateWorkspace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<Workspace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -674,6 +694,7 @@ pub fn create_workspace_member(req: CreateWorkspaceMemberRequest) -> WorkspaceMe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateWorkspaceMember", method: "Organizations/CreateWorkspaceMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/members")), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<WorkspaceMemberSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -694,6 +715,7 @@ pub fn delete_external_key(req: DeleteExternalKeyRequest) -> DeleteExternalKeyRe
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteExternalKey", method: "Organizations/DeleteExternalKey", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/external_keys/{external_key_id}")), ("anthropic.external_key_id", .Str(req.external_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_key_id", distilled.to_value(req.external_key_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeleteExternalKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -713,6 +735,7 @@ pub fn delete_invite(req: DeleteInviteRequest) -> DeleteInviteResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteInvite", method: "Organizations/DeleteInvite", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/invites/{invite_id}")), ("anthropic.invite_id", .Str(req.invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invite_id", distilled.to_value(req.invite_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeleteInviteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -747,6 +770,7 @@ pub fn delete_plugin(req: DeletePluginRequest) -> PluginDeleted
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeletePlugin", method: "Organizations/DeletePlugin", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}")), ("anthropic.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -768,6 +792,7 @@ pub fn delete_rbac_group(req: DeleteRbacGroupRequest) -> DeleteRbacGroupResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteRbacGroup", method: "Organizations/DeleteRbacGroup", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_groups/{rbac_group_id}")), ("anthropic.rbac_group_id", .Str(req.rbac_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rbac_group_id", distilled.to_value(req.rbac_group_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeleteRbacGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -796,6 +821,7 @@ pub fn delete_service_account_workspace_member(req: DeleteServiceAccountWorkspac
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteServiceAccountWorkspaceMember", method: "Organizations/DeleteServiceAccountWorkspaceMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}")), ("anthropic.workspace_id", .Str(req.workspace_id.clone())), ("anthropic.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("service_account_id", distilled.to_value(req.service_account_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountWorkspaceMemberDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -820,6 +846,7 @@ pub fn delete_telemetry_destination(req: DeleteTelemetryDestinationRequest) -> D
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteTelemetryDestination", method: "Organizations/DeleteTelemetryDestination", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/telemetry_destinations/{destination_id}")), ("anthropic.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destination_id", distilled.to_value(req.destination_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeletedTelemetryDestination>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -846,6 +873,7 @@ pub fn delete_workspace_member(req: DeleteWorkspaceMemberRequest) -> DeleteWorks
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteWorkspaceMember", method: "Organizations/DeleteWorkspaceMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/members/{user_id}")), ("anthropic.workspace_id", .Str(req.workspace_id.clone())), ("anthropic.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("user_id", distilled.to_value(req.user_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_member_match(f) }, { res, mode => distilled.json_body<DeleteWorkspaceMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -877,6 +905,7 @@ pub fn deny_spend_limit_increase_request(req: DenySpendLimitIncreaseRequestReque
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.DenySpendLimitIncreaseRequest", method: "Organizations/DenySpendLimitIncreaseRequest", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}/deny")), ("anthropic.spend_limit_increase_request_id", .Str(req.spend_limit_increase_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spend_limit_increase_request_id", distilled.to_value(req.spend_limit_increase_request_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<SpendLimitIncreaseRequestSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -911,6 +940,7 @@ pub fn exchange_federation_token(req: ExchangeFederationTokenRequest) -> Exchang
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.ExchangeFederationToken", method: "Organizations/ExchangeFederationToken", system: "anthropic-api", attributes: [("url.template", .Str("/v1/oauth/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-beta", distilled.told(req.anthropic_beta))], ["assertion"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ExchangeFederationTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -946,6 +976,7 @@ pub fn get_analytics_artifacts(req: GetAnalyticsArtifactsRequest) -> AnalyticsAr
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetAnalyticsArtifacts", method: "Organizations/GetAnalyticsArtifacts", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/analytics/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("group_by[]", distilled.told(req.group_by_)), ("filter[]", distilled.told(req.filter_)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<AnalyticsArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1029,6 +1060,7 @@ pub fn get_analytics_chat_projects(req: GetAnalyticsChatProjectsRequest) -> Anal
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetAnalyticsChatProjects", method: "Organizations/GetAnalyticsChatProjects", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/analytics/apps/chat/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.told(req.date)), ("starting_date", distilled.told(req.starting_date)), ("ending_date", distilled.told(req.ending_date)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("group_by[]", distilled.told(req.group_by_)), ("filter[]", distilled.told(req.filter_)), ("order_by", distilled.told(req.order_by)), ("order", distilled.told(req.order)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<AnalyticsProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1114,6 +1146,7 @@ pub fn get_analytics_connectors(req: GetAnalyticsConnectorsRequest) -> Analytics
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetAnalyticsConnectors", method: "Organizations/GetAnalyticsConnectors", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/analytics/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.told(req.date)), ("starting_date", distilled.told(req.starting_date)), ("ending_date", distilled.told(req.ending_date)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("group_by[]", distilled.told(req.group_by_)), ("filter[]", distilled.told(req.filter_)), ("order_by", distilled.told(req.order_by)), ("order", distilled.told(req.order)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<AnalyticsConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1210,6 +1243,7 @@ pub fn get_analytics_plugins(req: GetAnalyticsPluginsRequest) -> AnalyticsPlugin
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetAnalyticsPlugins", method: "Organizations/GetAnalyticsPlugins", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/analytics/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.told(req.date)), ("starting_date", distilled.told(req.starting_date)), ("ending_date", distilled.told(req.ending_date)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("group_by[]", distilled.told(req.group_by_)), ("filter[]", distilled.told(req.filter_)), ("order_by", distilled.told(req.order_by)), ("order", distilled.told(req.order)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<AnalyticsPluginsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1293,6 +1327,7 @@ pub fn get_analytics_skills(req: GetAnalyticsSkillsRequest) -> AnalyticsSkillsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetAnalyticsSkills", method: "Organizations/GetAnalyticsSkills", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/analytics/skills"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.told(req.date)), ("starting_date", distilled.told(req.starting_date)), ("ending_date", distilled.told(req.ending_date)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("group_by[]", distilled.told(req.group_by_)), ("filter[]", distilled.told(req.filter_)), ("order_by", distilled.told(req.order_by)), ("order", distilled.told(req.order)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<AnalyticsSkillsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1366,6 +1401,7 @@ pub fn get_analytics_summaries(req: GetAnalyticsSummariesRequest) -> AnalyticsAc
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetAnalyticsSummaries", method: "Organizations/GetAnalyticsSummaries", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/analytics/summaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("starting_date", distilled.to_value(req.starting_date)), ("ending_date", distilled.told(req.ending_date)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("filter[]", distilled.told(req.filter_)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<AnalyticsActivitySummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1449,6 +1485,7 @@ pub fn get_analytics_users(req: GetAnalyticsUsersRequest) -> AnalyticsUsersRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetAnalyticsUsers", method: "Organizations/GetAnalyticsUsers", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/analytics/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.told(req.date)), ("starting_date", distilled.told(req.starting_date)), ("ending_date", distilled.told(req.ending_date)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("group_by[]", distilled.told(req.group_by_)), ("filter[]", distilled.told(req.filter_)), ("order_by", distilled.told(req.order_by)), ("order", distilled.told(req.order)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<AnalyticsUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1502,6 +1539,7 @@ pub fn get_api_key(req: GetApiKeyRequest) -> ApiKey
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetApiKey", method: "Organizations/GetApiKey", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/api_keys/{api_key_id}")), ("anthropic.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("api_key_id", distilled.to_value(req.api_key_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1523,6 +1561,7 @@ pub fn get_compliance_settings(req: GetComplianceSettingsRequest) -> ComplianceS
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetComplianceSettings", method: "Organizations/GetComplianceSettings", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/compliance_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ComplianceSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1542,6 +1581,7 @@ pub fn get_current_organization(req: GetCurrentOrganizationRequest) -> Organizat
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetCurrentOrganization", method: "Organizations/GetCurrentOrganization", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<OrganizationSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1561,6 +1601,7 @@ pub fn get_external_key(req: GetExternalKeyRequest) -> ExternalKey
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetExternalKey", method: "Organizations/GetExternalKey", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/external_keys/{external_key_id}")), ("anthropic.external_key_id", .Str(req.external_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_key_id", distilled.to_value(req.external_key_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ExternalKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1583,6 +1624,7 @@ pub fn get_federation_issuer(req: GetFederationIssuerRequest) -> FederationIssue
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetFederationIssuer", method: "Organizations/GetFederationIssuer", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_issuers/{federation_issuer_id}")), ("anthropic.federation_issuer_id", .Str(req.federation_issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federation_issuer_id", distilled.to_value(req.federation_issuer_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationIssuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1605,6 +1647,7 @@ pub fn get_federation_rule(req: GetFederationRuleRequest) -> FederationRule
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetFederationRule", method: "Organizations/GetFederationRule", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_rules/{federation_rule_id}")), ("anthropic.federation_rule_id", .Str(req.federation_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federation_rule_id", distilled.to_value(req.federation_rule_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1624,6 +1667,7 @@ pub fn get_invite(req: GetInviteRequest) -> InviteSchema
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetInvite", method: "Organizations/GetInvite", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/invites/{invite_id}")), ("anthropic.invite_id", .Str(req.invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("invite_id", distilled.to_value(req.invite_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<InviteSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1658,6 +1702,7 @@ pub fn get_organization_rate_limits(req: GetOrganizationRateLimitsRequest) -> Ra
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetOrganizationRateLimits", method: "Organizations/GetOrganizationRateLimits", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rate_limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("model", distilled.told(req.model)), ("group_type", distilled.told(req.group_type)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RateLimitListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1722,6 +1767,7 @@ pub fn get_plugin(req: GetPluginRequest) -> Plugin
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetPlugin", method: "Organizations/GetPlugin", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}")), ("anthropic.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("organization_id", distilled.told(req.organization_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1752,6 +1798,7 @@ pub fn get_plugin_marketplace(req: GetPluginMarketplaceRequest) -> PluginMarketp
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetPluginMarketplace", method: "Organizations/GetPluginMarketplace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugin_marketplaces/{marketplace_id}")), ("anthropic.marketplace_id", .Str(req.marketplace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("marketplace_id", distilled.to_value(req.marketplace_id)), ("organization_id", distilled.told(req.organization_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginMarketplace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1785,6 +1832,7 @@ pub fn get_plugin_version(req: GetPluginVersionRequest) -> PluginVersion
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetPluginVersion", method: "Organizations/GetPluginVersion", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}/versions/{version}")), ("anthropic.plugin_id", .Str(req.plugin_id.clone())), ("anthropic.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("version", distilled.to_value(req.version)), ("organization_id", distilled.told(req.organization_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1833,6 +1881,7 @@ pub fn get_plugin_version_content(req: GetPluginVersionContentRequest, f: ([u8])
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Anthropic.GetPluginVersionContent", method: "Organizations/GetPluginVersionContent", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}/versions/{version}/content")), ("anthropic.plugin_id", .Str(req.plugin_id.clone())), ("anthropic.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("version", distilled.to_value(req.version)), ("organization_id", distilled.told(req.organization_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => anthropic.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1853,6 +1902,7 @@ pub fn get_rbac_group(req: GetRbacGroupRequest) -> RbacGroup
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetRbacGroup", method: "Organizations/GetRbacGroup", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_groups/{rbac_group_id}")), ("anthropic.rbac_group_id", .Str(req.rbac_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rbac_group_id", distilled.to_value(req.rbac_group_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RbacGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1873,6 +1923,7 @@ pub fn get_rbac_role(req: GetRbacRoleRequest) -> RbacRole
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetRbacRole", method: "Organizations/GetRbacRole", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_roles/{rbac_role_id}")), ("anthropic.rbac_role_id", .Str(req.rbac_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rbac_role_id", distilled.to_value(req.rbac_role_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RbacRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1895,6 +1946,7 @@ pub fn get_service_account(req: GetServiceAccountRequest) -> ServiceAccount
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetServiceAccount", method: "Organizations/GetServiceAccount", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/service_accounts/{service_account_id}")), ("anthropic.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account_id", distilled.to_value(req.service_account_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1923,6 +1975,7 @@ pub fn get_service_account_workspace_member(req: GetServiceAccountWorkspaceMembe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetServiceAccountWorkspaceMember", method: "Organizations/GetServiceAccountWorkspaceMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}")), ("anthropic.workspace_id", .Str(req.workspace_id.clone())), ("anthropic.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("service_account_id", distilled.to_value(req.service_account_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountWorkspaceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1943,6 +1996,7 @@ pub fn get_spend_limit_increase_request(req: GetSpendLimitIncreaseRequestRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetSpendLimitIncreaseRequest", method: "Organizations/GetSpendLimitIncreaseRequest", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/spend_limit_increase_requests/{spend_limit_increase_request_id}")), ("anthropic.spend_limit_increase_request_id", .Str(req.spend_limit_increase_request_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("spend_limit_increase_request_id", distilled.to_value(req.spend_limit_increase_request_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<SpendLimitIncreaseRequestSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1965,6 +2019,7 @@ pub fn get_telemetry_destination(req: GetTelemetryDestinationRequest) -> Telemet
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetTelemetryDestination", method: "Organizations/GetTelemetryDestination", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/telemetry_destinations/{destination_id}")), ("anthropic.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destination_id", distilled.to_value(req.destination_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<TelemetryDestination>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -1984,6 +2039,7 @@ pub fn get_user(req: GetUserRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetUser", method: "Organizations/GetUser", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/users/{user_id}")), ("anthropic.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2003,6 +2059,7 @@ pub fn get_workspace(req: GetWorkspaceRequest) -> Workspace
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetWorkspace", method: "Organizations/GetWorkspace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}")), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<Workspace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2024,6 +2081,7 @@ pub fn get_workspace_member(req: GetWorkspaceMemberRequest) -> WorkspaceMemberSc
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetWorkspaceMember", method: "Organizations/GetWorkspaceMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/members/{user_id}")), ("anthropic.workspace_id", .Str(req.workspace_id.clone())), ("anthropic.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("user_id", distilled.to_value(req.user_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<WorkspaceMemberSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2061,6 +2119,7 @@ pub fn get_workspace_rate_limits(req: GetWorkspaceRateLimitsRequest) -> Workspac
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetWorkspaceRateLimits", method: "Organizations/GetWorkspaceRateLimits", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/rate_limits")), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("group_type", distilled.told(req.group_type)), ("include_inherited", distilled.told(req.include_inherited)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<WorkspaceRateLimitListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2144,6 +2203,7 @@ pub fn list_academy_enrollments(req: ListAcademyEnrollmentsRequest) -> AcademyEn
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListAcademyEnrollments", method: "Organizations/ListAcademyEnrollments", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/academy/enrollments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("order", distilled.told(req.order)), ("updated_at[gte]", distilled.told(req.updated_at_gte_)), ("updated_at[gt]", distilled.told(req.updated_at_gt_)), ("updated_at[lte]", distilled.told(req.updated_at_lte_)), ("updated_at[lt]", distilled.told(req.updated_at_lt_)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<AcademyEnrollmentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2220,6 +2280,7 @@ pub fn list_api_keys(req: ListApiKeysRequest) -> ListResponseApiKey
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListApiKeys", method: "Organizations/ListApiKeys", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/api_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("before_id", distilled.told(req.before_id)), ("after_id", distilled.told(req.after_id)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status)), ("workspace_id", distilled.told(req.workspace_id)), ("created_by_user_id", distilled.told(req.created_by_user_id)), ("key_types[]", distilled.told(req.key_types_)), ("principal_ids[]", distilled.told(req.principal_ids_)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListResponseApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2288,6 +2349,7 @@ pub fn list_effective_spend_limits(req: ListEffectiveSpendLimitsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListEffectiveSpendLimits", method: "Organizations/ListEffectiveSpendLimits", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/spend_limits/effective"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_ids[]", distilled.told(req.user_ids_)), ("period[]", distilled.told(req.period_)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListEffectiveSpendLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2348,6 +2410,7 @@ pub fn list_external_keys(req: ListExternalKeysRequest) -> ExternalKeyListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListExternalKeys", method: "Organizations/ListExternalKeys", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/external_keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ExternalKeyListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2413,6 +2476,7 @@ pub fn list_federation_issuers(req: ListFederationIssuersRequest) -> FederationI
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListFederationIssuers", method: "Organizations/ListFederationIssuers", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_issuers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("include_archived", distilled.told(req.include_archived)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationIssuerListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2481,6 +2545,7 @@ pub fn list_federation_rules(req: ListFederationRulesRequest) -> FederationRuleL
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListFederationRules", method: "Organizations/ListFederationRules", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("issuer_id", distilled.told(req.issuer_id)), ("include_archived", distilled.told(req.include_archived)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationRuleListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2548,6 +2613,7 @@ pub fn list_federation_rule_workspaces(req: ListFederationRuleWorkspacesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListFederationRuleWorkspaces", method: "Organizations/ListFederationRuleWorkspaces", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_rules/{federation_rule_id}/workspaces")), ("anthropic.federation_rule_id", .Str(req.federation_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federation_rule_id", distilled.to_value(req.federation_rule_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationRuleWorkspaceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2618,6 +2684,7 @@ pub fn list_invites(req: ListInvitesRequest) -> ListResponseInviteSchema
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListInvites", method: "Organizations/ListInvites", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([("before_id", distilled.told(req.before_id)), ("after_id", distilled.told(req.after_id)), ("limit", distilled.told(req.limit)), ("statuses[]", distilled.told(req.statuses_)), ("email", distilled.told(req.email)), ("roles[]", distilled.told(req.roles_)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListResponseInviteSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2696,6 +2763,7 @@ pub fn list_plugin_installation_settings(req: ListPluginInstallationSettingsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListPluginInstallationSettings", method: "Organizations/ListPluginInstallationSettings", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}/installation_settings")), ("anthropic.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("target_type", distilled.told(req.target_type)), ("organization_id", distilled.told(req.organization_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginInstallationSettingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2776,6 +2844,7 @@ pub fn list_plugin_marketplaces(req: ListPluginMarketplacesRequest) -> PluginMar
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListPluginMarketplaces", method: "Organizations/ListPluginMarketplaces", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugin_marketplaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("owner_type", distilled.told(req.owner_type)), ("source", distilled.told(req.source)), ("organization_id", distilled.told(req.organization_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginMarketplaceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2871,6 +2940,7 @@ pub fn list_plugins(req: ListPluginsRequest) -> PluginList
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListPlugins", method: "Organizations/ListPlugins", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("owner_type", distilled.told(req.owner_type)), ("owner_user_id", distilled.told(req.owner_user_id)), ("marketplace_id", distilled.told(req.marketplace_id)), ("created_at[gte]", distilled.told(req.created_at_gte_)), ("created_at[gt]", distilled.told(req.created_at_gt_)), ("created_at[lte]", distilled.told(req.created_at_lte_)), ("created_at[lt]", distilled.told(req.created_at_lt_)), ("organization_id", distilled.told(req.organization_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -2949,6 +3019,7 @@ pub fn list_plugin_shares(req: ListPluginSharesRequest) -> PluginShareList
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListPluginShares", method: "Organizations/ListPluginShares", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}/shares")), ("anthropic.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("target_type", distilled.told(req.target_type)), ("organization_id", distilled.told(req.organization_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginShareList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3021,6 +3092,7 @@ pub fn list_plugin_versions(req: ListPluginVersionsRequest) -> PluginVersionList
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListPluginVersions", method: "Organizations/ListPluginVersions", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}/versions")), ("anthropic.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("organization_id", distilled.told(req.organization_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginVersionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3082,6 +3154,7 @@ pub fn list_rbac_group_members(req: ListRbacGroupMembersRequest) -> RbacGroupMem
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListRbacGroupMembers", method: "Organizations/ListRbacGroupMembers", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_groups/{rbac_group_id}/members")), ("anthropic.rbac_group_id", .Str(req.rbac_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rbac_group_id", distilled.to_value(req.rbac_group_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RbacGroupMemberList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3141,6 +3214,7 @@ pub fn list_rbac_groups(req: ListRbacGroupsRequest) -> RbacGroupList
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListRbacGroups", method: "Organizations/ListRbacGroups", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RbacGroupList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3202,6 +3276,7 @@ pub fn list_rbac_role_permissions(req: ListRbacRolePermissionsRequest) -> RbacRo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListRbacRolePermissions", method: "Organizations/ListRbacRolePermissions", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_roles/{rbac_role_id}/permissions")), ("anthropic.rbac_role_id", .Str(req.rbac_role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rbac_role_id", distilled.to_value(req.rbac_role_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RbacRolePermissionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3261,6 +3336,7 @@ pub fn list_rbac_roles(req: ListRbacRolesRequest) -> RbacRoleList
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListRbacRoles", method: "Organizations/ListRbacRoles", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RbacRoleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3327,6 +3403,7 @@ pub fn list_service_accounts(req: ListServiceAccountsRequest) -> ServiceAccountL
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListServiceAccounts", method: "Organizations/ListServiceAccounts", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/service_accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("include_archived", distilled.told(req.include_archived)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3395,6 +3472,7 @@ pub fn list_service_account_workspace_members(req: ListServiceAccountWorkspaceMe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListServiceAccountWorkspaceMembers", method: "Organizations/ListServiceAccountWorkspaceMembers", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/service_accounts")), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountWorkspaceMemberListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3461,6 +3539,7 @@ pub fn list_spend_limit_increase_requests(req: ListSpendLimitIncreaseRequestsReq
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListSpendLimitIncreaseRequests", method: "Organizations/ListSpendLimitIncreaseRequests", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/spend_limit_increase_requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status[]", distilled.told(req.status_)), ("actor_ids[]", distilled.told(req.actor_ids_)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<SpendLimitIncreaseRequestListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3525,6 +3604,7 @@ pub fn list_telemetry_destinations(req: ListTelemetryDestinationsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListTelemetryDestinations", method: "Organizations/ListTelemetryDestinations", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/telemetry_destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("workspace_ids[]", distilled.told(req.workspace_ids_)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListTelemetryDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3589,6 +3669,7 @@ pub fn list_telemetry_destination_workspaces(req: ListTelemetryDestinationWorksp
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListTelemetryDestinationWorkspaces", method: "Organizations/ListTelemetryDestinationWorkspaces", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/telemetry_destinations/{destination_id}/workspaces")), ("anthropic.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destination_id", distilled.to_value(req.destination_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListTelemetryDestinationWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3656,6 +3737,7 @@ pub fn list_users(req: ListUsersRequest) -> ListResponseUser
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListUsers", method: "Organizations/ListUsers", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("before_id", distilled.told(req.before_id)), ("after_id", distilled.told(req.after_id)), ("limit", distilled.told(req.limit)), ("email", distilled.told(req.email)), ("roles[]", distilled.told(req.roles_)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListResponseUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3719,6 +3801,7 @@ pub fn list_workspace_members(req: ListWorkspaceMembersRequest) -> ListResponseW
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListWorkspaceMembers", method: "Organizations/ListWorkspaceMembers", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/members")), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("before_id", distilled.told(req.before_id)), ("after_id", distilled.told(req.after_id)), ("limit", distilled.told(req.limit)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListResponseWorkspaceMemberSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3792,6 +3875,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> ListResponseWorkspace
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListWorkspaces", method: "Organizations/ListWorkspaces", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_archived", distilled.told(req.include_archived)), ("include_default", distilled.told(req.include_default)), ("user_profile_ids[]", distilled.told(req.user_profile_ids_)), ("ids[]", distilled.told(req.ids_)), ("before_id", distilled.told(req.before_id)), ("after_id", distilled.told(req.after_id)), ("limit", distilled.told(req.limit)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ListResponseWorkspace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3865,6 +3949,7 @@ pub fn list_workspaces_for_service_account(req: ListWorkspacesForServiceAccountR
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListWorkspacesForServiceAccount", method: "Organizations/ListWorkspacesForServiceAccount", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/service_accounts/{service_account_id}/workspaces")), ("anthropic.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account_id", distilled.to_value(req.service_account_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountWorkspaceMemberListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3925,6 +4010,7 @@ pub fn remove_federation_rule_workspace(req: RemoveFederationRuleWorkspaceReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.RemoveFederationRuleWorkspace", method: "Organizations/RemoveFederationRuleWorkspace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_rules/{federation_rule_id}/workspaces/{workspace_id}")), ("anthropic.federation_rule_id", .Str(req.federation_rule_id.clone())), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federation_rule_id", distilled.to_value(req.federation_rule_id)), ("workspace_id", distilled.to_value(req.workspace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RemoveFederationRuleWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3962,6 +4048,7 @@ pub fn remove_plugin_installation_setting(req: RemovePluginInstallationSettingRe
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.RemovePluginInstallationSetting", method: "Organizations/RemovePluginInstallationSetting", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}/installation_settings/{target}")), ("anthropic.plugin_id", .Str(req.plugin_id.clone())), ("anthropic.target", .Str(req.target.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("target", distilled.to_value(req.target)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginInstallationSettingDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -3985,6 +4072,7 @@ pub fn remove_rbac_group_member(req: RemoveRbacGroupMemberRequest) -> DeleteRbac
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.RemoveRbacGroupMember", method: "Organizations/RemoveRbacGroupMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_groups/{rbac_group_id}/members/{user_id}")), ("anthropic.rbac_group_id", .Str(req.rbac_group_id.clone())), ("anthropic.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rbac_group_id", distilled.to_value(req.rbac_group_id)), ("user_id", distilled.to_value(req.user_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeleteRbacGroupMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4012,6 +4100,7 @@ pub fn remove_telemetry_destination_workspace(req: RemoveTelemetryDestinationWor
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.RemoveTelemetryDestinationWorkspace", method: "Organizations/RemoveTelemetryDestinationWorkspace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/telemetry_destinations/{destination_id}/workspaces/{workspace_id}")), ("anthropic.destination_id", .Str(req.destination_id.clone())), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destination_id", distilled.to_value(req.destination_id)), ("workspace_id", distilled.to_value(req.workspace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeletedTelemetryDestinationWorkspace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4031,6 +4120,7 @@ pub fn remove_user(req: RemoveUserRequest) -> DeleteUserResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.RemoveUser", method: "Organizations/RemoveUser", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/users/{user_id}")), ("anthropic.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<DeleteUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4060,6 +4150,7 @@ pub fn remove_workspace_from_service_account(req: RemoveWorkspaceFromServiceAcco
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.RemoveWorkspaceFromServiceAccount", method: "Organizations/RemoveWorkspaceFromServiceAccount", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/service_accounts/{service_account_id}/workspaces/{workspace_id}")), ("anthropic.service_account_id", .Str(req.service_account_id.clone())), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account_id", distilled.to_value(req.service_account_id)), ("workspace_id", distilled.to_value(req.workspace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountWorkspaceMemberDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4099,6 +4190,7 @@ pub fn set_plugin_installation_setting(req: SetPluginInstallationSettingRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.SetPluginInstallationSetting", method: "Organizations/SetPluginInstallationSetting", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}/installation_settings/{target}")), ("anthropic.plugin_id", .Str(req.plugin_id.clone())), ("anthropic.target", .Str(req.target.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("target", distilled.to_value(req.target)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginInstallationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4125,6 +4217,7 @@ pub fn test_telemetry_destination(req: TestTelemetryDestinationRequest) -> Telem
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.TestTelemetryDestination", method: "Organizations/TestTelemetryDestination", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/telemetry_destinations/{destination_id}/test")), ("anthropic.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destination_id", distilled.to_value(req.destination_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<TelemetryDestinationTest>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4151,6 +4244,7 @@ pub fn update_api_key(req: UpdateApiKeyRequest) -> ApiKey
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateApiKey", method: "Organizations/UpdateApiKey", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/api_keys/{api_key_id}")), ("anthropic.api_key_id", .Str(req.api_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("api_key_id", distilled.to_value(req.api_key_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ApiKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4183,6 +4277,7 @@ pub fn update_compliance_settings(req: UpdateComplianceSettingsRequest) -> Compl
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateComplianceSettings", method: "Organizations/UpdateComplianceSettings", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/compliance_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ComplianceSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4213,6 +4308,7 @@ pub fn update_external_key(req: UpdateExternalKeyRequest) -> ExternalKey
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateExternalKey", method: "Organizations/UpdateExternalKey", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/external_keys/{external_key_id}")), ("anthropic.external_key_id", .Str(req.external_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_key_id", distilled.to_value(req.external_key_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ExternalKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4249,6 +4345,7 @@ pub fn update_federation_issuer(req: UpdateFederationIssuerRequest) -> Federatio
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateFederationIssuer", method: "Organizations/UpdateFederationIssuer", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_issuers/{federation_issuer_id}")), ("anthropic.federation_issuer_id", .Str(req.federation_issuer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federation_issuer_id", distilled.to_value(req.federation_issuer_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationIssuer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4295,6 +4392,7 @@ pub fn update_federation_rule(req: UpdateFederationRuleRequest) -> FederationRul
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateFederationRule", method: "Organizations/UpdateFederationRule", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/federation_rules/{federation_rule_id}")), ("anthropic.federation_rule_id", .Str(req.federation_rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("federation_rule_id", distilled.to_value(req.federation_rule_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<FederationRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4344,6 +4442,7 @@ pub fn update_plugin(req: UpdatePluginRequest) -> Plugin
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdatePlugin", method: "Organizations/UpdatePlugin", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugins/{plugin_id}")), ("anthropic.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4378,6 +4477,7 @@ pub fn update_plugin_marketplace(req: UpdatePluginMarketplaceRequest) -> PluginM
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdatePluginMarketplace", method: "Organizations/UpdatePluginMarketplace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugin_marketplaces/{marketplace_id}")), ("anthropic.marketplace_id", .Str(req.marketplace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("marketplace_id", distilled.to_value(req.marketplace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginMarketplace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4405,6 +4505,7 @@ pub fn update_rbac_group(req: UpdateRbacGroupRequest) -> RbacGroup
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateRbacGroup", method: "Organizations/UpdateRbacGroup", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/rbac_groups/{rbac_group_id}")), ("anthropic.rbac_group_id", .Str(req.rbac_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("rbac_group_id", distilled.to_value(req.rbac_group_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<RbacGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4437,6 +4538,7 @@ pub fn update_service_account(req: UpdateServiceAccountRequest) -> ServiceAccoun
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateServiceAccount", method: "Organizations/UpdateServiceAccount", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/service_accounts/{service_account_id}")), ("anthropic.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_account_id", distilled.to_value(req.service_account_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4471,6 +4573,7 @@ pub fn update_service_account_workspace_member(req: UpdateServiceAccountWorkspac
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateServiceAccountWorkspaceMember", method: "Organizations/UpdateServiceAccountWorkspaceMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/service_accounts/{service_account_id}")), ("anthropic.workspace_id", .Str(req.workspace_id.clone())), ("anthropic.service_account_id", .Str(req.service_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("service_account_id", distilled.to_value(req.service_account_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ServiceAccountWorkspaceMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4509,6 +4612,7 @@ pub fn update_telemetry_destination(req: UpdateTelemetryDestinationRequest) -> T
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateTelemetryDestination", method: "Organizations/UpdateTelemetryDestination", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/telemetry_destinations/{destination_id}")), ("anthropic.destination_id", .Str(req.destination_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("destination_id", distilled.to_value(req.destination_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<TelemetryDestination>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4534,6 +4638,7 @@ pub fn update_user(req: UpdateUserRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateUser", method: "Organizations/UpdateUser", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/users/{user_id}")), ("anthropic.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4564,6 +4669,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> Workspace
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateWorkspace", method: "Organizations/UpdateWorkspace", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}")), ("anthropic.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<Workspace>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4596,6 +4702,7 @@ pub fn update_workspace_member(req: UpdateWorkspaceMemberRequest) -> WorkspaceMe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateWorkspaceMember", method: "Organizations/UpdateWorkspaceMember", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/members/{user_id}")), ("anthropic.workspace_id", .Str(req.workspace_id.clone())), ("anthropic.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("user_id", distilled.to_value(req.user_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_member_match(f) }, { res, mode => distilled.json_body<WorkspaceMemberSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4632,6 +4739,7 @@ pub fn update_workspace_rate_limits(req: UpdateWorkspaceRateLimitsRequest) -> Wo
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateWorkspaceRateLimits", method: "Organizations/UpdateWorkspaceRateLimits", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/workspaces/{workspace_id}/rate_limits/{rate_limit_id}")), ("anthropic.workspace_id", .Str(req.workspace_id.clone())), ("anthropic.rate_limit_id", .Str(req.rate_limit_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspace_id", distilled.to_value(req.workspace_id)), ("rate_limit_id", distilled.to_value(req.rate_limit_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<WorkspaceRateLimit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4655,6 +4763,7 @@ pub fn validate_external_key(req: ValidateExternalKeyRequest) -> ValidateExterna
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ValidateExternalKey", method: "Organizations/ValidateExternalKey", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/external_keys/{external_key_id}/validate")), ("anthropic.external_key_id", .Str(req.external_key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_key_id", distilled.to_value(req.external_key_id)), ("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<ValidateExternalKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4696,6 +4805,7 @@ pub fn validate_plugin_marketplace_archive(req: ValidatePluginMarketplaceArchive
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.ValidatePluginMarketplaceArchive", method: "Organizations/ValidatePluginMarketplaceArchive", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugin_marketplaces/validate_archive"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginMarketplaceValidationReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -4739,6 +4849,7 @@ pub fn validate_plugin_marketplace_repository(req: ValidatePluginMarketplaceRepo
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.ValidatePluginMarketplaceRepository", method: "Organizations/ValidatePluginMarketplaceRepository", system: "anthropic-api", attributes: [("url.template", .Str("/v1/organizations/plugin_marketplaces/validate_repository"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<PluginMarketplaceValidationReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

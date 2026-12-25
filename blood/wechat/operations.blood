@@ -34,6 +34,7 @@ pub fn add_conditional_menu(req: AddConditionalMenuRequest) -> AddConditionalMen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.AddConditionalMenu", method: "WeChatOfficialAccount/AddConditionalMenu", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/menu/addconditional"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<AddConditionalMenuResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn add_draft(req: AddDraftRequest) -> AddDraftResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.AddDraft", method: "WeChatOfficialAccount/AddDraft", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/draft/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<AddDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn addentityshop(req: AddentityshopRequest) -> AddentityshopResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Addentityshop", method: "WeChatOfficialAccount/Addentityshop", system: "wechat-api", attributes: [("url.template", .Str("/wxa/add_store"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token", "credential"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<AddentityshopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn addkfaccount(req: AddkfaccountRequest) -> AddkfaccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Addkfaccount", method: "WeChatOfficialAccount/Addkfaccount", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfaccount/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<AddkfaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -146,6 +150,7 @@ pub fn add_material(req: AddMaterialRequest) -> AddMaterialResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.AddMaterial", method: "WeChatOfficialAccount/AddMaterial", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/material/add_material"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("type", distilled.to_value(req.r#type))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<AddMaterialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -175,6 +180,7 @@ pub fn add_qrcode_jump(req: AddQrcodeJumpRequest) -> AddQrcodeJumpResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.AddQrcodeJump", method: "WeChatOfficialAccount/AddQrcodeJump", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/wxopen/qrcodejumpadd"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<AddQrcodeJumpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -200,6 +206,7 @@ pub fn add_template(req: AddTemplateRequest) -> AddTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.AddTemplate", method: "WeChatOfficialAccount/AddTemplate", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/template/api_add_template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<AddTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -228,6 +235,7 @@ pub fn add_voice_toreco_for_text(req: AddVoiceTorecoForTextRequest) -> AddVoiceT
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.AddVoiceTorecoForText", method: "WeChatOfficialAccount/AddVoiceTorecoForText", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/media/voice/addvoicetorecofortext"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("format", distilled.to_value(req.format)), ("voice_id", distilled.to_value(req.voice_id)), ("lang", distilled.told(req.lang))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<AddVoiceTorecoForTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -254,6 +262,7 @@ pub fn addwxanewtemplate(req: AddwxanewtemplateRequest) -> AddwxanewtemplateResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Addwxanewtemplate", method: "WeChatOfficialAccount/Addwxanewtemplate", system: "wechat-api", attributes: [("url.template", .Str("/wxaapi/newtmpl/addtemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<AddwxanewtemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -286,6 +295,7 @@ pub fn applywxastore(req: ApplywxastoreRequest) -> ApplywxastoreResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Applywxastore", method: "WeChatOfficialAccount/Applywxastore", system: "wechat-api", attributes: [("url.template", .Str("/wxa/apply_merchant"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ApplywxastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -312,6 +322,7 @@ pub fn bankcard_ocr(req: BankcardOcrRequest) -> BankcardOcrResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.BankcardOcr", method: "WeChatOfficialAccount/BankcardOcr", system: "wechat-api", attributes: [("url.template", .Str("/cv/ocr/bankcard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("img_url", distilled.told(req.img_url))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<BankcardOcrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -336,6 +347,7 @@ pub fn batch_blacklist(req: BatchBlacklistRequest) -> BatchBlacklistResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.BatchBlacklist", method: "WeChatOfficialAccount/BatchBlacklist", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/members/batchblacklist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<BatchBlacklistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -363,6 +375,7 @@ pub fn batch_get_material(req: BatchGetMaterialRequest) -> BatchGetMaterialRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.BatchGetMaterial", method: "WeChatOfficialAccount/BatchGetMaterial", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/material/batchget_material"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<BatchGetMaterialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -387,6 +400,7 @@ pub fn batch_tagging(req: BatchTaggingRequest) -> BatchTaggingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.BatchTagging", method: "WeChatOfficialAccount/BatchTagging", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/members/batchtagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<BatchTaggingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -411,6 +425,7 @@ pub fn batch_unblacklist(req: BatchUnblacklistRequest) -> BatchUnblacklistRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.BatchUnblacklist", method: "WeChatOfficialAccount/BatchUnblacklist", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/members/batchunblacklist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<BatchUnblacklistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -435,6 +450,7 @@ pub fn batch_untagging(req: BatchUntaggingRequest) -> BatchUntaggingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.BatchUntagging", method: "WeChatOfficialAccount/BatchUntagging", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/members/batchuntagging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<BatchUntaggingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -459,6 +475,7 @@ pub fn batch_userinfo(req: BatchUserinfoRequest) -> BatchUserinfoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.BatchUserinfo", method: "WeChatOfficialAccount/BatchUserinfo", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/user/info/batchget"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<BatchUserinfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -486,6 +503,7 @@ pub fn bizlicense_ocr(req: BizlicenseOcrRequest) -> BizlicenseOcrResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.BizlicenseOcr", method: "WeChatOfficialAccount/BizlicenseOcr", system: "wechat-api", attributes: [("url.template", .Str("/cv/ocr/bizlicense"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("img_url", distilled.told(req.img_url))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<BizlicenseOcrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -531,6 +549,7 @@ pub fn changeopenid(req: ChangeopenidRequest) -> ChangeopenidResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Changeopenid", method: "WeChatOfficialAccount/Changeopenid", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/changeopenid"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ChangeopenidResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -558,6 +577,7 @@ pub fn check_callback(req: CheckCallbackRequest) -> CheckCallbackResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.CheckCallback", method: "WeChatOfficialAccount/CheckCallback", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/callback/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<CheckCallbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -590,6 +610,7 @@ pub fn cityservice_sendchannelmsg(req: CityserviceSendchannelmsgRequest) -> City
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.CityserviceSendchannelmsg", method: "WeChatOfficialAccount/CityserviceSendchannelmsg", system: "wechat-api", attributes: [("url.template", .Str("/cityservice/sendchannelmsg"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<CityserviceSendchannelmsgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -614,6 +635,7 @@ pub fn clear_api_quota(req: ClearApiQuotaRequest) -> ClearApiQuotaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.ClearApiQuota", method: "WeChatOfficialAccount/ClearApiQuota", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/openapi/quota/clear"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ClearApiQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -640,6 +662,7 @@ pub fn clear_quota(req: ClearQuotaRequest) -> ClearQuotaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.ClearQuota", method: "WeChatOfficialAccount/ClearQuota", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/clear_quota"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ClearQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -666,6 +689,7 @@ pub fn clear_quota_by_app_secret(req: ClearQuotaByAppSecretRequest) -> ClearQuot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.ClearQuotaByAppSecret", method: "WeChatOfficialAccount/ClearQuotaByAppSecret", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/clear_quota/v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ClearQuotaByAppSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -690,6 +714,7 @@ pub fn closecomment(req: ClosecommentRequest) -> ClosecommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Closecomment", method: "WeChatOfficialAccount/Closecomment", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/comment/close"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ClosecommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -714,6 +739,7 @@ pub fn close_session(req: CloseSessionRequest) -> CloseSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.CloseSession", method: "WeChatOfficialAccount/CloseSession", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfsession/close"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<CloseSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -742,6 +768,7 @@ pub fn commocr(req: CommocrRequest) -> CommocrResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.Commocr", method: "WeChatOfficialAccount/Commocr", system: "wechat-api", attributes: [("url.template", .Str("/cv/ocr/comm"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("img_url", distilled.told(req.img_url))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<CommocrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -766,6 +793,7 @@ pub fn create_custom_menu(req: CreateCustomMenuRequest) -> CreateCustomMenuRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.CreateCustomMenu", method: "WeChatOfficialAccount/CreateCustomMenu", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/menu/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<CreateCustomMenuResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -792,6 +820,7 @@ pub fn createkfsession(req: CreatekfsessionRequest) -> CreatekfsessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Createkfsession", method: "WeChatOfficialAccount/Createkfsession", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfsession/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<CreatekfsessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -828,6 +857,7 @@ pub fn createnewpoid(req: CreatenewpoidRequest) -> CreatenewpoidResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Createnewpoid", method: "WeChatOfficialAccount/Createnewpoid", system: "wechat-api", attributes: [("url.template", .Str("/wxa/create_map_poi"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<CreatenewpoidResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -864,6 +894,7 @@ pub fn create_qr_code(req: CreateQRCodeRequest) -> CreateQRCodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.CreateQRCode", method: "WeChatOfficialAccount/CreateQRCode", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/qrcode/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<CreateQRCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -890,6 +921,7 @@ pub fn create_tag(req: CreateTagRequest) -> CreateTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.CreateTag", method: "WeChatOfficialAccount/CreateTag", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<CreateTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -915,6 +947,7 @@ pub fn delcomment(req: DelcommentRequest) -> DelcommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Delcomment", method: "WeChatOfficialAccount/Delcomment", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/comment/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DelcommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -938,6 +971,7 @@ pub fn delete_conditional_menu(req: DeleteConditionalMenuRequest) -> DeleteCondi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.DeleteConditionalMenu", method: "WeChatOfficialAccount/DeleteConditionalMenu", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/menu/delconditional"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DeleteConditionalMenuResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -962,6 +996,7 @@ pub fn delete_draft(req: DeleteDraftRequest) -> DeleteDraftResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.DeleteDraft", method: "WeChatOfficialAccount/DeleteDraft", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/draft/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DeleteDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -987,6 +1022,7 @@ pub fn delete_freepublish(req: DeleteFreepublishRequest) -> DeleteFreepublishRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.DeleteFreepublish", method: "WeChatOfficialAccount/DeleteFreepublish", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/freepublish/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DeleteFreepublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1013,6 +1049,7 @@ pub fn delete_mass_msg(req: DeleteMassMsgRequest) -> DeleteMassMsgResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.DeleteMassMsg", method: "WeChatOfficialAccount/DeleteMassMsg", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/mass/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DeleteMassMsgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1031,6 +1068,7 @@ pub fn delete_menu(req: DeleteMenuRequest) -> DeleteMenuResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.DeleteMenu", method: "WeChatOfficialAccount/DeleteMenu", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/menu/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DeleteMenuResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1055,6 +1093,7 @@ pub fn delete_qrcode_jump(req: DeleteQrcodeJumpRequest) -> DeleteQrcodeJumpRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.DeleteQrcodeJump", method: "WeChatOfficialAccount/DeleteQrcodeJump", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/wxopen/qrcodejumpdelete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DeleteQrcodeJumpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1080,6 +1119,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> DeleteTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.DeleteTag", method: "WeChatOfficialAccount/DeleteTag", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DeleteTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1103,6 +1143,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> DeleteTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.DeleteTemplate", method: "WeChatOfficialAccount/DeleteTemplate", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/template/del_private_template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DeleteTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1127,6 +1168,7 @@ pub fn delkfaccount(req: DelkfaccountRequest) -> DelkfaccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Delkfaccount", method: "WeChatOfficialAccount/Delkfaccount", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfaccount/del"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DelkfaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1151,6 +1193,7 @@ pub fn del_material(req: DelMaterialRequest) -> DelMaterialResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.DelMaterial", method: "WeChatOfficialAccount/DelMaterial", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/material/del_material"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DelMaterialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1176,6 +1219,7 @@ pub fn delreplycomment(req: DelreplycommentRequest) -> DelreplycommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Delreplycomment", method: "WeChatOfficialAccount/Delreplycomment", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/comment/reply/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DelreplycommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1199,6 +1243,7 @@ pub fn delwxanewtemplate(req: DelwxanewtemplateRequest) -> DelwxanewtemplateResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Delwxanewtemplate", method: "WeChatOfficialAccount/Delwxanewtemplate", system: "wechat-api", attributes: [("url.template", .Str("/wxaapi/newtmpl/deltemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DelwxanewtemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1224,6 +1269,7 @@ pub fn draft_batchget(req: DraftBatchgetRequest) -> DraftBatchgetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.DraftBatchget", method: "WeChatOfficialAccount/DraftBatchget", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/draft/batchget"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DraftBatchgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1242,6 +1288,7 @@ pub fn draft_count(req: DraftCountRequest) -> DraftCountResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.DraftCount", method: "WeChatOfficialAccount/DraftCount", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/draft/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DraftCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1278,6 +1325,7 @@ pub fn draft_switch(req: DraftSwitchRequest) -> DraftSwitchResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Wechat.DraftSwitch", method: "WeChatOfficialAccount/DraftSwitch", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/draft/switch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("checkonly", distilled.told(req.checkonly))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DraftSwitchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1304,6 +1352,7 @@ pub fn drivinglicenseocr(req: DrivinglicenseocrRequest) -> DrivinglicenseocrResp
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.Drivinglicenseocr", method: "WeChatOfficialAccount/Drivinglicenseocr", system: "wechat-api", attributes: [("url.template", .Str("/cv/ocr/drivinglicense"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("img_url", distilled.told(req.img_url))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DrivinglicenseocrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1330,6 +1379,7 @@ pub fn drivingocr(req: DrivingocrRequest) -> DrivingocrResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.Drivingocr", method: "WeChatOfficialAccount/Drivingocr", system: "wechat-api", attributes: [("url.template", .Str("/cv/ocr/driving"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("img_url", distilled.told(req.img_url))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<DrivingocrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1358,6 +1408,7 @@ pub fn ecsgetproductcardinfo(req: EcsgetproductcardinfoRequest) -> Ecsgetproduct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Ecsgetproductcardinfo", method: "WeChatOfficialAccount/Ecsgetproductcardinfo", system: "wechat-api", attributes: [("url.template", .Str("/channels/ec/service/product/getcardinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<EcsgetproductcardinfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1383,6 +1434,7 @@ pub fn electcomment(req: ElectcommentRequest) -> ElectcommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Electcomment", method: "WeChatOfficialAccount/Electcomment", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/comment/markelect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ElectcommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1408,6 +1460,7 @@ pub fn fetch_shorten(req: FetchShortenRequest) -> FetchShortenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.FetchShorten", method: "WeChatOfficialAccount/FetchShorten", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/shorten/fetch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<FetchShortenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1434,6 +1487,7 @@ pub fn freepublish_batchget(req: FreepublishBatchgetRequest) -> FreepublishBatch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.FreepublishBatchget", method: "WeChatOfficialAccount/FreepublishBatchget", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/freepublish/batchget"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<FreepublishBatchgetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1457,6 +1511,7 @@ pub fn freepublish_getarticle(req: FreepublishGetarticleRequest) -> FreepublishG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.FreepublishGetarticle", method: "WeChatOfficialAccount/FreepublishGetarticle", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/freepublish/getarticle"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<FreepublishGetarticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1483,6 +1538,7 @@ pub fn gen_short_key(req: GenShortKeyRequest) -> GenShortKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GenShortKey", method: "WeChatOfficialAccount/GenShortKey", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/shorten/gen"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GenShortKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1514,6 +1570,7 @@ pub fn get_access_token(req: GetAccessTokenRequest) -> GetAccessTokenResponse
     distilled.push_query(mut target, "grant_type", req.grant_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetAccessToken", method: "WeChatOfficialAccount/GetAccessToken", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appid", distilled.to_value(req.appid)), ("secret", distilled.told_secret(true)), ("grant_type", distilled.to_value(req.grant_type))], ["secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1532,6 +1589,7 @@ pub fn get_all_templates(req: GetAllTemplatesRequest) -> GetAllTemplatesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetAllTemplates", method: "WeChatOfficialAccount/GetAllTemplates", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/template/get_all_private_template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetAllTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1553,6 +1611,7 @@ pub fn get_api_domain_ip(req: GetApiDomainIpRequest) -> GetApiDomainIpResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetApiDomainIp", method: "WeChatOfficialAccount/GetApiDomainIp", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/get_api_domain_ip"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetApiDomainIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1580,6 +1639,7 @@ pub fn get_api_quota(req: GetApiQuotaRequest) -> GetApiQuotaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetApiQuota", method: "WeChatOfficialAccount/GetApiQuota", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/openapi/quota/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetApiQuotaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1605,6 +1665,7 @@ pub fn getarticleread(req: GetarticlereadRequest) -> GetarticlereadResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getarticleread", method: "WeChatOfficialAccount/Getarticleread", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getarticleread"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetarticlereadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1630,6 +1691,7 @@ pub fn getarticleshare(req: GetarticleshareRequest) -> GetarticleshareResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getarticleshare", method: "WeChatOfficialAccount/Getarticleshare", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getarticleshare"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetarticleshareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1656,6 +1718,7 @@ pub fn getarticlesummary(req: GetarticlesummaryRequest) -> GetarticlesummaryResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getarticlesummary", method: "WeChatOfficialAccount/Getarticlesummary", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getarticlesummary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetarticlesummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1682,6 +1745,7 @@ pub fn getarticletotal(req: GetarticletotalRequest) -> GetarticletotalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getarticletotal", method: "WeChatOfficialAccount/Getarticletotal", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getarticletotal"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetarticletotalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1710,6 +1774,7 @@ pub fn getarticletotaldetail(req: GetarticletotaldetailRequest) -> Getarticletot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getarticletotaldetail", method: "WeChatOfficialAccount/Getarticletotaldetail", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getarticletotaldetail"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetarticletotaldetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1737,6 +1802,7 @@ pub fn getbizsummary(req: GetbizsummaryRequest) -> GetbizsummaryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getbizsummary", method: "WeChatOfficialAccount/Getbizsummary", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getbizsummary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetbizsummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1762,6 +1828,7 @@ pub fn get_blacklist(req: GetBlacklistRequest) -> GetBlacklistResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetBlacklist", method: "WeChatOfficialAccount/GetBlacklist", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/members/getblacklist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetBlacklistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1783,6 +1850,7 @@ pub fn get_callback_ip(req: GetCallbackIpRequest) -> GetCallbackIpResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetCallbackIp", method: "WeChatOfficialAccount/GetCallbackIp", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/getcallbackip"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetCallbackIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1801,6 +1869,7 @@ pub fn get_category(req: GetCategoryRequest) -> GetCategoryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetCategory", method: "WeChatOfficialAccount/GetCategory", system: "wechat-api", attributes: [("url.template", .Str("/wxaapi/newtmpl/getcategory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetCategoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1831,6 +1900,7 @@ pub fn get_current_autoreply_info(req: GetCurrentAutoreplyInfoRequest) -> GetCur
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetCurrentAutoreplyInfo", method: "WeChatOfficialAccount/GetCurrentAutoreplyInfo", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/get_current_autoreply_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetCurrentAutoreplyInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1851,6 +1921,7 @@ pub fn get_current_selfmenu_info(req: GetCurrentSelfmenuInfoRequest) -> GetCurre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetCurrentSelfmenuInfo", method: "WeChatOfficialAccount/GetCurrentSelfmenuInfo", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/get_current_selfmenu_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetCurrentSelfmenuInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1869,6 +1940,7 @@ pub fn getdistrictlist(req: GetdistrictlistRequest) -> GetdistrictlistResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getdistrictlist", method: "WeChatOfficialAccount/Getdistrictlist", system: "wechat-api", attributes: [("url.template", .Str("/wxa/get_district"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetdistrictlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1892,6 +1964,7 @@ pub fn get_draft(req: GetDraftRequest) -> GetDraftResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetDraft", method: "WeChatOfficialAccount/GetDraft", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/draft/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1914,6 +1987,7 @@ pub fn get_fans(req: GetFansRequest) -> GetFansResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetFans", method: "WeChatOfficialAccount/GetFans", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/user/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("next_openid", distilled.told(req.next_openid))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetFansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1937,6 +2011,7 @@ pub fn get_freepublish(req: GetFreepublishRequest) -> GetFreepublishResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetFreepublish", method: "WeChatOfficialAccount/GetFreepublish", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/freepublish/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetFreepublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1959,6 +2034,7 @@ pub fn get_hd_voice(req: GetHDVoiceRequest) -> GetHDVoiceResponse
     distilled.push_query(mut target, "media_id", req.media_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetHDVoice", method: "WeChatOfficialAccount/GetHDVoice", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/media/get/jssdk"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("media_id", distilled.to_value(req.media_id))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetHDVoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -1977,6 +2053,7 @@ pub fn get_industry(req: GetIndustryRequest) -> GetIndustryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetIndustry", method: "WeChatOfficialAccount/GetIndustry", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/template/get_industry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetIndustryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2002,6 +2079,7 @@ pub fn getinterfacesummary(req: GetinterfacesummaryRequest) -> Getinterfacesumma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getinterfacesummary", method: "WeChatOfficialAccount/Getinterfacesummary", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getinterfacesummary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetinterfacesummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2020,6 +2098,7 @@ pub fn getinterfacesummaryhour(req: GetinterfacesummaryhourRequest) -> Getinterf
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Wechat.Getinterfacesummaryhour", method: "WeChatOfficialAccount/Getinterfacesummaryhour", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getinterfacesummaryhour"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetinterfacesummaryhourResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2040,6 +2119,7 @@ pub fn getkflist(req: GetkflistRequest) -> GetkflistResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getkflist", method: "WeChatOfficialAccount/Getkflist", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/customservice/getkflist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("business_id", distilled.told(req.business_id))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetkflistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2059,6 +2139,7 @@ pub fn getkfsession(req: GetkfsessionRequest) -> GetkfsessionResponse
     distilled.push_query(mut target, "openid", req.openid)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getkfsession", method: "WeChatOfficialAccount/Getkfsession", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfsession/getsession"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("openid", distilled.to_value(req.openid))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetkfsessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2078,6 +2159,7 @@ pub fn getkfsessionlist(req: GetkfsessionlistRequest) -> GetkfsessionlistRespons
     distilled.push_query(mut target, "kf_account", req.kf_account)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getkfsessionlist", method: "WeChatOfficialAccount/Getkfsessionlist", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfsession/getsessionlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("kf_account", distilled.to_value(req.kf_account))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetkfsessionlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2102,6 +2184,7 @@ pub fn get_material(req: GetMaterialRequest) -> GetMaterialResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetMaterial", method: "WeChatOfficialAccount/GetMaterial", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/material/get_material"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetMaterialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2120,6 +2203,7 @@ pub fn get_material_count(req: GetMaterialCountRequest) -> GetMaterialCountRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetMaterialCount", method: "WeChatOfficialAccount/GetMaterialCount", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/material/get_materialcount"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetMaterialCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2139,6 +2223,7 @@ pub fn get_media(req: GetMediaRequest) -> GetMediaResponse
     distilled.push_query(mut target, "media_id", req.media_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetMedia", method: "WeChatOfficialAccount/GetMedia", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/media/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("media_id", distilled.to_value(req.media_id))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2157,6 +2242,7 @@ pub fn get_menu(req: GetMenuRequest) -> GetMenuResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetMenu", method: "WeChatOfficialAccount/GetMenu", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/menu/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetMenuResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2178,6 +2264,7 @@ pub fn get_msg_list(req: GetMsgListRequest) -> GetMsgListResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Wechat.GetMsgList", method: "WeChatOfficialAccount/GetMsgList", system: "wechat-api", attributes: [("url.template", .Str("/customservice/msgrecord/getmsglist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetMsgListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2199,6 +2286,7 @@ pub fn getonlinekflist(req: GetonlinekflistRequest) -> GetonlinekflistResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getonlinekflist", method: "WeChatOfficialAccount/Getonlinekflist", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/customservice/getonlinekflist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("business_id", distilled.told(req.business_id))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetonlinekflistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2218,6 +2306,7 @@ pub fn getpubnewtemplatekeywords(req: GetpubnewtemplatekeywordsRequest) -> Getpu
     distilled.push_query(mut target, "tid", req.tid)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getpubnewtemplatekeywords", method: "WeChatOfficialAccount/Getpubnewtemplatekeywords", system: "wechat-api", attributes: [("url.template", .Str("/wxaapi/newtmpl/getpubtemplatekeywords"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("tid", distilled.to_value(req.tid))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetpubnewtemplatekeywordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2239,6 +2328,7 @@ pub fn get_pub_new_templatetitles(req: GetPubNewTemplatetitlesRequest) -> GetPub
     distilled.push_query(mut target, "limit", distilled.num_text(req.limit))
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetPubNewTemplatetitles", method: "WeChatOfficialAccount/GetPubNewTemplatetitles", system: "wechat-api", attributes: [("url.template", .Str("/wxaapi/newtmpl/getpubtemplatetitles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("ids", distilled.to_value(req.ids)), ("start", distilled.to_value(req.start)), ("limit", distilled.to_value(req.limit))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetPubNewTemplatetitlesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2266,6 +2356,7 @@ pub fn get_qrcode_jump(req: GetQrcodeJumpRequest) -> GetQrcodeJumpResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetQrcodeJump", method: "WeChatOfficialAccount/GetQrcodeJump", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/wxopen/qrcodejumpget"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetQrcodeJumpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2294,6 +2385,7 @@ pub fn get_rid_info(req: GetRidInfoRequest) -> GetRidInfoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetRidInfo", method: "WeChatOfficialAccount/GetRidInfo", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/openapi/rid/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetRidInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2311,6 +2403,7 @@ pub fn get_speed(req: GetSpeedRequest) -> GetSpeedResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Wechat.GetSpeed", method: "WeChatOfficialAccount/GetSpeed", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/mass/speed/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetSpeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2352,6 +2445,7 @@ pub fn get_stable_access_token(req: GetStableAccessTokenRequest) -> GetStableAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetStableAccessToken", method: "WeChatOfficialAccount/GetStableAccessToken", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/stable_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetStableAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2377,6 +2471,7 @@ pub fn get_tag_fans(req: GetTagFansRequest) -> GetTagFansResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetTagFans", method: "WeChatOfficialAccount/GetTagFans", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/user/tag/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetTagFansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2400,6 +2495,7 @@ pub fn get_tagid_list(req: GetTagidListRequest) -> GetTagidListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.GetTagidList", method: "WeChatOfficialAccount/GetTagidList", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/getidlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetTagidListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2419,6 +2515,7 @@ pub fn get_tags(req: GetTagsRequest) -> GetTagsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetTags", method: "WeChatOfficialAccount/GetTags", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2438,6 +2535,7 @@ pub fn get_ticket(req: GetTicketRequest) -> GetTicketResponse
     distilled.push_query(mut target, "type", req.r#type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.GetTicket", method: "WeChatOfficialAccount/GetTicket", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/ticket/getticket"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("type", distilled.to_value(req.r#type))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetTicketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2463,6 +2561,7 @@ pub fn getupstreammsg(req: GetupstreammsgRequest) -> GetupstreammsgResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getupstreammsg", method: "WeChatOfficialAccount/Getupstreammsg", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getupstreammsg"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetupstreammsgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2488,6 +2587,7 @@ pub fn getupstreammsgdist(req: GetupstreammsgdistRequest) -> GetupstreammsgdistR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getupstreammsgdist", method: "WeChatOfficialAccount/Getupstreammsgdist", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getupstreammsgdist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetupstreammsgdistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2513,6 +2613,7 @@ pub fn getupstreammsgdistmonth(req: GetupstreammsgdistmonthRequest) -> Getupstre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getupstreammsgdistmonth", method: "WeChatOfficialAccount/Getupstreammsgdistmonth", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getupstreammsgdistmonth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetupstreammsgdistmonthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2538,6 +2639,7 @@ pub fn getupstreammsgdistweek(req: GetupstreammsgdistweekRequest) -> Getupstream
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getupstreammsgdistweek", method: "WeChatOfficialAccount/Getupstreammsgdistweek", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getupstreammsgdistweek"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetupstreammsgdistweekResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2563,6 +2665,7 @@ pub fn getupstreammsghour(req: GetupstreammsghourRequest) -> GetupstreammsghourR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getupstreammsghour", method: "WeChatOfficialAccount/Getupstreammsghour", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getupstreammsghour"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetupstreammsghourResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2592,6 +2695,7 @@ pub fn getupstreammsgmonth(req: GetupstreammsgmonthRequest) -> Getupstreammsgmon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getupstreammsgmonth", method: "WeChatOfficialAccount/Getupstreammsgmonth", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getupstreammsgmonth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetupstreammsgmonthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2621,6 +2725,7 @@ pub fn getupstreammsgweek(req: GetupstreammsgweekRequest) -> GetupstreammsgweekR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getupstreammsgweek", method: "WeChatOfficialAccount/Getupstreammsgweek", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getupstreammsgweek"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetupstreammsgweekResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2645,6 +2750,7 @@ pub fn getusercumulate(req: GetusercumulateRequest) -> GetusercumulateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getusercumulate", method: "WeChatOfficialAccount/Getusercumulate", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getusercumulate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetusercumulateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2674,6 +2780,7 @@ pub fn getuserread(req: GetuserreadRequest) -> GetuserreadResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getuserread", method: "WeChatOfficialAccount/Getuserread", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getuserread"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetuserreadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2700,6 +2807,7 @@ pub fn getuserreadhour(req: GetuserreadhourRequest) -> GetuserreadhourResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getuserreadhour", method: "WeChatOfficialAccount/Getuserreadhour", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getuserreadhour"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetuserreadhourResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2726,6 +2834,7 @@ pub fn getusershare(req: GetusershareRequest) -> GetusershareResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getusershare", method: "WeChatOfficialAccount/Getusershare", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getusershare"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetusershareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2752,6 +2861,7 @@ pub fn getusersharehour(req: GetusersharehourRequest) -> GetusersharehourRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getusersharehour", method: "WeChatOfficialAccount/Getusersharehour", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getusersharehour"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetusersharehourResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2777,6 +2887,7 @@ pub fn getusersummary(req: GetusersummaryRequest) -> GetusersummaryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Getusersummary", method: "WeChatOfficialAccount/Getusersummary", system: "wechat-api", attributes: [("url.template", .Str("/datacube/getusersummary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetusersummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2795,6 +2906,7 @@ pub fn getwaitcase(req: GetwaitcaseRequest) -> GetwaitcaseResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getwaitcase", method: "WeChatOfficialAccount/Getwaitcase", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfsession/getwaitcase"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetwaitcaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2813,6 +2925,7 @@ pub fn getwxapubnewtemplate(req: GetwxapubnewtemplateRequest) -> Getwxapubnewtem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getwxapubnewtemplate", method: "WeChatOfficialAccount/Getwxapubnewtemplate", system: "wechat-api", attributes: [("url.template", .Str("/wxaapi/newtmpl/gettemplate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetwxapubnewtemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2831,6 +2944,7 @@ pub fn getwxastoreauditinfo(req: GetwxastoreauditinfoRequest) -> Getwxastoreaudi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getwxastoreauditinfo", method: "WeChatOfficialAccount/Getwxastoreauditinfo", system: "wechat-api", attributes: [("url.template", .Str("/wxa/get_merchant_audit_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetwxastoreauditinfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2850,6 +2964,7 @@ pub fn getwxastorecatelist(req: GetwxastorecatelistRequest) -> Getwxastorecateli
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.Getwxastorecatelist", method: "WeChatOfficialAccount/Getwxastorecatelist", system: "wechat-api", attributes: [("url.template", .Str("/wxa/get_merchant_category"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<GetwxastorecatelistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2886,6 +3001,7 @@ pub fn idcard_ocr(req: IdcardOcrRequest) -> IdcardOcrResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.IdcardOcr", method: "WeChatOfficialAccount/IdcardOcr", system: "wechat-api", attributes: [("url.template", .Str("/cv/ocr/idcard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("img_url", distilled.told(req.img_url))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<IdcardOcrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2918,6 +3034,7 @@ pub fn img_ai_crop(req: ImgAiCropRequest) -> ImgAiCropResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.ImgAiCrop", method: "WeChatOfficialAccount/ImgAiCrop", system: "wechat-api", attributes: [("url.template", .Str("/cv/img/aicrop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("img_url", distilled.told(req.img_url))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ImgAiCropResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2946,6 +3063,7 @@ pub fn img_qrcode(req: ImgQrcodeRequest) -> ImgQrcodeResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.ImgQrcode", method: "WeChatOfficialAccount/ImgQrcode", system: "wechat-api", attributes: [("url.template", .Str("/cv/img/qrcode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("img_url", distilled.told(req.img_url))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ImgQrcodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -2980,6 +3098,7 @@ pub fn insertinvoice(req: InsertinvoiceRequest) -> InsertinvoiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Insertinvoice", method: "WeChatOfficialAccount/Insertinvoice", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/insert"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InsertinvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3005,6 +3124,7 @@ pub fn intp_marketcode_applycode(req: IntpMarketcodeApplycodeRequest) -> IntpMar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.IntpMarketcodeApplycode", method: "WeChatOfficialAccount/IntpMarketcodeApplycode", system: "wechat-api", attributes: [("url.template", .Str("/intp/marketcode/applycode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<IntpMarketcodeApplycodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3030,6 +3150,7 @@ pub fn intp_marketcode_applycodedownload(req: IntpMarketcodeApplycodedownloadReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.IntpMarketcodeApplycodedownload", method: "WeChatOfficialAccount/IntpMarketcodeApplycodedownload", system: "wechat-api", attributes: [("url.template", .Str("/intp/marketcode/applycodedownload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<IntpMarketcodeApplycodedownloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3054,6 +3175,7 @@ pub fn intp_marketcode_applycodequery(req: IntpMarketcodeApplycodequeryRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.IntpMarketcodeApplycodequery", method: "WeChatOfficialAccount/IntpMarketcodeApplycodequery", system: "wechat-api", attributes: [("url.template", .Str("/intp/marketcode/applycodequery"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<IntpMarketcodeApplycodequeryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3086,6 +3208,7 @@ pub fn intp_marketcode_codeactive(req: IntpMarketcodeCodeactiveRequest) -> IntpM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.IntpMarketcodeCodeactive", method: "WeChatOfficialAccount/IntpMarketcodeCodeactive", system: "wechat-api", attributes: [("url.template", .Str("/intp/marketcode/codeactive"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<IntpMarketcodeCodeactiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3112,6 +3235,7 @@ pub fn intp_marketcode_codeactivequery(req: IntpMarketcodeCodeactivequeryRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.IntpMarketcodeCodeactivequery", method: "WeChatOfficialAccount/IntpMarketcodeCodeactivequery", system: "wechat-api", attributes: [("url.template", .Str("/intp/marketcode/codeactivequery"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<IntpMarketcodeCodeactivequeryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3135,6 +3259,7 @@ pub fn intp_marketcode_tickettocode(req: IntpMarketcodeTickettocodeRequest) -> I
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.IntpMarketcodeTickettocode", method: "WeChatOfficialAccount/IntpMarketcodeTickettocode", system: "wechat-api", attributes: [("url.template", .Str("/intp/marketcode/tickettocode"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<IntpMarketcodeTickettocodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3160,6 +3285,7 @@ pub fn invitekfworker(req: InvitekfworkerRequest) -> InvitekfworkerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invitekfworker", method: "WeChatOfficialAccount/Invitekfworker", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfaccount/inviteworker"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvitekfworkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3185,6 +3311,7 @@ pub fn invoice_biz_get_auth_data(req: InvoiceBizGetAuthDataRequest) -> InvoiceBi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.InvoiceBizGetAuthData", method: "WeChatOfficialAccount/InvoiceBizGetAuthData", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/getauthdata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoiceBizGetAuthDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3235,6 +3362,7 @@ pub fn invoicebizgetauthurl(req: InvoicebizgetauthurlRequest) -> Invoicebizgetau
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoicebizgetauthurl", method: "WeChatOfficialAccount/Invoicebizgetauthurl", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/getauthurl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicebizgetauthurlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3261,6 +3389,7 @@ pub fn invoicebizgetselecttitleurl(req: InvoicebizgetselecttitleurlRequest) -> I
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoicebizgetselecttitleurl", method: "WeChatOfficialAccount/Invoicebizgetselecttitleurl", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/biz/getselecttitleurl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicebizgetselecttitleurlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3292,6 +3421,7 @@ pub fn invoicebizgetusertitleurl(req: InvoicebizgetusertitleurlRequest) -> Invoi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoicebizgetusertitleurl", method: "WeChatOfficialAccount/Invoicebizgetusertitleurl", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/biz/getusertitleurl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicebizgetusertitleurlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3324,6 +3454,7 @@ pub fn invoicebizrejectinsert(req: InvoicebizrejectinsertRequest) -> Invoicebizr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoicebizrejectinsert", method: "WeChatOfficialAccount/Invoicebizrejectinsert", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/rejectinsert"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicebizrejectinsertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3362,6 +3493,7 @@ pub fn invoicebizsetattr(req: InvoicebizsetattrRequest) -> InvoicebizsetattrResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoicebizsetattr", method: "WeChatOfficialAccount/Invoicebizsetattr", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/setbizattr"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("action", distilled.to_value(req.action))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicebizsetattrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3382,6 +3514,7 @@ pub fn invoicebxgetinvoice(req: InvoicebxgetinvoiceRequest) -> Invoicebxgetinvoi
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Wechat.Invoicebxgetinvoice", method: "WeChatOfficialAccount/Invoicebxgetinvoice", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/reimburse/getinvoiceinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicebxgetinvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3410,6 +3543,7 @@ pub fn invoicebxupdatainvoicestatus(req: InvoicebxupdatainvoicestatusRequest) ->
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Wechat.Invoicebxupdatainvoicestatus", method: "WeChatOfficialAccount/Invoicebxupdatainvoicestatus", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/reimburse/updateinvoicestatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicebxupdatainvoicestatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3444,6 +3578,7 @@ pub fn invoicekpupdatainvoicestatus(req: InvoicekpupdatainvoicestatusRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoicekpupdatainvoicestatus", method: "WeChatOfficialAccount/Invoicekpupdatainvoicestatus", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/platform/updatestatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicekpupdatainvoicestatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3471,6 +3606,7 @@ pub fn invoiceplatformcreatecard(req: InvoiceplatformcreatecardRequest) -> Invoi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoiceplatformcreatecard", method: "WeChatOfficialAccount/Invoiceplatformcreatecard", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/platform/createcard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoiceplatformcreatecardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3496,6 +3632,7 @@ pub fn invoiceplatformgetpdf(req: InvoiceplatformgetpdfRequest) -> Invoiceplatfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoiceplatformgetpdf", method: "WeChatOfficialAccount/Invoiceplatformgetpdf", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/platform/getpdf"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoiceplatformgetpdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3525,6 +3662,7 @@ pub fn invoiceplatformsetpdf(req: InvoiceplatformsetpdfRequest) -> Invoiceplatfo
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoiceplatformsetpdf", method: "WeChatOfficialAccount/Invoiceplatformsetpdf", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/platform/setpdf"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoiceplatformsetpdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3549,6 +3687,7 @@ pub fn invoicereimbursegetinvoicebatch(req: InvoicereimbursegetinvoicebatchReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoicereimbursegetinvoicebatch", method: "WeChatOfficialAccount/Invoicereimbursegetinvoicebatch", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/reimburse/getinvoicebatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicereimbursegetinvoicebatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3581,6 +3720,7 @@ pub fn invoicereimburseupdatestatusbatch(req: InvoicereimburseupdatestatusbatchR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoicereimburseupdatestatusbatch", method: "WeChatOfficialAccount/Invoicereimburseupdatestatusbatch", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/reimburse/updatestatusbatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicereimburseupdatestatusbatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3606,6 +3746,7 @@ pub fn invoicescantitle(req: InvoicescantitleRequest) -> InvoicescantitleRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Invoicescantitle", method: "WeChatOfficialAccount/Invoicescantitle", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/scantitle"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<InvoicescantitleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3634,6 +3775,7 @@ pub fn list_comment(req: ListCommentRequest) -> ListCommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.ListComment", method: "WeChatOfficialAccount/ListComment", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/comment/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ListCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3662,6 +3804,7 @@ pub fn massmsgget(req: MassmsggetRequest) -> MassmsggetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Massmsgget", method: "WeChatOfficialAccount/Massmsgget", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/mass/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<MassmsggetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3690,6 +3833,7 @@ pub fn menu_ocr(req: MenuOcrRequest) -> MenuOcrResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.MenuOcr", method: "WeChatOfficialAccount/MenuOcr", system: "wechat-api", attributes: [("url.template", .Str("/cv/ocr/menu"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("img_url", distilled.told(req.img_url))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<MenuOcrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3714,6 +3858,7 @@ pub fn modifywxastore(req: ModifywxastoreRequest) -> ModifywxastoreResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Modifywxastore", method: "WeChatOfficialAccount/Modifywxastore", system: "wechat-api", attributes: [("url.template", .Str("/wxa/modify_merchant"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ModifywxastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3737,6 +3882,7 @@ pub fn newdelpoi(req: NewdelpoiRequest) -> NewdelpoiResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Newdelpoi", method: "WeChatOfficialAccount/Newdelpoi", system: "wechat-api", attributes: [("url.template", .Str("/wxa/del_store"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NewdelpoiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3760,6 +3906,7 @@ pub fn newgetpoi(req: NewgetpoiRequest) -> NewgetpoiResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Newgetpoi", method: "WeChatOfficialAccount/Newgetpoi", system: "wechat-api", attributes: [("url.template", .Str("/wxa/get_store_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NewgetpoiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3784,6 +3931,7 @@ pub fn newgetpoilist(req: NewgetpoilistRequest) -> NewgetpoilistResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Newgetpoilist", method: "WeChatOfficialAccount/Newgetpoilist", system: "wechat-api", attributes: [("url.template", .Str("/wxa/get_store_list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NewgetpoilistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3811,6 +3959,7 @@ pub fn newupdatepoi(req: NewupdatepoiRequest) -> NewupdatepoiResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Newupdatepoi", method: "WeChatOfficialAccount/Newupdatepoi", system: "wechat-api", attributes: [("url.template", .Str("/wxa/update_store"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NewupdatepoiResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3838,6 +3987,7 @@ pub fn nontaxdownloadbill(req: NontaxdownloadbillRequest) -> NontaxdownloadbillR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxdownloadbill", method: "WeChatOfficialAccount/Nontaxdownloadbill", system: "wechat-api", attributes: [("url.template", .Str("/nontax/downloadbill"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxdownloadbillResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3863,6 +4013,7 @@ pub fn nontaxgetorder(req: NontaxgetorderRequest) -> NontaxgetorderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxgetorder", method: "WeChatOfficialAccount/Nontaxgetorder", system: "wechat-api", attributes: [("url.template", .Str("/nontax/getorder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxgetorderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3890,6 +4041,7 @@ pub fn nontaxgetorderlist(req: NontaxgetorderlistRequest) -> NontaxgetorderlistR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxgetorderlist", method: "WeChatOfficialAccount/Nontaxgetorderlist", system: "wechat-api", attributes: [("url.template", .Str("/nontax/getorderlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxgetorderlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3935,6 +4087,7 @@ pub fn nontaxmicropay(req: NontaxmicropayRequest) -> NontaxmicropayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxmicropay", method: "WeChatOfficialAccount/Nontaxmicropay", system: "wechat-api", attributes: [("url.template", .Str("/nontax/micropay"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxmicropayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3965,6 +4118,7 @@ pub fn nontaxmocknotification(req: NontaxmocknotificationRequest) -> Nontaxmockn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxmocknotification", method: "WeChatOfficialAccount/Nontaxmocknotification", system: "wechat-api", attributes: [("url.template", .Str("/nontax/mocknotification"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxmocknotificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -3994,6 +4148,7 @@ pub fn nontaxmockqueryfee(req: NontaxmockqueryfeeRequest) -> NontaxmockqueryfeeR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxmockqueryfee", method: "WeChatOfficialAccount/Nontaxmockqueryfee", system: "wechat-api", attributes: [("url.template", .Str("/nontax/mockqueryfee"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxmockqueryfeeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4021,6 +4176,7 @@ pub fn nontaxnotifyinconsistentorder(req: NontaxnotifyinconsistentorderRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxnotifyinconsistentorder", method: "WeChatOfficialAccount/Nontaxnotifyinconsistentorder", system: "wechat-api", attributes: [("url.template", .Str("/nontax/notifyinconsistentorder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxnotifyinconsistentorderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4051,6 +4207,7 @@ pub fn nontaxqueryfee(req: NontaxqueryfeeRequest) -> NontaxqueryfeeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxqueryfee", method: "WeChatOfficialAccount/Nontaxqueryfee", system: "wechat-api", attributes: [("url.template", .Str("/nontax/queryfee"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxqueryfeeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4078,6 +4235,7 @@ pub fn nontaxrefund(req: NontaxrefundRequest) -> NontaxrefundResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxrefund", method: "WeChatOfficialAccount/Nontaxrefund", system: "wechat-api", attributes: [("url.template", .Str("/nontax/refund"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxrefundResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4125,6 +4283,7 @@ pub fn nontaxunifiedorder(req: NontaxunifiedorderRequest) -> NontaxunifiedorderR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Nontaxunifiedorder", method: "WeChatOfficialAccount/Nontaxunifiedorder", system: "wechat-api", attributes: [("url.template", .Str("/nontax/unifiedorder"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NontaxunifiedorderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4152,6 +4311,7 @@ pub fn notaxinvoicecreatecard(req: NotaxinvoicecreatecardRequest) -> Notaxinvoic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Notaxinvoicecreatecard", method: "WeChatOfficialAccount/Notaxinvoicecreatecard", system: "wechat-api", attributes: [("url.template", .Str("/nontax/createbillcard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NotaxinvoicecreatecardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4182,6 +4342,7 @@ pub fn notaxinvoicegetauthurl(req: NotaxinvoicegetauthurlRequest) -> Notaxinvoic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Notaxinvoicegetauthurl", method: "WeChatOfficialAccount/Notaxinvoicegetauthurl", system: "wechat-api", attributes: [("url.template", .Str("/nontax/getbillauthurl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NotaxinvoicegetauthurlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4210,6 +4371,7 @@ pub fn notaxinvoiceinsert(req: NotaxinvoiceinsertRequest) -> NotaxinvoiceinsertR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Notaxinvoiceinsert", method: "WeChatOfficialAccount/Notaxinvoiceinsert", system: "wechat-api", attributes: [("url.template", .Str("/nontax/insertbill"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<NotaxinvoiceinsertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4235,6 +4397,7 @@ pub fn open_article_comment(req: OpenArticleCommentRequest) -> OpenArticleCommen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.OpenArticleComment", method: "WeChatOfficialAccount/OpenArticleComment", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/comment/open"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<OpenArticleCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4259,6 +4422,7 @@ pub fn poilistsearch(req: PoilistsearchRequest) -> PoilistsearchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Poilistsearch", method: "WeChatOfficialAccount/Poilistsearch", system: "wechat-api", attributes: [("url.template", .Str("/wxa/search_map_poi"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<PoilistsearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4292,6 +4456,7 @@ pub fn preview(req: PreviewRequest) -> PreviewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Preview", method: "WeChatOfficialAccount/Preview", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/mass/preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<PreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4318,6 +4483,7 @@ pub fn publish_qrcode_jump(req: PublishQrcodeJumpRequest) -> PublishQrcodeJumpRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.PublishQrcodeJump", method: "WeChatOfficialAccount/PublishQrcodeJump", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/wxopen/qrcodejumppublish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<PublishQrcodeJumpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4343,6 +4509,7 @@ pub fn query_block_tmpl_msg(req: QueryBlockTmplMsgRequest) -> QueryBlockTmplMsgR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.QueryBlockTmplMsg", method: "WeChatOfficialAccount/QueryBlockTmplMsg", system: "wechat-api", attributes: [("url.template", .Str("/wxa/sec/queryblocktmplmsg"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<QueryBlockTmplMsgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4365,6 +4532,7 @@ pub fn query_reco_result_for_text(req: QueryRecoResultForTextRequest) -> QueryRe
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Wechat.QueryRecoResultForText", method: "WeChatOfficialAccount/QueryRecoResultForText", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/media/voice/queryrecoresultfortext"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("voice_id", distilled.to_value(req.voice_id)), ("lang", distilled.told(req.lang))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<QueryRecoResultForTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4391,6 +4559,7 @@ pub fn replycomment(req: ReplycommentRequest) -> ReplycommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Replycomment", method: "WeChatOfficialAccount/Replycomment", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/comment/reply/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<ReplycommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4445,6 +4614,7 @@ pub fn send_all(req: SendAllRequest) -> SendAllResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.SendAll", method: "WeChatOfficialAccount/SendAll", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/mass/sendall"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SendAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4493,6 +4663,7 @@ pub fn send_custom_message(req: SendCustomMessageRequest) -> SendCustomMessageRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.SendCustomMessage", method: "WeChatOfficialAccount/SendCustomMessage", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/custom/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SendCustomMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4546,6 +4717,7 @@ pub fn send_mass(req: SendMassRequest) -> SendMassResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.SendMass", method: "WeChatOfficialAccount/SendMass", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/mass/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SendMassResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4574,6 +4746,7 @@ pub fn send_new_subscribe_msg(req: SendNewSubscribeMsgRequest) -> SendNewSubscri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.SendNewSubscribeMsg", method: "WeChatOfficialAccount/SendNewSubscribeMsg", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/subscribe/bizsend"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SendNewSubscribeMsgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4602,6 +4775,7 @@ pub fn send_template_message(req: SendTemplateMessageRequest) -> SendTemplateMes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.SendTemplateMessage", method: "WeChatOfficialAccount/SendTemplateMessage", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/template/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SendTemplateMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4628,6 +4802,7 @@ pub fn set_industry(req: SetIndustryRequest) -> SetIndustryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.SetIndustry", method: "WeChatOfficialAccount/SetIndustry", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/template/api_set_industry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SetIndustryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4649,6 +4824,7 @@ pub fn setinvoiceurl(req: SetinvoiceurlRequest) -> SetinvoiceurlResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Wechat.Setinvoiceurl", method: "WeChatOfficialAccount/Setinvoiceurl", system: "wechat-api", attributes: [("url.template", .Str("/card/invoice/seturl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SetinvoiceurlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4672,6 +4848,7 @@ pub fn set_speed(req: SetSpeedRequest) -> SetSpeedResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.SetSpeed", method: "WeChatOfficialAccount/SetSpeed", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/mass/speed/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SetSpeedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4696,6 +4873,7 @@ pub fn sns_access_token(req: SnsAccessTokenRequest) -> SnsAccessTokenResponse
     distilled.push_query(mut target, "grant_type", req.grant_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.SnsAccessToken", method: "WeChatOfficialAccount/SnsAccessToken", system: "wechat-api", attributes: [("url.template", .Str("/sns/oauth2/access_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appid", distilled.to_value(req.appid)), ("secret", distilled.told_secret(true)), ("code", distilled.to_value(req.code)), ("grant_type", distilled.to_value(req.grant_type))], ["secret"], ["access_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SnsAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4715,6 +4893,7 @@ pub fn sns_auth(req: SnsAuthRequest) -> SnsAuthResponse
     distilled.push_query(mut target, "openid", req.openid)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.SnsAuth", method: "WeChatOfficialAccount/SnsAuth", system: "wechat-api", attributes: [("url.template", .Str("/sns/auth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("openid", distilled.to_value(req.openid))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SnsAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4736,6 +4915,7 @@ pub fn sns_refresh_token(req: SnsRefreshTokenRequest) -> SnsRefreshTokenResponse
     distilled.push_query(mut target, "refresh_token", "${req.refresh_token.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.SnsRefreshToken", method: "WeChatOfficialAccount/SnsRefreshToken", system: "wechat-api", attributes: [("url.template", .Str("/sns/oauth2/refresh_token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("appid", distilled.to_value(req.appid)), ("grant_type", distilled.to_value(req.grant_type)), ("refresh_token", distilled.told_secret(true))], ["refresh_token"], ["access_token", "refresh_token"], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SnsRefreshTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4759,6 +4939,7 @@ pub fn sns_user_info(req: SnsUserInfoRequest) -> SnsUserInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.SnsUserInfo", method: "WeChatOfficialAccount/SnsUserInfo", system: "wechat-api", attributes: [("url.template", .Str("/sns/userinfo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("openid", distilled.to_value(req.openid)), ("lang", distilled.told(req.lang))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SnsUserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4783,6 +4964,7 @@ pub fn submit_freepublish(req: SubmitFreepublishRequest) -> SubmitFreepublishRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.SubmitFreepublish", method: "WeChatOfficialAccount/SubmitFreepublish", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/freepublish/submit"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SubmitFreepublishResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4813,6 +4995,7 @@ pub fn subscribe_template(req: SubscribeTemplateRequest) -> SubscribeTemplateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.SubscribeTemplate", method: "WeChatOfficialAccount/SubscribeTemplate", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/template/subscribe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<SubscribeTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4838,6 +5021,7 @@ pub fn translate_content(req: TranslateContentRequest) -> TranslateContentRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.TranslateContent", method: "WeChatOfficialAccount/TranslateContent", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/media/voice/translatecontent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("lfrom", distilled.to_value(req.lfrom)), ("lto", distilled.to_value(req.lto))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<TranslateContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4861,6 +5045,7 @@ pub fn try_match_menu(req: TryMatchMenuRequest) -> TryMatchMenuResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.TryMatchMenu", method: "WeChatOfficialAccount/TryMatchMenu", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/menu/trymatch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<TryMatchMenuResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4889,6 +5074,7 @@ pub fn typing(req: TypingRequest) -> TypingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Typing", method: "WeChatOfficialAccount/Typing", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/message/custom/typing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<TypingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4914,6 +5100,7 @@ pub fn unelectcomment(req: UnelectcommentRequest) -> UnelectcommentResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Unelectcomment", method: "WeChatOfficialAccount/Unelectcomment", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/comment/unmarkelect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UnelectcommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4939,6 +5126,7 @@ pub fn update_draft(req: UpdateDraftRequest) -> UpdateDraftResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.UpdateDraft", method: "WeChatOfficialAccount/UpdateDraft", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/draft/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UpdateDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4964,6 +5152,7 @@ pub fn updatekfaccount(req: UpdatekfaccountRequest) -> UpdatekfaccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Updatekfaccount", method: "WeChatOfficialAccount/Updatekfaccount", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfaccount/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UpdatekfaccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -4989,6 +5178,7 @@ pub fn update_remark(req: UpdateRemarkRequest) -> UpdateRemarkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.UpdateRemark", method: "WeChatOfficialAccount/UpdateRemark", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/user/info/updateremark"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UpdateRemarkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -5015,6 +5205,7 @@ pub fn update_tag(req: UpdateTagRequest) -> UpdateTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.UpdateTag", method: "WeChatOfficialAccount/UpdateTag", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/tags/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UpdateTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -5039,6 +5230,7 @@ pub fn upload_image(req: UploadImageRequest) -> UploadImageResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.UploadImage", method: "WeChatOfficialAccount/UploadImage", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/media/uploadimg"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UploadImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -5063,6 +5255,7 @@ pub fn uploadkfheadimg(req: UploadkfheadimgRequest) -> UploadkfheadimgResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.Uploadkfheadimg", method: "WeChatOfficialAccount/Uploadkfheadimg", system: "wechat-api", attributes: [("url.template", .Str("/customservice/kfaccount/uploadheadimg"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("kf_account", distilled.to_value(req.kf_account))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UploadkfheadimgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -5088,6 +5281,7 @@ pub fn uploadnewsmsg(req: UploadnewsmsgRequest) -> UploadnewsmsgResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Wechat.Uploadnewsmsg", method: "WeChatOfficialAccount/Uploadnewsmsg", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/media/uploadnews"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_)))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UploadnewsmsgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -5112,6 +5306,7 @@ pub fn upload_temp_media(req: UploadTempMediaRequest) -> UploadTempMediaResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Wechat.UploadTempMedia", method: "WeChatOfficialAccount/UploadTempMedia", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/media/upload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("type", distilled.to_value(req.r#type))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UploadTempMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)
@@ -5137,6 +5332,7 @@ pub fn user_info(req: UserInfoRequest) -> UserInfoResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Wechat.UserInfo", method: "WeChatOfficialAccount/UserInfo", system: "wechat-api", attributes: [("url.template", .Str("/cgi-bin/user/info"))] })
+    if distilled.Telemetry.verbose() { op.tell([("access_token", distilled.told_secret(req.access_token is .Some(_))), ("openid", distilled.to_value(req.openid)), ("lang", distilled.told(req.lang))], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => wechat.api_match(f) }, { res, mode => distilled.json_body<UserInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail wechat.api_error(found.id, failure)

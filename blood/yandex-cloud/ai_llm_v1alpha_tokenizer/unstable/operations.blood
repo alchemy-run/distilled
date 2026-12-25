@@ -22,6 +22,7 @@ pub fn tokenize_tokenizer(req: TokenizeTokenizerRequest) -> TokenizeTokenizerRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.TokenizeTokenizer", method: "TokenizerService/TokenizeTokenizer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/llm/v1alpha/tokenize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["text"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<TokenizeTokenizerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

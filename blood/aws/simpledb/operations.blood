@@ -16,6 +16,7 @@ pub fn batch_delete_attributes(req: BatchDeleteAttributesRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.BatchDeleteAttributes", method: "Aws/BatchDeleteAttributes", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn batch_put_attributes(req: BatchPutAttributesRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.BatchPutAttributes", method: "Aws/BatchPutAttributes", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_put_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn create_domain(req: CreateDomainRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.CreateDomain", method: "Aws/CreateDomain", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +125,7 @@ pub fn delete_attributes(req: DeleteAttributesRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.DeleteAttributes", method: "Aws/DeleteAttributes", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +157,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.DeleteDomain", method: "Aws/DeleteDomain", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +186,7 @@ pub fn domain_metadata(req: DomainMetadataRequest) -> DomainMetadataResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.DomainMetadata", method: "Aws/DomainMetadata", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_metadata_match(f) }, { res, mode => aws.xml_body<DomainMetadataResponse>(res, ["DomainMetadataResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +221,7 @@ pub fn get_attributes(req: GetAttributesRequest) -> GetAttributesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.GetAttributes", method: "Aws/GetAttributes", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attributes_match(f) }, { res, mode => aws.xml_body<GetAttributesResponse>(res, ["GetAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +253,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.ListDomains", method: "Aws/ListDomains", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => aws.xml_body<ListDomainsResponse>(res, ["ListDomainsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +330,7 @@ pub fn put_attributes(req: PutAttributesRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.PutAttributes", method: "Aws/PutAttributes", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +375,7 @@ pub fn select(req: SelectRequest) -> SelectResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = distilled.Operation { name: "Aws.Select", method: "Aws/Select", system: "aws-api", attributes: [("url.template", .Str("/"))] }
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => select_match(f) }, { res, mode => aws.xml_body<SelectResponse>(res, ["SelectResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -16,6 +16,7 @@ pub fn get_heatmap_screenshot_settings(req: GetHeatmapScreenshotSettingsRequest)
     target.push("/heatmap_screenshot/settings/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHeatmapScreenshotSettings", method: "HeatmapScreenshot/GetHeatmapScreenshotSettings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/heatmap_screenshot/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HeatmapScreenshotSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn update_heatmap_screenshot_settings(req: UpdateHeatmapScreenshotSettingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateHeatmapScreenshotSettings", method: "HeatmapScreenshot/UpdateHeatmapScreenshotSettings", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/heatmap_screenshot/settings/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HeatmapScreenshotSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

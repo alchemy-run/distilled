@@ -27,6 +27,7 @@ pub fn get_inventory(req: GetInventoryRequest) -> EventsInventory
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetInventory", method: "InventoryV2/GetInventory", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v2/{account_id}/{inventory_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inventory_match(f) }, { res, mode => distilled.json_body<EventsInventory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn list_inventories(req: ListInventoriesRequest) -> EventsInventories
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListInventories", method: "InventoryV2/ListInventories", system: "ticketco-api", attributes: [("url.template", .Str("/inventory/v2/{account_id}")), ("ticketco.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter[type][]", distilled.told(req.filter_type_)), ("filter[tags][]", distilled.told(req.filter_tags_)), ("filter[availability]", distilled.told(req.filter_availability_)), ("filter[sale_status][]", distilled.told(req.filter_sale_status_)), ("filter[privacy]", distilled.told(req.filter_privacy_)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventories_match(f) }, { res, mode => distilled.json_body<EventsInventories>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -21,6 +21,7 @@ pub fn get_avatar(req: GetAvatarRequest) -> APIEntitiesAvatar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAvatar", method: "GitLabAvatars/GetAvatar", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/avatar"))] })
+    if distilled.Telemetry.verbose() { op.tell([("email", distilled.to_value(req.email)), ("size", distilled.told(req.size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAvatar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn get_group_avatar(req: GetGroupAvatarRequest, f: ([u8]) -> () fails E) -> 
     target.push("/avatar")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupAvatar", method: "GitLabAvatars/GetGroupAvatar", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/avatar")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_project_avatar(req: GetProjectAvatarRequest, f: ([u8]) -> () fails E)
     target.push("/avatar")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAvatar", method: "GitLabAvatars/GetProjectAvatar", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/avatar")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn put_user_avatar(req: PutUserAvatarRequest) -> APIEntitiesAvatar
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutUserAvatar", method: "GitLabAvatars/PutUserAvatar", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/user/avatar"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAvatar>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

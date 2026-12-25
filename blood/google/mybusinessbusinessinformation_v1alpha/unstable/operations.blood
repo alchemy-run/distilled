@@ -36,6 +36,7 @@ pub fn batch_get_categories(req: BatchGetCategoriesRequest) -> BatchGetCategorie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.BatchGetCategories", method: "mybusinessbusinessinformation/BatchGetCategories", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/categories:batchGet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("view", distilled.told(req.r#view)), ("regionCode", distilled.told(req.region_code)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_categories_match(f) }, { res, mode => distilled.json_body<BatchGetCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +99,7 @@ pub fn create_accounts_locations(req: CreateAccountsLocationsRequest) -> Locatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.CreateAccountsLocations", method: "mybusinessbusinessinformation/CreateAccountsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+parent}/locations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn delete_locations(req: DeleteLocationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.DeleteLocations", method: "mybusinessbusinessinformation/DeleteLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_locations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +166,7 @@ pub fn get_attributes_locations(req: GetAttributesLocationsRequest) -> Attribute
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.GetAttributesLocations", method: "mybusinessbusinessinformation/GetAttributesLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attributes_locations_match(f) }, { res, mode => distilled.json_body<Attributes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -191,6 +195,7 @@ pub fn get_chains(req: GetChainsRequest) -> Chain
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.GetChains", method: "mybusinessbusinessinformation/GetChains", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chains_match(f) }, { res, mode => distilled.json_body<Chain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +228,7 @@ pub fn get_extended_locations(req: GetExtendedLocationsRequest) -> ExtendedLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.GetExtendedLocations", method: "mybusinessbusinessinformation/GetExtendedLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}:getExtended")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_extended_locations_match(f) }, { res, mode => distilled.json_body<ExtendedLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +261,7 @@ pub fn get_extended_locations_attributes(req: GetExtendedLocationsAttributesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.GetExtendedLocationsAttributes", method: "mybusinessbusinessinformation/GetExtendedLocationsAttributes", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}:getExtended")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_extended_locations_attributes_match(f) }, { res, mode => distilled.json_body<ExtendedAttributes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +297,7 @@ pub fn get_google_updated_locations(req: GetGoogleUpdatedLocationsRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.GetGoogleUpdatedLocations", method: "mybusinessbusinessinformation/GetGoogleUpdatedLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}:getGoogleUpdated")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("readMask", distilled.told(req.read_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_google_updated_locations_match(f) }, { res, mode => distilled.json_body<GoogleUpdatedLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +329,7 @@ pub fn get_google_updated_locations_attributes(req: GetGoogleUpdatedLocationsAtt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.GetGoogleUpdatedLocationsAttributes", method: "mybusinessbusinessinformation/GetGoogleUpdatedLocationsAttributes", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}:getGoogleUpdated")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_google_updated_locations_attributes_match(f) }, { res, mode => distilled.json_body<Attributes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +362,7 @@ pub fn get_locations(req: GetLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.GetLocations", method: "mybusinessbusinessinformation/GetLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("readMask", distilled.told(req.read_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +407,7 @@ pub fn list_accounts_locations(req: ListAccountsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.ListAccountsLocations", method: "mybusinessbusinessinformation/ListAccountsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+parent}/locations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("readMask", distilled.told(req.read_mask)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +473,7 @@ pub fn list_attributes(req: ListAttributesRequest) -> ListAttributeMetadataRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.ListAttributes", method: "mybusinessbusinessinformation/ListAttributes", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("categoryName", distilled.told(req.category_name)), ("languageCode", distilled.told(req.language_code)), ("showAll", distilled.told(req.show_all)), ("regionCode", distilled.told(req.region_code)), ("parent", distilled.told(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attributes_match(f) }, { res, mode => distilled.json_body<ListAttributeMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +537,7 @@ pub fn list_categories(req: ListCategoriesRequest) -> ListCategoriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.ListCategories", method: "mybusinessbusinessinformation/ListCategories", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/categories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("view", distilled.told(req.r#view)), ("regionCode", distilled.told(req.region_code)), ("pageSize", distilled.told(req.page_size)), ("languageCode", distilled.told(req.language_code)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_categories_match(f) }, { res, mode => distilled.json_body<ListCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +614,7 @@ pub fn patch_locations(req: PatchLocationsRequest) -> Location
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.PatchLocations", method: "mybusinessbusinessinformation/PatchLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("validateOnly", distilled.told(req.validate_only)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -636,6 +650,7 @@ pub fn search_chains(req: SearchChainsRequest) -> SearchChainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.SearchChains", method: "mybusinessbusinessinformation/SearchChains", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/chains:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("chainName", distilled.told(req.chain_name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_chains_match(f) }, { res, mode => distilled.json_body<SearchChainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +688,7 @@ pub fn search_google_locations(req: SearchGoogleLocationsRequest) -> SearchGoogl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.SearchGoogleLocations", method: "mybusinessbusinessinformation/SearchGoogleLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/googleLocations:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_google_locations_match(f) }, { res, mode => distilled.json_body<SearchGoogleLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +730,7 @@ pub fn update_attributes_locations(req: UpdateAttributesLocationsRequest) -> Att
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinessbusinessinformation.UpdateAttributesLocations", method: "mybusinessbusinessinformation/UpdateAttributesLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessbusinessinformation")), ("url.template", .Str("v1alpha/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("attributeMask", distilled.told(req.attribute_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_attributes_locations_match(f) }, { res, mode => distilled.json_body<Attributes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

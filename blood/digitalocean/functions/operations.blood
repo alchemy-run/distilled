@@ -26,6 +26,7 @@ pub fn delete_action(req: DeleteActionRequest) -> ()
     distilled.push_label(mut target, "actionName", req.action_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DigitalOcean.DeleteAction", method: "DigitalOceanFunctions/DeleteAction", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/actions/{actionName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_action_in_package(req: DeleteActionInPackageRequest) -> ()
     distilled.push_label(mut target, "actionName", req.action_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DigitalOcean.DeleteActionInPackage", method: "DigitalOceanFunctions/DeleteActionInPackage", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/actions/{packageName}/{actionName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone())), ("digitalocean.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("actionName", distilled.to_value(req.action_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_action_in_package_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +93,7 @@ pub fn delete_package(req: DeletePackageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DigitalOcean.DeletePackage", method: "DigitalOceanFunctions/DeletePackage", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/packages/{packageName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_package_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +120,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> ()
     distilled.push_label(mut target, "ruleName", req.rule_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DigitalOcean.DeleteRule", method: "DigitalOceanFunctions/DeleteRule", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/rules/{ruleName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +146,7 @@ pub fn delete_trigger(req: DeleteTriggerRequest) -> ()
     distilled.push_label(mut target, "triggerName", req.trigger_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DigitalOcean.DeleteTrigger", method: "DigitalOceanFunctions/DeleteTrigger", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/triggers/{triggerName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trigger_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +170,7 @@ pub fn delete_web(req: DeleteWebRequest) -> ()
     distilled.push_label(mut target, "extension", req.extension)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "DigitalOcean.DeleteWeb", method: "DigitalOceanFunctions/DeleteWeb", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/web/{namespace}/{packageName}/{actionName}.{extension}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone())), ("digitalocean.action_name", .Str(req.action_name.clone())), ("digitalocean.extension", .Str(req.extension.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("actionName", distilled.to_value(req.action_name)), ("extension", distilled.to_value(req.extension))], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)
@@ -191,6 +197,7 @@ pub fn get_action_by_name(req: GetActionByNameRequest) -> Action
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetActionByName", method: "DigitalOceanFunctions/GetActionByName", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/actions/{actionName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("actionName", distilled.to_value(req.action_name)), ("code", distilled.told(req.code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_by_name_match(f) }, { res, mode => distilled.json_body<Action>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +230,7 @@ pub fn get_action_in_package_by_name(req: GetActionInPackageByNameRequest) -> Ac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetActionInPackageByName", method: "DigitalOceanFunctions/GetActionInPackageByName", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/actions/{packageName}/{actionName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone())), ("digitalocean.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("actionName", distilled.to_value(req.action_name)), ("code", distilled.told(req.code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_in_package_by_name_match(f) }, { res, mode => distilled.json_body<Action>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +257,7 @@ pub fn get_activation_by_id(req: GetActivationByIdRequest) -> Activation
     distilled.push_label(mut target, "activationid", req.activationid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetActivationById", method: "DigitalOceanFunctions/GetActivationById", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activations/{activationid}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.activationid", .Str(req.activationid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activationid", distilled.to_value(req.activationid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_activation_by_id_match(f) }, { res, mode => distilled.json_body<Activation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +284,7 @@ pub fn get_activation_logs(req: GetActivationLogsRequest) -> ActivationLogs
     target.push("/logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetActivationLogs", method: "DigitalOceanFunctions/GetActivationLogs", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activations/{activationid}/logs")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.activationid", .Str(req.activationid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activationid", distilled.to_value(req.activationid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_activation_logs_match(f) }, { res, mode => distilled.json_body<ActivationLogs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +311,7 @@ pub fn get_activation_result(req: GetActivationResultRequest) -> ActivationResul
     target.push("/result")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetActivationResult", method: "DigitalOceanFunctions/GetActivationResult", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activations/{activationid}/result")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.activationid", .Str(req.activationid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("activationid", distilled.to_value(req.activationid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_activation_result_match(f) }, { res, mode => distilled.json_body<ActivationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +349,7 @@ pub fn get_activations(req: GetActivationsRequest) -> Vec<ActivationBrief>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetActivations", method: "DigitalOceanFunctions/GetActivations", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/activations")), ("digitalocean.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.told(req.name)), ("limit", distilled.told(req.limit)), ("skip", distilled.told(req.skip)), ("since", distilled.told(req.since)), ("upto", distilled.told(req.upto)), ("docs", distilled.told(req.docs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { res, mode => distilled.json_body<Vec<ActivationBrief>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)
@@ -360,6 +372,7 @@ pub fn get_all_actions(req: GetAllActionsRequest) -> Vec<ActionMeta>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetAllActions", method: "DigitalOceanFunctions/GetAllActions", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/actions")), ("digitalocean.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("limit", distilled.told(req.limit)), ("skip", distilled.told(req.skip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { res, mode => distilled.json_body<Vec<ActionMeta>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)
@@ -374,6 +387,7 @@ pub fn get_all_namespaces(req: GetAllNamespacesRequest) -> Vec<str>
     let target: str = "/api/v1/namespaces"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetAllNamespaces", method: "DigitalOceanFunctions/GetAllNamespaces", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)
@@ -404,6 +418,7 @@ pub fn get_all_packages(req: GetAllPackagesRequest) -> Vec<Package>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetAllPackages", method: "DigitalOceanFunctions/GetAllPackages", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/packages")), ("digitalocean.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("public", distilled.told(req.public)), ("limit", distilled.told(req.limit)), ("skip", distilled.told(req.skip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_packages_match(f) }, { res, mode => distilled.json_body<Vec<Package>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +444,7 @@ pub fn get_all_rules(req: GetAllRulesRequest) -> Vec<RuleMeta>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetAllRules", method: "DigitalOceanFunctions/GetAllRules", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/rules")), ("digitalocean.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("limit", distilled.told(req.limit)), ("skip", distilled.told(req.skip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { res, mode => distilled.json_body<Vec<RuleMeta>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)
@@ -451,6 +467,7 @@ pub fn get_all_triggers(req: GetAllTriggersRequest) -> Vec<TriggerMeta>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetAllTriggers", method: "DigitalOceanFunctions/GetAllTriggers", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/triggers")), ("digitalocean.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("limit", distilled.told(req.limit)), ("skip", distilled.told(req.skip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { res, mode => distilled.json_body<Vec<TriggerMeta>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)
@@ -467,6 +484,7 @@ pub fn get_limits(req: GetLimitsRequest) -> UserLimits
     target.push("/limits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetLimits", method: "DigitalOceanFunctions/GetLimits", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/limits")), ("digitalocean.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { res, mode => distilled.json_body<UserLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)
@@ -491,6 +509,7 @@ pub fn get_package_by_name(req: GetPackageByNameRequest) -> Package
     distilled.push_label(mut target, "packageName", req.package_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetPackageByName", method: "DigitalOceanFunctions/GetPackageByName", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/packages/{packageName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_by_name_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +537,7 @@ pub fn get_rule_by_name(req: GetRuleByNameRequest) -> Rule
     distilled.push_label(mut target, "ruleName", req.rule_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetRuleByName", method: "DigitalOceanFunctions/GetRuleByName", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/rules/{ruleName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rule_by_name_match(f) }, { res, mode => distilled.json_body<Rule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +563,7 @@ pub fn get_trigger_by_name(req: GetTriggerByNameRequest) -> Trigger
     distilled.push_label(mut target, "triggerName", req.trigger_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetTriggerByName", method: "DigitalOceanFunctions/GetTriggerByName", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/triggers/{triggerName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trigger_by_name_match(f) }, { res, mode => distilled.json_body<Trigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +587,7 @@ pub fn get_web(req: GetWebRequest) -> ()
     distilled.push_label(mut target, "extension", req.extension)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DigitalOcean.GetWeb", method: "DigitalOceanFunctions/GetWeb", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/web/{namespace}/{packageName}/{actionName}.{extension}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone())), ("digitalocean.action_name", .Str(req.action_name.clone())), ("digitalocean.extension", .Str(req.extension.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("actionName", distilled.to_value(req.action_name)), ("extension", distilled.to_value(req.extension))], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)
@@ -603,6 +625,7 @@ pub fn invoke_action(req: InvokeActionRequest) -> Activation
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.InvokeAction", method: "DigitalOceanFunctions/InvokeAction", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/actions/{actionName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("actionName", distilled.to_value(req.action_name)), ("blocking", distilled.told(req.blocking)), ("result", distilled.told(req.result)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoke_action_match(f) }, { res, mode => distilled.json_body<Activation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +664,7 @@ pub fn invoke_action_in_package(req: InvokeActionInPackageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DigitalOcean.InvokeActionInPackage", method: "DigitalOceanFunctions/InvokeActionInPackage", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/actions/{packageName}/{actionName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone())), ("digitalocean.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("actionName", distilled.to_value(req.action_name)), ("blocking", distilled.told(req.blocking)), ("result", distilled.told(req.result)), ("timeout", distilled.told(req.timeout))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invoke_action_in_package_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -665,6 +689,7 @@ pub fn put_web(req: PutWebRequest) -> ()
     distilled.push_label(mut target, "extension", req.extension)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "DigitalOcean.PutWeb", method: "DigitalOceanFunctions/PutWeb", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/web/{namespace}/{packageName}/{actionName}.{extension}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone())), ("digitalocean.action_name", .Str(req.action_name.clone())), ("digitalocean.extension", .Str(req.extension.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("actionName", distilled.to_value(req.action_name)), ("extension", distilled.to_value(req.extension))], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)
@@ -694,6 +719,7 @@ pub fn set_state(req: SetStateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.SetState", method: "DigitalOceanFunctions/SetState", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/rules/{ruleName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("ruleName", distilled.to_value(req.rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_state_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -720,6 +746,7 @@ pub fn trigger_fire(req: TriggerFireRequest) -> ActivationId
     distilled.push_label(mut target, "triggerName", req.trigger_name)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DigitalOcean.TriggerFire", method: "DigitalOceanFunctions/TriggerFire", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/triggers/{triggerName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trigger_fire_match(f) }, { res, mode => distilled.json_body<ActivationId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -763,6 +790,7 @@ pub fn update_action(req: UpdateActionRequest) -> Action
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.UpdateAction", method: "DigitalOceanFunctions/UpdateAction", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/actions/{actionName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("actionName", distilled.to_value(req.action_name)), ("overwrite", distilled.told(req.overwrite))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_action_match(f) }, { res, mode => distilled.json_body<Action>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +838,7 @@ pub fn update_action_in_package(req: UpdateActionInPackageRequest) -> Action
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.UpdateActionInPackage", method: "DigitalOceanFunctions/UpdateActionInPackage", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/actions/{packageName}/{actionName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone())), ("digitalocean.action_name", .Str(req.action_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("actionName", distilled.to_value(req.action_name)), ("overwrite", distilled.told(req.overwrite))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_action_in_package_match(f) }, { res, mode => distilled.json_body<Action>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -853,6 +882,7 @@ pub fn update_package(req: UpdatePackageRequest) -> Package
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.UpdatePackage", method: "DigitalOceanFunctions/UpdatePackage", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/packages/{packageName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("overwrite", distilled.told(req.overwrite))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_package_match(f) }, { res, mode => distilled.json_body<Package>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +927,7 @@ pub fn update_rule(req: UpdateRuleRequest) -> Rule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.UpdateRule", method: "DigitalOceanFunctions/UpdateRule", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/rules/{ruleName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.rule_name", .Str(req.rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("ruleName", distilled.to_value(req.rule_name)), ("overwrite", distilled.told(req.overwrite))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_match(f) }, { res, mode => distilled.json_body<Rule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +970,7 @@ pub fn update_trigger(req: UpdateTriggerRequest) -> Trigger
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "DigitalOcean.UpdateTrigger", method: "DigitalOceanFunctions/UpdateTrigger", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/namespaces/{namespace}/triggers/{triggerName}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("triggerName", distilled.to_value(req.trigger_name)), ("overwrite", distilled.told(req.overwrite))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trigger_match(f) }, { res, mode => distilled.json_body<Trigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -963,6 +995,7 @@ pub fn update_web(req: UpdateWebRequest) -> ()
     distilled.push_label(mut target, "extension", req.extension)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DigitalOcean.UpdateWeb", method: "DigitalOceanFunctions/UpdateWeb", system: "digitalocean-api", attributes: [("url.template", .Str("/api/v1/web/{namespace}/{packageName}/{actionName}.{extension}")), ("digitalocean.namespace", .Str(req.r#namespace.clone())), ("digitalocean.package_name", .Str(req.package_name.clone())), ("digitalocean.action_name", .Str(req.action_name.clone())), ("digitalocean.extension", .Str(req.extension.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("packageName", distilled.to_value(req.package_name)), ("actionName", distilled.to_value(req.action_name)), ("extension", distilled.to_value(req.extension))], [], [], []) }
     match move distilled.execute(op, to, call, { f => digitalocean.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail digitalocean.api_error(found.id, failure)

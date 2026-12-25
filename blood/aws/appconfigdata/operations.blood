@@ -42,6 +42,7 @@ pub fn get_latest_configuration(req: GetLatestConfigurationRequest, f: ([u8]) ->
     distilled.push_query(mut target, "configuration_token", req.configuration_token)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppConfigData.GetLatestConfiguration", method: "AppConfigData/GetLatestConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuration_token", distilled.to_value(req.configuration_token))], [], ["*"], [("Next-Poll-Configuration-Token", "next-poll-configuration-token"), ("Next-Poll-Interval-In-Seconds", "next-poll-interval-in-seconds"), ("Content-Type", "content-type"), ("Version-Label", "version-label")]) }
     match move distilled.download(op, to, call, { f => get_latest_configuration_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn start_configuration_session(req: StartConfigurationSessionRequest) -> Sta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppConfigData.StartConfigurationSession", method: "AppConfigData/StartConfigurationSession", system: "aws-api", attributes: [("url.template", .Str("/configurationsessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_configuration_session_match(f) }, { res, mode => distilled.json_body<StartConfigurationSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

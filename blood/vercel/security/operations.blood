@@ -34,6 +34,7 @@ pub fn activate_team_firewall_config(req: ActivateTeamFirewallConfigRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.ActivateTeamFirewallConfig", method: "Security/ActivateTeamFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/team-config/{configVersion}/activate")), ("vercel.config_version", .Str(req.config_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configVersion", distilled.to_value(req.config_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_team_firewall_config_match(f) }, { res, mode => distilled.json_body<ActivateTeamFirewallConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn add_bypass_ip(req: AddBypassIpRequest) -> AddBypassIpResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.AddBypassIp", method: "Security/AddBypassIp", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/bypass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_bypass_ip_match(f) }, { res, mode => distilled.json_body<AddBypassIpResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn approve_page_integrity_item(req: ApprovePageIntegrityItemRequest) -> Appr
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ApprovePageIntegrityItem", method: "Security/ApprovePageIntegrityItem", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/resources/approve"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_page_integrity_item_match(f) }, { res, mode => distilled.json_body<ApprovePageIntegrityItemResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn batch_approve_page_integrity_items(req: BatchApprovePageIntegrityItemsReq
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.BatchApprovePageIntegrityItems", method: "Security/BatchApprovePageIntegrityItems", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/resources/approve/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_approve_page_integrity_items_match(f) }, { res, mode => distilled.json_body<BatchApprovePageIntegrityItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn batch_delete_page_integrity_items(req: BatchDeletePageIntegrityItemsReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.BatchDeletePageIntegrityItems", method: "Security/BatchDeletePageIntegrityItems", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/resources/delete/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_page_integrity_items_match(f) }, { res, mode => distilled.json_body<BatchDeletePageIntegrityItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +250,7 @@ pub fn batch_reject_page_integrity_items(req: BatchRejectPageIntegrityItemsReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.BatchRejectPageIntegrityItems", method: "Security/BatchRejectPageIntegrityItems", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/resources/reject/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_reject_page_integrity_items_match(f) }, { res, mode => distilled.json_body<BatchRejectPageIntegrityItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn clear_page_integrity_inventory(req: ClearPageIntegrityInventoryRequest) -
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.ClearPageIntegrityInventory", method: "Security/ClearPageIntegrityInventory", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/inventory/clear"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clear_page_integrity_inventory_match(f) }, { res, mode => distilled.json_body<ClearPageIntegrityInventoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn create_security_firewall_config_by_config_version_activate(req: CreateSec
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.CreateSecurityFirewallConfigByConfigVersionActivate", method: "Security/CreateSecurityFirewallConfigByConfigVersionActivate", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/config/{configVersion}/activate")), ("vercel.config_version", .Str(req.config_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configVersion", distilled.to_value(req.config_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_security_firewall_config_by_config_version_activate_match(f) }, { res, mode => distilled.json_body<CreateSecurityFirewallConfigByConfigVersionActivateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +372,7 @@ pub fn delete_page_integrity_resource(req: DeletePageIntegrityResourceRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.DeletePageIntegrityResource", method: "Security/DeletePageIntegrityResource", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/inventory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_page_integrity_resource_match(f) }, { res, mode => distilled.json_body<DeletePageIntegrityResourceResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +408,7 @@ pub fn delete_security_firewall_config(req: DeleteSecurityFirewallConfigRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteSecurityFirewallConfig", method: "Security/DeleteSecurityFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/config/{configVersion}")), ("vercel.config_version", .Str(req.config_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configVersion", distilled.to_value(req.config_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_firewall_config_match(f) }, { res, mode => distilled.json_body<DeleteSecurityFirewallConfigResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -436,6 +446,7 @@ pub fn delete_team_firewall_config(req: DeleteTeamFirewallConfigRequest) -> Dele
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteTeamFirewallConfig", method: "Security/DeleteTeamFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/team-config/{configVersion}")), ("vercel.config_version", .Str(req.config_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configVersion", distilled.to_value(req.config_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_firewall_config_match(f) }, { res, mode => distilled.json_body<DeleteTeamFirewallConfigResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +485,7 @@ pub fn generate_firewall_rule(req: GenerateFirewallRuleRequest) -> GenerateFirew
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.GenerateFirewallRule", method: "Security/GenerateFirewallRule", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/config/generate-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_firewall_rule_match(f) }, { res, mode => distilled.json_body<GenerateFirewallRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +522,7 @@ pub fn get_active_attack_status(req: GetActiveAttackStatusRequest) -> GetActiveA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetActiveAttackStatus", method: "Security/GetActiveAttackStatus", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/attack-status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("since", distilled.told(req.since)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_attack_status_match(f) }, { res, mode => distilled.json_body<GetActiveAttackStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +572,7 @@ pub fn get_bypass_ip(req: GetBypassIpRequest) -> GetBypassIpResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetBypassIp", method: "Security/GetBypassIp", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/bypass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("sourceIp", distilled.told(req.source_ip)), ("domain", distilled.told(req.domain)), ("projectScope", distilled.told(req.project_scope)), ("offset", distilled.told(req.offset)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bypass_ip_match(f) }, { res, mode => distilled.json_body<GetBypassIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +609,7 @@ pub fn get_firewall_config(req: GetFirewallConfigRequest) -> GetFirewallConfigRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetFirewallConfig", method: "Security/GetFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/config/{configVersion}")), ("vercel.config_version", .Str(req.config_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configVersion", distilled.to_value(req.config_version)), ("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_firewall_config_match(f) }, { res, mode => distilled.json_body<GetFirewallConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +643,7 @@ pub fn get_page_integrity_config(req: GetPageIntegrityConfigRequest) -> GetPageI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetPageIntegrityConfig", method: "Security/GetPageIntegrityConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_page_integrity_config_match(f) }, { res, mode => distilled.json_body<GetPageIntegrityConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +685,7 @@ pub fn get_page_integrity_script_src_preview(req: GetPageIntegrityScriptSrcPrevi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetPageIntegrityScriptSrcPreview", method: "Security/GetPageIntegrityScriptSrcPreview", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/config/script-src-preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("mode", distilled.told(req.mode)), ("newResourceBlockingPolicy", distilled.told(req.new_resource_blocking_policy)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_page_integrity_script_src_preview_match(f) }, { res, mode => distilled.json_body<GetPageIntegrityScriptSrcPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -698,6 +715,7 @@ pub fn get_security_firewall_config(req: GetSecurityFirewallConfigRequest) -> Ge
     let target: str = "/v1/security/firewall/config"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetSecurityFirewallConfig", method: "Security/GetSecurityFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_firewall_config_match(f) }, { res, mode => distilled.json_body<GetSecurityFirewallConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +793,7 @@ pub fn get_security_firewall_events(req: GetSecurityFirewallEventsRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetSecurityFirewallEvents", method: "Security/GetSecurityFirewallEvents", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sort", distilled.told(req.sort)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("projectId", distilled.to_value(req.project_id)), ("startTimestamp", distilled.told(req.start_timestamp)), ("endTimestamp", distilled.told(req.end_timestamp)), ("hosts", distilled.told(req.hosts)), ("ip", distilled.told(req.ip)), ("isActive", distilled.told(req.is_active)), ("action", distilled.told(req.action)), ("actionType", distilled.told(req.action_type)), ("ruleKind", distilled.told(req.rule_kind)), ("ruleId", distilled.told(req.rule_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_firewall_events_match(f) }, { res, mode => distilled.json_body<GetSecurityFirewallEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +890,7 @@ pub fn get_security_firewall_events_summary(req: GetSecurityFirewallEventsSummar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetSecurityFirewallEventsSummary", method: "Security/GetSecurityFirewallEventsSummary", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/events/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("startTimestamp", distilled.told(req.start_timestamp)), ("endTimestamp", distilled.told(req.end_timestamp)), ("hosts", distilled.told(req.hosts)), ("ip", distilled.told(req.ip)), ("isActive", distilled.told(req.is_active)), ("action", distilled.told(req.action)), ("actionType", distilled.told(req.action_type)), ("ruleKind", distilled.told(req.rule_kind)), ("ruleId", distilled.told(req.rule_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_firewall_events_summary_match(f) }, { res, mode => distilled.json_body<GetSecurityFirewallEventsSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +926,7 @@ pub fn get_team_firewall_config(req: GetTeamFirewallConfigRequest) -> GetTeamFir
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetTeamFirewallConfig", method: "Security/GetTeamFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/team-config/{configVersion}")), ("vercel.config_version", .Str(req.config_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configVersion", distilled.to_value(req.config_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_team_firewall_config_match(f) }, { res, mode => distilled.json_body<GetTeamFirewallConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -943,6 +964,7 @@ pub fn get_team_firewall_config_projects(req: GetTeamFirewallConfigProjectsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetTeamFirewallConfigProjects", method: "Security/GetTeamFirewallConfigProjects", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/team-config/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIds", distilled.to_value(req.project_ids)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_team_firewall_config_projects_match(f) }, { res, mode => distilled.json_body<Map<str, GetTeamFirewallConfigProjectsResponseBodyValue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1026,7 @@ pub fn list_page_integrity_items(req: ListPageIntegrityItemsRequest) -> ListPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListPageIntegrityItems", method: "Security/ListPageIntegrityItems", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("kind", distilled.told(req.kind)), ("status", distilled.told(req.status)), ("environment", distilled.told(req.environment)), ("approvalScope", distilled.told(req.approval_scope)), ("q", distilled.told(req.q)), ("approvalRuleKey", distilled.told(req.approval_rule_key)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_page_integrity_items_match(f) }, { res, mode => distilled.json_body<ListPageIntegrityItemsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1070,7 @@ pub fn list_suggested_connect_src_patterns(req: ListSuggestedConnectSrcPatternsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListSuggestedConnectSrcPatterns", method: "Security/ListSuggestedConnectSrcPatterns", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/resources/connect-src/pattern-suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("url", distilled.told(req.url)), ("limit", distilled.told(req.limit)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_suggested_connect_src_patterns_match(f) }, { res, mode => distilled.json_body<ListSuggestedConnectSrcPatternsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1089,6 +1113,7 @@ pub fn list_suggested_script_approval_patterns(req: ListSuggestedScriptApprovalP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListSuggestedScriptApprovalPatterns", method: "Security/ListSuggestedScriptApprovalPatterns", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/resources/script-src/pattern-suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("url", distilled.told(req.url)), ("limit", distilled.told(req.limit)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_suggested_script_approval_patterns_match(f) }, { res, mode => distilled.json_body<ListSuggestedScriptApprovalPatternsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1125,6 +1150,7 @@ pub fn list_team_firewall_configs(req: ListTeamFirewallConfigsRequest) -> ListTe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListTeamFirewallConfigs", method: "Security/ListTeamFirewallConfigs", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/team-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_team_firewall_configs_match(f) }, { res, mode => distilled.json_body<ListTeamFirewallConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1166,6 +1192,7 @@ pub fn modify_team_firewall_config_draft(req: ModifyTeamFirewallConfigDraftReque
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ModifyTeamFirewallConfigDraft", method: "Security/ModifyTeamFirewallConfigDraft", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/team-config/{configVersion}")), ("vercel.config_version", .Str(req.config_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("configVersion", distilled.to_value(req.config_version)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_team_firewall_config_draft_match(f) }, { res, mode => distilled.json_body<ModifyTeamFirewallConfigDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1217,6 +1244,7 @@ pub fn put_firewall_config(req: PutFirewallConfigRequest) -> PutFirewallConfigRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.PutFirewallConfig", method: "Security/PutFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_firewall_config_match(f) }, { res, mode => distilled.json_body<PutFirewallConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1270,6 +1298,7 @@ pub fn put_page_integrity_config(req: PutPageIntegrityConfigRequest) -> PutPageI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.PutPageIntegrityConfig", method: "Security/PutPageIntegrityConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_page_integrity_config_match(f) }, { res, mode => distilled.json_body<PutPageIntegrityConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1323,6 +1352,7 @@ pub fn put_team_firewall_config(req: PutTeamFirewallConfigRequest) -> PutTeamFir
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.PutTeamFirewallConfig", method: "Security/PutTeamFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/team-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_team_firewall_config_match(f) }, { res, mode => distilled.json_body<PutTeamFirewallConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1365,6 +1395,7 @@ pub fn reject_page_integrity_item(req: RejectPageIntegrityItemRequest) -> Reject
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RejectPageIntegrityItem", method: "Security/RejectPageIntegrityItem", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/page-integrity/resources/reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_page_integrity_item_match(f) }, { res, mode => distilled.json_body<RejectPageIntegrityItemResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1411,6 +1442,7 @@ pub fn remove_bypass_ip(req: RemoveBypassIpRequest) -> RemoveBypassIpResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RemoveBypassIp", method: "Security/RemoveBypassIp", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/bypass"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_bypass_ip_match(f) }, { res, mode => distilled.json_body<RemoveBypassIpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1448,6 +1480,7 @@ pub fn update_attack_challenge_mode(req: UpdateAttackChallengeModeRequest) -> Up
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateAttackChallengeMode", method: "Security/UpdateAttackChallengeMode", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/attack-mode"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_attack_challenge_mode_match(f) }, { res, mode => distilled.json_body<UpdateAttackChallengeModeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1487,6 +1520,7 @@ pub fn update_firewall_config(req: UpdateFirewallConfigRequest) -> std.json.Valu
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateFirewallConfig", method: "Security/UpdateFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_firewall_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1565,7 @@ pub fn update_team_firewall_config(req: UpdateTeamFirewallConfigRequest) -> Upda
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateTeamFirewallConfig", method: "Security/UpdateTeamFirewallConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/security/firewall/team-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_team_firewall_config_match(f) }, { res, mode => distilled.json_body<UpdateTeamFirewallConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

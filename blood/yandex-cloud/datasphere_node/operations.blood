@@ -24,6 +24,7 @@ pub fn execute_alias(req: ExecuteAliasRequest) -> ExecuteAliasResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ExecuteAlias", method: "NodeService/ExecuteAlias", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/aliases/{aliasName}:execute")), ("yandex_cloud.alias_name", .Str(req.alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("aliasName", distilled.to_value(req.alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ExecuteAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn execute_node(req: ExecuteNodeRequest) -> ExecuteNodeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ExecuteNode", method: "NodeService/ExecuteNode", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v1/nodes/{nodeId}:execute")), ("yandex_cloud.node_id", .Str(req.node_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nodeId", distilled.to_value(req.node_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ExecuteNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

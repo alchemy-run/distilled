@@ -37,6 +37,7 @@ pub fn batch_delete_tax_registration(req: BatchDeleteTaxRegistrationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.BatchDeleteTaxRegistration", method: "TaxSettings/BatchDeleteTaxRegistration", system: "aws-api", attributes: [("url.template", .Str("/BatchDeleteTaxRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["message"], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_tax_registration_match(f) }, { res, mode => distilled.json_body<BatchDeleteTaxRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn batch_get_tax_exemptions(req: BatchGetTaxExemptionsRequest) -> BatchGetTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.BatchGetTaxExemptions", method: "TaxSettings/BatchGetTaxExemptions", system: "aws-api", attributes: [("url.template", .Str("/BatchGetTaxExemptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_tax_exemptions_match(f) }, { res, mode => distilled.json_body<BatchGetTaxExemptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +272,7 @@ pub fn batch_put_tax_registration(req: BatchPutTaxRegistrationRequest) -> BatchP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.BatchPutTaxRegistration", method: "TaxSettings/BatchPutTaxRegistration", system: "aws-api", attributes: [("url.template", .Str("/BatchPutTaxRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["taxRegistrationEntry"], ["message"], []) }
     match move distilled.execute(op, to, call, { f => batch_put_tax_registration_match(f) }, { res, mode => distilled.json_body<BatchPutTaxRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +311,7 @@ pub fn delete_supplemental_tax_registration(req: DeleteSupplementalTaxRegistrati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.DeleteSupplementalTaxRegistration", method: "TaxSettings/DeleteSupplementalTaxRegistration", system: "aws-api", attributes: [("url.template", .Str("/DeleteSupplementalTaxRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_supplemental_tax_registration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +354,7 @@ pub fn delete_tax_registration(req: DeleteTaxRegistrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.DeleteTaxRegistration", method: "TaxSettings/DeleteTaxRegistration", system: "aws-api", attributes: [("url.template", .Str("/DeleteTaxRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tax_registration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +386,7 @@ pub fn get_tax_exemption_types(req: GetTaxExemptionTypesRequest) -> GetTaxExempt
     let target: str = "/GetTaxExemptionTypes"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.GetTaxExemptionTypes", method: "TaxSettings/GetTaxExemptionTypes", system: "aws-api", attributes: [("url.template", .Str("/GetTaxExemptionTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tax_exemption_types_match(f) }, { res, mode => distilled.json_body<GetTaxExemptionTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +417,7 @@ pub fn get_tax_inheritance(req: GetTaxInheritanceRequest) -> GetTaxInheritanceRe
     let target: str = "/GetTaxInheritance"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.GetTaxInheritance", method: "TaxSettings/GetTaxInheritance", system: "aws-api", attributes: [("url.template", .Str("/GetTaxInheritance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tax_inheritance_match(f) }, { res, mode => distilled.json_body<GetTaxInheritanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +454,7 @@ pub fn get_tax_registration(req: GetTaxRegistrationRequest) -> GetTaxRegistratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.GetTaxRegistration", method: "TaxSettings/GetTaxRegistration", system: "aws-api", attributes: [("url.template", .Str("/GetTaxRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["taxRegistration"], []) }
     match move distilled.execute(op, to, call, { f => get_tax_registration_match(f) }, { res, mode => distilled.json_body<GetTaxRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -482,6 +490,7 @@ pub fn get_tax_registration_document(req: GetTaxRegistrationDocumentRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.GetTaxRegistrationDocument", method: "TaxSettings/GetTaxRegistrationDocument", system: "aws-api", attributes: [("url.template", .Str("/GetTaxRegistrationDocument"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tax_registration_document_match(f) }, { res, mode => distilled.json_body<GetTaxRegistrationDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +527,7 @@ pub fn list_supplemental_tax_registrations(req: ListSupplementalTaxRegistrations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.ListSupplementalTaxRegistrations", method: "TaxSettings/ListSupplementalTaxRegistrations", system: "aws-api", attributes: [("url.template", .Str("/ListSupplementalTaxRegistrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["taxRegistrations"], []) }
     match move distilled.execute(op, to, call, { f => list_supplemental_tax_registrations_match(f) }, { res, mode => distilled.json_body<ListSupplementalTaxRegistrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +600,7 @@ pub fn list_tax_exemptions(req: ListTaxExemptionsRequest) -> ListTaxExemptionsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.ListTaxExemptions", method: "TaxSettings/ListTaxExemptions", system: "aws-api", attributes: [("url.template", .Str("/ListTaxExemptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tax_exemptions_match(f) }, { res, mode => distilled.json_body<ListTaxExemptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +655,7 @@ pub fn list_tax_registrations(req: ListTaxRegistrationsRequest) -> ListTaxRegist
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.ListTaxRegistrations", method: "TaxSettings/ListTaxRegistrations", system: "aws-api", attributes: [("url.template", .Str("/ListTaxRegistrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["accountDetails"], []) }
     match move distilled.execute(op, to, call, { f => list_tax_registrations_match(f) }, { res, mode => distilled.json_body<ListTaxRegistrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +726,7 @@ pub fn put_supplemental_tax_registration(req: PutSupplementalTaxRegistrationRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.PutSupplementalTaxRegistration", method: "TaxSettings/PutSupplementalTaxRegistration", system: "aws-api", attributes: [("url.template", .Str("/PutSupplementalTaxRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["taxRegistrationEntry"], [], []) }
     match move distilled.execute(op, to, call, { f => put_supplemental_tax_registration_match(f) }, { res, mode => distilled.json_body<PutSupplementalTaxRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +771,7 @@ pub fn put_tax_exemption(req: PutTaxExemptionRequest) -> PutTaxExemptionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.PutTaxExemption", method: "TaxSettings/PutTaxExemption", system: "aws-api", attributes: [("url.template", .Str("/PutTaxExemption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_tax_exemption_match(f) }, { res, mode => distilled.json_body<PutTaxExemptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +813,7 @@ pub fn put_tax_inheritance(req: PutTaxInheritanceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.PutTaxInheritance", method: "TaxSettings/PutTaxInheritance", system: "aws-api", attributes: [("url.template", .Str("/PutTaxInheritance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_tax_inheritance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1010,7 @@ pub fn put_tax_registration(req: PutTaxRegistrationRequest) -> PutTaxRegistratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "TaxSettings.PutTaxRegistration", method: "TaxSettings/PutTaxRegistration", system: "aws-api", attributes: [("url.template", .Str("/PutTaxRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["taxRegistrationEntry"], [], []) }
     match move distilled.execute(op, to, call, { f => put_tax_registration_match(f) }, { res, mode => distilled.json_body<PutTaxRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

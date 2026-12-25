@@ -42,6 +42,7 @@ pub fn get_action_recommendations(req: GetActionRecommendationsRequest) -> GetAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PersonalizeRuntime.GetActionRecommendations", method: "PersonalizeRuntime/GetActionRecommendations", system: "aws-api", attributes: [("url.template", .Str("/action-recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["filterValues"], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_recommendations_match(f) }, { res, mode => distilled.json_body<GetActionRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn get_personalized_ranking(req: GetPersonalizedRankingRequest) -> GetPerson
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PersonalizeRuntime.GetPersonalizedRanking", method: "PersonalizeRuntime/GetPersonalizedRanking", system: "aws-api", attributes: [("url.template", .Str("/personalize-ranking"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["context", "filterValues"], ["metadata"], []) }
     match move distilled.execute(op, to, call, { f => get_personalized_ranking_match(f) }, { res, mode => distilled.json_body<GetPersonalizedRankingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn get_recommendations(req: GetRecommendationsRequest) -> GetRecommendations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PersonalizeRuntime.GetRecommendations", method: "PersonalizeRuntime/GetRecommendations", system: "aws-api", attributes: [("url.template", .Str("/recommendations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["context", "filterValues"], ["metadata"], []) }
     match move distilled.execute(op, to, call, { f => get_recommendations_match(f) }, { res, mode => distilled.json_body<GetRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -38,6 +38,7 @@ pub fn create_user_storage(req: CreateUserStorageRequest) -> UserStorage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateUserStorage", method: "GrafanaUserstorageV0alpha1/CreateUserStorage", system: "grafana-api", attributes: [("url.template", .Str("/apis/userstorage.grafana.app/v0alpha1/namespaces/{namespace}/user-storage")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<UserStorage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -99,6 +100,7 @@ pub fn deletecollection_user_storage(req: DeletecollectionUserStorageRequest) ->
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeletecollectionUserStorage", method: "GrafanaUserstorageV0alpha1/DeletecollectionUserStorage", system: "grafana-api", attributes: [("url.template", .Str("/apis/userstorage.grafana.app/v0alpha1/namespaces/{namespace}/user-storage")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -134,6 +136,7 @@ pub fn delete_user_storage(req: DeleteUserStorageRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteUserStorage", method: "GrafanaUserstorageV0alpha1/DeleteUserStorage", system: "grafana-api", attributes: [("url.template", .Str("/apis/userstorage.grafana.app/v0alpha1/namespaces/{namespace}/user-storage/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -148,6 +151,7 @@ pub fn get_api_resources(req: GetAPIResourcesRequest) -> APIResourceList
     let target: str = "/apis/userstorage.grafana.app/v0alpha1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetAPIResources", method: "GrafanaUserstorageV0alpha1/GetAPIResources", system: "grafana-api", attributes: [("url.template", .Str("/apis/userstorage.grafana.app/v0alpha1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -168,6 +172,7 @@ pub fn get_user_storage(req: GetUserStorageRequest) -> UserStorage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetUserStorage", method: "GrafanaUserstorageV0alpha1/GetUserStorage", system: "grafana-api", attributes: [("url.template", .Str("/apis/userstorage.grafana.app/v0alpha1/namespaces/{namespace}/user-storage/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<UserStorage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -208,6 +213,7 @@ pub fn list_user_storage(req: ListUserStorageRequest) -> UserStorageList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListUserStorage", method: "GrafanaUserstorageV0alpha1/ListUserStorage", system: "grafana-api", attributes: [("url.template", .Str("/apis/userstorage.grafana.app/v0alpha1/namespaces/{namespace}/user-storage")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<UserStorageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -246,6 +252,7 @@ pub fn replace_user_storage(req: ReplaceUserStorageRequest) -> UserStorage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceUserStorage", method: "GrafanaUserstorageV0alpha1/ReplaceUserStorage", system: "grafana-api", attributes: [("url.template", .Str("/apis/userstorage.grafana.app/v0alpha1/namespaces/{namespace}/user-storage/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<UserStorage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -292,6 +299,7 @@ pub fn update_user_storage(req: UpdateUserStorageRequest) -> UserStorage
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateUserStorage", method: "GrafanaUserstorageV0alpha1/UpdateUserStorage", system: "grafana-api", attributes: [("url.template", .Str("/apis/userstorage.grafana.app/v0alpha1/namespaces/{namespace}/user-storage/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<UserStorage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)

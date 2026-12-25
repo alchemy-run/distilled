@@ -17,6 +17,7 @@ pub fn create_group_access_request(req: CreateGroupAccessRequestRequest) -> APIE
     target.push("/access_requests")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupAccessRequest", method: "GitLabAccessRequests/CreateGroupAccessRequest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/access_requests")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAccessRequester>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn create_project_access_request(req: CreateProjectAccessRequestRequest) -> 
     target.push("/access_requests")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAccessRequest", method: "GitLabAccessRequests/CreateProjectAccessRequest", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/access_requests")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesAccessRequester>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn delete_group_access_request(req: DeleteGroupAccessRequestRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/access_requests/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupAccessRequest", method: "GitLabAccessRequests/DeleteGroupAccessRequest", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -71,6 +74,7 @@ pub fn delete_project_access_request(req: DeleteProjectAccessRequestRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/access_requests/{user_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectAccessRequest", method: "GitLabAccessRequests/DeleteProjectAccessRequest", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -97,6 +101,7 @@ priv fn get_group_access_requests_linked(req: GetGroupAccessRequestsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupAccessRequests", method: "GitLabAccessRequests/GetGroupAccessRequests", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/access_requests")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_access_requests_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -165,6 +170,7 @@ priv fn get_project_access_requests_linked(req: GetProjectAccessRequestsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAccessRequests", method: "GitLabAccessRequests/GetProjectAccessRequests", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/access_requests")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_access_requests_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -233,6 +239,7 @@ pub fn put_group_access_request_approve(req: PutGroupAccessRequestApproveRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/access_requests/{user_id}/approve")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupAccessRequestApprove", method: "GitLabAccessRequests/PutGroupAccessRequestApprove", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -259,6 +266,7 @@ pub fn put_project_access_request_approve(req: PutProjectAccessRequestApproveReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/access_requests/{user_id}/approve")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectAccessRequestApprove", method: "GitLabAccessRequests/PutProjectAccessRequestApprove", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

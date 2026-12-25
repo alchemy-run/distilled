@@ -29,6 +29,7 @@ pub fn create_nats_account(req: CreateNatsAccountRequest) -> NatsAccount
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateNatsAccount", method: "MnqNatsV1beta1/CreateNatsAccount", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<NatsAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn create_nats_credentials(req: CreateNatsCredentialsRequest) -> NatsCredent
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateNatsCredentials", method: "MnqNatsV1beta1/CreateNatsCredentials", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region))], [], ["content"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<NatsCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn delete_nats_account(req: DeleteNatsAccountRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteNatsAccount", method: "MnqNatsV1beta1/DeleteNatsAccount", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("nats_account_id", distilled.to_value(req.nats_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn delete_nats_credentials(req: DeleteNatsCredentialsRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteNatsCredentials", method: "MnqNatsV1beta1/DeleteNatsCredentials", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("nats_credentials_id", distilled.to_value(req.nats_credentials_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -129,6 +133,7 @@ pub fn get_nats_account(req: GetNatsAccountRequest) -> NatsAccount
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetNatsAccount", method: "MnqNatsV1beta1/GetNatsAccount", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("nats_account_id", distilled.to_value(req.nats_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<NatsAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -153,6 +158,7 @@ pub fn get_nats_credentials(req: GetNatsCredentialsRequest) -> NatsCredentials
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetNatsCredentials", method: "MnqNatsV1beta1/GetNatsCredentials", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("nats_credentials_id", distilled.to_value(req.nats_credentials_id))], [], ["content"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<NatsCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -188,6 +194,7 @@ pub fn list_nats_accounts(req: ListNatsAccountsRequest) -> ListNatsAccountsRespo
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListNatsAccounts", method: "MnqNatsV1beta1/ListNatsAccounts", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("project_id", distilled.told(req.project_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListNatsAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -260,6 +267,7 @@ pub fn list_nats_credentials(req: ListNatsCredentialsRequest) -> ListNatsCredent
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListNatsCredentials", method: "MnqNatsV1beta1/ListNatsCredentials", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("project_id", distilled.told(req.project_id)), ("nats_account_id", distilled.told(req.nats_account_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], ["content"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListNatsCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -323,6 +331,7 @@ pub fn update_nats_account(req: UpdateNatsAccountRequest) -> NatsAccount
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateNatsAccount", method: "MnqNatsV1beta1/UpdateNatsAccount", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("nats_account_id", distilled.to_value(req.nats_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<NatsAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

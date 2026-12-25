@@ -32,6 +32,7 @@ pub fn create_mcp_server(req: CreateMcpServerRequest) -> MCPServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateMcpServer", method: "McpServers/CreateMcpServer", system: "braintrust-api", attributes: [("url.template", .Str("/v1/mcp_server"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mcp_server_match(f) }, { res, mode => distilled.json_body<MCPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn delete_mcp_server(req: DeleteMcpServerRequest) -> MCPServer
     distilled.push_label(mut target, "mcp_server_id", req.mcp_server_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteMcpServer", method: "McpServers/DeleteMcpServer", system: "braintrust-api", attributes: [("url.template", .Str("/v1/mcp_server/{mcp_server_id}")), ("braintrust.mcp_server_id", .Str(req.mcp_server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mcp_server_id", distilled.to_value(req.mcp_server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mcp_server_match(f) }, { res, mode => distilled.json_body<MCPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn get_mcp_server(req: GetMcpServerRequest) -> GetMcpServerResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetMcpServer", method: "McpServers/GetMcpServer", system: "braintrust-api", attributes: [("url.template", .Str("/v1/mcp_server"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("mcp_server_name", distilled.told(req.mcp_server_name)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mcp_server_match(f) }, { res, mode => distilled.json_body<GetMcpServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn get_mcp_server_by_mcp_server_id(req: GetMcpServerByMcpServerIdRequest) ->
     distilled.push_label(mut target, "mcp_server_id", req.mcp_server_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetMcpServerByMcpServerId", method: "McpServers/GetMcpServerByMcpServerId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/mcp_server/{mcp_server_id}")), ("braintrust.mcp_server_id", .Str(req.mcp_server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mcp_server_id", distilled.to_value(req.mcp_server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mcp_server_by_mcp_server_id_match(f) }, { res, mode => distilled.json_body<MCPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn put_mcp_server(req: PutMcpServerRequest) -> MCPServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutMcpServer", method: "McpServers/PutMcpServer", system: "braintrust-api", attributes: [("url.template", .Str("/v1/mcp_server"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_mcp_server_match(f) }, { res, mode => distilled.json_body<MCPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +239,7 @@ pub fn update_mcp_server(req: UpdateMcpServerRequest) -> MCPServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateMcpServer", method: "McpServers/UpdateMcpServer", system: "braintrust-api", attributes: [("url.template", .Str("/v1/mcp_server/{mcp_server_id}")), ("braintrust.mcp_server_id", .Str(req.mcp_server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("mcp_server_id", distilled.to_value(req.mcp_server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mcp_server_match(f) }, { res, mode => distilled.json_body<MCPServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

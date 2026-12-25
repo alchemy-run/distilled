@@ -42,6 +42,7 @@ pub fn create_admissionregistration_v1_mutating_admission_policy(req: CreateAdmi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAdmissionregistrationV1MutatingAdmissionPolicy", method: "Admissionregistration/CreateAdmissionregistrationV1MutatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_admissionregistration_v1_mutating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn create_admissionregistration_v1_mutating_admission_policy_binding(req: Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAdmissionregistrationV1MutatingAdmissionPolicyBinding", method: "Admissionregistration/CreateAdmissionregistrationV1MutatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_admissionregistration_v1_mutating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicyBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn create_admissionregistration_v1_mutating_webhook_configuration(req: Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAdmissionregistrationV1MutatingWebhookConfiguration", method: "Admissionregistration/CreateAdmissionregistrationV1MutatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_admissionregistration_v1_mutating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingWebhookConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn create_admissionregistration_v1_validating_admission_policy(req: CreateAd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAdmissionregistrationV1ValidatingAdmissionPolicy", method: "Admissionregistration/CreateAdmissionregistrationV1ValidatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_admissionregistration_v1_validating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -223,6 +227,7 @@ pub fn create_admissionregistration_v1_validating_admission_policy_binding(req: 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAdmissionregistrationV1ValidatingAdmissionPolicyBinding", method: "Admissionregistration/CreateAdmissionregistrationV1ValidatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_admissionregistration_v1_validating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicyBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +273,7 @@ pub fn create_admissionregistration_v1_validating_webhook_configuration(req: Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateAdmissionregistrationV1ValidatingWebhookConfiguration", method: "Admissionregistration/CreateAdmissionregistrationV1ValidatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_admissionregistration_v1_validating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingWebhookConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +345,7 @@ pub fn delete_admissionregistration_v1_collection_mutating_admission_policy(req:
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1CollectionMutatingAdmissionPolicy", method: "Admissionregistration/DeleteAdmissionregistrationV1CollectionMutatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -406,6 +413,7 @@ pub fn delete_admissionregistration_v1_collection_mutating_admission_policy_bind
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1CollectionMutatingAdmissionPolicyBinding", method: "Admissionregistration/DeleteAdmissionregistrationV1CollectionMutatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -473,6 +481,7 @@ pub fn delete_admissionregistration_v1_collection_mutating_webhook_configuration
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1CollectionMutatingWebhookConfiguration", method: "Admissionregistration/DeleteAdmissionregistrationV1CollectionMutatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -540,6 +549,7 @@ pub fn delete_admissionregistration_v1_collection_validating_admission_policy(re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1CollectionValidatingAdmissionPolicy", method: "Admissionregistration/DeleteAdmissionregistrationV1CollectionValidatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -607,6 +617,7 @@ pub fn delete_admissionregistration_v1_collection_validating_admission_policy_bi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1CollectionValidatingAdmissionPolicyBinding", method: "Admissionregistration/DeleteAdmissionregistrationV1CollectionValidatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -674,6 +685,7 @@ pub fn delete_admissionregistration_v1_collection_validating_webhook_configurati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1CollectionValidatingWebhookConfiguration", method: "Admissionregistration/DeleteAdmissionregistrationV1CollectionValidatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -721,6 +733,7 @@ pub fn delete_admissionregistration_v1_mutating_admission_policy(req: DeleteAdmi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1MutatingAdmissionPolicy", method: "Admissionregistration/DeleteAdmissionregistrationV1MutatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admissionregistration_v1_mutating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -772,6 +785,7 @@ pub fn delete_admissionregistration_v1_mutating_admission_policy_binding(req: De
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1MutatingAdmissionPolicyBinding", method: "Admissionregistration/DeleteAdmissionregistrationV1MutatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admissionregistration_v1_mutating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -823,6 +837,7 @@ pub fn delete_admissionregistration_v1_mutating_webhook_configuration(req: Delet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1MutatingWebhookConfiguration", method: "Admissionregistration/DeleteAdmissionregistrationV1MutatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admissionregistration_v1_mutating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -874,6 +889,7 @@ pub fn delete_admissionregistration_v1_validating_admission_policy(req: DeleteAd
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1ValidatingAdmissionPolicy", method: "Admissionregistration/DeleteAdmissionregistrationV1ValidatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admissionregistration_v1_validating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -925,6 +941,7 @@ pub fn delete_admissionregistration_v1_validating_admission_policy_binding(req: 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1ValidatingAdmissionPolicyBinding", method: "Admissionregistration/DeleteAdmissionregistrationV1ValidatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admissionregistration_v1_validating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +993,7 @@ pub fn delete_admissionregistration_v1_validating_webhook_configuration(req: Del
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteAdmissionregistrationV1ValidatingWebhookConfiguration", method: "Admissionregistration/DeleteAdmissionregistrationV1ValidatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admissionregistration_v1_validating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -994,6 +1012,7 @@ pub fn get_admissionregistration_api_group(req: GetAdmissionregistrationAPIGroup
     let target: str = "/apis/admissionregistration.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAdmissionregistrationAPIGroup", method: "Admissionregistration/GetAdmissionregistrationAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1008,6 +1027,7 @@ pub fn get_admissionregistration_v1_api_resources(req: GetAdmissionregistrationV
     let target: str = "/apis/admissionregistration.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetAdmissionregistrationV1APIResources", method: "Admissionregistration/GetAdmissionregistrationV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1058,6 +1078,7 @@ pub fn list_admissionregistration_v1_mutating_admission_policy(req: ListAdmissio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAdmissionregistrationV1MutatingAdmissionPolicy", method: "Admissionregistration/ListAdmissionregistrationV1MutatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1108,6 +1129,7 @@ pub fn list_admissionregistration_v1_mutating_admission_policy_binding(req: List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAdmissionregistrationV1MutatingAdmissionPolicyBinding", method: "Admissionregistration/ListAdmissionregistrationV1MutatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicyBindingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1158,6 +1180,7 @@ pub fn list_admissionregistration_v1_mutating_webhook_configuration(req: ListAdm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAdmissionregistrationV1MutatingWebhookConfiguration", method: "Admissionregistration/ListAdmissionregistrationV1MutatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingWebhookConfigurationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1208,6 +1231,7 @@ pub fn list_admissionregistration_v1_validating_admission_policy(req: ListAdmiss
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAdmissionregistrationV1ValidatingAdmissionPolicy", method: "Admissionregistration/ListAdmissionregistrationV1ValidatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1258,6 +1282,7 @@ pub fn list_admissionregistration_v1_validating_admission_policy_binding(req: Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAdmissionregistrationV1ValidatingAdmissionPolicyBinding", method: "Admissionregistration/ListAdmissionregistrationV1ValidatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicyBindingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1308,6 +1333,7 @@ pub fn list_admissionregistration_v1_validating_webhook_configuration(req: ListA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListAdmissionregistrationV1ValidatingWebhookConfiguration", method: "Admissionregistration/ListAdmissionregistrationV1ValidatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingWebhookConfigurationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1359,6 +1385,7 @@ pub fn patch_admissionregistration_v1_mutating_admission_policy(req: PatchAdmiss
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAdmissionregistrationV1MutatingAdmissionPolicy", method: "Admissionregistration/PatchAdmissionregistrationV1MutatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admissionregistration_v1_mutating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1415,6 +1442,7 @@ pub fn patch_admissionregistration_v1_mutating_admission_policy_binding(req: Pat
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAdmissionregistrationV1MutatingAdmissionPolicyBinding", method: "Admissionregistration/PatchAdmissionregistrationV1MutatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admissionregistration_v1_mutating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicyBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1471,6 +1499,7 @@ pub fn patch_admissionregistration_v1_mutating_webhook_configuration(req: PatchA
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAdmissionregistrationV1MutatingWebhookConfiguration", method: "Admissionregistration/PatchAdmissionregistrationV1MutatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admissionregistration_v1_mutating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingWebhookConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1528,6 +1557,7 @@ pub fn patch_admissionregistration_v1_validating_admission_policy(req: PatchAdmi
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAdmissionregistrationV1ValidatingAdmissionPolicy", method: "Admissionregistration/PatchAdmissionregistrationV1ValidatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admissionregistration_v1_validating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1584,6 +1614,7 @@ pub fn patch_admissionregistration_v1_validating_admission_policy_binding(req: P
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAdmissionregistrationV1ValidatingAdmissionPolicyBinding", method: "Admissionregistration/PatchAdmissionregistrationV1ValidatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admissionregistration_v1_validating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicyBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1673,7 @@ pub fn patch_admissionregistration_v1_validating_admission_policy_status(req: Pa
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAdmissionregistrationV1ValidatingAdmissionPolicyStatus", method: "Admissionregistration/PatchAdmissionregistrationV1ValidatingAdmissionPolicyStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admissionregistration_v1_validating_admission_policy_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1698,6 +1730,7 @@ pub fn patch_admissionregistration_v1_validating_webhook_configuration(req: Patc
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchAdmissionregistrationV1ValidatingWebhookConfiguration", method: "Admissionregistration/PatchAdmissionregistrationV1ValidatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admissionregistration_v1_validating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingWebhookConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1726,6 +1759,7 @@ pub fn read_admissionregistration_v1_mutating_admission_policy(req: ReadAdmissio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAdmissionregistrationV1MutatingAdmissionPolicy", method: "Admissionregistration/ReadAdmissionregistrationV1MutatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_admissionregistration_v1_mutating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1752,6 +1786,7 @@ pub fn read_admissionregistration_v1_mutating_admission_policy_binding(req: Read
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAdmissionregistrationV1MutatingAdmissionPolicyBinding", method: "Admissionregistration/ReadAdmissionregistrationV1MutatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_admissionregistration_v1_mutating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicyBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1813,7 @@ pub fn read_admissionregistration_v1_mutating_webhook_configuration(req: ReadAdm
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAdmissionregistrationV1MutatingWebhookConfiguration", method: "Admissionregistration/ReadAdmissionregistrationV1MutatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_admissionregistration_v1_mutating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingWebhookConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1804,6 +1840,7 @@ pub fn read_admissionregistration_v1_validating_admission_policy(req: ReadAdmiss
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAdmissionregistrationV1ValidatingAdmissionPolicy", method: "Admissionregistration/ReadAdmissionregistrationV1ValidatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_admissionregistration_v1_validating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1830,6 +1867,7 @@ pub fn read_admissionregistration_v1_validating_admission_policy_binding(req: Re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAdmissionregistrationV1ValidatingAdmissionPolicyBinding", method: "Admissionregistration/ReadAdmissionregistrationV1ValidatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_admissionregistration_v1_validating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicyBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1857,6 +1895,7 @@ pub fn read_admissionregistration_v1_validating_admission_policy_status(req: Rea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAdmissionregistrationV1ValidatingAdmissionPolicyStatus", method: "Admissionregistration/ReadAdmissionregistrationV1ValidatingAdmissionPolicyStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_admissionregistration_v1_validating_admission_policy_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1883,6 +1922,7 @@ pub fn read_admissionregistration_v1_validating_webhook_configuration(req: ReadA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadAdmissionregistrationV1ValidatingWebhookConfiguration", method: "Admissionregistration/ReadAdmissionregistrationV1ValidatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_admissionregistration_v1_validating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingWebhookConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1929,6 +1969,7 @@ pub fn replace_admissionregistration_v1_mutating_admission_policy(req: ReplaceAd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAdmissionregistrationV1MutatingAdmissionPolicy", method: "Admissionregistration/ReplaceAdmissionregistrationV1MutatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_admissionregistration_v1_mutating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1977,6 +2018,7 @@ pub fn replace_admissionregistration_v1_mutating_admission_policy_binding(req: R
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAdmissionregistrationV1MutatingAdmissionPolicyBinding", method: "Admissionregistration/ReplaceAdmissionregistrationV1MutatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_admissionregistration_v1_mutating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingAdmissionPolicyBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2025,6 +2067,7 @@ pub fn replace_admissionregistration_v1_mutating_webhook_configuration(req: Repl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAdmissionregistrationV1MutatingWebhookConfiguration", method: "Admissionregistration/ReplaceAdmissionregistrationV1MutatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_admissionregistration_v1_mutating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1MutatingWebhookConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2074,6 +2117,7 @@ pub fn replace_admissionregistration_v1_validating_admission_policy(req: Replace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAdmissionregistrationV1ValidatingAdmissionPolicy", method: "Admissionregistration/ReplaceAdmissionregistrationV1ValidatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_admissionregistration_v1_validating_admission_policy_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2122,6 +2166,7 @@ pub fn replace_admissionregistration_v1_validating_admission_policy_binding(req:
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAdmissionregistrationV1ValidatingAdmissionPolicyBinding", method: "Admissionregistration/ReplaceAdmissionregistrationV1ValidatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_admissionregistration_v1_validating_admission_policy_binding_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicyBinding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2172,6 +2217,7 @@ pub fn replace_admissionregistration_v1_validating_admission_policy_status(req: 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAdmissionregistrationV1ValidatingAdmissionPolicyStatus", method: "Admissionregistration/ReplaceAdmissionregistrationV1ValidatingAdmissionPolicyStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingadmissionpolicies/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_admissionregistration_v1_validating_admission_policy_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingAdmissionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2220,6 +2266,7 @@ pub fn replace_admissionregistration_v1_validating_webhook_configuration(req: Re
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceAdmissionregistrationV1ValidatingWebhookConfiguration", method: "Admissionregistration/ReplaceAdmissionregistrationV1ValidatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/validatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_admissionregistration_v1_validating_webhook_configuration_match(f) }, { res, mode => distilled.json_body<IoK8sApiAdmissionregistrationV1ValidatingWebhookConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2325,7 @@ pub fn watch_admissionregistration_v1_mutating_admission_policy(req: WatchAdmiss
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1MutatingAdmissionPolicy", method: "Admissionregistration/WatchAdmissionregistrationV1MutatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/mutatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2331,6 +2379,7 @@ pub fn watch_admissionregistration_v1_mutating_admission_policy_binding(req: Wat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1MutatingAdmissionPolicyBinding", method: "Admissionregistration/WatchAdmissionregistrationV1MutatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/mutatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2382,6 +2431,7 @@ pub fn watch_admissionregistration_v1_mutating_admission_policy_binding_list(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1MutatingAdmissionPolicyBindingList", method: "Admissionregistration/WatchAdmissionregistrationV1MutatingAdmissionPolicyBindingList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/mutatingadmissionpolicybindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2433,6 +2483,7 @@ pub fn watch_admissionregistration_v1_mutating_admission_policy_list(req: WatchA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1MutatingAdmissionPolicyList", method: "Admissionregistration/WatchAdmissionregistrationV1MutatingAdmissionPolicyList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/mutatingadmissionpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2486,6 +2537,7 @@ pub fn watch_admissionregistration_v1_mutating_webhook_configuration(req: WatchA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1MutatingWebhookConfiguration", method: "Admissionregistration/WatchAdmissionregistrationV1MutatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/mutatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2537,6 +2589,7 @@ pub fn watch_admissionregistration_v1_mutating_webhook_configuration_list(req: W
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1MutatingWebhookConfigurationList", method: "Admissionregistration/WatchAdmissionregistrationV1MutatingWebhookConfigurationList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/mutatingwebhookconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2590,6 +2643,7 @@ pub fn watch_admissionregistration_v1_validating_admission_policy(req: WatchAdmi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1ValidatingAdmissionPolicy", method: "Admissionregistration/WatchAdmissionregistrationV1ValidatingAdmissionPolicy", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicies/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2643,6 +2697,7 @@ pub fn watch_admissionregistration_v1_validating_admission_policy_binding(req: W
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1ValidatingAdmissionPolicyBinding", method: "Admissionregistration/WatchAdmissionregistrationV1ValidatingAdmissionPolicyBinding", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicybindings/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2694,6 +2749,7 @@ pub fn watch_admissionregistration_v1_validating_admission_policy_binding_list(r
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1ValidatingAdmissionPolicyBindingList", method: "Admissionregistration/WatchAdmissionregistrationV1ValidatingAdmissionPolicyBindingList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicybindings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2745,6 +2801,7 @@ pub fn watch_admissionregistration_v1_validating_admission_policy_list(req: Watc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1ValidatingAdmissionPolicyList", method: "Admissionregistration/WatchAdmissionregistrationV1ValidatingAdmissionPolicyList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/validatingadmissionpolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2798,6 +2855,7 @@ pub fn watch_admissionregistration_v1_validating_webhook_configuration(req: Watc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1ValidatingWebhookConfiguration", method: "Admissionregistration/WatchAdmissionregistrationV1ValidatingWebhookConfiguration", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/validatingwebhookconfigurations/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2849,6 +2907,7 @@ pub fn watch_admissionregistration_v1_validating_webhook_configuration_list(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchAdmissionregistrationV1ValidatingWebhookConfigurationList", method: "Admissionregistration/WatchAdmissionregistrationV1ValidatingWebhookConfigurationList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/admissionregistration.k8s.io/v1/watch/validatingwebhookconfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

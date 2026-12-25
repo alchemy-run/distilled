@@ -31,6 +31,7 @@ pub fn create_role(req: CreateRoleRequest) -> Role
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.CreateRole", method: "RoleService/CreateRole", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/role"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_role_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_role(req: DeleteRoleRequest) -> ()
     distilled.push_label(mut target, "roleId", req.role_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.DeleteRole", method: "RoleService/DeleteRole", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/role/{roleId}")), ("starburst_galaxy.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn get_role(req: GetRoleRequest) -> Role
     distilled.push_label(mut target, "roleId", req.role_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetRole", method: "RoleService/GetRole", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/role/{roleId}")), ("starburst_galaxy.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +132,7 @@ pub fn list_role_grants(req: ListRoleGrantsRequest) -> PaginatedRolegrant
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListRoleGrants", method: "RoleService/ListRoleGrants", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/role/{roleId}/rolegrant")), ("starburst_galaxy.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleId", distilled.to_value(req.role_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_role_grants_match(f) }, { res, mode => distilled.json_body<PaginatedRolegrant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn list_roles(req: ListRolesRequest) -> PaginatedRole
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListRoles", method: "RoleService/ListRoles", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/role"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_roles_match(f) }, { res, mode => distilled.json_body<PaginatedRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +272,7 @@ pub fn update_role(req: UpdateRoleRequest) -> Role
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "StarburstGalaxy.UpdateRole", method: "RoleService/UpdateRole", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/role/{roleId}")), ("starburst_galaxy.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_role_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

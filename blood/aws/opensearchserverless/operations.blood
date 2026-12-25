@@ -35,6 +35,7 @@ pub fn batch_get_collection(req: BatchGetCollectionRequest) -> BatchGetCollectio
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.BatchGetCollection", method: "OpenSearchServerless/BatchGetCollection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_collection_match(f) }, { res, mode => distilled.json_body<BatchGetCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn batch_get_collection_group(req: BatchGetCollectionGroupRequest) -> BatchG
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.BatchGetCollectionGroup", method: "OpenSearchServerless/BatchGetCollectionGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_collection_group_match(f) }, { res, mode => distilled.json_body<BatchGetCollectionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn batch_get_effective_lifecycle_policy(req: BatchGetEffectiveLifecyclePolic
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.BatchGetEffectiveLifecyclePolicy", method: "OpenSearchServerless/BatchGetEffectiveLifecyclePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_effective_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<BatchGetEffectiveLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +147,7 @@ pub fn batch_get_lifecycle_policy(req: BatchGetLifecyclePolicyRequest) -> BatchG
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.BatchGetLifecyclePolicy", method: "OpenSearchServerless/BatchGetLifecyclePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<BatchGetLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +184,7 @@ pub fn batch_get_vpc_endpoint(req: BatchGetVpcEndpointRequest) -> BatchGetVpcEnd
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.BatchGetVpcEndpoint", method: "OpenSearchServerless/BatchGetVpcEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<BatchGetVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn cancel_ingestion_job(req: CancelIngestionJobRequest) -> CancelIngestionJo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CancelIngestionJob", method: "OpenSearchServerless/CancelIngestionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_ingestion_job_match(f) }, { res, mode => distilled.json_body<CancelIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +271,7 @@ pub fn create_access_policy(req: CreateAccessPolicyRequest) -> CreateAccessPolic
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateAccessPolicy", method: "OpenSearchServerless/CreateAccessPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_policy_match(f) }, { res, mode => distilled.json_body<CreateAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +322,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> CreateCollectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateCollection", method: "OpenSearchServerless/CreateCollection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_collection_match(f) }, { res, mode => distilled.json_body<CreateCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +372,7 @@ pub fn create_collection_group(req: CreateCollectionGroupRequest) -> CreateColle
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateCollectionGroup", method: "OpenSearchServerless/CreateCollectionGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_collection_group_match(f) }, { res, mode => distilled.json_body<CreateCollectionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +416,7 @@ pub fn create_index(req: CreateIndexRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateIndex", method: "OpenSearchServerless/CreateIndex", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -455,6 +465,7 @@ pub fn create_ingestion_job(req: CreateIngestionJobRequest) -> CreateIngestionJo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateIngestionJob", method: "OpenSearchServerless/CreateIngestionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ingestion_job_match(f) }, { res, mode => distilled.json_body<CreateIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +517,7 @@ pub fn create_ingestion_stream(req: CreateIngestionStreamRequest) -> CreateInges
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateIngestionStream", method: "OpenSearchServerless/CreateIngestionStream", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ingestion_stream_match(f) }, { res, mode => distilled.json_body<CreateIngestionStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +565,7 @@ pub fn create_lifecycle_policy(req: CreateLifecyclePolicyRequest) -> CreateLifec
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateLifecyclePolicy", method: "OpenSearchServerless/CreateLifecyclePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<CreateLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +612,7 @@ pub fn create_security_config(req: CreateSecurityConfigRequest) -> CreateSecurit
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateSecurityConfig", method: "OpenSearchServerless/CreateSecurityConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_security_config_match(f) }, { res, mode => distilled.json_body<CreateSecurityConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -648,6 +662,7 @@ pub fn create_security_policy(req: CreateSecurityPolicyRequest) -> CreateSecurit
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateSecurityPolicy", method: "OpenSearchServerless/CreateSecurityPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_security_policy_match(f) }, { res, mode => distilled.json_body<CreateSecurityPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +707,7 @@ pub fn create_vpc_endpoint(req: CreateVpcEndpointRequest) -> CreateVpcEndpointRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.CreateVpcEndpoint", method: "OpenSearchServerless/CreateVpcEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<CreateVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +750,7 @@ pub fn delete_access_policy(req: DeleteAccessPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.DeleteAccessPolicy", method: "OpenSearchServerless/DeleteAccessPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +792,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> DeleteCollectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.DeleteCollection", method: "OpenSearchServerless/DeleteCollection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_match(f) }, { res, mode => distilled.json_body<DeleteCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -817,6 +835,7 @@ pub fn delete_collection_group(req: DeleteCollectionGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.DeleteCollectionGroup", method: "OpenSearchServerless/DeleteCollectionGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -858,6 +877,7 @@ pub fn delete_index(req: DeleteIndexRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.DeleteIndex", method: "OpenSearchServerless/DeleteIndex", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +918,7 @@ pub fn delete_ingestion_stream(req: DeleteIngestionStreamRequest) -> DeleteInges
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.DeleteIngestionStream", method: "OpenSearchServerless/DeleteIngestionStream", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ingestion_stream_match(f) }, { res, mode => distilled.json_body<DeleteIngestionStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +961,7 @@ pub fn delete_lifecycle_policy(req: DeleteLifecyclePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.DeleteLifecyclePolicy", method: "OpenSearchServerless/DeleteLifecyclePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lifecycle_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1003,7 @@ pub fn delete_security_config(req: DeleteSecurityConfigRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.DeleteSecurityConfig", method: "OpenSearchServerless/DeleteSecurityConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1044,7 @@ pub fn delete_security_policy(req: DeleteSecurityPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.DeleteSecurityPolicy", method: "OpenSearchServerless/DeleteSecurityPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1062,6 +1086,7 @@ pub fn delete_vpc_endpoint(req: DeleteVpcEndpointRequest) -> DeleteVpcEndpointRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.DeleteVpcEndpoint", method: "OpenSearchServerless/DeleteVpcEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1126,7 @@ pub fn get_access_policy(req: GetAccessPolicyRequest) -> GetAccessPolicyResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.GetAccessPolicy", method: "OpenSearchServerless/GetAccessPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_policy_match(f) }, { res, mode => distilled.json_body<GetAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1156,7 @@ pub fn get_account_settings(req: GetAccountSettingsRequest) -> GetAccountSetting
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.GetAccountSettings", method: "OpenSearchServerless/GetAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_settings_match(f) }, { res, mode => distilled.json_body<GetAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1196,7 @@ pub fn get_index(req: GetIndexRequest) -> GetIndexResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.GetIndex", method: "OpenSearchServerless/GetIndex", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_index_match(f) }, { res, mode => distilled.json_body<GetIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1234,7 @@ pub fn get_ingestion_job(req: GetIngestionJobRequest) -> GetIngestionJobResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.GetIngestionJob", method: "OpenSearchServerless/GetIngestionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ingestion_job_match(f) }, { res, mode => distilled.json_body<GetIngestionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1243,6 +1272,7 @@ pub fn get_ingestion_stream(req: GetIngestionStreamRequest) -> GetIngestionStrea
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.GetIngestionStream", method: "OpenSearchServerless/GetIngestionStream", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ingestion_stream_match(f) }, { res, mode => distilled.json_body<GetIngestionStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1272,6 +1302,7 @@ pub fn get_policies_stats(req: GetPoliciesStatsRequest) -> GetPoliciesStatsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.GetPoliciesStats", method: "OpenSearchServerless/GetPoliciesStats", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policies_stats_match(f) }, { res, mode => distilled.json_body<GetPoliciesStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1339,7 @@ pub fn get_security_config(req: GetSecurityConfigRequest) -> GetSecurityConfigRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.GetSecurityConfig", method: "OpenSearchServerless/GetSecurityConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_config_match(f) }, { res, mode => distilled.json_body<GetSecurityConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1349,6 +1381,7 @@ pub fn get_security_policy(req: GetSecurityPolicyRequest) -> GetSecurityPolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.GetSecurityPolicy", method: "OpenSearchServerless/GetSecurityPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_policy_match(f) }, { res, mode => distilled.json_body<GetSecurityPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1419,7 @@ pub fn list_access_policies(req: ListAccessPoliciesRequest) -> ListAccessPolicie
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListAccessPolicies", method: "OpenSearchServerless/ListAccessPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_policies_match(f) }, { res, mode => distilled.json_body<ListAccessPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1438,6 +1472,7 @@ pub fn list_collection_groups(req: ListCollectionGroupsRequest) -> ListCollectio
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListCollectionGroups", method: "OpenSearchServerless/ListCollectionGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collection_groups_match(f) }, { res, mode => distilled.json_body<ListCollectionGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1492,6 +1527,7 @@ pub fn list_collections(req: ListCollectionsRequest) -> ListCollectionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListCollections", method: "OpenSearchServerless/ListCollections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collections_match(f) }, { res, mode => distilled.json_body<ListCollectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1544,6 +1580,7 @@ pub fn list_ingestion_jobs(req: ListIngestionJobsRequest) -> ListIngestionJobsRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListIngestionJobs", method: "OpenSearchServerless/ListIngestionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ingestion_jobs_match(f) }, { res, mode => distilled.json_body<ListIngestionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1615,6 +1652,7 @@ pub fn list_ingestion_streams(req: ListIngestionStreamsRequest) -> ListIngestion
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListIngestionStreams", method: "OpenSearchServerless/ListIngestionStreams", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ingestion_streams_match(f) }, { res, mode => distilled.json_body<ListIngestionStreamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1688,6 +1726,7 @@ pub fn list_lifecycle_policies(req: ListLifecyclePoliciesRequest) -> ListLifecyc
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListLifecyclePolicies", method: "OpenSearchServerless/ListLifecyclePolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lifecycle_policies_match(f) }, { res, mode => distilled.json_body<ListLifecyclePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1742,6 +1781,7 @@ pub fn list_security_configs(req: ListSecurityConfigsRequest) -> ListSecurityCon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListSecurityConfigs", method: "OpenSearchServerless/ListSecurityConfigs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_security_configs_match(f) }, { res, mode => distilled.json_body<ListSecurityConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1794,6 +1834,7 @@ pub fn list_security_policies(req: ListSecurityPoliciesRequest) -> ListSecurityP
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListSecurityPolicies", method: "OpenSearchServerless/ListSecurityPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_security_policies_match(f) }, { res, mode => distilled.json_body<ListSecurityPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1846,6 +1887,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListTagsForResource", method: "OpenSearchServerless/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1885,6 +1927,7 @@ pub fn list_vpc_endpoints(req: ListVpcEndpointsRequest) -> ListVpcEndpointsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.ListVpcEndpoints", method: "OpenSearchServerless/ListVpcEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_endpoints_match(f) }, { res, mode => distilled.json_body<ListVpcEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1940,6 +1983,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.TagResource", method: "OpenSearchServerless/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1982,6 +2026,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UntagResource", method: "OpenSearchServerless/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2027,6 +2072,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> UpdateAccessPolic
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UpdateAccessPolicy", method: "OpenSearchServerless/UpdateAccessPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_policy_match(f) }, { res, mode => distilled.json_body<UpdateAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2066,6 +2112,7 @@ pub fn update_account_settings(req: UpdateAccountSettingsRequest) -> UpdateAccou
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UpdateAccountSettings", method: "OpenSearchServerless/UpdateAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_account_settings_match(f) }, { res, mode => distilled.json_body<UpdateAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2107,6 +2154,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> UpdateCollectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UpdateCollection", method: "OpenSearchServerless/UpdateCollection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_collection_match(f) }, { res, mode => distilled.json_body<UpdateCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2147,6 +2195,7 @@ pub fn update_collection_group(req: UpdateCollectionGroupRequest) -> UpdateColle
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UpdateCollectionGroup", method: "OpenSearchServerless/UpdateCollectionGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_collection_group_match(f) }, { res, mode => distilled.json_body<UpdateCollectionGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2189,6 +2238,7 @@ pub fn update_index(req: UpdateIndexRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UpdateIndex", method: "OpenSearchServerless/UpdateIndex", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_index_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2284,7 @@ pub fn update_lifecycle_policy(req: UpdateLifecyclePolicyRequest) -> UpdateLifec
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UpdateLifecyclePolicy", method: "OpenSearchServerless/UpdateLifecyclePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lifecycle_policy_match(f) }, { res, mode => distilled.json_body<UpdateLifecyclePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2281,6 +2332,7 @@ pub fn update_security_config(req: UpdateSecurityConfigRequest) -> UpdateSecurit
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UpdateSecurityConfig", method: "OpenSearchServerless/UpdateSecurityConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_config_match(f) }, { res, mode => distilled.json_body<UpdateSecurityConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2329,6 +2381,7 @@ pub fn update_security_policy(req: UpdateSecurityPolicyRequest) -> UpdateSecurit
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UpdateSecurityPolicy", method: "OpenSearchServerless/UpdateSecurityPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_policy_match(f) }, { res, mode => distilled.json_body<UpdateSecurityPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2374,6 +2427,7 @@ pub fn update_vpc_endpoint(req: UpdateVpcEndpointRequest) -> UpdateVpcEndpointRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "OpenSearchServerless.UpdateVpcEndpoint", method: "OpenSearchServerless/UpdateVpcEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpc_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateVpcEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

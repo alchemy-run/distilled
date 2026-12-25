@@ -40,6 +40,7 @@ pub fn create_vault_item(req: CreateVaultItemRequest) -> CreateVaultItemResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.CreateVaultItem", method: "OnepasswordConnect/CreateVaultItem", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}/items")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => create_vault_item_match(f) }, { res, mode => distilled.json_body<CreateVaultItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn delete_vault_item(req: DeleteVaultItemRequest) -> ()
     distilled.push_label(mut target, "itemUuid", req.item_uuid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OnePassword.DeleteVaultItem", method: "OnepasswordConnect/DeleteVaultItem", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}/items/{itemUuid}")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone())), ("onepassword.item_uuid", .Str(req.item_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid)), ("itemUuid", distilled.to_value(req.item_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vault_item_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn download_file_by_id(req: DownloadFileByIDRequest) -> ()
     target.push("/content")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.DownloadFileByID", method: "OnepasswordConnect/DownloadFileByID", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}/items/{itemUuid}/files/{fileUuid}/content")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone())), ("onepassword.item_uuid", .Str(req.item_uuid.clone())), ("onepassword.file_uuid", .Str(req.file_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid)), ("itemUuid", distilled.to_value(req.item_uuid)), ("fileUuid", distilled.to_value(req.file_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_file_by_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -120,6 +123,7 @@ pub fn get_api_activity(req: GetApiActivityRequest) -> Vec<APIRequest>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetApiActivity", method: "OnepasswordConnect/GetApiActivity", system: "onepassword-api", attributes: [("url.template", .Str("/activity"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<Vec<APIRequest>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -148,6 +152,7 @@ pub fn get_details_of_file_by_id(req: GetDetailsOfFileByIdRequest) -> File
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetDetailsOfFileById", method: "OnepasswordConnect/GetDetailsOfFileById", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}/items/{itemUuid}/files/{fileUuid}")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone())), ("onepassword.item_uuid", .Str(req.item_uuid.clone())), ("onepassword.file_uuid", .Str(req.file_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid)), ("itemUuid", distilled.to_value(req.item_uuid)), ("fileUuid", distilled.to_value(req.file_uuid)), ("inline_files", distilled.told(req.inline_files))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_details_of_file_by_id_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +171,7 @@ pub fn get_heartbeat(req: GetHeartbeatRequest) -> ()
     let target: str = "/heartbeat"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetHeartbeat", method: "OnepasswordConnect/GetHeartbeat", system: "onepassword-api", attributes: [("url.template", .Str("/heartbeat"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -192,6 +198,7 @@ pub fn get_item_files(req: GetItemFilesRequest) -> Vec<File>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetItemFiles", method: "OnepasswordConnect/GetItemFiles", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}/items/{itemUuid}/files")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone())), ("onepassword.item_uuid", .Str(req.item_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid)), ("itemUuid", distilled.to_value(req.item_uuid)), ("inline_files", distilled.told(req.inline_files))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_item_files_match(f) }, { res, mode => distilled.json_body<Vec<File>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +217,7 @@ pub fn get_prometheus_metrics(req: GetPrometheusMetricsRequest) -> ()
     let target: str = "/metrics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetPrometheusMetrics", method: "OnepasswordConnect/GetPrometheusMetrics", system: "onepassword-api", attributes: [("url.template", .Str("/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -224,6 +232,7 @@ pub fn get_server_health(req: GetServerHealthRequest) -> GetServerHealthResponse
     let target: str = "/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetServerHealth", method: "OnepasswordConnect/GetServerHealth", system: "onepassword-api", attributes: [("url.template", .Str("/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<GetServerHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -245,6 +254,7 @@ pub fn get_vault_by_id(req: GetVaultByIdRequest) -> Vault
     distilled.push_label(mut target, "vaultUuid", req.vault_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetVaultById", method: "OnepasswordConnect/GetVaultById", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vault_by_id_match(f) }, { res, mode => distilled.json_body<Vault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +282,7 @@ pub fn get_vault_item_by_id(req: GetVaultItemByIdRequest) -> GetVaultItemByIdRes
     distilled.push_label(mut target, "itemUuid", req.item_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetVaultItemById", method: "OnepasswordConnect/GetVaultItemById", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}/items/{itemUuid}")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone())), ("onepassword.item_uuid", .Str(req.item_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid)), ("itemUuid", distilled.to_value(req.item_uuid))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_vault_item_by_id_match(f) }, { res, mode => distilled.json_body<GetVaultItemByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +311,7 @@ pub fn get_vault_items(req: GetVaultItemsRequest) -> Vec<Item>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetVaultItems", method: "OnepasswordConnect/GetVaultItems", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}/items")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vault_items_match(f) }, { res, mode => distilled.json_body<Vec<Item>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +332,7 @@ pub fn get_vaults(req: GetVaultsRequest) -> Vec<Vault>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OnePassword.GetVaults", method: "OnepasswordConnect/GetVaults", system: "onepassword-api", attributes: [("url.template", .Str("/vaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => onepassword.api_match(f) }, { res, mode => distilled.json_body<Vec<Vault>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail onepassword.api_error(found.id, failure)
@@ -360,6 +373,7 @@ pub fn update_vault_item(req: UpdateVaultItemRequest) -> UpdateVaultItemResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.UpdateVaultItem", method: "OnepasswordConnect/UpdateVaultItem", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}/items/{itemUuid}")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone())), ("onepassword.item_uuid", .Str(req.item_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid)), ("itemUuid", distilled.to_value(req.item_uuid))], ["value"], ["value"], []) }
     match move distilled.execute(op, to, call, { f => update_vault_item_match(f) }, { res, mode => distilled.json_body<UpdateVaultItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +410,7 @@ pub fn update_vault_item_by_item_uuid(req: UpdateVaultItemByItemUuidRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "OnePassword.UpdateVaultItemByItemUuid", method: "OnepasswordConnect/UpdateVaultItemByItemUuid", system: "onepassword-api", attributes: [("url.template", .Str("/vaults/{vaultUuid}/items/{itemUuid}")), ("onepassword.vault_uuid", .Str(req.vault_uuid.clone())), ("onepassword.item_uuid", .Str(req.item_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vaultUuid", distilled.to_value(req.vault_uuid)), ("itemUuid", distilled.to_value(req.item_uuid))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => update_vault_item_by_item_uuid_match(f) }, { res, mode => distilled.json_body<UpdateVaultItemByItemUuidResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

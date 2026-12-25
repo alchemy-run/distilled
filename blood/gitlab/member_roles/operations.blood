@@ -29,6 +29,7 @@ pub fn create_admin_member_role(req: CreateAdminMemberRoleRequest) -> APIEntitie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateAdminMemberRole", method: "GitLabMemberRoles/CreateAdminMemberRole", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin_member_roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMemberRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -107,6 +108,7 @@ pub fn create_group_member_role(req: CreateGroupMemberRoleRequest) -> APIEntitie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupMemberRole", method: "GitLabMemberRoles/CreateGroupMemberRole", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/member_roles")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMemberRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -182,6 +184,7 @@ pub fn create_member_role(req: CreateMemberRoleRequest) -> APIEntitiesMemberRole
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateMemberRole", method: "GitLabMemberRoles/CreateMemberRole", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/member_roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMemberRole>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -199,6 +202,7 @@ pub fn delete_admin_member_role(req: DeleteAdminMemberRoleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin_member_roles/{member_role_id}"))]
     distilled.set_fact(mut facts, "gitlab.member_role_id", .Int(req.member_role_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteAdminMemberRole", method: "GitLabMemberRoles/DeleteAdminMemberRole", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("member_role_id", distilled.to_value(req.member_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -218,6 +222,7 @@ pub fn delete_group_member_role(req: DeleteGroupMemberRoleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/member_roles/{member_role_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.member_role_id", .Int(req.member_role_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupMemberRole", method: "GitLabMemberRoles/DeleteGroupMemberRole", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("member_role_id", distilled.to_value(req.member_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -235,6 +240,7 @@ pub fn delete_member_role(req: DeleteMemberRoleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/member_roles/{member_role_id}"))]
     distilled.set_fact(mut facts, "gitlab.member_role_id", .Int(req.member_role_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteMemberRole", method: "GitLabMemberRoles/DeleteMemberRole", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("member_role_id", distilled.to_value(req.member_role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -250,6 +256,7 @@ pub fn get_admin_member_roles(req: GetAdminMemberRolesRequest) -> Vec<APIEntitie
     let target: str = "/api/v4/admin_member_roles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminMemberRoles", method: "GitLabMemberRoles/GetAdminMemberRoles", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin_member_roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMemberRole>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -266,6 +273,7 @@ pub fn get_group_member_roles(req: GetGroupMemberRolesRequest) -> Vec<APIEntitie
     target.push("/member_roles")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupMemberRoles", method: "GitLabMemberRoles/GetGroupMemberRoles", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/member_roles")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMemberRole>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -280,6 +288,7 @@ pub fn get_member_roles(req: GetMemberRolesRequest) -> Vec<APIEntitiesMemberRole
     let target: str = "/api/v4/member_roles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetMemberRoles", method: "GitLabMemberRoles/GetMemberRoles", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/member_roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMemberRole>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

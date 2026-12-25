@@ -39,6 +39,7 @@ pub fn ack_data_consume_batch(req: AckDataConsumeBatchRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.AckDataConsumeBatch", method: "K2/AckDataConsumeBatch", system: "cloudflare-api", attributes: [("url.template", .Str("/subscriptions/{subscription_id}/batches/{batch_id}/ack")), ("cloudflare.subscription_id", .Str(req.subscription_id.clone())), ("cloudflare.batch_id", .Str(req.batch_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription_id", distilled.to_value(req.subscription_id)), ("batch_id", distilled.to_value(req.batch_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ack_data_consume_batch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn consume_data_records(req: ConsumeDataRecordsRequest) -> ConsumeDataRecord
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ConsumeDataRecords", method: "K2/ConsumeDataRecords", system: "cloudflare-api", attributes: [("url.template", .Str("/subscriptions/{subscription_id}/consume")), ("cloudflare.subscription_id", .Str(req.subscription_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription_id", distilled.to_value(req.subscription_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => consume_data_records_match(f) }, { res, mode => distilled.json_body<ConsumeDataRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn create_data_consume_subscription(req: CreateDataConsumeSubscriptionReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDataConsumeSubscription", method: "K2/CreateDataConsumeSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/subscriptions")), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_consume_subscription_match(f) }, { res, mode => distilled.json_body<CreateDataConsumeSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +177,7 @@ pub fn create_stream(req: CreateStreamRequest) -> CreateStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateStream", method: "K2/CreateStream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/k2/streams")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stream_match(f) }, { res, mode => distilled.json_body<CreateStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +210,7 @@ pub fn delete_data_consume_subscription(req: DeleteDataConsumeSubscriptionReques
     distilled.push_label(mut target, "subscription_id", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDataConsumeSubscription", method: "K2/DeleteDataConsumeSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/subscriptions/{subscription_id}")), ("cloudflare.subscription_id", .Str(req.subscription_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription_id", distilled.to_value(req.subscription_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_consume_subscription_match(f) }, { res, mode => distilled.json_body<DeleteDataConsumeSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -228,6 +233,7 @@ pub fn delete_stream(req: DeleteStreamRequest) -> ()
     distilled.push_label(mut target, "stream_id", req.stream_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteStream", method: "K2/DeleteStream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/k2/streams/{stream_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -268,6 +274,7 @@ pub fn extend_data_consume_batch(req: ExtendDataConsumeBatchRequest) -> ExtendDa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ExtendDataConsumeBatch", method: "K2/ExtendDataConsumeBatch", system: "cloudflare-api", attributes: [("url.template", .Str("/subscriptions/{subscription_id}/batches/{batch_id}/extend")), ("cloudflare.subscription_id", .Str(req.subscription_id.clone())), ("cloudflare.batch_id", .Str(req.batch_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription_id", distilled.to_value(req.subscription_id)), ("batch_id", distilled.to_value(req.batch_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => extend_data_consume_batch_match(f) }, { res, mode => distilled.json_body<ExtendDataConsumeBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +308,7 @@ pub fn get_data_consume_subscription(req: GetDataConsumeSubscriptionRequest) -> 
     distilled.push_label(mut target, "subscription_id", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDataConsumeSubscription", method: "K2/GetDataConsumeSubscription", system: "cloudflare-api", attributes: [("url.template", .Str("/subscriptions/{subscription_id}")), ("cloudflare.subscription_id", .Str(req.subscription_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription_id", distilled.to_value(req.subscription_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_consume_subscription_match(f) }, { res, mode => distilled.json_body<GetDataConsumeSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +335,7 @@ pub fn get_stream(req: GetStreamRequest) -> GetStreamResponse
     distilled.push_label(mut target, "stream_id", req.stream_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetStream", method: "K2/GetStream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/k2/streams/{stream_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_stream_match(f) }, { res, mode => distilled.json_body<GetStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +369,7 @@ pub fn list_data_consume_subscriptions(req: ListDataConsumeSubscriptionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDataConsumeSubscriptions", method: "K2/ListDataConsumeSubscriptions", system: "cloudflare-api", attributes: [("url.template", .Str("/subscriptions")), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_consume_subscriptions_match(f) }, { res, mode => distilled.json_body<Option<Vec<K2Subscription>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +402,7 @@ priv fn list_streams_linked(req: ListStreamsRequest) -> (Option<Vec<K2Stream>>, 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListStreams", method: "K2/ListStreams", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/k2/streams")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("name", distilled.told(req.name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_streams_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -458,6 +469,7 @@ pub fn list_stream_subscriptions(req: ListStreamSubscriptionsRequest) -> Option<
     target.push("/subscriptions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListStreamSubscriptions", method: "K2/ListStreamSubscriptions", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/k2/streams/{stream_id}/subscriptions")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stream_subscriptions_match(f) }, { res, mode => distilled.json_body<Option<Vec<K2MonitoredSubscription>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +511,7 @@ pub fn nack_data_consume_batch(req: NackDataConsumeBatchRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.NackDataConsumeBatch", method: "K2/NackDataConsumeBatch", system: "cloudflare-api", attributes: [("url.template", .Str("/subscriptions/{subscription_id}/batches/{batch_id}/nack")), ("cloudflare.subscription_id", .Str(req.subscription_id.clone())), ("cloudflare.batch_id", .Str(req.batch_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscription_id", distilled.to_value(req.subscription_id)), ("batch_id", distilled.to_value(req.batch_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => nack_data_consume_batch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +556,7 @@ pub fn produce_data_records(req: ProduceDataRecordsRequest) -> ProduceDataRecord
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ProduceDataRecords", method: "K2/ProduceDataRecords", system: "cloudflare-api", attributes: [("url.template", .Str("/produce")), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => produce_data_records_match(f) }, { res, mode => distilled.json_body<ProduceDataRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +598,7 @@ pub fn update_stream(req: UpdateStreamRequest) -> UpdateStreamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateStream", method: "K2/UpdateStream", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/k2/streams/{stream_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.stream_id", .Str(req.stream_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("stream_id", distilled.to_value(req.stream_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stream_match(f) }, { res, mode => distilled.json_body<UpdateStreamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

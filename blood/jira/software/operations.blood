@@ -47,6 +47,7 @@ pub fn create_board(req: CreateBoardRequest) -> CreateBoardResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.CreateBoard", method: "JiraSoftware/CreateBoard", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/board"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_board_match(f) }, { res, mode => distilled.json_body<CreateBoardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn create_sprint(req: CreateSprintRequest) -> Sprint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.CreateSprint", method: "JiraSoftware/CreateSprint", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/sprint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sprint_match(f) }, { res, mode => distilled.json_body<Sprint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn delete_board(req: DeleteBoardRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.DeleteBoard", method: "JiraSoftware/DeleteBoard", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_board_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn delete_board_property(req: DeleteBoardPropertyRequest) -> ()
     distilled.push_label(mut target, "propertyKey", req.property_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteBoardProperty", method: "JiraSoftware/DeleteBoardProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/board/{boardId}/properties/{propertyKey}")), ("jira.board_id", .Str(req.board_id.clone())), ("jira.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_board_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +178,7 @@ pub fn delete_build_by_key(req: DeleteBuildByKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/builds/0.1/pipelines/{pipelineId}/builds/{buildNumber}")), ("jira.pipeline_id", .Str(req.pipeline_id.clone()))]
     distilled.set_fact(mut facts, "jira.build_number", .Int(req.build_number))
     let op = described(distilled.Operation { name: "Jira.DeleteBuildByKey", method: "JiraSoftware/DeleteBuildByKey", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pipelineId", distilled.to_value(req.pipeline_id)), ("buildNumber", distilled.to_value(req.build_number)), ("_updateSequenceNumber", distilled.told(req.update_sequence_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_build_by_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +212,7 @@ pub fn delete_builds_by_property(req: DeleteBuildsByPropertyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteBuildsByProperty", method: "JiraSoftware/DeleteBuildsByProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/builds/0.1/bulkByProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("_updateSequenceNumber", distilled.told(req.update_sequence_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_builds_by_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +246,7 @@ pub fn delete_by_properties(req: DeleteByPropertiesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteByProperties", method: "JiraSoftware/DeleteByProperties", system: "jira-api", attributes: [("url.template", .Str("/rest/devinfo/0.10/bulkByProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("_updateSequenceId", distilled.told(req.update_sequence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_by_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +275,7 @@ pub fn delete_component_by_id(req: DeleteComponentByIdRequest) -> ()
     distilled.push_label(mut target, "componentId", req.component_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteComponentById", method: "JiraSoftware/DeleteComponentById", system: "jira-api", attributes: [("url.template", .Str("/rest/devopscomponents/1.0/devopscomponents/{componentId}")), ("jira.component_id", .Str(req.component_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("componentId", distilled.to_value(req.component_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_component_by_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +306,7 @@ pub fn delete_components_by_property(req: DeleteComponentsByPropertyRequest) -> 
     let target: str = "/rest/devopscomponents/1.0/bulkByProperties"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteComponentsByProperty", method: "JiraSoftware/DeleteComponentsByProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/devopscomponents/1.0/bulkByProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_components_by_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +343,7 @@ pub fn delete_deployment_by_key(req: DeleteDeploymentByKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/deployments/0.1/pipelines/{pipelineId}/environments/{environmentId}/deployments/{deploymentSequenceNumber}")), ("jira.pipeline_id", .Str(req.pipeline_id.clone())), ("jira.environment_id", .Str(req.environment_id.clone()))]
     distilled.set_fact(mut facts, "jira.deployment_sequence_number", .Int(req.deployment_sequence_number))
     let op = described(distilled.Operation { name: "Jira.DeleteDeploymentByKey", method: "JiraSoftware/DeleteDeploymentByKey", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pipelineId", distilled.to_value(req.pipeline_id)), ("environmentId", distilled.to_value(req.environment_id)), ("deploymentSequenceNumber", distilled.to_value(req.deployment_sequence_number)), ("_updateSequenceNumber", distilled.told(req.update_sequence_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployment_by_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -367,6 +377,7 @@ pub fn delete_deployments_by_property(req: DeleteDeploymentsByPropertyRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteDeploymentsByProperty", method: "JiraSoftware/DeleteDeploymentsByProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/deployments/0.1/bulkByProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("_updateSequenceNumber", distilled.told(req.update_sequence_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_deployments_by_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +413,7 @@ pub fn delete_entity(req: DeleteEntityRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/devinfo/0.10/repository/{repositoryId}/{entityType}/{entityId}")), ("jira.repository_id", .Str(req.repository_id.clone())), ("jira.entity_id", .Str(req.entity_id.clone()))]
     distilled.set_fact(mut facts, "jira.entity_type", .Str(req.entity_type.to_str()))
     let op = described(distilled.Operation { name: "Jira.DeleteEntity", method: "JiraSoftware/DeleteEntity", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repositoryId", distilled.to_value(req.repository_id)), ("entityType", distilled.to_value(req.entity_type)), ("entityId", distilled.to_value(req.entity_id)), ("_updateSequenceId", distilled.told(req.update_sequence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_entity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +445,7 @@ pub fn delete_entity_by_property(req: DeleteEntityByPropertyRequest) -> ()
     let target: str = "/rest/operations/1.0/bulkByProperties"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteEntityByProperty", method: "JiraSoftware/DeleteEntityByProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/operations/1.0/bulkByProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_entity_by_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +475,7 @@ pub fn delete_feature_flag_by_id(req: DeleteFeatureFlagByIdRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteFeatureFlagById", method: "JiraSoftware/DeleteFeatureFlagById", system: "jira-api", attributes: [("url.template", .Str("/rest/featureflags/0.1/flag/{featureFlagId}")), ("jira.feature_flag_id", .Str(req.feature_flag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("featureFlagId", distilled.to_value(req.feature_flag_id)), ("_updateSequenceId", distilled.told(req.update_sequence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_feature_flag_by_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +509,7 @@ pub fn delete_feature_flags_by_property(req: DeleteFeatureFlagsByPropertyRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteFeatureFlagsByProperty", method: "JiraSoftware/DeleteFeatureFlagsByProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/featureflags/0.1/bulkByProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("_updateSequenceId", distilled.told(req.update_sequence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_feature_flags_by_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +538,7 @@ pub fn delete_incident_by_id(req: DeleteIncidentByIdRequest) -> ()
     distilled.push_label(mut target, "incidentId", req.incident_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteIncidentById", method: "JiraSoftware/DeleteIncidentById", system: "jira-api", attributes: [("url.template", .Str("/rest/operations/1.0/incidents/{incidentId}")), ("jira.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("incidentId", distilled.to_value(req.incident_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_incident_by_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +563,7 @@ pub fn delete_linked_workspaces(req: DeleteLinkedWorkspacesRequest) -> ()
     let target: str = "/rest/security/1.0/linkedWorkspaces/bulk"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteLinkedWorkspaces", method: "JiraSoftware/DeleteLinkedWorkspaces", system: "jira-api", attributes: [("url.template", .Str("/rest/security/1.0/linkedWorkspaces/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_linked_workspaces_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -576,6 +593,7 @@ pub fn delete_property(req: DeletePropertyRequest) -> ()
     distilled.push_label(mut target, "propertyKey", req.property_key)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteProperty", method: "JiraSoftware/DeleteProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}/properties/{propertyKey}")), ("jira.sprint_id", .Str(req.sprint_id.clone())), ("jira.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id)), ("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +624,7 @@ pub fn delete_remote_link_by_id(req: DeleteRemoteLinkByIdRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteRemoteLinkById", method: "JiraSoftware/DeleteRemoteLinkById", system: "jira-api", attributes: [("url.template", .Str("/rest/remotelinks/1.0/remotelink/{remoteLinkId}")), ("jira.remote_link_id", .Str(req.remote_link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("remoteLinkId", distilled.to_value(req.remote_link_id)), ("_updateSequenceNumber", distilled.told(req.update_sequence_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_remote_link_by_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +661,7 @@ pub fn delete_remote_links_by_property(req: DeleteRemoteLinksByPropertyRequest) 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteRemoteLinksByProperty", method: "JiraSoftware/DeleteRemoteLinksByProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/remotelinks/1.0/bulkByProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("_updateSequenceNumber", distilled.told(req.update_sequence_number)), ("params", distilled.told(req.params))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_remote_links_by_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +690,7 @@ pub fn delete_repository(req: DeleteRepositoryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteRepository", method: "JiraSoftware/DeleteRepository", system: "jira-api", attributes: [("url.template", .Str("/rest/devinfo/0.10/repository/{repositoryId}")), ("jira.repository_id", .Str(req.repository_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repositoryId", distilled.to_value(req.repository_id)), ("_updateSequenceId", distilled.told(req.update_sequence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -696,6 +717,7 @@ pub fn delete_review_by_id(req: DeleteReviewByIdRequest) -> ()
     distilled.push_label(mut target, "reviewId", req.review_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteReviewById", method: "JiraSoftware/DeleteReviewById", system: "jira-api", attributes: [("url.template", .Str("/rest/operations/1.0/post-incident-reviews/{reviewId}")), ("jira.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reviewId", distilled.to_value(req.review_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_review_by_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +745,7 @@ pub fn delete_sprint(req: DeleteSprintRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}"))]
     distilled.set_fact(mut facts, "jira.sprint_id", .Int(req.sprint_id))
     let op = described(distilled.Operation { name: "Jira.DeleteSprint", method: "JiraSoftware/DeleteSprint", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sprint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +776,7 @@ pub fn delete_vulnerabilities_by_property(req: DeleteVulnerabilitiesByPropertyRe
     let target: str = "/rest/security/1.0/bulkByProperties"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteVulnerabilitiesByProperty", method: "JiraSoftware/DeleteVulnerabilitiesByProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/security/1.0/bulkByProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vulnerabilities_by_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -779,6 +803,7 @@ pub fn delete_vulnerability_by_id(req: DeleteVulnerabilityByIdRequest) -> ()
     distilled.push_label(mut target, "vulnerabilityId", req.vulnerability_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteVulnerabilityById", method: "JiraSoftware/DeleteVulnerabilityById", system: "jira-api", attributes: [("url.template", .Str("/rest/security/1.0/vulnerability/{vulnerabilityId}")), ("jira.vulnerability_id", .Str(req.vulnerability_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vulnerabilityId", distilled.to_value(req.vulnerability_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vulnerability_by_id_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -805,6 +830,7 @@ pub fn delete_workspaces(req: DeleteWorkspacesRequest) -> ()
     let target: str = "/rest/operations/1.0/linkedWorkspaces/bulk"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteWorkspaces", method: "JiraSoftware/DeleteWorkspaces", system: "jira-api", attributes: [("url.template", .Str("/rest/operations/1.0/linkedWorkspaces/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspaces_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -850,6 +876,7 @@ pub fn estimate_issue_for_board(req: EstimateIssueForBoardRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.EstimateIssueForBoard", method: "JiraSoftware/EstimateIssueForBoard", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/issue/{issueIdOrKey}/estimation")), ("jira.issue_id_or_key", .Str(req.issue_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issueIdOrKey", distilled.to_value(req.issue_id_or_key)), ("boardId", distilled.told(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => estimate_issue_for_board_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +911,7 @@ pub fn exists_by_properties(req: ExistsByPropertiesRequest) -> ExistsByPropertie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.ExistsByProperties", method: "JiraSoftware/ExistsByProperties", system: "jira-api", attributes: [("url.template", .Str("/rest/devinfo/0.10/existsByProperties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("_updateSequenceId", distilled.told(req.update_sequence_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => exists_by_properties_match(f) }, { res, mode => distilled.json_body<ExistsByPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -949,6 +977,7 @@ pub fn get_all_boards(req: GetAllBoardsRequest) -> GetAllBoardsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetAllBoards", method: "JiraSoftware/GetAllBoards", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/board"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("type", distilled.told(req.r#type)), ("name", distilled.told(req.name)), ("projectKeyOrId", distilled.told(req.project_key_or_id)), ("accountIdLocation", distilled.told(req.account_id_location)), ("projectLocation", distilled.told(req.project_location)), ("includePrivate", distilled.told(req.include_private)), ("negateLocationFiltering", distilled.told(req.negate_location_filtering)), ("orderBy", distilled.told(req.order_by)), ("expand", distilled.told(req.expand)), ("projectTypeLocation", distilled.told(req.project_type_location)), ("filterId", distilled.told(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_boards_match(f) }, { res, mode => distilled.json_body<GetAllBoardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1018,6 +1047,7 @@ pub fn get_all_quick_filters(req: GetAllQuickFiltersRequest) -> GetAllQuickFilte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/quickfilter"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetAllQuickFilters", method: "JiraSoftware/GetAllQuickFilters", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_quick_filters_match(f) }, { res, mode => distilled.json_body<GetAllQuickFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1122,7 @@ pub fn get_all_sprints(req: GetAllSprintsRequest) -> GetAllSprintsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/sprint"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetAllSprints", method: "JiraSoftware/GetAllSprints", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_sprints_match(f) }, { res, mode => distilled.json_body<GetAllSprintsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1168,6 +1199,7 @@ pub fn get_all_versions(req: GetAllVersionsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/version"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetAllVersions", method: "JiraSoftware/GetAllVersions", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("released", distilled.told(req.released))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_versions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1238,7 @@ pub fn get_approximate_issue_count_for_backlog(req: GetApproximateIssueCountForB
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/software/1.0/board/{boardId}/backlog/approximate-count"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetApproximateIssueCountForBacklog", method: "JiraSoftware/GetApproximateIssueCountForBacklog", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("jql", distilled.told(req.jql))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approximate_issue_count_for_backlog_match(f) }, { res, mode => distilled.json_body<IssueCountBean>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1277,7 @@ pub fn get_approximate_issue_count_for_board(req: GetApproximateIssueCountForBoa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/software/1.0/board/{boardId}/issue/approximate-count"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetApproximateIssueCountForBoard", method: "JiraSoftware/GetApproximateIssueCountForBoard", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("jql", distilled.told(req.jql))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approximate_issue_count_for_board_match(f) }, { res, mode => distilled.json_body<IssueCountBean>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1275,6 +1309,7 @@ pub fn get_board(req: GetBoardRequest) -> GetBoardResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetBoard", method: "JiraSoftware/GetBoard", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_board_match(f) }, { res, mode => distilled.json_body<GetBoardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1310,6 +1345,7 @@ pub fn get_board_by_filter_id(req: GetBoardByFilterIdRequest) -> GetBoardByFilte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/filter/{filterId}"))]
     distilled.set_fact(mut facts, "jira.filter_id", .Int(req.filter_id))
     let op = described(distilled.Operation { name: "Jira.GetBoardByFilterId", method: "JiraSoftware/GetBoardByFilterId", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("filterId", distilled.to_value(req.filter_id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_board_by_filter_id_match(f) }, { res, mode => distilled.json_body<GetBoardByFilterIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1401,6 +1437,7 @@ pub fn get_board_issues_for_epic(req: GetBoardIssuesForEpicRequest) -> SoftwareI
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "jira.epic_id", .Int(req.epic_id))
     let op = described(distilled.Operation { name: "Jira.GetBoardIssuesForEpic", method: "JiraSoftware/GetBoardIssuesForEpic", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("epicId", distilled.to_value(req.epic_id)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results)), ("reconcileIssues", distilled.told(req.reconcile_issues)), ("jql", distilled.told(req.jql)), ("validateQuery", distilled.told(req.validate_query)), ("fields", distilled.told(req.fields)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_board_issues_for_epic_match(f) }, { res, mode => distilled.json_body<SoftwareIssueResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1494,6 +1531,7 @@ pub fn get_board_issues_for_sprint(req: GetBoardIssuesForSprintRequest) -> Softw
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "jira.sprint_id", .Int(req.sprint_id))
     let op = described(distilled.Operation { name: "Jira.GetBoardIssuesForSprint", method: "JiraSoftware/GetBoardIssuesForSprint", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("sprintId", distilled.to_value(req.sprint_id)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results)), ("reconcileIssues", distilled.told(req.reconcile_issues)), ("jql", distilled.told(req.jql)), ("validateQuery", distilled.told(req.validate_query)), ("fields", distilled.told(req.fields)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_board_issues_for_sprint_match(f) }, { res, mode => distilled.json_body<SoftwareIssueResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1558,6 +1596,7 @@ pub fn get_board_property(req: GetBoardPropertyRequest) -> ()
     distilled.push_label(mut target, "propertyKey", req.property_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetBoardProperty", method: "JiraSoftware/GetBoardProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/board/{boardId}/properties/{propertyKey}")), ("jira.board_id", .Str(req.board_id.clone())), ("jira.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_board_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1624,7 @@ pub fn get_board_property_keys(req: GetBoardPropertyKeysRequest) -> ()
     target.push("/properties")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetBoardPropertyKeys", method: "JiraSoftware/GetBoardPropertyKeys", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/board/{boardId}/properties")), ("jira.board_id", .Str(req.board_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_board_property_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1656,7 @@ pub fn get_build_by_key(req: GetBuildByKeyRequest) -> GetBuildByKeyResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/builds/0.1/pipelines/{pipelineId}/builds/{buildNumber}")), ("jira.pipeline_id", .Str(req.pipeline_id.clone()))]
     distilled.set_fact(mut facts, "jira.build_number", .Int(req.build_number))
     let op = described(distilled.Operation { name: "Jira.GetBuildByKey", method: "JiraSoftware/GetBuildByKey", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pipelineId", distilled.to_value(req.pipeline_id)), ("buildNumber", distilled.to_value(req.build_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_build_by_key_match(f) }, { res, mode => distilled.json_body<GetBuildByKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1644,6 +1685,7 @@ pub fn get_component_by_id(req: GetComponentByIdRequest) -> GetComponentByIdResp
     distilled.push_label(mut target, "componentId", req.component_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetComponentById", method: "JiraSoftware/GetComponentById", system: "jira-api", attributes: [("url.template", .Str("/rest/devopscomponents/1.0/devopscomponents/{componentId}")), ("jira.component_id", .Str(req.component_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("componentId", distilled.to_value(req.component_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_component_by_id_match(f) }, { res, mode => distilled.json_body<GetComponentByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1687,6 +1729,7 @@ pub fn get_configuration(req: GetConfigurationRequest) -> GetConfigurationRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/configuration"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetConfiguration", method: "JiraSoftware/GetConfiguration", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_match(f) }, { res, mode => distilled.json_body<GetConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1720,6 +1763,7 @@ pub fn get_deployment_by_key(req: GetDeploymentByKeyRequest) -> GetDeploymentByK
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/deployments/0.1/pipelines/{pipelineId}/environments/{environmentId}/deployments/{deploymentSequenceNumber}")), ("jira.pipeline_id", .Str(req.pipeline_id.clone())), ("jira.environment_id", .Str(req.environment_id.clone()))]
     distilled.set_fact(mut facts, "jira.deployment_sequence_number", .Int(req.deployment_sequence_number))
     let op = described(distilled.Operation { name: "Jira.GetDeploymentByKey", method: "JiraSoftware/GetDeploymentByKey", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pipelineId", distilled.to_value(req.pipeline_id)), ("environmentId", distilled.to_value(req.environment_id)), ("deploymentSequenceNumber", distilled.to_value(req.deployment_sequence_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_by_key_match(f) }, { res, mode => distilled.json_body<GetDeploymentByKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1755,6 +1799,7 @@ pub fn get_deployment_gating_status_by_key(req: GetDeploymentGatingStatusByKeyRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/deployments/0.1/pipelines/{pipelineId}/environments/{environmentId}/deployments/{deploymentSequenceNumber}/gating-status")), ("jira.pipeline_id", .Str(req.pipeline_id.clone())), ("jira.environment_id", .Str(req.environment_id.clone()))]
     distilled.set_fact(mut facts, "jira.deployment_sequence_number", .Int(req.deployment_sequence_number))
     let op = described(distilled.Operation { name: "Jira.GetDeploymentGatingStatusByKey", method: "JiraSoftware/GetDeploymentGatingStatusByKey", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("pipelineId", distilled.to_value(req.pipeline_id)), ("environmentId", distilled.to_value(req.environment_id)), ("deploymentSequenceNumber", distilled.to_value(req.deployment_sequence_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployment_gating_status_by_key_match(f) }, { res, mode => distilled.json_body<GetDeploymentGatingStatusByKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1781,6 +1826,7 @@ pub fn get_epic(req: GetEpicRequest) -> ()
     distilled.push_label(mut target, "epicIdOrKey", req.epic_id_or_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetEpic", method: "JiraSoftware/GetEpic", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/epic/{epicIdOrKey}")), ("jira.epic_id_or_key", .Str(req.epic_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("epicIdOrKey", distilled.to_value(req.epic_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_epic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1821,6 +1867,7 @@ pub fn get_epics(req: GetEpicsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/epic"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetEpics", method: "JiraSoftware/GetEpics", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("done", distilled.told(req.done))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_epics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1848,6 +1895,7 @@ pub fn get_feature_flag_by_id(req: GetFeatureFlagByIdRequest) -> GetFeatureFlagB
     distilled.push_label(mut target, "featureFlagId", req.feature_flag_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetFeatureFlagById", method: "JiraSoftware/GetFeatureFlagById", system: "jira-api", attributes: [("url.template", .Str("/rest/featureflags/0.1/flag/{featureFlagId}")), ("jira.feature_flag_id", .Str(req.feature_flag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("featureFlagId", distilled.to_value(req.feature_flag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_feature_flag_by_id_match(f) }, { res, mode => distilled.json_body<GetFeatureFlagByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1870,6 +1918,7 @@ pub fn get_features_for_board(req: GetFeaturesForBoardRequest) -> GetFeaturesFor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/features"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetFeaturesForBoard", method: "JiraSoftware/GetFeaturesForBoard", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<GetFeaturesForBoardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -1894,6 +1943,7 @@ pub fn get_incident_by_id(req: GetIncidentByIdRequest) -> GetIncidentByIdRespons
     distilled.push_label(mut target, "incidentId", req.incident_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetIncidentById", method: "JiraSoftware/GetIncidentById", system: "jira-api", attributes: [("url.template", .Str("/rest/operations/1.0/incidents/{incidentId}")), ("jira.incident_id", .Str(req.incident_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("incidentId", distilled.to_value(req.incident_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_incident_by_id_match(f) }, { res, mode => distilled.json_body<GetIncidentByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1930,6 +1980,7 @@ pub fn get_issue(req: GetIssueRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetIssue", method: "JiraSoftware/GetIssue", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/issue/{issueIdOrKey}")), ("jira.issue_id_or_key", .Str(req.issue_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issueIdOrKey", distilled.to_value(req.issue_id_or_key)), ("fields", distilled.told(req.fields)), ("expand", distilled.told(req.expand)), ("updateHistory", distilled.told(req.update_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issue_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1967,6 +2018,7 @@ pub fn get_issue_estimation_for_board(req: GetIssueEstimationForBoardRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetIssueEstimationForBoard", method: "JiraSoftware/GetIssueEstimationForBoard", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/issue/{issueIdOrKey}/estimation")), ("jira.issue_id_or_key", .Str(req.issue_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issueIdOrKey", distilled.to_value(req.issue_id_or_key)), ("boardId", distilled.told(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issue_estimation_for_board_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2024,6 +2076,7 @@ pub fn get_issues_for_backlog(req: GetIssuesForBacklogRequest) -> SoftwareIssueR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/software/1.0/board/{boardId}/backlog"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetIssuesForBacklog", method: "JiraSoftware/GetIssuesForBacklog", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results)), ("reconcileIssues", distilled.told(req.reconcile_issues)), ("jql", distilled.told(req.jql)), ("validateQuery", distilled.told(req.validate_query)), ("fields", distilled.told(req.fields)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issues_for_backlog_match(f) }, { res, mode => distilled.json_body<SoftwareIssueResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2115,6 +2168,7 @@ pub fn get_issues_for_board(req: GetIssuesForBoardRequest) -> SoftwareIssueResul
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/software/1.0/board/{boardId}/issue"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetIssuesForBoard", method: "JiraSoftware/GetIssuesForBoard", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results)), ("reconcileIssues", distilled.told(req.reconcile_issues)), ("jql", distilled.told(req.jql)), ("validateQuery", distilled.told(req.validate_query)), ("fields", distilled.told(req.fields)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issues_for_board_match(f) }, { res, mode => distilled.json_body<SoftwareIssueResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2262,7 @@ pub fn get_issues_for_epic(req: GetIssuesForEpicRequest) -> SoftwareIssueResults
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetIssuesForEpic", method: "JiraSoftware/GetIssuesForEpic", system: "jira-api", attributes: [("url.template", .Str("/rest/software/1.0/epic/{epicIdOrKey}/issue")), ("jira.epic_id_or_key", .Str(req.epic_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("epicIdOrKey", distilled.to_value(req.epic_id_or_key)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results)), ("reconcileIssues", distilled.told(req.reconcile_issues)), ("jql", distilled.told(req.jql)), ("validateQuery", distilled.told(req.validate_query)), ("fields", distilled.told(req.fields)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issues_for_epic_match(f) }, { res, mode => distilled.json_body<SoftwareIssueResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2297,6 +2352,7 @@ pub fn get_issues_for_sprint(req: GetIssuesForSprintRequest) -> SoftwareIssueRes
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/software/1.0/sprint/{sprintId}/issue"))]
     distilled.set_fact(mut facts, "jira.sprint_id", .Int(req.sprint_id))
     let op = described(distilled.Operation { name: "Jira.GetIssuesForSprint", method: "JiraSoftware/GetIssuesForSprint", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results)), ("reconcileIssues", distilled.told(req.reconcile_issues)), ("jql", distilled.told(req.jql)), ("validateQuery", distilled.told(req.validate_query)), ("fields", distilled.told(req.fields)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issues_for_sprint_match(f) }, { res, mode => distilled.json_body<SoftwareIssueResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2387,6 +2443,7 @@ pub fn get_issues_without_epic(req: GetIssuesWithoutEpicRequest) -> SoftwareIssu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetIssuesWithoutEpic", method: "JiraSoftware/GetIssuesWithoutEpic", system: "jira-api", attributes: [("url.template", .Str("/rest/software/1.0/epic/none/issue"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results)), ("reconcileIssues", distilled.told(req.reconcile_issues)), ("jql", distilled.told(req.jql)), ("validateQuery", distilled.told(req.validate_query)), ("fields", distilled.told(req.fields)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issues_without_epic_match(f) }, { res, mode => distilled.json_body<SoftwareIssueResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2476,6 +2533,7 @@ pub fn get_issues_without_epic_for_board(req: GetIssuesWithoutEpicForBoardReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/software/1.0/board/{boardId}/epic/none/issue"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetIssuesWithoutEpicForBoard", method: "JiraSoftware/GetIssuesWithoutEpicForBoard", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results)), ("reconcileIssues", distilled.told(req.reconcile_issues)), ("jql", distilled.told(req.jql)), ("validateQuery", distilled.told(req.validate_query)), ("fields", distilled.told(req.fields)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issues_without_epic_for_board_match(f) }, { res, mode => distilled.json_body<SoftwareIssueResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2538,6 +2596,7 @@ pub fn get_linked_workspace_by_id(req: GetLinkedWorkspaceByIdRequest) -> GetLink
     distilled.push_label(mut target, "workspaceId", req.workspace_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetLinkedWorkspaceById", method: "JiraSoftware/GetLinkedWorkspaceById", system: "jira-api", attributes: [("url.template", .Str("/rest/security/1.0/linkedWorkspaces/{workspaceId}")), ("jira.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceId", distilled.to_value(req.workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_linked_workspace_by_id_match(f) }, { res, mode => distilled.json_body<GetLinkedWorkspaceByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2563,6 +2622,7 @@ pub fn get_linked_workspaces(req: GetLinkedWorkspacesRequest) -> GetLinkedWorksp
     let target: str = "/rest/security/1.0/linkedWorkspaces"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetLinkedWorkspaces", method: "JiraSoftware/GetLinkedWorkspaces", system: "jira-api", attributes: [("url.template", .Str("/rest/security/1.0/linkedWorkspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_linked_workspaces_match(f) }, { res, mode => distilled.json_body<GetLinkedWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2607,6 +2667,7 @@ pub fn get_projects(req: GetProjectsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/project"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetProjects", method: "JiraSoftware/GetProjects", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2643,6 +2704,7 @@ pub fn get_projects_full(req: GetProjectsFullRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/project/full"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetProjectsFull", method: "JiraSoftware/GetProjectsFull", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_full_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2672,6 +2734,7 @@ pub fn get_properties_keys(req: GetPropertiesKeysRequest) -> ()
     target.push("/properties")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetPropertiesKeys", method: "JiraSoftware/GetPropertiesKeys", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}/properties")), ("jira.sprint_id", .Str(req.sprint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_keys_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2703,6 +2766,7 @@ pub fn get_property(req: GetPropertyRequest) -> ()
     distilled.push_label(mut target, "propertyKey", req.property_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetProperty", method: "JiraSoftware/GetProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}/properties/{propertyKey}")), ("jira.sprint_id", .Str(req.sprint_id.clone())), ("jira.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id)), ("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2735,6 +2799,7 @@ pub fn get_quick_filter(req: GetQuickFilterRequest) -> GetQuickFilterResponse
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     distilled.set_fact(mut facts, "jira.quick_filter_id", .Int(req.quick_filter_id))
     let op = described(distilled.Operation { name: "Jira.GetQuickFilter", method: "JiraSoftware/GetQuickFilter", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("quickFilterId", distilled.to_value(req.quick_filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_quick_filter_match(f) }, { res, mode => distilled.json_body<GetQuickFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2761,6 +2826,7 @@ pub fn get_remote_link_by_id(req: GetRemoteLinkByIdRequest) -> GetRemoteLinkById
     distilled.push_label(mut target, "remoteLinkId", req.remote_link_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetRemoteLinkById", method: "JiraSoftware/GetRemoteLinkById", system: "jira-api", attributes: [("url.template", .Str("/rest/remotelinks/1.0/remotelink/{remoteLinkId}")), ("jira.remote_link_id", .Str(req.remote_link_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("remoteLinkId", distilled.to_value(req.remote_link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_remote_link_by_id_match(f) }, { res, mode => distilled.json_body<GetRemoteLinkByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2783,6 +2849,7 @@ pub fn get_reports_for_board(req: GetReportsForBoardRequest) -> GetReportsForBoa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/reports"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.GetReportsForBoard", method: "JiraSoftware/GetReportsForBoard", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<GetReportsForBoardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -2806,6 +2873,7 @@ pub fn get_repository(req: GetRepositoryRequest) -> GetRepositoryResponse
     distilled.push_label(mut target, "repositoryId", req.repository_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetRepository", method: "JiraSoftware/GetRepository", system: "jira-api", attributes: [("url.template", .Str("/rest/devinfo/0.10/repository/{repositoryId}")), ("jira.repository_id", .Str(req.repository_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repositoryId", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_match(f) }, { res, mode => distilled.json_body<GetRepositoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2834,6 +2902,7 @@ pub fn get_review_by_id(req: GetReviewByIdRequest) -> GetReviewByIdResponse
     distilled.push_label(mut target, "reviewId", req.review_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetReviewById", method: "JiraSoftware/GetReviewById", system: "jira-api", attributes: [("url.template", .Str("/rest/operations/1.0/post-incident-reviews/{reviewId}")), ("jira.review_id", .Str(req.review_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("reviewId", distilled.to_value(req.review_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_review_by_id_match(f) }, { res, mode => distilled.json_body<GetReviewByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2863,6 +2932,7 @@ pub fn get_sprint(req: GetSprintRequest) -> Sprint
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}"))]
     distilled.set_fact(mut facts, "jira.sprint_id", .Int(req.sprint_id))
     let op = described(distilled.Operation { name: "Jira.GetSprint", method: "JiraSoftware/GetSprint", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sprint_match(f) }, { res, mode => distilled.json_body<Sprint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2889,6 +2959,7 @@ pub fn get_vulnerability_by_id(req: GetVulnerabilityByIdRequest) -> GetVulnerabi
     distilled.push_label(mut target, "vulnerabilityId", req.vulnerability_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetVulnerabilityById", method: "JiraSoftware/GetVulnerabilityById", system: "jira-api", attributes: [("url.template", .Str("/rest/security/1.0/vulnerability/{vulnerabilityId}")), ("jira.vulnerability_id", .Str(req.vulnerability_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vulnerabilityId", distilled.to_value(req.vulnerability_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vulnerability_by_id_match(f) }, { res, mode => distilled.json_body<GetVulnerabilityByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2918,6 +2989,7 @@ pub fn get_workspaces(req: GetWorkspacesRequest) -> GetWorkspacesResponse
     let target: str = "/rest/operations/1.0/linkedWorkspaces"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetWorkspaces", method: "JiraSoftware/GetWorkspaces", system: "jira-api", attributes: [("url.template", .Str("/rest/operations/1.0/linkedWorkspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_workspaces_match(f) }, { res, mode => distilled.json_body<GetWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2950,6 +3022,7 @@ pub fn move_issues_to_backlog(req: MoveIssuesToBacklogRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.MoveIssuesToBacklog", method: "JiraSoftware/MoveIssuesToBacklog", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/backlog/issue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_issues_to_backlog_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2992,6 +3065,7 @@ pub fn move_issues_to_backlog_for_board(req: MoveIssuesToBacklogForBoardRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/backlog/{boardId}/issue"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.MoveIssuesToBacklogForBoard", method: "JiraSoftware/MoveIssuesToBacklogForBoard", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_issues_to_backlog_for_board_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3033,6 +3107,7 @@ pub fn move_issues_to_board(req: MoveIssuesToBoardRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/issue"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.MoveIssuesToBoard", method: "JiraSoftware/MoveIssuesToBoard", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_issues_to_board_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3070,6 +3145,7 @@ pub fn move_issues_to_epic(req: MoveIssuesToEpicRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.MoveIssuesToEpic", method: "JiraSoftware/MoveIssuesToEpic", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/epic/{epicIdOrKey}/issue")), ("jira.epic_id_or_key", .Str(req.epic_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("epicIdOrKey", distilled.to_value(req.epic_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_issues_to_epic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3111,6 +3187,7 @@ pub fn move_issues_to_sprint_and_rank(req: MoveIssuesToSprintAndRankRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}/issue"))]
     distilled.set_fact(mut facts, "jira.sprint_id", .Int(req.sprint_id))
     let op = described(distilled.Operation { name: "Jira.MoveIssuesToSprintAndRank", method: "JiraSoftware/MoveIssuesToSprintAndRank", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_issues_to_sprint_and_rank_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3149,6 +3226,7 @@ pub fn partially_update_epic(req: PartiallyUpdateEpicRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.PartiallyUpdateEpic", method: "JiraSoftware/PartiallyUpdateEpic", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/epic/{epicIdOrKey}")), ("jira.epic_id_or_key", .Str(req.epic_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("epicIdOrKey", distilled.to_value(req.epic_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partially_update_epic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3200,6 +3278,7 @@ pub fn partially_update_sprint(req: PartiallyUpdateSprintRequest) -> Sprint
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}"))]
     distilled.set_fact(mut facts, "jira.sprint_id", .Int(req.sprint_id))
     let op = described(distilled.Operation { name: "Jira.PartiallyUpdateSprint", method: "JiraSoftware/PartiallyUpdateSprint", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => partially_update_sprint_match(f) }, { res, mode => distilled.json_body<Sprint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3238,6 +3317,7 @@ pub fn rank_epics(req: RankEpicsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.RankEpics", method: "JiraSoftware/RankEpics", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/epic/{epicIdOrKey}/rank")), ("jira.epic_id_or_key", .Str(req.epic_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("epicIdOrKey", distilled.to_value(req.epic_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rank_epics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3276,6 +3356,7 @@ pub fn rank_issues(req: RankIssuesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.RankIssues", method: "JiraSoftware/RankIssues", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/issue/rank"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rank_issues_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3310,6 +3391,7 @@ pub fn remove_issues_from_epic(req: RemoveIssuesFromEpicRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.RemoveIssuesFromEpic", method: "JiraSoftware/RemoveIssuesFromEpic", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/epic/none/issue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_issues_from_epic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3340,6 +3422,7 @@ pub fn set_board_property(req: SetBoardPropertyRequest) -> std.json.Value
     distilled.push_label(mut target, "propertyKey", req.property_key)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Jira.SetBoardProperty", method: "JiraSoftware/SetBoardProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/board/{boardId}/properties/{propertyKey}")), ("jira.board_id", .Str(req.board_id.clone())), ("jira.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id)), ("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_board_property_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3370,6 +3453,7 @@ pub fn set_property(req: SetPropertyRequest) -> std.json.Value
     distilled.push_label(mut target, "propertyKey", req.property_key)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Jira.SetProperty", method: "JiraSoftware/SetProperty", system: "jira-api", attributes: [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}/properties/{propertyKey}")), ("jira.sprint_id", .Str(req.sprint_id.clone())), ("jira.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id)), ("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_property_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3410,6 +3494,7 @@ pub fn store_development_information(req: StoreDevelopmentInformationRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.StoreDevelopmentInformation", method: "JiraSoftware/StoreDevelopmentInformation", system: "jira-api", attributes: [("url.template", .Str("/rest/devinfo/0.10/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => store_development_information_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3450,6 +3535,7 @@ pub fn submit_builds(req: SubmitBuildsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SubmitBuilds", method: "JiraSoftware/SubmitBuilds", system: "jira-api", attributes: [("url.template", .Str("/rest/builds/0.1/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_builds_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3492,6 +3578,7 @@ pub fn submit_components(req: SubmitComponentsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SubmitComponents", method: "JiraSoftware/SubmitComponents", system: "jira-api", attributes: [("url.template", .Str("/rest/devopscomponents/1.0/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_components_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3533,6 +3620,7 @@ pub fn submit_deployments(req: SubmitDeploymentsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SubmitDeployments", method: "JiraSoftware/SubmitDeployments", system: "jira-api", attributes: [("url.template", .Str("/rest/deployments/0.1/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_deployments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3577,6 +3665,7 @@ pub fn submit_entity(req: SubmitEntityRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SubmitEntity", method: "JiraSoftware/SubmitEntity", system: "jira-api", attributes: [("url.template", .Str("/rest/operations/1.0/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_entity_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3617,6 +3706,7 @@ pub fn submit_feature_flags(req: SubmitFeatureFlagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SubmitFeatureFlags", method: "JiraSoftware/SubmitFeatureFlags", system: "jira-api", attributes: [("url.template", .Str("/rest/featureflags/0.1/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_feature_flags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3651,6 +3741,7 @@ pub fn submit_operations_workspaces(req: SubmitOperationsWorkspacesRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SubmitOperationsWorkspaces", method: "JiraSoftware/SubmitOperationsWorkspaces", system: "jira-api", attributes: [("url.template", .Str("/rest/operations/1.0/linkedWorkspaces/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_operations_workspaces_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3691,6 +3782,7 @@ pub fn submit_remote_links(req: SubmitRemoteLinksRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SubmitRemoteLinks", method: "JiraSoftware/SubmitRemoteLinks", system: "jira-api", attributes: [("url.template", .Str("/rest/remotelinks/1.0/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_remote_links_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3732,6 +3824,7 @@ pub fn submit_vulnerabilities(req: SubmitVulnerabilitiesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SubmitVulnerabilities", method: "JiraSoftware/SubmitVulnerabilities", system: "jira-api", attributes: [("url.template", .Str("/rest/security/1.0/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_vulnerabilities_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3765,6 +3858,7 @@ pub fn submit_workspaces(req: SubmitWorkspacesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SubmitWorkspaces", method: "JiraSoftware/SubmitWorkspaces", system: "jira-api", attributes: [("url.template", .Str("/rest/security/1.0/linkedWorkspaces/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_workspaces_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3799,6 +3893,7 @@ pub fn swap_sprint(req: SwapSprintRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}/swap"))]
     distilled.set_fact(mut facts, "jira.sprint_id", .Int(req.sprint_id))
     let op = described(distilled.Operation { name: "Jira.SwapSprint", method: "JiraSoftware/SwapSprint", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => swap_sprint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3828,6 +3923,7 @@ pub fn toggle_features(req: ToggleFeaturesRequest) -> ToggleFeaturesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/board/{boardId}/features"))]
     distilled.set_fact(mut facts, "jira.board_id", .Int(req.board_id))
     let op = described(distilled.Operation { name: "Jira.ToggleFeatures", method: "JiraSoftware/ToggleFeatures", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("boardId", distilled.to_value(req.board_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<ToggleFeaturesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -3874,6 +3970,7 @@ pub fn update_sprint(req: UpdateSprintRequest) -> Sprint
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/agile/1.0/sprint/{sprintId}"))]
     distilled.set_fact(mut facts, "jira.sprint_id", .Int(req.sprint_id))
     let op = described(distilled.Operation { name: "Jira.UpdateSprint", method: "JiraSoftware/UpdateSprint", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sprintId", distilled.to_value(req.sprint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sprint_match(f) }, { res, mode => distilled.json_body<Sprint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

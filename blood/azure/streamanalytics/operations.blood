@@ -30,6 +30,7 @@ pub fn clusters_create_or_update(req: ClustersCreateOrUpdateRequest) -> Clusters
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.ClustersCreateOrUpdate", method: "Streamanalytics/ClustersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClustersCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Streamanalytics.DeleteCluster", method: "Streamanalytics/DeleteCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn delete_function(req: DeleteFunctionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Streamanalytics.DeleteFunction", method: "Streamanalytics/DeleteFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/functions/{functionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("functionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn delete_input(req: DeleteInputRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Streamanalytics.DeleteInput", method: "Streamanalytics/DeleteInput", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/inputs/{inputName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.input_name", .Str(req.input_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("inputName", distilled.to_value(req.input_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn delete_output(req: DeleteOutputRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Streamanalytics.DeleteOutput", method: "Streamanalytics/DeleteOutput", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/outputs/{outputName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.output_name", .Str(req.output_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("outputName", distilled.to_value(req.output_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -138,6 +143,7 @@ pub fn delete_private_endpoint(req: DeletePrivateEndpointRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Streamanalytics.DeletePrivateEndpoint", method: "Streamanalytics/DeletePrivateEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters/{clusterName}/privateEndpoints/{privateEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.private_endpoint_name", .Str(req.private_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("privateEndpointName", distilled.to_value(req.private_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +164,7 @@ pub fn delete_streaming_job(req: DeleteStreamingJobRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Streamanalytics.DeleteStreamingJob", method: "Streamanalytics/DeleteStreamingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -187,6 +194,7 @@ pub fn functions_create_or_replace(req: FunctionsCreateOrReplaceRequest) -> Func
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.FunctionsCreateOrReplace", method: "Streamanalytics/FunctionsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/functions/{functionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("functionName", distilled.to_value(req.function_name))], ["apiKey"], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FunctionsCreateOrReplaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -207,6 +215,7 @@ pub fn get_cluster(req: GetClusterRequest) -> GetClusterResponse
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streamanalytics.GetCluster", method: "Streamanalytics/GetCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -229,6 +238,7 @@ pub fn get_function(req: GetFunctionRequest) -> GetFunctionResponse
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streamanalytics.GetFunction", method: "Streamanalytics/GetFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/functions/{functionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("functionName", distilled.to_value(req.function_name))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -257,6 +267,7 @@ pub fn get_function_default_definition(req: GetFunctionDefaultDefinitionRequest)
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.GetFunctionDefaultDefinition", method: "Streamanalytics/GetFunctionDefaultDefinition", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/functions/{functionName}/retrieveDefaultDefinition")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("functionName", distilled.to_value(req.function_name))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFunctionDefaultDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -279,6 +290,7 @@ pub fn get_input(req: GetInputRequest) -> GetInputResponse
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streamanalytics.GetInput", method: "Streamanalytics/GetInput", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/inputs/{inputName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.input_name", .Str(req.input_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("inputName", distilled.to_value(req.input_name))], [], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -301,6 +313,7 @@ pub fn get_output(req: GetOutputRequest) -> GetOutputResponse
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streamanalytics.GetOutput", method: "Streamanalytics/GetOutput", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/outputs/{outputName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.output_name", .Str(req.output_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("outputName", distilled.to_value(req.output_name))], [], ["accountKey", "apiKey", "password", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -323,6 +336,7 @@ pub fn get_private_endpoint(req: GetPrivateEndpointRequest) -> GetPrivateEndpoin
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streamanalytics.GetPrivateEndpoint", method: "Streamanalytics/GetPrivateEndpoint", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters/{clusterName}/privateEndpoints/{privateEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.private_endpoint_name", .Str(req.private_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("privateEndpointName", distilled.to_value(req.private_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -346,6 +360,7 @@ pub fn get_streaming_job(req: GetStreamingJobRequest) -> GetStreamingJobResponse
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streamanalytics.GetStreamingJob", method: "Streamanalytics/GetStreamingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("$$expand", distilled.told(req.expand))], [], ["accountKey", "apiKey", "password", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStreamingJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -368,6 +383,7 @@ pub fn get_transformation(req: GetTransformationRequest) -> GetTransformationRes
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streamanalytics.GetTransformation", method: "Streamanalytics/GetTransformation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/transformations/{transformationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.transformation_name", .Str(req.transformation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("transformationName", distilled.to_value(req.transformation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTransformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -397,6 +413,7 @@ pub fn inputs_create_or_replace(req: InputsCreateOrReplaceRequest) -> InputsCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.InputsCreateOrReplace", method: "Streamanalytics/InputsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/inputs/{inputName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.input_name", .Str(req.input_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("inputName", distilled.to_value(req.input_name))], ["accountKey", "password"], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InputsCreateOrReplaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -417,6 +434,7 @@ pub fn list_cluster_by_resource_group(req: ListClusterByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListClusterByResourceGroup", method: "Streamanalytics/ListClusterByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -469,6 +487,7 @@ pub fn list_cluster_by_subscription(req: ListClusterBySubscriptionRequest) -> Cl
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListClusterBySubscription", method: "Streamanalytics/ListClusterBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StreamAnalytics/clusters")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -525,6 +544,7 @@ pub fn list_cluster_streaming_jobs(req: ListClusterStreamingJobsRequest) -> Clus
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListClusterStreamingJobs", method: "Streamanalytics/ListClusterStreamingJobs", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters/{clusterName}/listStreamingJobs")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterJobListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -584,6 +604,7 @@ pub fn list_function_by_streaming_job(req: ListFunctionByStreamingJobRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListFunctionByStreamingJob", method: "Streamanalytics/ListFunctionByStreamingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/functions")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("$$select", distilled.told(req.select)), ("nextLink", distilled.told(req.next_link))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FunctionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -643,6 +664,7 @@ pub fn list_input_by_streaming_job(req: ListInputByStreamingJobRequest) -> Input
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListInputByStreamingJob", method: "Streamanalytics/ListInputByStreamingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/inputs")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("$$select", distilled.told(req.select)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InputListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -693,6 +715,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListOperations", method: "Streamanalytics/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.StreamAnalytics/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -752,6 +775,7 @@ pub fn list_output_by_streaming_job(req: ListOutputByStreamingJobRequest) -> Out
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListOutputByStreamingJob", method: "Streamanalytics/ListOutputByStreamingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/outputs")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("$$select", distilled.told(req.select)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "apiKey", "password", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OutputListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -808,6 +832,7 @@ pub fn list_private_endpoint_by_cluster(req: ListPrivateEndpointByClusterRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListPrivateEndpointByCluster", method: "Streamanalytics/ListPrivateEndpointByCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters/{clusterName}/privateEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -865,6 +890,7 @@ pub fn list_streaming_job_by_resource_group(req: ListStreamingJobByResourceGroup
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListStreamingJobByResourceGroup", method: "Streamanalytics/ListStreamingJobByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "apiKey", "password", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StreamingJobListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -920,6 +946,7 @@ pub fn list_streaming_jobs(req: ListStreamingJobsRequest) -> StreamingJobListRes
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-03-01")? }
     let op = described(distilled.Operation { name: "Streamanalytics.ListStreamingJobs", method: "Streamanalytics/ListStreamingJobs", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StreamAnalytics/streamingjobs")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], ["accountKey", "apiKey", "password", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StreamingJobListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -973,6 +1000,7 @@ pub fn list_subscription_quotas(req: ListSubscriptionQuotasRequest) -> Subscript
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Streamanalytics.ListSubscriptionQuotas", method: "Streamanalytics/ListSubscriptionQuotas", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StreamAnalytics/locations/{location}/quotas")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SubscriptionQuotasListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1002,6 +1030,7 @@ pub fn outputs_create_or_replace(req: OutputsCreateOrReplaceRequest) -> OutputsC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.OutputsCreateOrReplace", method: "Streamanalytics/OutputsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/outputs/{outputName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.output_name", .Str(req.output_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("outputName", distilled.to_value(req.output_name))], ["accountKey", "apiKey", "password", "refreshToken"], ["accountKey", "apiKey", "password", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OutputsCreateOrReplaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1030,6 +1059,7 @@ pub fn private_endpoints_create_or_update(req: PrivateEndpointsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.PrivateEndpointsCreateOrUpdate", method: "Streamanalytics/PrivateEndpointsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters/{clusterName}/privateEndpoints/{privateEndpointName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.private_endpoint_name", .Str(req.private_endpoint_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("privateEndpointName", distilled.to_value(req.private_endpoint_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1057,6 +1087,7 @@ pub fn scale_streaming_job(req: ScaleStreamingJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.ScaleStreamingJob", method: "Streamanalytics/ScaleStreamingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/scale")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1086,6 +1117,7 @@ pub fn start_streaming_job(req: StartStreamingJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.StartStreamingJob", method: "Streamanalytics/StartStreamingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1108,6 +1140,7 @@ pub fn stop_streaming_job(req: StopStreamingJobRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-03-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Streamanalytics.StopStreamingJob", method: "Streamanalytics/StopStreamingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/stop")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1137,6 +1170,7 @@ pub fn streaming_jobs_create_or_replace(req: StreamingJobsCreateOrReplaceRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.StreamingJobsCreateOrReplace", method: "Streamanalytics/StreamingJobsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], ["accountKey", "apiKey", "password", "refreshToken"], ["accountKey", "apiKey", "password", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StreamingJobsCreateOrReplaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1169,6 +1203,7 @@ pub fn test_function(req: TestFunctionRequest) -> TestFunctionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.TestFunction", method: "Streamanalytics/TestFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/functions/{functionName}/test")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("functionName", distilled.to_value(req.function_name))], ["apiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TestFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1200,6 +1235,7 @@ pub fn test_input(req: TestInputRequest) -> ResourceTestStatus
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.TestInput", method: "Streamanalytics/TestInput", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/inputs/{inputName}/test")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.input_name", .Str(req.input_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("inputName", distilled.to_value(req.input_name))], ["accountKey", "password"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceTestStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1231,6 +1267,7 @@ pub fn test_output(req: TestOutputRequest) -> TestOutputResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.TestOutput", method: "Streamanalytics/TestOutput", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/outputs/{outputName}/test")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.output_name", .Str(req.output_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("outputName", distilled.to_value(req.output_name))], ["accountKey", "apiKey", "password", "refreshToken"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TestOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1261,6 +1298,7 @@ pub fn transformations_create_or_replace(req: TransformationsCreateOrReplaceRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.TransformationsCreateOrReplace", method: "Streamanalytics/TransformationsCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/transformations/{transformationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.transformation_name", .Str(req.transformation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("transformationName", distilled.to_value(req.transformation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TransformationsCreateOrReplaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1291,6 +1329,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.UpdateCluster", method: "Streamanalytics/UpdateCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1322,6 +1361,7 @@ pub fn update_function(req: UpdateFunctionRequest) -> UpdateFunctionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.UpdateFunction", method: "Streamanalytics/UpdateFunction", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/functions/{functionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("functionName", distilled.to_value(req.function_name))], ["apiKey"], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1353,6 +1393,7 @@ pub fn update_input(req: UpdateInputRequest) -> UpdateInputResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.UpdateInput", method: "Streamanalytics/UpdateInput", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/inputs/{inputName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.input_name", .Str(req.input_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("inputName", distilled.to_value(req.input_name))], ["accountKey", "password"], ["accountKey", "password"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateInputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1384,6 +1425,7 @@ pub fn update_output(req: UpdateOutputRequest) -> UpdateOutputResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.UpdateOutput", method: "Streamanalytics/UpdateOutput", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/outputs/{outputName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.output_name", .Str(req.output_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("outputName", distilled.to_value(req.output_name))], ["accountKey", "apiKey", "password", "refreshToken"], ["accountKey", "apiKey", "password", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1414,6 +1456,7 @@ pub fn update_streaming_job(req: UpdateStreamingJobRequest) -> UpdateStreamingJo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.UpdateStreamingJob", method: "Streamanalytics/UpdateStreamingJob", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name))], ["accountKey", "apiKey", "password", "refreshToken"], ["accountKey", "apiKey", "password", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateStreamingJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1445,6 +1488,7 @@ pub fn update_transformation(req: UpdateTransformationRequest) -> UpdateTransfor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Streamanalytics.UpdateTransformation", method: "Streamanalytics/UpdateTransformation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.StreamAnalytics/streamingjobs/{jobName}/transformations/{transformationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StreamAnalytics")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.job_name", .Str(req.job_name.clone())), ("azure.transformation_name", .Str(req.transformation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("jobName", distilled.to_value(req.job_name)), ("transformationName", distilled.to_value(req.transformation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateTransformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

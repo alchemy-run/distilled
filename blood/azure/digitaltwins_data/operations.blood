@@ -56,6 +56,7 @@ pub fn add_delete_job(req: AddDeleteJobRequest) -> AddDeleteJobResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.AddDeleteJob", method: "DigitaltwinsData/AddDeleteJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/deletions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("timeoutInMinutes", distilled.told(req.timeout_in_minutes)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("operation-id", distilled.told(req.operation_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => add_delete_job_match(f) }, { res, mode => add_delete_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +119,7 @@ pub fn add_digital_twin(req: AddDigitalTwinRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.AddDigitalTwin", method: "DigitaltwinsData/AddDigitalTwin", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_digital_twin_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +178,7 @@ pub fn add_digital_twin_model(req: AddDigitalTwinModelRequest) -> Vec<DigitalTwi
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.AddDigitalTwinModel", method: "DigitaltwinsData/AddDigitalTwinModel", system: "azure-api", attributes: [("url.template", .Str("/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_digital_twin_model_match(f) }, { res, mode => distilled.json_body<Vec<DigitalTwinsModelData>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +246,7 @@ pub fn add_digital_twin_relationship(req: AddDigitalTwinRelationshipRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.AddDigitalTwinRelationship", method: "DigitaltwinsData/AddDigitalTwinRelationship", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/relationships/{relationshipId}")), ("azure.id", .Str(req.id.clone())), ("azure.relationship_id", .Str(req.relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("relationshipId", distilled.to_value(req.relationship_id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_digital_twin_relationship_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +310,7 @@ pub fn add_event_route(req: AddEventRouteRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.AddEventRoute", method: "DigitaltwinsData/AddEventRoute", system: "azure-api", attributes: [("url.template", .Str("/eventroutes/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_event_route_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +373,7 @@ pub fn add_import_job(req: AddImportJobRequest) -> ImportJob
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.AddImportJob", method: "DigitaltwinsData/AddImportJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/imports/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_import_job_match(f) }, { res, mode => distilled.json_body<ImportJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +432,7 @@ pub fn cancel_import_job(req: CancelImportJobRequest) -> ImportJob
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.CancelImportJob", method: "DigitaltwinsData/CancelImportJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/imports/{id}/cancel")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_import_job_match(f) }, { res, mode => distilled.json_body<ImportJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +492,7 @@ pub fn delete_digital_twin(req: DeleteDigitalTwinRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.DeleteDigitalTwin", method: "DigitaltwinsData/DeleteDigitalTwin", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_digital_twin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +548,7 @@ pub fn delete_digital_twin_model(req: DeleteDigitalTwinModelRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.DeleteDigitalTwinModel", method: "DigitaltwinsData/DeleteDigitalTwinModel", system: "azure-api", attributes: [("url.template", .Str("/models/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_digital_twin_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +610,7 @@ pub fn delete_digital_twin_relationship(req: DeleteDigitalTwinRelationshipReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.DeleteDigitalTwinRelationship", method: "DigitaltwinsData/DeleteDigitalTwinRelationship", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/relationships/{relationshipId}")), ("azure.id", .Str(req.id.clone())), ("azure.relationship_id", .Str(req.relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("relationshipId", distilled.to_value(req.relationship_id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_digital_twin_relationship_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +664,7 @@ pub fn delete_event_route(req: DeleteEventRouteRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.DeleteEventRoute", method: "DigitaltwinsData/DeleteEventRoute", system: "azure-api", attributes: [("url.template", .Str("/eventroutes/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_route_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +719,7 @@ pub fn delete_import_job(req: DeleteImportJobRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.DeleteImportJob", method: "DigitaltwinsData/DeleteImportJob", system: "azure-api", attributes: [("url.template", .Str("/jobs/imports/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -761,6 +773,7 @@ pub fn get_delete_job_by_id(req: GetDeleteJobByIdRequest) -> DeleteJob
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.GetDeleteJobById", method: "DigitaltwinsData/GetDeleteJobById", system: "azure-api", attributes: [("url.template", .Str("/jobs/deletions/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_delete_job_by_id_match(f) }, { res, mode => distilled.json_body<DeleteJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +828,7 @@ pub fn get_digital_twin_by_id(req: GetDigitalTwinByIdRequest) -> Map<str, std.js
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.GetDigitalTwinById", method: "DigitaltwinsData/GetDigitalTwinById", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_digital_twin_by_id_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +886,7 @@ pub fn get_digital_twin_component(req: GetDigitalTwinComponentRequest) -> Map<st
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.GetDigitalTwinComponent", method: "DigitaltwinsData/GetDigitalTwinComponent", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/components/{componentPath}")), ("azure.id", .Str(req.id.clone())), ("azure.component_path", .Str(req.component_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("componentPath", distilled.to_value(req.component_path)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_digital_twin_component_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +944,7 @@ pub fn get_digital_twin_model_by_id(req: GetDigitalTwinModelByIdRequest) -> Digi
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.GetDigitalTwinModelById", method: "DigitaltwinsData/GetDigitalTwinModelById", system: "azure-api", attributes: [("url.template", .Str("/models/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("includeModelDefinition", distilled.told(req.include_model_definition)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_digital_twin_model_by_id_match(f) }, { res, mode => distilled.json_body<DigitalTwinsModelData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1002,7 @@ pub fn get_digital_twin_relationship_by_id(req: GetDigitalTwinRelationshipByIdRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.GetDigitalTwinRelationshipById", method: "DigitaltwinsData/GetDigitalTwinRelationshipById", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/relationships/{relationshipId}")), ("azure.id", .Str(req.id.clone())), ("azure.relationship_id", .Str(req.relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("relationshipId", distilled.to_value(req.relationship_id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_digital_twin_relationship_by_id_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1039,6 +1056,7 @@ pub fn get_event_route_by_id(req: GetEventRouteByIdRequest) -> EventRoute
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.GetEventRouteById", method: "DigitaltwinsData/GetEventRouteById", system: "azure-api", attributes: [("url.template", .Str("/eventroutes/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_route_by_id_match(f) }, { res, mode => distilled.json_body<EventRoute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1110,7 @@ pub fn get_import_job_by_id(req: GetImportJobByIdRequest) -> ImportJob
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "DigitaltwinsData.GetImportJobById", method: "DigitaltwinsData/GetImportJobById", system: "azure-api", attributes: [("url.template", .Str("/jobs/imports/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_import_job_by_id_match(f) }, { res, mode => distilled.json_body<ImportJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1168,7 @@ pub fn list_delete_jobs(req: ListDeleteJobsRequest) -> DeleteJobCollection
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-31")? }
     let op = described(distilled.Operation { name: "DigitaltwinsData.ListDeleteJobs", method: "DigitaltwinsData/ListDeleteJobs", system: "azure-api", attributes: [("url.template", .Str("/jobs/deletions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("max-items-per-page", distilled.told(req.max_items_per_page)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_delete_jobs_match(f) }, { res, mode => distilled.json_body<DeleteJobCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1259,7 @@ pub fn list_digital_twin_incoming_relationships(req: ListDigitalTwinIncomingRela
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-31")? }
     let op = described(distilled.Operation { name: "DigitaltwinsData.ListDigitalTwinIncomingRelationships", method: "DigitaltwinsData/ListDigitalTwinIncomingRelationships", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/incomingrelationships")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_digital_twin_incoming_relationships_match(f) }, { res, mode => distilled.json_body<IncomingRelationshipCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1337,6 +1358,7 @@ pub fn list_digital_twin_models(req: ListDigitalTwinModelsRequest) -> PagedDigit
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-31")? }
     let op = described(distilled.Operation { name: "DigitaltwinsData.ListDigitalTwinModels", method: "DigitaltwinsData/ListDigitalTwinModels", system: "azure-api", attributes: [("url.template", .Str("/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("dependenciesFor", distilled.told(req.dependencies_for)), ("includeModelDefinition", distilled.told(req.include_model_definition)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("max-items-per-page", distilled.told(req.max_items_per_page)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_digital_twin_models_match(f) }, { res, mode => distilled.json_body<PagedDigitalTwinsModelDataCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1452,7 @@ pub fn list_digital_twin_relationships(req: ListDigitalTwinRelationshipsRequest)
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-31")? }
     let op = described(distilled.Operation { name: "DigitaltwinsData.ListDigitalTwinRelationships", method: "DigitaltwinsData/ListDigitalTwinRelationships", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/relationships")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("relationshipName", distilled.told(req.relationship_name)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_digital_twin_relationships_match(f) }, { res, mode => distilled.json_body<RelationshipCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1542,7 @@ pub fn list_event_routes(req: ListEventRoutesRequest) -> EventRouteCollection
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-31")? }
     let op = described(distilled.Operation { name: "DigitaltwinsData.ListEventRoutes", method: "DigitaltwinsData/ListEventRoutes", system: "azure-api", attributes: [("url.template", .Str("/eventroutes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("max-items-per-page", distilled.told(req.max_items_per_page)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_routes_match(f) }, { res, mode => distilled.json_body<EventRouteCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1608,6 +1632,7 @@ pub fn list_import_jobs(req: ListImportJobsRequest) -> ImportJobCollection
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-31")? }
     let op = described(distilled.Operation { name: "DigitaltwinsData.ListImportJobs", method: "DigitaltwinsData/ListImportJobs", system: "azure-api", attributes: [("url.template", .Str("/jobs/imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("max-items-per-page", distilled.told(req.max_items_per_page)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_import_jobs_match(f) }, { res, mode => distilled.json_body<ImportJobCollection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1707,6 +1732,7 @@ pub fn query_query_twins(req: QueryQueryTwinsRequest) -> QueryResult
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.QueryQueryTwins", method: "DigitaltwinsData/QueryQueryTwins", system: "azure-api", attributes: [("url.template", .Str("/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("max-items-per-page", distilled.told(req.max_items_per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_query_twins_match(f) }, { res, mode => distilled.json_body<QueryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1772,6 +1798,7 @@ pub fn send_digital_twin_component_telemetry(req: SendDigitalTwinComponentTeleme
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.SendDigitalTwinComponentTelemetry", method: "DigitaltwinsData/SendDigitalTwinComponentTelemetry", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/components/{componentPath}/telemetry")), ("azure.id", .Str(req.id.clone())), ("azure.component_path", .Str(req.component_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("componentPath", distilled.to_value(req.component_path)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("Message-Id", distilled.to_value(req.message_id)), ("Telemetry-Source-Time", distilled.told(req.telemetry_source_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_digital_twin_component_telemetry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1835,6 +1862,7 @@ pub fn send_digital_twin_telemetry(req: SendDigitalTwinTelemetryRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.SendDigitalTwinTelemetry", method: "DigitaltwinsData/SendDigitalTwinTelemetry", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/telemetry")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("Message-Id", distilled.to_value(req.message_id)), ("Telemetry-Source-Time", distilled.told(req.telemetry_source_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_digital_twin_telemetry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1904,6 +1932,7 @@ pub fn update_digital_twin(req: UpdateDigitalTwinRequest) -> UpdateDigitalTwinRe
     headers.push(("Content-Type", "application/json-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.UpdateDigitalTwin", method: "DigitaltwinsData/UpdateDigitalTwin", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_digital_twin_match(f) }, { res, mode => update_digital_twin_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1976,6 +2005,7 @@ pub fn update_digital_twin_component(req: UpdateDigitalTwinComponentRequest) -> 
     headers.push(("Content-Type", "application/json-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.UpdateDigitalTwinComponent", method: "DigitaltwinsData/UpdateDigitalTwinComponent", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/components/{componentPath}")), ("azure.id", .Str(req.id.clone())), ("azure.component_path", .Str(req.component_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("componentPath", distilled.to_value(req.component_path)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_digital_twin_component_match(f) }, { res, mode => update_digital_twin_component_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2036,6 +2066,7 @@ pub fn update_digital_twin_model(req: UpdateDigitalTwinModelRequest) -> ()
     headers.push(("Content-Type", "application/json-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.UpdateDigitalTwinModel", method: "DigitaltwinsData/UpdateDigitalTwinModel", system: "azure-api", attributes: [("url.template", .Str("/models/{id}")), ("azure.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_digital_twin_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2110,6 +2141,7 @@ pub fn update_digital_twin_relationship(req: UpdateDigitalTwinRelationshipReques
     headers.push(("Content-Type", "application/json-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "DigitaltwinsData.UpdateDigitalTwinRelationship", method: "DigitaltwinsData/UpdateDigitalTwinRelationship", system: "azure-api", attributes: [("url.template", .Str("/digitaltwins/{id}/relationships/{relationshipId}")), ("azure.id", .Str(req.id.clone())), ("azure.relationship_id", .Str(req.relationship_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("id", distilled.to_value(req.id)), ("relationshipId", distilled.to_value(req.relationship_id)), ("traceparent", distilled.told(req.traceparent)), ("tracestate", distilled.told(req.tracestate)), ("If-Match", distilled.told(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_digital_twin_relationship_match(f) }, { res, mode => update_digital_twin_relationship_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

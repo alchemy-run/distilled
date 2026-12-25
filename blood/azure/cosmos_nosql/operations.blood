@@ -56,6 +56,7 @@ pub fn create_document(req: CreateDocumentRequest) -> CreateDocumentResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosNosql.CreateDocument", method: "CosmosNosql/CreateDocument", system: "azure-api", attributes: [("url.template", .Str("/dbs/{databaseId}/colls/{collectionId}/docs")), ("azure.database_id", .Str(req.database_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountName", distilled.to_value(req.account_name)), ("databaseId", distilled.to_value(req.database_id)), ("collectionId", distilled.to_value(req.collection_id)), ("x-ms-documentdb-partitionkey", distilled.told(req.partition_key)), ("x-ms-indexing-directive", distilled.told(req.indexing_directive)), ("x-ms-session-token", distilled.told(req.session_token))], [], [], [("etag", "etag"), ("x-ms-request-charge", "x-ms-request-charge"), ("x-ms-session-token", "x-ms-session-token"), ("x-ms-activity-id", "x-ms-activity-id")]) }
     match move distilled.execute(op, to, call, { f => create_document_match(f) }, { res, mode => create_document_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +114,7 @@ pub fn delete_document(req: DeleteDocumentRequest) -> DeleteDocumentResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "CosmosNosql.DeleteDocument", method: "CosmosNosql/DeleteDocument", system: "azure-api", attributes: [("url.template", .Str("/dbs/{databaseId}/colls/{collectionId}/docs/{documentId}")), ("azure.database_id", .Str(req.database_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountName", distilled.to_value(req.account_name)), ("databaseId", distilled.to_value(req.database_id)), ("collectionId", distilled.to_value(req.collection_id)), ("documentId", distilled.to_value(req.document_id)), ("x-ms-documentdb-partitionkey", distilled.told(req.partition_key)), ("If-Match", distilled.told(req.if_match)), ("x-ms-session-token", distilled.told(req.session_token))], [], [], [("x-ms-request-charge", "x-ms-request-charge"), ("x-ms-session-token", "x-ms-session-token"), ("x-ms-activity-id", "x-ms-activity-id")]) }
     match move distilled.execute(op, to, call, { f => delete_document_match(f) }, { res, mode => delete_document_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +174,7 @@ pub fn get_document(req: GetDocumentRequest) -> GetDocumentResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CosmosNosql.GetDocument", method: "CosmosNosql/GetDocument", system: "azure-api", attributes: [("url.template", .Str("/dbs/{databaseId}/colls/{collectionId}/docs/{documentId}")), ("azure.database_id", .Str(req.database_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountName", distilled.to_value(req.account_name)), ("databaseId", distilled.to_value(req.database_id)), ("collectionId", distilled.to_value(req.collection_id)), ("documentId", distilled.to_value(req.document_id)), ("x-ms-documentdb-partitionkey", distilled.told(req.partition_key)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-consistency-level", distilled.told(req.consistency_level)), ("x-ms-session-token", distilled.told(req.session_token))], [], [], [("etag", "etag"), ("x-ms-request-charge", "x-ms-request-charge"), ("x-ms-session-token", "x-ms-session-token"), ("x-ms-activity-id", "x-ms-activity-id")]) }
     match move distilled.execute(op, to, call, { f => get_document_match(f) }, { res, mode => get_document_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +246,7 @@ pub fn list_documents(req: ListDocumentsRequest) -> ListDocumentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "CosmosNosql.ListDocuments", method: "CosmosNosql/ListDocuments", system: "azure-api", attributes: [("url.template", .Str("/dbs/{databaseId}/colls/{collectionId}/docs")), ("azure.database_id", .Str(req.database_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountName", distilled.to_value(req.account_name)), ("databaseId", distilled.to_value(req.database_id)), ("collectionId", distilled.to_value(req.collection_id)), ("x-ms-max-item-count", distilled.told(req.max_item_count)), ("x-ms-continuation", distilled.told(req.continuation)), ("x-ms-documentdb-partitionkey", distilled.told(req.partition_key)), ("A-IM", distilled.told(req.a_im)), ("x-ms-documentdb-partitionkeyrangeid", distilled.told(req.partition_key_range_id)), ("If-None-Match", distilled.told(req.if_none_match)), ("x-ms-consistency-level", distilled.told(req.consistency_level)), ("x-ms-session-token", distilled.told(req.session_token))], [], [], [("x-ms-continuation", "x-ms-continuation"), ("x-ms-request-charge", "x-ms-request-charge"), ("x-ms-session-token", "x-ms-session-token"), ("etag", "etag"), ("x-ms-activity-id", "x-ms-activity-id")]) }
     match move distilled.execute(op, to, call, { f => list_documents_match(f) }, { res, mode => list_documents_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +314,7 @@ pub fn patch_document(req: PatchDocumentRequest) -> PatchDocumentResponse
     headers.push(("Content-Type", "application/json_patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosNosql.PatchDocument", method: "CosmosNosql/PatchDocument", system: "azure-api", attributes: [("url.template", .Str("/dbs/{databaseId}/colls/{collectionId}/docs/{documentId}")), ("azure.database_id", .Str(req.database_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountName", distilled.to_value(req.account_name)), ("databaseId", distilled.to_value(req.database_id)), ("collectionId", distilled.to_value(req.collection_id)), ("documentId", distilled.to_value(req.document_id)), ("x-ms-documentdb-partitionkey", distilled.told(req.partition_key)), ("If-Match", distilled.told(req.if_match)), ("x-ms-session-token", distilled.told(req.session_token))], [], [], [("etag", "etag"), ("x-ms-request-charge", "x-ms-request-charge"), ("x-ms-session-token", "x-ms-session-token"), ("x-ms-activity-id", "x-ms-activity-id")]) }
     match move distilled.execute(op, to, call, { f => patch_document_match(f) }, { res, mode => patch_document_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +392,7 @@ pub fn query_documents(req: QueryDocumentsRequest) -> QueryDocumentsResponse
     headers.push(("Content-Type", "application/query+json"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosNosql.QueryDocuments", method: "CosmosNosql/QueryDocuments", system: "azure-api", attributes: [("url.template", .Str("/dbs/{databaseId}/colls/{collectionId}/docs")), ("azure.database_id", .Str(req.database_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountName", distilled.to_value(req.account_name)), ("databaseId", distilled.to_value(req.database_id)), ("collectionId", distilled.to_value(req.collection_id)), ("x-ms-documentdb-partitionkey", distilled.told(req.partition_key)), ("x-ms-max-item-count", distilled.told(req.max_item_count)), ("x-ms-continuation", distilled.told(req.continuation)), ("x-ms-documentdb-query-enablecrosspartition", distilled.told(req.enable_cross_partition)), ("x-ms-consistency-level", distilled.told(req.consistency_level)), ("x-ms-session-token", distilled.told(req.session_token))], [], [], [("x-ms-continuation", "x-ms-continuation"), ("x-ms-request-charge", "x-ms-request-charge"), ("x-ms-session-token", "x-ms-session-token"), ("etag", "etag"), ("x-ms-activity-id", "x-ms-activity-id")]) }
     match move distilled.execute(op, to, call, { f => query_documents_match(f) }, { res, mode => query_documents_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +457,7 @@ pub fn replace_document(req: ReplaceDocumentRequest) -> ReplaceDocumentResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosNosql.ReplaceDocument", method: "CosmosNosql/ReplaceDocument", system: "azure-api", attributes: [("url.template", .Str("/dbs/{databaseId}/colls/{collectionId}/docs/{documentId}")), ("azure.database_id", .Str(req.database_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.document_id", .Str(req.document_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountName", distilled.to_value(req.account_name)), ("databaseId", distilled.to_value(req.database_id)), ("collectionId", distilled.to_value(req.collection_id)), ("documentId", distilled.to_value(req.document_id)), ("x-ms-documentdb-partitionkey", distilled.told(req.partition_key)), ("If-Match", distilled.told(req.if_match)), ("x-ms-indexing-directive", distilled.told(req.indexing_directive)), ("x-ms-session-token", distilled.told(req.session_token))], [], [], [("etag", "etag"), ("x-ms-request-charge", "x-ms-request-charge"), ("x-ms-session-token", "x-ms-session-token"), ("x-ms-activity-id", "x-ms-activity-id")]) }
     match move distilled.execute(op, to, call, { f => replace_document_match(f) }, { res, mode => replace_document_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +526,7 @@ pub fn upsert_document(req: UpsertDocumentRequest) -> UpsertDocumentResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CosmosNosql.UpsertDocument", method: "CosmosNosql/UpsertDocument", system: "azure-api", attributes: [("url.template", .Str("/dbs/{databaseId}/colls/{collectionId}/docs")), ("azure.database_id", .Str(req.database_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountName", distilled.to_value(req.account_name)), ("databaseId", distilled.to_value(req.database_id)), ("collectionId", distilled.to_value(req.collection_id)), ("x-ms-documentdb-partitionkey", distilled.told(req.partition_key)), ("If-Match", distilled.told(req.if_match)), ("x-ms-indexing-directive", distilled.told(req.indexing_directive)), ("x-ms-session-token", distilled.told(req.session_token))], [], [], [("etag", "etag"), ("x-ms-request-charge", "x-ms-request-charge"), ("x-ms-session-token", "x-ms-session-token"), ("x-ms-activity-id", "x-ms-activity-id")]) }
     match move distilled.execute(op, to, call, { f => upsert_document_match(f) }, { res, mode => upsert_document_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

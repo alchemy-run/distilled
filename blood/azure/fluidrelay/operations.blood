@@ -23,6 +23,7 @@ pub fn delete_fluid_relay_container(req: DeleteFluidRelayContainerRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fluidrelay.DeleteFluidRelayContainer", method: "Fluidrelay/DeleteFluidRelayContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers/{fluidRelayServerName}/fluidRelayContainers/{fluidRelayContainerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.fluid_relay_server_name", .Str(req.fluid_relay_server_name.clone())), ("azure.fluid_relay_container_name", .Str(req.fluid_relay_container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("fluidRelayServerName", distilled.to_value(req.fluid_relay_server_name)), ("fluidRelayContainerName", distilled.to_value(req.fluid_relay_container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_fluid_relay_server(req: DeleteFluidRelayServerRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fluidrelay.DeleteFluidRelayServer", method: "Fluidrelay/DeleteFluidRelayServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers/{fluidRelayServerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.fluid_relay_server_name", .Str(req.fluid_relay_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("fluidRelayServerName", distilled.to_value(req.fluid_relay_server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn fluid_relay_servers_create_or_update(req: FluidRelayServersCreateOrUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Fluidrelay.FluidRelayServersCreateOrUpdate", method: "Fluidrelay/FluidRelayServersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers/{fluidRelayServerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.fluid_relay_server_name", .Str(req.fluid_relay_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("fluidRelayServerName", distilled.to_value(req.fluid_relay_server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FluidRelayServersCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn get_fluid_relay_container(req: GetFluidRelayContainerRequest) -> GetFluid
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fluidrelay.GetFluidRelayContainer", method: "Fluidrelay/GetFluidRelayContainer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers/{fluidRelayServerName}/fluidRelayContainers/{fluidRelayContainerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.fluid_relay_server_name", .Str(req.fluid_relay_server_name.clone())), ("azure.fluid_relay_container_name", .Str(req.fluid_relay_container_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("fluidRelayServerName", distilled.to_value(req.fluid_relay_server_name)), ("fluidRelayContainerName", distilled.to_value(req.fluid_relay_container_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFluidRelayContainerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -114,6 +118,7 @@ pub fn get_fluid_relay_server(req: GetFluidRelayServerRequest) -> GetFluidRelayS
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fluidrelay.GetFluidRelayServer", method: "Fluidrelay/GetFluidRelayServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers/{fluidRelayServerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.fluid_relay_server_name", .Str(req.fluid_relay_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("fluidRelayServerName", distilled.to_value(req.fluid_relay_server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetFluidRelayServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -136,6 +141,7 @@ pub fn list_fluid_relay_container_by_fluid_relay_servers(req: ListFluidRelayCont
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-06-01")? }
     let op = described(distilled.Operation { name: "Fluidrelay.ListFluidRelayContainerByFluidRelayServers", method: "Fluidrelay/ListFluidRelayContainerByFluidRelayServers", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers/{fluidRelayServerName}/fluidRelayContainers")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.fluid_relay_server_name", .Str(req.fluid_relay_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("fluidRelayServerName", distilled.to_value(req.fluid_relay_server_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FluidRelayContainerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -186,6 +192,7 @@ pub fn list_fluid_relay_operations(req: ListFluidRelayOperationsRequest) -> Oper
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-06-01")? }
     let op = described(distilled.Operation { name: "Fluidrelay.ListFluidRelayOperations", method: "Fluidrelay/ListFluidRelayOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.FluidRelay/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -240,6 +247,7 @@ pub fn list_fluid_relay_server_by_resource_group(req: ListFluidRelayServerByReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-06-01")? }
     let op = described(distilled.Operation { name: "Fluidrelay.ListFluidRelayServerByResourceGroup", method: "Fluidrelay/ListFluidRelayServerByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FluidRelayServerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -292,6 +300,7 @@ pub fn list_fluid_relay_server_by_subscription(req: ListFluidRelayServerBySubscr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-06-01")? }
     let op = described(distilled.Operation { name: "Fluidrelay.ListFluidRelayServerBySubscription", method: "Fluidrelay/ListFluidRelayServerBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.FluidRelay/fluidRelayServers")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FluidRelayServerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -347,6 +356,7 @@ pub fn list_fluid_relay_server_keys(req: ListFluidRelayServerKeysRequest) -> Flu
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Fluidrelay.ListFluidRelayServerKeys", method: "Fluidrelay/ListFluidRelayServerKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers/{fluidRelayServerName}/listKeys")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.fluid_relay_server_name", .Str(req.fluid_relay_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("fluidRelayServerName", distilled.to_value(req.fluid_relay_server_name))], [], ["key1", "key2"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FluidRelayServerKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -374,6 +384,7 @@ pub fn regenerate_fluid_relay_server_key(req: RegenerateFluidRelayServerKeyReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fluidrelay.RegenerateFluidRelayServerKey", method: "Fluidrelay/RegenerateFluidRelayServerKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers/{fluidRelayServerName}/regenerateKey")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.fluid_relay_server_name", .Str(req.fluid_relay_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("fluidRelayServerName", distilled.to_value(req.fluid_relay_server_name))], [], ["key1", "key2"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<FluidRelayServerKeys>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -403,6 +414,7 @@ pub fn update_fluid_relay_server(req: UpdateFluidRelayServerRequest) -> UpdateFl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Fluidrelay.UpdateFluidRelayServer", method: "Fluidrelay/UpdateFluidRelayServer", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.FluidRelay/fluidRelayServers/{fluidRelayServerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.FluidRelay")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.fluid_relay_server_name", .Str(req.fluid_relay_server_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("fluidRelayServerName", distilled.to_value(req.fluid_relay_server_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateFluidRelayServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

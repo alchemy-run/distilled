@@ -46,6 +46,7 @@ pub fn associate_channel(req: AssociateChannelRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.AssociateChannel", method: "Notifications/AssociateChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/associate/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn associate_managed_notification_account_contact(req: AssociateManagedNotif
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.AssociateManagedNotificationAccountContact", method: "Notifications/AssociateManagedNotificationAccountContact", system: "aws-api", attributes: [("url.template", .Str("/contacts/associate-managed-notification/{contactIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactIdentifier", distilled.to_value(req.contact_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_managed_notification_account_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +152,7 @@ pub fn associate_managed_notification_additional_channel(req: AssociateManagedNo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.AssociateManagedNotificationAdditionalChannel", method: "Notifications/AssociateManagedNotificationAdditionalChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/associate-managed-notification/{channelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelArn", distilled.to_value(req.channel_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_managed_notification_additional_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +202,7 @@ pub fn associate_organizational_unit(req: AssociateOrganizationalUnitRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.AssociateOrganizationalUnit", method: "Notifications/AssociateOrganizationalUnit", system: "aws-api", attributes: [("url.template", .Str("/organizational-units/associate/{organizationalUnitId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationalUnitId", distilled.to_value(req.organizational_unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_organizational_unit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +258,7 @@ pub fn create_event_rule(req: CreateEventRuleRequest) -> CreateEventRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.CreateEventRule", method: "Notifications/CreateEventRule", system: "aws-api", attributes: [("url.template", .Str("/event-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_rule_match(f) }, { res, mode => distilled.json_body<CreateEventRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn create_notification_configuration(req: CreateNotificationConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.CreateNotificationConfiguration", method: "Notifications/CreateNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_configuration_match(f) }, { res, mode => distilled.json_body<CreateNotificationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +349,7 @@ pub fn delete_event_rule(req: DeleteEventRuleRequest) -> ()
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.DeleteEventRule", method: "Notifications/DeleteEventRule", system: "aws-api", attributes: [("url.template", .Str("/event-rules/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +390,7 @@ pub fn delete_notification_configuration(req: DeleteNotificationConfigurationReq
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.DeleteNotificationConfiguration", method: "Notifications/DeleteNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +435,7 @@ pub fn deregister_notification_hub(req: DeregisterNotificationHubRequest) -> Der
     distilled.push_label(mut target, "notificationHubRegion", req.notification_hub_region)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.DeregisterNotificationHub", method: "Notifications/DeregisterNotificationHub", system: "aws-api", attributes: [("url.template", .Str("/notification-hubs/{notificationHubRegion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("notificationHubRegion", distilled.to_value(req.notification_hub_region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_notification_hub_match(f) }, { res, mode => distilled.json_body<DeregisterNotificationHubResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +477,7 @@ pub fn disable_notifications_access_for_organization(req: DisableNotificationsAc
     let target: str = "/organization/access"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.DisableNotificationsAccessForOrganization", method: "Notifications/DisableNotificationsAccessForOrganization", system: "aws-api", attributes: [("url.template", .Str("/organization/access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_notifications_access_for_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +525,7 @@ pub fn disassociate_channel(req: DisassociateChannelRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.DisassociateChannel", method: "Notifications/DisassociateChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/disassociate/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +572,7 @@ pub fn disassociate_managed_notification_account_contact(req: DisassociateManage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.DisassociateManagedNotificationAccountContact", method: "Notifications/DisassociateManagedNotificationAccountContact", system: "aws-api", attributes: [("url.template", .Str("/contacts/disassociate-managed-notification/{contactIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("contactIdentifier", distilled.to_value(req.contact_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_managed_notification_account_contact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -608,6 +620,7 @@ pub fn disassociate_managed_notification_additional_channel(req: DisassociateMan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.DisassociateManagedNotificationAdditionalChannel", method: "Notifications/DisassociateManagedNotificationAdditionalChannel", system: "aws-api", attributes: [("url.template", .Str("/channels/disassociate-managed-notification/{channelArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelArn", distilled.to_value(req.channel_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_managed_notification_additional_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +664,7 @@ pub fn disassociate_organizational_unit(req: DisassociateOrganizationalUnitReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.DisassociateOrganizationalUnit", method: "Notifications/DisassociateOrganizationalUnit", system: "aws-api", attributes: [("url.template", .Str("/organizational-units/disassociate/{organizationalUnitId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationalUnitId", distilled.to_value(req.organizational_unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_organizational_unit_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -691,6 +705,7 @@ pub fn enable_notifications_access_for_organization(req: EnableNotificationsAcce
     let target: str = "/organization/access"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.EnableNotificationsAccessForOrganization", method: "Notifications/EnableNotificationsAccessForOrganization", system: "aws-api", attributes: [("url.template", .Str("/organization/access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_notifications_access_for_organization_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +745,7 @@ pub fn get_event_rule(req: GetEventRuleRequest) -> GetEventRuleResponse
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.GetEventRule", method: "Notifications/GetEventRule", system: "aws-api", attributes: [("url.template", .Str("/event-rules/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_rule_match(f) }, { res, mode => distilled.json_body<GetEventRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -770,6 +786,7 @@ pub fn get_managed_notification_child_event(req: GetManagedNotificationChildEven
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.GetManagedNotificationChildEvent", method: "Notifications/GetManagedNotificationChildEvent", system: "aws-api", attributes: [("url.template", .Str("/managed-notification-child-events/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_notification_child_event_match(f) }, { res, mode => distilled.json_body<GetManagedNotificationChildEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +824,7 @@ pub fn get_managed_notification_configuration(req: GetManagedNotificationConfigu
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.GetManagedNotificationConfiguration", method: "Notifications/GetManagedNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/managed-notification-configurations/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_managed_notification_configuration_match(f) }, { res, mode => distilled.json_body<GetManagedNotificationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -847,6 +865,7 @@ pub fn get_managed_notification_event(req: GetManagedNotificationEventRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.GetManagedNotificationEvent", method: "Notifications/GetManagedNotificationEvent", system: "aws-api", attributes: [("url.template", .Str("/managed-notification-events/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("locale", distilled.told(req.locale))], [], ["attachmentDownloadUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_managed_notification_event_match(f) }, { res, mode => distilled.json_body<GetManagedNotificationEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -884,6 +903,7 @@ pub fn get_notification_configuration(req: GetNotificationConfigurationRequest) 
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.GetNotificationConfiguration", method: "Notifications/GetNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_configuration_match(f) }, { res, mode => distilled.json_body<GetNotificationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +951,7 @@ pub fn get_notification_event(req: GetNotificationEventRequest) -> GetNotificati
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.GetNotificationEvent", method: "Notifications/GetNotificationEvent", system: "aws-api", attributes: [("url.template", .Str("/notification-events/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_event_match(f) }, { res, mode => distilled.json_body<GetNotificationEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +987,7 @@ pub fn get_notifications_access_for_organization(req: GetNotificationsAccessForO
     let target: str = "/organization/access"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.GetNotificationsAccessForOrganization", method: "Notifications/GetNotificationsAccessForOrganization", system: "aws-api", attributes: [("url.template", .Str("/organization/access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notifications_access_for_organization_match(f) }, { res, mode => distilled.json_body<GetNotificationsAccessForOrganizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1030,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListChannels", method: "Notifications/ListChannels", system: "aws-api", attributes: [("url.template", .Str("/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("notificationConfigurationArn", distilled.to_value(req.notification_configuration_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1109,7 @@ pub fn list_event_rules(req: ListEventRulesRequest) -> ListEventRulesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListEventRules", method: "Notifications/ListEventRules", system: "aws-api", attributes: [("url.template", .Str("/event-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("notificationConfigurationArn", distilled.to_value(req.notification_configuration_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_rules_match(f) }, { res, mode => distilled.json_body<ListEventRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1164,6 +1188,7 @@ pub fn list_managed_notification_channel_associations(req: ListManagedNotificati
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListManagedNotificationChannelAssociations", method: "Notifications/ListManagedNotificationChannelAssociations", system: "aws-api", attributes: [("url.template", .Str("/channels/list-managed-notification-channel-associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("managedNotificationConfigurationArn", distilled.to_value(req.managed_notification_configuration_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_notification_channel_associations_match(f) }, { res, mode => distilled.json_body<ListManagedNotificationChannelAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1258,6 +1283,7 @@ pub fn list_managed_notification_child_events(req: ListManagedNotificationChildE
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListManagedNotificationChildEvents", method: "Notifications/ListManagedNotificationChildEvents", system: "aws-api", attributes: [("url.template", .Str("/list-managed-notification-child-events/{aggregateManagedNotificationEventArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("aggregateManagedNotificationEventArn", distilled.to_value(req.aggregate_managed_notification_event_arn)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("locale", distilled.told(req.locale)), ("maxResults", distilled.told(req.max_results)), ("relatedAccount", distilled.told(req.related_account)), ("organizationalUnitId", distilled.told(req.organizational_unit_id)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_notification_child_events_match(f) }, { res, mode => distilled.json_body<ListManagedNotificationChildEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1336,6 +1362,7 @@ pub fn list_managed_notification_configurations(req: ListManagedNotificationConf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListManagedNotificationConfigurations", method: "Notifications/ListManagedNotificationConfigurations", system: "aws-api", attributes: [("url.template", .Str("/managed-notification-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelIdentifier", distilled.told(req.channel_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_notification_configurations_match(f) }, { res, mode => distilled.json_body<ListManagedNotificationConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1431,6 +1458,7 @@ pub fn list_managed_notification_events(req: ListManagedNotificationEventsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListManagedNotificationEvents", method: "Notifications/ListManagedNotificationEvents", system: "aws-api", attributes: [("url.template", .Str("/managed-notification-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("locale", distilled.told(req.locale)), ("source", distilled.told(req.source)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("organizationalUnitId", distilled.told(req.organizational_unit_id)), ("relatedAccount", distilled.told(req.related_account)), ("includeSensitiveEvents", distilled.told(req.include_sensitive_events))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_notification_events_match(f) }, { res, mode => distilled.json_body<ListManagedNotificationEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1516,6 +1544,7 @@ pub fn list_member_accounts(req: ListMemberAccountsRequest) -> ListMemberAccount
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListMemberAccounts", method: "Notifications/ListMemberAccounts", system: "aws-api", attributes: [("url.template", .Str("/list-member-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("notificationConfigurationArn", distilled.to_value(req.notification_configuration_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("memberAccount", distilled.told(req.member_account)), ("status", distilled.told(req.status)), ("organizationalUnitId", distilled.told(req.organizational_unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_member_accounts_match(f) }, { res, mode => distilled.json_body<ListMemberAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1603,6 +1632,7 @@ pub fn list_notification_configurations(req: ListNotificationConfigurationsReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListNotificationConfigurations", method: "Notifications/ListNotificationConfigurations", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventRuleSource", distilled.told(req.event_rule_source)), ("channelArn", distilled.told(req.channel_arn)), ("status", distilled.told(req.status)), ("subtype", distilled.told(req.subtype)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_configurations_match(f) }, { res, mode => distilled.json_body<ListNotificationConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1705,6 +1735,7 @@ pub fn list_notification_events(req: ListNotificationEventsRequest) -> ListNotif
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListNotificationEvents", method: "Notifications/ListNotificationEvents", system: "aws-api", attributes: [("url.template", .Str("/notification-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("locale", distilled.told(req.locale)), ("source", distilled.told(req.source)), ("includeChildEvents", distilled.told(req.include_child_events)), ("aggregateNotificationEventArn", distilled.told(req.aggregate_notification_event_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("organizationalUnitId", distilled.told(req.organizational_unit_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_events_match(f) }, { res, mode => distilled.json_body<ListNotificationEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1809,7 @@ pub fn list_notification_hubs(req: ListNotificationHubsRequest) -> ListNotificat
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListNotificationHubs", method: "Notifications/ListNotificationHubs", system: "aws-api", attributes: [("url.template", .Str("/notification-hubs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_hubs_match(f) }, { res, mode => distilled.json_body<ListNotificationHubsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1854,6 +1886,7 @@ pub fn list_organizational_units(req: ListOrganizationalUnitsRequest) -> ListOrg
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListOrganizationalUnits", method: "Notifications/ListOrganizationalUnits", system: "aws-api", attributes: [("url.template", .Str("/organizational-units"))] })
+    if distilled.Telemetry.verbose() { op.tell([("notificationConfigurationArn", distilled.to_value(req.notification_configuration_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizational_units_match(f) }, { res, mode => distilled.json_body<ListOrganizationalUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1929,6 +1962,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.ListTagsForResource", method: "Notifications/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2009,7 @@ pub fn register_notification_hub(req: RegisterNotificationHubRequest) -> Registe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.RegisterNotificationHub", method: "Notifications/RegisterNotificationHub", system: "aws-api", attributes: [("url.template", .Str("/notification-hubs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_notification_hub_match(f) }, { res, mode => distilled.json_body<RegisterNotificationHubResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2022,6 +2057,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.TagResource", method: "Notifications/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2063,6 +2099,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.UntagResource", method: "Notifications/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2109,6 +2146,7 @@ pub fn update_event_rule(req: UpdateEventRuleRequest) -> UpdateEventRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.UpdateEventRule", method: "Notifications/UpdateEventRule", system: "aws-api", attributes: [("url.template", .Str("/event-rules/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_rule_match(f) }, { res, mode => distilled.json_body<UpdateEventRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2195,7 @@ pub fn update_managed_notification_channel_association(req: UpdateManagedNotific
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.UpdateManagedNotificationChannelAssociation", method: "Notifications/UpdateManagedNotificationChannelAssociation", system: "aws-api", attributes: [("url.template", .Str("/channels/update-managed-notification-channel-association"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managed_notification_channel_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2205,6 +2244,7 @@ pub fn update_notification_configuration(req: UpdateNotificationConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Notifications.UpdateNotificationConfiguration", method: "Notifications/UpdateNotificationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/notification-configurations/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_configuration_match(f) }, { res, mode => distilled.json_body<UpdateNotificationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

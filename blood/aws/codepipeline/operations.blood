@@ -34,6 +34,7 @@ pub fn acknowledge_job(req: AcknowledgeJobInput) -> AcknowledgeJobOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.AcknowledgeJob", method: "CodePipeline/AcknowledgeJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_job_match(f) }, { res, mode => distilled.json_body<AcknowledgeJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn acknowledge_third_party_job(req: AcknowledgeThirdPartyJobInput) -> Acknow
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.AcknowledgeThirdPartyJob", method: "CodePipeline/AcknowledgeThirdPartyJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => acknowledge_third_party_job_match(f) }, { res, mode => distilled.json_body<AcknowledgeThirdPartyJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn create_custom_action_type(req: CreateCustomActionTypeInput) -> CreateCust
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.CreateCustomActionType", method: "CodePipeline/CreateCustomActionType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_action_type_match(f) }, { res, mode => distilled.json_body<CreateCustomActionTypeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn create_pipeline(req: CreatePipelineInput) -> CreatePipelineOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.CreatePipeline", method: "CodePipeline/CreatePipeline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_pipeline_match(f) }, { res, mode => distilled.json_body<CreatePipelineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +218,7 @@ pub fn delete_custom_action_type(req: DeleteCustomActionTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.DeleteCustomActionType", method: "CodePipeline/DeleteCustomActionType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_action_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +252,7 @@ pub fn delete_pipeline(req: DeletePipelineInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.DeletePipeline", method: "CodePipeline/DeletePipeline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pipeline_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn delete_webhook(req: DeleteWebhookInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.DeleteWebhook", method: "CodePipeline/DeleteWebhook", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +325,7 @@ pub fn deregister_webhook_with_third_party(req: DeregisterWebhookWithThirdPartyI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.DeregisterWebhookWithThirdParty", method: "CodePipeline/DeregisterWebhookWithThirdParty", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_webhook_with_third_party_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +363,7 @@ pub fn disable_stage_transition(req: DisableStageTransitionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.DisableStageTransition", method: "CodePipeline/DisableStageTransition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_stage_transition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +401,7 @@ pub fn enable_stage_transition(req: EnableStageTransitionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.EnableStageTransition", method: "CodePipeline/EnableStageTransition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_stage_transition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +441,7 @@ pub fn get_action_type(req: GetActionTypeInput) -> GetActionTypeOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.GetActionType", method: "CodePipeline/GetActionType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_type_match(f) }, { res, mode => distilled.json_body<GetActionTypeOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +478,7 @@ pub fn get_job_details(req: GetJobDetailsInput) -> GetJobDetailsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.GetJobDetails", method: "CodePipeline/GetJobDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["artifactCredentials"], []) }
     match move distilled.execute(op, to, call, { f => get_job_details_match(f) }, { res, mode => distilled.json_body<GetJobDetailsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +516,7 @@ pub fn get_pipeline(req: GetPipelineInput) -> GetPipelineOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.GetPipeline", method: "CodePipeline/GetPipeline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pipeline_match(f) }, { res, mode => distilled.json_body<GetPipelineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -541,6 +554,7 @@ pub fn get_pipeline_execution(req: GetPipelineExecutionInput) -> GetPipelineExec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.GetPipelineExecution", method: "CodePipeline/GetPipelineExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pipeline_execution_match(f) }, { res, mode => distilled.json_body<GetPipelineExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +592,7 @@ pub fn get_pipeline_state(req: GetPipelineStateInput) -> GetPipelineStateOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.GetPipelineState", method: "CodePipeline/GetPipelineState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pipeline_state_match(f) }, { res, mode => distilled.json_body<GetPipelineStateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +633,7 @@ pub fn get_third_party_job_details(req: GetThirdPartyJobDetailsInput) -> GetThir
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.GetThirdPartyJobDetails", method: "CodePipeline/GetThirdPartyJobDetails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["artifactCredentials"], []) }
     match move distilled.execute(op, to, call, { f => get_third_party_job_details_match(f) }, { res, mode => distilled.json_body<GetThirdPartyJobDetailsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +674,7 @@ pub fn list_action_executions(req: ListActionExecutionsInput) -> ListActionExecu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.ListActionExecutions", method: "CodePipeline/ListActionExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_action_executions_match(f) }, { res, mode => distilled.json_body<ListActionExecutionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +746,7 @@ pub fn list_action_types(req: ListActionTypesInput) -> ListActionTypesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.ListActionTypes", method: "CodePipeline/ListActionTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_action_types_match(f) }, { res, mode => distilled.json_body<ListActionTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -802,6 +820,7 @@ pub fn list_deploy_action_execution_targets(req: ListDeployActionExecutionTarget
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.ListDeployActionExecutionTargets", method: "CodePipeline/ListDeployActionExecutionTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deploy_action_execution_targets_match(f) }, { res, mode => distilled.json_body<ListDeployActionExecutionTargetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -877,6 +896,7 @@ pub fn list_pipeline_executions(req: ListPipelineExecutionsInput) -> ListPipelin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.ListPipelineExecutions", method: "CodePipeline/ListPipelineExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pipeline_executions_match(f) }, { res, mode => distilled.json_body<ListPipelineExecutionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +966,7 @@ pub fn list_pipelines(req: ListPipelinesInput) -> ListPipelinesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.ListPipelines", method: "CodePipeline/ListPipelines", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pipelines_match(f) }, { res, mode => distilled.json_body<ListPipelinesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1019,6 +1040,7 @@ pub fn list_rule_executions(req: ListRuleExecutionsInput) -> ListRuleExecutionsO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.ListRuleExecutions", method: "CodePipeline/ListRuleExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rule_executions_match(f) }, { res, mode => distilled.json_body<ListRuleExecutionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1095,6 +1117,7 @@ pub fn list_rule_types(req: ListRuleTypesInput) -> ListRuleTypesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.ListRuleTypes", method: "CodePipeline/ListRuleTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rule_types_match(f) }, { res, mode => distilled.json_body<ListRuleTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1132,6 +1155,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.ListTagsForResource", method: "CodePipeline/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1229,7 @@ pub fn list_webhooks(req: ListWebhooksInput) -> ListWebhooksOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.ListWebhooks", method: "CodePipeline/ListWebhooks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretToken"], []) }
     match move distilled.execute(op, to, call, { f => list_webhooks_match(f) }, { res, mode => distilled.json_body<ListWebhooksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1284,6 +1309,7 @@ pub fn override_stage_condition(req: OverrideStageConditionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.OverrideStageCondition", method: "CodePipeline/OverrideStageCondition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => override_stage_condition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1330,6 +1356,7 @@ pub fn poll_for_jobs(req: PollForJobsInput) -> PollForJobsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.PollForJobs", method: "CodePipeline/PollForJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["artifactCredentials"], []) }
     match move distilled.execute(op, to, call, { f => poll_for_jobs_match(f) }, { res, mode => distilled.json_body<PollForJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1367,6 +1394,7 @@ pub fn poll_for_third_party_jobs(req: PollForThirdPartyJobsInput) -> PollForThir
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.PollForThirdPartyJobs", method: "CodePipeline/PollForThirdPartyJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => poll_for_third_party_jobs_match(f) }, { res, mode => distilled.json_body<PollForThirdPartyJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1406,6 +1434,7 @@ pub fn put_action_revision(req: PutActionRevisionInput) -> PutActionRevisionOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.PutActionRevision", method: "CodePipeline/PutActionRevision", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_action_revision_match(f) }, { res, mode => distilled.json_body<PutActionRevisionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1451,6 +1480,7 @@ pub fn put_approval_result(req: PutApprovalResultInput) -> PutApprovalResultOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.PutApprovalResult", method: "CodePipeline/PutApprovalResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_approval_result_match(f) }, { res, mode => distilled.json_body<PutApprovalResultOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1521,7 @@ pub fn put_job_failure_result(req: PutJobFailureResultInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.PutJobFailureResult", method: "CodePipeline/PutJobFailureResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_job_failure_result_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1532,6 +1563,7 @@ pub fn put_job_success_result(req: PutJobSuccessResultInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.PutJobSuccessResult", method: "CodePipeline/PutJobSuccessResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_job_success_result_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1572,6 +1604,7 @@ pub fn put_third_party_job_failure_result(req: PutThirdPartyJobFailureResultInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.PutThirdPartyJobFailureResult", method: "CodePipeline/PutThirdPartyJobFailureResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_third_party_job_failure_result_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1647,7 @@ pub fn put_third_party_job_success_result(req: PutThirdPartyJobSuccessResultInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.PutThirdPartyJobSuccessResult", method: "CodePipeline/PutThirdPartyJobSuccessResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_third_party_job_success_result_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1669,6 +1703,7 @@ pub fn put_webhook(req: PutWebhookInput) -> PutWebhookOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.PutWebhook", method: "CodePipeline/PutWebhook", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SecretToken"], ["SecretToken"], []) }
     match move distilled.execute(op, to, call, { f => put_webhook_match(f) }, { res, mode => distilled.json_body<PutWebhookOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1744,7 @@ pub fn register_webhook_with_third_party(req: RegisterWebhookWithThirdPartyInput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.RegisterWebhookWithThirdParty", method: "CodePipeline/RegisterWebhookWithThirdParty", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_webhook_with_third_party_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1756,6 +1792,7 @@ pub fn retry_stage_execution(req: RetryStageExecutionInput) -> RetryStageExecuti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.RetryStageExecution", method: "CodePipeline/RetryStageExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => retry_stage_execution_match(f) }, { res, mode => distilled.json_body<RetryStageExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1801,6 +1838,7 @@ pub fn rollback_stage(req: RollbackStageInput) -> RollbackStageOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.RollbackStage", method: "CodePipeline/RollbackStage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_stage_match(f) }, { res, mode => distilled.json_body<RollbackStageOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1846,6 +1884,7 @@ pub fn start_pipeline_execution(req: StartPipelineExecutionInput) -> StartPipeli
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.StartPipelineExecution", method: "CodePipeline/StartPipelineExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_pipeline_execution_match(f) }, { res, mode => distilled.json_body<StartPipelineExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1891,6 +1930,7 @@ pub fn stop_pipeline_execution(req: StopPipelineExecutionInput) -> StopPipelineE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.StopPipelineExecution", method: "CodePipeline/StopPipelineExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_pipeline_execution_match(f) }, { res, mode => distilled.json_body<StopPipelineExecutionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1933,6 +1973,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.TagResource", method: "CodePipeline/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1974,6 +2015,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.UntagResource", method: "CodePipeline/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2013,6 +2055,7 @@ pub fn update_action_type(req: UpdateActionTypeInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.UpdateActionType", method: "CodePipeline/UpdateActionType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_action_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2053,6 +2096,7 @@ pub fn update_pipeline(req: UpdatePipelineInput) -> UpdatePipelineOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CodePipeline.UpdatePipeline", method: "CodePipeline/UpdatePipeline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_pipeline_match(f) }, { res, mode => distilled.json_body<UpdatePipelineOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

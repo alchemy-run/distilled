@@ -26,6 +26,7 @@ pub fn create_asymmetric_encryption_key(req: CreateAsymmetricEncryptionKeyReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateAsymmetricEncryptionKey", method: "AsymmetricEncryptionKeyService/CreateAsymmetricEncryptionKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricEncryptionKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateAsymmetricEncryptionKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn delete_asymmetric_encryption_key(req: DeleteAsymmetricEncryptionKeyReques
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteAsymmetricEncryptionKey", method: "AsymmetricEncryptionKeyService/DeleteAsymmetricEncryptionKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricEncryptionKeys/{keyId}")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteAsymmetricEncryptionKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_asymmetric_encryption_key(req: GetAsymmetricEncryptionKeyRequest) -> 
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetAsymmetricEncryptionKey", method: "AsymmetricEncryptionKeyService/GetAsymmetricEncryptionKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricEncryptionKeys/{keyId}")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetAsymmetricEncryptionKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "AsymmetricEncryptionKeyService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricEncryptionKeys/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn list_asymmetric_encryption_keys(req: ListAsymmetricEncryptionKeysRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAsymmetricEncryptionKeys", method: "AsymmetricEncryptionKeyService/ListAsymmetricEncryptionKeys", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricEncryptionKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAsymmetricEncryptionKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -195,6 +200,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "AsymmetricEncryptionKeyService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricEncryptionKeys/{keyId}/operations")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -251,6 +257,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "AsymmetricEncryptionKeyService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricEncryptionKeys/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -273,6 +280,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "AsymmetricEncryptionKeyService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricEncryptionKeys/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -299,6 +307,7 @@ pub fn update_asymmetric_encryption_key(req: UpdateAsymmetricEncryptionKeyReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAsymmetricEncryptionKey", method: "AsymmetricEncryptionKeyService/UpdateAsymmetricEncryptionKey", system: "yandex-cloud-api", attributes: [("url.template", .Str("/kms/v1/asymmetricEncryptionKeys/{keyId}")), ("yandex_cloud.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAsymmetricEncryptionKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

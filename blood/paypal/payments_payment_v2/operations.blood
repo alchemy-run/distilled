@@ -50,6 +50,7 @@ pub fn authorizations_reauthorize(req: AuthorizationsReauthorizeRequest) -> Auth
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.AuthorizationsReauthorize", method: "PaymentsPaymentV2/AuthorizationsReauthorize", system: "paypal-api", attributes: [("url.template", .Str("/v2/payments/authorizations/{authorization_id}/reauthorize")), ("paypal.authorization_id", .Str(req.authorization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("authorization_id", distilled.to_value(req.authorization_id)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id)), ("Prefer", distilled.told(req.prefer)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorizations_reauthorize_match(f) }, { res, mode => distilled.json_body<AuthorizationsReauthorizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +103,7 @@ pub fn capture_authorization(req: CaptureAuthorizationRequest) -> CaptureAuthori
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.CaptureAuthorization", method: "PaymentsPaymentV2/CaptureAuthorization", system: "paypal-api", attributes: [("url.template", .Str("/v2/payments/authorizations/{authorization_id}/capture")), ("paypal.authorization_id", .Str(req.authorization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("authorization_id", distilled.to_value(req.authorization_id)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id)), ("Prefer", distilled.told(req.prefer)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => capture_authorization_match(f) }, { res, mode => distilled.json_body<CaptureAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +151,7 @@ pub fn find_eligible_methods(req: FindEligibleMethodsRequest) -> FindEligibleMet
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.FindEligibleMethods", method: "PaymentsPaymentV2/FindEligibleMethods", system: "paypal-api", attributes: [("url.template", .Str("/v2/payments/find-eligible-methods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion)), ("User-Agent", distilled.told(req.user_agent)), ("PayPal-Client-Metadata-Id", distilled.told(req.pay_pal_client_metadata_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_eligible_methods_match(f) }, { res, mode => distilled.json_body<FindEligibleMethodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn get_authorization(req: GetAuthorizationRequest) -> GetAuthorizationRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "PayPal.GetAuthorization", method: "PaymentsPaymentV2/GetAuthorization", system: "paypal-api", attributes: [("url.template", .Str("/v2/payments/authorizations/{authorization_id}")), ("paypal.authorization_id", .Str(req.authorization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("authorization_id", distilled.to_value(req.authorization_id)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_authorization_match(f) }, { res, mode => distilled.json_body<GetAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +208,7 @@ pub fn get_capture(req: GetCaptureRequest) -> GetCaptureResponse
     distilled.push_label(mut target, "capture_id", req.capture_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetCapture", method: "PaymentsPaymentV2/GetCapture", system: "paypal-api", attributes: [("url.template", .Str("/v2/payments/captures/{capture_id}")), ("paypal.capture_id", .Str(req.capture_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("capture_id", distilled.to_value(req.capture_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capture_match(f) }, { res, mode => distilled.json_body<GetCaptureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn get_refund(req: GetRefundRequest) -> GetRefundResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "PayPal.GetRefund", method: "PaymentsPaymentV2/GetRefund", system: "paypal-api", attributes: [("url.template", .Str("/v2/payments/refunds/{refund_id}")), ("paypal.refund_id", .Str(req.refund_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("refund_id", distilled.to_value(req.refund_id)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_refund_match(f) }, { res, mode => distilled.json_body<GetRefundResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -284,6 +290,7 @@ pub fn refund_capture(req: RefundCaptureRequest) -> RefundCaptureResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.RefundCapture", method: "PaymentsPaymentV2/RefundCapture", system: "paypal-api", attributes: [("url.template", .Str("/v2/payments/captures/{capture_id}/refund")), ("paypal.capture_id", .Str(req.capture_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("capture_id", distilled.to_value(req.capture_id)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id)), ("Prefer", distilled.told(req.prefer)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion))], [], [], []) }
     match move distilled.execute(op, to, call, { f => refund_capture_match(f) }, { res, mode => distilled.json_body<RefundCaptureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +333,7 @@ pub fn void_authorization(req: VoidAuthorizationRequest) -> VoidAuthorizationRes
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "PayPal.VoidAuthorization", method: "PaymentsPaymentV2/VoidAuthorization", system: "paypal-api", attributes: [("url.template", .Str("/v2/payments/authorizations/{authorization_id}/void")), ("paypal.authorization_id", .Str(req.authorization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("authorization_id", distilled.to_value(req.authorization_id)), ("PayPal-Auth-Assertion", distilled.told(req.pay_pal_auth_assertion)), ("PayPal-Request-Id", distilled.told(req.pay_pal_request_id)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => void_authorization_match(f) }, { res, mode => distilled.json_body<VoidAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

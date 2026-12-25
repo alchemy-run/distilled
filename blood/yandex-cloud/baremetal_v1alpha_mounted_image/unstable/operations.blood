@@ -22,6 +22,7 @@ pub fn create_mounted_image(req: CreateMountedImageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateMountedImage", method: "MountedImageService/CreateMountedImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/mountedImages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_mounted_image(req: DeleteMountedImageRequest) -> ()
     distilled.push_label(mut target, "serverId", req.server_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteMountedImage", method: "MountedImageService/DeleteMountedImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/mountedImages/{serverId}")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -52,6 +54,7 @@ pub fn get_mounted_image(req: GetMountedImageRequest) -> GetMountedImageResponse
     distilled.push_label(mut target, "serverId", req.server_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetMountedImage", method: "MountedImageService/GetMountedImage", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v1alpha/mountedImages/{serverId}")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetMountedImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

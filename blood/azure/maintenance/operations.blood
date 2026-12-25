@@ -26,6 +26,7 @@ pub fn apply_updates_create_or_update(req: ApplyUpdatesCreateOrUpdateRequest) ->
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Maintenance.ApplyUpdatesCreateOrUpdate", method: "Maintenance/ApplyUpdatesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplyUpdatesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn apply_updates_create_or_update_parent(req: ApplyUpdatesCreateOrUpdatePare
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Maintenance.ApplyUpdatesCreateOrUpdateParent", method: "Maintenance/ApplyUpdatesCreateOrUpdateParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/default")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_parent_type", .Str(req.resource_parent_type.clone())), ("azure.resource_parent_name", .Str(req.resource_parent_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceParentType", distilled.to_value(req.resource_parent_type)), ("resourceParentName", distilled.to_value(req.resource_parent_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplyUpdatesCreateOrUpdateParentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn configuration_assignments_create_or_update(req: ConfigurationAssignmentsC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Maintenance.ConfigurationAssignmentsCreateOrUpdate", method: "Maintenance/ConfigurationAssignmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationAssignmentsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -125,6 +128,7 @@ pub fn configuration_assignments_create_or_update_parent(req: ConfigurationAssig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Maintenance.ConfigurationAssignmentsCreateOrUpdateParent", method: "Maintenance/ConfigurationAssignmentsCreateOrUpdateParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_parent_type", .Str(req.resource_parent_type.clone())), ("azure.resource_parent_name", .Str(req.resource_parent_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceParentType", distilled.to_value(req.resource_parent_type)), ("resourceParentName", distilled.to_value(req.resource_parent_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationAssignmentsCreateOrUpdateParentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -152,6 +156,7 @@ pub fn configuration_assignments_for_resource_group_create_or_update(req: Config
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Maintenance.ConfigurationAssignmentsForResourceGroupCreateOrUpdate", method: "Maintenance/ConfigurationAssignmentsForResourceGroupCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationAssignmentsForResourceGroupCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -177,6 +182,7 @@ pub fn configuration_assignments_for_subscriptions_create_or_update(req: Configu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Maintenance.ConfigurationAssignmentsForSubscriptionsCreateOrUpdate", method: "Maintenance/ConfigurationAssignmentsForSubscriptionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationAssignmentsForSubscriptionsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -203,6 +209,7 @@ pub fn delete_configuration_assignment(req: DeleteConfigurationAssignmentRequest
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Maintenance.DeleteConfigurationAssignment", method: "Maintenance/DeleteConfigurationAssignment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteConfigurationAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -233,6 +240,7 @@ pub fn delete_configuration_assignment_parent(req: DeleteConfigurationAssignment
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Maintenance.DeleteConfigurationAssignmentParent", method: "Maintenance/DeleteConfigurationAssignmentParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_parent_type", .Str(req.resource_parent_type.clone())), ("azure.resource_parent_name", .Str(req.resource_parent_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceParentType", distilled.to_value(req.resource_parent_type)), ("resourceParentName", distilled.to_value(req.resource_parent_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteConfigurationAssignmentParentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -253,6 +261,7 @@ pub fn delete_configuration_assignments_for_resource_group(req: DeleteConfigurat
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Maintenance.DeleteConfigurationAssignmentsForResourceGroup", method: "Maintenance/DeleteConfigurationAssignmentsForResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteConfigurationAssignmentsForResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -271,6 +280,7 @@ pub fn delete_configuration_assignments_for_subscription(req: DeleteConfiguratio
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Maintenance.DeleteConfigurationAssignmentsForSubscription", method: "Maintenance/DeleteConfigurationAssignmentsForSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteConfigurationAssignmentsForSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -291,6 +301,7 @@ pub fn delete_maintenance_configuration(req: DeleteMaintenanceConfigurationReque
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Maintenance.DeleteMaintenanceConfiguration", method: "Maintenance/DeleteMaintenanceConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Maintenance/maintenanceConfigurations/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeleteMaintenanceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -317,6 +328,7 @@ pub fn get_apply_update(req: GetApplyUpdateRequest) -> GetApplyUpdateResponse
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.GetApplyUpdate", method: "Maintenance/GetApplyUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.apply_update_name", .Str(req.apply_update_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("applyUpdateName", distilled.to_value(req.apply_update_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApplyUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -347,6 +359,7 @@ pub fn get_apply_update_parent(req: GetApplyUpdateParentRequest) -> GetApplyUpda
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.GetApplyUpdateParent", method: "Maintenance/GetApplyUpdateParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/applyUpdates/{applyUpdateName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_parent_type", .Str(req.resource_parent_type.clone())), ("azure.resource_parent_name", .Str(req.resource_parent_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.apply_update_name", .Str(req.apply_update_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceParentType", distilled.to_value(req.resource_parent_type)), ("resourceParentName", distilled.to_value(req.resource_parent_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("applyUpdateName", distilled.to_value(req.apply_update_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApplyUpdateParentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -373,6 +386,7 @@ pub fn get_configuration_assignment(req: GetConfigurationAssignmentRequest) -> G
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.GetConfigurationAssignment", method: "Maintenance/GetConfigurationAssignment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationAssignmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -403,6 +417,7 @@ pub fn get_configuration_assignment_parent(req: GetConfigurationAssignmentParent
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.GetConfigurationAssignmentParent", method: "Maintenance/GetConfigurationAssignmentParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_parent_type", .Str(req.resource_parent_type.clone())), ("azure.resource_parent_name", .Str(req.resource_parent_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceParentType", distilled.to_value(req.resource_parent_type)), ("resourceParentName", distilled.to_value(req.resource_parent_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationAssignmentParentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -423,6 +438,7 @@ pub fn get_configuration_assignments_for_resource_group(req: GetConfigurationAss
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.GetConfigurationAssignmentsForResourceGroup", method: "Maintenance/GetConfigurationAssignmentsForResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationAssignmentsForResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -442,6 +458,7 @@ pub fn get_configuration_assignments_for_subscription(req: GetConfigurationAssig
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.GetConfigurationAssignmentsForSubscription", method: "Maintenance/GetConfigurationAssignmentsForSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConfigurationAssignmentsForSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -462,6 +479,7 @@ pub fn get_maintenance_configuration(req: GetMaintenanceConfigurationRequest) ->
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.GetMaintenanceConfiguration", method: "Maintenance/GetMaintenanceConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Maintenance/maintenanceConfigurations/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMaintenanceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -480,6 +498,7 @@ pub fn get_public_maintenance_configuration(req: GetPublicMaintenanceConfigurati
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.GetPublicMaintenanceConfiguration", method: "Maintenance/GetPublicMaintenanceConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Maintenance/publicMaintenanceConfigurations/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPublicMaintenanceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -509,6 +528,7 @@ pub fn list_configuration_assignment_parent(req: ListConfigurationAssignmentPare
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.ListConfigurationAssignmentParent", method: "Maintenance/ListConfigurationAssignmentParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_parent_type", .Str(req.resource_parent_type.clone())), ("azure.resource_parent_name", .Str(req.resource_parent_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceParentType", distilled.to_value(req.resource_parent_type)), ("resourceParentName", distilled.to_value(req.resource_parent_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListConfigurationAssignmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -534,6 +554,7 @@ pub fn list_configuration_assignments(req: ListConfigurationAssignmentsRequest) 
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.ListConfigurationAssignments", method: "Maintenance/ListConfigurationAssignments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/configurationAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListConfigurationAssignmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -552,6 +573,7 @@ pub fn list_configuration_assignments_within_subscription(req: ListConfiguration
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.ListConfigurationAssignmentsWithinSubscription", method: "Maintenance/ListConfigurationAssignmentsWithinSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Maintenance/configurationAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListConfigurationAssignmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -569,6 +591,7 @@ pub fn list_maintenance_configurations(req: ListMaintenanceConfigurationsRequest
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.ListMaintenanceConfigurations", method: "Maintenance/ListMaintenanceConfigurations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Maintenance/maintenanceConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListMaintenanceConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -588,6 +611,7 @@ pub fn list_maintenance_configurations_for_resource_group(req: ListMaintenanceCo
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.ListMaintenanceConfigurationsForResourceGroup", method: "Maintenance/ListMaintenanceConfigurationsForResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Maintenance/maintenanceConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListMaintenanceConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -604,6 +628,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationsListResult
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.ListOperations", method: "Maintenance/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Maintenance/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -621,6 +646,7 @@ pub fn list_public_maintenance_configurations(req: ListPublicMaintenanceConfigur
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.ListPublicMaintenanceConfigurations", method: "Maintenance/ListPublicMaintenanceConfigurations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Maintenance/publicMaintenanceConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListMaintenanceConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -650,6 +676,7 @@ pub fn list_update_parent(req: ListUpdateParentRequest) -> ListUpdatesResult
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.ListUpdateParent", method: "Maintenance/ListUpdateParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceParentType}/{resourceParentName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/updates")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_parent_type", .Str(req.resource_parent_type.clone())), ("azure.resource_parent_name", .Str(req.resource_parent_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceParentType", distilled.to_value(req.resource_parent_type)), ("resourceParentName", distilled.to_value(req.resource_parent_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListUpdatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -675,6 +702,7 @@ pub fn list_updates(req: ListUpdatesRequest) -> ListUpdatesResult
     distilled.push_query(mut target, "api-version", "2023-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Maintenance.ListUpdates", method: "Maintenance/ListUpdates", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/{providerName}/{resourceType}/{resourceName}/providers/Microsoft.Maintenance/updates")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.provider_name", .Str(req.provider_name.clone())), ("azure.resource_type", .Str(req.resource_type.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("providerName", distilled.to_value(req.provider_name)), ("resourceType", distilled.to_value(req.resource_type)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListUpdatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -703,6 +731,7 @@ pub fn maintenance_configurations_create_or_update(req: MaintenanceConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Maintenance.MaintenanceConfigurationsCreateOrUpdate", method: "Maintenance/MaintenanceConfigurationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Maintenance/maintenanceConfigurations/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MaintenanceConfigurationsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -730,6 +759,7 @@ pub fn update_configuration_assignments_for_resource_group(req: UpdateConfigurat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Maintenance.UpdateConfigurationAssignmentsForResourceGroup", method: "Maintenance/UpdateConfigurationAssignmentsForResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateConfigurationAssignmentsForResourceGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -755,6 +785,7 @@ pub fn update_configuration_assignments_for_subscription(req: UpdateConfiguratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Maintenance.UpdateConfigurationAssignmentsForSubscription", method: "Maintenance/UpdateConfigurationAssignmentsForSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Maintenance/configurationAssignments/{configurationAssignmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.configuration_assignment_name", .Str(req.configuration_assignment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("configurationAssignmentName", distilled.to_value(req.configuration_assignment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateConfigurationAssignmentsForSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -783,6 +814,7 @@ pub fn update_maintenance_configuration(req: UpdateMaintenanceConfigurationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Maintenance.UpdateMaintenanceConfiguration", method: "Maintenance/UpdateMaintenanceConfiguration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.Maintenance/maintenanceConfigurations/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Maintenance")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateMaintenanceConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

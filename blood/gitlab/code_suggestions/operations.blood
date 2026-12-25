@@ -29,6 +29,7 @@ pub fn create_code_suggestions_completion(req: CreateCodeSuggestionsCompletionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateCodeSuggestionsCompletion", method: "GitLabCodeSuggestions/CreateCodeSuggestionsCompletion", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/code_suggestions/completions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn create_code_suggestions_connection_detail(req: CreateCodeSuggestionsConne
     let target: str = "/api/v4/code_suggestions/connection_details"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateCodeSuggestionsConnectionDetail", method: "GitLabCodeSuggestions/CreateCodeSuggestionsConnectionDetail", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/code_suggestions/connection_details"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn create_code_suggestions_direct_access(req: CreateCodeSuggestionsDirectAcc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateCodeSuggestionsDirectAccess", method: "GitLabCodeSuggestions/CreateCodeSuggestionsDirectAccess", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/code_suggestions/direct_access"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn create_code_suggestions_enabled(req: CreateCodeSuggestionsEnabledRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateCodeSuggestionsEnabled", method: "GitLabCodeSuggestions/CreateCodeSuggestionsEnabled", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/code_suggestions/enabled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

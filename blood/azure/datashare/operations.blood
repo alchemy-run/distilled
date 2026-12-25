@@ -25,6 +25,7 @@ pub fn activate_email_registration_email(req: ActivateEmailRegistrationEmailRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.ActivateEmailRegistrationEmail", method: "Datashare/ActivateEmailRegistrationEmail", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataShare/locations/{location}/activateEmail")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EmailRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn cancel_share_subscription_synchronization(req: CancelShareSubscriptionSyn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.CancelShareSubscriptionSynchronization", method: "Datashare/CancelShareSubscriptionSynchronization", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/cancelSynchronization")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ShareSubscriptionSynchronization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn create_account(req: CreateAccountRequest) -> CreateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.CreateAccount", method: "Datashare/CreateAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +113,7 @@ pub fn create_data_set(req: CreateDataSetRequest) -> DataSet
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.CreateDataSet", method: "Datashare/CreateDataSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/dataSets/{dataSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.data_set_name", .Str(req.data_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("dataSetName", distilled.to_value(req.data_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn create_data_set_mapping(req: CreateDataSetMappingRequest) -> DataSetMappi
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.CreateDataSetMapping", method: "Datashare/CreateDataSetMapping", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/dataSetMappings/{dataSetMappingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone())), ("azure.data_set_mapping_name", .Str(req.data_set_mapping_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("dataSetMappingName", distilled.to_value(req.data_set_mapping_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataSetMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn create_invitation(req: CreateInvitationRequest) -> CreateInvitationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.CreateInvitation", method: "Datashare/CreateInvitation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/invitations/{invitationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.invitation_name", .Str(req.invitation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("invitationName", distilled.to_value(req.invitation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn create_share(req: CreateShareRequest) -> CreateShareResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.CreateShare", method: "Datashare/CreateShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -224,6 +231,7 @@ pub fn create_share_subscription(req: CreateShareSubscriptionRequest) -> CreateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.CreateShareSubscription", method: "Datashare/CreateShareSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateShareSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -251,6 +259,7 @@ pub fn create_synchronization_settings(req: CreateSynchronizationSettingsRequest
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.CreateSynchronizationSettings", method: "Datashare/CreateSynchronizationSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/synchronizationSettings/{synchronizationSettingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.synchronization_setting_name", .Str(req.synchronization_setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("synchronizationSettingName", distilled.to_value(req.synchronization_setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledSynchronizationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -278,6 +287,7 @@ pub fn create_trigger(req: CreateTriggerRequest) -> ScheduledTrigger
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.CreateTrigger", method: "Datashare/CreateTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/triggers/{triggerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -298,6 +308,7 @@ pub fn delete_account(req: DeleteAccountRequest) -> OperationResponse
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datashare.DeleteAccount", method: "Datashare/DeleteAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -322,6 +333,7 @@ pub fn delete_data_set(req: DeleteDataSetRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datashare.DeleteDataSet", method: "Datashare/DeleteDataSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/dataSets/{dataSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.data_set_name", .Str(req.data_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("dataSetName", distilled.to_value(req.data_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -346,6 +358,7 @@ pub fn delete_data_set_mapping(req: DeleteDataSetMappingRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datashare.DeleteDataSetMapping", method: "Datashare/DeleteDataSetMapping", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/dataSetMappings/{dataSetMappingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone())), ("azure.data_set_mapping_name", .Str(req.data_set_mapping_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("dataSetMappingName", distilled.to_value(req.data_set_mapping_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -370,6 +383,7 @@ pub fn delete_invitation(req: DeleteInvitationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datashare.DeleteInvitation", method: "Datashare/DeleteInvitation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/invitations/{invitationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.invitation_name", .Str(req.invitation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("invitationName", distilled.to_value(req.invitation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -392,6 +406,7 @@ pub fn delete_share(req: DeleteShareRequest) -> OperationResponse
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datashare.DeleteShare", method: "Datashare/DeleteShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -414,6 +429,7 @@ pub fn delete_share_subscription(req: DeleteShareSubscriptionRequest) -> Operati
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datashare.DeleteShareSubscription", method: "Datashare/DeleteShareSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -438,6 +454,7 @@ pub fn delete_synchronization_settings(req: DeleteSynchronizationSettingsRequest
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datashare.DeleteSynchronizationSettings", method: "Datashare/DeleteSynchronizationSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/synchronizationSettings/{synchronizationSettingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.synchronization_setting_name", .Str(req.synchronization_setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("synchronizationSettingName", distilled.to_value(req.synchronization_setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -462,6 +479,7 @@ pub fn delete_trigger(req: DeleteTriggerRequest) -> OperationResponse
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Datashare.DeleteTrigger", method: "Datashare/DeleteTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/triggers/{triggerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -482,6 +500,7 @@ pub fn get_account(req: GetAccountRequest) -> GetAccountResponse
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetAccount", method: "Datashare/GetAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -500,6 +519,7 @@ pub fn get_consumer_invitation(req: GetConsumerInvitationRequest) -> GetConsumer
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetConsumerInvitation", method: "Datashare/GetConsumerInvitation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataShare/locations/{location}/consumerInvitations/{invitationId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.location", .Str(req.location.clone())), ("azure.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("invitationId", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConsumerInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -524,6 +544,7 @@ pub fn get_data_set(req: GetDataSetRequest) -> DataSet
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetDataSet", method: "Datashare/GetDataSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/dataSets/{dataSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.data_set_name", .Str(req.data_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("dataSetName", distilled.to_value(req.data_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -548,6 +569,7 @@ pub fn get_data_set_mapping(req: GetDataSetMappingRequest) -> DataSetMapping
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetDataSetMapping", method: "Datashare/GetDataSetMapping", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/dataSetMappings/{dataSetMappingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone())), ("azure.data_set_mapping_name", .Str(req.data_set_mapping_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("dataSetMappingName", distilled.to_value(req.data_set_mapping_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataSetMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -572,6 +594,7 @@ pub fn get_invitation(req: GetInvitationRequest) -> GetInvitationResponse
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetInvitation", method: "Datashare/GetInvitation", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/invitations/{invitationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.invitation_name", .Str(req.invitation_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("invitationName", distilled.to_value(req.invitation_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -596,6 +619,7 @@ pub fn get_provider_share_subscription_by_share(req: GetProviderShareSubscriptio
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetProviderShareSubscriptionByShare", method: "Datashare/GetProviderShareSubscriptionByShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/providerShareSubscriptions/{providerShareSubscriptionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.provider_share_subscription_id", .Str(req.provider_share_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("providerShareSubscriptionId", distilled.to_value(req.provider_share_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProviderShareSubscriptionByShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -618,6 +642,7 @@ pub fn get_share(req: GetShareRequest) -> GetShareResponse
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetShare", method: "Datashare/GetShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -640,6 +665,7 @@ pub fn get_share_subscription(req: GetShareSubscriptionRequest) -> GetShareSubsc
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetShareSubscription", method: "Datashare/GetShareSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetShareSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -664,6 +690,7 @@ pub fn get_synchronization_settings(req: GetSynchronizationSettingsRequest) -> S
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetSynchronizationSettings", method: "Datashare/GetSynchronizationSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/synchronizationSettings/{synchronizationSettingName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.synchronization_setting_name", .Str(req.synchronization_setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("synchronizationSettingName", distilled.to_value(req.synchronization_setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledSynchronizationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -688,6 +715,7 @@ pub fn get_trigger(req: GetTriggerRequest) -> ScheduledTrigger
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Datashare.GetTrigger", method: "Datashare/GetTrigger", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/triggers/{triggerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone())), ("azure.trigger_name", .Str(req.trigger_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("triggerName", distilled.to_value(req.trigger_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScheduledTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -711,6 +739,7 @@ pub fn list_account_by_resource_group(req: ListAccountByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListAccountByResourceGroup", method: "Datashare/ListAccountByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -766,6 +795,7 @@ pub fn list_account_by_subscription(req: ListAccountBySubscriptionRequest) -> Ac
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListAccountBySubscription", method: "Datashare/ListAccountBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DataShare/accounts")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccountList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -819,6 +849,7 @@ pub fn list_consumer_invitation_invitations(req: ListConsumerInvitationInvitatio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListConsumerInvitationInvitations", method: "Datashare/ListConsumerInvitationInvitations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataShare/listInvitations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConsumerInvitationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -880,6 +911,7 @@ pub fn list_consumer_source_data_set_by_share_subscription(req: ListConsumerSour
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListConsumerSourceDataSetByShareSubscription", method: "Datashare/ListConsumerSourceDataSetByShareSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/consumerSourceDataSets")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConsumerSourceDataSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -947,6 +979,7 @@ pub fn list_data_set_by_share(req: ListDataSetByShareRequest) -> DataSetList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListDataSetByShare", method: "Datashare/ListDataSetByShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/dataSets")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1014,6 +1047,7 @@ pub fn list_data_set_mapping_by_share_subscription(req: ListDataSetMappingByShar
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListDataSetMappingByShareSubscription", method: "Datashare/ListDataSetMappingByShareSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/dataSetMappings")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DataSetMappingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1081,6 +1115,7 @@ pub fn list_invitation_by_share(req: ListInvitationByShareRequest) -> Invitation
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListInvitationByShare", method: "Datashare/ListInvitationByShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/invitations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<InvitationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1131,6 +1166,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListOperations", method: "Datashare/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataShare/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1193,6 +1229,7 @@ pub fn list_provider_share_subscription_by_share(req: ListProviderShareSubscript
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListProviderShareSubscriptionByShare", method: "Datashare/ListProviderShareSubscriptionByShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/providerShareSubscriptions")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProviderShareSubscriptionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1258,6 +1295,7 @@ pub fn list_share_by_account(req: ListShareByAccountRequest) -> ShareList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListShareByAccount", method: "Datashare/ListShareByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ShareList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1323,6 +1361,7 @@ pub fn list_share_subscription_by_account(req: ListShareSubscriptionByAccountReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListShareSubscriptionByAccount", method: "Datashare/ListShareSubscriptionByAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ShareSubscriptionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1385,6 +1424,7 @@ pub fn list_share_subscription_source_share_synchronization_settings(req: ListSh
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListShareSubscriptionSourceShareSynchronizationSettings", method: "Datashare/ListShareSubscriptionSourceShareSynchronizationSettings", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/listSourceShareSynchronizationSettings")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SourceShareSynchronizationSettingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1459,6 +1499,7 @@ pub fn list_share_subscription_synchronization_details(req: ListShareSubscriptio
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListShareSubscriptionSynchronizationDetails", method: "Datashare/ListShareSubscriptionSynchronizationDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/listSynchronizationDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SynchronizationDetailsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1526,6 +1567,7 @@ pub fn list_share_subscription_synchronizations(req: ListShareSubscriptionSynchr
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListShareSubscriptionSynchronizations", method: "Datashare/ListShareSubscriptionSynchronizations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/listSynchronizations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ShareSubscriptionSynchronizationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1607,6 +1649,7 @@ pub fn list_share_synchronization_details(req: ListShareSynchronizationDetailsRe
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListShareSynchronizationDetails", method: "Datashare/ListShareSynchronizationDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/listSynchronizationDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SynchronizationDetailsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1674,6 +1717,7 @@ pub fn list_share_synchronizations(req: ListShareSynchronizationsRequest) -> Sha
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListShareSynchronizations", method: "Datashare/ListShareSynchronizations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/listSynchronizations")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("$$skipToken", distilled.told(req.skip_token)), ("$$filter", distilled.told(req.filter)), ("$$orderby", distilled.told(req.orderby)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ShareSynchronizationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1735,6 +1779,7 @@ pub fn list_synchronization_settings_by_share(req: ListSynchronizationSettingsBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListSynchronizationSettingsByShare", method: "Datashare/ListSynchronizationSettingsByShare", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/synchronizationSettings")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SynchronizationSettingList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1796,6 +1841,7 @@ pub fn list_trigger_by_share_subscription(req: ListTriggerByShareSubscriptionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Datashare.ListTriggerByShareSubscription", method: "Datashare/ListTriggerByShareSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/triggers")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TriggerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1862,6 +1908,7 @@ pub fn provider_share_subscriptions_adjust(req: ProviderShareSubscriptionsAdjust
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.ProviderShareSubscriptionsAdjust", method: "Datashare/ProviderShareSubscriptionsAdjust", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/providerShareSubscriptions/{providerShareSubscriptionId}/adjust")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.provider_share_subscription_id", .Str(req.provider_share_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("providerShareSubscriptionId", distilled.to_value(req.provider_share_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProviderShareSubscriptionsAdjustResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1894,6 +1941,7 @@ pub fn provider_share_subscriptions_reinstate(req: ProviderShareSubscriptionsRei
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.ProviderShareSubscriptionsReinstate", method: "Datashare/ProviderShareSubscriptionsReinstate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/providerShareSubscriptions/{providerShareSubscriptionId}/reinstate")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.provider_share_subscription_id", .Str(req.provider_share_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("providerShareSubscriptionId", distilled.to_value(req.provider_share_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProviderShareSubscriptionsReinstateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1912,6 +1960,7 @@ pub fn register_email_registration_email(req: RegisterEmailRegistrationEmailRequ
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datashare.RegisterEmailRegistrationEmail", method: "Datashare/RegisterEmailRegistrationEmail", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataShare/locations/{location}/registerEmail")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EmailRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1935,6 +1984,7 @@ pub fn reject_consumer_invitation_invitation(req: RejectConsumerInvitationInvita
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.RejectConsumerInvitationInvitation", method: "Datashare/RejectConsumerInvitationInvitation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DataShare/locations/{location}/rejectInvitation")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RejectConsumerInvitationInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1960,6 +2010,7 @@ pub fn revoke_provider_share_subscription(req: RevokeProviderShareSubscriptionRe
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Datashare.RevokeProviderShareSubscription", method: "Datashare/RevokeProviderShareSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shares/{shareName}/providerShareSubscriptions/{providerShareSubscriptionId}/revoke")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_name", .Str(req.share_name.clone())), ("azure.provider_share_subscription_id", .Str(req.provider_share_subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareName", distilled.to_value(req.share_name)), ("providerShareSubscriptionId", distilled.to_value(req.provider_share_subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RevokeProviderShareSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1989,6 +2040,7 @@ pub fn share_subscriptions_synchronize(req: ShareSubscriptionsSynchronizeRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.ShareSubscriptionsSynchronize", method: "Datashare/ShareSubscriptionsSynchronize", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}/shareSubscriptions/{shareSubscriptionName}/synchronize")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone())), ("azure.share_subscription_name", .Str(req.share_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name)), ("shareSubscriptionName", distilled.to_value(req.share_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ShareSubscriptionSynchronization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2015,6 +2067,7 @@ pub fn update_account(req: UpdateAccountRequest) -> UpdateAccountResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Datashare.UpdateAccount", method: "Datashare/UpdateAccount", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DataShare/accounts/{accountName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DataShare")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.account_name", .Str(req.account_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("accountName", distilled.to_value(req.account_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

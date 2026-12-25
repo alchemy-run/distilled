@@ -39,6 +39,7 @@ pub fn add_atlassian_team(req: AddAtlassianTeamRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}/team/atlassian"))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.AddAtlassianTeam", method: "Jira/AddAtlassianTeam", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_atlassian_team_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn add_gadget(req: AddGadgetRequest) -> DashboardGadgetOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/dashboard/{dashboardId}/gadget"))]
     distilled.set_fact(mut facts, "jira.dashboard_id", .Int(req.dashboard_id))
     let op = described(distilled.Operation { name: "Jira.AddGadget", method: "Jira/AddGadget", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_gadget_match(f) }, { res, mode => distilled.json_body<DashboardGadgetOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn add_policy_to_projects(req: AddPolicyToProjectsRequest) -> BulkPolicyOper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.AddPolicyToProjects", method: "Jira/AddPolicyToProjects", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/policies/{policyId}/apply")), ("jira.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_policy_to_projects_match(f) }, { res, mode => distilled.json_body<BulkPolicyOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -158,6 +161,7 @@ pub fn add_security_level(req: AddSecurityLevelRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.AddSecurityLevel", method: "Jira/AddSecurityLevel", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/{schemeId}/level")), ("jira.scheme_id", .Str(req.scheme_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemeId", distilled.to_value(req.scheme_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_security_level_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn add_security_level_members(req: AddSecurityLevelMembersRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.AddSecurityLevelMembers", method: "Jira/AddSecurityLevelMembers", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member")), ("jira.scheme_id", .Str(req.scheme_id.clone())), ("jira.level_id", .Str(req.level_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemeId", distilled.to_value(req.scheme_id)), ("levelId", distilled.to_value(req.level_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_security_level_members_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +247,7 @@ pub fn archive_issues(req: ArchiveIssuesRequest) -> IssueArchivalSyncResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.ArchiveIssues", method: "Jira/ArchiveIssues", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issue/archive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_issues_match(f) }, { res, mode => distilled.json_body<IssueArchivalSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +291,7 @@ pub fn archive_issues_async(req: ArchiveIssuesAsyncRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.ArchiveIssuesAsync", method: "Jira/ArchiveIssuesAsync", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issue/archive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_issues_async_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +322,7 @@ pub fn archive_plan(req: ArchivePlanRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}/archive"))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.ArchivePlan", method: "Jira/ArchivePlan", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => archive_plan_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +353,7 @@ pub fn associate_projects_to_field_association_schemes(req: AssociateProjectsToF
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.AssociateProjectsToFieldAssociationSchemes", method: "Jira/AssociateProjectsToFieldAssociationSchemes", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/config/fieldschemes/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_projects_to_field_association_schemes_match(f) }, { res, mode => distilled.json_body<FieldSchemeToProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +393,7 @@ pub fn associate_schemes_to_projects(req: AssociateSchemesToProjectsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.AssociateSchemesToProjects", method: "Jira/AssociateSchemesToProjects", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/project"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_schemes_to_projects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +444,7 @@ pub fn bulk_delete_worklogs(req: BulkDeleteWorklogsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Jira.BulkDeleteWorklogs", method: "Jira/BulkDeleteWorklogs", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issue/{issueIdOrKey}/worklog")), ("jira.issue_id_or_key", .Str(req.issue_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issueIdOrKey", distilled.to_value(req.issue_id_or_key)), ("adjustEstimate", distilled.told(req.adjust_estimate)), ("overrideEditableFlag", distilled.told(req.override_editable_flag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_delete_worklogs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +480,7 @@ pub fn bulk_edit_dashboards(req: BulkEditDashboardsRequest) -> BulkEditShareable
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.BulkEditDashboards", method: "Jira/BulkEditDashboards", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/dashboard/bulk/edit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_dashboards_match(f) }, { res, mode => distilled.json_body<BulkEditShareableEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +524,7 @@ pub fn bulk_get_groups(req: BulkGetGroupsRequest) -> PageBeanGroupDetails
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.BulkGetGroups", method: "Jira/BulkGetGroups", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/group/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("groupId", distilled.told(req.group_id)), ("groupName", distilled.told(req.group_name)), ("accessType", distilled.told(req.access_type)), ("applicationKey", distilled.told(req.application_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_get_groups_match(f) }, { res, mode => distilled.json_body<PageBeanGroupDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +596,7 @@ pub fn bulk_get_users(req: BulkGetUsersRequest) -> PageBeanUser
     for item in req.account_id { distilled.push_query(mut target, "accountId", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.BulkGetUsers", method: "Jira/BulkGetUsers", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/user/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("username", distilled.told(req.username)), ("key", distilled.told(req.key)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_get_users_match(f) }, { res, mode => distilled.json_body<PageBeanUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +667,7 @@ pub fn bulk_get_users_migration(req: BulkGetUsersMigrationRequest) -> Vec<UserMi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.BulkGetUsersMigration", method: "Jira/BulkGetUsersMigration", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/user/bulk/migration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("username", distilled.told(req.username)), ("key", distilled.told(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_get_users_migration_match(f) }, { res, mode => distilled.json_body<Vec<UserMigrationBean>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -705,6 +720,7 @@ pub fn bulk_move_worklogs(req: BulkMoveWorklogsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.BulkMoveWorklogs", method: "Jira/BulkMoveWorklogs", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issue/{issueIdOrKey}/worklog/move")), ("jira.issue_id_or_key", .Str(req.issue_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issueIdOrKey", distilled.to_value(req.issue_id_or_key)), ("adjustEstimate", distilled.told(req.adjust_estimate)), ("overrideEditableFlag", distilled.told(req.override_editable_flag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_move_worklogs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +749,7 @@ pub fn cancel_task(req: CancelTaskRequest) -> ()
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Jira.CancelTask", method: "Jira/CancelTask", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/task/{taskId}/cancel")), ("jira.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +788,7 @@ pub fn change_filter_owner(req: ChangeFilterOwnerRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/filter/{id}/owner"))]
     distilled.set_fact(mut facts, "jira.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Jira.ChangeFilterOwner", method: "Jira/ChangeFilterOwner", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_filter_owner_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +828,7 @@ pub fn clone_field_association_scheme(req: CloneFieldAssociationSchemeRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/config/fieldschemes/{id}/clone"))]
     distilled.set_fact(mut facts, "jira.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Jira.CloneFieldAssociationScheme", method: "Jira/CloneFieldAssociationScheme", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clone_field_association_scheme_match(f) }, { res, mode => distilled.json_body<CreateFieldAssociationSchemeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -851,6 +870,7 @@ pub fn copy_dashboard(req: CopyDashboardRequest) -> DashboardOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.CopyDashboard", method: "Jira/CopyDashboard", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/dashboard/{id}/copy")), ("jira.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("extendAdminPermissions", distilled.told(req.extend_admin_permissions))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -886,6 +906,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> DashboardOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.CreateDashboard", method: "Jira/CreateDashboard", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/dashboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("extendAdminPermissions", distilled.told(req.extend_admin_permissions))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +944,7 @@ pub fn create_field_association_scheme(req: CreateFieldAssociationSchemeRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.CreateFieldAssociationScheme", method: "Jira/CreateFieldAssociationScheme", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/config/fieldschemes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_field_association_scheme_match(f) }, { res, mode => distilled.json_body<CreateFieldAssociationSchemeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +986,7 @@ pub fn create_issue_security_scheme(req: CreateIssueSecuritySchemeRequest) -> Se
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.CreateIssueSecurityScheme", method: "Jira/CreateIssueSecurityScheme", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_issue_security_scheme_match(f) }, { res, mode => distilled.json_body<SecuritySchemeId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1029,7 @@ pub fn create_plan(req: CreatePlanRequest) -> i64
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.CreatePlan", method: "Jira/CreatePlan", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/plans/plan"))] })
+    if distilled.Telemetry.verbose() { op.tell([("useGroupId", distilled.told(req.use_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_plan_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1073,7 @@ pub fn create_plan_only_team(req: CreatePlanOnlyTeamRequest) -> i64
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}/team/planonly"))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.CreatePlanOnlyTeam", method: "Jira/CreatePlanOnlyTeam", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_plan_only_team_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1083,6 +1108,7 @@ pub fn create_resolution(req: CreateResolutionRequest) -> ResolutionId
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.CreateResolution", method: "Jira/CreateResolution", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/resolution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resolution_match(f) }, { res, mode => distilled.json_body<ResolutionId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1115,6 +1141,7 @@ pub fn create_screen(req: CreateScreenRequest) -> Screen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.CreateScreen", method: "Jira/CreateScreen", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/screens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_screen_match(f) }, { res, mode => distilled.json_body<Screen>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1140,6 +1167,7 @@ pub fn delete_dashboard(req: DeleteDashboardRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteDashboard", method: "Jira/DeleteDashboard", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/dashboard/{id}")), ("jira.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboard_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1197,7 @@ pub fn delete_field_association_scheme(req: DeleteFieldAssociationSchemeRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/config/fieldschemes/{id}"))]
     distilled.set_fact(mut facts, "jira.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Jira.DeleteFieldAssociationScheme", method: "Jira/DeleteFieldAssociationScheme", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_field_association_scheme_match(f) }, { res, mode => distilled.json_body<DeleteFieldAssociationSchemeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1233,7 @@ pub fn delete_plan_only_team(req: DeletePlanOnlyTeamRequest) -> std.json.Value
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     distilled.set_fact(mut facts, "jira.plan_only_team_id", .Int(req.plan_only_team_id))
     let op = described(distilled.Operation { name: "Jira.DeletePlanOnlyTeam", method: "Jira/DeletePlanOnlyTeam", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("planOnlyTeamId", distilled.to_value(req.plan_only_team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_plan_only_team_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1266,7 @@ pub fn delete_project_asynchronously(req: DeleteProjectAsynchronouslyRequest) ->
     target.push("/delete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Jira.DeleteProjectAsynchronously", method: "Jira/DeleteProjectAsynchronously", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project/{projectIdOrKey}/delete")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_asynchronously_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1299,7 @@ pub fn delete_resolution(req: DeleteResolutionRequest) -> ()
     distilled.push_query(mut target, "replaceWith", req.replace_with)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteResolution", method: "Jira/DeleteResolution", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/resolution/{id}")), ("jira.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("replaceWith", distilled.to_value(req.replace_with))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resolution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1299,6 +1331,7 @@ pub fn delete_screen(req: DeleteScreenRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/screens/{screenId}"))]
     distilled.set_fact(mut facts, "jira.screen_id", .Int(req.screen_id))
     let op = described(distilled.Operation { name: "Jira.DeleteScreen", method: "Jira/DeleteScreen", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("screenId", distilled.to_value(req.screen_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_screen_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1327,6 +1360,7 @@ pub fn delete_security_scheme(req: DeleteSecuritySchemeRequest) -> std.json.Valu
     distilled.push_label(mut target, "schemeId", req.scheme_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.DeleteSecurityScheme", method: "Jira/DeleteSecurityScheme", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/{schemeId}")), ("jira.scheme_id", .Str(req.scheme_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemeId", distilled.to_value(req.scheme_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_security_scheme_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1365,6 +1399,7 @@ pub fn duplicate_plan(req: DuplicatePlanRequest) -> i64
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}/duplicate"))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.DuplicatePlan", method: "Jira/DuplicatePlan", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => duplicate_plan_match(f) }, { res, mode => distilled.json_body<i64>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1396,6 +1431,7 @@ pub fn edit_template(req: EditTemplateRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.EditTemplate", method: "Jira/EditTemplate", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project-template/edit-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -1431,6 +1467,7 @@ pub fn expand_attachment_for_humans(req: ExpandAttachmentForHumansRequest) -> At
     target.push("/expand/human")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.ExpandAttachmentForHumans", method: "Jira/ExpandAttachmentForHumans", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/attachment/{id}/expand/human")), ("jira.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => expand_attachment_for_humans_match(f) }, { res, mode => distilled.json_body<AttachmentArchiveMetadataReadable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1472,6 +1509,7 @@ pub fn expand_attachment_for_machines(req: ExpandAttachmentForMachinesRequest) -
     target.push("/expand/raw")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.ExpandAttachmentForMachines", method: "Jira/ExpandAttachmentForMachines", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/attachment/{id}/expand/raw")), ("jira.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => expand_attachment_for_machines_match(f) }, { res, mode => distilled.json_body<AttachmentArchiveImpl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1514,6 +1552,7 @@ pub fn export_archived_issues(req: ExportArchivedIssuesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.ExportArchivedIssues", method: "Jira/ExportArchivedIssues", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issues/archive/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_archived_issues_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1538,6 +1577,7 @@ pub fn get_all_available_dashboard_gadgets(req: GetAllAvailableDashboardGadgetsR
     let target: str = "/rest/api/3/dashboard/gadgets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetAllAvailableDashboardGadgets", method: "Jira/GetAllAvailableDashboardGadgets", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/dashboard/gadgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_available_dashboard_gadgets_match(f) }, { res, mode => distilled.json_body<AvailableDashboardGadgetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1577,6 +1617,7 @@ pub fn get_all_gadgets(req: GetAllGadgetsRequest) -> DashboardGadgetResponseOutp
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/dashboard/{dashboardId}/gadget"))]
     distilled.set_fact(mut facts, "jira.dashboard_id", .Int(req.dashboard_id))
     let op = described(distilled.Operation { name: "Jira.GetAllGadgets", method: "Jira/GetAllGadgets", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id)), ("moduleKey", distilled.told(req.module_key)), ("uri", distilled.told(req.uri)), ("gadgetId", distilled.told(req.gadget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_all_gadgets_match(f) }, { res, mode => distilled.json_body<DashboardGadgetResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1601,6 +1642,7 @@ pub fn get_all_user_data_classification_levels(req: GetAllUserDataClassification
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetAllUserDataClassificationLevels", method: "Jira/GetAllUserDataClassificationLevels", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/classification-levels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<DataClassificationLevelsBean>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -1626,6 +1668,7 @@ pub fn get_approximate_application_license_count(req: GetApproximateApplicationL
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/license/approximateLicenseCount/product/{applicationKey}"))]
     distilled.set_fact(mut facts, "jira.application_key", .Str(req.application_key.to_str()))
     let op = described(distilled.Operation { name: "Jira.GetApproximateApplicationLicenseCount", method: "Jira/GetApproximateApplicationLicenseCount", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("applicationKey", distilled.to_value(req.application_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approximate_application_license_count_match(f) }, { res, mode => distilled.json_body<LicenseMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1651,6 +1694,7 @@ pub fn get_approximate_license_count(req: GetApproximateLicenseCountRequest) -> 
     let target: str = "/rest/api/3/license/approximateLicenseCount"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetApproximateLicenseCount", method: "Jira/GetApproximateLicenseCount", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/license/approximateLicenseCount"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_approximate_license_count_match(f) }, { res, mode => distilled.json_body<LicenseMetric>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1682,6 +1726,7 @@ pub fn get_atlassian_team(req: GetAtlassianTeamRequest) -> GetAtlassianTeamRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}/team/atlassian/{atlassianTeamId}")), ("jira.atlassian_team_id", .Str(req.atlassian_team_id.clone()))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.GetAtlassianTeam", method: "Jira/GetAtlassianTeam", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("atlassianTeamId", distilled.to_value(req.atlassian_team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_atlassian_team_match(f) }, { res, mode => distilled.json_body<GetAtlassianTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1722,6 +1767,7 @@ pub fn get_audit_entries(req: GetAuditEntriesRequest) -> AuditPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetAuditEntries", method: "Jira/GetAuditEntries", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/invalid-jqls-access-log"))] })
+    if distilled.Telemetry.verbose() { op.tell([("userAccountId", distilled.told(req.user_account_id)), ("nextPageToken", distilled.told(req.next_page_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_audit_entries_match(f) }, { res, mode => distilled.json_body<AuditPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1795,6 +1841,7 @@ pub fn get_bulk_screen_tabs(req: GetBulkScreenTabsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetBulkScreenTabs", method: "Jira/GetBulkScreenTabs", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/screens/tabs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("screenId", distilled.told(req.screen_id)), ("tabId", distilled.told(req.tab_id)), ("startAt", distilled.told(req.start_at)), ("maxResult", distilled.told(req.max_result))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bulk_screen_tabs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1847,6 +1894,7 @@ pub fn get_context_default_values(req: GetContextDefaultValuesRequest) -> PageBe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetContextDefaultValues", method: "Jira/GetContextDefaultValues", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/field/{fieldId}/context/defaultValues")), ("jira.field_id", .Str(req.field_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fieldId", distilled.to_value(req.field_id)), ("contextId", distilled.told(req.context_id)), ("issueTypeId", distilled.told(req.issue_type_id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_context_default_values_match(f) }, { res, mode => distilled.json_body<PageBeanContextDefaultValues>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1942,6 +1990,7 @@ pub fn get_custom_fields_configurations(req: GetCustomFieldsConfigurationsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.GetCustomFieldsConfigurations", method: "Jira/GetCustomFieldsConfigurations", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/app/field/context/configuration/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("fieldContextId", distilled.told(req.field_context_id)), ("issueId", distilled.told(req.issue_id)), ("projectKeyOrId", distilled.told(req.project_key_or_id)), ("issueTypeId", distilled.told(req.issue_type_id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_fields_configurations_match(f) }, { res, mode => distilled.json_body<PageBeanBulkContextualConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2007,6 +2056,7 @@ pub fn get_default_project_classification(req: GetDefaultProjectClassificationRe
     target.push("/classification-level/default")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetDefaultProjectClassification", method: "Jira/GetDefaultProjectClassification", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project/{projectIdOrKey}/classification-level/default")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_project_classification_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2030,6 +2080,7 @@ pub fn get_events(req: GetEventsRequest) -> Vec<IssueEvent>
     let target: str = "/rest/api/3/events"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetEvents", method: "Jira/GetEvents", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_events_match(f) }, { res, mode => distilled.json_body<Vec<IssueEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2065,6 +2116,7 @@ pub fn get_failed_webhooks(req: GetFailedWebhooksRequest) -> FailedWebhooks
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetFailedWebhooks", method: "Jira/GetFailedWebhooks", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/webhook/failed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_failed_webhooks_match(f) }, { res, mode => distilled.json_body<FailedWebhooks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2094,6 +2146,7 @@ pub fn get_field_association_scheme_by_id(req: GetFieldAssociationSchemeByIdRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/config/fieldschemes/{id}"))]
     distilled.set_fact(mut facts, "jira.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Jira.GetFieldAssociationSchemeById", method: "Jira/GetFieldAssociationSchemeById", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_field_association_scheme_by_id_match(f) }, { res, mode => distilled.json_body<GetFieldAssociationSchemeByIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2126,6 +2179,7 @@ pub fn get_field_association_scheme_item_parameters(req: GetFieldAssociationSche
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/config/fieldschemes/{id}/fields/{fieldId}/parameters")), ("jira.field_id", .Str(req.field_id.clone()))]
     distilled.set_fact(mut facts, "jira.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Jira.GetFieldAssociationSchemeItemParameters", method: "Jira/GetFieldAssociationSchemeItemParameters", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("fieldId", distilled.to_value(req.field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_field_association_scheme_item_parameters_match(f) }, { res, mode => distilled.json_body<GetFieldAssociationParametersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2170,6 +2224,7 @@ pub fn get_field_association_schemes(req: GetFieldAssociationSchemesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetFieldAssociationSchemes", method: "Jira/GetFieldAssociationSchemes", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/config/fieldschemes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id)), ("query", distilled.told(req.query)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_field_association_schemes_match(f) }, { res, mode => distilled.json_body<PageBean2GetFieldAssociationSchemeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2240,6 +2295,7 @@ pub fn get_field_project_associations(req: GetFieldProjectAssociationsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetFieldProjectAssociations", method: "Jira/GetFieldProjectAssociations", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/field/{fieldId}/association/project")), ("jira.field_id", .Str(req.field_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fieldId", distilled.to_value(req.field_id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_field_project_associations_match(f) }, { res, mode => distilled.json_body<PageBeanFieldProjectAssociation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2313,6 +2369,7 @@ pub fn get_issue_adf_limit_report(req: GetIssueAdfLimitReportRequest) -> IssueLi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetIssueAdfLimitReport", method: "Jira/GetIssueAdfLimitReport", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issue/limit/adf/report"))] })
+    if distilled.Telemetry.verbose() { op.tell([("isReturningKeys", distilled.told(req.is_returning_keys)), ("fieldType", distilled.told(req.field_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issue_adf_limit_report_match(f) }, { res, mode => distilled.json_body<IssueLimitReportResponseBean>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2343,6 +2400,7 @@ pub fn get_issue_limit_report(req: GetIssueLimitReportRequest) -> IssueLimitRepo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetIssueLimitReport", method: "Jira/GetIssueLimitReport", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issue/limit/report"))] })
+    if distilled.Telemetry.verbose() { op.tell([("isReturningKeys", distilled.told(req.is_returning_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_issue_limit_report_match(f) }, { res, mode => distilled.json_body<IssueLimitReportResponseBean>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2361,6 +2419,7 @@ pub fn get_license(req: GetLicenseRequest) -> License
     let target: str = "/rest/api/3/instance/license"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetLicense", method: "Jira/GetLicense", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/instance/license"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<License>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -2388,6 +2447,7 @@ pub fn get_plan(req: GetPlanRequest) -> GetPlanResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}"))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.GetPlan", method: "Jira/GetPlan", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("useGroupId", distilled.told(req.use_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_plan_match(f) }, { res, mode => distilled.json_body<GetPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2420,6 +2480,7 @@ pub fn get_plan_only_team(req: GetPlanOnlyTeamRequest) -> GetPlanOnlyTeamRespons
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     distilled.set_fact(mut facts, "jira.plan_only_team_id", .Int(req.plan_only_team_id))
     let op = described(distilled.Operation { name: "Jira.GetPlanOnlyTeam", method: "Jira/GetPlanOnlyTeam", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("planOnlyTeamId", distilled.to_value(req.plan_only_team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_plan_only_team_match(f) }, { res, mode => distilled.json_body<GetPlanOnlyTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2458,6 +2519,7 @@ pub fn get_plans(req: GetPlansRequest) -> PageWithCursorGetPlanResponseForPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetPlans", method: "Jira/GetPlans", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/plans/plan"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeTrashed", distilled.told(req.include_trashed)), ("includeArchived", distilled.told(req.include_archived)), ("cursor", distilled.told(req.cursor)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_plans_match(f) }, { res, mode => distilled.json_body<PageWithCursorGetPlanResponseForPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2516,6 +2578,7 @@ pub fn get_policy_state(req: GetPolicyStateRequest) -> Vec<StatePolicyDocument>
     distilled.push_label(mut target, "projectIdOrKey", req.project_id_or_key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetPolicyState", method: "Jira/GetPolicyState", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/policies/project/{projectIdOrKey}")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_state_match(f) }, { res, mode => distilled.json_body<Vec<StatePolicyDocument>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2548,6 +2611,7 @@ pub fn get_project_classification_config(req: GetProjectClassificationConfigRequ
     target.push("/classification-config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetProjectClassificationConfig", method: "Jira/GetProjectClassificationConfig", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project/{projectIdOrKey}/classification-config")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_classification_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2649,7 @@ pub fn get_project_fields(req: GetProjectFieldsRequest) -> PageBean2ProjectField
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetProjectFields", method: "Jira/GetProjectFields", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/projects/fields"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("projectId", distilled.to_value(req.project_id)), ("workTypeId", distilled.to_value(req.work_type_id)), ("fieldId", distilled.told(req.field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_fields_match(f) }, { res, mode => distilled.json_body<PageBean2ProjectFieldBean>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2651,6 +2716,7 @@ pub fn get_project_rules(req: GetProjectRulesRequest) -> Vec<StatePolicyRule>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetProjectRules", method: "Jira/GetProjectRules", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/policies/project/{projectIdOrKey}/rules")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key)), ("ruleTypeIds", distilled.told(req.rule_type_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_rules_match(f) }, { res, mode => distilled.json_body<Vec<StatePolicyRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2686,6 +2752,7 @@ pub fn get_projects_with_field_schemes(req: GetProjectsWithFieldSchemesRequest) 
     for item in req.project_id { distilled.push_query(mut target, "projectId", "${item}") }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetProjectsWithFieldSchemes", method: "Jira/GetProjectsWithFieldSchemes", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/config/fieldschemes/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_with_field_schemes_match(f) }, { res, mode => distilled.json_body<PageBean2GetProjectsWithFieldSchemesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2756,6 +2823,7 @@ pub fn get_recent(req: GetRecentRequest) -> Vec<ProjectOutput>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetRecent", method: "Jira/GetRecent", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project/recent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("expand", distilled.told(req.expand)), ("properties", distilled.told(req.properties))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_recent_match(f) }, { res, mode => distilled.json_body<Vec<ProjectOutput>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2804,6 +2872,7 @@ pub fn get_repositories(req: GetRepositoriesRequest) -> AgentSessionRepositories
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetRepositories", method: "Jira/GetRepositories", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issue/{issueIdOrKey}/agents/sessions/{conversationId}/repositories")), ("jira.issue_id_or_key", .Str(req.issue_id_or_key.clone())), ("jira.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("issueIdOrKey", distilled.to_value(req.issue_id_or_key)), ("conversationId", distilled.to_value(req.conversation_id)), ("repositorySearch", distilled.told(req.repository_search)), ("selectedRepositoryId", distilled.told(req.selected_repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repositories_match(f) }, { res, mode => distilled.json_body<AgentSessionRepositories>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2852,6 +2921,7 @@ pub fn get_security_level_members(req: GetSecurityLevelMembersRequest) -> PageBe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetSecurityLevelMembers", method: "Jira/GetSecurityLevelMembers", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/level/member"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("id", distilled.told(req.id)), ("schemeId", distilled.told(req.scheme_id)), ("levelId", distilled.told(req.level_id)), ("expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_level_members_match(f) }, { res, mode => distilled.json_body<PageBeanSecurityLevelMemberOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2930,6 +3000,7 @@ pub fn get_security_levels(req: GetSecurityLevelsRequest) -> PageBeanSecurityLev
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetSecurityLevels", method: "Jira/GetSecurityLevels", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/level"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("id", distilled.told(req.id)), ("schemeId", distilled.told(req.scheme_id)), ("onlyDefault", distilled.told(req.only_default))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_security_levels_match(f) }, { res, mode => distilled.json_body<PageBeanSecurityLevel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2991,6 +3062,7 @@ pub fn get_service_registries(req: GetServiceRegistriesRequest) -> Vec<ServiceRe
     for item in req.service_ids { distilled.push_query(mut target, "serviceIds", item) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.GetServiceRegistries", method: "Jira/GetServiceRegistries", system: "jira-api", attributes: [("url.template", .Str("/rest/atlassian-connect/1/service-registry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceIds", distilled.to_value(req.service_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_registries_match(f) }, { res, mode => distilled.json_body<Vec<ServiceRegistry>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3027,6 +3099,7 @@ pub fn get_teams(req: GetTeamsRequest) -> PageWithCursorGetTeamResponseForPage
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}/team"))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.GetTeams", method: "Jira/GetTeams", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("cursor", distilled.told(req.cursor)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_teams_match(f) }, { res, mode => distilled.json_body<PageWithCursorGetTeamResponseForPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3097,6 +3170,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> PolicySummaryResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.ListPolicies", method: "Jira/ListPolicies", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => distilled.json_body<PolicySummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3157,6 +3231,7 @@ pub fn live_template(req: LiveTemplateRequest) -> ProjectTemplateModel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.LiveTemplate", method: "Jira/LiveTemplate", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project-template/live-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.told(req.project_id)), ("templateKey", distilled.told(req.template_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<ProjectTemplateModel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -3187,6 +3262,7 @@ pub fn move_resolutions(req: MoveResolutionsRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.MoveResolutions", method: "Jira/MoveResolutions", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/resolution/move"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_resolutions_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3220,6 +3296,7 @@ pub fn remove_atlassian_team(req: RemoveAtlassianTeamRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}/team/atlassian/{atlassianTeamId}")), ("jira.atlassian_team_id", .Str(req.atlassian_team_id.clone()))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.RemoveAtlassianTeam", method: "Jira/RemoveAtlassianTeam", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("atlassianTeamId", distilled.to_value(req.atlassian_team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_atlassian_team_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3251,6 +3328,7 @@ pub fn remove_default_project_classification(req: RemoveDefaultProjectClassifica
     target.push("/classification-level/default")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.RemoveDefaultProjectClassification", method: "Jira/RemoveDefaultProjectClassification", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project/{projectIdOrKey}/classification-level/default")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_default_project_classification_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3284,6 +3362,7 @@ pub fn remove_field_association_scheme_item_parameters(req: RemoveFieldAssociati
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Jira.RemoveFieldAssociationSchemeItemParameters", method: "Jira/RemoveFieldAssociationSchemeItemParameters", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/config/fieldschemes/fields/parameters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_field_association_scheme_item_parameters_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3313,6 +3392,7 @@ pub fn remove_fields_associated_with_schemes(req: RemoveFieldsAssociatedWithSche
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Jira.RemoveFieldsAssociatedWithSchemes", method: "Jira/RemoveFieldsAssociatedWithSchemes", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/config/fieldschemes/fields"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_fields_associated_with_schemes_match(f) }, { res, mode => distilled.json_body<MinimalFieldSchemeToFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3344,6 +3424,7 @@ pub fn remove_gadget(req: RemoveGadgetRequest) -> std.json.Value
     distilled.set_fact(mut facts, "jira.dashboard_id", .Int(req.dashboard_id))
     distilled.set_fact(mut facts, "jira.gadget_id", .Int(req.gadget_id))
     let op = described(distilled.Operation { name: "Jira.RemoveGadget", method: "Jira/RemoveGadget", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id)), ("gadgetId", distilled.to_value(req.gadget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_gadget_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3379,6 +3460,7 @@ pub fn remove_level(req: RemoveLevelRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.RemoveLevel", method: "Jira/RemoveLevel", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}")), ("jira.scheme_id", .Str(req.scheme_id.clone())), ("jira.level_id", .Str(req.level_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemeId", distilled.to_value(req.scheme_id)), ("levelId", distilled.to_value(req.level_id)), ("replaceWith", distilled.told(req.replace_with))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_level_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3413,6 +3495,7 @@ pub fn remove_member_from_security_level(req: RemoveMemberFromSecurityLevelReque
     distilled.push_label(mut target, "memberId", req.member_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.RemoveMemberFromSecurityLevel", method: "Jira/RemoveMemberFromSecurityLevel", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member/{memberId}")), ("jira.scheme_id", .Str(req.scheme_id.clone())), ("jira.level_id", .Str(req.level_id.clone())), ("jira.member_id", .Str(req.member_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemeId", distilled.to_value(req.scheme_id)), ("levelId", distilled.to_value(req.level_id)), ("memberId", distilled.to_value(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_member_from_security_level_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3450,6 +3533,7 @@ pub fn remove_policy_from_projects(req: RemovePolicyFromProjectsRequest) -> Bulk
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.RemovePolicyFromProjects", method: "Jira/RemovePolicyFromProjects", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/policies/{policyId}/remove")), ("jira.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_policy_from_projects_match(f) }, { res, mode => distilled.json_body<BulkPolicyOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3472,6 +3556,7 @@ pub fn remove_template(req: RemoveTemplateRequest) -> std.json.Value
     distilled.push_query(mut target, "templateKey", req.template_key)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Jira.RemoveTemplate", method: "Jira/RemoveTemplate", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project-template/remove-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateKey", distilled.to_value(req.template_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -3499,6 +3584,7 @@ pub fn restore(req: RestoreRequest) -> ProjectOutput
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Jira.Restore", method: "Jira/Restore", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project/{projectIdOrKey}/restore")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_match(f) }, { res, mode => distilled.json_body<ProjectOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3541,6 +3627,7 @@ pub fn sanitise_jql_queries(req: SanitiseJqlQueriesRequest) -> SanitizedJqlQueri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SanitiseJqlQueries", method: "Jira/SanitiseJqlQueries", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/jql/sanitize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => sanitise_jql_queries_match(f) }, { res, mode => distilled.json_body<SanitizedJqlQueries>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3568,6 +3655,7 @@ pub fn save_template(req: SaveTemplateRequest) -> SaveTemplateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SaveTemplate", method: "Jira/SaveTemplate", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project-template/save-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<SaveTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -3602,6 +3690,7 @@ pub fn search_agent_sessions(req: SearchAgentSessionsRequest) -> AgentSessionSea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SearchAgentSessions", method: "Jira/SearchAgentSessions", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/agents/sessions/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_agent_sessions_match(f) }, { res, mode => distilled.json_body<AgentSessionSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3641,6 +3730,7 @@ pub fn search_field_association_scheme_fields(req: SearchFieldAssociationSchemeF
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/config/fieldschemes/{id}/fields"))]
     distilled.set_fact(mut facts, "jira.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Jira.SearchFieldAssociationSchemeFields", method: "Jira/SearchFieldAssociationSchemeFields", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("fieldId", distilled.told(req.field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_field_association_scheme_fields_match(f) }, { res, mode => distilled.json_body<PageBean2FieldAssociationSchemeFieldSearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3719,6 +3809,7 @@ pub fn search_field_association_scheme_projects(req: SearchFieldAssociationSchem
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/config/fieldschemes/{id}/projects"))]
     distilled.set_fact(mut facts, "jira.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Jira.SearchFieldAssociationSchemeProjects", method: "Jira/SearchFieldAssociationSchemeProjects", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("projectId", distilled.told(req.project_id)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_field_association_scheme_projects_match(f) }, { res, mode => distilled.json_body<PageBean2FieldAssociationSchemeProjectSearchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3795,6 +3886,7 @@ pub fn search_projects_using_security_schemes(req: SearchProjectsUsingSecuritySc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.SearchProjectsUsingSecuritySchemes", method: "Jira/SearchProjectsUsingSecuritySchemes", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/project"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("issueSecuritySchemeId", distilled.told(req.issue_security_scheme_id)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_using_security_schemes_match(f) }, { res, mode => distilled.json_body<PageBeanIssueSecuritySchemeToProjectMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3863,6 +3955,7 @@ pub fn search_resolutions(req: SearchResolutionsRequest) -> PageBeanResolutionJs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.SearchResolutions", method: "Jira/SearchResolutions", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/resolution/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("id", distilled.told(req.id)), ("onlyDefault", distilled.told(req.only_default))], [], [], []) }
     match move distilled.execute(op, to, call, { f => jira.api_match(f) }, { res, mode => distilled.json_body<PageBeanResolutionJsonBean>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail jira.api_error(found.id, failure)
@@ -3935,6 +4028,7 @@ pub fn search_security_schemes(req: SearchSecuritySchemesRequest) -> PageBeanSec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Jira.SearchSecuritySchemes", method: "Jira/SearchSecuritySchemes", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("startAt", distilled.told(req.start_at)), ("maxResults", distilled.told(req.max_results)), ("id", distilled.told(req.id)), ("projectId", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_security_schemes_match(f) }, { res, mode => distilled.json_body<PageBeanSecuritySchemeWithProjects>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4014,6 +4108,7 @@ pub fn set_context_default_values(req: SetContextDefaultValuesRequest) -> std.js
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SetContextDefaultValues", method: "Jira/SetContextDefaultValues", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/field/{fieldId}/context/defaultValues")), ("jira.field_id", .Str(req.field_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fieldId", distilled.to_value(req.field_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_context_default_values_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4048,6 +4143,7 @@ pub fn set_default_levels(req: SetDefaultLevelsRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SetDefaultLevels", method: "Jira/SetDefaultLevels", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/level/default"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_levels_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4081,6 +4177,7 @@ pub fn set_default_resolution(req: SetDefaultResolutionRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SetDefaultResolution", method: "Jira/SetDefaultResolution", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/resolution/default"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_default_resolution_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4117,6 +4214,7 @@ pub fn set_project_policies(req: SetProjectPoliciesRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SetProjectPolicies", method: "Jira/SetProjectPolicies", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/policies/project/{projectIdOrKey}/policies")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_project_policies_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4160,6 +4258,7 @@ pub fn start_batch(req: StartBatchRequest) -> BulkAgentSessionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.StartBatch", method: "Jira/StartBatch", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/agents/bulk/invoke/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_batch_match(f) }, { res, mode => distilled.json_body<BulkAgentSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4202,6 +4301,7 @@ pub fn start_uniform(req: StartUniformRequest) -> BulkAgentSessionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.StartUniform", method: "Jira/StartUniform", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/agents/bulk/invoke/uniform"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_uniform_match(f) }, { res, mode => distilled.json_body<BulkAgentSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4240,6 +4340,7 @@ pub fn switch_workflow_scheme_for_project(req: SwitchWorkflowSchemeForProjectReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.SwitchWorkflowSchemeForProject", method: "Jira/SwitchWorkflowSchemeForProject", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/workflowscheme/project/switch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => switch_workflow_scheme_for_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4270,6 +4371,7 @@ pub fn trash_plan(req: TrashPlanRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}/trash"))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.TrashPlan", method: "Jira/TrashPlan", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => trash_plan_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4310,6 +4412,7 @@ pub fn unarchive_issues(req: UnarchiveIssuesRequest) -> IssueArchivalSyncRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.UnarchiveIssues", method: "Jira/UnarchiveIssues", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issue/unarchive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unarchive_issues_match(f) }, { res, mode => distilled.json_body<IssueArchivalSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4346,6 +4449,7 @@ pub fn update_atlassian_team(req: UpdateAtlassianTeamRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}/team/atlassian/{atlassianTeamId}")), ("jira.atlassian_team_id", .Str(req.atlassian_team_id.clone()))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.UpdateAtlassianTeam", method: "Jira/UpdateAtlassianTeam", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("atlassianTeamId", distilled.to_value(req.atlassian_team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_atlassian_team_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4387,6 +4491,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> DashboardOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.UpdateDashboard", method: "Jira/UpdateDashboard", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/dashboard/{id}")), ("jira.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("extendAdminPermissions", distilled.told(req.extend_admin_permissions))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4423,6 +4528,7 @@ pub fn update_default_project_classification(req: UpdateDefaultProjectClassifica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.UpdateDefaultProjectClassification", method: "Jira/UpdateDefaultProjectClassification", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/project/{projectIdOrKey}/classification-level/default")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_default_project_classification_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4460,6 +4566,7 @@ pub fn update_field_association_scheme(req: UpdateFieldAssociationSchemeRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/config/fieldschemes/{id}"))]
     distilled.set_fact(mut facts, "jira.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Jira.UpdateFieldAssociationScheme", method: "Jira/UpdateFieldAssociationScheme", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_field_association_scheme_match(f) }, { res, mode => distilled.json_body<UpdateFieldAssociationSchemeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4494,6 +4601,7 @@ pub fn update_field_association_scheme_item_parameters(req: UpdateFieldAssociati
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.UpdateFieldAssociationSchemeItemParameters", method: "Jira/UpdateFieldAssociationSchemeItemParameters", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/config/fieldschemes/fields/parameters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_field_association_scheme_item_parameters_match(f) }, { res, mode => distilled.json_body<UpdateFieldSchemeParametersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4526,6 +4634,7 @@ pub fn update_fields_associated_with_schemes(req: UpdateFieldsAssociatedWithSche
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.UpdateFieldsAssociatedWithSchemes", method: "Jira/UpdateFieldsAssociatedWithSchemes", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/config/fieldschemes/fields"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_fields_associated_with_schemes_match(f) }, { res, mode => distilled.json_body<FieldSchemeToFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4565,6 +4674,7 @@ pub fn update_gadget(req: UpdateGadgetRequest) -> std.json.Value
     distilled.set_fact(mut facts, "jira.dashboard_id", .Int(req.dashboard_id))
     distilled.set_fact(mut facts, "jira.gadget_id", .Int(req.gadget_id))
     let op = described(distilled.Operation { name: "Jira.UpdateGadget", method: "Jira/UpdateGadget", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id)), ("gadgetId", distilled.to_value(req.gadget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gadget_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4599,6 +4709,7 @@ pub fn update_issue_security_scheme(req: UpdateIssueSecuritySchemeRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.UpdateIssueSecurityScheme", method: "Jira/UpdateIssueSecurityScheme", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/{id}")), ("jira.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_issue_security_scheme_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4646,6 +4757,7 @@ pub fn update_plan(req: UpdatePlanRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/plans/plan/{planId}"))]
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     let op = described(distilled.Operation { name: "Jira.UpdatePlan", method: "Jira/UpdatePlan", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("useGroupId", distilled.told(req.use_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_plan_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4685,6 +4797,7 @@ pub fn update_plan_only_team(req: UpdatePlanOnlyTeamRequest) -> std.json.Value
     distilled.set_fact(mut facts, "jira.plan_id", .Int(req.plan_id))
     distilled.set_fact(mut facts, "jira.plan_only_team_id", .Int(req.plan_only_team_id))
     let op = described(distilled.Operation { name: "Jira.UpdatePlanOnlyTeam", method: "Jira/UpdatePlanOnlyTeam", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("planId", distilled.to_value(req.plan_id)), ("planOnlyTeamId", distilled.to_value(req.plan_only_team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_plan_only_team_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4721,6 +4834,7 @@ pub fn update_resolution(req: UpdateResolutionRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.UpdateResolution", method: "Jira/UpdateResolution", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/resolution/{id}")), ("jira.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resolution_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4759,6 +4873,7 @@ pub fn update_screen(req: UpdateScreenRequest) -> Screen
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/rest/api/3/screens/{screenId}"))]
     distilled.set_fact(mut facts, "jira.screen_id", .Int(req.screen_id))
     let op = described(distilled.Operation { name: "Jira.UpdateScreen", method: "Jira/UpdateScreen", system: "jira-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("screenId", distilled.to_value(req.screen_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_screen_match(f) }, { res, mode => distilled.json_body<Screen>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4796,6 +4911,7 @@ pub fn update_security_level(req: UpdateSecurityLevelRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Jira.UpdateSecurityLevel", method: "Jira/UpdateSecurityLevel", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}")), ("jira.scheme_id", .Str(req.scheme_id.clone())), ("jira.level_id", .Str(req.level_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemeId", distilled.to_value(req.scheme_id)), ("levelId", distilled.to_value(req.level_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_level_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4834,6 +4950,7 @@ pub fn validate_policy_application(req: ValidatePolicyApplicationRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Jira.ValidatePolicyApplication", method: "Jira/ValidatePolicyApplication", system: "jira-api", attributes: [("url.template", .Str("/rest/api/3/policies/project/{projectIdOrKey}/validate")), ("jira.project_id_or_key", .Str(req.project_id_or_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrKey", distilled.to_value(req.project_id_or_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_policy_application_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

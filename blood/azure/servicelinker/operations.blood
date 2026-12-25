@@ -29,6 +29,7 @@ pub fn connector_create_or_update(req: ConnectorCreateOrUpdateRequest) -> Connec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.ConnectorCreateOrUpdate", method: "Servicelinker/ConnectorCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/connectors/{connectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("connectorName", distilled.to_value(req.connector_name))], ["certificate", "secret", "value"], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectorCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn create_connector_dryrun(req: CreateConnectorDryrunRequest) -> CreateConne
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.CreateConnectorDryrun", method: "Servicelinker/CreateConnectorDryrun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/dryruns/{dryrunName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.dryrun_name", .Str(req.dryrun_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("dryrunName", distilled.to_value(req.dryrun_name))], ["certificate", "secret", "value"], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateConnectorDryrunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn create_linker_dryrun(req: CreateLinkerDryrunRequest) -> CreateLinkerDryru
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.CreateLinkerDryrun", method: "Servicelinker/CreateLinkerDryrun", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/dryruns/{dryrunName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.dryrun_name", .Str(req.dryrun_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("dryrunName", distilled.to_value(req.dryrun_name))], ["certificate", "secret", "value"], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateLinkerDryrunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -103,6 +106,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicelinker.DeleteConnector", method: "Servicelinker/DeleteConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/connectors/{connectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("connectorName", distilled.to_value(req.connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -125,6 +129,7 @@ pub fn delete_connector_dryrun(req: DeleteConnectorDryrunRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicelinker.DeleteConnectorDryrun", method: "Servicelinker/DeleteConnectorDryrun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/dryruns/{dryrunName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.dryrun_name", .Str(req.dryrun_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("dryrunName", distilled.to_value(req.dryrun_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -143,6 +148,7 @@ pub fn delete_linker(req: DeleteLinkerRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicelinker.DeleteLinker", method: "Servicelinker/DeleteLinker", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/linkers/{linkerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.linker_name", .Str(req.linker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("linkerName", distilled.to_value(req.linker_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -161,6 +167,7 @@ pub fn delete_linker_dryrun(req: DeleteLinkerDryrunRequest) -> ()
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicelinker.DeleteLinkerDryrun", method: "Servicelinker/DeleteLinkerDryrun", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/dryruns/{dryrunName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.dryrun_name", .Str(req.dryrun_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("dryrunName", distilled.to_value(req.dryrun_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -196,6 +203,7 @@ pub fn generate_connector_configurations(req: GenerateConnectorConfigurationsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.GenerateConnectorConfigurations", method: "Servicelinker/GenerateConnectorConfigurations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/connectors/{connectorName}/generateConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("connectorName", distilled.to_value(req.connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -227,6 +235,7 @@ pub fn generate_linker_configurations(req: GenerateLinkerConfigurationsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.GenerateLinkerConfigurations", method: "Servicelinker/GenerateLinkerConfigurations", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/linkers/{linkerName}/generateConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.linker_name", .Str(req.linker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("linkerName", distilled.to_value(req.linker_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -249,6 +258,7 @@ pub fn get_connector(req: GetConnectorRequest) -> GetConnectorResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicelinker.GetConnector", method: "Servicelinker/GetConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/connectors/{connectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("connectorName", distilled.to_value(req.connector_name))], [], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -271,6 +281,7 @@ pub fn get_connector_dryrun(req: GetConnectorDryrunRequest) -> GetConnectorDryru
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicelinker.GetConnectorDryrun", method: "Servicelinker/GetConnectorDryrun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/dryruns/{dryrunName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.dryrun_name", .Str(req.dryrun_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("dryrunName", distilled.to_value(req.dryrun_name))], [], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConnectorDryrunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -289,6 +300,7 @@ pub fn get_linker(req: GetLinkerRequest) -> GetLinkerResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicelinker.GetLinker", method: "Servicelinker/GetLinker", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/linkers/{linkerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.linker_name", .Str(req.linker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("linkerName", distilled.to_value(req.linker_name))], [], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLinkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -307,6 +319,7 @@ pub fn get_linker_dryrun(req: GetLinkerDryrunRequest) -> GetLinkerDryrunResponse
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicelinker.GetLinkerDryrun", method: "Servicelinker/GetLinkerDryrun", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/dryruns/{dryrunName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.dryrun_name", .Str(req.dryrun_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("dryrunName", distilled.to_value(req.dryrun_name))], [], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLinkerDryrunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -331,6 +344,7 @@ pub fn linker_create_or_update(req: LinkerCreateOrUpdateRequest) -> LinkerCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.LinkerCreateOrUpdate", method: "Servicelinker/LinkerCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/linkers/{linkerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.linker_name", .Str(req.linker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("linkerName", distilled.to_value(req.linker_name))], ["certificate", "secret", "value"], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LinkerCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -354,6 +368,7 @@ pub fn list_configuration_names(req: ListConfigurationNamesRequest) -> Configura
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Servicelinker.ListConfigurationNames", method: "Servicelinker/ListConfigurationNames", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ServiceLinker/configurationNames")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationNameResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -411,6 +426,7 @@ pub fn list_connector(req: ListConnectorRequest) -> ResourceList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Servicelinker.ListConnector", method: "Servicelinker/ListConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/connectors")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -467,6 +483,7 @@ pub fn list_connector_dryrun(req: ListConnectorDryrunRequest) -> DryrunList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Servicelinker.ListConnectorDryrun", method: "Servicelinker/ListConnectorDryrun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/dryruns")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DryrunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -520,6 +537,7 @@ pub fn list_linker(req: ListLinkerRequest) -> ResourceList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Servicelinker.ListLinker", method: "Servicelinker/ListLinker", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/linkers")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -573,6 +591,7 @@ pub fn list_linker_configurations(req: ListLinkerConfigurationsRequest) -> Confi
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Servicelinker.ListLinkerConfigurations", method: "Servicelinker/ListLinkerConfigurations", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/linkers/{linkerName}/listConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.linker_name", .Str(req.linker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("linkerName", distilled.to_value(req.linker_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -591,6 +610,7 @@ pub fn list_linker_dapr_configurations(req: ListLinkerDaprConfigurationsRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Servicelinker.ListLinkerDaprConfigurations", method: "Servicelinker/ListLinkerDaprConfigurations", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/daprConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DaprConfigurationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -643,6 +663,7 @@ pub fn list_linker_dryrun(req: ListLinkerDryrunRequest) -> DryrunList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Servicelinker.ListLinkerDryrun", method: "Servicelinker/ListLinkerDryrun", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/dryruns")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("nextLink", distilled.told(req.next_link))], [], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DryrunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -693,6 +714,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-04-01")? }
     let op = described(distilled.Operation { name: "Servicelinker.ListOperations", method: "Servicelinker/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ServiceLinker/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -755,6 +777,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> UpdateConnectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.UpdateConnector", method: "Servicelinker/UpdateConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/connectors/{connectorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("connectorName", distilled.to_value(req.connector_name))], ["certificate", "secret", "value"], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -783,6 +806,7 @@ pub fn update_connector_dryrun(req: UpdateConnectorDryrunRequest) -> UpdateConne
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.UpdateConnectorDryrun", method: "Servicelinker/UpdateConnectorDryrun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/dryruns/{dryrunName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.dryrun_name", .Str(req.dryrun_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("dryrunName", distilled.to_value(req.dryrun_name))], ["certificate", "secret", "value"], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateConnectorDryrunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -807,6 +831,7 @@ pub fn update_linker(req: UpdateLinkerRequest) -> UpdateLinkerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.UpdateLinker", method: "Servicelinker/UpdateLinker", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/linkers/{linkerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.linker_name", .Str(req.linker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("linkerName", distilled.to_value(req.linker_name))], ["certificate", "secret", "value"], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateLinkerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -831,6 +856,7 @@ pub fn update_linker_dryrun(req: UpdateLinkerDryrunRequest) -> UpdateLinkerDryru
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicelinker.UpdateLinkerDryrun", method: "Servicelinker/UpdateLinkerDryrun", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/dryruns/{dryrunName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.dryrun_name", .Str(req.dryrun_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("dryrunName", distilled.to_value(req.dryrun_name))], ["certificate", "secret", "value"], ["certificate", "secret", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateLinkerDryrunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -854,6 +880,7 @@ pub fn validate_connector(req: ValidateConnectorRequest) -> ValidateOperationRes
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Servicelinker.ValidateConnector", method: "Servicelinker/ValidateConnector", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceLinker/locations/{location}/connectors/{connectorName}/validate")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.location", .Str(req.location.clone())), ("azure.connector_name", .Str(req.connector_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("location", distilled.to_value(req.location)), ("connectorName", distilled.to_value(req.connector_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -873,6 +900,7 @@ pub fn validate_linker(req: ValidateLinkerRequest) -> ValidateOperationResult
     distilled.push_query(mut target, "api-version", "2024-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Servicelinker.ValidateLinker", method: "Servicelinker/ValidateLinker", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ServiceLinker/linkers/{linkerName}/validateLinker")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceLinker")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.linker_name", .Str(req.linker_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("linkerName", distilled.to_value(req.linker_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ValidateOperationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

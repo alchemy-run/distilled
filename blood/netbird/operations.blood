@@ -31,6 +31,7 @@ pub fn accept_users_invite(req: AcceptUsersInviteRequest) -> UserInviteAcceptRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.AcceptUsersInvite", method: "NetBird/AcceptUsersInvite", system: "netbird-api", attributes: [("url.template", .Str("/api/users/invites/{token}/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true))], ["password", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => accept_users_invite_match(f) }, { res, mode => distilled.json_body<UserInviteAcceptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn activate_integrations_billing_aws_marketplace(req: ActivateIntegrationsBi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.ActivateIntegrationsBillingAwsMarketplace", method: "NetBird/ActivateIntegrationsBillingAwsMarketplace", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/aws/marketplace/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => activate_integrations_billing_aws_marketplace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn approve_user(req: ApproveUserRequest) -> User
     target.push("/approve")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Netbird.ApproveUser", method: "NetBird/ApproveUser", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}/approve")), ("netbird.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => approve_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +117,7 @@ pub fn bypass_compliance(req: BypassComplianceRequest) -> BypassResponse
     target.push("/edr/bypass")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Netbird.BypassCompliance", method: "NetBird/BypassCompliance", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peer_id}/edr/bypass")), ("netbird.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peer_id", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bypass_compliance_match(f) }, { res, mode => distilled.json_body<BypassResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +152,7 @@ pub fn create_agent_network_budget_rule(req: CreateAgentNetworkBudgetRuleRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateAgentNetworkBudgetRule", method: "NetBird/CreateAgentNetworkBudgetRule", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/budget-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_network_budget_rule_match(f) }, { res, mode => distilled.json_body<AgentNetworkBudgetRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +194,7 @@ pub fn create_agent_network_catalog_provider_model(req: CreateAgentNetworkCatalo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateAgentNetworkCatalogProviderModel", method: "NetBird/CreateAgentNetworkCatalogProviderModel", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/catalog/providers/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_network_catalog_provider_model_match(f) }, { res, mode => distilled.json_body<AgentNetworkModelDiscoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +230,7 @@ pub fn create_agent_network_guardrail(req: CreateAgentNetworkGuardrailRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateAgentNetworkGuardrail", method: "NetBird/CreateAgentNetworkGuardrail", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/guardrails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_network_guardrail_match(f) }, { res, mode => distilled.json_body<AgentNetworkGuardrail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +270,7 @@ pub fn create_agent_network_policy(req: CreateAgentNetworkPolicyRequest) -> Agen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateAgentNetworkPolicy", method: "NetBird/CreateAgentNetworkPolicy", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_network_policy_match(f) }, { res, mode => distilled.json_body<AgentNetworkPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +325,7 @@ pub fn create_agent_network_provider(req: CreateAgentNetworkProviderRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateAgentNetworkProvider", method: "NetBird/CreateAgentNetworkProvider", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_network_provider_match(f) }, { res, mode => distilled.json_body<AgentNetworkProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -360,6 +369,7 @@ pub fn create_agent_network_settings(req: CreateAgentNetworkSettingsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateAgentNetworkSettings", method: "NetBird/CreateAgentNetworkSettings", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_network_settings_match(f) }, { res, mode => distilled.json_body<AgentNetworkSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +408,7 @@ pub fn create_azure_integration(req: CreateAzureIntegrationRequest) -> CreateAzu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateAzureIntegration", method: "NetBird/CreateAzureIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/azure-idp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_azure_integration_match(f) }, { res, mode => distilled.json_body<CreateAzureIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +445,7 @@ pub fn create_dns_nameserver(req: CreateDnsNameserverRequest) -> CreateDnsNamese
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateDnsNameserver", method: "NetBird/CreateDnsNameserver", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/nameservers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dns_nameserver_match(f) }, { res, mode => distilled.json_body<CreateDnsNameserverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -468,6 +480,7 @@ pub fn create_dns_zone(req: CreateDnsZoneRequest) -> CreateDnsZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateDnsZone", method: "NetBird/CreateDnsZone", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dns_zone_match(f) }, { res, mode => distilled.json_body<CreateDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +517,7 @@ pub fn create_dns_zone_record(req: CreateDnsZoneRecordRequest) -> CreateDnsZoneR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateDnsZoneRecord", method: "NetBird/CreateDnsZoneRecord", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones/{zoneId}/records")), ("netbird.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dns_zone_record_match(f) }, { res, mode => distilled.json_body<CreateDnsZoneRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -541,6 +555,7 @@ pub fn create_edr_integration(req: CreateEDRIntegrationRequest) -> EDRIntuneResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateEDRIntegration", method: "NetBird/CreateEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/intune"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_edr_integration_match(f) }, { res, mode => distilled.json_body<EDRIntuneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -575,6 +590,7 @@ pub fn create_falcon_edr_integration(req: CreateFalconEDRIntegrationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateFalconEDRIntegration", method: "NetBird/CreateFalconEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/falcon"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_falcon_edr_integration_match(f) }, { res, mode => distilled.json_body<EDRFalconResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +625,7 @@ pub fn create_fleet_dmedr_integration(req: CreateFleetDMEDRIntegrationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateFleetDMEDRIntegration", method: "NetBird/CreateFleetDMEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/fleetdm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_fleet_dmedr_integration_match(f) }, { res, mode => distilled.json_body<EDRFleetDMResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +659,7 @@ pub fn create_google_integration(req: CreateGoogleIntegrationRequest) -> CreateG
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateGoogleIntegration", method: "NetBird/CreateGoogleIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/google-idp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["service_account_key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_google_integration_match(f) }, { res, mode => distilled.json_body<CreateGoogleIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +691,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateGroup", method: "NetBird/CreateGroup", system: "netbird-api", attributes: [("url.template", .Str("/api/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +727,7 @@ pub fn create_huntress_edr_integration(req: CreateHuntressEDRIntegrationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateHuntressEDRIntegration", method: "NetBird/CreateHuntressEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/huntress"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_key", "api_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_huntress_edr_integration_match(f) }, { res, mode => distilled.json_body<EDRHuntressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +761,7 @@ pub fn create_identity_provider(req: CreateIdentityProviderRequest) -> IdentityP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateIdentityProvider", method: "NetBird/CreateIdentityProvider", system: "netbird-api", attributes: [("url.template", .Str("/api/identity-providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => create_identity_provider_match(f) }, { res, mode => distilled.json_body<IdentityProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +799,7 @@ pub fn create_integration(req: CreateIntegrationRequest) -> IntegrationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateIntegration", method: "NetBird/CreateIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/event-streaming"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_match(f) }, { res, mode => distilled.json_body<IntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +829,7 @@ pub fn create_integration_agent_network_managed_proxy(req: CreateIntegrationAgen
     let target: str = "/api/integrations/agent-network/managed-proxy"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Netbird.CreateIntegrationAgentNetworkManagedProxy", method: "NetBird/CreateIntegrationAgentNetworkManagedProxy", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/agent-network/managed-proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_agent_network_managed_proxy_match(f) }, { res, mode => distilled.json_body<AgentNetworkManagedProxy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +859,7 @@ pub fn create_integration_billing_aws_marketplace_enrich(req: CreateIntegrationB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateIntegrationBillingAwsMarketplaceEnrich", method: "NetBird/CreateIntegrationBillingAwsMarketplaceEnrich", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/aws/marketplace/enrich"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_billing_aws_marketplace_enrich_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +890,7 @@ pub fn create_integration_billing_checkout(req: CreateIntegrationBillingCheckout
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateIntegrationBillingCheckout", method: "NetBird/CreateIntegrationBillingCheckout", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/checkout"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_billing_checkout_match(f) }, { res, mode => distilled.json_body<CheckoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +922,7 @@ pub fn create_integration_msp_tenant(req: CreateIntegrationMspTenantRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateIntegrationMspTenant", method: "NetBird/CreateIntegrationMspTenant", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/msp/tenants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_msp_tenant_match(f) }, { res, mode => distilled.json_body<TenantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -924,6 +950,7 @@ pub fn create_integration_msp_tenant_dns(req: CreateIntegrationMspTenantDnsReque
     target.push("/dns")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Netbird.CreateIntegrationMspTenantDns", method: "NetBird/CreateIntegrationMspTenantDns", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/msp/tenants/{id}/dns")), ("netbird.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_msp_tenant_dns_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -958,6 +985,7 @@ pub fn create_integration_msp_tenant_subscription(req: CreateIntegrationMspTenan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateIntegrationMspTenantSubscription", method: "NetBird/CreateIntegrationMspTenantSubscription", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/msp/tenants/{id}/subscription")), ("netbird.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_integration_msp_tenant_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1018,7 @@ pub fn create_network(req: CreateNetworkRequest) -> CreateNetworkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateNetwork", method: "NetBird/CreateNetwork", system: "netbird-api", attributes: [("url.template", .Str("/api/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_match(f) }, { res, mode => distilled.json_body<CreateNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1055,7 @@ pub fn create_network_resource(req: CreateNetworkResourceRequest) -> CreateNetwo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateNetworkResource", method: "NetBird/CreateNetworkResource", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/resources")), ("netbird.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_resource_match(f) }, { res, mode => distilled.json_body<CreateNetworkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1062,6 +1092,7 @@ pub fn create_network_router(req: CreateNetworkRouterRequest) -> CreateNetworkRo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateNetworkRouter", method: "NetBird/CreateNetworkRouter", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/routers")), ("netbird.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_router_match(f) }, { res, mode => distilled.json_body<CreateNetworkRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1128,7 @@ pub fn create_notification_channel(req: CreateNotificationChannelRequest) -> Not
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateNotificationChannel", method: "NetBird/CreateNotificationChannel", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/notifications/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_channel_match(f) }, { res, mode => distilled.json_body<NotificationChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1130,6 +1162,7 @@ pub fn create_okta_scim_integration(req: CreateOktaScimIntegrationRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateOktaScimIntegration", method: "NetBird/CreateOktaScimIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/okta-scim-idp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => create_okta_scim_integration_match(f) }, { res, mode => distilled.json_body<CreateOktaScimIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1165,6 +1198,7 @@ pub fn create_peer_temporary_access(req: CreatePeerTemporaryAccessRequest) -> Pe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreatePeerTemporaryAccess", method: "NetBird/CreatePeerTemporaryAccess", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peerId}/temporary-access")), ("netbird.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peerId", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_peer_temporary_access_match(f) }, { res, mode => distilled.json_body<PeerTemporaryAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1193,6 +1227,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreatePolicy", method: "NetBird/CreatePolicy", system: "netbird-api", attributes: [("url.template", .Str("/api/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<CreatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -1215,6 +1250,7 @@ pub fn create_posture_check(req: CreatePostureCheckRequest) -> PostureCheck
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreatePostureCheck", method: "NetBird/CreatePostureCheck", system: "netbird-api", attributes: [("url.template", .Str("/api/posture-checks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<PostureCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -1244,6 +1280,7 @@ pub fn create_reverse_proxy_domain(req: CreateReverseProxyDomainRequest) -> Serv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateReverseProxyDomain", method: "NetBird/CreateReverseProxyDomain", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_reverse_proxy_domain_match(f) }, { res, mode => distilled.json_body<Service>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1277,6 +1314,7 @@ pub fn create_reverse_proxy_proxy_token(req: CreateReverseProxyProxyTokenRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateReverseProxyProxyToken", method: "NetBird/CreateReverseProxyProxyToken", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/proxy-tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["plain_token"], []) }
     match move distilled.execute(op, to, call, { f => create_reverse_proxy_proxy_token_match(f) }, { res, mode => distilled.json_body<CreateReverseProxyProxyTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1357,7 @@ pub fn create_reverse_proxy_service(req: CreateReverseProxyServiceRequest) -> Se
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateReverseProxyService", method: "NetBird/CreateReverseProxyService", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_reverse_proxy_service_match(f) }, { res, mode => distilled.json_body<Service>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1401,7 @@ pub fn create_route(req: CreateRouteRequest) -> CreateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateRoute", method: "NetBird/CreateRoute", system: "netbird-api", attributes: [("url.template", .Str("/api/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_route_match(f) }, { res, mode => distilled.json_body<CreateRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1395,6 +1435,7 @@ pub fn create_scim_integration(req: CreateSCIMIntegrationRequest) -> CreateSCIMI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateSCIMIntegration", method: "NetBird/CreateSCIMIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/scim-idp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => create_scim_integration_match(f) }, { res, mode => distilled.json_body<CreateSCIMIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1429,6 +1470,7 @@ pub fn create_sentinel_one_edr_integration(req: CreateSentinelOneEDRIntegrationR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateSentinelOneEDRIntegration", method: "NetBird/CreateSentinelOneEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/sentinelone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_token"], [], []) }
     match move distilled.execute(op, to, call, { f => create_sentinel_one_edr_integration_match(f) }, { res, mode => distilled.json_body<EDRSentinelOneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1468,6 +1510,7 @@ pub fn create_setup(req: CreateSetupRequest) -> SetupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateSetup", method: "NetBird/CreateSetup", system: "netbird-api", attributes: [("url.template", .Str("/api/setup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["personal_access_token"], []) }
     match move distilled.execute(op, to, call, { f => create_setup_match(f) }, { res, mode => distilled.json_body<SetupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1503,6 +1546,7 @@ pub fn create_setup_key(req: CreateSetupKeyRequest) -> CreateSetupKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateSetupKey", method: "NetBird/CreateSetupKey", system: "netbird-api", attributes: [("url.template", .Str("/api/setup-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => create_setup_key_match(f) }, { res, mode => distilled.json_body<CreateSetupKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1537,6 +1581,7 @@ pub fn create_user(req: CreateUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateUser", method: "NetBird/CreateUser", system: "netbird-api", attributes: [("url.template", .Str("/api/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1574,6 +1619,7 @@ pub fn create_user_invite(req: CreateUserInviteRequest) -> UserInvite
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateUserInvite", method: "NetBird/CreateUserInvite", system: "netbird-api", attributes: [("url.template", .Str("/api/users/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["invite_token"], []) }
     match move distilled.execute(op, to, call, { f => create_user_invite_match(f) }, { res, mode => distilled.json_body<UserInvite>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1609,6 +1655,7 @@ pub fn create_user_token(req: CreateUserTokenRequest) -> PersonalAccessTokenGene
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.CreateUserToken", method: "NetBird/CreateUserToken", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}/tokens")), ("netbird.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], ["plain_token"], []) }
     match move distilled.execute(op, to, call, { f => create_user_token_match(f) }, { res, mode => distilled.json_body<PersonalAccessTokenGenerated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1635,6 +1682,7 @@ pub fn delete_account(req: DeleteAccountRequest) -> ()
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteAccount", method: "NetBird/DeleteAccount", system: "netbird-api", attributes: [("url.template", .Str("/api/accounts/{accountId}")), ("netbird.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1661,6 +1709,7 @@ pub fn delete_agent_network_budget_rule(req: DeleteAgentNetworkBudgetRuleRequest
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteAgentNetworkBudgetRule", method: "NetBird/DeleteAgentNetworkBudgetRule", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/budget-rules/{ruleId}")), ("netbird.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_network_budget_rule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1688,6 +1737,7 @@ pub fn delete_agent_network_guardrail(req: DeleteAgentNetworkGuardrailRequest) -
     distilled.push_label(mut target, "guardrailId", req.guardrail_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteAgentNetworkGuardrail", method: "NetBird/DeleteAgentNetworkGuardrail", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/guardrails/{guardrailId}")), ("netbird.guardrail_id", .Str(req.guardrail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("guardrailId", distilled.to_value(req.guardrail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_network_guardrail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1715,6 +1765,7 @@ pub fn delete_agent_network_policy(req: DeleteAgentNetworkPolicyRequest) -> ()
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteAgentNetworkPolicy", method: "NetBird/DeleteAgentNetworkPolicy", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/policies/{policyId}")), ("netbird.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_network_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1742,6 +1793,7 @@ pub fn delete_agent_network_provider(req: DeleteAgentNetworkProviderRequest) -> 
     distilled.push_label(mut target, "providerId", req.provider_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteAgentNetworkProvider", method: "NetBird/DeleteAgentNetworkProvider", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/providers/{providerId}")), ("netbird.provider_id", .Str(req.provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("providerId", distilled.to_value(req.provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_network_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1770,6 +1822,7 @@ pub fn delete_agent_network_settings(req: DeleteAgentNetworkSettingsRequest) -> 
     let target: str = "/api/agent-network/settings"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteAgentNetworkSettings", method: "NetBird/DeleteAgentNetworkSettings", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_network_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1797,6 +1850,7 @@ pub fn delete_azure_integration(req: DeleteAzureIntegrationRequest) -> std.json.
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/azure-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.DeleteAzureIntegration", method: "NetBird/DeleteAzureIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_azure_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1822,6 +1876,7 @@ pub fn delete_dns_nameserver(req: DeleteDnsNameserverRequest) -> ()
     distilled.push_label(mut target, "nsgroupId", req.nsgroup_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteDnsNameserver", method: "NetBird/DeleteDnsNameserver", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/nameservers/{nsgroupId}")), ("netbird.nsgroup_id", .Str(req.nsgroup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nsgroupId", distilled.to_value(req.nsgroup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dns_nameserver_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1848,6 +1903,7 @@ pub fn delete_dns_zone(req: DeleteDnsZoneRequest) -> ()
     distilled.push_label(mut target, "zoneId", req.zone_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteDnsZone", method: "NetBird/DeleteDnsZone", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones/{zoneId}")), ("netbird.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dns_zone_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1877,6 +1933,7 @@ pub fn delete_dns_zone_record(req: DeleteDnsZoneRecordRequest) -> ()
     distilled.push_label(mut target, "recordId", req.record_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteDnsZoneRecord", method: "NetBird/DeleteDnsZoneRecord", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones/{zoneId}/records/{recordId}")), ("netbird.zone_id", .Str(req.zone_id.clone())), ("netbird.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id)), ("recordId", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dns_zone_record_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1902,6 +1959,7 @@ pub fn delete_edr_intune_integration(req: DeleteEDRIntuneIntegrationRequest) -> 
     let target: str = "/api/integrations/edr/intune"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteEDRIntuneIntegration", method: "NetBird/DeleteEDRIntuneIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/intune"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edr_intune_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1929,6 +1987,7 @@ pub fn delete_event_streaming_integration(req: DeleteEventStreamingIntegrationRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/event-streaming/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.DeleteEventStreamingIntegration", method: "NetBird/DeleteEventStreamingIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_streaming_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1956,6 +2015,7 @@ pub fn delete_google_integration(req: DeleteGoogleIntegrationRequest) -> std.jso
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/google-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.DeleteGoogleIntegration", method: "NetBird/DeleteGoogleIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_google_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1981,6 +2041,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     distilled.push_label(mut target, "groupId", req.group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteGroup", method: "NetBird/DeleteGroup", system: "netbird-api", attributes: [("url.template", .Str("/api/groups/{groupId}")), ("netbird.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2006,6 +2067,7 @@ pub fn delete_identity_provider(req: DeleteIdentityProviderRequest) -> ()
     distilled.push_label(mut target, "idpId", req.idp_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteIdentityProvider", method: "NetBird/DeleteIdentityProvider", system: "netbird-api", attributes: [("url.template", .Str("/api/identity-providers/{idpId}")), ("netbird.idp_id", .Str(req.idp_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idpId", distilled.to_value(req.idp_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_identity_provider_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2030,6 +2092,7 @@ pub fn delete_integration_edr_falcon(req: DeleteIntegrationEdrFalconRequest) -> 
     let target: str = "/api/integrations/edr/falcon"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteIntegrationEdrFalcon", method: "NetBird/DeleteIntegrationEdrFalcon", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/falcon"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_edr_falcon_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2054,6 +2117,7 @@ pub fn delete_integration_edr_fleetdm(req: DeleteIntegrationEdrFleetdmRequest) -
     let target: str = "/api/integrations/edr/fleetdm"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteIntegrationEdrFleetdm", method: "NetBird/DeleteIntegrationEdrFleetdm", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/fleetdm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_edr_fleetdm_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2142,7 @@ pub fn delete_integration_edr_huntress(req: DeleteIntegrationEdrHuntressRequest)
     let target: str = "/api/integrations/edr/huntress"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteIntegrationEdrHuntress", method: "NetBird/DeleteIntegrationEdrHuntress", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/huntress"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_edr_huntress_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2102,6 +2167,7 @@ pub fn delete_integration_edr_sentinelone(req: DeleteIntegrationEdrSentineloneRe
     let target: str = "/api/integrations/edr/sentinelone"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteIntegrationEdrSentinelone", method: "NetBird/DeleteIntegrationEdrSentinelone", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/sentinelone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_edr_sentinelone_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2128,6 +2194,7 @@ pub fn delete_integration_msp_tenant(req: DeleteIntegrationMspTenantRequest) -> 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteIntegrationMspTenant", method: "NetBird/DeleteIntegrationMspTenant", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/msp/tenants/{id}")), ("netbird.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_integration_msp_tenant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2154,6 +2221,7 @@ pub fn delete_network(req: DeleteNetworkRequest) -> ()
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteNetwork", method: "NetBird/DeleteNetwork", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}")), ("netbird.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2181,6 +2249,7 @@ pub fn delete_network_resource(req: DeleteNetworkResourceRequest) -> ()
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteNetworkResource", method: "NetBird/DeleteNetworkResource", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/resources/{resourceId}")), ("netbird.network_id", .Str(req.network_id.clone())), ("netbird.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2277,7 @@ pub fn delete_network_router(req: DeleteNetworkRouterRequest) -> ()
     distilled.push_label(mut target, "routerId", req.router_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteNetworkRouter", method: "NetBird/DeleteNetworkRouter", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/routers/{routerId}")), ("netbird.network_id", .Str(req.network_id.clone())), ("netbird.router_id", .Str(req.router_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("routerId", distilled.to_value(req.router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_router_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2304,7 @@ pub fn delete_notification_channel(req: DeleteNotificationChannelRequest) -> std
     distilled.push_label(mut target, "channelId", req.channel_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteNotificationChannel", method: "NetBird/DeleteNotificationChannel", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/notifications/channels/{channelId}")), ("netbird.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_channel_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2262,6 +2333,7 @@ pub fn delete_okta_scim_integration(req: DeleteOktaScimIntegrationRequest) -> st
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/okta-scim-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.DeleteOktaScimIntegration", method: "NetBird/DeleteOktaScimIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_okta_scim_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2287,6 +2359,7 @@ pub fn delete_peer(req: DeletePeerRequest) -> ()
     distilled.push_label(mut target, "peerId", req.peer_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeletePeer", method: "NetBird/DeletePeer", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peerId}")), ("netbird.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peerId", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_peer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2312,6 +2385,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> ()
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeletePolicy", method: "NetBird/DeletePolicy", system: "netbird-api", attributes: [("url.template", .Str("/api/policies/{policyId}")), ("netbird.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2337,6 +2411,7 @@ pub fn delete_posture_check(req: DeletePostureCheckRequest) -> ()
     distilled.push_label(mut target, "postureCheckId", req.posture_check_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeletePostureCheck", method: "NetBird/DeletePostureCheck", system: "netbird-api", attributes: [("url.template", .Str("/api/posture-checks/{postureCheckId}")), ("netbird.posture_check_id", .Str(req.posture_check_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postureCheckId", distilled.to_value(req.posture_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_posture_check_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2364,6 +2439,7 @@ pub fn delete_reverse_proxy_cluster(req: DeleteReverseProxyClusterRequest) -> ()
     distilled.push_label(mut target, "clusterAddress", req.cluster_address)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteReverseProxyCluster", method: "NetBird/DeleteReverseProxyCluster", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/clusters/{clusterAddress}")), ("netbird.cluster_address", .Str(req.cluster_address.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterAddress", distilled.to_value(req.cluster_address))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reverse_proxy_cluster_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2392,6 +2468,7 @@ pub fn delete_reverse_proxy_domain(req: DeleteReverseProxyDomainRequest) -> ()
     distilled.push_label(mut target, "domainId", req.domain_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteReverseProxyDomain", method: "NetBird/DeleteReverseProxyDomain", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/domains/{domainId}")), ("netbird.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reverse_proxy_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2418,6 +2495,7 @@ pub fn delete_reverse_proxy_proxy_token(req: DeleteReverseProxyProxyTokenRequest
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteReverseProxyProxyToken", method: "NetBird/DeleteReverseProxyProxyToken", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/proxy-tokens/{tokenId}")), ("netbird.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reverse_proxy_proxy_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2444,6 +2522,7 @@ pub fn delete_reverse_proxy_service(req: DeleteReverseProxyServiceRequest) -> ()
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteReverseProxyService", method: "NetBird/DeleteReverseProxyService", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/services/{serviceId}")), ("netbird.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reverse_proxy_service_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2470,6 +2549,7 @@ pub fn delete_route(req: DeleteRouteRequest) -> ()
     distilled.push_label(mut target, "routeId", req.route_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteRoute", method: "NetBird/DeleteRoute", system: "netbird-api", attributes: [("url.template", .Str("/api/routes/{routeId}")), ("netbird.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_route_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2497,6 +2577,7 @@ pub fn delete_scim_integration(req: DeleteSCIMIntegrationRequest) -> std.json.Va
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/scim-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.DeleteSCIMIntegration", method: "NetBird/DeleteSCIMIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scim_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2522,6 +2603,7 @@ pub fn delete_setup_key(req: DeleteSetupKeyRequest) -> ()
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteSetupKey", method: "NetBird/DeleteSetupKey", system: "netbird-api", attributes: [("url.template", .Str("/api/setup-keys/{keyId}")), ("netbird.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_setup_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2548,6 +2630,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteUser", method: "NetBird/DeleteUser", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}")), ("netbird.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2573,6 +2656,7 @@ pub fn delete_user_invite(req: DeleteUserInviteRequest) -> ()
     distilled.push_label(mut target, "inviteId", req.invite_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteUserInvite", method: "NetBird/DeleteUserInvite", system: "netbird-api", attributes: [("url.template", .Str("/api/users/invites/{inviteId}")), ("netbird.invite_id", .Str(req.invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inviteId", distilled.to_value(req.invite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_invite_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2599,6 +2683,7 @@ pub fn delete_user_reject(req: DeleteUserRejectRequest) -> ()
     target.push("/reject")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteUserReject", method: "NetBird/DeleteUserReject", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}/reject")), ("netbird.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_reject_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2626,6 +2711,7 @@ pub fn delete_user_token(req: DeleteUserTokenRequest) -> ()
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.DeleteUserToken", method: "NetBird/DeleteUserToken", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}/tokens/{tokenId}")), ("netbird.user_id", .Str(req.user_id.clone())), ("netbird.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_token_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2694,6 +2780,7 @@ pub fn get_agent_network_access_logs(req: GetAgentNetworkAccessLogsRequest) -> A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAgentNetworkAccessLogs", method: "NetBird/GetAgentNetworkAccessLogs", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/access-logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("sort_by", distilled.told(req.sort_by)), ("sort_order", distilled.told(req.sort_order)), ("search", distilled.told(req.search)), ("user_id", distilled.told(req.user_id)), ("session_id", distilled.told(req.session_id)), ("group_id", distilled.told(req.group_id)), ("provider_id", distilled.told(req.provider_id)), ("model", distilled.told(req.model)), ("decision", distilled.told(req.decision)), ("path", distilled.told(req.path)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_network_access_logs_match(f) }, { res, mode => distilled.json_body<AgentNetworkAccessLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2764,6 +2851,7 @@ pub fn get_agent_network_access_log_sessions(req: GetAgentNetworkAccessLogSessio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAgentNetworkAccessLogSessions", method: "NetBird/GetAgentNetworkAccessLogSessions", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/access-log-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("sort_by", distilled.told(req.sort_by)), ("sort_order", distilled.told(req.sort_order)), ("search", distilled.told(req.search)), ("user_id", distilled.told(req.user_id)), ("session_id", distilled.told(req.session_id)), ("group_id", distilled.told(req.group_id)), ("provider_id", distilled.told(req.provider_id)), ("model", distilled.told(req.model)), ("decision", distilled.told(req.decision)), ("path", distilled.told(req.path)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_network_access_log_sessions_match(f) }, { res, mode => distilled.json_body<AgentNetworkAccessLogSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2789,6 +2877,7 @@ pub fn get_agent_network_budget_rule(req: GetAgentNetworkBudgetRuleRequest) -> A
     distilled.push_label(mut target, "ruleId", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAgentNetworkBudgetRule", method: "NetBird/GetAgentNetworkBudgetRule", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/budget-rules/{ruleId}")), ("netbird.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_network_budget_rule_match(f) }, { res, mode => distilled.json_body<AgentNetworkBudgetRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2816,6 +2905,7 @@ pub fn get_agent_network_guardrail(req: GetAgentNetworkGuardrailRequest) -> Agen
     distilled.push_label(mut target, "guardrailId", req.guardrail_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAgentNetworkGuardrail", method: "NetBird/GetAgentNetworkGuardrail", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/guardrails/{guardrailId}")), ("netbird.guardrail_id", .Str(req.guardrail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("guardrailId", distilled.to_value(req.guardrail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_network_guardrail_match(f) }, { res, mode => distilled.json_body<AgentNetworkGuardrail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2843,6 +2933,7 @@ pub fn get_agent_network_policy(req: GetAgentNetworkPolicyRequest) -> AgentNetwo
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAgentNetworkPolicy", method: "NetBird/GetAgentNetworkPolicy", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/policies/{policyId}")), ("netbird.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_network_policy_match(f) }, { res, mode => distilled.json_body<AgentNetworkPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2870,6 +2961,7 @@ pub fn get_agent_network_provider(req: GetAgentNetworkProviderRequest) -> AgentN
     distilled.push_label(mut target, "providerId", req.provider_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAgentNetworkProvider", method: "NetBird/GetAgentNetworkProvider", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/providers/{providerId}")), ("netbird.provider_id", .Str(req.provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("providerId", distilled.to_value(req.provider_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_network_provider_match(f) }, { res, mode => distilled.json_body<AgentNetworkProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2896,6 +2988,7 @@ pub fn get_agent_network_settings(req: GetAgentNetworkSettingsRequest) -> AgentN
     let target: str = "/api/agent-network/settings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAgentNetworkSettings", method: "NetBird/GetAgentNetworkSettings", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agent_network_settings_match(f) }, { res, mode => distilled.json_body<AgentNetworkSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2914,6 +3007,7 @@ pub fn get_all_azure_integrations(req: GetAllAzureIntegrationsRequest) -> Vec<Az
     let target: str = "/api/integrations/azure-idp"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAllAzureIntegrations", method: "NetBird/GetAllAzureIntegrations", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/azure-idp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<Vec<AzureIntegration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -2929,6 +3023,7 @@ pub fn get_all_google_integrations(req: GetAllGoogleIntegrationsRequest) -> Vec<
     let target: str = "/api/integrations/google-idp"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAllGoogleIntegrations", method: "NetBird/GetAllGoogleIntegrations", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/google-idp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<Vec<GoogleIntegration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -2944,6 +3039,7 @@ pub fn get_all_integrations(req: GetAllIntegrationsRequest) -> Vec<IntegrationRe
     let target: str = "/api/event-streaming"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAllIntegrations", method: "NetBird/GetAllIntegrations", system: "netbird-api", attributes: [("url.template", .Str("/api/event-streaming"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<Vec<IntegrationResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -2959,6 +3055,7 @@ pub fn get_all_okta_scim_integrations(req: GetAllOktaScimIntegrationsRequest) ->
     let target: str = "/api/integrations/okta-scim-idp"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAllOktaScimIntegrations", method: "NetBird/GetAllOktaScimIntegrations", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/okta-scim-idp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<Vec<OktaScimIntegration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -2973,6 +3070,7 @@ pub fn get_all_scim_integrations(req: GetAllSCIMIntegrationsRequest) -> Vec<Scim
     let target: str = "/api/integrations/scim-idp"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetAllSCIMIntegrations", method: "NetBird/GetAllSCIMIntegrations", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/scim-idp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<Vec<ScimIntegration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -2996,6 +3094,7 @@ pub fn get_azure_integration(req: GetAzureIntegrationRequest) -> GetAzureIntegra
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/azure-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.GetAzureIntegration", method: "NetBird/GetAzureIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_azure_integration_match(f) }, { res, mode => distilled.json_body<GetAzureIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3024,6 +3123,7 @@ pub fn get_azure_integration_logs(req: GetAzureIntegrationLogsRequest) -> Vec<Id
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/azure-idp/{id}/logs"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.GetAzureIntegrationLogs", method: "NetBird/GetAzureIntegrationLogs", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_azure_integration_logs_match(f) }, { res, mode => distilled.json_body<Vec<IdpIntegrationSyncLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3049,6 +3149,7 @@ pub fn get_dns_nameserver(req: GetDnsNameserverRequest) -> GetDnsNameserverRespo
     distilled.push_label(mut target, "nsgroupId", req.nsgroup_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetDnsNameserver", method: "NetBird/GetDnsNameserver", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/nameservers/{nsgroupId}")), ("netbird.nsgroup_id", .Str(req.nsgroup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nsgroupId", distilled.to_value(req.nsgroup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_nameserver_match(f) }, { res, mode => distilled.json_body<GetDnsNameserverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3075,6 +3176,7 @@ pub fn get_dns_zone(req: GetDnsZoneRequest) -> GetDnsZoneResponse
     distilled.push_label(mut target, "zoneId", req.zone_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetDnsZone", method: "NetBird/GetDnsZone", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones/{zoneId}")), ("netbird.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_zone_match(f) }, { res, mode => distilled.json_body<GetDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3104,6 +3206,7 @@ pub fn get_dns_zone_record(req: GetDnsZoneRecordRequest) -> GetDnsZoneRecordResp
     distilled.push_label(mut target, "recordId", req.record_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetDnsZoneRecord", method: "NetBird/GetDnsZoneRecord", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones/{zoneId}/records/{recordId}")), ("netbird.zone_id", .Str(req.zone_id.clone())), ("netbird.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id)), ("recordId", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_zone_record_match(f) }, { res, mode => distilled.json_body<GetDnsZoneRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3129,6 +3232,7 @@ pub fn get_edr_integration(req: GetEDRIntegrationRequest) -> EDRIntuneResponse
     let target: str = "/api/integrations/edr/intune"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetEDRIntegration", method: "NetBird/GetEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/intune"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edr_integration_match(f) }, { res, mode => distilled.json_body<EDRIntuneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3201,6 +3305,7 @@ pub fn get_event_proxy(req: GetEventProxyRequest) -> ProxyAccessLogsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetEventProxy", method: "NetBird/GetEventProxy", system: "netbird-api", attributes: [("url.template", .Str("/api/events/proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("sort_by", distilled.told(req.sort_by)), ("sort_order", distilled.told(req.sort_order)), ("search", distilled.told(req.search)), ("source_ip", distilled.told(req.source_ip)), ("host", distilled.told(req.host)), ("path", distilled.told(req.path)), ("user_id", distilled.told(req.user_id)), ("user_email", distilled.told(req.user_email)), ("user_name", distilled.told(req.user_name)), ("method", distilled.told(req.method)), ("status", distilled.told(req.status)), ("status_code", distilled.told(req.status_code)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_proxy_match(f) }, { res, mode => distilled.json_body<ProxyAccessLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3227,6 +3332,7 @@ pub fn get_google_integration(req: GetGoogleIntegrationRequest) -> GetGoogleInte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/google-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.GetGoogleIntegration", method: "NetBird/GetGoogleIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_google_integration_match(f) }, { res, mode => distilled.json_body<GetGoogleIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3255,6 +3361,7 @@ pub fn get_google_integration_logs(req: GetGoogleIntegrationLogsRequest) -> Vec<
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/google-idp/{id}/logs"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.GetGoogleIntegrationLogs", method: "NetBird/GetGoogleIntegrationLogs", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_google_integration_logs_match(f) }, { res, mode => distilled.json_body<Vec<IdpIntegrationSyncLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3280,6 +3387,7 @@ pub fn get_group(req: GetGroupRequest) -> GetGroupResponse
     distilled.push_label(mut target, "groupId", req.group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetGroup", method: "NetBird/GetGroup", system: "netbird-api", attributes: [("url.template", .Str("/api/groups/{groupId}")), ("netbird.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_match(f) }, { res, mode => distilled.json_body<GetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3305,6 +3413,7 @@ pub fn get_identity_provider(req: GetIdentityProviderRequest) -> IdentityProvide
     distilled.push_label(mut target, "idpId", req.idp_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIdentityProvider", method: "NetBird/GetIdentityProvider", system: "netbird-api", attributes: [("url.template", .Str("/api/identity-providers/{idpId}")), ("netbird.idp_id", .Str(req.idp_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idpId", distilled.to_value(req.idp_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_identity_provider_match(f) }, { res, mode => distilled.json_body<IdentityProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3324,6 +3433,7 @@ pub fn get_instance(req: GetInstanceRequest) -> InstanceStatus
     let target: str = "/api/instance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetInstance", method: "NetBird/GetInstance", system: "netbird-api", attributes: [("url.template", .Str("/api/instance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<InstanceStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -3344,6 +3454,7 @@ pub fn get_instance_version(req: GetInstanceVersionRequest) -> InstanceVersionIn
     let target: str = "/api/instance/version"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetInstanceVersion", method: "NetBird/GetInstanceVersion", system: "netbird-api", attributes: [("url.template", .Str("/api/instance/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_version_match(f) }, { res, mode => distilled.json_body<InstanceVersionInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3370,6 +3481,7 @@ pub fn get_integration(req: GetIntegrationRequest) -> IntegrationResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/event-streaming/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.GetIntegration", method: "NetBird/GetIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_match(f) }, { res, mode => distilled.json_body<IntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3396,6 +3508,7 @@ pub fn get_integration_agent_network_managed_proxy(req: GetIntegrationAgentNetwo
     let target: str = "/api/integrations/agent-network/managed-proxy"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationAgentNetworkManagedProxy", method: "NetBird/GetIntegrationAgentNetworkManagedProxy", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/agent-network/managed-proxy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_agent_network_managed_proxy_match(f) }, { res, mode => distilled.json_body<AgentNetworkManagedProxy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3421,6 +3534,7 @@ pub fn get_integration_billing_invoice_csv(req: GetIntegrationBillingInvoiceCsvR
     target.push("/csv")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationBillingInvoiceCsv", method: "NetBird/GetIntegrationBillingInvoiceCsv", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/invoices/{id}/csv")), ("netbird.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_billing_invoice_csv_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3445,6 +3559,7 @@ pub fn get_integration_billing_invoice_pdf(req: GetIntegrationBillingInvoicePdfR
     target.push("/pdf")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationBillingInvoicePdf", method: "NetBird/GetIntegrationBillingInvoicePdf", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/invoices/{id}/pdf")), ("netbird.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_billing_invoice_pdf_match(f) }, { res, mode => distilled.json_body<InvoicePDFResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3468,6 +3583,7 @@ pub fn get_integration_billing_portal(req: GetIntegrationBillingPortalRequest) -
     distilled.push_query(mut target, "baseURL", req.base_url)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationBillingPortal", method: "NetBird/GetIntegrationBillingPortal", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/portal"))] })
+    if distilled.Telemetry.verbose() { op.tell([("baseURL", distilled.to_value(req.base_url))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_billing_portal_match(f) }, { res, mode => distilled.json_body<PortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3490,6 +3606,7 @@ pub fn get_integration_billing_subscription(req: GetIntegrationBillingSubscripti
     let target: str = "/api/integrations/billing/subscription"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationBillingSubscription", method: "NetBird/GetIntegrationBillingSubscription", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_billing_subscription_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3507,6 +3624,7 @@ pub fn get_integration_billing_usage(req: GetIntegrationBillingUsageRequest) -> 
     let target: str = "/api/integrations/billing/usage"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationBillingUsage", method: "NetBird/GetIntegrationBillingUsage", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<UsageStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -3527,6 +3645,7 @@ pub fn get_integration_edr_falcon(req: GetIntegrationEdrFalconRequest) -> EDRFal
     let target: str = "/api/integrations/edr/falcon"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationEdrFalcon", method: "NetBird/GetIntegrationEdrFalcon", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/falcon"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_edr_falcon_match(f) }, { res, mode => distilled.json_body<EDRFalconResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3551,6 +3670,7 @@ pub fn get_integration_edr_fleetdm(req: GetIntegrationEdrFleetdmRequest) -> EDRF
     let target: str = "/api/integrations/edr/fleetdm"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationEdrFleetdm", method: "NetBird/GetIntegrationEdrFleetdm", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/fleetdm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_edr_fleetdm_match(f) }, { res, mode => distilled.json_body<EDRFleetDMResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3575,6 +3695,7 @@ pub fn get_integration_edr_huntress(req: GetIntegrationEdrHuntressRequest) -> ED
     let target: str = "/api/integrations/edr/huntress"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationEdrHuntress", method: "NetBird/GetIntegrationEdrHuntress", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/huntress"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_edr_huntress_match(f) }, { res, mode => distilled.json_body<EDRHuntressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3599,6 +3720,7 @@ pub fn get_integration_edr_sentinelone(req: GetIntegrationEdrSentineloneRequest)
     let target: str = "/api/integrations/edr/sentinelone"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetIntegrationEdrSentinelone", method: "NetBird/GetIntegrationEdrSentinelone", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/sentinelone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_integration_edr_sentinelone_match(f) }, { res, mode => distilled.json_body<EDRSentinelOneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3625,6 +3747,7 @@ pub fn get_location_country_cities(req: GetLocationCountryCitiesRequest) -> City
     target.push("/cities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetLocationCountryCities", method: "NetBird/GetLocationCountryCities", system: "netbird-api", attributes: [("url.template", .Str("/api/locations/countries/{country}/cities")), ("netbird.country", .Str(req.country.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("country", distilled.to_value(req.country))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_location_country_cities_match(f) }, { res, mode => distilled.json_body<City>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3650,6 +3773,7 @@ pub fn get_network(req: GetNetworkRequest) -> GetNetworkResponse
     distilled.push_label(mut target, "networkId", req.network_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetNetwork", method: "NetBird/GetNetwork", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}")), ("netbird.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_match(f) }, { res, mode => distilled.json_body<GetNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3677,6 +3801,7 @@ pub fn get_network_resource(req: GetNetworkResourceRequest) -> GetNetworkResourc
     distilled.push_label(mut target, "resourceId", req.resource_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetNetworkResource", method: "NetBird/GetNetworkResource", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/resources/{resourceId}")), ("netbird.network_id", .Str(req.network_id.clone())), ("netbird.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_resource_match(f) }, { res, mode => distilled.json_body<GetNetworkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3704,6 +3829,7 @@ pub fn get_network_router(req: GetNetworkRouterRequest) -> GetNetworkRouterRespo
     distilled.push_label(mut target, "routerId", req.router_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetNetworkRouter", method: "NetBird/GetNetworkRouter", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/routers/{routerId}")), ("netbird.network_id", .Str(req.network_id.clone())), ("netbird.router_id", .Str(req.router_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("routerId", distilled.to_value(req.router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_router_match(f) }, { res, mode => distilled.json_body<GetNetworkRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3730,6 +3856,7 @@ pub fn get_notification_channel(req: GetNotificationChannelRequest) -> Notificat
     distilled.push_label(mut target, "channelId", req.channel_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetNotificationChannel", method: "NetBird/GetNotificationChannel", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/notifications/channels/{channelId}")), ("netbird.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_channel_match(f) }, { res, mode => distilled.json_body<NotificationChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3758,6 +3885,7 @@ pub fn get_okta_scim_integration(req: GetOktaScimIntegrationRequest) -> GetOktaS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/okta-scim-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.GetOktaScimIntegration", method: "NetBird/GetOktaScimIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => get_okta_scim_integration_match(f) }, { res, mode => distilled.json_body<GetOktaScimIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3787,6 +3915,7 @@ pub fn get_okta_scim_integration_logs(req: GetOktaScimIntegrationLogsRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/okta-scim-idp/{id}/logs"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.GetOktaScimIntegrationLogs", method: "NetBird/GetOktaScimIntegrationLogs", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_okta_scim_integration_logs_match(f) }, { res, mode => distilled.json_body<Vec<IdpIntegrationSyncLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3812,6 +3941,7 @@ pub fn get_peer(req: GetPeerRequest) -> GetPeerResponse
     distilled.push_label(mut target, "peerId", req.peer_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetPeer", method: "NetBird/GetPeer", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peerId}")), ("netbird.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peerId", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_peer_match(f) }, { res, mode => distilled.json_body<GetPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3837,6 +3967,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     distilled.push_label(mut target, "policyId", req.policy_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetPolicy", method: "NetBird/GetPolicy", system: "netbird-api", attributes: [("url.template", .Str("/api/policies/{policyId}")), ("netbird.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3862,6 +3993,7 @@ pub fn get_posture_check(req: GetPostureCheckRequest) -> PostureCheck
     distilled.push_label(mut target, "postureCheckId", req.posture_check_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetPostureCheck", method: "NetBird/GetPostureCheck", system: "netbird-api", attributes: [("url.template", .Str("/api/posture-checks/{postureCheckId}")), ("netbird.posture_check_id", .Str(req.posture_check_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postureCheckId", distilled.to_value(req.posture_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_posture_check_match(f) }, { res, mode => distilled.json_body<PostureCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3889,6 +4021,7 @@ pub fn get_reverse_proxy_domain_validate(req: GetReverseProxyDomainValidateReque
     target.push("/validate")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetReverseProxyDomainValidate", method: "NetBird/GetReverseProxyDomainValidate", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/domains/{domainId}/validate")), ("netbird.domain_id", .Str(req.domain_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domainId", distilled.to_value(req.domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reverse_proxy_domain_validate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3916,6 +4049,7 @@ pub fn get_reverse_proxy_service(req: GetReverseProxyServiceRequest) -> Service
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetReverseProxyService", method: "NetBird/GetReverseProxyService", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/services/{serviceId}")), ("netbird.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_reverse_proxy_service_match(f) }, { res, mode => distilled.json_body<Service>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3942,6 +4076,7 @@ pub fn get_route(req: GetRouteRequest) -> GetRouteResponse
     distilled.push_label(mut target, "routeId", req.route_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetRoute", method: "NetBird/GetRoute", system: "netbird-api", attributes: [("url.template", .Str("/api/routes/{routeId}")), ("netbird.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_route_match(f) }, { res, mode => distilled.json_body<GetRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3969,6 +4104,7 @@ pub fn get_scim_integration(req: GetSCIMIntegrationRequest) -> GetSCIMIntegratio
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/scim-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.GetSCIMIntegration", method: "NetBird/GetSCIMIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => get_scim_integration_match(f) }, { res, mode => distilled.json_body<GetSCIMIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3997,6 +4133,7 @@ pub fn get_scim_integration_logs(req: GetSCIMIntegrationLogsRequest) -> Vec<IdpI
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/scim-idp/{id}/logs"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.GetSCIMIntegrationLogs", method: "NetBird/GetSCIMIntegrationLogs", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scim_integration_logs_match(f) }, { res, mode => distilled.json_body<Vec<IdpIntegrationSyncLog>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4022,6 +4159,7 @@ pub fn get_setup_key(req: GetSetupKeyRequest) -> GetSetupKeyResponse
     distilled.push_label(mut target, "keyId", req.key_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetSetupKey", method: "NetBird/GetSetupKey", system: "netbird-api", attributes: [("url.template", .Str("/api/setup-keys/{keyId}")), ("netbird.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => get_setup_key_match(f) }, { res, mode => distilled.json_body<GetSetupKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4046,6 +4184,7 @@ pub fn get_user_current(req: GetUserCurrentRequest) -> User
     let target: str = "/api/users/current"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetUserCurrent", method: "NetBird/GetUserCurrent", system: "netbird-api", attributes: [("url.template", .Str("/api/users/current"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_user_current_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4072,6 +4211,7 @@ pub fn get_user_invite(req: GetUserInviteRequest) -> UserInviteInfo
     distilled.push_label(mut target, "token", "${req.token.expose()}")?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetUserInvite", method: "NetBird/GetUserInvite", system: "netbird-api", attributes: [("url.template", .Str("/api/users/invites/{token}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_invite_match(f) }, { res, mode => distilled.json_body<UserInviteInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4099,6 +4239,7 @@ pub fn get_user_token(req: GetUserTokenRequest) -> PersonalAccessToken
     distilled.push_label(mut target, "tokenId", req.token_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.GetUserToken", method: "NetBird/GetUserToken", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}/tokens/{tokenId}")), ("netbird.user_id", .Str(req.user_id.clone())), ("netbird.token_id", .Str(req.token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("tokenId", distilled.to_value(req.token_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_token_match(f) }, { res, mode => distilled.json_body<PersonalAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4126,6 +4267,7 @@ pub fn invite_integrations_msp_tenant(req: InviteIntegrationsMspTenantRequest) -
     target.push("/invite")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Netbird.InviteIntegrationsMspTenant", method: "NetBird/InviteIntegrationsMspTenant", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/msp/tenants/{id}/invite")), ("netbird.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invite_integrations_msp_tenant_match(f) }, { res, mode => distilled.json_body<TenantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4153,6 +4295,7 @@ pub fn invite_user(req: InviteUserRequest) -> ()
     target.push("/invite")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Netbird.InviteUser", method: "NetBird/InviteUser", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}/invite")), ("netbird.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invite_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4177,6 +4320,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> Vec<Account>
     let target: str = "/api/accounts"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListAccounts", method: "NetBird/ListAccounts", system: "netbird-api", attributes: [("url.template", .Str("/api/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_match(f) }, { res, mode => distilled.json_body<Vec<Account>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4199,6 +4343,7 @@ pub fn list_agent_network_agent_config(req: ListAgentNetworkAgentConfigRequest) 
     let target: str = "/api/agent-network/agent-config"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListAgentNetworkAgentConfig", method: "NetBird/ListAgentNetworkAgentConfig", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/agent-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<AgentNetworkAgentConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -4218,6 +4363,7 @@ pub fn list_agent_network_budget_rules(req: ListAgentNetworkBudgetRulesRequest) 
     let target: str = "/api/agent-network/budget-rules"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListAgentNetworkBudgetRules", method: "NetBird/ListAgentNetworkBudgetRules", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/budget-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_network_budget_rules_match(f) }, { res, mode => distilled.json_body<Vec<AgentNetworkBudgetRule>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4242,6 +4388,7 @@ pub fn list_agent_network_catalog_providers(req: ListAgentNetworkCatalogProvider
     let target: str = "/api/agent-network/catalog/providers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListAgentNetworkCatalogProviders", method: "NetBird/ListAgentNetworkCatalogProviders", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/catalog/providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_network_catalog_providers_match(f) }, { res, mode => distilled.json_body<Vec<AgentNetworkCatalogProvider>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4266,6 +4413,7 @@ pub fn list_agent_network_consumption(req: ListAgentNetworkConsumptionRequest) -
     let target: str = "/api/agent-network/consumption"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListAgentNetworkConsumption", method: "NetBird/ListAgentNetworkConsumption", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/consumption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_network_consumption_match(f) }, { res, mode => distilled.json_body<Vec<AgentNetworkConsumption>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4289,6 +4437,7 @@ pub fn list_agent_network_guardrails(req: ListAgentNetworkGuardrailsRequest) -> 
     let target: str = "/api/agent-network/guardrails"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListAgentNetworkGuardrails", method: "NetBird/ListAgentNetworkGuardrails", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/guardrails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_network_guardrails_match(f) }, { res, mode => distilled.json_body<Vec<AgentNetworkGuardrail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4311,6 +4460,7 @@ pub fn list_agent_network_policies(req: ListAgentNetworkPoliciesRequest) -> Vec<
     let target: str = "/api/agent-network/policies"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListAgentNetworkPolicies", method: "NetBird/ListAgentNetworkPolicies", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_network_policies_match(f) }, { res, mode => distilled.json_body<Vec<AgentNetworkPolicy>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4334,6 +4484,7 @@ pub fn list_agent_network_providers(req: ListAgentNetworkProvidersRequest) -> Ve
     let target: str = "/api/agent-network/providers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListAgentNetworkProviders", method: "NetBird/ListAgentNetworkProviders", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_network_providers_match(f) }, { res, mode => distilled.json_body<Vec<AgentNetworkProvider>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4383,6 +4534,7 @@ pub fn list_agent_network_usage_overview(req: ListAgentNetworkUsageOverviewReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListAgentNetworkUsageOverview", method: "NetBird/ListAgentNetworkUsageOverview", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/usage/overview"))] })
+    if distilled.Telemetry.verbose() { op.tell([("granularity", distilled.told(req.granularity)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("user_id", distilled.told(req.user_id)), ("session_id", distilled.told(req.session_id)), ("group_id", distilled.told(req.group_id)), ("provider_id", distilled.told(req.provider_id)), ("model", distilled.told(req.model))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_network_usage_overview_match(f) }, { res, mode => distilled.json_body<Vec<AgentNetworkUsageBucket>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4405,6 +4557,7 @@ pub fn list_bypassed_peers(req: ListBypassedPeersRequest) -> Vec<BypassResponse>
     let target: str = "/api/peers/edr/bypassed"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListBypassedPeers", method: "NetBird/ListBypassedPeers", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/edr/bypassed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bypassed_peers_match(f) }, { res, mode => distilled.json_body<Vec<BypassResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4428,6 +4581,7 @@ pub fn list_dns_nameservers(req: ListDnsNameserversRequest) -> Vec<NameserverGro
     let target: str = "/api/dns/nameservers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListDnsNameservers", method: "NetBird/ListDnsNameservers", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/nameservers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_nameservers_match(f) }, { res, mode => distilled.json_body<Vec<NameserverGroup>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4452,6 +4606,7 @@ pub fn list_dns_settings(req: ListDnsSettingsRequest) -> std.json.Value
     let target: str = "/api/dns/settings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListDnsSettings", method: "NetBird/ListDnsSettings", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_settings_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4478,6 +4633,7 @@ pub fn list_dns_zone_records(req: ListDnsZoneRecordsRequest) -> Vec<DNSRecord>
     target.push("/records")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListDnsZoneRecords", method: "NetBird/ListDnsZoneRecords", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones/{zoneId}/records")), ("netbird.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_zone_records_match(f) }, { res, mode => distilled.json_body<Vec<DNSRecord>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4501,6 +4657,7 @@ pub fn list_dns_zones(req: ListDnsZonesRequest) -> Vec<Zone>
     let target: str = "/api/dns/zones"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListDnsZones", method: "NetBird/ListDnsZones", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dns_zones_match(f) }, { res, mode => distilled.json_body<Vec<Zone>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4524,6 +4681,7 @@ pub fn list_event_audit(req: ListEventAuditRequest) -> Vec<Event>
     let target: str = "/api/events/audit"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListEventAudit", method: "NetBird/ListEventAudit", system: "netbird-api", attributes: [("url.template", .Str("/api/events/audit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_audit_match(f) }, { res, mode => distilled.json_body<Vec<Event>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4552,6 +4710,7 @@ pub fn list_groups(req: ListGroupsRequest) -> Vec<Group>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListGroups", method: "NetBird/ListGroups", system: "netbird-api", attributes: [("url.template", .Str("/api/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<Vec<Group>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4577,6 +4736,7 @@ pub fn list_identity_providers(req: ListIdentityProvidersRequest) -> Vec<Identit
     let target: str = "/api/identity-providers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListIdentityProviders", method: "NetBird/ListIdentityProviders", system: "netbird-api", attributes: [("url.template", .Str("/api/identity-providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_identity_providers_match(f) }, { res, mode => distilled.json_body<Vec<IdentityProvider>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4600,6 +4760,7 @@ pub fn list_integration_billing_invoices(req: ListIntegrationBillingInvoicesRequ
     let target: str = "/api/integrations/billing/invoices"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListIntegrationBillingInvoices", method: "NetBird/ListIntegrationBillingInvoices", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integration_billing_invoices_match(f) }, { res, mode => distilled.json_body<Vec<InvoiceResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4617,6 +4778,7 @@ pub fn list_integration_billing_plans(req: ListIntegrationBillingPlansRequest) -
     let target: str = "/api/integrations/billing/plans"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListIntegrationBillingPlans", method: "NetBird/ListIntegrationBillingPlans", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => netbird.api_match(f) }, { res, mode => distilled.json_body<Vec<Product>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail netbird.api_error(found.id, failure)
@@ -4637,6 +4799,7 @@ pub fn list_integration_msp_tenants(req: ListIntegrationMspTenantsRequest) -> Ve
     let target: str = "/api/integrations/msp/tenants"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListIntegrationMspTenants", method: "NetBird/ListIntegrationMspTenants", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/msp/tenants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_integration_msp_tenants_match(f) }, { res, mode => distilled.json_body<Vec<TenantResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4661,6 +4824,7 @@ pub fn list_location_countries(req: ListLocationCountriesRequest) -> Vec<str>
     let target: str = "/api/locations/countries"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListLocationCountries", method: "NetBird/ListLocationCountries", system: "netbird-api", attributes: [("url.template", .Str("/api/locations/countries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_location_countries_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4687,6 +4851,7 @@ pub fn list_network_resources(req: ListNetworkResourcesRequest) -> Vec<NetworkRe
     target.push("/resources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListNetworkResources", method: "NetBird/ListNetworkResources", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/resources")), ("netbird.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_resources_match(f) }, { res, mode => distilled.json_body<Vec<NetworkResource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4713,6 +4878,7 @@ pub fn list_network_routers(req: ListNetworkRoutersRequest) -> Vec<NetworkRouter
     target.push("/routers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListNetworkRouters", method: "NetBird/ListNetworkRouters", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/routers")), ("netbird.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_routers_match(f) }, { res, mode => distilled.json_body<Vec<NetworkRouter>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4737,6 +4903,7 @@ pub fn list_network_routers2(req: ListNetworkRouters2Request) -> Vec<NetworkRout
     let target: str = "/api/networks/routers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListNetworkRouters2", method: "NetBird/ListNetworkRouters2", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/routers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_routers2_match(f) }, { res, mode => distilled.json_body<Vec<NetworkRouter>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4761,6 +4928,7 @@ pub fn list_networks(req: ListNetworksRequest) -> Vec<Network>
     let target: str = "/api/networks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListNetworks", method: "NetBird/ListNetworks", system: "netbird-api", attributes: [("url.template", .Str("/api/networks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_networks_match(f) }, { res, mode => distilled.json_body<Vec<Network>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4787,6 +4955,7 @@ pub fn list_notification_channels(req: ListNotificationChannelsRequest) -> Vec<N
     let target: str = "/api/integrations/notifications/channels"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListNotificationChannels", method: "NetBird/ListNotificationChannels", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/notifications/channels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_channels_match(f) }, { res, mode => distilled.json_body<Vec<NotificationChannelResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4815,6 +4984,7 @@ pub fn list_notification_event_types(req: ListNotificationEventTypesRequest) -> 
     let target: str = "/api/integrations/notifications/types"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListNotificationEventTypes", method: "NetBird/ListNotificationEventTypes", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/notifications/types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_event_types_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4843,6 +5013,7 @@ pub fn list_peer_accessible_peers(req: ListPeerAccessiblePeersRequest) -> Vec<Ac
     target.push("/accessible-peers")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListPeerAccessiblePeers", method: "NetBird/ListPeerAccessiblePeers", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peerId}/accessible-peers")), ("netbird.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peerId", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_peer_accessible_peers_match(f) }, { res, mode => distilled.json_body<Vec<AccessiblePeer>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4876,6 +5047,7 @@ pub fn list_peers(req: ListPeersRequest) -> Vec<PeerBatch>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListPeers", method: "NetBird/ListPeers", system: "netbird-api", attributes: [("url.template", .Str("/api/peers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("ip", distilled.told(req.ip)), ("mac", distilled.told(req.mac))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_peers_match(f) }, { res, mode => distilled.json_body<Vec<PeerBatch>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4900,6 +5072,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> Vec<Policy>
     let target: str = "/api/policies"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListPolicies", method: "NetBird/ListPolicies", system: "netbird-api", attributes: [("url.template", .Str("/api/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => distilled.json_body<Vec<Policy>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4924,6 +5097,7 @@ pub fn list_posture_checks(req: ListPostureChecksRequest) -> Vec<PostureCheck>
     let target: str = "/api/posture-checks"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListPostureChecks", method: "NetBird/ListPostureChecks", system: "netbird-api", attributes: [("url.template", .Str("/api/posture-checks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_posture_checks_match(f) }, { res, mode => distilled.json_body<Vec<PostureCheck>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4948,6 +5122,7 @@ pub fn list_reverse_proxy_clusters(req: ListReverseProxyClustersRequest) -> Vec<
     let target: str = "/api/reverse-proxies/clusters"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListReverseProxyClusters", method: "NetBird/ListReverseProxyClusters", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/clusters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reverse_proxy_clusters_match(f) }, { res, mode => distilled.json_body<Vec<ProxyCluster>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4972,6 +5147,7 @@ pub fn list_reverse_proxy_domains(req: ListReverseProxyDomainsRequest) -> Vec<Re
     let target: str = "/api/reverse-proxies/domains"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListReverseProxyDomains", method: "NetBird/ListReverseProxyDomains", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reverse_proxy_domains_match(f) }, { res, mode => distilled.json_body<Vec<ReverseProxyDomain>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4996,6 +5172,7 @@ pub fn list_reverse_proxy_proxy_tokens(req: ListReverseProxyProxyTokensRequest) 
     let target: str = "/api/reverse-proxies/proxy-tokens"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListReverseProxyProxyTokens", method: "NetBird/ListReverseProxyProxyTokens", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/proxy-tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reverse_proxy_proxy_tokens_match(f) }, { res, mode => distilled.json_body<Vec<ProxyToken>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5018,6 +5195,7 @@ pub fn list_reverse_proxy_services(req: ListReverseProxyServicesRequest) -> Vec<
     let target: str = "/api/reverse-proxies/services"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListReverseProxyServices", method: "NetBird/ListReverseProxyServices", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/services"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_reverse_proxy_services_match(f) }, { res, mode => distilled.json_body<Vec<Service>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5041,6 +5219,7 @@ pub fn list_routes(req: ListRoutesRequest) -> Vec<Route>
     let target: str = "/api/routes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListRoutes", method: "NetBird/ListRoutes", system: "netbird-api", attributes: [("url.template", .Str("/api/routes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_routes_match(f) }, { res, mode => distilled.json_body<Vec<Route>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5065,6 +5244,7 @@ pub fn list_setup_keys(req: ListSetupKeysRequest) -> Vec<SetupKey>
     let target: str = "/api/setup-keys"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListSetupKeys", method: "NetBird/ListSetupKeys", system: "netbird-api", attributes: [("url.template", .Str("/api/setup-keys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => list_setup_keys_match(f) }, { res, mode => distilled.json_body<Vec<SetupKey>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5089,6 +5269,7 @@ pub fn list_user_invites(req: ListUserInvitesRequest) -> Vec<UserInvite>
     let target: str = "/api/users/invites"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListUserInvites", method: "NetBird/ListUserInvites", system: "netbird-api", attributes: [("url.template", .Str("/api/users/invites"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["invite_token"], []) }
     match move distilled.execute(op, to, call, { f => list_user_invites_match(f) }, { res, mode => distilled.json_body<Vec<UserInvite>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5115,6 +5296,7 @@ pub fn list_users(req: ListUsersRequest) -> Vec<User>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListUsers", method: "NetBird/ListUsers", system: "netbird-api", attributes: [("url.template", .Str("/api/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("service_user", distilled.told(req.service_user))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<Vec<User>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5141,6 +5323,7 @@ pub fn list_user_tokens(req: ListUserTokensRequest) -> Vec<PersonalAccessToken>
     target.push("/tokens")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Netbird.ListUserTokens", method: "NetBird/ListUserTokens", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}/tokens")), ("netbird.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_tokens_match(f) }, { res, mode => distilled.json_body<Vec<PersonalAccessToken>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5173,6 +5356,7 @@ pub fn put_account(req: PutAccountRequest) -> Account
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutAccount", method: "NetBird/PutAccount", system: "netbird-api", attributes: [("url.template", .Str("/api/accounts/{accountId}")), ("netbird.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5209,6 +5393,7 @@ pub fn put_agent_network_budget_rule(req: PutAgentNetworkBudgetRuleRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutAgentNetworkBudgetRule", method: "NetBird/PutAgentNetworkBudgetRule", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/budget-rules/{ruleId}")), ("netbird.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleId", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_network_budget_rule_match(f) }, { res, mode => distilled.json_body<AgentNetworkBudgetRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5245,6 +5430,7 @@ pub fn put_agent_network_guardrail(req: PutAgentNetworkGuardrailRequest) -> Agen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutAgentNetworkGuardrail", method: "NetBird/PutAgentNetworkGuardrail", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/guardrails/{guardrailId}")), ("netbird.guardrail_id", .Str(req.guardrail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("guardrailId", distilled.to_value(req.guardrail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_network_guardrail_match(f) }, { res, mode => distilled.json_body<AgentNetworkGuardrail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5286,6 +5472,7 @@ pub fn put_agent_network_policy(req: PutAgentNetworkPolicyRequest) -> AgentNetwo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutAgentNetworkPolicy", method: "NetBird/PutAgentNetworkPolicy", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/policies/{policyId}")), ("netbird.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_network_policy_match(f) }, { res, mode => distilled.json_body<AgentNetworkPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5339,6 +5526,7 @@ pub fn put_agent_network_provider(req: PutAgentNetworkProviderRequest) -> AgentN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutAgentNetworkProvider", method: "NetBird/PutAgentNetworkProvider", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/providers/{providerId}")), ("netbird.provider_id", .Str(req.provider_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("providerId", distilled.to_value(req.provider_id))], ["api_key"], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_network_provider_match(f) }, { res, mode => distilled.json_body<AgentNetworkProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5383,6 +5571,7 @@ pub fn put_agent_network_settings(req: PutAgentNetworkSettingsRequest) -> AgentN
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutAgentNetworkSettings", method: "NetBird/PutAgentNetworkSettings", system: "netbird-api", attributes: [("url.template", .Str("/api/agent-network/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_agent_network_settings_match(f) }, { res, mode => distilled.json_body<AgentNetworkSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5423,6 +5612,7 @@ pub fn put_dns_nameserver(req: PutDnsNameserverRequest) -> PutDnsNameserverRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutDnsNameserver", method: "NetBird/PutDnsNameserver", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/nameservers/{nsgroupId}")), ("netbird.nsgroup_id", .Str(req.nsgroup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("nsgroupId", distilled.to_value(req.nsgroup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dns_nameserver_match(f) }, { res, mode => distilled.json_body<PutDnsNameserverResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5453,6 +5643,7 @@ pub fn put_dns_settings(req: PutDnsSettingsRequest) -> DNSSettings
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutDnsSettings", method: "NetBird/PutDnsSettings", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dns_settings_match(f) }, { res, mode => distilled.json_body<DNSSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5489,6 +5680,7 @@ pub fn put_dns_zone(req: PutDnsZoneRequest) -> PutDnsZoneResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutDnsZone", method: "NetBird/PutDnsZone", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones/{zoneId}")), ("netbird.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dns_zone_match(f) }, { res, mode => distilled.json_body<PutDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5527,6 +5719,7 @@ pub fn put_dns_zone_record(req: PutDnsZoneRecordRequest) -> PutDnsZoneRecordResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutDnsZoneRecord", method: "NetBird/PutDnsZoneRecord", system: "netbird-api", attributes: [("url.template", .Str("/api/dns/zones/{zoneId}/records/{recordId}")), ("netbird.zone_id", .Str(req.zone_id.clone())), ("netbird.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneId", distilled.to_value(req.zone_id)), ("recordId", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_dns_zone_record_match(f) }, { res, mode => distilled.json_body<PutDnsZoneRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5561,6 +5754,7 @@ pub fn put_group(req: PutGroupRequest) -> PutGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutGroup", method: "NetBird/PutGroup", system: "netbird-api", attributes: [("url.template", .Str("/api/groups/{groupId}")), ("netbird.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_group_match(f) }, { res, mode => distilled.json_body<PutGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5596,6 +5790,7 @@ pub fn put_identity_provider(req: PutIdentityProviderRequest) -> IdentityProvide
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutIdentityProvider", method: "NetBird/PutIdentityProvider", system: "netbird-api", attributes: [("url.template", .Str("/api/identity-providers/{idpId}")), ("netbird.idp_id", .Str(req.idp_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idpId", distilled.to_value(req.idp_id))], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => put_identity_provider_match(f) }, { res, mode => distilled.json_body<IdentityProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5626,6 +5821,7 @@ pub fn put_integration_billing_subscription(req: PutIntegrationBillingSubscripti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutIntegrationBillingSubscription", method: "NetBird/PutIntegrationBillingSubscription", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/billing/subscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_integration_billing_subscription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5657,6 +5853,7 @@ pub fn put_integration_msp_tenant(req: PutIntegrationMspTenantRequest) -> Tenant
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutIntegrationMspTenant", method: "NetBird/PutIntegrationMspTenant", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/msp/tenants/{id}")), ("netbird.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_integration_msp_tenant_match(f) }, { res, mode => distilled.json_body<TenantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5690,6 +5887,7 @@ pub fn put_integration_msp_tenant_invite(req: PutIntegrationMspTenantInviteReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutIntegrationMspTenantInvite", method: "NetBird/PutIntegrationMspTenantInvite", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/msp/tenants/{id}/invite")), ("netbird.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_integration_msp_tenant_invite_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5723,6 +5921,7 @@ pub fn put_network(req: PutNetworkRequest) -> PutNetworkResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutNetwork", method: "NetBird/PutNetwork", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}")), ("netbird.network_id", .Str(req.network_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_network_match(f) }, { res, mode => distilled.json_body<PutNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5760,6 +5959,7 @@ pub fn put_network_resource(req: PutNetworkResourceRequest) -> PutNetworkResourc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutNetworkResource", method: "NetBird/PutNetworkResource", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/resources/{resourceId}")), ("netbird.network_id", .Str(req.network_id.clone())), ("netbird.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_network_resource_match(f) }, { res, mode => distilled.json_body<PutNetworkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5797,6 +5997,7 @@ pub fn put_network_router(req: PutNetworkRouterRequest) -> PutNetworkRouterRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutNetworkRouter", method: "NetBird/PutNetworkRouter", system: "netbird-api", attributes: [("url.template", .Str("/api/networks/{networkId}/routers/{routerId}")), ("netbird.network_id", .Str(req.network_id.clone())), ("netbird.router_id", .Str(req.router_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("networkId", distilled.to_value(req.network_id)), ("routerId", distilled.to_value(req.router_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_network_router_match(f) }, { res, mode => distilled.json_body<PutNetworkRouterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5834,6 +6035,7 @@ pub fn put_peer(req: PutPeerRequest) -> PutPeerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutPeer", method: "NetBird/PutPeer", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peerId}")), ("netbird.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peerId", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_peer_match(f) }, { res, mode => distilled.json_body<PutPeerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5869,6 +6071,7 @@ pub fn put_policy(req: PutPolicyRequest) -> PutPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutPolicy", method: "NetBird/PutPolicy", system: "netbird-api", attributes: [("url.template", .Str("/api/policies/{policyId}")), ("netbird.policy_id", .Str(req.policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyId", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_policy_match(f) }, { res, mode => distilled.json_body<PutPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5902,6 +6105,7 @@ pub fn put_posture_check(req: PutPostureCheckRequest) -> PostureCheck
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutPostureCheck", method: "NetBird/PutPostureCheck", system: "netbird-api", attributes: [("url.template", .Str("/api/posture-checks/{postureCheckId}")), ("netbird.posture_check_id", .Str(req.posture_check_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("postureCheckId", distilled.to_value(req.posture_check_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_posture_check_match(f) }, { res, mode => distilled.json_body<PostureCheck>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5946,6 +6150,7 @@ pub fn put_reverse_proxy_service(req: PutReverseProxyServiceRequest) -> Service
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutReverseProxyService", method: "NetBird/PutReverseProxyService", system: "netbird-api", attributes: [("url.template", .Str("/api/reverse-proxies/services/{serviceId}")), ("netbird.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceId", distilled.to_value(req.service_id))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => put_reverse_proxy_service_match(f) }, { res, mode => distilled.json_body<Service>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5991,6 +6196,7 @@ pub fn put_route(req: PutRouteRequest) -> PutRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutRoute", method: "NetBird/PutRoute", system: "netbird-api", attributes: [("url.template", .Str("/api/routes/{routeId}")), ("netbird.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("routeId", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_route_match(f) }, { res, mode => distilled.json_body<PutRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6023,6 +6229,7 @@ pub fn put_setup_key(req: PutSetupKeyRequest) -> PutSetupKeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutSetupKey", method: "NetBird/PutSetupKey", system: "netbird-api", attributes: [("url.template", .Str("/api/setup-keys/{keyId}")), ("netbird.key_id", .Str(req.key_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("keyId", distilled.to_value(req.key_id))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => put_setup_key_match(f) }, { res, mode => distilled.json_body<PutSetupKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6056,6 +6263,7 @@ pub fn put_user(req: PutUserRequest) -> User
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutUser", method: "NetBird/PutUser", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}")), ("netbird.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => put_user_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6090,6 +6298,7 @@ pub fn put_user_password(req: PutUserPasswordRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.PutUserPassword", method: "NetBird/PutUserPassword", system: "netbird-api", attributes: [("url.template", .Str("/api/users/{userId}/password")), ("netbird.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id))], ["new_password", "old_password"], [], []) }
     match move distilled.execute(op, to, call, { f => put_user_password_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6118,6 +6327,7 @@ pub fn regenerate_okta_scim_token(req: RegenerateOktaScimTokenRequest) -> ScimTo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/okta-scim-idp/{id}/token"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.RegenerateOktaScimToken", method: "NetBird/RegenerateOktaScimToken", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => regenerate_okta_scim_token_match(f) }, { res, mode => distilled.json_body<ScimTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6146,6 +6356,7 @@ pub fn regenerate_scim_token(req: RegenerateSCIMTokenRequest) -> ScimTokenRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/scim-idp/{id}/token"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.RegenerateSCIMToken", method: "NetBird/RegenerateSCIMToken", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => regenerate_scim_token_match(f) }, { res, mode => distilled.json_body<ScimTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6181,6 +6392,7 @@ pub fn regenerate_users_invite(req: RegenerateUsersInviteRequest) -> UserInviteR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.RegenerateUsersInvite", method: "NetBird/RegenerateUsersInvite", system: "netbird-api", attributes: [("url.template", .Str("/api/users/invites/{inviteId}/regenerate")), ("netbird.invite_id", .Str(req.invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("inviteId", distilled.to_value(req.invite_id))], [], ["invite_token"], []) }
     match move distilled.execute(op, to, call, { f => regenerate_users_invite_match(f) }, { res, mode => distilled.json_body<UserInviteRegenerateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6209,6 +6421,7 @@ pub fn revoke_bypass(req: RevokeBypassRequest) -> ()
     target.push("/edr/bypass")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Netbird.RevokeBypass", method: "NetBird/RevokeBypass", system: "netbird-api", attributes: [("url.template", .Str("/api/peers/{peer_id}/edr/bypass")), ("netbird.peer_id", .Str(req.peer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("peer_id", distilled.to_value(req.peer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_bypass_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6236,6 +6449,7 @@ pub fn sync_azure_integration(req: SyncAzureIntegrationRequest) -> SyncResult
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/azure-idp/{id}/sync"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.SyncAzureIntegration", method: "NetBird/SyncAzureIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sync_azure_integration_match(f) }, { res, mode => distilled.json_body<SyncResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6264,6 +6478,7 @@ pub fn sync_google_integration(req: SyncGoogleIntegrationRequest) -> SyncResult
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/google-idp/{id}/sync"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.SyncGoogleIntegration", method: "NetBird/SyncGoogleIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sync_google_integration_match(f) }, { res, mode => distilled.json_body<SyncResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6297,6 +6512,7 @@ pub fn unlink_integrations_msp_tenant(req: UnlinkIntegrationsMspTenantRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.UnlinkIntegrationsMspTenant", method: "NetBird/UnlinkIntegrationsMspTenant", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/msp/tenants/{id}/unlink")), ("netbird.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_integrations_msp_tenant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6338,6 +6554,7 @@ pub fn update_azure_integration(req: UpdateAzureIntegrationRequest) -> UpdateAzu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/azure-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.UpdateAzureIntegration", method: "NetBird/UpdateAzureIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["client_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_azure_integration_match(f) }, { res, mode => distilled.json_body<UpdateAzureIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6375,6 +6592,7 @@ pub fn update_edr_integration(req: UpdateEDRIntegrationRequest) -> EDRIntuneResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.UpdateEDRIntegration", method: "NetBird/UpdateEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/intune"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_edr_integration_match(f) }, { res, mode => distilled.json_body<EDRIntuneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6411,6 +6629,7 @@ pub fn update_falcon_edr_integration(req: UpdateFalconEDRIntegrationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.UpdateFalconEDRIntegration", method: "NetBird/UpdateFalconEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/falcon"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_falcon_edr_integration_match(f) }, { res, mode => distilled.json_body<EDRFalconResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6447,6 +6666,7 @@ pub fn update_fleet_dmedr_integration(req: UpdateFleetDMEDRIntegrationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.UpdateFleetDMEDRIntegration", method: "NetBird/UpdateFleetDMEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/fleetdm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_token"], [], []) }
     match move distilled.execute(op, to, call, { f => update_fleet_dmedr_integration_match(f) }, { res, mode => distilled.json_body<EDRFleetDMResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6486,6 +6706,7 @@ pub fn update_google_integration(req: UpdateGoogleIntegrationRequest) -> UpdateG
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/google-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.UpdateGoogleIntegration", method: "NetBird/UpdateGoogleIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["service_account_key"], [], []) }
     match move distilled.execute(op, to, call, { f => update_google_integration_match(f) }, { res, mode => distilled.json_body<UpdateGoogleIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6522,6 +6743,7 @@ pub fn update_huntress_edr_integration(req: UpdateHuntressEDRIntegrationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.UpdateHuntressEDRIntegration", method: "NetBird/UpdateHuntressEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/huntress"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_key", "api_secret"], [], []) }
     match move distilled.execute(op, to, call, { f => update_huntress_edr_integration_match(f) }, { res, mode => distilled.json_body<EDRHuntressResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6561,6 +6783,7 @@ pub fn update_integration(req: UpdateIntegrationRequest) -> IntegrationResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/event-streaming/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.UpdateIntegration", method: "NetBird/UpdateIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_integration_match(f) }, { res, mode => distilled.json_body<IntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6596,6 +6819,7 @@ pub fn update_notification_channel(req: UpdateNotificationChannelRequest) -> Not
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.UpdateNotificationChannel", method: "NetBird/UpdateNotificationChannel", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/notifications/channels/{channelId}")), ("netbird.channel_id", .Str(req.channel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("channelId", distilled.to_value(req.channel_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_channel_match(f) }, { res, mode => distilled.json_body<NotificationChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6633,6 +6857,7 @@ pub fn update_okta_scim_integration(req: UpdateOktaScimIntegrationRequest) -> Up
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/okta-scim-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.UpdateOktaScimIntegration", method: "NetBird/UpdateOktaScimIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => update_okta_scim_integration_match(f) }, { res, mode => distilled.json_body<UpdateOktaScimIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6670,6 +6895,7 @@ pub fn update_scim_integration(req: UpdateSCIMIntegrationRequest) -> UpdateSCIMI
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/integrations/scim-idp/{id}"))]
     distilled.set_fact(mut facts, "netbird.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Netbird.UpdateSCIMIntegration", method: "NetBird/UpdateSCIMIntegration", system: "netbird-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["auth_token"], []) }
     match move distilled.execute(op, to, call, { f => update_scim_integration_match(f) }, { res, mode => distilled.json_body<UpdateSCIMIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6706,6 +6932,7 @@ pub fn update_sentinel_one_edr_integration(req: UpdateSentinelOneEDRIntegrationR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Netbird.UpdateSentinelOneEDRIntegration", method: "NetBird/UpdateSentinelOneEDRIntegration", system: "netbird-api", attributes: [("url.template", .Str("/api/integrations/edr/sentinelone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_token"], [], []) }
     match move distilled.execute(op, to, call, { f => update_sentinel_one_edr_integration_match(f) }, { res, mode => distilled.json_body<EDRSentinelOneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

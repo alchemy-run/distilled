@@ -18,3 +18,21 @@ pub fn endpoint_at(place: str) -> distilled.Endpoint needs { daytona_v2.Credenti
     distilled.remove_header(mut to, "authorization")
     to
 }
+
+/// [[endpoint]], for a call that takes no credentials: nothing is signed in for it.
+pub fn endpoint_unsigned() -> distilled.Endpoint needs { daytona_v2.Credentials } {
+    let config = daytona_v2.Credentials.unsigned()
+    let to = daytona_v2.endpoint_unsigned()
+    distilled.remove_header(mut to, "authorization")
+    if config.api_url is .Some(v) {
+        to.base_url = "${v}"
+    }
+    to
+}
+
+/// [[endpoint_at]], for a call that takes no credentials: nothing is signed in for it.
+pub fn endpoint_at_unsigned(place: str) -> distilled.Endpoint needs { daytona_v2.Credentials } {
+    let to = daytona_v2.endpoint_at_unsigned(place)
+    distilled.remove_header(mut to, "authorization")
+    to
+}

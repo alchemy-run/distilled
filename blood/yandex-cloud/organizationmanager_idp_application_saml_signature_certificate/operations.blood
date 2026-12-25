@@ -23,6 +23,7 @@ pub fn create_signature_certificate(req: CreateSignatureCertificateRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateSignatureCertificate", method: "SignatureCertificateService/CreateSignatureCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/application/saml/signature-certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateSignatureCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn delete_signature_certificate(req: DeleteSignatureCertificateRequest) -> D
     distilled.push_label(mut target, "signatureCertificateId", req.signature_certificate_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteSignatureCertificate", method: "SignatureCertificateService/DeleteSignatureCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/application/saml/signature-certificates/{signatureCertificateId}")), ("yandex_cloud.signature_certificate_id", .Str(req.signature_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("signatureCertificateId", distilled.to_value(req.signature_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteSignatureCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn get_signature_certificate(req: GetSignatureCertificateRequest) -> GetSign
     distilled.push_label(mut target, "signatureCertificateId", req.signature_certificate_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSignatureCertificate", method: "SignatureCertificateService/GetSignatureCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/application/saml/signature-certificates/{signatureCertificateId}")), ("yandex_cloud.signature_certificate_id", .Str(req.signature_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("signatureCertificateId", distilled.to_value(req.signature_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSignatureCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -80,6 +83,7 @@ pub fn list_signature_certificates(req: ListSignatureCertificatesRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListSignatureCertificates", method: "SignatureCertificateService/ListSignatureCertificates", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/application/saml/signature-certificates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationId", distilled.told(req.application_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListSignatureCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn update_signature_certificate(req: UpdateSignatureCertificateRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateSignatureCertificate", method: "SignatureCertificateService/UpdateSignatureCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/application/saml/signature-certificates/{signatureCertificateId}")), ("yandex_cloud.signature_certificate_id", .Str(req.signature_certificate_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("signatureCertificateId", distilled.to_value(req.signature_certificate_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateSignatureCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

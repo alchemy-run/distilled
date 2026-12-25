@@ -26,6 +26,7 @@ pub fn get_accounts_promotions(req: GetAccountsPromotionsRequest) -> Promotion
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsPromotions", method: "merchantapi/GetAccountsPromotions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("promotions/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_promotions_match(f) }, { res, mode => distilled.json_body<Promotion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn insert_accounts_promotions(req: InsertAccountsPromotionsRequest) -> Promo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.InsertAccountsPromotions", method: "merchantapi/InsertAccountsPromotions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("promotions/v1/{+parent}/promotions:insert")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_accounts_promotions_match(f) }, { res, mode => distilled.json_body<Promotion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn list_accounts_promotions(req: ListAccountsPromotionsRequest) -> ListPromo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsPromotions", method: "merchantapi/ListAccountsPromotions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("promotions/v1/{+parent}/promotions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_promotions_match(f) }, { res, mode => distilled.json_body<ListPromotionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

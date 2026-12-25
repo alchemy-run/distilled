@@ -19,6 +19,7 @@ pub fn delete_registration_assignment(req: DeleteRegistrationAssignmentRequest) 
     distilled.push_query(mut target, "api-version", "2022-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedservices.DeleteRegistrationAssignment", method: "Managedservices/DeleteRegistrationAssignment", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/registrationAssignments/{registrationAssignmentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.registration_assignment_id", .Str(req.registration_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("registrationAssignmentId", distilled.to_value(req.registration_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn delete_registration_definition(req: DeleteRegistrationDefinitionRequest) 
     distilled.push_query(mut target, "api-version", "2022-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedservices.DeleteRegistrationDefinition", method: "Managedservices/DeleteRegistrationDefinition", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/registrationDefinitions/{registrationDefinitionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.registration_definition_id", .Str(req.registration_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("registrationDefinitionId", distilled.to_value(req.registration_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn get_marketplace_registration_definition(req: GetMarketplaceRegistrationDe
     distilled.push_query(mut target, "api-version", "2022-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedservices.GetMarketplaceRegistrationDefinition", method: "Managedservices/GetMarketplaceRegistrationDefinition", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/marketplaceRegistrationDefinitions/{marketplaceIdentifier}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.marketplace_identifier", .Str(req.marketplace_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("marketplaceIdentifier", distilled.to_value(req.marketplace_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MarketplaceRegistrationDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -71,6 +74,7 @@ pub fn get_marketplace_registration_definitions_without_scope(req: GetMarketplac
     distilled.push_query(mut target, "api-version", "2022-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedservices.GetMarketplaceRegistrationDefinitionsWithoutScope", method: "Managedservices/GetMarketplaceRegistrationDefinitionsWithoutScope", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ManagedServices/marketplaceRegistrationDefinitions/{marketplaceIdentifier}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.marketplace_identifier", .Str(req.marketplace_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("marketplaceIdentifier", distilled.to_value(req.marketplace_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MarketplaceRegistrationDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -92,6 +96,7 @@ pub fn get_registration_assignment(req: GetRegistrationAssignmentRequest) -> Reg
     distilled.push_query(mut target, "api-version", "2022-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedservices.GetRegistrationAssignment", method: "Managedservices/GetRegistrationAssignment", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/registrationAssignments/{registrationAssignmentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.registration_assignment_id", .Str(req.registration_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("registrationAssignmentId", distilled.to_value(req.registration_assignment_id)), ("$$expandRegistrationDefinition", distilled.told(req.expand_registration_definition))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -110,6 +115,7 @@ pub fn get_registration_definition(req: GetRegistrationDefinitionRequest) -> Reg
     distilled.push_query(mut target, "api-version", "2022-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedservices.GetRegistrationDefinition", method: "Managedservices/GetRegistrationDefinition", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/registrationDefinitions/{registrationDefinitionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.registration_definition_id", .Str(req.registration_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("registrationDefinitionId", distilled.to_value(req.registration_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -131,6 +137,7 @@ pub fn list_marketplace_registration_definitions(req: ListMarketplaceRegistratio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-10-01")? }
     let op = described(distilled.Operation { name: "Managedservices.ListMarketplaceRegistrationDefinitions", method: "Managedservices/ListMarketplaceRegistrationDefinitions", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/marketplaceRegistrationDefinitions")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MarketplaceRegistrationDefinitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -184,6 +191,7 @@ pub fn list_marketplace_registration_definitions_without_scope(req: ListMarketpl
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-10-01")? }
     let op = described(distilled.Operation { name: "Managedservices.ListMarketplaceRegistrationDefinitionsWithoutScope", method: "Managedservices/ListMarketplaceRegistrationDefinitionsWithoutScope", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ManagedServices/marketplaceRegistrationDefinitions")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MarketplaceRegistrationDefinitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -233,6 +241,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationList
     distilled.push_query(mut target, "api-version", "2022-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedservices.ListOperations", method: "Managedservices/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ManagedServices/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -250,6 +259,7 @@ pub fn list_operations_with_scope(req: ListOperationsWithScopeRequest) -> Operat
     distilled.push_query(mut target, "api-version", "2022-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedservices.ListOperationsWithScope", method: "Managedservices/ListOperationsWithScope", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -274,6 +284,7 @@ pub fn list_registration_assignments(req: ListRegistrationAssignmentsRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-10-01")? }
     let op = described(distilled.Operation { name: "Managedservices.ListRegistrationAssignments", method: "Managedservices/ListRegistrationAssignments", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/registrationAssignments")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$expandRegistrationDefinition", distilled.told(req.expand_registration_definition)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationAssignmentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -329,6 +340,7 @@ pub fn list_registration_definitions(req: ListRegistrationDefinitionsRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-10-01")? }
     let op = described(distilled.Operation { name: "Managedservices.ListRegistrationDefinitions", method: "Managedservices/ListRegistrationDefinitions", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/registrationDefinitions")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationDefinitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -387,6 +399,7 @@ pub fn registration_assignments_create_or_update(req: RegistrationAssignmentsCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Managedservices.RegistrationAssignmentsCreateOrUpdate", method: "Managedservices/RegistrationAssignmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/registrationAssignments/{registrationAssignmentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.registration_assignment_id", .Str(req.registration_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("registrationAssignmentId", distilled.to_value(req.registration_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -412,6 +425,7 @@ pub fn registration_definitions_create_or_update(req: RegistrationDefinitionsCre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Managedservices.RegistrationDefinitionsCreateOrUpdate", method: "Managedservices/RegistrationDefinitionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{scope}/providers/Microsoft.ManagedServices/registrationDefinitions/{registrationDefinitionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManagedServices")), ("azure.scope", .Str(req.r#scope.clone())), ("azure.registration_definition_id", .Str(req.registration_definition_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("scope", distilled.to_value(req.r#scope)), ("registrationDefinitionId", distilled.to_value(req.registration_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

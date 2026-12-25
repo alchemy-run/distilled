@@ -40,6 +40,7 @@ pub fn batch_get_collaboration_analysis_template(req: BatchGetCollaborationAnaly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.BatchGetCollaborationAnalysisTemplate", method: "CleanRooms/BatchGetCollaborationAnalysisTemplate", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/batch-analysistemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], ["analysisParameters", "text"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_collaboration_analysis_template_match(f) }, { res, mode => distilled.json_body<BatchGetCollaborationAnalysisTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn batch_get_schema(req: BatchGetSchemaInput) -> BatchGetSchemaOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.BatchGetSchema", method: "CleanRooms/BatchGetSchema", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/batch-schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_schema_match(f) }, { res, mode => distilled.json_body<BatchGetSchemaOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn batch_get_schema_analysis_rule(req: BatchGetSchemaAnalysisRuleInput) -> B
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.BatchGetSchemaAnalysisRule", method: "CleanRooms/BatchGetSchemaAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/batch-schema-analysis-rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_schema_analysis_rule_match(f) }, { res, mode => distilled.json_body<BatchGetSchemaAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn create_analysis_template(req: CreateAnalysisTemplateInput) -> CreateAnaly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateAnalysisTemplate", method: "CleanRooms/CreateAnalysisTemplate", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/analysistemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], ["analysisParameters", "text"], ["analysisParameters", "text"], []) }
     match move distilled.execute(op, to, call, { f => create_analysis_template_match(f) }, { res, mode => distilled.json_body<CreateAnalysisTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +246,7 @@ pub fn create_collaboration(req: CreateCollaborationInput) -> CreateCollaboratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateCollaboration", method: "CleanRooms/CreateCollaboration", system: "aws-api", attributes: [("url.template", .Str("/collaborations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_collaboration_match(f) }, { res, mode => distilled.json_body<CreateCollaborationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +296,7 @@ pub fn create_collaboration_change_request(req: CreateCollaborationChangeRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateCollaborationChangeRequest", method: "CleanRooms/CreateCollaborationChangeRequest", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/changeRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_collaboration_change_request_match(f) }, { res, mode => distilled.json_body<CreateCollaborationChangeRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +351,7 @@ pub fn create_configured_audience_model_association(req: CreateConfiguredAudienc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateConfiguredAudienceModelAssociation", method: "CleanRooms/CreateConfiguredAudienceModelAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredaudiencemodelassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configured_audience_model_association_match(f) }, { res, mode => distilled.json_body<CreateConfiguredAudienceModelAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +406,7 @@ pub fn create_configured_table(req: CreateConfiguredTableInput) -> CreateConfigu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateConfiguredTable", method: "CleanRooms/CreateConfiguredTable", system: "aws-api", attributes: [("url.template", .Str("/configuredTables"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configured_table_match(f) }, { res, mode => distilled.json_body<CreateConfiguredTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +459,7 @@ pub fn create_configured_table_analysis_rule(req: CreateConfiguredTableAnalysisR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateConfiguredTableAnalysisRule", method: "CleanRooms/CreateConfiguredTableAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/configuredTables/{configuredTableIdentifier}/analysisRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableIdentifier", distilled.to_value(req.configured_table_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configured_table_analysis_rule_match(f) }, { res, mode => distilled.json_body<CreateConfiguredTableAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -506,6 +515,7 @@ pub fn create_configured_table_association(req: CreateConfiguredTableAssociation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateConfiguredTableAssociation", method: "CleanRooms/CreateConfiguredTableAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredTableAssociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configured_table_association_match(f) }, { res, mode => distilled.json_body<CreateConfiguredTableAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +567,7 @@ pub fn create_configured_table_association_analysis_rule(req: CreateConfiguredTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateConfiguredTableAssociationAnalysisRule", method: "CleanRooms/CreateConfiguredTableAssociationAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("configuredTableAssociationIdentifier", distilled.to_value(req.configured_table_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configured_table_association_analysis_rule_match(f) }, { res, mode => distilled.json_body<CreateConfiguredTableAssociationAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +621,7 @@ pub fn create_id_mapping_table(req: CreateIdMappingTableInput) -> CreateIdMappin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateIdMappingTable", method: "CleanRooms/CreateIdMappingTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idmappingtables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_id_mapping_table_match(f) }, { res, mode => distilled.json_body<CreateIdMappingTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +676,7 @@ pub fn create_id_namespace_association(req: CreateIdNamespaceAssociationInput) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateIdNamespaceAssociation", method: "CleanRooms/CreateIdNamespaceAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idnamespaceassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_id_namespace_association_match(f) }, { res, mode => distilled.json_body<CreateIdNamespaceAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -721,6 +734,7 @@ pub fn create_intermediate_table(req: CreateIntermediateTableInput) -> CreateInt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateIntermediateTable", method: "CleanRooms/CreateIntermediateTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], ["sqlParameters"], ["parameters", "sqlParameters"], []) }
     match move distilled.execute(op, to, call, { f => create_intermediate_table_match(f) }, { res, mode => distilled.json_body<CreateIntermediateTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +789,7 @@ pub fn create_intermediate_table_analysis_rule(req: CreateIntermediateTableAnaly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateIntermediateTableAnalysisRule", method: "CleanRooms/CreateIntermediateTableAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("intermediateTableIdentifier", distilled.to_value(req.intermediate_table_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_intermediate_table_analysis_rule_match(f) }, { res, mode => distilled.json_body<CreateIntermediateTableAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +845,7 @@ pub fn create_membership(req: CreateMembershipInput) -> CreateMembershipOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreateMembership", method: "CleanRooms/CreateMembership", system: "aws-api", attributes: [("url.template", .Str("/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_membership_match(f) }, { res, mode => distilled.json_body<CreateMembershipOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -885,6 +901,7 @@ pub fn create_privacy_budget_template(req: CreatePrivacyBudgetTemplateInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.CreatePrivacyBudgetTemplate", method: "CleanRooms/CreatePrivacyBudgetTemplate", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/privacybudgettemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_privacy_budget_template_match(f) }, { res, mode => distilled.json_body<CreatePrivacyBudgetTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -926,6 +943,7 @@ pub fn delete_analysis_template(req: DeleteAnalysisTemplateInput) -> ()
     distilled.push_label(mut target, "analysisTemplateIdentifier", req.analysis_template_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteAnalysisTemplate", method: "CleanRooms/DeleteAnalysisTemplate", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("analysisTemplateIdentifier", distilled.to_value(req.analysis_template_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_analysis_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +979,7 @@ pub fn delete_collaboration(req: DeleteCollaborationInput) -> ()
     distilled.push_label(mut target, "collaborationIdentifier", req.collaboration_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteCollaboration", method: "CleanRooms/DeleteCollaboration", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collaboration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1018,7 @@ pub fn delete_configured_audience_model_association(req: DeleteConfiguredAudienc
     distilled.push_label(mut target, "configuredAudienceModelAssociationIdentifier", req.configured_audience_model_association_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteConfiguredAudienceModelAssociation", method: "CleanRooms/DeleteConfiguredAudienceModelAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredAudienceModelAssociationIdentifier", distilled.to_value(req.configured_audience_model_association_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configured_audience_model_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1058,7 @@ pub fn delete_configured_table(req: DeleteConfiguredTableInput) -> ()
     distilled.push_label(mut target, "configuredTableIdentifier", req.configured_table_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteConfiguredTable", method: "CleanRooms/DeleteConfiguredTable", system: "aws-api", attributes: [("url.template", .Str("/configuredTables/{configuredTableIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableIdentifier", distilled.to_value(req.configured_table_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configured_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1101,7 @@ pub fn delete_configured_table_analysis_rule(req: DeleteConfiguredTableAnalysisR
     distilled.push_label(mut target, "analysisRuleType", req.analysis_rule_type.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteConfiguredTableAnalysisRule", method: "CleanRooms/DeleteConfiguredTableAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableIdentifier", distilled.to_value(req.configured_table_identifier)), ("analysisRuleType", distilled.to_value(req.analysis_rule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configured_table_analysis_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1144,7 @@ pub fn delete_configured_table_association(req: DeleteConfiguredTableAssociation
     distilled.push_label(mut target, "configuredTableAssociationIdentifier", req.configured_table_association_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteConfiguredTableAssociation", method: "CleanRooms/DeleteConfiguredTableAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableAssociationIdentifier", distilled.to_value(req.configured_table_association_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configured_table_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1166,6 +1189,7 @@ pub fn delete_configured_table_association_analysis_rule(req: DeleteConfiguredTa
     distilled.push_label(mut target, "analysisRuleType", req.analysis_rule_type.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteConfiguredTableAssociationAnalysisRule", method: "CleanRooms/DeleteConfiguredTableAssociationAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("configuredTableAssociationIdentifier", distilled.to_value(req.configured_table_association_identifier)), ("analysisRuleType", distilled.to_value(req.analysis_rule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configured_table_association_analysis_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1230,7 @@ pub fn delete_id_mapping_table(req: DeleteIdMappingTableInput) -> ()
     distilled.push_label(mut target, "idMappingTableIdentifier", req.id_mapping_table_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteIdMappingTable", method: "CleanRooms/DeleteIdMappingTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idMappingTableIdentifier", distilled.to_value(req.id_mapping_table_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_id_mapping_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1270,7 @@ pub fn delete_id_namespace_association(req: DeleteIdNamespaceAssociationInput) -
     distilled.push_label(mut target, "idNamespaceAssociationIdentifier", req.id_namespace_association_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteIdNamespaceAssociation", method: "CleanRooms/DeleteIdNamespaceAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idNamespaceAssociationIdentifier", distilled.to_value(req.id_namespace_association_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_id_namespace_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1287,6 +1313,7 @@ pub fn delete_intermediate_table(req: DeleteIntermediateTableInput) -> ()
     distilled.push_label(mut target, "intermediateTableIdentifier", req.intermediate_table_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteIntermediateTable", method: "CleanRooms/DeleteIntermediateTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("intermediateTableIdentifier", distilled.to_value(req.intermediate_table_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_intermediate_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1333,6 +1360,7 @@ pub fn delete_intermediate_table_analysis_rule(req: DeleteIntermediateTableAnaly
     distilled.push_label(mut target, "analysisRuleType", req.analysis_rule_type.to_str())?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteIntermediateTableAnalysisRule", method: "CleanRooms/DeleteIntermediateTableAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("intermediateTableIdentifier", distilled.to_value(req.intermediate_table_identifier)), ("analysisRuleType", distilled.to_value(req.analysis_rule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_intermediate_table_analysis_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1405,7 @@ pub fn delete_member(req: DeleteMemberInput) -> ()
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteMember", method: "CleanRooms/DeleteMember", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/member/{accountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1417,6 +1446,7 @@ pub fn delete_membership(req: DeleteMembershipInput) -> ()
     distilled.push_label(mut target, "membershipIdentifier", req.membership_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeleteMembership", method: "CleanRooms/DeleteMembership", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_membership_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1457,6 +1487,7 @@ pub fn delete_privacy_budget_template(req: DeletePrivacyBudgetTemplateInput) -> 
     distilled.push_label(mut target, "privacyBudgetTemplateIdentifier", req.privacy_budget_template_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DeletePrivacyBudgetTemplate", method: "CleanRooms/DeletePrivacyBudgetTemplate", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("privacyBudgetTemplateIdentifier", distilled.to_value(req.privacy_budget_template_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_privacy_budget_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1537,7 @@ pub fn disallow_intermediate_table(req: DisallowIntermediateTableInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.DisallowIntermediateTable", method: "CleanRooms/DisallowIntermediateTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/disallowIntermediateTable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disallow_intermediate_table_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1549,6 +1581,7 @@ pub fn get_analysis_log_export(req: GetAnalysisLogExportInput) -> GetAnalysisLog
     distilled.push_label(mut target, "analysisLogExportIdentifier", req.analysis_log_export_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetAnalysisLogExport", method: "CleanRooms/GetAnalysisLogExport", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/analysislogexports/{analysisLogExportIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("analysisLogExportIdentifier", distilled.to_value(req.analysis_log_export_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_analysis_log_export_match(f) }, { res, mode => distilled.json_body<GetAnalysisLogExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1621,7 @@ pub fn get_analysis_template(req: GetAnalysisTemplateInput) -> GetAnalysisTempla
     distilled.push_label(mut target, "analysisTemplateIdentifier", req.analysis_template_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetAnalysisTemplate", method: "CleanRooms/GetAnalysisTemplate", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("analysisTemplateIdentifier", distilled.to_value(req.analysis_template_identifier))], [], ["analysisParameters", "text"], []) }
     match move distilled.execute(op, to, call, { f => get_analysis_template_match(f) }, { res, mode => distilled.json_body<GetAnalysisTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1623,6 +1657,7 @@ pub fn get_collaboration(req: GetCollaborationInput) -> GetCollaborationOutput
     distilled.push_label(mut target, "collaborationIdentifier", req.collaboration_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetCollaboration", method: "CleanRooms/GetCollaboration", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collaboration_match(f) }, { res, mode => distilled.json_body<GetCollaborationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1661,6 +1696,7 @@ pub fn get_collaboration_analysis_template(req: GetCollaborationAnalysisTemplate
     distilled.push_label(mut target, "analysisTemplateArn", req.analysis_template_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetCollaborationAnalysisTemplate", method: "CleanRooms/GetCollaborationAnalysisTemplate", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/analysistemplates/{analysisTemplateArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("analysisTemplateArn", distilled.to_value(req.analysis_template_arn))], [], ["analysisParameters", "text"], []) }
     match move distilled.execute(op, to, call, { f => get_collaboration_analysis_template_match(f) }, { res, mode => distilled.json_body<GetCollaborationAnalysisTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1700,6 +1736,7 @@ pub fn get_collaboration_change_request(req: GetCollaborationChangeRequestInput)
     distilled.push_label(mut target, "changeRequestIdentifier", req.change_request_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetCollaborationChangeRequest", method: "CleanRooms/GetCollaborationChangeRequest", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/changeRequests/{changeRequestIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("changeRequestIdentifier", distilled.to_value(req.change_request_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collaboration_change_request_match(f) }, { res, mode => distilled.json_body<GetCollaborationChangeRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1739,6 +1776,7 @@ pub fn get_collaboration_configured_audience_model_association(req: GetCollabora
     distilled.push_label(mut target, "configuredAudienceModelAssociationIdentifier", req.configured_audience_model_association_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetCollaborationConfiguredAudienceModelAssociation", method: "CleanRooms/GetCollaborationConfiguredAudienceModelAssociation", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("configuredAudienceModelAssociationIdentifier", distilled.to_value(req.configured_audience_model_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collaboration_configured_audience_model_association_match(f) }, { res, mode => distilled.json_body<GetCollaborationConfiguredAudienceModelAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1816,7 @@ pub fn get_collaboration_id_namespace_association(req: GetCollaborationIdNamespa
     distilled.push_label(mut target, "idNamespaceAssociationIdentifier", req.id_namespace_association_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetCollaborationIdNamespaceAssociation", method: "CleanRooms/GetCollaborationIdNamespaceAssociation", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("idNamespaceAssociationIdentifier", distilled.to_value(req.id_namespace_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collaboration_id_namespace_association_match(f) }, { res, mode => distilled.json_body<GetCollaborationIdNamespaceAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1817,6 +1856,7 @@ pub fn get_collaboration_privacy_budget_template(req: GetCollaborationPrivacyBud
     distilled.push_label(mut target, "privacyBudgetTemplateIdentifier", req.privacy_budget_template_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetCollaborationPrivacyBudgetTemplate", method: "CleanRooms/GetCollaborationPrivacyBudgetTemplate", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("privacyBudgetTemplateIdentifier", distilled.to_value(req.privacy_budget_template_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collaboration_privacy_budget_template_match(f) }, { res, mode => distilled.json_body<GetCollaborationPrivacyBudgetTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1856,6 +1896,7 @@ pub fn get_configured_audience_model_association(req: GetConfiguredAudienceModel
     distilled.push_label(mut target, "configuredAudienceModelAssociationIdentifier", req.configured_audience_model_association_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetConfiguredAudienceModelAssociation", method: "CleanRooms/GetConfiguredAudienceModelAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredAudienceModelAssociationIdentifier", distilled.to_value(req.configured_audience_model_association_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configured_audience_model_association_match(f) }, { res, mode => distilled.json_body<GetConfiguredAudienceModelAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1893,6 +1934,7 @@ pub fn get_configured_table(req: GetConfiguredTableInput) -> GetConfiguredTableO
     distilled.push_label(mut target, "configuredTableIdentifier", req.configured_table_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetConfiguredTable", method: "CleanRooms/GetConfiguredTable", system: "aws-api", attributes: [("url.template", .Str("/configuredTables/{configuredTableIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableIdentifier", distilled.to_value(req.configured_table_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configured_table_match(f) }, { res, mode => distilled.json_body<GetConfiguredTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1974,7 @@ pub fn get_configured_table_analysis_rule(req: GetConfiguredTableAnalysisRuleInp
     distilled.push_label(mut target, "analysisRuleType", req.analysis_rule_type.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetConfiguredTableAnalysisRule", method: "CleanRooms/GetConfiguredTableAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableIdentifier", distilled.to_value(req.configured_table_identifier)), ("analysisRuleType", distilled.to_value(req.analysis_rule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configured_table_analysis_rule_match(f) }, { res, mode => distilled.json_body<GetConfiguredTableAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1971,6 +2014,7 @@ pub fn get_configured_table_association(req: GetConfiguredTableAssociationInput)
     distilled.push_label(mut target, "configuredTableAssociationIdentifier", req.configured_table_association_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetConfiguredTableAssociation", method: "CleanRooms/GetConfiguredTableAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableAssociationIdentifier", distilled.to_value(req.configured_table_association_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configured_table_association_match(f) }, { res, mode => distilled.json_body<GetConfiguredTableAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2012,6 +2056,7 @@ pub fn get_configured_table_association_analysis_rule(req: GetConfiguredTableAss
     distilled.push_label(mut target, "analysisRuleType", req.analysis_rule_type.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetConfiguredTableAssociationAnalysisRule", method: "CleanRooms/GetConfiguredTableAssociationAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("configuredTableAssociationIdentifier", distilled.to_value(req.configured_table_association_identifier)), ("analysisRuleType", distilled.to_value(req.analysis_rule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configured_table_association_analysis_rule_match(f) }, { res, mode => distilled.json_body<GetConfiguredTableAssociationAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2051,6 +2096,7 @@ pub fn get_id_mapping_table(req: GetIdMappingTableInput) -> GetIdMappingTableOut
     distilled.push_label(mut target, "idMappingTableIdentifier", req.id_mapping_table_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetIdMappingTable", method: "CleanRooms/GetIdMappingTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idMappingTableIdentifier", distilled.to_value(req.id_mapping_table_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_id_mapping_table_match(f) }, { res, mode => distilled.json_body<GetIdMappingTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2090,6 +2136,7 @@ pub fn get_id_namespace_association(req: GetIdNamespaceAssociationInput) -> GetI
     distilled.push_label(mut target, "idNamespaceAssociationIdentifier", req.id_namespace_association_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetIdNamespaceAssociation", method: "CleanRooms/GetIdNamespaceAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idNamespaceAssociationIdentifier", distilled.to_value(req.id_namespace_association_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_id_namespace_association_match(f) }, { res, mode => distilled.json_body<GetIdNamespaceAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2131,6 +2178,7 @@ pub fn get_intermediate_table(req: GetIntermediateTableInput) -> GetIntermediate
     distilled.push_label(mut target, "intermediateTableIdentifier", req.intermediate_table_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetIntermediateTable", method: "CleanRooms/GetIntermediateTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("intermediateTableIdentifier", distilled.to_value(req.intermediate_table_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], ["parameters", "sqlParameters"], []) }
     match move distilled.execute(op, to, call, { f => get_intermediate_table_match(f) }, { res, mode => distilled.json_body<GetIntermediateTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2172,6 +2220,7 @@ pub fn get_intermediate_table_analysis_rule(req: GetIntermediateTableAnalysisRul
     distilled.push_label(mut target, "analysisRuleType", req.analysis_rule_type.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetIntermediateTableAnalysisRule", method: "CleanRooms/GetIntermediateTableAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("intermediateTableIdentifier", distilled.to_value(req.intermediate_table_identifier)), ("analysisRuleType", distilled.to_value(req.analysis_rule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_intermediate_table_analysis_rule_match(f) }, { res, mode => distilled.json_body<GetIntermediateTableAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2209,6 +2258,7 @@ pub fn get_membership(req: GetMembershipInput) -> GetMembershipOutput
     distilled.push_label(mut target, "membershipIdentifier", req.membership_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetMembership", method: "CleanRooms/GetMembership", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_membership_match(f) }, { res, mode => distilled.json_body<GetMembershipOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2248,6 +2298,7 @@ pub fn get_privacy_budget_template(req: GetPrivacyBudgetTemplateInput) -> GetPri
     distilled.push_label(mut target, "privacyBudgetTemplateIdentifier", req.privacy_budget_template_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetPrivacyBudgetTemplate", method: "CleanRooms/GetPrivacyBudgetTemplate", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("privacyBudgetTemplateIdentifier", distilled.to_value(req.privacy_budget_template_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_privacy_budget_template_match(f) }, { res, mode => distilled.json_body<GetPrivacyBudgetTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2287,6 +2338,7 @@ pub fn get_protected_job(req: GetProtectedJobInput) -> GetProtectedJobOutput
     distilled.push_label(mut target, "protectedJobIdentifier", req.protected_job_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetProtectedJob", method: "CleanRooms/GetProtectedJob", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/protectedJobs/{protectedJobIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("protectedJobIdentifier", distilled.to_value(req.protected_job_identifier))], [], ["parameters"], []) }
     match move distilled.execute(op, to, call, { f => get_protected_job_match(f) }, { res, mode => distilled.json_body<GetProtectedJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2326,6 +2378,7 @@ pub fn get_protected_query(req: GetProtectedQueryInput) -> GetProtectedQueryOutp
     distilled.push_label(mut target, "protectedQueryIdentifier", req.protected_query_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetProtectedQuery", method: "CleanRooms/GetProtectedQuery", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/protectedQueries/{protectedQueryIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("protectedQueryIdentifier", distilled.to_value(req.protected_query_identifier))], [], ["sqlParameters"], []) }
     match move distilled.execute(op, to, call, { f => get_protected_query_match(f) }, { res, mode => distilled.json_body<GetProtectedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2365,6 +2418,7 @@ pub fn get_schema(req: GetSchemaInput) -> GetSchemaOutput
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetSchema", method: "CleanRooms/GetSchema", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/schemas/{name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_match(f) }, { res, mode => distilled.json_body<GetSchemaOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2406,6 +2460,7 @@ pub fn get_schema_analysis_rule(req: GetSchemaAnalysisRuleInput) -> GetSchemaAna
     distilled.push_label(mut target, "type", req.r#type.to_str())?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.GetSchemaAnalysisRule", method: "CleanRooms/GetSchemaAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/schemas/{name}/analysisRule/{type}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("name", distilled.to_value(req.name)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_analysis_rule_match(f) }, { res, mode => distilled.json_body<GetSchemaAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2457,6 +2512,7 @@ pub fn list_analysis_log_exports(req: ListAnalysisLogExportsInput) -> ListAnalys
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListAnalysisLogExports", method: "CleanRooms/ListAnalysisLogExports", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/analysislogexports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("analysisIdentifier", distilled.told(req.analysis_identifier)), ("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_analysis_log_exports_match(f) }, { res, mode => distilled.json_body<ListAnalysisLogExportsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2535,6 +2591,7 @@ pub fn list_analysis_templates(req: ListAnalysisTemplatesInput) -> ListAnalysisT
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListAnalysisTemplates", method: "CleanRooms/ListAnalysisTemplates", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/analysistemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_analysis_templates_match(f) }, { res, mode => distilled.json_body<ListAnalysisTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2613,6 +2670,7 @@ pub fn list_collaboration_analysis_templates(req: ListCollaborationAnalysisTempl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListCollaborationAnalysisTemplates", method: "CleanRooms/ListCollaborationAnalysisTemplates", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/analysistemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_analysis_templates_match(f) }, { res, mode => distilled.json_body<ListCollaborationAnalysisTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2695,6 +2753,7 @@ pub fn list_collaboration_change_requests(req: ListCollaborationChangeRequestsIn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListCollaborationChangeRequests", method: "CleanRooms/ListCollaborationChangeRequests", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/changeRequests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_change_requests_match(f) }, { res, mode => distilled.json_body<ListCollaborationChangeRequestsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2773,6 +2832,7 @@ pub fn list_collaboration_configured_audience_model_associations(req: ListCollab
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListCollaborationConfiguredAudienceModelAssociations", method: "CleanRooms/ListCollaborationConfiguredAudienceModelAssociations", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/configuredaudiencemodelassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_configured_audience_model_associations_match(f) }, { res, mode => distilled.json_body<ListCollaborationConfiguredAudienceModelAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2851,6 +2911,7 @@ pub fn list_collaboration_id_namespace_associations(req: ListCollaborationIdName
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListCollaborationIdNamespaceAssociations", method: "CleanRooms/ListCollaborationIdNamespaceAssociations", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/idnamespaceassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_id_namespace_associations_match(f) }, { res, mode => distilled.json_body<ListCollaborationIdNamespaceAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2935,6 +2996,7 @@ pub fn list_collaboration_privacy_budgets(req: ListCollaborationPrivacyBudgetsIn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListCollaborationPrivacyBudgets", method: "CleanRooms/ListCollaborationPrivacyBudgets", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/privacybudgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("privacyBudgetType", distilled.to_value(req.privacy_budget_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("accessBudgetResourceArn", distilled.told(req.access_budget_resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_privacy_budgets_match(f) }, { res, mode => distilled.json_body<ListCollaborationPrivacyBudgetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3014,6 +3076,7 @@ pub fn list_collaboration_privacy_budget_templates(req: ListCollaborationPrivacy
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListCollaborationPrivacyBudgetTemplates", method: "CleanRooms/ListCollaborationPrivacyBudgetTemplates", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/privacybudgettemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaboration_privacy_budget_templates_match(f) }, { res, mode => distilled.json_body<ListCollaborationPrivacyBudgetTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3091,6 +3154,7 @@ pub fn list_collaborations(req: ListCollaborationsInput) -> ListCollaborationsOu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListCollaborations", method: "CleanRooms/ListCollaborations", system: "aws-api", attributes: [("url.template", .Str("/collaborations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("memberStatus", distilled.told(req.member_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collaborations_match(f) }, { res, mode => distilled.json_body<ListCollaborationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3168,6 +3232,7 @@ pub fn list_configured_audience_model_associations(req: ListConfiguredAudienceMo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListConfiguredAudienceModelAssociations", method: "CleanRooms/ListConfiguredAudienceModelAssociations", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredaudiencemodelassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configured_audience_model_associations_match(f) }, { res, mode => distilled.json_body<ListConfiguredAudienceModelAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3246,6 +3311,7 @@ pub fn list_configured_table_associations(req: ListConfiguredTableAssociationsIn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListConfiguredTableAssociations", method: "CleanRooms/ListConfiguredTableAssociations", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredTableAssociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configured_table_associations_match(f) }, { res, mode => distilled.json_body<ListConfiguredTableAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3320,6 +3386,7 @@ pub fn list_configured_tables(req: ListConfiguredTablesInput) -> ListConfiguredT
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListConfiguredTables", method: "CleanRooms/ListConfiguredTables", system: "aws-api", attributes: [("url.template", .Str("/configuredTables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configured_tables_match(f) }, { res, mode => distilled.json_body<ListConfiguredTablesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3397,6 +3464,7 @@ pub fn list_id_mapping_tables(req: ListIdMappingTablesInput) -> ListIdMappingTab
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListIdMappingTables", method: "CleanRooms/ListIdMappingTables", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idmappingtables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_id_mapping_tables_match(f) }, { res, mode => distilled.json_body<ListIdMappingTablesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3475,6 +3543,7 @@ pub fn list_id_namespace_associations(req: ListIdNamespaceAssociationsInput) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListIdNamespaceAssociations", method: "CleanRooms/ListIdNamespaceAssociations", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idnamespaceassociations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_id_namespace_associations_match(f) }, { res, mode => distilled.json_body<ListIdNamespaceAssociationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3554,6 +3623,7 @@ pub fn list_intermediate_tables(req: ListIntermediateTablesInput) -> ListInterme
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListIntermediateTables", method: "CleanRooms/ListIntermediateTables", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_intermediate_tables_match(f) }, { res, mode => distilled.json_body<ListIntermediateTablesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3636,6 +3706,7 @@ pub fn list_intermediate_table_versions(req: ListIntermediateTableVersionsInput)
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListIntermediateTableVersions", method: "CleanRooms/ListIntermediateTableVersions", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("intermediateTableIdentifier", distilled.to_value(req.intermediate_table_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_intermediate_table_versions_match(f) }, { res, mode => distilled.json_body<ListIntermediateTableVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3714,6 +3785,7 @@ pub fn list_members(req: ListMembersInput) -> ListMembersOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListMembers", method: "CleanRooms/ListMembers", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_members_match(f) }, { res, mode => distilled.json_body<ListMembersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3791,6 +3863,7 @@ pub fn list_memberships(req: ListMembershipsInput) -> ListMembershipsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListMemberships", method: "CleanRooms/ListMemberships", system: "aws-api", attributes: [("url.template", .Str("/memberships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_memberships_match(f) }, { res, mode => distilled.json_body<ListMembershipsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3872,6 +3945,7 @@ pub fn list_privacy_budgets(req: ListPrivacyBudgetsInput) -> ListPrivacyBudgetsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListPrivacyBudgets", method: "CleanRooms/ListPrivacyBudgets", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/privacybudgets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("privacyBudgetType", distilled.to_value(req.privacy_budget_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("accessBudgetResourceArn", distilled.told(req.access_budget_resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_privacy_budgets_match(f) }, { res, mode => distilled.json_body<ListPrivacyBudgetsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3951,6 +4025,7 @@ pub fn list_privacy_budget_templates(req: ListPrivacyBudgetTemplatesInput) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListPrivacyBudgetTemplates", method: "CleanRooms/ListPrivacyBudgetTemplates", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/privacybudgettemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_privacy_budget_templates_match(f) }, { res, mode => distilled.json_body<ListPrivacyBudgetTemplatesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4032,6 +4107,7 @@ pub fn list_protected_jobs(req: ListProtectedJobsInput) -> ListProtectedJobsOutp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListProtectedJobs", method: "CleanRooms/ListProtectedJobs", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/protectedJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_protected_jobs_match(f) }, { res, mode => distilled.json_body<ListProtectedJobsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4113,6 +4189,7 @@ pub fn list_protected_queries(req: ListProtectedQueriesInput) -> ListProtectedQu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListProtectedQueries", method: "CleanRooms/ListProtectedQueries", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/protectedQueries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("status", distilled.told(req.status)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_protected_queries_match(f) }, { res, mode => distilled.json_body<ListProtectedQueriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4194,6 +4271,7 @@ pub fn list_schemas(req: ListSchemasInput) -> ListSchemasOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListSchemas", method: "CleanRooms/ListSchemas", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/schemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("schemaType", distilled.told(req.schema_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schemas_match(f) }, { res, mode => distilled.json_body<ListSchemasOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4259,6 +4337,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.ListTagsForResource", method: "CleanRooms/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4306,6 +4385,7 @@ pub fn populate_id_mapping_table(req: PopulateIdMappingTableInput) -> PopulateId
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.PopulateIdMappingTable", method: "CleanRooms/PopulateIdMappingTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}/populate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idMappingTableIdentifier", distilled.to_value(req.id_mapping_table_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => populate_id_mapping_table_match(f) }, { res, mode => distilled.json_body<PopulateIdMappingTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4362,6 +4442,7 @@ pub fn populate_intermediate_table(req: PopulateIntermediateTableInput) -> Popul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.PopulateIntermediateTable", method: "CleanRooms/PopulateIntermediateTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/populate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("intermediateTableIdentifier", distilled.to_value(req.intermediate_table_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], ["parameters"], [], []) }
     match move distilled.execute(op, to, call, { f => populate_intermediate_table_match(f) }, { res, mode => distilled.json_body<PopulateIntermediateTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4409,6 +4490,7 @@ pub fn preview_privacy_impact(req: PreviewPrivacyImpactInput) -> PreviewPrivacyI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.PreviewPrivacyImpact", method: "CleanRooms/PreviewPrivacyImpact", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/previewprivacyimpact"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => preview_privacy_impact_match(f) }, { res, mode => distilled.json_body<PreviewPrivacyImpactOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4474,6 +4556,7 @@ pub fn start_analysis_log_export(req: StartAnalysisLogExportInput) -> StartAnaly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.StartAnalysisLogExport", method: "CleanRooms/StartAnalysisLogExport", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/analysislogexports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_analysis_log_export_match(f) }, { res, mode => distilled.json_body<StartAnalysisLogExportOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4525,6 +4608,7 @@ pub fn start_protected_job(req: StartProtectedJobInput) -> StartProtectedJobOutp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.StartProtectedJob", method: "CleanRooms/StartProtectedJob", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/protectedJobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], ["parameters"], ["parameters"], []) }
     match move distilled.execute(op, to, call, { f => start_protected_job_match(f) }, { res, mode => distilled.json_body<StartProtectedJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4576,6 +4660,7 @@ pub fn start_protected_query(req: StartProtectedQueryInput) -> StartProtectedQue
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.StartProtectedQuery", method: "CleanRooms/StartProtectedQuery", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/protectedQueries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], ["sqlParameters"], ["sqlParameters"], []) }
     match move distilled.execute(op, to, call, { f => start_protected_query_match(f) }, { res, mode => distilled.json_body<StartProtectedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4614,6 +4699,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.TagResource", method: "CleanRooms/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4643,6 +4729,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UntagResource", method: "CleanRooms/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4685,6 +4772,7 @@ pub fn update_analysis_template(req: UpdateAnalysisTemplateInput) -> UpdateAnaly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateAnalysisTemplate", method: "CleanRooms/UpdateAnalysisTemplate", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/analysistemplates/{analysisTemplateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("analysisTemplateIdentifier", distilled.to_value(req.analysis_template_identifier))], [], ["analysisParameters", "text"], []) }
     match move distilled.execute(op, to, call, { f => update_analysis_template_match(f) }, { res, mode => distilled.json_body<UpdateAnalysisTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4728,6 +4816,7 @@ pub fn update_collaboration(req: UpdateCollaborationInput) -> UpdateCollaboratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateCollaboration", method: "CleanRooms/UpdateCollaboration", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_collaboration_match(f) }, { res, mode => distilled.json_body<UpdateCollaborationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4777,6 +4866,7 @@ pub fn update_collaboration_change_request(req: UpdateCollaborationChangeRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateCollaborationChangeRequest", method: "CleanRooms/UpdateCollaborationChangeRequest", system: "aws-api", attributes: [("url.template", .Str("/collaborations/{collaborationIdentifier}/changeRequests/{changeRequestIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("collaborationIdentifier", distilled.to_value(req.collaboration_identifier)), ("changeRequestIdentifier", distilled.to_value(req.change_request_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_collaboration_change_request_match(f) }, { res, mode => distilled.json_body<UpdateCollaborationChangeRequestOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4824,6 +4914,7 @@ pub fn update_configured_audience_model_association(req: UpdateConfiguredAudienc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateConfiguredAudienceModelAssociation", method: "CleanRooms/UpdateConfiguredAudienceModelAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredaudiencemodelassociations/{configuredAudienceModelAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredAudienceModelAssociationIdentifier", distilled.to_value(req.configured_audience_model_association_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configured_audience_model_association_match(f) }, { res, mode => distilled.json_body<UpdateConfiguredAudienceModelAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4876,6 +4967,7 @@ pub fn update_configured_table(req: UpdateConfiguredTableInput) -> UpdateConfigu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateConfiguredTable", method: "CleanRooms/UpdateConfiguredTable", system: "aws-api", attributes: [("url.template", .Str("/configuredTables/{configuredTableIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableIdentifier", distilled.to_value(req.configured_table_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configured_table_match(f) }, { res, mode => distilled.json_body<UpdateConfiguredTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4927,6 +5019,7 @@ pub fn update_configured_table_analysis_rule(req: UpdateConfiguredTableAnalysisR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateConfiguredTableAnalysisRule", method: "CleanRooms/UpdateConfiguredTableAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/configuredTables/{configuredTableIdentifier}/analysisRule/{analysisRuleType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableIdentifier", distilled.to_value(req.configured_table_identifier)), ("analysisRuleType", distilled.to_value(req.analysis_rule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configured_table_analysis_rule_match(f) }, { res, mode => distilled.json_body<UpdateConfiguredTableAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4977,6 +5070,7 @@ pub fn update_configured_table_association(req: UpdateConfiguredTableAssociation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateConfiguredTableAssociation", method: "CleanRooms/UpdateConfiguredTableAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("configuredTableAssociationIdentifier", distilled.to_value(req.configured_table_association_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configured_table_association_match(f) }, { res, mode => distilled.json_body<UpdateConfiguredTableAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5027,6 +5121,7 @@ pub fn update_configured_table_association_analysis_rule(req: UpdateConfiguredTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateConfiguredTableAssociationAnalysisRule", method: "CleanRooms/UpdateConfiguredTableAssociationAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/configuredTableAssociations/{configuredTableAssociationIdentifier}/analysisRule/{analysisRuleType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("configuredTableAssociationIdentifier", distilled.to_value(req.configured_table_association_identifier)), ("analysisRuleType", distilled.to_value(req.analysis_rule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configured_table_association_analysis_rule_match(f) }, { res, mode => distilled.json_body<UpdateConfiguredTableAssociationAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5074,6 +5169,7 @@ pub fn update_id_mapping_table(req: UpdateIdMappingTableInput) -> UpdateIdMappin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateIdMappingTable", method: "CleanRooms/UpdateIdMappingTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idmappingtables/{idMappingTableIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idMappingTableIdentifier", distilled.to_value(req.id_mapping_table_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_id_mapping_table_match(f) }, { res, mode => distilled.json_body<UpdateIdMappingTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5121,6 +5217,7 @@ pub fn update_id_namespace_association(req: UpdateIdNamespaceAssociationInput) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateIdNamespaceAssociation", method: "CleanRooms/UpdateIdNamespaceAssociation", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/idnamespaceassociations/{idNamespaceAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("idNamespaceAssociationIdentifier", distilled.to_value(req.id_namespace_association_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_id_namespace_association_match(f) }, { res, mode => distilled.json_body<UpdateIdNamespaceAssociationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5169,6 +5266,7 @@ pub fn update_intermediate_table(req: UpdateIntermediateTableInput) -> UpdateInt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateIntermediateTable", method: "CleanRooms/UpdateIntermediateTable", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("intermediateTableIdentifier", distilled.to_value(req.intermediate_table_identifier)), ("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], ["parameters", "sqlParameters"], []) }
     match move distilled.execute(op, to, call, { f => update_intermediate_table_match(f) }, { res, mode => distilled.json_body<UpdateIntermediateTableOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5219,6 +5317,7 @@ pub fn update_intermediate_table_analysis_rule(req: UpdateIntermediateTableAnaly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateIntermediateTableAnalysisRule", method: "CleanRooms/UpdateIntermediateTableAnalysisRule", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/intermediateTables/{intermediateTableIdentifier}/analysisRule/{analysisRuleType}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("intermediateTableIdentifier", distilled.to_value(req.intermediate_table_identifier)), ("analysisRuleType", distilled.to_value(req.analysis_rule_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_intermediate_table_analysis_rule_match(f) }, { res, mode => distilled.json_body<UpdateIntermediateTableAnalysisRuleOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5269,6 +5368,7 @@ pub fn update_membership(req: UpdateMembershipInput) -> UpdateMembershipOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateMembership", method: "CleanRooms/UpdateMembership", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_membership_match(f) }, { res, mode => distilled.json_body<UpdateMembershipOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5318,6 +5418,7 @@ pub fn update_privacy_budget_template(req: UpdatePrivacyBudgetTemplateInput) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdatePrivacyBudgetTemplate", method: "CleanRooms/UpdatePrivacyBudgetTemplate", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/privacybudgettemplates/{privacyBudgetTemplateIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("privacyBudgetTemplateIdentifier", distilled.to_value(req.privacy_budget_template_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_privacy_budget_template_match(f) }, { res, mode => distilled.json_body<UpdatePrivacyBudgetTemplateOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5366,6 +5467,7 @@ pub fn update_protected_job(req: UpdateProtectedJobInput) -> UpdateProtectedJobO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateProtectedJob", method: "CleanRooms/UpdateProtectedJob", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/protectedJobs/{protectedJobIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("protectedJobIdentifier", distilled.to_value(req.protected_job_identifier))], [], ["parameters"], []) }
     match move distilled.execute(op, to, call, { f => update_protected_job_match(f) }, { res, mode => distilled.json_body<UpdateProtectedJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5414,6 +5516,7 @@ pub fn update_protected_query(req: UpdateProtectedQueryInput) -> UpdateProtected
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CleanRooms.UpdateProtectedQuery", method: "CleanRooms/UpdateProtectedQuery", system: "aws-api", attributes: [("url.template", .Str("/memberships/{membershipIdentifier}/protectedQueries/{protectedQueryIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("membershipIdentifier", distilled.to_value(req.membership_identifier)), ("protectedQueryIdentifier", distilled.to_value(req.protected_query_identifier))], [], ["sqlParameters"], []) }
     match move distilled.execute(op, to, call, { f => update_protected_query_match(f) }, { res, mode => distilled.json_body<UpdateProtectedQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

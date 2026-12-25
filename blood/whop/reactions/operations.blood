@@ -33,6 +33,7 @@ pub fn create_reaction(req: CreateReactionRequest) -> Reaction
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateReaction", method: "Reactions/CreateReaction", system: "whop-api", attributes: [("url.template", .Str("/reactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_reaction_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn delete_reaction(req: DeleteReactionRequest) -> bool
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteReaction", method: "Reactions/DeleteReaction", system: "whop-api", attributes: [("url.template", .Str("/reactions/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("emoji", distilled.told(req.emoji))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_reaction_match(f) }, { res, mode => distilled.json_body<bool>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn get_reaction(req: GetReactionRequest) -> Reaction
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetReaction", method: "Reactions/GetReaction", system: "whop-api", attributes: [("url.template", .Str("/reactions/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reaction_match(f) }, { res, mode => distilled.json_body<Reaction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn list_reaction(req: ListReactionRequest) -> ListReactionResponse
     distilled.push_query(mut target, "resource_id", req.resource_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListReaction", method: "Reactions/ListReaction", system: "whop-api", attributes: [("url.template", .Str("/reactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("first", distilled.told(req.first)), ("last", distilled.told(req.last)), ("resource_id", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reaction_match(f) }, { res, mode => distilled.json_body<ListReactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

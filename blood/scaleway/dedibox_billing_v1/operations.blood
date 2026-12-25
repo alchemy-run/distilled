@@ -19,6 +19,7 @@ pub fn can_order(req: CanOrderRequest) -> CanOrderResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.CanOrder", method: "DediboxBillingV1/CanOrder", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/can-order"))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CanOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -38,6 +39,7 @@ pub fn download_invoice(req: DownloadInvoiceRequest) -> ScalewayStdFile
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/invoices/{invoice_id}/download"))]
     distilled.push_fact(mut facts, "scaleway.invoice_id", distilled.to_value(req.invoice_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.DownloadInvoice", method: "DediboxBillingV1/DownloadInvoice", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn download_invoice_raw(req: DownloadInvoiceRawRequest, f: ([u8]) -> () fail
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/invoices/{invoice_id}/download"))]
     distilled.push_fact(mut facts, "scaleway.invoice_id", distilled.to_value(req.invoice_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.DownloadInvoiceRaw", method: "DediboxBillingV1/DownloadInvoiceRaw", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => scaleway.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn download_refund(req: DownloadRefundRequest) -> ScalewayStdFile
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/refunds/{refund_id}/download"))]
     distilled.push_fact(mut facts, "scaleway.refund_id", distilled.to_value(req.refund_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.DownloadRefund", method: "DediboxBillingV1/DownloadRefund", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("refund_id", distilled.to_value(req.refund_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ScalewayStdFile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -99,6 +103,7 @@ pub fn download_refund_raw(req: DownloadRefundRawRequest, f: ([u8]) -> () fails 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/refunds/{refund_id}/download"))]
     distilled.push_fact(mut facts, "scaleway.refund_id", distilled.to_value(req.refund_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.DownloadRefundRaw", method: "DediboxBillingV1/DownloadRefundRaw", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("refund_id", distilled.to_value(req.refund_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => scaleway.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -117,6 +122,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> Invoice
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/invoices/{invoice_id}"))]
     distilled.push_fact(mut facts, "scaleway.invoice_id", distilled.to_value(req.invoice_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.GetInvoice", method: "DediboxBillingV1/GetInvoice", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("invoice_id", distilled.to_value(req.invoice_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Invoice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -135,6 +141,7 @@ pub fn get_refund(req: GetRefundRequest) -> Refund
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dedibox/v1/refunds/{refund_id}"))]
     distilled.push_fact(mut facts, "scaleway.refund_id", distilled.to_value(req.refund_id), "", .Plain)
     let op = described(distilled.Operation { name: "Scaleway.GetRefund", method: "DediboxBillingV1/GetRefund", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("refund_id", distilled.to_value(req.refund_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Refund>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -162,6 +169,7 @@ pub fn list_invoices(req: ListInvoicesRequest) -> ListInvoicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListInvoices", method: "DediboxBillingV1/ListInvoices", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -223,6 +231,7 @@ pub fn list_refunds(req: ListRefundsRequest) -> ListRefundsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListRefunds", method: "DediboxBillingV1/ListRefunds", system: "scaleway-api", attributes: [("url.template", .Str("/dedibox/v1/refunds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRefundsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

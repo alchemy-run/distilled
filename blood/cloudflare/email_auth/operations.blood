@@ -26,6 +26,7 @@ pub fn edit_dmarc_report(req: EditDmarcReportRequest) -> EditDmarcReportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditDmarcReport", method: "EmailAuth/EditDmarcReport", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/auth/dmarc-reports")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditDmarcReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn get_dmarc_report(req: GetDmarcReportRequest) -> GetDmarcReportResponse
     target.push("/email/auth/dmarc-reports")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDmarcReport", method: "EmailAuth/GetDmarcReport", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/auth/dmarc-reports")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDmarcReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn inspect_spf(req: InspectSpfRequest) -> InspectSpfResponse
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.InspectSpf", method: "EmailAuth/InspectSpf", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/email/auth/spf/inspect")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<InspectSpfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

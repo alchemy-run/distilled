@@ -32,6 +32,7 @@ pub fn artifact_exists(req: ArtifactExistsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Head, target }
     let op = described(distilled.Operation { name: "Vercel.ArtifactExists", method: "Artifacts/ArtifactExists", system: "vercel-api", attributes: [("url.template", .Str("/v8/artifacts/{hash}")), ("vercel.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hash", distilled.to_value(req.hash)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => artifact_exists_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn artifact_query(req: ArtifactQueryRequest) -> Map<str, Option<ArtifactQuer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.ArtifactQuery", method: "Artifacts/ArtifactQuery", system: "vercel-api", attributes: [("url.template", .Str("/v8/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => artifact_query_match(f) }, { res, mode => distilled.json_body<Map<str, Option<ArtifactQueryResponseBodyValue>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn delete_all_artifacts(req: DeleteAllArtifactsRequest) -> DeleteAllArtifact
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteAllArtifacts", method: "Artifacts/DeleteAllArtifacts", system: "vercel-api", attributes: [("url.template", .Str("/v8/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_all_artifacts_match(f) }, { res, mode => distilled.json_body<DeleteAllArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn download_artifact(req: DownloadArtifactRequest) -> str
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Vercel.DownloadArtifact", method: "Artifacts/DownloadArtifact", system: "vercel-api", attributes: [("url.template", .Str("/v8/artifacts/{hash}")), ("vercel.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hash", distilled.to_value(req.hash)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug)), ("x-artifact-client-ci", distilled.told(req.x_artifact_client_ci)), ("x-artifact-client-interactive", distilled.told(req.x_artifact_client_interactive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_artifact_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +201,7 @@ pub fn record_events(req: RecordEventsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Vercel.RecordEvents", method: "Artifacts/RecordEvents", system: "vercel-api", attributes: [("url.template", .Str("/v8/artifacts/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug)), ("x-artifact-client-ci", distilled.told(req.x_artifact_client_ci)), ("x-artifact-client-interactive", distilled.told(req.x_artifact_client_interactive))], [], [], []) }
     match move distilled.execute(op, to, call, { f => record_events_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +238,7 @@ pub fn status(req: StatusRequest) -> StatusResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.Status", method: "Artifacts/Status", system: "vercel-api", attributes: [("url.template", .Str("/v8/artifacts/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => status_match(f) }, { res, mode => distilled.json_body<StatusResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +295,7 @@ pub fn upload_artifact(req: UploadArtifactRequest) -> UploadArtifactResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers }
     let op = described(distilled.Operation { name: "Vercel.UploadArtifact", method: "Artifacts/UploadArtifact", system: "vercel-api", attributes: [("url.template", .Str("/v8/artifacts/{hash}")), ("vercel.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hash", distilled.to_value(req.hash)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug)), ("Content-Length", distilled.to_value(req.content_length)), ("x-artifact-duration", distilled.told(req.x_artifact_duration)), ("x-artifact-client-ci", distilled.told(req.x_artifact_client_ci)), ("x-artifact-client-interactive", distilled.told(req.x_artifact_client_interactive)), ("x-artifact-tag", distilled.told(req.x_artifact_tag)), ("x-artifact-sha", distilled.told(req.x_artifact_sha)), ("x-artifact-dirty-hash", distilled.told(req.x_artifact_dirty_hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_artifact_match(f) }, { res, mode => distilled.json_body<UploadArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

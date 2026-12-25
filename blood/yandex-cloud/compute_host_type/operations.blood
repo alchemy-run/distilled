@@ -16,6 +16,7 @@ pub fn get_host_type(req: GetHostTypeRequest) -> GetHostTypeResponse
     distilled.push_label(mut target, "hostTypeId", req.host_type_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetHostType", method: "HostTypeService/GetHostType", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/hostTypes/{hostTypeId}")), ("yandex_cloud.host_type_id", .Str(req.host_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("hostTypeId", distilled.to_value(req.host_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetHostTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn list_host_types(req: ListHostTypesRequest) -> ListHostTypesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListHostTypes", method: "HostTypeService/ListHostTypes", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/hostTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListHostTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

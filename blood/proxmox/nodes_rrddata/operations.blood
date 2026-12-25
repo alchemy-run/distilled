@@ -21,6 +21,7 @@ pub fn get_nodes_by_node_rrddata(req: GetNodesByNodeRrddataRequest) -> Vec<Map<s
     distilled.push_query(mut target, "timeframe", req.timeframe.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeRrddata", method: "NodesRrddata/GetNodesByNodeRrddata", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/rrddata")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cf", distilled.told(req.cf)), ("node", distilled.to_value(req.node)), ("timeframe", distilled.to_value(req.timeframe))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

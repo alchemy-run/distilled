@@ -31,6 +31,7 @@ pub fn create_workflow(req: CreateWorkflowRequest) -> CreateWorkflowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateWorkflow", method: "WorkflowService/CreateWorkflow", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/workflow"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn delete_workflow(req: DeleteWorkflowRequest) -> DeleteWorkflowResponse
     distilled.push_label(mut target, "workflowId", req.workflow_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteWorkflow", method: "WorkflowService/DeleteWorkflow", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/workflow/{workflowId}")), ("yandex_cloud.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> GetWorkflowResponse
     distilled.push_label(mut target, "workflowId", req.workflow_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetWorkflow", method: "WorkflowService/GetWorkflow", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/workflow/{workflowId}")), ("yandex_cloud.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "WorkflowService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/workflow/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -142,6 +146,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "WorkflowService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/workflow/{workflowId}/operations")), ("yandex_cloud.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -202,6 +207,7 @@ pub fn list_workflows(req: ListWorkflowsRequest) -> ListWorkflowsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListWorkflows", method: "WorkflowService/ListWorkflows", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/workflow"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListWorkflowsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -258,6 +264,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "WorkflowService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/workflow/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -280,6 +287,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "WorkflowService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/workflow/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -311,6 +319,7 @@ pub fn update_workflow(req: UpdateWorkflowRequest) -> UpdateWorkflowResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateWorkflow", method: "WorkflowService/UpdateWorkflow", system: "yandex-cloud-api", attributes: [("url.template", .Str("/workflows/v1/workflow/{workflowId}")), ("yandex_cloud.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflowId", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkflowResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

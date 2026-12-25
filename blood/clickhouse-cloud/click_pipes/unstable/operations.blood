@@ -29,6 +29,7 @@ pub fn discover_click_pipe_schema(req: DiscoverClickPipeSchemaRequest) -> ClickP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DiscoverClickPipeSchema", method: "ClickPipes/DiscoverClickPipeSchema", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/schemaDiscovery")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], ["clientSecret", "connectionString", "password", "privateKey", "secretKey", "serviceAccountFile", "serviceAccountKey"], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipeSchemaDiscoveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn get_click_pipes_service_context(req: GetClickPipesServiceContextRequest) 
     target.push("/clickpipes/context")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetClickPipesServiceContext", method: "ClickPipes/GetClickPipesServiceContext", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickpipes/context")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ClickPipesServiceContext>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

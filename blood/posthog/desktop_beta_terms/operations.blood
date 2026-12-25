@@ -16,6 +16,7 @@ pub fn create_desktop_beta_term(req: CreateDesktopBetaTermRequest) -> DesktopBet
     target.push("/desktop_beta_terms/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateDesktopBetaTerm", method: "DesktopBetaTerms/CreateDesktopBetaTerm", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/desktop_beta_terms/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DesktopBetaTermsAcceptanceDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn list_desktop_beta_terms(req: ListDesktopBetaTermsRequest) -> DesktopBetaT
     target.push("/desktop_beta_terms/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDesktopBetaTerms", method: "DesktopBetaTerms/ListDesktopBetaTerms", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/desktop_beta_terms/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DesktopBetaTermsAcceptanceDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

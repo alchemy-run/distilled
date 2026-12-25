@@ -46,6 +46,7 @@ pub fn create_event_bus(req: CreateEventBusRequest) -> CreateEventBusResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.CreateEventBus", method: "EventBridgeV2/CreateEventBus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_bus_match(f) }, { res, mode => distilled.json_body<CreateEventBusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn create_event_source(req: CreateEventSourceRequest) -> CreateEventSourceRe
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.CreateEventSource", method: "EventBridgeV2/CreateEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password", "Pattern", "SecretValue"], ["WebhookUrl"], []) }
     match move distilled.execute(op, to, call, { f => create_event_source_match(f) }, { res, mode => distilled.json_body<CreateEventSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +177,7 @@ pub fn create_subscriber(req: CreateSubscriberRequest) -> CreateSubscriberRespon
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.CreateSubscriber", method: "EventBridgeV2/CreateSubscriber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["EventBusV2Parameters", "HttpParameters", "JsonataConfiguration", "KinesisParameters", "LambdaParameters", "MskParameters", "Pattern", "SnsParameters", "SqsParameters", "StepFunctionsParameters", "UniversalTargetParameters"], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscriber_match(f) }, { res, mode => distilled.json_body<CreateSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +229,7 @@ pub fn delete_event_bus(req: DeleteEventBusRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.DeleteEventBus", method: "EventBridgeV2/DeleteEventBus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_bus_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +274,7 @@ pub fn delete_event_source(req: DeleteEventSourceRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.DeleteEventSource", method: "EventBridgeV2/DeleteEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_source_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +322,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> DeleteResourc
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.DeleteResourcePolicy", method: "EventBridgeV2/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { res, mode => distilled.json_body<DeleteResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +365,7 @@ pub fn delete_subscriber(req: DeleteSubscriberRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.DeleteSubscriber", method: "EventBridgeV2/DeleteSubscriber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subscriber_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +408,7 @@ pub fn describe_event_bus(req: DescribeEventBusRequest) -> DescribeEventBusRespo
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.DescribeEventBus", method: "EventBridgeV2/DescribeEventBus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_bus_match(f) }, { res, mode => distilled.json_body<DescribeEventBusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +448,7 @@ pub fn describe_event_source(req: DescribeEventSourceRequest) -> DescribeEventSo
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.DescribeEventSource", method: "EventBridgeV2/DescribeEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Password", "Pattern", "SecretValue", "WebhookUrl"], []) }
     match move distilled.execute(op, to, call, { f => describe_event_source_match(f) }, { res, mode => distilled.json_body<DescribeEventSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +488,7 @@ pub fn describe_subscriber(req: DescribeSubscriberRequest) -> DescribeSubscriber
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.DescribeSubscriber", method: "EventBridgeV2/DescribeSubscriber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["EventBusV2Parameters", "HttpParameters", "JsonataConfiguration", "KinesisParameters", "LambdaParameters", "MskParameters", "Pattern", "SnsParameters", "SqsParameters", "StepFunctionsParameters", "UniversalTargetParameters"], []) }
     match move distilled.execute(op, to, call, { f => describe_subscriber_match(f) }, { res, mode => distilled.json_body<DescribeSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -522,6 +532,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.GetResourcePolicy", method: "EventBridgeV2/GetResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +577,7 @@ pub fn list_event_buses(req: ListEventBusesRequest) -> ListEventBusesResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.ListEventBuses", method: "EventBridgeV2/ListEventBuses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_buses_match(f) }, { res, mode => distilled.json_body<ListEventBusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -647,6 +659,7 @@ pub fn list_event_sources(req: ListEventSourcesRequest) -> ListEventSourcesRespo
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.ListEventSources", method: "EventBridgeV2/ListEventSources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_sources_match(f) }, { res, mode => distilled.json_body<ListEventSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +738,7 @@ pub fn list_resource_policies(req: ListResourcePoliciesRequest) -> ListResourceP
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.ListResourcePolicies", method: "EventBridgeV2/ListResourcePolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_policies_match(f) }, { res, mode => distilled.json_body<ListResourcePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +821,7 @@ pub fn list_subscribers(req: ListSubscribersRequest) -> ListSubscribersResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.ListSubscribers", method: "EventBridgeV2/ListSubscribers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscribers_match(f) }, { res, mode => distilled.json_body<ListSubscribersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -880,6 +895,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.ListTagsForResource", method: "EventBridgeV2/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +944,7 @@ pub fn put_events(req: PutEventsRequest) -> PutEventsResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.PutEvents", method: "EventBridgeV2/PutEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Detail"], [], []) }
     match move distilled.execute(op, to, call, { f => put_events_match(f) }, { res, mode => distilled.json_body<PutEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -980,6 +997,7 @@ pub fn put_raw_events(req: PutRawEventsRequest) -> PutRawEventsResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.PutRawEvents", method: "EventBridgeV2/PutRawEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Data", "Metadata"], [], []) }
     match move distilled.execute(op, to, call, { f => put_raw_events_match(f) }, { res, mode => distilled.json_body<PutRawEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1055,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.PutResourcePolicy", method: "EventBridgeV2/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1085,6 +1104,7 @@ pub fn revoke_resource(req: RevokeResourceRequest) -> RevokeResourceResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.RevokeResource", method: "EventBridgeV2/RevokeResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_resource_match(f) }, { res, mode => distilled.json_body<RevokeResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1158,6 +1178,7 @@ pub fn rotate_webhook_credentials(req: RotateWebhookCredentialsRequest) -> Rotat
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.RotateWebhookCredentials", method: "EventBridgeV2/RotateWebhookCredentials", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["BasicHttpPassword", "HmacSecretValue", "StaticTokenSecretValue"], [], []) }
     match move distilled.execute(op, to, call, { f => rotate_webhook_credentials_match(f) }, { res, mode => distilled.json_body<RotateWebhookCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1205,6 +1226,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.TagResource", method: "EventBridgeV2/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1250,6 +1272,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.UntagResource", method: "EventBridgeV2/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1299,6 +1322,7 @@ pub fn update_event_bus(req: UpdateEventBusRequest) -> UpdateEventBusResponse
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.UpdateEventBus", method: "EventBridgeV2/UpdateEventBus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_bus_match(f) }, { res, mode => distilled.json_body<UpdateEventBusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1345,6 +1369,7 @@ pub fn update_event_source(req: UpdateEventSourceRequest) -> UpdateEventSourceRe
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.UpdateEventSource", method: "EventBridgeV2/UpdateEventSource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Password", "Pattern", "SecretValue"], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_source_match(f) }, { res, mode => distilled.json_body<UpdateEventSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1403,6 +1428,7 @@ pub fn update_subscriber(req: UpdateSubscriberRequest) -> UpdateSubscriberRespon
     headers.push(("Smithy-Protocol", "rpc-v2-cbor"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "application/cbor" }
     let op = described(distilled.Operation { name: "EventBridgeV2.UpdateSubscriber", method: "EventBridgeV2/UpdateSubscriber", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["EventBusV2Parameters", "HttpParameters", "JsonataConfiguration", "KinesisParameters", "LambdaParameters", "MskParameters", "Pattern", "SnsParameters", "SqsParameters", "StepFunctionsParameters", "UniversalTargetParameters"], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscriber_match(f) }, { res, mode => distilled.json_body<UpdateSubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

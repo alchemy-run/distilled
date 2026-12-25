@@ -20,6 +20,7 @@ pub fn clear_cache_reserve_clear(req: ClearCacheReserveClearRequest) -> ClearCac
     target.push("/smart_shield/cache_reserve_clear")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.ClearCacheReserveClear", method: "SmartShield/ClearCacheReserveClear", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield/cache_reserve_clear")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ClearCacheReserveClearResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_health_check(req: CreateHealthCheckRequest) -> CreateHealthCheckRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateHealthCheck", method: "SmartShield/CreateHealthCheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield/healthchecks")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateHealthCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn delete_health_check(req: DeleteHealthCheckRequest) -> DeleteHealthCheckRe
     distilled.push_label(mut target, "healthcheck_id", req.healthcheck_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteHealthCheck", method: "SmartShield/DeleteHealthCheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteHealthCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -106,6 +109,7 @@ pub fn edit_health_check(req: EditHealthCheckRequest) -> EditHealthCheckResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditHealthCheck", method: "SmartShield/EditHealthCheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditHealthCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -125,6 +129,7 @@ pub fn get_cache_reserve_clear_status(req: GetCacheReserveClearStatusRequest) ->
     target.push("/smart_shield/cache_reserve_clear")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCacheReserveClearStatus", method: "SmartShield/GetCacheReserveClearStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield/cache_reserve_clear")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCacheReserveClearStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -142,6 +147,7 @@ pub fn get_health_check(req: GetHealthCheckRequest) -> GetHealthCheckResponse
     distilled.push_label(mut target, "healthcheck_id", req.healthcheck_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetHealthCheck", method: "SmartShield/GetHealthCheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetHealthCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -158,6 +164,7 @@ pub fn get_smart_shield(req: GetSmartShieldRequest) -> GetSmartShieldResponse
     target.push("/smart_shield")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSmartShield", method: "SmartShield/GetSmartShield", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSmartShieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -184,6 +191,7 @@ priv fn list_health_checks_linked(req: ListHealthChecksRequest) -> (Option<Vec<S
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListHealthChecks", method: "SmartShield/ListHealthChecks", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield/healthchecks")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_health_checks_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -251,6 +259,7 @@ pub fn update_health_check(req: UpdateHealthCheckRequest) -> UpdateHealthCheckRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateHealthCheck", method: "SmartShield/UpdateHealthCheck", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield/healthchecks/{healthcheck_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.healthcheck_id", .Str(req.healthcheck_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("healthcheck_id", distilled.to_value(req.healthcheck_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateHealthCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -276,6 +285,7 @@ pub fn update_smart_shield(req: UpdateSmartShieldRequest) -> UpdateSmartShieldRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSmartShield", method: "SmartShield/UpdateSmartShield", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/smart_shield")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSmartShieldResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

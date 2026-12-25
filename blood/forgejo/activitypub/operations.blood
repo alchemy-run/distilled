@@ -15,6 +15,7 @@ pub fn activitypub_instance_actor(req: ActivitypubInstanceActorRequest) -> Activ
     let target: str = "/activitypub/actor"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubInstanceActor", method: "ForgejoActivitypub/ActivitypubInstanceActor", system: "forgejo-api", attributes: [("url.template", .Str("/activitypub/actor"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<ActivityPub>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -29,6 +30,7 @@ pub fn activitypub_instance_actor_inbox(req: ActivitypubInstanceActorInboxReques
     let target: str = "/activitypub/actor/inbox"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubInstanceActorInbox", method: "ForgejoActivitypub/ActivitypubInstanceActorInbox", system: "forgejo-api", attributes: [("url.template", .Str("/activitypub/actor/inbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -43,6 +45,7 @@ pub fn activitypub_instance_actor_outbox(req: ActivitypubInstanceActorOutboxRequ
     let target: str = "/activitypub/actor/outbox"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubInstanceActorOutbox", method: "ForgejoActivitypub/ActivitypubInstanceActorOutbox", system: "forgejo-api", attributes: [("url.template", .Str("/activitypub/actor/outbox"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -60,6 +63,7 @@ pub fn activitypub_person(req: ActivitypubPersonRequest) -> ActivityPub
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/activitypub/user-id/{user_id}"))]
     distilled.set_fact(mut facts, "forgejo.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubPerson", method: "ForgejoActivitypub/ActivitypubPerson", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<ActivityPub>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -81,6 +85,7 @@ pub fn activitypub_person_activity(req: ActivitypubPersonActivityRequest) -> Act
     distilled.set_fact(mut facts, "forgejo.user_id", .Int(req.user_id))
     distilled.set_fact(mut facts, "forgejo.activity_id", .Int(req.activity_id))
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubPersonActivity", method: "ForgejoActivitypub/ActivitypubPersonActivity", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("activity_id", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<ActivityPub>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -101,6 +106,7 @@ pub fn activitypub_person_activity_note(req: ActivitypubPersonActivityNoteReques
     distilled.set_fact(mut facts, "forgejo.user_id", .Int(req.user_id))
     distilled.set_fact(mut facts, "forgejo.activity_id", .Int(req.activity_id))
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubPersonActivityNote", method: "ForgejoActivitypub/ActivitypubPersonActivityNote", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id)), ("activity_id", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<ActivityPub>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -124,6 +130,7 @@ pub fn activitypub_person_feed(req: ActivitypubPersonFeedRequest) -> std.json.Va
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/activitypub/user-id/{user_id}/outbox"))]
     distilled.set_fact(mut facts, "forgejo.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubPersonFeed", method: "ForgejoActivitypub/ActivitypubPersonFeed", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => activitypub_person_feed_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +152,7 @@ pub fn activitypub_person_inbox(req: ActivitypubPersonInboxRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/activitypub/user-id/{user_id}/inbox"))]
     distilled.set_fact(mut facts, "forgejo.user_id", .Int(req.user_id))
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubPersonInbox", method: "ForgejoActivitypub/ActivitypubPersonInbox", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -162,6 +170,7 @@ pub fn activitypub_repository(req: ActivitypubRepositoryRequest) -> ActivityPub
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/activitypub/repository-id/{repository_id}"))]
     distilled.set_fact(mut facts, "forgejo.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubRepository", method: "ForgejoActivitypub/ActivitypubRepository", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<ActivityPub>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -180,6 +189,7 @@ pub fn activitypub_repository_inbox(req: ActivitypubRepositoryInboxRequest) -> (
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/activitypub/repository-id/{repository_id}/inbox"))]
     distilled.set_fact(mut facts, "forgejo.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubRepositoryInbox", method: "ForgejoActivitypub/ActivitypubRepositoryInbox", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)
@@ -198,6 +208,7 @@ pub fn activitypub_repository_outbox(req: ActivitypubRepositoryOutboxRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/activitypub/repository-id/{repository_id}/outbox"))]
     distilled.set_fact(mut facts, "forgejo.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "Forgejo.ActivitypubRepositoryOutbox", method: "ForgejoActivitypub/ActivitypubRepositoryOutbox", system: "forgejo-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => forgejo.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail forgejo.api_error(found.id, failure)

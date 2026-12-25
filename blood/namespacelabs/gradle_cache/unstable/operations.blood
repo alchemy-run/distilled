@@ -34,6 +34,7 @@ pub fn ensure_gradle_cache(req: EnsureGradleCacheRequest) -> EnsureGradleCacheRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.EnsureGradleCache", method: "GradleCacheService/EnsureGradleCache", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.integrations.gradle.v1beta.GradleCacheService/EnsureGradleCache"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => ensure_gradle_cache_match(f) }, { res, mode => distilled.json_body<EnsureGradleCacheResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn get_access_policy(req: GetAccessPolicyRequest) -> GetAccessPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetAccessPolicy", method: "GradleCacheService/GetAccessPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.integrations.gradle.v1beta.GradleCacheService/GetAccessPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_access_policy_match(f) }, { res, mode => distilled.json_body<GetAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

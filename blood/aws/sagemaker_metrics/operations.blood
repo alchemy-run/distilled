@@ -22,6 +22,7 @@ pub fn batch_get_metrics(req: BatchGetMetricsRequest) -> BatchGetMetricsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerMetrics.BatchGetMetrics", method: "SageMakerMetrics/BatchGetMetrics", system: "aws-api", attributes: [("url.template", .Str("/BatchGetMetrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<BatchGetMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn batch_put_metrics(req: BatchPutMetricsRequest) -> BatchPutMetricsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerMetrics.BatchPutMetrics", method: "SageMakerMetrics/BatchPutMetrics", system: "aws-api", attributes: [("url.template", .Str("/BatchPutMetrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<BatchPutMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)

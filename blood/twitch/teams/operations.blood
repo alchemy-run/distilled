@@ -20,6 +20,7 @@ pub fn get_channel_teams(req: GetChannelTeamsRequest) -> GetChannelTeamsResponse
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetChannelTeams", method: "Teams/GetChannelTeams", system: "twitch-api", attributes: [("url.template", .Str("/teams/channel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetChannelTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn get_teams(req: GetTeamsRequest) -> GetTeamsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetTeams", method: "Teams/GetTeams", system: "twitch-api", attributes: [("url.template", .Str("/teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

@@ -26,6 +26,7 @@ pub fn acknowledge_private_store_offer_notification(req: AcknowledgePrivateStore
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.AcknowledgePrivateStoreOfferNotification", method: "Marketplace/AcknowledgePrivateStoreOfferNotification", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/offers/{offerId}/acknowledgeNotification")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn approve_private_store_collection_all_items(req: ApprovePrivateStoreCollec
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.ApprovePrivateStoreCollectionAllItems", method: "Marketplace/ApprovePrivateStoreCollectionAllItems", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/approveAllItems")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApprovePrivateStoreCollectionAllItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -68,6 +70,7 @@ pub fn bulk_private_store_collections_action(req: BulkPrivateStoreCollectionsAct
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.BulkPrivateStoreCollectionsAction", method: "Marketplace/BulkPrivateStoreCollectionsAction", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/bulkCollectionsAction")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BulkCollectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -92,6 +95,7 @@ pub fn create_private_store_approval_request(req: CreatePrivateStoreApprovalRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.CreatePrivateStoreApprovalRequest", method: "Marketplace/CreatePrivateStoreApprovalRequest", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/requestApprovals/{requestApprovalId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.request_approval_id", .Str(req.request_approval_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("requestApprovalId", distilled.to_value(req.request_approval_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreatePrivateStoreApprovalRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -108,6 +112,7 @@ pub fn delete_private_store(req: DeletePrivateStoreRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Marketplace.DeletePrivateStore", method: "Marketplace/DeletePrivateStore", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -126,6 +131,7 @@ pub fn delete_private_store_collection(req: DeletePrivateStoreCollectionRequest)
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Marketplace.DeletePrivateStoreCollection", method: "Marketplace/DeletePrivateStoreCollection", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -146,6 +152,7 @@ pub fn delete_private_store_collection_offer(req: DeletePrivateStoreCollectionOf
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Marketplace.DeletePrivateStoreCollectionOffer", method: "Marketplace/DeletePrivateStoreCollectionOffer", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/offers/{offerId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -163,6 +170,7 @@ pub fn fetch_private_store_all_subscriptions_in_tenant(req: FetchPrivateStoreAll
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.FetchPrivateStoreAllSubscriptionsInTenant", method: "Marketplace/FetchPrivateStoreAllSubscriptionsInTenant", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/fetchAllSubscriptionsInTenant")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -179,6 +187,7 @@ pub fn get_private_store(req: GetPrivateStoreRequest) -> GetPrivateStoreResponse
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplace.GetPrivateStore", method: "Marketplace/GetPrivateStore", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -198,6 +207,7 @@ pub fn get_private_store_admin_request_approval(req: GetPrivateStoreAdminRequest
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplace.GetPrivateStoreAdminRequestApproval", method: "Marketplace/GetPrivateStoreAdminRequestApproval", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/adminRequestApprovals/{adminRequestApprovalId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.admin_request_approval_id", .Str(req.admin_request_approval_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("adminRequestApprovalId", distilled.to_value(req.admin_request_approval_id)), ("publisherId", distilled.to_value(req.publisher_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateStoreAdminRequestApprovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -216,6 +226,7 @@ pub fn get_private_store_collection(req: GetPrivateStoreCollectionRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplace.GetPrivateStoreCollection", method: "Marketplace/GetPrivateStoreCollection", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateStoreCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -236,6 +247,7 @@ pub fn get_private_store_collection_offer(req: GetPrivateStoreCollectionOfferReq
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplace.GetPrivateStoreCollectionOffer", method: "Marketplace/GetPrivateStoreCollectionOffer", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/offers/{offerId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateStoreCollectionOfferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -254,6 +266,7 @@ pub fn get_private_store_request_approval(req: GetPrivateStoreRequestApprovalReq
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplace.GetPrivateStoreRequestApproval", method: "Marketplace/GetPrivateStoreRequestApproval", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/requestApprovals/{requestApprovalId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.request_approval_id", .Str(req.request_approval_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("requestApprovalId", distilled.to_value(req.request_approval_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateStoreRequestApprovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -270,6 +283,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-01-01")? }
     let op = described(distilled.Operation { name: "Marketplace.ListOperations", method: "Marketplace/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -323,6 +337,7 @@ pub fn list_private_store(req: ListPrivateStoreRequest) -> PrivateStoreList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-01-01")? }
     let op = described(distilled.Operation { name: "Marketplace.ListPrivateStore", method: "Marketplace/ListPrivateStore", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace"))] })
+    if distilled.Telemetry.verbose() { op.tell([("use-cache", distilled.told(req.use_cache)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateStoreList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -374,6 +389,7 @@ pub fn list_private_store_admin_request_approvals(req: ListPrivateStoreAdminRequ
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplace.ListPrivateStoreAdminRequestApprovals", method: "Marketplace/ListPrivateStoreAdminRequestApprovals", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/adminRequestApprovals")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AdminRequestApprovalsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -391,6 +407,7 @@ pub fn list_private_store_collection(req: ListPrivateStoreCollectionRequest) -> 
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplace.ListPrivateStoreCollection", method: "Marketplace/ListPrivateStoreCollection", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CollectionsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -411,6 +428,7 @@ pub fn list_private_store_collection_offer(req: ListPrivateStoreCollectionOfferR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-01-01")? }
     let op = described(distilled.Operation { name: "Marketplace.ListPrivateStoreCollectionOffer", method: "Marketplace/ListPrivateStoreCollectionOffer", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/offers")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OfferListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -471,6 +489,7 @@ pub fn list_private_store_collection_offer_by_contexts(req: ListPrivateStoreColl
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-01-01")? }
     let op = described(distilled.Operation { name: "Marketplace.ListPrivateStoreCollectionOfferByContexts", method: "Marketplace/ListPrivateStoreCollectionOfferByContexts", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/mapOffersToContexts")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CollectionOffersByContextList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -522,6 +541,7 @@ pub fn list_private_store_new_plans_notifications(req: ListPrivateStoreNewPlansN
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.ListPrivateStoreNewPlansNotifications", method: "Marketplace/ListPrivateStoreNewPlansNotifications", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/listNewPlansNotifications")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NewPlansNotificationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -539,6 +559,7 @@ pub fn list_private_store_subscriptions_context(req: ListPrivateStoreSubscriptio
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.ListPrivateStoreSubscriptionsContext", method: "Marketplace/ListPrivateStoreSubscriptionsContext", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/listSubscriptionsContext")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SubscriptionsContextList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -562,6 +583,7 @@ pub fn post_private_store_collection(req: PostPrivateStoreCollectionRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PostPrivateStoreCollection", method: "Marketplace/PostPrivateStoreCollection", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -587,6 +609,7 @@ pub fn post_private_store_collection_offer(req: PostPrivateStoreCollectionOfferR
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PostPrivateStoreCollectionOffer", method: "Marketplace/PostPrivateStoreCollectionOffer", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/offers/{offerId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -604,6 +627,7 @@ pub fn private_store_any_existing_offers_in_the_collections(req: PrivateStoreAny
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreAnyExistingOffersInTheCollections", method: "Marketplace/PrivateStoreAnyExistingOffersInTheCollections", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/anyExistingOffersInTheCollections")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnyExistingOffersInTheCollectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -621,6 +645,7 @@ pub fn private_store_billing_accounts(req: PrivateStoreBillingAccountsRequest) -
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreBillingAccounts", method: "Marketplace/PrivateStoreBillingAccounts", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/billingAccounts")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BillingAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -645,6 +670,7 @@ pub fn private_store_collection_create_or_update(req: PrivateStoreCollectionCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreCollectionCreateOrUpdate", method: "Marketplace/PrivateStoreCollectionCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateStoreCollectionCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -664,6 +690,7 @@ pub fn private_store_collection_disable_approve_all_items(req: PrivateStoreColle
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreCollectionDisableApproveAllItems", method: "Marketplace/PrivateStoreCollectionDisableApproveAllItems", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/disableApproveAllItems")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateStoreCollectionDisableApproveAllItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -691,6 +718,7 @@ pub fn private_store_collection_offer_contexts_view(req: PrivateStoreCollectionO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreCollectionOfferContextsView", method: "Marketplace/PrivateStoreCollectionOfferContextsView", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/offers/{offerId}/contextsView")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateStoreCollectionOfferContextsViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -717,6 +745,7 @@ pub fn private_store_collection_offer_create_or_update(req: PrivateStoreCollecti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreCollectionOfferCreateOrUpdate", method: "Marketplace/PrivateStoreCollectionOfferCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/offers/{offerId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateStoreCollectionOfferCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -741,6 +770,7 @@ pub fn private_store_collections_to_subscriptions_mapping(req: PrivateStoreColle
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreCollectionsToSubscriptionsMapping", method: "Marketplace/PrivateStoreCollectionsToSubscriptionsMapping", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collectionsToSubscriptionsMapping")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CollectionsToSubscriptionsMappingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -763,6 +793,7 @@ pub fn private_store_create_or_update(req: PrivateStoreCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreCreateOrUpdate", method: "Marketplace/PrivateStoreCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -780,6 +811,7 @@ pub fn private_store_get_approval_requests_list(req: PrivateStoreGetApprovalRequ
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreGetApprovalRequestsList", method: "Marketplace/PrivateStoreGetApprovalRequestsList", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/requestApprovals")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RequestApprovalsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -803,6 +835,7 @@ pub fn private_store_list_stop_sell_offers_plans_notifications(req: PrivateStore
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreListStopSellOffersPlansNotifications", method: "Marketplace/PrivateStoreListStopSellOffersPlansNotifications", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/listStopSellOffersPlansNotifications")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StopSellOffersPlansNotificationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -826,6 +859,7 @@ pub fn private_store_query_approved_plans(req: PrivateStoreQueryApprovedPlansReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreQueryApprovedPlans", method: "Marketplace/PrivateStoreQueryApprovedPlans", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/queryApprovedPlans")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryApprovedPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -843,6 +877,7 @@ pub fn private_store_query_notifications_state(req: PrivateStoreQueryNotificatio
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreQueryNotificationsState", method: "Marketplace/PrivateStoreQueryNotificationsState", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/queryNotificationsState")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateStoreNotificationsState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -860,6 +895,7 @@ pub fn private_store_query_offers(req: PrivateStoreQueryOffersRequest) -> QueryO
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreQueryOffers", method: "Marketplace/PrivateStoreQueryOffers", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/queryOffers")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryOffers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -885,6 +921,7 @@ pub fn private_store_query_request_approval(req: PrivateStoreQueryRequestApprova
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreQueryRequestApproval", method: "Marketplace/PrivateStoreQueryRequestApproval", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/requestApprovals/{requestApprovalId}/query")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.request_approval_id", .Str(req.request_approval_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("requestApprovalId", distilled.to_value(req.request_approval_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryRequestApproval>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -908,6 +945,7 @@ pub fn private_store_query_user_offers(req: PrivateStoreQueryUserOffersRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreQueryUserOffers", method: "Marketplace/PrivateStoreQueryUserOffers", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/queryUserOffers")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<QueryOffers>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -933,6 +971,7 @@ pub fn private_store_withdraw_plan(req: PrivateStoreWithdrawPlanRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.PrivateStoreWithdrawPlan", method: "Marketplace/PrivateStoreWithdrawPlan", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/requestApprovals/{requestApprovalId}/withdrawPlan")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.request_approval_id", .Str(req.request_approval_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("requestApprovalId", distilled.to_value(req.request_approval_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -952,6 +991,7 @@ pub fn query_rules(req: QueryRulesRequest) -> RuleListResponse
     distilled.push_query(mut target, "api-version", "2025-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Marketplace.QueryRules", method: "Marketplace/QueryRules", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/queryRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RuleListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -975,6 +1015,7 @@ pub fn query_user_rules(req: QueryUserRulesRequest) -> RuleListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.QueryUserRules", method: "Marketplace/QueryUserRules", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/queryUserRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RuleListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1001,6 +1042,7 @@ pub fn set_collection_rules(req: SetCollectionRulesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.SetCollectionRules", method: "Marketplace/SetCollectionRules", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/setRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1026,6 +1068,7 @@ pub fn transfer_private_store_collection_offers(req: TransferPrivateStoreCollect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.TransferPrivateStoreCollectionOffers", method: "Marketplace/TransferPrivateStoreCollectionOffers", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/transferOffers")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TransferOffersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1050,6 +1093,7 @@ pub fn update_private_store_admin_request_approval(req: UpdatePrivateStoreAdminR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.UpdatePrivateStoreAdminRequestApproval", method: "Marketplace/UpdatePrivateStoreAdminRequestApproval", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/adminRequestApprovals/{adminRequestApprovalId}")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.admin_request_approval_id", .Str(req.admin_request_approval_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("adminRequestApprovalId", distilled.to_value(req.admin_request_approval_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdatePrivateStoreAdminRequestApprovalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1077,6 +1121,7 @@ pub fn upsert_private_store_collection_offer_offer_with_multi_context(req: Upser
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Marketplace.UpsertPrivateStoreCollectionOfferOfferWithMultiContext", method: "Marketplace/UpsertPrivateStoreCollectionOfferOfferWithMultiContext", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Marketplace/privateStores/{privateStoreId}/collections/{collectionId}/offers/{offerId}/upsertOfferWithMultiContext")), ("azure.resource_provider.namespace", .Str("Microsoft.Marketplace")), ("azure.private_store_id", .Str(req.private_store_id.clone())), ("azure.collection_id", .Str(req.collection_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateStoreId", distilled.to_value(req.private_store_id)), ("collectionId", distilled.to_value(req.collection_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpsertPrivateStoreCollectionOfferOfferWithMultiContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

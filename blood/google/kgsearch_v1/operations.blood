@@ -47,6 +47,7 @@ pub fn search_entities(req: SearchEntitiesRequest) -> SearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kgsearch.SearchEntities", method: "kgsearch/SearchEntities", system: "gcp-api", attributes: [("gcp.client.service", .Str("kgsearch")), ("url.template", .Str("v1/entities:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("types", distilled.told(req.types)), ("prefix", distilled.told(req.prefix)), ("languages", distilled.told(req.languages)), ("ids", distilled.told(req.ids)), ("query", distilled.told(req.query)), ("indent", distilled.told(req.indent)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_entities_match(f) }, { res, mode => distilled.json_body<SearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

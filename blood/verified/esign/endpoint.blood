@@ -17,3 +17,20 @@ pub fn endpoint_at(place: str) -> distilled.Endpoint needs { verified.Credential
     let to = verified.endpoint_at(place)?
     to
 }
+
+/// [[endpoint]], for a call that takes no credentials: nothing is signed in for it.
+pub fn endpoint_unsigned() -> distilled.Endpoint needs { verified.Credentials } {
+    let config = verified.Credentials.unsigned()
+    let to = verified.endpoint_unsigned()
+    to.base_url = "https://app.verified.eu/api"
+    if config.base_url is .Some(v) {
+        to.base_url = "${v}"
+    }
+    to
+}
+
+/// [[endpoint_at]], for a call that takes no credentials: nothing is signed in for it.
+pub fn endpoint_at_unsigned(place: str) -> distilled.Endpoint needs { verified.Credentials } {
+    let to = verified.endpoint_at_unsigned(place)
+    to
+}

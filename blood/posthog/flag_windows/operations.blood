@@ -37,6 +37,7 @@ pub fn create_flag_windows_record_verdict(req: CreateFlagWindowsRecordVerdictReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateFlagWindowsRecordVerdict", method: "FlagWindows/CreateFlagWindowsRecordVerdict", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/flag_windows/{id}/record_verdict/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flag_windows_record_verdict_match(f) }, { res, mode => distilled.json_body<FlagWindow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn list_flag_windows(req: ListFlagWindowsRequest) -> FlagWindowList
     target.push("/flag_windows/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListFlagWindows", method: "FlagWindows/ListFlagWindows", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/flag_windows/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flag_windows_match(f) }, { res, mode => distilled.json_body<FlagWindowList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

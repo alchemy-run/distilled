@@ -30,6 +30,7 @@ pub fn accept_job_router_operation_job_offer(req: AcceptJobRouterOperationJobOff
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.AcceptJobRouterOperationJobOffer", method: "CommunicationJobRouter/AcceptJobRouterOperationJobOffer", system: "azure-api", attributes: [("url.template", .Str("/routing/workers/{workerId}/offers/{offerId}:accept")), ("azure.worker_id", .Str(req.worker_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workerId", distilled.to_value(req.worker_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_job_router_operation_job_offer_match(f) }, { res, mode => distilled.json_body<AcceptJobOfferResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn cancel_job_router_operation_job(req: CancelJobRouterOperationJobRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.CancelJobRouterOperationJob", method: "CommunicationJobRouter/CancelJobRouterOperationJob", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs/{jobId}:cancel")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_job_router_operation_job_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +102,7 @@ pub fn complete_job_router_operation_job(req: CompleteJobRouterOperationJobReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.CompleteJobRouterOperationJob", method: "CommunicationJobRouter/CompleteJobRouterOperationJob", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs/{jobId}/assignments/{assignmentId}:complete")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.assignment_id", .Str(req.assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("assignmentId", distilled.to_value(req.assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_job_router_operation_job_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +124,7 @@ pub fn delete_job_router_administration_operation_classification_policy(req: Del
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.DeleteJobRouterAdministrationOperationClassificationPolicy", method: "CommunicationJobRouter/DeleteJobRouterAdministrationOperationClassificationPolicy", system: "azure-api", attributes: [("url.template", .Str("/routing/classificationPolicies/{classificationPolicyId}")), ("azure.classification_policy_id", .Str(req.classification_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("classificationPolicyId", distilled.to_value(req.classification_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn delete_job_router_administration_operation_distribution_policy(req: Delet
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.DeleteJobRouterAdministrationOperationDistributionPolicy", method: "CommunicationJobRouter/DeleteJobRouterAdministrationOperationDistributionPolicy", system: "azure-api", attributes: [("url.template", .Str("/routing/distributionPolicies/{distributionPolicyId}")), ("azure.distribution_policy_id", .Str(req.distribution_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("distributionPolicyId", distilled.to_value(req.distribution_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -157,6 +162,7 @@ pub fn delete_job_router_administration_operation_exception_policy(req: DeleteJo
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.DeleteJobRouterAdministrationOperationExceptionPolicy", method: "CommunicationJobRouter/DeleteJobRouterAdministrationOperationExceptionPolicy", system: "azure-api", attributes: [("url.template", .Str("/routing/exceptionPolicies/{exceptionPolicyId}")), ("azure.exception_policy_id", .Str(req.exception_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("exceptionPolicyId", distilled.to_value(req.exception_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -175,6 +181,7 @@ pub fn delete_job_router_administration_operation_queue(req: DeleteJobRouterAdmi
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.DeleteJobRouterAdministrationOperationQueue", method: "CommunicationJobRouter/DeleteJobRouterAdministrationOperationQueue", system: "azure-api", attributes: [("url.template", .Str("/routing/queues/{queueId}")), ("azure.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("queueId", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -193,6 +200,7 @@ pub fn delete_job_router_operation_job(req: DeleteJobRouterOperationJobRequest) 
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.DeleteJobRouterOperationJob", method: "CommunicationJobRouter/DeleteJobRouterOperationJob", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -211,6 +219,7 @@ pub fn delete_job_router_operation_worker(req: DeleteJobRouterOperationWorkerReq
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.DeleteJobRouterOperationWorker", method: "CommunicationJobRouter/DeleteJobRouterOperationWorker", system: "azure-api", attributes: [("url.template", .Str("/routing/workers/{workerId}")), ("azure.worker_id", .Str(req.worker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workerId", distilled.to_value(req.worker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -242,6 +251,7 @@ pub fn get_job_router_administration_operation_classification_policy(req: GetJob
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.GetJobRouterAdministrationOperationClassificationPolicy", method: "CommunicationJobRouter/GetJobRouterAdministrationOperationClassificationPolicy", system: "azure-api", attributes: [("url.template", .Str("/routing/classificationPolicies/{classificationPolicyId}")), ("azure.classification_policy_id", .Str(req.classification_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("classificationPolicyId", distilled.to_value(req.classification_policy_id))], [], ["clientSecret"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_job_router_administration_operation_classification_policy_match(f) }, { res, mode => get_job_router_administration_operation_classification_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +286,7 @@ pub fn get_job_router_administration_operation_distribution_policy(req: GetJobRo
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.GetJobRouterAdministrationOperationDistributionPolicy", method: "CommunicationJobRouter/GetJobRouterAdministrationOperationDistributionPolicy", system: "azure-api", attributes: [("url.template", .Str("/routing/distributionPolicies/{distributionPolicyId}")), ("azure.distribution_policy_id", .Str(req.distribution_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("distributionPolicyId", distilled.to_value(req.distribution_policy_id))], [], ["clientSecret"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_job_router_administration_operation_distribution_policy_match(f) }, { res, mode => get_job_router_administration_operation_distribution_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +320,7 @@ pub fn get_job_router_administration_operation_exception_policy(req: GetJobRoute
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.GetJobRouterAdministrationOperationExceptionPolicy", method: "CommunicationJobRouter/GetJobRouterAdministrationOperationExceptionPolicy", system: "azure-api", attributes: [("url.template", .Str("/routing/exceptionPolicies/{exceptionPolicyId}")), ("azure.exception_policy_id", .Str(req.exception_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("exceptionPolicyId", distilled.to_value(req.exception_policy_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_job_router_administration_operation_exception_policy_match(f) }, { res, mode => get_job_router_administration_operation_exception_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +354,7 @@ pub fn get_job_router_administration_operation_queue(req: GetJobRouterAdministra
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.GetJobRouterAdministrationOperationQueue", method: "CommunicationJobRouter/GetJobRouterAdministrationOperationQueue", system: "azure-api", attributes: [("url.template", .Str("/routing/queues/{queueId}")), ("azure.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("queueId", distilled.to_value(req.queue_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_job_router_administration_operation_queue_match(f) }, { res, mode => get_job_router_administration_operation_queue_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +382,7 @@ pub fn get_job_router_operation_in_queue_position(req: GetJobRouterOperationInQu
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.GetJobRouterOperationInQueuePosition", method: "CommunicationJobRouter/GetJobRouterOperationInQueuePosition", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs/{jobId}/position")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_job_router_operation_in_queue_position_match(f) }, { res, mode => distilled.json_body<RouterJobPositionDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +416,7 @@ pub fn get_job_router_operation_job(req: GetJobRouterOperationJobRequest) -> Get
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.GetJobRouterOperationJob", method: "CommunicationJobRouter/GetJobRouterOperationJob", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_job_router_operation_job_match(f) }, { res, mode => get_job_router_operation_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -429,6 +444,7 @@ pub fn get_job_router_operation_queue_statistics(req: GetJobRouterOperationQueue
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.GetJobRouterOperationQueueStatistics", method: "CommunicationJobRouter/GetJobRouterOperationQueueStatistics", system: "azure-api", attributes: [("url.template", .Str("/routing/queues/{queueId}/statistics")), ("azure.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("queueId", distilled.to_value(req.queue_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_job_router_operation_queue_statistics_match(f) }, { res, mode => distilled.json_body<RouterQueueStatistics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +478,7 @@ pub fn get_job_router_operation_worker(req: GetJobRouterOperationWorkerRequest) 
     distilled.push_query(mut target, "api-version", "2023-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.GetJobRouterOperationWorker", method: "CommunicationJobRouter/GetJobRouterOperationWorker", system: "azure-api", attributes: [("url.template", .Str("/routing/workers/{workerId}")), ("azure.worker_id", .Str(req.worker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workerId", distilled.to_value(req.worker_id))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_job_router_operation_worker_match(f) }, { res, mode => get_job_router_operation_worker_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +516,7 @@ pub fn job_router_operations_close_job(req: JobRouterOperationsCloseJobRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.JobRouterOperationsCloseJob", method: "CommunicationJobRouter/JobRouterOperationsCloseJob", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs/{jobId}/assignments/{assignmentId}:close")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.assignment_id", .Str(req.assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("assignmentId", distilled.to_value(req.assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => job_router_operations_close_job_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -534,6 +552,7 @@ pub fn job_router_operations_decline_job_offer(req: JobRouterOperationsDeclineJo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.JobRouterOperationsDeclineJobOffer", method: "CommunicationJobRouter/JobRouterOperationsDeclineJobOffer", system: "azure-api", attributes: [("url.template", .Str("/routing/workers/{workerId}/offers/{offerId}:decline")), ("azure.worker_id", .Str(req.worker_id.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workerId", distilled.to_value(req.worker_id)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => job_router_operations_decline_job_offer_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +581,7 @@ pub fn job_router_operations_reclassify_job(req: JobRouterOperationsReclassifyJo
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.JobRouterOperationsReclassifyJob", method: "CommunicationJobRouter/JobRouterOperationsReclassifyJob", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs/{jobId}:reclassify")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => job_router_operations_reclassify_job_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +606,7 @@ pub fn list_job_router_administration_operation_classification_policies(req: Lis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-11-01")? }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.ListJobRouterAdministrationOperationClassificationPolicies", method: "CommunicationJobRouter/ListJobRouterAdministrationOperationClassificationPolicies", system: "azure-api", attributes: [("url.template", .Str("/routing/classificationPolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedClassificationPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -641,6 +662,7 @@ pub fn list_job_router_administration_operation_distribution_policies(req: ListJ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-11-01")? }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.ListJobRouterAdministrationOperationDistributionPolicies", method: "CommunicationJobRouter/ListJobRouterAdministrationOperationDistributionPolicies", system: "azure-api", attributes: [("url.template", .Str("/routing/distributionPolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], ["clientSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedDistributionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -696,6 +718,7 @@ pub fn list_job_router_administration_operation_exception_policies(req: ListJobR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-11-01")? }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.ListJobRouterAdministrationOperationExceptionPolicies", method: "CommunicationJobRouter/ListJobRouterAdministrationOperationExceptionPolicies", system: "azure-api", attributes: [("url.template", .Str("/routing/exceptionPolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedExceptionPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -751,6 +774,7 @@ pub fn list_job_router_administration_operation_queues(req: ListJobRouterAdminis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-11-01")? }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.ListJobRouterAdministrationOperationQueues", method: "CommunicationJobRouter/ListJobRouterAdministrationOperationQueues", system: "azure-api", attributes: [("url.template", .Str("/routing/queues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxpagesize", distilled.told(req.maxpagesize)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedRouterQueue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -825,6 +849,7 @@ pub fn list_job_router_operation_jobs(req: ListJobRouterOperationJobsRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-11-01")? }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.ListJobRouterOperationJobs", method: "CommunicationJobRouter/ListJobRouterOperationJobs", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxpagesize", distilled.told(req.maxpagesize)), ("status", distilled.told(req.status)), ("queueId", distilled.told(req.queue_id)), ("channelId", distilled.told(req.channel_id)), ("classificationPolicyId", distilled.told(req.classification_policy_id)), ("scheduledBefore", distilled.told(req.scheduled_before)), ("scheduledAfter", distilled.told(req.scheduled_after)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedRouterJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -892,6 +917,7 @@ pub fn list_job_router_operation_workers(req: ListJobRouterOperationWorkersReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-11-01")? }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.ListJobRouterOperationWorkers", method: "CommunicationJobRouter/ListJobRouterOperationWorkers", system: "azure-api", attributes: [("url.template", .Str("/routing/workers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("maxpagesize", distilled.told(req.maxpagesize)), ("state", distilled.told(req.state)), ("channelId", distilled.told(req.channel_id)), ("queueId", distilled.told(req.queue_id)), ("hasCapacity", distilled.told(req.has_capacity)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedRouterWorker>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -958,6 +984,7 @@ pub fn unassign_job_router_operation_job(req: UnassignJobRouterOperationJobReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.UnassignJobRouterOperationJob", method: "CommunicationJobRouter/UnassignJobRouterOperationJob", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs/{jobId}/assignments/{assignmentId}:unassign")), ("azure.job_id", .Str(req.job_id.clone())), ("azure.assignment_id", .Str(req.assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("assignmentId", distilled.to_value(req.assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unassign_job_router_operation_job_match(f) }, { res, mode => distilled.json_body<UnassignJobResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1031,7 @@ pub fn upsert_job_router_administration_operation_classification_policy(req: Ups
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.UpsertJobRouterAdministrationOperationClassificationPolicy", method: "CommunicationJobRouter/UpsertJobRouterAdministrationOperationClassificationPolicy", system: "azure-api", attributes: [("url.template", .Str("/routing/classificationPolicies/{classificationPolicyId}")), ("azure.classification_policy_id", .Str(req.classification_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("classificationPolicyId", distilled.to_value(req.classification_policy_id)), ("If-Match", distilled.told(req.if_match)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since))], ["clientSecret"], ["clientSecret"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => upsert_job_router_administration_operation_classification_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1045,6 +1073,7 @@ pub fn upsert_job_router_administration_operation_distribution_policy(req: Upser
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.UpsertJobRouterAdministrationOperationDistributionPolicy", method: "CommunicationJobRouter/UpsertJobRouterAdministrationOperationDistributionPolicy", system: "azure-api", attributes: [("url.template", .Str("/routing/distributionPolicies/{distributionPolicyId}")), ("azure.distribution_policy_id", .Str(req.distribution_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("distributionPolicyId", distilled.to_value(req.distribution_policy_id)), ("If-Match", distilled.told(req.if_match)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since))], ["clientSecret"], ["clientSecret"], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => upsert_job_router_administration_operation_distribution_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1085,6 +1114,7 @@ pub fn upsert_job_router_administration_operation_exception_policy(req: UpsertJo
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.UpsertJobRouterAdministrationOperationExceptionPolicy", method: "CommunicationJobRouter/UpsertJobRouterAdministrationOperationExceptionPolicy", system: "azure-api", attributes: [("url.template", .Str("/routing/exceptionPolicies/{exceptionPolicyId}")), ("azure.exception_policy_id", .Str(req.exception_policy_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("exceptionPolicyId", distilled.to_value(req.exception_policy_id)), ("If-Match", distilled.told(req.if_match)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => upsert_job_router_administration_operation_exception_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1127,6 +1157,7 @@ pub fn upsert_job_router_administration_operation_queue(req: UpsertJobRouterAdmi
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.UpsertJobRouterAdministrationOperationQueue", method: "CommunicationJobRouter/UpsertJobRouterAdministrationOperationQueue", system: "azure-api", attributes: [("url.template", .Str("/routing/queues/{queueId}")), ("azure.queue_id", .Str(req.queue_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("queueId", distilled.to_value(req.queue_id)), ("If-Match", distilled.told(req.if_match)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => upsert_job_router_administration_operation_queue_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1176,6 +1207,7 @@ pub fn upsert_job_router_operation_job(req: UpsertJobRouterOperationJobRequest) 
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.UpsertJobRouterOperationJob", method: "CommunicationJobRouter/UpsertJobRouterOperationJob", system: "azure-api", attributes: [("url.template", .Str("/routing/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("If-Match", distilled.told(req.if_match)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => upsert_job_router_operation_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1220,6 +1252,7 @@ pub fn upsert_job_router_operation_worker(req: UpsertJobRouterOperationWorkerReq
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationJobRouter.UpsertJobRouterOperationWorker", method: "CommunicationJobRouter/UpsertJobRouterOperationWorker", system: "azure-api", attributes: [("url.template", .Str("/routing/workers/{workerId}")), ("azure.worker_id", .Str(req.worker_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workerId", distilled.to_value(req.worker_id)), ("If-Match", distilled.told(req.if_match)), ("If-Unmodified-Since", distilled.told(req.if_unmodified_since))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => upsert_job_router_operation_worker_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

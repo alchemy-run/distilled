@@ -35,6 +35,7 @@ pub fn create_edge_config(req: CreateEdgeConfigRequest) -> CreateEdgeConfigRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateEdgeConfig", method: "GlobalConfig/CreateEdgeConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_edge_config_match(f) }, { res, mode => distilled.json_body<CreateEdgeConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn create_edge_config_token(req: CreateEdgeConfigTokenRequest) -> CreateEdge
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateEdgeConfigToken", method: "GlobalConfig/CreateEdgeConfigToken", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/token")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_edge_config_token_match(f) }, { res, mode => distilled.json_body<CreateEdgeConfigTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn delete_edge_config(req: DeleteEdgeConfigRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteEdgeConfig", method: "GlobalConfig/DeleteEdgeConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edge_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn delete_edge_config_schema(req: DeleteEdgeConfigSchemaRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteEdgeConfigSchema", method: "GlobalConfig/DeleteEdgeConfigSchema", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/schema")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edge_config_schema_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn delete_edge_config_tokens(req: DeleteEdgeConfigTokensRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.DeleteEdgeConfigTokens", method: "GlobalConfig/DeleteEdgeConfigTokens", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/tokens")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_edge_config_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +236,7 @@ pub fn get_edge_config(req: GetEdgeConfigRequest) -> GetEdgeConfigResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetEdgeConfig", method: "GlobalConfig/GetEdgeConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_config_match(f) }, { res, mode => distilled.json_body<GetEdgeConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +273,7 @@ pub fn get_edge_config_backup(req: GetEdgeConfigBackupRequest) -> GetEdgeConfigB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetEdgeConfigBackup", method: "GlobalConfig/GetEdgeConfigBackup", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/backups/{edgeConfigBackupVersionId}")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone())), ("vercel.edge_config_backup_version_id", .Str(req.edge_config_backup_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("edgeConfigBackupVersionId", distilled.to_value(req.edge_config_backup_version_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_config_backup_match(f) }, { res, mode => distilled.json_body<GetEdgeConfigBackupResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +317,7 @@ pub fn get_edge_config_backups(req: GetEdgeConfigBackupsRequest) -> GetEdgeConfi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetEdgeConfigBackups", method: "GlobalConfig/GetEdgeConfigBackups", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/backups")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("next", distilled.told(req.next)), ("limit", distilled.told(req.limit)), ("metadata", distilled.told(req.metadata)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_config_backups_match(f) }, { res, mode => distilled.json_body<GetEdgeConfigBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +353,7 @@ pub fn get_edge_config_item(req: GetEdgeConfigItemRequest) -> GlobalConfigItem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetEdgeConfigItem", method: "GlobalConfig/GetEdgeConfigItem", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/item/{edgeConfigItemKey}")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone())), ("vercel.edge_config_item_key", .Str(req.edge_config_item_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("edgeConfigItemKey", distilled.to_value(req.edge_config_item_key)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_config_item_match(f) }, { res, mode => distilled.json_body<GlobalConfigItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -379,6 +388,7 @@ pub fn get_edge_config_items(req: GetEdgeConfigItemsRequest) -> Vec<GlobalConfig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetEdgeConfigItems", method: "GlobalConfig/GetEdgeConfigItems", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/items")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_config_items_match(f) }, { res, mode => distilled.json_body<Vec<GlobalConfigItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +421,7 @@ pub fn get_edge_configs(req: GetEdgeConfigsRequest) -> Vec<GetEdgeConfigsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetEdgeConfigs", method: "GlobalConfig/GetEdgeConfigs", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_configs_match(f) }, { res, mode => distilled.json_body<Vec<GetEdgeConfigsResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +456,7 @@ pub fn get_edge_config_schema(req: GetEdgeConfigSchemaRequest) -> Option<std.jso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetEdgeConfigSchema", method: "GlobalConfig/GetEdgeConfigSchema", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/schema")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edge_config_schema_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +491,7 @@ pub fn get_edge_config_tokens(req: GetEdgeConfigTokensRequest) -> Vec<GlobalConf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetEdgeConfigTokens", method: "GlobalConfig/GetEdgeConfigTokens", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/tokens")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], ["partialToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => get_edge_config_tokens_match(f) }, { res, mode => distilled.json_body<Vec<GlobalConfigToken>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +529,7 @@ pub fn lookup_edge_config_token(req: LookupEdgeConfigTokenRequest) -> GlobalConf
     headers.push(("x-vercel-global-config-token", "${req.x_vercel_global_config_token.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Vercel.LookupEdgeConfigToken", method: "GlobalConfig/LookupEdgeConfigToken", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/token")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug)), ("x-vercel-global-config-token", distilled.told_secret(true))], ["x-vercel-global-config-token"], ["partialToken"], []) }
     match move distilled.execute(op, to, call, { f => lookup_edge_config_token_match(f) }, { res, mode => distilled.json_body<GlobalConfigTokenMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +580,7 @@ pub fn patch_edge_config_items(req: PatchEdgeConfigItemsRequest) -> PatchEdgeCon
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Vercel.PatchEdgeConfigItems", method: "GlobalConfig/PatchEdgeConfigItems", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/items")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_edge_config_items_match(f) }, { res, mode => distilled.json_body<PatchEdgeConfigItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +628,7 @@ pub fn patch_edge_config_schema(req: PatchEdgeConfigSchemaRequest) -> Option<std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.PatchEdgeConfigSchema", method: "GlobalConfig/PatchEdgeConfigSchema", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/schema")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("dryRun", distilled.told(req.dry_run)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_edge_config_schema_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +669,7 @@ pub fn restore_edge_config_backup(req: RestoreEdgeConfigBackupRequest) -> Restor
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.RestoreEdgeConfigBackup", method: "GlobalConfig/RestoreEdgeConfigBackup", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}/backups/{edgeConfigBackupVersionId}/restore")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone())), ("vercel.edge_config_backup_version_id", .Str(req.edge_config_backup_version_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("edgeConfigBackupVersionId", distilled.to_value(req.edge_config_backup_version_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_edge_config_backup_match(f) }, { res, mode => distilled.json_body<RestoreEdgeConfigBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +707,7 @@ pub fn update_edge_config(req: UpdateEdgeConfigRequest) -> UpdateEdgeConfigRespo
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Vercel.UpdateEdgeConfig", method: "GlobalConfig/UpdateEdgeConfig", system: "vercel-api", attributes: [("url.template", .Str("/v1/global-config/{edgeConfigId}")), ("vercel.edge_config_id", .Str(req.edge_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("edgeConfigId", distilled.to_value(req.edge_config_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_edge_config_match(f) }, { res, mode => distilled.json_body<UpdateEdgeConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

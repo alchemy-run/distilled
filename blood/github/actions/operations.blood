@@ -30,6 +30,7 @@ pub fn add_custom_labels_to_self_hosted_runner_for_org(req: AddCustomLabelsToSel
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runners/{runner_id}/labels")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.AddCustomLabelsToSelfHostedRunnerForOrg", method: "Actions/AddCustomLabelsToSelfHostedRunnerForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<AddCustomLabelsToSelfHostedRunnerForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn add_custom_labels_to_self_hosted_runner_for_repo(req: AddCustomLabelsToSe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/{runner_id}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.AddCustomLabelsToSelfHostedRunnerForRepo", method: "Actions/AddCustomLabelsToSelfHostedRunnerForRepo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<AddCustomLabelsToSelfHostedRunnerForRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn add_repo_access_to_self_hosted_runner_group_in_org(req: AddRepoAccessToSe
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.AddRepoAccessToSelfHostedRunnerGroupInOrg", method: "Actions/AddRepoAccessToSelfHostedRunnerGroupInOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -115,6 +118,7 @@ pub fn add_selected_repo_to_org_secret(req: AddSelectedRepoToOrgSecretRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.AddSelectedRepoToOrgSecret", method: "Actions/AddSelectedRepoToOrgSecret", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -142,6 +146,7 @@ pub fn add_selected_repo_to_org_variable(req: AddSelectedRepoToOrgVariableReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/variables/{name}/repositories/{repository_id}")), ("github.org", .Str(req.org.clone())), ("github.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.AddSelectedRepoToOrgVariable", method: "Actions/AddSelectedRepoToOrgVariable", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("name", distilled.to_value(req.name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -166,6 +171,7 @@ pub fn add_self_hosted_runner_to_group_for_org(req: AddSelfHostedRunnerToGroupFo
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.AddSelfHostedRunnerToGroupForOrg", method: "Actions/AddSelfHostedRunnerToGroupForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -192,6 +198,7 @@ pub fn approve_workflow_run(req: ApproveWorkflowRunRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/approve")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.ApproveWorkflowRun", method: "Actions/ApproveWorkflowRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -215,6 +222,7 @@ pub fn cancel_workflow_run(req: CancelWorkflowRunRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/cancel")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.CancelWorkflowRun", method: "Actions/CancelWorkflowRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -245,6 +253,7 @@ pub fn create_environment_variable(req: CreateEnvironmentVariableRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateEnvironmentVariable", method: "Actions/CreateEnvironmentVariable", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/variables")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -275,6 +284,7 @@ pub fn create_hosted_runner_for_org(req: CreateHostedRunnerForOrgRequest) -> Act
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateHostedRunnerForOrg", method: "Actions/CreateHostedRunnerForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/hosted-runners")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsHostedRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -301,6 +311,7 @@ pub fn create_org_actions_policy(req: CreateOrgActionsPolicyRequest) -> ActionsP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrgActionsPolicy", method: "Actions/CreateOrgActionsPolicy", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/policies")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -330,6 +341,7 @@ pub fn create_org_variable(req: CreateOrgVariableRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrgVariable", method: "Actions/CreateOrgVariable", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -364,6 +376,7 @@ pub fn create_or_update_environment_secret(req: CreateOrUpdateEnvironmentSecretR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrUpdateEnvironmentSecret", method: "Actions/CreateOrUpdateEnvironmentSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -398,6 +411,7 @@ pub fn create_or_update_org_secret(req: CreateOrUpdateOrgSecretRequest) -> std.j
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrUpdateOrgSecret", method: "Actions/CreateOrUpdateOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -430,6 +444,7 @@ pub fn create_or_update_repo_secret(req: CreateOrUpdateRepoSecretRequest) -> std
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrUpdateRepoSecret", method: "Actions/CreateOrUpdateRepoSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -453,6 +468,7 @@ pub fn create_registration_token_for_org(req: CreateRegistrationTokenForOrgReque
     target.push("/actions/runners/registration-token")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.CreateRegistrationTokenForOrg", method: "Actions/CreateRegistrationTokenForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners/registration-token")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], ["temp_clone_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<AuthenticationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -476,6 +492,7 @@ pub fn create_registration_token_for_repo(req: CreateRegistrationTokenForRepoReq
     target.push("/actions/runners/registration-token")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.CreateRegistrationTokenForRepo", method: "Actions/CreateRegistrationTokenForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/registration-token")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], ["temp_clone_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<AuthenticationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -499,6 +516,7 @@ pub fn create_remove_token_for_org(req: CreateRemoveTokenForOrgRequest) -> Authe
     target.push("/actions/runners/remove-token")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.CreateRemoveTokenForOrg", method: "Actions/CreateRemoveTokenForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners/remove-token")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], ["temp_clone_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<AuthenticationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -523,6 +541,7 @@ pub fn create_remove_token_for_repo(req: CreateRemoveTokenForRepoRequest) -> Aut
     target.push("/actions/runners/remove-token")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "GitHub.CreateRemoveTokenForRepo", method: "Actions/CreateRemoveTokenForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/remove-token")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], ["temp_clone_token", "token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<AuthenticationToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -551,6 +570,7 @@ pub fn create_repo_actions_policy(req: CreateRepoActionsPolicyRequest) -> Action
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateRepoActionsPolicy", method: "Actions/CreateRepoActionsPolicy", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/policies")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -579,6 +599,7 @@ pub fn create_repo_variable(req: CreateRepoVariableRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateRepoVariable", method: "Actions/CreateRepoVariable", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/variables")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -610,6 +631,7 @@ pub fn create_self_hosted_runner_group_for_org(req: CreateSelfHostedRunnerGroupF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateSelfHostedRunnerGroupForOrg", method: "Actions/CreateSelfHostedRunnerGroupForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runner-groups")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RunnerGroupsOrg>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -646,6 +668,7 @@ pub fn create_workflow_dispatch(req: CreateWorkflowDispatchRequest) -> WorkflowD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateWorkflowDispatch", method: "Actions/CreateWorkflowDispatch", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<WorkflowDispatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -669,6 +692,7 @@ pub fn delete_actions_cache_by_id(req: DeleteActionsCacheByIdRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/caches/{cache_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.cache_id", .Int(req.cache_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteActionsCacheById", method: "Actions/DeleteActionsCacheById", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("cache_id", distilled.to_value(req.cache_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -695,6 +719,7 @@ pub fn delete_actions_cache_by_key(req: DeleteActionsCacheByKeyRequest) -> Actio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteActionsCacheByKey", method: "Actions/DeleteActionsCacheByKey", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/caches")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("key", distilled.to_value(req.key)), ("ref", distilled.told(req.ref))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsCacheList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -717,6 +742,7 @@ pub fn delete_artifact(req: DeleteArtifactRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/artifacts/{artifact_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.artifact_id", .Int(req.artifact_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteArtifact", method: "Actions/DeleteArtifact", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("artifact_id", distilled.to_value(req.artifact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -738,6 +764,7 @@ pub fn delete_custom_image_from_org(req: DeleteCustomImageFromOrgRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.image_definition_id", .Int(req.image_definition_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteCustomImageFromOrg", method: "Actions/DeleteCustomImageFromOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("image_definition_id", distilled.to_value(req.image_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -761,6 +788,7 @@ pub fn delete_custom_image_version_from_org(req: DeleteCustomImageVersionFromOrg
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}")), ("github.org", .Str(req.org.clone())), ("github.version", .Str(req.version.clone()))]
     distilled.set_fact(mut facts, "github.image_definition_id", .Int(req.image_definition_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteCustomImageVersionFromOrg", method: "Actions/DeleteCustomImageVersionFromOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("image_definition_id", distilled.to_value(req.image_definition_id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -785,6 +813,7 @@ pub fn delete_environment_secret(req: DeleteEnvironmentSecretRequest) -> ()
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteEnvironmentSecret", method: "Actions/DeleteEnvironmentSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -809,6 +838,7 @@ pub fn delete_environment_variable(req: DeleteEnvironmentVariableRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteEnvironmentVariable", method: "Actions/DeleteEnvironmentVariable", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -829,6 +859,7 @@ pub fn delete_hosted_runner_for_org(req: DeleteHostedRunnerForOrgRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/hosted-runners/{hosted_runner_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hosted_runner_id", .Int(req.hosted_runner_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteHostedRunnerForOrg", method: "Actions/DeleteHostedRunnerForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hosted_runner_id", distilled.to_value(req.hosted_runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -848,6 +879,7 @@ pub fn delete_org_actions_policy(req: DeleteOrgActionsPolicyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/policies/{policy_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.policy_id", .Int(req.policy_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteOrgActionsPolicy", method: "Actions/DeleteOrgActionsPolicy", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -869,6 +901,7 @@ pub fn delete_org_secret(req: DeleteOrgSecretRequest) -> ()
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteOrgSecret", method: "Actions/DeleteOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -890,6 +923,7 @@ pub fn delete_org_variable(req: DeleteOrgVariableRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteOrgVariable", method: "Actions/DeleteOrgVariable", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables/{name}")), ("github.org", .Str(req.org.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -911,6 +945,7 @@ pub fn delete_repo_actions_policy(req: DeleteRepoActionsPolicyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/policies/{policy_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.policy_id", .Int(req.policy_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteRepoActionsPolicy", method: "Actions/DeleteRepoActionsPolicy", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -932,6 +967,7 @@ pub fn delete_repo_secret(req: DeleteRepoSecretRequest) -> ()
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteRepoSecret", method: "Actions/DeleteRepoSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -954,6 +990,7 @@ pub fn delete_repo_variable(req: DeleteRepoVariableRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteRepoVariable", method: "Actions/DeleteRepoVariable", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/variables/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -978,6 +1015,7 @@ pub fn delete_self_hosted_runner_from_org(req: DeleteSelfHostedRunnerFromOrgRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runners/{runner_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteSelfHostedRunnerFromOrg", method: "Actions/DeleteSelfHostedRunnerFromOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1003,6 +1041,7 @@ pub fn delete_self_hosted_runner_from_repo(req: DeleteSelfHostedRunnerFromRepoRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/{runner_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteSelfHostedRunnerFromRepo", method: "Actions/DeleteSelfHostedRunnerFromRepo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1024,6 +1063,7 @@ pub fn delete_self_hosted_runner_group_from_org(req: DeleteSelfHostedRunnerGroup
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runner-groups/{runner_group_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteSelfHostedRunnerGroupFromOrg", method: "Actions/DeleteSelfHostedRunnerGroupFromOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1047,6 +1087,7 @@ pub fn delete_workflow_run(req: DeleteWorkflowRunRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteWorkflowRun", method: "Actions/DeleteWorkflowRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1070,6 +1111,7 @@ pub fn delete_workflow_run_logs(req: DeleteWorkflowRunLogsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/logs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.DeleteWorkflowRunLogs", method: "Actions/DeleteWorkflowRunLogs", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1094,6 +1136,7 @@ pub fn disable_selected_repository_github_actions_organization(req: DisableSelec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/permissions/repositories/{repository_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.DisableSelectedRepositoryGithubActionsOrganization", method: "Actions/DisableSelectedRepositoryGithubActionsOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1117,6 +1160,7 @@ pub fn disable_selected_repository_self_hosted_runners_organization(req: Disable
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/permissions/self-hosted-runners/repositories/{repository_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.DisableSelectedRepositorySelfHostedRunnersOrganization", method: "Actions/DisableSelectedRepositorySelfHostedRunnersOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1140,6 +1184,7 @@ pub fn disable_workflow(req: DisableWorkflowRequest) -> ()
     target.push("/disable")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "GitHub.DisableWorkflow", method: "Actions/DisableWorkflow", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1166,6 +1211,7 @@ pub fn download_artifact(req: DownloadArtifactRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/artifacts/{artifact_id}/{archive_format}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.archive_format", .Str(req.archive_format.clone()))]
     distilled.set_fact(mut facts, "github.artifact_id", .Int(req.artifact_id))
     let op = described(distilled.Operation { name: "GitHub.DownloadArtifact", method: "Actions/DownloadArtifact", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("artifact_id", distilled.to_value(req.artifact_id)), ("archive_format", distilled.to_value(req.archive_format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1192,6 +1238,7 @@ pub fn download_job_logs_for_workflow_run(req: DownloadJobLogsForWorkflowRunRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/jobs/{job_id}/logs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "GitHub.DownloadJobLogsForWorkflowRun", method: "Actions/DownloadJobLogsForWorkflowRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1223,6 +1270,7 @@ pub fn download_step_logs_for_workflow_run_job(req: DownloadStepLogsForWorkflowR
     distilled.set_fact(mut facts, "github.job_id", .Int(req.job_id))
     distilled.set_fact(mut facts, "github.step_number", .Int(req.step_number))
     let op = described(distilled.Operation { name: "GitHub.DownloadStepLogsForWorkflowRunJob", method: "Actions/DownloadStepLogsForWorkflowRunJob", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("job_id", distilled.to_value(req.job_id)), ("step_number", distilled.to_value(req.step_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1252,6 +1300,7 @@ pub fn download_workflow_run_attempt_logs(req: DownloadWorkflowRunAttemptLogsReq
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     distilled.set_fact(mut facts, "github.attempt_number", .Int(req.attempt_number))
     let op = described(distilled.Operation { name: "GitHub.DownloadWorkflowRunAttemptLogs", method: "Actions/DownloadWorkflowRunAttemptLogs", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("attempt_number", distilled.to_value(req.attempt_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1278,6 +1327,7 @@ pub fn download_workflow_run_logs(req: DownloadWorkflowRunLogsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/logs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.DownloadWorkflowRunLogs", method: "Actions/DownloadWorkflowRunLogs", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1302,6 +1352,7 @@ pub fn enable_selected_repository_github_actions_organization(req: EnableSelecte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/permissions/repositories/{repository_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.EnableSelectedRepositoryGithubActionsOrganization", method: "Actions/EnableSelectedRepositoryGithubActionsOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1324,6 +1375,7 @@ pub fn enable_selected_repository_self_hosted_runners_organization(req: EnableSe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/permissions/self-hosted-runners/repositories/{repository_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.EnableSelectedRepositorySelfHostedRunnersOrganization", method: "Actions/EnableSelectedRepositorySelfHostedRunnersOrganization", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1346,6 +1398,7 @@ pub fn enable_workflow(req: EnableWorkflowRequest) -> ()
     target.push("/enable")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "GitHub.EnableWorkflow", method: "Actions/EnableWorkflow", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1373,6 +1426,7 @@ pub fn force_cancel_workflow_run(req: ForceCancelWorkflowRunRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.ForceCancelWorkflowRun", method: "Actions/ForceCancelWorkflowRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1402,6 +1456,7 @@ pub fn generate_runner_jitconfig_for_org(req: GenerateRunnerJitconfigForOrgReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.GenerateRunnerJitconfigForOrg", method: "Actions/GenerateRunnerJitconfigForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners/generate-jitconfig")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GenerateRunnerJitconfigForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1432,6 +1487,7 @@ pub fn generate_runner_jitconfig_for_repo(req: GenerateRunnerJitconfigForRepoReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.GenerateRunnerJitconfigForRepo", method: "Actions/GenerateRunnerJitconfigForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/generate-jitconfig")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GenerateRunnerJitconfigForRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1472,6 +1528,7 @@ priv fn get_actions_cache_list_linked(req: GetActionsCacheListRequest) -> (Actio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheList", method: "Actions/GetActionsCacheList", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/caches")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("ref", distilled.told(req.ref)), ("key", distilled.told(req.key)), ("sort", distilled.told(req.sort)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_actions_cache_list_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1533,6 +1590,7 @@ pub fn get_actions_cache_retention_limit_for_enterprise(req: GetActionsCacheRete
     target.push("/actions/cache/retention-limit")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheRetentionLimitForEnterprise", method: "Actions/GetActionsCacheRetentionLimitForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/actions/cache/retention-limit")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsCacheRetentionLimitForEnterprise>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1552,6 +1610,7 @@ pub fn get_actions_cache_retention_limit_for_organization(req: GetActionsCacheRe
     target.push("/actions/cache/retention-limit")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheRetentionLimitForOrganization", method: "Actions/GetActionsCacheRetentionLimitForOrganization", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/actions/cache/retention-limit")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsCacheRetentionLimitForOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1573,6 +1632,7 @@ pub fn get_actions_cache_retention_limit_for_repository(req: GetActionsCacheRete
     target.push("/actions/cache/retention-limit")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheRetentionLimitForRepository", method: "Actions/GetActionsCacheRetentionLimitForRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/cache/retention-limit")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsCacheRetentionLimitForRepository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1592,6 +1652,7 @@ pub fn get_actions_cache_storage_limit_for_enterprise(req: GetActionsCacheStorag
     target.push("/actions/cache/storage-limit")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheStorageLimitForEnterprise", method: "Actions/GetActionsCacheStorageLimitForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/actions/cache/storage-limit")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsCacheStorageLimitForEnterprise>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1611,6 +1672,7 @@ pub fn get_actions_cache_storage_limit_for_organization(req: GetActionsCacheStor
     target.push("/actions/cache/storage-limit")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheStorageLimitForOrganization", method: "Actions/GetActionsCacheStorageLimitForOrganization", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/actions/cache/storage-limit")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsCacheStorageLimitForOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1632,6 +1694,7 @@ pub fn get_actions_cache_storage_limit_for_repository(req: GetActionsCacheStorag
     target.push("/actions/cache/storage-limit")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheStorageLimitForRepository", method: "Actions/GetActionsCacheStorageLimitForRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/cache/storage-limit")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsCacheStorageLimitForRepository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1654,6 +1717,7 @@ pub fn get_actions_cache_usage(req: GetActionsCacheUsageRequest) -> ActionsCache
     target.push("/actions/cache/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheUsage", method: "Actions/GetActionsCacheUsage", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/cache/usage")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsCacheUsageByRepository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1680,6 +1744,7 @@ priv fn get_actions_cache_usage_by_repo_for_org_linked(req: GetActionsCacheUsage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheUsageByRepoForOrg", method: "Actions/GetActionsCacheUsageByRepoForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/cache/usage-by-repository")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_actions_cache_usage_by_repo_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1744,6 +1809,7 @@ pub fn get_actions_cache_usage_for_org(req: GetActionsCacheUsageForOrgRequest) -
     target.push("/actions/cache/usage")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetActionsCacheUsageForOrg", method: "Actions/GetActionsCacheUsageForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/cache/usage")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsCacheUsageOrgEnterprise>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1765,6 +1831,7 @@ pub fn get_allowed_actions_organization(req: GetAllowedActionsOrganizationReques
     target.push("/actions/permissions/selected-actions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAllowedActionsOrganization", method: "Actions/GetAllowedActionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/selected-actions")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SelectedActions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1788,6 +1855,7 @@ pub fn get_allowed_actions_repository(req: GetAllowedActionsRepositoryRequest) -
     target.push("/actions/permissions/selected-actions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAllowedActionsRepository", method: "Actions/GetAllowedActionsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/selected-actions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SelectedActions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1811,6 +1879,7 @@ pub fn get_artifact(req: GetArtifactRequest) -> Artifact
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/artifacts/{artifact_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.artifact_id", .Int(req.artifact_id))
     let op = described(distilled.Operation { name: "GitHub.GetArtifact", method: "Actions/GetArtifact", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("artifact_id", distilled.to_value(req.artifact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Artifact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1832,6 +1901,7 @@ pub fn get_artifact_and_log_retention_settings_organization(req: GetArtifactAndL
     target.push("/actions/permissions/artifact-and-log-retention")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetArtifactAndLogRetentionSettingsOrganization", method: "Actions/GetArtifactAndLogRetentionSettingsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/artifact-and-log-retention")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsArtifactAndLogRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1855,6 +1925,7 @@ pub fn get_artifact_and_log_retention_settings_repository(req: GetArtifactAndLog
     target.push("/actions/permissions/artifact-and-log-retention")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetArtifactAndLogRetentionSettingsRepository", method: "Actions/GetArtifactAndLogRetentionSettingsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsArtifactAndLogRetentionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1890,6 +1961,7 @@ pub fn get_concurrency_group_for_repository(req: GetConcurrencyGroupForRepositor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetConcurrencyGroupForRepository", method: "Actions/GetConcurrencyGroupForRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/concurrency_groups/{concurrency_group_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.concurrency_group_name", .Str(req.concurrency_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("concurrency_group_name", distilled.to_value(req.concurrency_group_name)), ("ahead_of_run", distilled.told(req.ahead_of_run)), ("ahead_of_job", distilled.told(req.ahead_of_job))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ConcurrencyGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1911,6 +1983,7 @@ pub fn get_custom_image_for_org(req: GetCustomImageForOrgRequest) -> ActionsHost
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.image_definition_id", .Int(req.image_definition_id))
     let op = described(distilled.Operation { name: "GitHub.GetCustomImageForOrg", method: "Actions/GetCustomImageForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("image_definition_id", distilled.to_value(req.image_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsHostedRunnerCustomImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1934,6 +2007,7 @@ pub fn get_custom_image_version_for_org(req: GetCustomImageVersionForOrgRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions/{version}")), ("github.org", .Str(req.org.clone())), ("github.version", .Str(req.version.clone()))]
     distilled.set_fact(mut facts, "github.image_definition_id", .Int(req.image_definition_id))
     let op = described(distilled.Operation { name: "GitHub.GetCustomImageVersionForOrg", method: "Actions/GetCustomImageVersionForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("image_definition_id", distilled.to_value(req.image_definition_id)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsHostedRunnerCustomImageVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1954,6 +2028,7 @@ pub fn get_custom_oidc_sub_claim_for_repo(req: GetCustomOidcSubClaimForRepoReque
     target.push("/actions/oidc/customization/sub")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetCustomOidcSubClaimForRepo", method: "Actions/GetCustomOidcSubClaimForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/oidc/customization/sub")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OidcCustomSubRepo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -1977,6 +2052,7 @@ pub fn get_environment_public_key(req: GetEnvironmentPublicKeyRequest) -> Action
     target.push("/secrets/public-key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetEnvironmentPublicKey", method: "Actions/GetEnvironmentPublicKey", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2001,6 +2077,7 @@ pub fn get_environment_secret(req: GetEnvironmentSecretRequest) -> ActionsSecret
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetEnvironmentSecret", method: "Actions/GetEnvironmentSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2024,6 +2101,7 @@ pub fn get_environment_variable(req: GetEnvironmentVariableRequest) -> ActionsVa
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetEnvironmentVariable", method: "Actions/GetEnvironmentVariable", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2042,6 +2120,7 @@ pub fn get_fork_pr_contributor_approval_permissions_organization(req: GetForkPrC
     target.push("/actions/permissions/fork-pr-contributor-approval")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetForkPrContributorApprovalPermissionsOrganization", method: "Actions/GetForkPrContributorApprovalPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/fork-pr-contributor-approval")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsForkPrContributorApproval>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2062,6 +2141,7 @@ pub fn get_fork_pr_contributor_approval_permissions_repository(req: GetForkPrCon
     target.push("/actions/permissions/fork-pr-contributor-approval")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetForkPrContributorApprovalPermissionsRepository", method: "Actions/GetForkPrContributorApprovalPermissionsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsForkPrContributorApproval>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2084,6 +2164,7 @@ pub fn get_github_actions_default_workflow_permissions_organization(req: GetGith
     target.push("/actions/permissions/workflow")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubActionsDefaultWorkflowPermissionsOrganization", method: "Actions/GetGithubActionsDefaultWorkflowPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/workflow")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsGetDefaultWorkflowPermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2107,6 +2188,7 @@ pub fn get_github_actions_default_workflow_permissions_repository(req: GetGithub
     target.push("/actions/permissions/workflow")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubActionsDefaultWorkflowPermissionsRepository", method: "Actions/GetGithubActionsDefaultWorkflowPermissionsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/workflow")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsGetDefaultWorkflowPermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2125,6 +2207,7 @@ pub fn get_github_actions_permissions_organization(req: GetGithubActionsPermissi
     target.push("/actions/permissions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubActionsPermissionsOrganization", method: "Actions/GetGithubActionsPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsOrganizationPermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2146,6 +2229,7 @@ pub fn get_github_actions_permissions_repository(req: GetGithubActionsPermission
     target.push("/actions/permissions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubActionsPermissionsRepository", method: "Actions/GetGithubActionsPermissionsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsRepositoryPermissions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2167,6 +2251,7 @@ pub fn get_hosted_runner_for_org(req: GetHostedRunnerForOrgRequest) -> ActionsHo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/hosted-runners/{hosted_runner_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hosted_runner_id", .Int(req.hosted_runner_id))
     let op = described(distilled.Operation { name: "GitHub.GetHostedRunnerForOrg", method: "Actions/GetHostedRunnerForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hosted_runner_id", distilled.to_value(req.hosted_runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsHostedRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2184,6 +2269,7 @@ pub fn get_hosted_runners_github_owned_images_for_org(req: GetHostedRunnersGithu
     target.push("/actions/hosted-runners/images/github-owned")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetHostedRunnersGithubOwnedImagesForOrg", method: "Actions/GetHostedRunnersGithubOwnedImagesForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/hosted-runners/images/github-owned")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetHostedRunnersGithubOwnedImagesForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2201,6 +2287,7 @@ pub fn get_hosted_runners_limits_for_org(req: GetHostedRunnersLimitsForOrgReques
     target.push("/actions/hosted-runners/limits")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetHostedRunnersLimitsForOrg", method: "Actions/GetHostedRunnersLimitsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/hosted-runners/limits")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsHostedRunnerLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2218,6 +2305,7 @@ pub fn get_hosted_runners_machine_specs_for_org(req: GetHostedRunnersMachineSpec
     target.push("/actions/hosted-runners/machine-sizes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetHostedRunnersMachineSpecsForOrg", method: "Actions/GetHostedRunnersMachineSpecsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/hosted-runners/machine-sizes")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetHostedRunnersMachineSpecsForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2235,6 +2323,7 @@ pub fn get_hosted_runners_partner_images_for_org(req: GetHostedRunnersPartnerIma
     target.push("/actions/hosted-runners/images/partner")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetHostedRunnersPartnerImagesForOrg", method: "Actions/GetHostedRunnersPartnerImagesForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/hosted-runners/images/partner")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetHostedRunnersPartnerImagesForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2252,6 +2341,7 @@ pub fn get_hosted_runners_platforms_for_org(req: GetHostedRunnersPlatformsForOrg
     target.push("/actions/hosted-runners/platforms")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetHostedRunnersPlatformsForOrg", method: "Actions/GetHostedRunnersPlatformsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/hosted-runners/platforms")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetHostedRunnersPlatformsForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2275,6 +2365,7 @@ pub fn get_job_for_workflow_run(req: GetJobForWorkflowRunRequest) -> Job
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/jobs/{job_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "GitHub.GetJobForWorkflowRun", method: "Actions/GetJobForWorkflowRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2304,6 +2395,7 @@ priv fn get_org_actions_policies_linked(req: GetOrgActionsPoliciesRequest) -> (G
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgActionsPolicies", method: "Actions/GetOrgActionsPolicies", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/policies")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("has_parents", distilled.told(req.has_parents))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_org_actions_policies_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2364,6 +2456,7 @@ pub fn get_org_actions_policy(req: GetOrgActionsPolicyRequest) -> ActionsPolicy
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/policies/{policy_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.policy_id", .Int(req.policy_id))
     let op = described(distilled.Operation { name: "GitHub.GetOrgActionsPolicy", method: "Actions/GetOrgActionsPolicy", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2385,6 +2478,7 @@ pub fn get_org_public_key(req: GetOrgPublicKeyRequest) -> ActionsPublicKey
     target.push("/actions/secrets/public-key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgPublicKey", method: "Actions/GetOrgPublicKey", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets/public-key")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2406,6 +2500,7 @@ pub fn get_org_secret(req: GetOrgSecretRequest) -> OrganizationActionsSecret
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgSecret", method: "Actions/GetOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets/{secret_name}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationActionsSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2427,6 +2522,7 @@ pub fn get_org_variable(req: GetOrgVariableRequest) -> OrganizationActionsVariab
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetOrgVariable", method: "Actions/GetOrgVariable", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables/{name}")), ("github.org", .Str(req.org.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<OrganizationActionsVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2452,6 +2548,7 @@ pub fn get_pending_deployments_for_run(req: GetPendingDeploymentsForRunRequest) 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.GetPendingDeploymentsForRun", method: "Actions/GetPendingDeploymentsForRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<PendingDeployment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2469,6 +2566,7 @@ pub fn get_private_repo_fork_pr_workflows_settings_organization(req: GetPrivateR
     target.push("/actions/permissions/fork-pr-workflows-private-repos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetPrivateRepoForkPrWorkflowsSettingsOrganization", method: "Actions/GetPrivateRepoForkPrWorkflowsSettingsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/fork-pr-workflows-private-repos")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsForkPrWorkflowsPrivateRepos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2489,6 +2587,7 @@ pub fn get_private_repo_fork_pr_workflows_settings_repository(req: GetPrivateRep
     target.push("/actions/permissions/fork-pr-workflows-private-repos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetPrivateRepoForkPrWorkflowsSettingsRepository", method: "Actions/GetPrivateRepoForkPrWorkflowsSettingsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsForkPrWorkflowsPrivateRepos>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2520,6 +2619,7 @@ priv fn get_repo_actions_policies_linked(req: GetRepoActionsPoliciesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoActionsPolicies", method: "Actions/GetRepoActionsPolicies", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/policies")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("has_parents", distilled.told(req.has_parents))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_repo_actions_policies_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2582,6 +2682,7 @@ pub fn get_repo_actions_policy(req: GetRepoActionsPolicyRequest) -> ActionsPolic
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/policies/{policy_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.policy_id", .Int(req.policy_id))
     let op = described(distilled.Operation { name: "GitHub.GetRepoActionsPolicy", method: "Actions/GetRepoActionsPolicy", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2603,6 +2704,7 @@ pub fn get_repo_public_key(req: GetRepoPublicKeyRequest) -> ActionsPublicKey
     target.push("/actions/secrets/public-key")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoPublicKey", method: "Actions/GetRepoPublicKey", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/secrets/public-key")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsPublicKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2625,6 +2727,7 @@ pub fn get_repo_secret(req: GetRepoSecretRequest) -> ActionsSecret
     distilled.push_label(mut target, "secret_name", req.secret_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoSecret", method: "Actions/GetRepoSecret", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/secrets/{secret_name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsSecret>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2646,6 +2749,7 @@ pub fn get_repo_variable(req: GetRepoVariableRequest) -> ActionsVariable
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRepoVariable", method: "Actions/GetRepoVariable", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/variables/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsVariable>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2670,6 +2774,7 @@ pub fn get_reviews_for_run(req: GetReviewsForRunRequest) -> Vec<EnvironmentAppro
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/approvals")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.GetReviewsForRun", method: "Actions/GetReviewsForRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<EnvironmentApprovals>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2691,6 +2796,7 @@ pub fn get_runner_version_deprecation_for_org(req: GetRunnerVersionDeprecationFo
     distilled.push_label(mut target, "version", req.version)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRunnerVersionDeprecationForOrg", method: "Actions/GetRunnerVersionDeprecationForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners/deprecations/{version}")), ("github.org", .Str(req.org.clone())), ("github.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetRunnerVersionDeprecationForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2714,6 +2820,7 @@ pub fn get_runner_version_deprecation_for_repo(req: GetRunnerVersionDeprecationF
     distilled.push_label(mut target, "version", req.version)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetRunnerVersionDeprecationForRepo", method: "Actions/GetRunnerVersionDeprecationForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/deprecations/{version}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetRunnerVersionDeprecationForRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2736,6 +2843,7 @@ pub fn get_self_hosted_runner_for_org(req: GetSelfHostedRunnerForOrgRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runners/{runner_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.GetSelfHostedRunnerForOrg", method: "Actions/GetSelfHostedRunnerForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Runner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2760,6 +2868,7 @@ pub fn get_self_hosted_runner_for_repo(req: GetSelfHostedRunnerForRepoRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/{runner_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.GetSelfHostedRunnerForRepo", method: "Actions/GetSelfHostedRunnerForRepo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Runner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2781,6 +2890,7 @@ pub fn get_self_hosted_runner_group_for_org(req: GetSelfHostedRunnerGroupForOrgR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runner-groups/{runner_group_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     let op = described(distilled.Operation { name: "GitHub.GetSelfHostedRunnerGroupForOrg", method: "Actions/GetSelfHostedRunnerGroupForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RunnerGroupsOrg>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2799,6 +2909,7 @@ pub fn get_self_hosted_runners_permissions_organization(req: GetSelfHostedRunner
     target.push("/actions/permissions/self-hosted-runners")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetSelfHostedRunnersPermissionsOrganization", method: "Actions/GetSelfHostedRunnersPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/self-hosted-runners")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SelfHostedRunnersSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2821,6 +2932,7 @@ pub fn get_workflow(req: GetWorkflowRequest) -> Workflow
     distilled.push_label(mut target, "workflow_id", req.workflow_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetWorkflow", method: "Actions/GetWorkflow", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/workflows/{workflow_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Workflow>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2845,6 +2957,7 @@ pub fn get_workflow_access_to_repository(req: GetWorkflowAccessToRepositoryReque
     target.push("/actions/permissions/access")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetWorkflowAccessToRepository", method: "Actions/GetWorkflowAccessToRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/access")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsWorkflowAccessToRepository>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2871,6 +2984,7 @@ pub fn get_workflow_run(req: GetWorkflowRunRequest) -> WorkflowRun
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.GetWorkflowRun", method: "Actions/GetWorkflowRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("exclude_pull_requests", distilled.told(req.exclude_pull_requests))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<WorkflowRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2900,6 +3014,7 @@ pub fn get_workflow_run_attempt(req: GetWorkflowRunAttemptRequest) -> WorkflowRu
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     distilled.set_fact(mut facts, "github.attempt_number", .Int(req.attempt_number))
     let op = described(distilled.Operation { name: "GitHub.GetWorkflowRunAttempt", method: "Actions/GetWorkflowRunAttempt", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("attempt_number", distilled.to_value(req.attempt_number)), ("exclude_pull_requests", distilled.told(req.exclude_pull_requests))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<WorkflowRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2933,6 +3048,7 @@ pub fn get_workflow_run_usage(req: GetWorkflowRunUsageRequest) -> WorkflowRunUsa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/timing")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.GetWorkflowRunUsage", method: "Actions/GetWorkflowRunUsage", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<WorkflowRunUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2966,6 +3082,7 @@ pub fn get_workflow_usage(req: GetWorkflowUsageRequest) -> WorkflowUsage
     target.push("/timing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetWorkflowUsage", method: "Actions/GetWorkflowUsage", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/workflows/{workflow_id}/timing")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<WorkflowUsage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -2997,6 +3114,7 @@ priv fn list_artifacts_for_repo_linked(req: ListArtifactsForRepoRequest) -> (Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListArtifactsForRepo", method: "Actions/ListArtifactsForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/artifacts")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_artifacts_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3066,6 +3184,7 @@ pub fn list_concurrency_groups_for_repository(req: ListConcurrencyGroupsForRepos
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListConcurrencyGroupsForRepository", method: "Actions/ListConcurrencyGroupsForRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/concurrency_groups")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ConcurrencyGroupList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3108,6 +3227,7 @@ pub fn list_concurrency_groups_for_workflow_run(req: ListConcurrencyGroupsForWor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/concurrency_groups")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.ListConcurrencyGroupsForWorkflowRun", method: "Actions/ListConcurrencyGroupsForWorkflowRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("per_page", distilled.told(req.per_page)), ("before", distilled.told(req.before)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ConcurrencyGroupRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3125,6 +3245,7 @@ pub fn list_custom_images_for_org(req: ListCustomImagesForOrgRequest) -> ListCus
     target.push("/actions/hosted-runners/images/custom")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListCustomImagesForOrg", method: "Actions/ListCustomImagesForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/hosted-runners/images/custom")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListCustomImagesForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3147,6 +3268,7 @@ pub fn list_custom_image_versions_for_org(req: ListCustomImageVersionsForOrgRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/hosted-runners/images/custom/{image_definition_id}/versions")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.image_definition_id", .Int(req.image_definition_id))
     let op = described(distilled.Operation { name: "GitHub.ListCustomImageVersionsForOrg", method: "Actions/ListCustomImageVersionsForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("image_definition_id", distilled.to_value(req.image_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListCustomImageVersionsForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3177,6 +3299,7 @@ priv fn list_environment_secrets_linked(req: ListEnvironmentSecretsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListEnvironmentSecrets", method: "Actions/ListEnvironmentSecrets", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/secrets")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_environment_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3251,6 +3374,7 @@ priv fn list_environment_variables_linked(req: ListEnvironmentVariablesRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListEnvironmentVariables", method: "Actions/ListEnvironmentVariables", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/variables")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_environment_variables_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3324,6 +3448,7 @@ priv fn list_github_hosted_runners_in_group_for_org_linked(req: ListGithubHosted
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runner-groups/{runner_group_id}/hosted-runners")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     let op = described(distilled.Operation { name: "GitHub.ListGithubHostedRunnersInGroupForOrg", method: "Actions/ListGithubHostedRunnersInGroupForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_github_hosted_runners_in_group_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3393,6 +3518,7 @@ priv fn list_hosted_runners_for_org_linked(req: ListHostedRunnersForOrgRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListHostedRunnersForOrg", method: "Actions/ListHostedRunnersForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/hosted-runners")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_hosted_runners_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3471,6 +3597,7 @@ priv fn list_jobs_for_workflow_run_linked(req: ListJobsForWorkflowRunRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/jobs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.ListJobsForWorkflowRun", method: "Actions/ListJobsForWorkflowRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("filter", distilled.told(req.filter)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_jobs_for_workflow_run_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3551,6 +3678,7 @@ priv fn list_jobs_for_workflow_run_attempt_linked(req: ListJobsForWorkflowRunAtt
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     distilled.set_fact(mut facts, "github.attempt_number", .Int(req.attempt_number))
     let op = described(distilled.Operation { name: "GitHub.ListJobsForWorkflowRunAttempt", method: "Actions/ListJobsForWorkflowRunAttempt", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("attempt_number", distilled.to_value(req.attempt_number)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_jobs_for_workflow_run_attempt_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3620,6 +3748,7 @@ pub fn list_labels_for_self_hosted_runner_for_org(req: ListLabelsForSelfHostedRu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runners/{runner_id}/labels")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.ListLabelsForSelfHostedRunnerForOrg", method: "Actions/ListLabelsForSelfHostedRunnerForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListLabelsForSelfHostedRunnerForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3645,6 +3774,7 @@ pub fn list_labels_for_self_hosted_runner_for_repo(req: ListLabelsForSelfHostedR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/{runner_id}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.ListLabelsForSelfHostedRunnerForRepo", method: "Actions/ListLabelsForSelfHostedRunnerForRepo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ListLabelsForSelfHostedRunnerForRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3671,6 +3801,7 @@ priv fn list_org_secrets_linked(req: ListOrgSecretsRequest) -> (ListOrgSecretsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgSecrets", method: "Actions/ListOrgSecrets", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_org_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3742,6 +3873,7 @@ priv fn list_org_variables_linked(req: ListOrgVariablesRequest) -> (ListOrgVaria
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListOrgVariables", method: "Actions/ListOrgVariables", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_org_variables_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3816,6 +3948,7 @@ priv fn list_repo_access_to_self_hosted_runner_group_in_org_linked(req: ListRepo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     let op = described(distilled.Operation { name: "GitHub.ListRepoAccessToSelfHostedRunnerGroupInOrg", method: "Actions/ListRepoAccessToSelfHostedRunnerGroupInOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_access_to_self_hosted_runner_group_in_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3887,6 +4020,7 @@ priv fn list_repo_organization_secrets_linked(req: ListRepoOrganizationSecretsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoOrganizationSecrets", method: "Actions/ListRepoOrganizationSecrets", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/organization-secrets")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_organization_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -3959,6 +4093,7 @@ priv fn list_repo_organization_variables_linked(req: ListRepoOrganizationVariabl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoOrganizationVariables", method: "Actions/ListRepoOrganizationVariables", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/organization-variables")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_organization_variables_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4031,6 +4166,7 @@ priv fn list_repo_secrets_linked(req: ListRepoSecretsRequest) -> (ListRepoSecret
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoSecrets", method: "Actions/ListRepoSecrets", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/secrets")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_secrets_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4103,6 +4239,7 @@ priv fn list_repo_variables_linked(req: ListRepoVariablesRequest) -> (ListRepoVa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoVariables", method: "Actions/ListRepoVariables", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/variables")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_variables_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4174,6 +4311,7 @@ priv fn list_repo_workflows_linked(req: ListRepoWorkflowsRequest) -> (ListRepoWo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRepoWorkflows", method: "Actions/ListRepoWorkflows", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/workflows")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_repo_workflows_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4236,6 +4374,7 @@ pub fn list_runner_applications_for_org(req: ListRunnerApplicationsForOrgRequest
     target.push("/actions/runners/downloads")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRunnerApplicationsForOrg", method: "Actions/ListRunnerApplicationsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners/downloads")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], ["temp_download_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<RunnerApplication>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4257,6 +4396,7 @@ pub fn list_runner_applications_for_repo(req: ListRunnerApplicationsForRepoReque
     target.push("/actions/runners/downloads")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListRunnerApplicationsForRepo", method: "Actions/ListRunnerApplicationsForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/downloads")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], ["temp_download_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<RunnerApplication>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4285,6 +4425,7 @@ priv fn list_selected_repos_for_org_secret_linked(req: ListSelectedReposForOrgSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSelectedReposForOrgSecret", method: "Actions/ListSelectedReposForOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets/{secret_name}/repositories")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_selected_repos_for_org_secret_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4358,6 +4499,7 @@ priv fn list_selected_repos_for_org_variable_linked(req: ListSelectedReposForOrg
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSelectedReposForOrgVariable", method: "Actions/ListSelectedReposForOrgVariable", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables/{name}/repositories")), ("github.org", .Str(req.org.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("name", distilled.to_value(req.name)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_selected_repos_for_org_variable_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4429,6 +4571,7 @@ priv fn list_selected_repositories_enabled_github_actions_organization_linked(re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSelectedRepositoriesEnabledGithubActionsOrganization", method: "Actions/ListSelectedRepositoriesEnabledGithubActionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/repositories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_selected_repositories_enabled_github_actions_organization_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4501,6 +4644,7 @@ priv fn list_selected_repositories_self_hosted_runners_organization_linked(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSelectedRepositoriesSelfHostedRunnersOrganization", method: "Actions/ListSelectedRepositoriesSelfHostedRunnersOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/self-hosted-runners/repositories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_selected_repositories_self_hosted_runners_organization_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4574,6 +4718,7 @@ priv fn list_self_hosted_runner_groups_for_org_linked(req: ListSelfHostedRunnerG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSelfHostedRunnerGroupsForOrg", method: "Actions/ListSelfHostedRunnerGroupsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runner-groups")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("visible_to_repository", distilled.told(req.visible_to_repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_self_hosted_runner_groups_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4646,6 +4791,7 @@ priv fn list_self_hosted_runners_for_org_linked(req: ListSelfHostedRunnersForOrg
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSelfHostedRunnersForOrg", method: "Actions/ListSelfHostedRunnersForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/runners")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("name", distilled.told(req.name)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_self_hosted_runners_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4721,6 +4867,7 @@ priv fn list_self_hosted_runners_for_repo_linked(req: ListSelfHostedRunnersForRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListSelfHostedRunnersForRepo", method: "Actions/ListSelfHostedRunnersForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/runners")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("name", distilled.told(req.name)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_self_hosted_runners_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4795,6 +4942,7 @@ priv fn list_self_hosted_runners_in_group_for_org_linked(req: ListSelfHostedRunn
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runner-groups/{runner_group_id}/runners")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     let op = described(distilled.Operation { name: "GitHub.ListSelfHostedRunnersInGroupForOrg", method: "Actions/ListSelfHostedRunnersInGroupForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_self_hosted_runners_in_group_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4876,6 +5024,7 @@ priv fn list_workflow_run_artifacts_linked(req: ListWorkflowRunArtifactsRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/artifacts")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.ListWorkflowRunArtifacts", method: "Actions/ListWorkflowRunArtifacts", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("name", distilled.told(req.name)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_workflow_run_artifacts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -4973,6 +5122,7 @@ priv fn list_workflow_runs_linked(req: ListWorkflowRunsRequest) -> (ListWorkflow
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListWorkflowRuns", method: "Actions/ListWorkflowRuns", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.workflow_id", .Str(req.workflow_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("workflow_id", distilled.to_value(req.workflow_id)), ("actor", distilled.told(req.actor)), ("branch", distilled.told(req.branch)), ("event", distilled.told(req.event)), ("status", distilled.told(req.status)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("created", distilled.told(req.created)), ("exclude_pull_requests", distilled.told(req.exclude_pull_requests)), ("check_suite_id", distilled.told(req.check_suite_id)), ("head_sha", distilled.told(req.head_sha))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_workflow_runs_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5073,6 +5223,7 @@ priv fn list_workflow_runs_for_repo_linked(req: ListWorkflowRunsForRepoRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListWorkflowRunsForRepo", method: "Actions/ListWorkflowRunsForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/runs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("actor", distilled.told(req.actor)), ("branch", distilled.told(req.branch)), ("event", distilled.told(req.event)), ("status", distilled.told(req.status)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("created", distilled.told(req.created)), ("exclude_pull_requests", distilled.told(req.exclude_pull_requests)), ("check_suite_id", distilled.told(req.check_suite_id)), ("head_sha", distilled.told(req.head_sha))], [], ["temp_clone_token"], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_workflow_runs_for_repo_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5144,6 +5295,7 @@ pub fn remove_all_custom_labels_from_self_hosted_runner_for_org(req: RemoveAllCu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runners/{runner_id}/labels")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveAllCustomLabelsFromSelfHostedRunnerForOrg", method: "Actions/RemoveAllCustomLabelsFromSelfHostedRunnerForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RemoveAllCustomLabelsFromSelfHostedRunnerForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5170,6 +5322,7 @@ pub fn remove_all_custom_labels_from_self_hosted_runner_for_repo(req: RemoveAllC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/{runner_id}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveAllCustomLabelsFromSelfHostedRunnerForRepo", method: "Actions/RemoveAllCustomLabelsFromSelfHostedRunnerForRepo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RemoveAllCustomLabelsFromSelfHostedRunnerForRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5196,6 +5349,7 @@ pub fn remove_custom_label_from_self_hosted_runner_for_org(req: RemoveCustomLabe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runners/{runner_id}/labels/{name}")), ("github.org", .Str(req.org.clone())), ("github.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveCustomLabelFromSelfHostedRunnerForOrg", method: "Actions/RemoveCustomLabelFromSelfHostedRunnerForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_id", distilled.to_value(req.runner_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RemoveCustomLabelFromSelfHostedRunnerForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5223,6 +5377,7 @@ pub fn remove_custom_label_from_self_hosted_runner_for_repo(req: RemoveCustomLab
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/{runner_id}/labels/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveCustomLabelFromSelfHostedRunnerForRepo", method: "Actions/RemoveCustomLabelFromSelfHostedRunnerForRepo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("runner_id", distilled.to_value(req.runner_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RemoveCustomLabelFromSelfHostedRunnerForRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5250,6 +5405,7 @@ pub fn remove_repo_access_to_self_hosted_runner_group_in_org(req: RemoveRepoAcce
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveRepoAccessToSelfHostedRunnerGroupInOrg", method: "Actions/RemoveRepoAccessToSelfHostedRunnerGroupInOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5277,6 +5433,7 @@ pub fn remove_selected_repo_from_org_secret(req: RemoveSelectedRepoFromOrgSecret
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/secrets/{secret_name}/repositories/{repository_id}")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveSelectedRepoFromOrgSecret", method: "Actions/RemoveSelectedRepoFromOrgSecret", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5303,6 +5460,7 @@ pub fn remove_selected_repo_from_org_variable(req: RemoveSelectedRepoFromOrgVari
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/variables/{name}/repositories/{repository_id}")), ("github.org", .Str(req.org.clone())), ("github.name", .Str(req.name.clone()))]
     distilled.set_fact(mut facts, "github.repository_id", .Int(req.repository_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveSelectedRepoFromOrgVariable", method: "Actions/RemoveSelectedRepoFromOrgVariable", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("name", distilled.to_value(req.name)), ("repository_id", distilled.to_value(req.repository_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5327,6 +5485,7 @@ pub fn remove_self_hosted_runner_from_group_for_org(req: RemoveSelfHostedRunnerF
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.RemoveSelfHostedRunnerFromGroupForOrg", method: "Actions/RemoveSelfHostedRunnerFromGroupForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5356,6 +5515,7 @@ pub fn re_run_workflow(req: ReRunWorkflowRequest) -> std.json.Value
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/rerun")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.ReRunWorkflow", method: "Actions/ReRunWorkflow", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5386,6 +5546,7 @@ pub fn re_run_workflow_failed_jobs(req: ReRunWorkflowFailedJobsRequest) -> std.j
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.ReRunWorkflowFailedJobs", method: "Actions/ReRunWorkflowFailedJobs", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5420,6 +5581,7 @@ pub fn review_custom_gates_for_run(req: ReviewCustomGatesForRunRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/deployment_protection_rule")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.ReviewCustomGatesForRun", method: "Actions/ReviewCustomGatesForRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5453,6 +5615,7 @@ pub fn review_pending_deployments_for_run(req: ReviewPendingDeploymentsForRunReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.run_id", .Int(req.run_id))
     let op = described(distilled.Operation { name: "GitHub.ReviewPendingDeploymentsForRun", method: "Actions/ReviewPendingDeploymentsForRun", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<Deployment>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5483,6 +5646,7 @@ pub fn run_re_run_job_for_workflow(req: RunReRunJobForWorkflowRequest) -> std.js
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/jobs/{job_id}/rerun")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.job_id", .Int(req.job_id))
     let op = described(distilled.Operation { name: "GitHub.RunReRunJobForWorkflow", method: "Actions/RunReRunJobForWorkflow", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5508,6 +5672,7 @@ pub fn set_actions_cache_retention_limit_for_enterprise(req: SetActionsCacheRete
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetActionsCacheRetentionLimitForEnterprise", method: "Actions/SetActionsCacheRetentionLimitForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/actions/cache/retention-limit")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5533,6 +5698,7 @@ pub fn set_actions_cache_retention_limit_for_organization(req: SetActionsCacheRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetActionsCacheRetentionLimitForOrganization", method: "Actions/SetActionsCacheRetentionLimitForOrganization", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/actions/cache/retention-limit")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5560,6 +5726,7 @@ pub fn set_actions_cache_retention_limit_for_repository(req: SetActionsCacheRete
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetActionsCacheRetentionLimitForRepository", method: "Actions/SetActionsCacheRetentionLimitForRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/cache/retention-limit")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5585,6 +5752,7 @@ pub fn set_actions_cache_storage_limit_for_enterprise(req: SetActionsCacheStorag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetActionsCacheStorageLimitForEnterprise", method: "Actions/SetActionsCacheStorageLimitForEnterprise", system: "github-api", attributes: [("url.template", .Str("/enterprises/{enterprise}/actions/cache/storage-limit")), ("github.enterprise", .Str(req.enterprise.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("enterprise", distilled.to_value(req.enterprise))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5610,6 +5778,7 @@ pub fn set_actions_cache_storage_limit_for_organization(req: SetActionsCacheStor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetActionsCacheStorageLimitForOrganization", method: "Actions/SetActionsCacheStorageLimitForOrganization", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/actions/cache/storage-limit")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5637,6 +5806,7 @@ pub fn set_actions_cache_storage_limit_for_repository(req: SetActionsCacheStorag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetActionsCacheStorageLimitForRepository", method: "Actions/SetActionsCacheStorageLimitForRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/cache/storage-limit")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5666,6 +5836,7 @@ pub fn set_allowed_actions_organization(req: SetAllowedActionsOrganizationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetAllowedActionsOrganization", method: "Actions/SetAllowedActionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/selected-actions")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5697,6 +5868,7 @@ pub fn set_allowed_actions_repository(req: SetAllowedActionsRepositoryRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetAllowedActionsRepository", method: "Actions/SetAllowedActionsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/selected-actions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5724,6 +5896,7 @@ pub fn set_artifact_and_log_retention_settings_organization(req: SetArtifactAndL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetArtifactAndLogRetentionSettingsOrganization", method: "Actions/SetArtifactAndLogRetentionSettingsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/artifact-and-log-retention")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5753,6 +5926,7 @@ pub fn set_artifact_and_log_retention_settings_repository(req: SetArtifactAndLog
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetArtifactAndLogRetentionSettingsRepository", method: "Actions/SetArtifactAndLogRetentionSettingsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/artifact-and-log-retention")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5783,6 +5957,7 @@ pub fn set_custom_labels_for_self_hosted_runner_for_org(req: SetCustomLabelsForS
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runners/{runner_id}/labels")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.SetCustomLabelsForSelfHostedRunnerForOrg", method: "Actions/SetCustomLabelsForSelfHostedRunnerForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SetCustomLabelsForSelfHostedRunnerForOrgResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5814,6 +5989,7 @@ pub fn set_custom_labels_for_self_hosted_runner_for_repo(req: SetCustomLabelsFor
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/runners/{runner_id}/labels")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "GitHub.SetCustomLabelsForSelfHostedRunnerForRepo", method: "Actions/SetCustomLabelsForSelfHostedRunnerForRepo", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<SetCustomLabelsForSelfHostedRunnerForRepoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5843,6 +6019,7 @@ pub fn set_custom_oidc_sub_claim_for_repo(req: SetCustomOidcSubClaimForRepoReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetCustomOidcSubClaimForRepo", method: "Actions/SetCustomOidcSubClaimForRepo", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/oidc/customization/sub")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5867,6 +6044,7 @@ pub fn set_fork_pr_contributor_approval_permissions_organization(req: SetForkPrC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetForkPrContributorApprovalPermissionsOrganization", method: "Actions/SetForkPrContributorApprovalPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/fork-pr-contributor-approval")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5893,6 +6071,7 @@ pub fn set_fork_pr_contributor_approval_permissions_repository(req: SetForkPrCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetForkPrContributorApprovalPermissionsRepository", method: "Actions/SetForkPrContributorApprovalPermissionsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/fork-pr-contributor-approval")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5922,6 +6101,7 @@ pub fn set_github_actions_default_workflow_permissions_organization(req: SetGith
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetGithubActionsDefaultWorkflowPermissionsOrganization", method: "Actions/SetGithubActionsDefaultWorkflowPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/workflow")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -5959,6 +6139,7 @@ pub fn set_github_actions_default_workflow_permissions_repository(req: SetGithub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetGithubActionsDefaultWorkflowPermissionsRepository", method: "Actions/SetGithubActionsDefaultWorkflowPermissionsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/workflow")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_github_actions_default_workflow_permissions_repository_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5988,6 +6169,7 @@ pub fn set_github_actions_permissions_organization(req: SetGithubActionsPermissi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetGithubActionsPermissionsOrganization", method: "Actions/SetGithubActionsPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6016,6 +6198,7 @@ pub fn set_github_actions_permissions_repository(req: SetGithubActionsPermission
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetGithubActionsPermissionsRepository", method: "Actions/SetGithubActionsPermissionsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6042,6 +6225,7 @@ pub fn set_private_repo_fork_pr_workflows_settings_organization(req: SetPrivateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetPrivateRepoForkPrWorkflowsSettingsOrganization", method: "Actions/SetPrivateRepoForkPrWorkflowsSettingsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/fork-pr-workflows-private-repos")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6071,6 +6255,7 @@ pub fn set_private_repo_fork_pr_workflows_settings_repository(req: SetPrivateRep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetPrivateRepoForkPrWorkflowsSettingsRepository", method: "Actions/SetPrivateRepoForkPrWorkflowsSettingsRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/fork-pr-workflows-private-repos")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6099,6 +6284,7 @@ pub fn set_repo_access_to_self_hosted_runner_group_in_org(req: SetRepoAccessToSe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runner-groups/{runner_group_id}/repositories")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     let op = described(distilled.Operation { name: "GitHub.SetRepoAccessToSelfHostedRunnerGroupInOrg", method: "Actions/SetRepoAccessToSelfHostedRunnerGroupInOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6129,6 +6315,7 @@ pub fn set_selected_repos_for_org_secret(req: SetSelectedReposForOrgSecretReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetSelectedReposForOrgSecret", method: "Actions/SetSelectedReposForOrgSecret", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/secrets/{secret_name}/repositories")), ("github.org", .Str(req.org.clone())), ("github.secret_name", .Str(req.secret_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("secret_name", distilled.to_value(req.secret_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6158,6 +6345,7 @@ pub fn set_selected_repos_for_org_variable(req: SetSelectedReposForOrgVariableRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetSelectedReposForOrgVariable", method: "Actions/SetSelectedReposForOrgVariable", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables/{name}/repositories")), ("github.org", .Str(req.org.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6185,6 +6373,7 @@ pub fn set_selected_repositories_enabled_github_actions_organization(req: SetSel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetSelectedRepositoriesEnabledGithubActionsOrganization", method: "Actions/SetSelectedRepositoriesEnabledGithubActionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/repositories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6210,6 +6399,7 @@ pub fn set_selected_repositories_self_hosted_runners_organization(req: SetSelect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetSelectedRepositoriesSelfHostedRunnersOrganization", method: "Actions/SetSelectedRepositoriesSelfHostedRunnersOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/self-hosted-runners/repositories")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6238,6 +6428,7 @@ pub fn set_self_hosted_runners_in_group_for_org(req: SetSelfHostedRunnersInGroup
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runner-groups/{runner_group_id}/runners")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     let op = described(distilled.Operation { name: "GitHub.SetSelfHostedRunnersInGroupForOrg", method: "Actions/SetSelfHostedRunnersInGroupForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6262,6 +6453,7 @@ pub fn set_self_hosted_runners_permissions_organization(req: SetSelfHostedRunner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetSelfHostedRunnersPermissionsOrganization", method: "Actions/SetSelfHostedRunnersPermissionsOrganization", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/permissions/self-hosted-runners")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6292,6 +6484,7 @@ pub fn set_workflow_access_to_repository(req: SetWorkflowAccessToRepositoryReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.SetWorkflowAccessToRepository", method: "Actions/SetWorkflowAccessToRepository", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/permissions/access")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6322,6 +6515,7 @@ pub fn update_environment_variable(req: UpdateEnvironmentVariableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateEnvironmentVariable", method: "Actions/UpdateEnvironmentVariable", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/environments/{environment_name}/variables/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.environment_name", .Str(req.environment_name.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("environment_name", distilled.to_value(req.environment_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6357,6 +6551,7 @@ pub fn update_hosted_runner_for_org(req: UpdateHostedRunnerForOrgRequest) -> Act
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/hosted-runners/{hosted_runner_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.hosted_runner_id", .Int(req.hosted_runner_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateHostedRunnerForOrg", method: "Actions/UpdateHostedRunnerForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("hosted_runner_id", distilled.to_value(req.hosted_runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsHostedRunner>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6386,6 +6581,7 @@ pub fn update_org_actions_policy(req: UpdateOrgActionsPolicyRequest) -> ActionsP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/policies/{policy_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.policy_id", .Int(req.policy_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateOrgActionsPolicy", method: "Actions/UpdateOrgActionsPolicy", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6415,6 +6611,7 @@ pub fn update_org_variable(req: UpdateOrgVariableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateOrgVariable", method: "Actions/UpdateOrgVariable", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/actions/variables/{name}")), ("github.org", .Str(req.org.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6446,6 +6643,7 @@ pub fn update_repo_actions_policy(req: UpdateRepoActionsPolicyRequest) -> Action
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/repos/{owner}/{repo}/actions/policies/{policy_id}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "github.policy_id", .Int(req.policy_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateRepoActionsPolicy", method: "Actions/UpdateRepoActionsPolicy", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("policy_id", distilled.to_value(req.policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<ActionsPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6474,6 +6672,7 @@ pub fn update_repo_variable(req: UpdateRepoVariableRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateRepoVariable", method: "Actions/UpdateRepoVariable", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/actions/variables/{name}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -6506,6 +6705,7 @@ pub fn update_self_hosted_runner_group_for_org(req: UpdateSelfHostedRunnerGroupF
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/orgs/{org}/actions/runner-groups/{runner_group_id}")), ("github.org", .Str(req.org.clone()))]
     distilled.set_fact(mut facts, "github.runner_group_id", .Int(req.runner_group_id))
     let op = described(distilled.Operation { name: "GitHub.UpdateSelfHostedRunnerGroupForOrg", method: "Actions/UpdateSelfHostedRunnerGroupForOrg", system: "github-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("runner_group_id", distilled.to_value(req.runner_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<RunnerGroupsOrg>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

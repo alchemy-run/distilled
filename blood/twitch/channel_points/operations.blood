@@ -39,6 +39,7 @@ pub fn create_custom_rewards(req: CreateCustomRewardsRequest) -> CreateCustomRew
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.CreateCustomRewards", method: "ChannelPoints/CreateCustomRewards", system: "twitch-api", attributes: [("url.template", .Str("/channel_points/custom_rewards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateCustomRewardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn delete_custom_reward(req: DeleteCustomRewardRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.DeleteCustomReward", method: "ChannelPoints/DeleteCustomReward", system: "twitch-api", attributes: [("url.template", .Str("/channel_points/custom_rewards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn get_custom_reward(req: GetCustomRewardRequest) -> GetCustomRewardResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetCustomReward", method: "ChannelPoints/GetCustomReward", system: "twitch-api", attributes: [("url.template", .Str("/channel_points/custom_rewards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("id", distilled.told(req.id)), ("only_manageable_rewards", distilled.told(req.only_manageable_rewards))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetCustomRewardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -124,6 +127,7 @@ pub fn get_custom_reward_redemption(req: GetCustomRewardRedemptionRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetCustomRewardRedemption", method: "ChannelPoints/GetCustomRewardRedemption", system: "twitch-api", attributes: [("url.template", .Str("/channel_points/custom_rewards/redemptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("reward_id", distilled.to_value(req.reward_id)), ("status", distilled.told(req.status)), ("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("after", distilled.told(req.after)), ("first", distilled.told(req.first))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetCustomRewardRedemptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -202,6 +206,7 @@ pub fn update_custom_reward(req: UpdateCustomRewardRequest) -> UpdateCustomRewar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateCustomReward", method: "ChannelPoints/UpdateCustomReward", system: "twitch-api", attributes: [("url.template", .Str("/channel_points/custom_rewards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateCustomRewardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -230,6 +235,7 @@ pub fn update_redemption_status(req: UpdateRedemptionStatusRequest) -> UpdateRed
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateRedemptionStatus", method: "ChannelPoints/UpdateRedemptionStatus", system: "twitch-api", attributes: [("url.template", .Str("/channel_points/custom_rewards/redemptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("reward_id", distilled.to_value(req.reward_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateRedemptionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

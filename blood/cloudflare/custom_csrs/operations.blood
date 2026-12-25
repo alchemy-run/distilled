@@ -33,6 +33,7 @@ pub fn create_custom_csr_for_account(req: CreateCustomCsrForAccountRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCustomCsrForAccount", method: "CustomCsrs/CreateCustomCsrForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_csrs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCustomCsrForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn create_custom_csr_for_zone(req: CreateCustomCsrForZoneRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCustomCsrForZone", method: "CustomCsrs/CreateCustomCsrForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_csrs")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateCustomCsrForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -83,6 +85,7 @@ pub fn delete_custom_csr_for_account(req: DeleteCustomCsrForAccountRequest) -> D
     distilled.push_label(mut target, "custom_csr_id", req.custom_csr_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCustomCsrForAccount", method: "CustomCsrs/DeleteCustomCsrForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_csrs/{custom_csr_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.custom_csr_id", .Str(req.custom_csr_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("custom_csr_id", distilled.to_value(req.custom_csr_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCustomCsrForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn delete_custom_csr_for_zone(req: DeleteCustomCsrForZoneRequest) -> DeleteC
     distilled.push_label(mut target, "custom_csr_id", req.custom_csr_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCustomCsrForZone", method: "CustomCsrs/DeleteCustomCsrForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_csrs/{custom_csr_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_csr_id", .Str(req.custom_csr_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_csr_id", distilled.to_value(req.custom_csr_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCustomCsrForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn get_custom_csr_for_account(req: GetCustomCsrForAccountRequest) -> GetCust
     distilled.push_label(mut target, "custom_csr_id", req.custom_csr_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomCsrForAccount", method: "CustomCsrs/GetCustomCsrForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_csrs/{custom_csr_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.custom_csr_id", .Str(req.custom_csr_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("custom_csr_id", distilled.to_value(req.custom_csr_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCustomCsrForAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -135,6 +140,7 @@ pub fn get_custom_csr_for_zone(req: GetCustomCsrForZoneRequest) -> GetCustomCsrF
     distilled.push_label(mut target, "custom_csr_id", req.custom_csr_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCustomCsrForZone", method: "CustomCsrs/GetCustomCsrForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_csrs/{custom_csr_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.custom_csr_id", .Str(req.custom_csr_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("custom_csr_id", distilled.to_value(req.custom_csr_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCustomCsrForZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -167,6 +173,7 @@ priv fn list_custom_csrs_for_account_linked(req: ListCustomCsrsForAccountRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomCsrsForAccount", method: "CustomCsrs/ListCustomCsrsForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/custom_csrs")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_custom_csrs_for_account_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -234,6 +241,7 @@ priv fn list_custom_csrs_for_zone_linked(req: ListCustomCsrsForZoneRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCustomCsrsForZone", method: "CustomCsrs/ListCustomCsrsForZone", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/custom_csrs")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_custom_csrs_for_zone_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

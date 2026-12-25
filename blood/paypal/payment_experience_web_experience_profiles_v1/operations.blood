@@ -28,6 +28,7 @@ pub fn create_web_profile(req: CreateWebProfileRequest) -> WebProfile
     headers.push(("PayPal-Request-Id", req.pay_pal_request_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "PayPal.CreateWebProfile", method: "PaymentExperienceWebExperienceProfilesV1/CreateWebProfile", system: "paypal-api", attributes: [("url.template", .Str("/v1/payment-experience/web-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PayPal-Request-Id", distilled.to_value(req.pay_pal_request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<WebProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_web_profile(req: DeleteWebProfileRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PayPal.DeleteWebProfile", method: "PaymentExperienceWebExperienceProfilesV1/DeleteWebProfile", system: "paypal-api", attributes: [("url.template", .Str("/v1/payment-experience/web-profiles/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_web_profile(req: GetWebProfileRequest) -> WebProfile
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.GetWebProfile", method: "PaymentExperienceWebExperienceProfilesV1/GetWebProfile", system: "paypal-api", attributes: [("url.template", .Str("/v1/payment-experience/web-profiles/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<WebProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -85,6 +88,7 @@ pub fn update_web_profile(req: UpdateWebProfileRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.UpdateWebProfile", method: "PaymentExperienceWebExperienceProfilesV1/UpdateWebProfile", system: "paypal-api", attributes: [("url.template", .Str("/v1/payment-experience/web-profiles/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn update_web_profile_partial(req: UpdateWebProfilePartialRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PayPal.UpdateWebProfilePartial", method: "PaymentExperienceWebExperienceProfilesV1/UpdateWebProfilePartial", system: "paypal-api", attributes: [("url.template", .Str("/v1/payment-experience/web-profiles/{id}")), ("paypal.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)
@@ -123,6 +128,7 @@ pub fn web_profile_get_list(req: WebProfileGetListRequest) -> Vec<WebProfile>
     let target: str = "/v1/payment-experience/web-profiles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PayPal.WebProfileGetList", method: "PaymentExperienceWebExperienceProfilesV1/WebProfileGetList", system: "paypal-api", attributes: [("url.template", .Str("/v1/payment-experience/web-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => paypal.api_match(f) }, { res, mode => distilled.json_body<Vec<WebProfile>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail paypal.api_error(found.id, failure)

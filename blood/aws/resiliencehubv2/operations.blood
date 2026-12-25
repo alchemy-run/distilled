@@ -42,6 +42,7 @@ pub fn create_assertion(req: CreateAssertionRequest) -> CreateAssertionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateAssertion", method: "resiliencehubv2/CreateAssertion", system: "aws-api", attributes: [("url.template", .Str("/v2/create-assertion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_assertion_match(f) }, { res, mode => distilled.json_body<CreateAssertionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -90,6 +91,7 @@ pub fn create_input_source(req: CreateInputSourceRequest) -> CreateInputSourceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateInputSource", method: "resiliencehubv2/CreateInputSource", system: "aws-api", attributes: [("url.template", .Str("/v2/create-input-source"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["matchExpressions", "matchLabels"], [], []) }
     match move distilled.execute(op, to, call, { f => create_input_source_match(f) }, { res, mode => distilled.json_body<CreateInputSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn create_policy(req: CreatePolicyRequest) -> CreatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreatePolicy", method: "resiliencehubv2/CreatePolicy", system: "aws-api", attributes: [("url.template", .Str("/v2/create-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_policy_match(f) }, { res, mode => distilled.json_body<CreatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +198,7 @@ pub fn create_report(req: CreateReportRequest) -> CreateReportResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateReport", method: "resiliencehubv2/CreateReport", system: "aws-api", attributes: [("url.template", .Str("/v2/create-report"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_report_match(f) }, { res, mode => distilled.json_body<CreateReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +256,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateService", method: "resiliencehubv2/CreateService", system: "aws-api", attributes: [("url.template", .Str("/v2/create-service"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_service_match(f) }, { res, mode => distilled.json_body<CreateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +307,7 @@ pub fn create_service_function(req: CreateServiceFunctionRequest) -> CreateServi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateServiceFunction", method: "resiliencehubv2/CreateServiceFunction", system: "aws-api", attributes: [("url.template", .Str("/v2/create-service-function"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_function_match(f) }, { res, mode => distilled.json_body<CreateServiceFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +353,7 @@ pub fn create_service_function_resources(req: CreateServiceFunctionResourcesRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateServiceFunctionResources", method: "resiliencehubv2/CreateServiceFunctionResources", system: "aws-api", attributes: [("url.template", .Str("/v2/create-service-function-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_function_resources_match(f) }, { res, mode => distilled.json_body<CreateServiceFunctionResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +404,7 @@ pub fn create_system(req: CreateSystemRequest) -> CreateSystemResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateSystem", method: "resiliencehubv2/CreateSystem", system: "aws-api", attributes: [("url.template", .Str("/v2/create-system"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_system_match(f) }, { res, mode => distilled.json_body<CreateSystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +455,7 @@ pub fn create_test(req: CreateTestRequest) -> CreateTestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateTest", method: "resiliencehubv2/CreateTest", system: "aws-api", attributes: [("url.template", .Str("/v2/create-test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_test_match(f) }, { res, mode => distilled.json_body<CreateTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +514,7 @@ pub fn create_test_template(req: CreateTestTemplateRequest) -> CreateTestTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateTestTemplate", method: "resiliencehubv2/CreateTestTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/create-test-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_test_template_match(f) }, { res, mode => distilled.json_body<CreateTestTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +570,7 @@ pub fn create_test_template_version(req: CreateTestTemplateVersionRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateTestTemplateVersion", method: "resiliencehubv2/CreateTestTemplateVersion", system: "aws-api", attributes: [("url.template", .Str("/v2/create-test-template-version"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => create_test_template_version_match(f) }, { res, mode => distilled.json_body<CreateTestTemplateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +621,7 @@ pub fn create_user_journey(req: CreateUserJourneyRequest) -> CreateUserJourneyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.CreateUserJourney", method: "resiliencehubv2/CreateUserJourney", system: "aws-api", attributes: [("url.template", .Str("/v2/create-user-journey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_journey_match(f) }, { res, mode => distilled.json_body<CreateUserJourneyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +664,7 @@ pub fn delete_assertion(req: DeleteAssertionRequest) -> DeleteAssertionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteAssertion", method: "resiliencehubv2/DeleteAssertion", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-assertion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_assertion_match(f) }, { res, mode => distilled.json_body<DeleteAssertionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +705,7 @@ pub fn delete_input_source(req: DeleteInputSourceRequest) -> DeleteInputSourceRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteInputSource", method: "resiliencehubv2/DeleteInputSource", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-input-source"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_input_source_match(f) }, { res, mode => distilled.json_body<DeleteInputSourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +747,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> DeletePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeletePolicy", method: "resiliencehubv2/DeletePolicy", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_match(f) }, { res, mode => distilled.json_body<DeletePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -775,6 +790,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> DeleteServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteService", method: "resiliencehubv2/DeleteService", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-service"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { res, mode => distilled.json_body<DeleteServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +834,7 @@ pub fn delete_service_function(req: DeleteServiceFunctionRequest) -> DeleteServi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteServiceFunction", method: "resiliencehubv2/DeleteServiceFunction", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-function"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_function_match(f) }, { res, mode => distilled.json_body<DeleteServiceFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +879,7 @@ pub fn delete_service_function_resources(req: DeleteServiceFunctionResourcesRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteServiceFunctionResources", method: "resiliencehubv2/DeleteServiceFunctionResources", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-service-function-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_function_resources_match(f) }, { res, mode => distilled.json_body<DeleteServiceFunctionResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -904,6 +922,7 @@ pub fn delete_system(req: DeleteSystemRequest) -> DeleteSystemResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteSystem", method: "resiliencehubv2/DeleteSystem", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-system"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_system_match(f) }, { res, mode => distilled.json_body<DeleteSystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -947,6 +966,7 @@ pub fn delete_test(req: DeleteTestRequest) -> DeleteTestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteTest", method: "resiliencehubv2/DeleteTest", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_test_match(f) }, { res, mode => distilled.json_body<DeleteTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1012,7 @@ pub fn delete_test_sources(req: DeleteTestSourcesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteTestSources", method: "resiliencehubv2/DeleteTestSources", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-test-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_test_sources_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1037,6 +1058,7 @@ pub fn delete_test_template(req: DeleteTestTemplateRequest) -> DeleteTestTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteTestTemplate", method: "resiliencehubv2/DeleteTestTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-test-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_test_template_match(f) }, { res, mode => distilled.json_body<DeleteTestTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1081,6 +1103,7 @@ pub fn delete_user_journey(req: DeleteUserJourneyRequest) -> DeleteUserJourneyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.DeleteUserJourney", method: "resiliencehubv2/DeleteUserJourney", system: "aws-api", attributes: [("url.template", .Str("/v2/delete-user-journey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_journey_match(f) }, { res, mode => distilled.json_body<DeleteUserJourneyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1122,6 +1145,7 @@ pub fn get_dependency_insights(req: GetDependencyInsightsRequest) -> GetDependen
     distilled.push_query(mut target, "serviceArn", req.service_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetDependencyInsights", method: "resiliencehubv2/GetDependencyInsights", system: "aws-api", attributes: [("url.template", .Str("/v2/get-dependency-insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dependency_insights_match(f) }, { res, mode => distilled.json_body<GetDependencyInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1158,6 +1182,7 @@ pub fn get_failure_mode_finding(req: GetFailureModeFindingRequest) -> GetFailure
     distilled.push_query(mut target, "serviceArn", req.service_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetFailureModeFinding", method: "resiliencehubv2/GetFailureModeFinding", system: "aws-api", attributes: [("url.template", .Str("/v2/get-failure-mode-finding"))] })
+    if distilled.Telemetry.verbose() { op.tell([("findingId", distilled.to_value(req.finding_id)), ("serviceArn", distilled.to_value(req.service_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_failure_mode_finding_match(f) }, { res, mode => distilled.json_body<GetFailureModeFindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1192,6 +1217,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     distilled.push_query(mut target, "policyArn", req.policy_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetPolicy", method: "resiliencehubv2/GetPolicy", system: "aws-api", attributes: [("url.template", .Str("/v2/get-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1236,6 +1262,7 @@ pub fn get_resilience_score(req: GetResilienceScoreRequest) -> GetResilienceScor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetResilienceScore", method: "resiliencehubv2/GetResilienceScore", system: "aws-api", attributes: [("url.template", .Str("/v2/get-resilience-score"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resilience_score_match(f) }, { res, mode => distilled.json_body<GetResilienceScoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1295,7 @@ pub fn get_scoring_configuration(req: GetScoringConfigurationRequest) -> GetScor
     let target: str = "/v2/get-scoring-configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetScoringConfiguration", method: "resiliencehubv2/GetScoringConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v2/get-scoring-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_scoring_configuration_match(f) }, { res, mode => distilled.json_body<GetScoringConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1301,6 +1329,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_query(mut target, "serviceArn", req.service_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetService", method: "resiliencehubv2/GetService", system: "aws-api", attributes: [("url.template", .Str("/v2/get-service"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => get_service_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1335,6 +1364,7 @@ pub fn get_system(req: GetSystemRequest) -> GetSystemResponse
     distilled.push_query(mut target, "systemArn", req.system_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetSystem", method: "resiliencehubv2/GetSystem", system: "aws-api", attributes: [("url.template", .Str("/v2/get-system"))] })
+    if distilled.Telemetry.verbose() { op.tell([("systemArn", distilled.to_value(req.system_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => get_system_match(f) }, { res, mode => distilled.json_body<GetSystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1370,6 +1400,7 @@ pub fn get_test(req: GetTestRequest) -> GetTestResponse
     distilled.push_query(mut target, "serviceArn", req.service_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetTest", method: "resiliencehubv2/GetTest", system: "aws-api", attributes: [("url.template", .Str("/v2/get-test"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testId", distilled.to_value(req.test_id)), ("serviceArn", distilled.to_value(req.service_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_match(f) }, { res, mode => distilled.json_body<GetTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1406,6 +1437,7 @@ pub fn get_test_run(req: GetTestRunRequest) -> GetTestRunResponse
     distilled.push_query(mut target, "serviceArn", req.service_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetTestRun", method: "resiliencehubv2/GetTestRun", system: "aws-api", attributes: [("url.template", .Str("/v2/get-test-run"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testRunId", distilled.to_value(req.test_run_id)), ("serviceArn", distilled.to_value(req.service_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_run_match(f) }, { res, mode => distilled.json_body<GetTestRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1446,6 +1478,7 @@ pub fn get_test_template(req: GetTestTemplateRequest) -> GetTestTemplateResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetTestTemplate", method: "resiliencehubv2/GetTestTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/get-test-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testTemplateArn", distilled.to_value(req.test_template_arn)), ("testTemplateVersion", distilled.told(req.test_template_version))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => get_test_template_match(f) }, { res, mode => distilled.json_body<GetTestTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1482,6 +1515,7 @@ pub fn get_user_journey(req: GetUserJourneyRequest) -> GetUserJourneyResponse
     distilled.push_query(mut target, "userJourneyId", req.user_journey_id)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.GetUserJourney", method: "resiliencehubv2/GetUserJourney", system: "aws-api", attributes: [("url.template", .Str("/v2/get-user-journey"))] })
+    if distilled.Telemetry.verbose() { op.tell([("systemArn", distilled.to_value(req.system_arn)), ("userJourneyId", distilled.to_value(req.user_journey_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_journey_match(f) }, { res, mode => distilled.json_body<GetUserJourneyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1532,6 +1566,7 @@ pub fn import_app(req: ImportAppRequest) -> ImportAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ImportApp", method: "resiliencehubv2/ImportApp", system: "aws-api", attributes: [("url.template", .Str("/v2/import-app"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => import_app_match(f) }, { res, mode => distilled.json_body<ImportAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1584,6 +1619,7 @@ pub fn import_policy(req: ImportPolicyRequest) -> ImportPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ImportPolicy", method: "resiliencehubv2/ImportPolicy", system: "aws-api", attributes: [("url.template", .Str("/v2/import-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["tags"], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => import_policy_match(f) }, { res, mode => distilled.json_body<ImportPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1629,6 +1665,7 @@ pub fn list_assertions(req: ListAssertionsRequest) -> ListAssertionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListAssertions", method: "resiliencehubv2/ListAssertions", system: "aws-api", attributes: [("url.template", .Str("/v2/list-assertions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("source", distilled.told(req.source)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assertions_match(f) }, { res, mode => distilled.json_body<ListAssertionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1714,6 +1751,7 @@ pub fn list_dependencies(req: ListDependenciesRequest) -> ListDependenciesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListDependencies", method: "resiliencehubv2/ListDependencies", system: "aws-api", attributes: [("url.template", .Str("/v2/list-dependencies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.told(req.service_arn)), ("queryRangeStartTime", distilled.told(req.query_range_start_time)), ("queryRangeEndTime", distilled.told(req.query_range_end_time)), ("queryRangeGranularity", distilled.told(req.query_range_granularity)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dependencies_match(f) }, { res, mode => distilled.json_body<ListDependenciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1803,6 +1841,7 @@ pub fn list_failure_mode_assessments(req: ListFailureModeAssessmentsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListFailureModeAssessments", method: "resiliencehubv2/ListFailureModeAssessments", system: "aws-api", attributes: [("url.template", .Str("/v2/list-failure-mode-assessments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("assessmentStatuses", distilled.told(req.assessment_statuses)), ("startedAfter", distilled.told(req.started_after)), ("endedBefore", distilled.told(req.ended_before)), ("sortBy", distilled.told(req.sort_by)), ("sortOrder", distilled.told(req.sort_order)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_failure_mode_assessments_match(f) }, { res, mode => distilled.json_body<ListFailureModeAssessmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1886,6 +1925,7 @@ pub fn list_failure_mode_findings(req: ListFailureModeFindingsRequest) -> ListFa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListFailureModeFindings", method: "resiliencehubv2/ListFailureModeFindings", system: "aws-api", attributes: [("url.template", .Str("/v2/list-failure-mode-findings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("severity", distilled.told(req.severity)), ("failureCategory", distilled.told(req.failure_category)), ("status", distilled.told(req.status)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_failure_mode_findings_match(f) }, { res, mode => distilled.json_body<ListFailureModeFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1963,6 +2003,7 @@ pub fn list_input_sources(req: ListInputSourcesRequest) -> ListInputSourcesRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListInputSources", method: "resiliencehubv2/ListInputSources", system: "aws-api", attributes: [("url.template", .Str("/v2/list-input-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("type", distilled.told(req.r#type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], ["matchExpressions", "matchLabels"], []) }
     match move distilled.execute(op, to, call, { f => list_input_sources_match(f) }, { res, mode => distilled.json_body<ListInputSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2037,6 +2078,7 @@ pub fn list_policies(req: ListPoliciesRequest) -> ListPoliciesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListPolicies", method: "resiliencehubv2/ListPolicies", system: "aws-api", attributes: [("url.template", .Str("/v2/list-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.told(req.account_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policies_match(f) }, { res, mode => distilled.json_body<ListPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2120,6 +2162,7 @@ pub fn list_policy_events(req: ListPolicyEventsRequest) -> ListPolicyEventsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListPolicyEvents", method: "resiliencehubv2/ListPolicyEvents", system: "aws-api", attributes: [("url.template", .Str("/v2/list-policy-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("policyArn", distilled.to_value(req.policy_arn)), ("eventTypes", distilled.told(req.event_types)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policy_events_match(f) }, { res, mode => distilled.json_body<ListPolicyEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2205,6 +2248,7 @@ pub fn list_reports(req: ListReportsRequest) -> ListReportsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListReports", method: "resiliencehubv2/ListReports", system: "aws-api", attributes: [("url.template", .Str("/v2/list-reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.told(req.service_arn)), ("reportType", distilled.told(req.report_type)), ("testRunId", distilled.told(req.test_run_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_reports_match(f) }, { res, mode => distilled.json_body<ListReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2283,6 +2327,7 @@ pub fn list_resolved_test_run_target_resources(req: ListResolvedTestRunTargetRes
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListResolvedTestRunTargetResources", method: "resiliencehubv2/ListResolvedTestRunTargetResources", system: "aws-api", attributes: [("url.template", .Str("/v2/test-runs/{testRunId}/resolved-target-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testRunId", distilled.to_value(req.test_run_id)), ("serviceArn", distilled.to_value(req.service_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resolved_test_run_target_resources_match(f) }, { res, mode => distilled.json_body<ListResolvedTestRunTargetResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2369,6 +2414,7 @@ pub fn list_resources(req: ListResourcesRequest) -> ListResourcesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListResources", method: "resiliencehubv2/ListResources", system: "aws-api", attributes: [("url.template", .Str("/v2/list-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("serviceFunctionId", distilled.told(req.service_function_id)), ("awsRegion", distilled.told(req.aws_region)), ("resourceTypes", distilled.told(req.resource_types)), ("billable", distilled.told(req.billable)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_match(f) }, { res, mode => distilled.json_body<ListResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2452,6 +2498,7 @@ pub fn list_service_events(req: ListServiceEventsRequest) -> ListServiceEventsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListServiceEvents", method: "resiliencehubv2/ListServiceEvents", system: "aws-api", attributes: [("url.template", .Str("/v2/list-service-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("eventTypes", distilled.told(req.event_types)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_events_match(f) }, { res, mode => distilled.json_body<ListServiceEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2526,6 +2573,7 @@ pub fn list_service_functions(req: ListServiceFunctionsRequest) -> ListServiceFu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListServiceFunctions", method: "resiliencehubv2/ListServiceFunctions", system: "aws-api", attributes: [("url.template", .Str("/v2/list-functions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_functions_match(f) }, { res, mode => distilled.json_body<ListServiceFunctionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2615,6 +2663,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListServices", method: "resiliencehubv2/ListServices", system: "aws-api", attributes: [("url.template", .Str("/v2/list-services"))] })
+    if distilled.Telemetry.verbose() { op.tell([("systemArn", distilled.told(req.system_arn)), ("userJourneyId", distilled.told(req.user_journey_id)), ("ouId", distilled.told(req.ou_id)), ("accountId", distilled.told(req.account_id)), ("assessmentStatus", distilled.told(req.assessment_status)), ("policyArn", distilled.told(req.policy_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2694,6 +2743,7 @@ pub fn list_service_score_events(req: ListServiceScoreEventsRequest) -> ListServ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListServiceScoreEvents", method: "resiliencehubv2/ListServiceScoreEvents", system: "aws-api", attributes: [("url.template", .Str("/v2/list-service-score-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_score_events_match(f) }, { res, mode => distilled.json_body<ListServiceScoreEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2766,6 +2816,7 @@ pub fn list_service_topology_edges(req: ListServiceTopologyEdgesRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListServiceTopologyEdges", method: "resiliencehubv2/ListServiceTopologyEdges", system: "aws-api", attributes: [("url.template", .Str("/v2/list-service-topology-edges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_topology_edges_match(f) }, { res, mode => distilled.json_body<ListServiceTopologyEdgesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2848,6 +2899,7 @@ pub fn list_system_events(req: ListSystemEventsRequest) -> ListSystemEventsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListSystemEvents", method: "resiliencehubv2/ListSystemEvents", system: "aws-api", attributes: [("url.template", .Str("/v2/list-system-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("systemArn", distilled.to_value(req.system_arn)), ("eventTypes", distilled.told(req.event_types)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_system_events_match(f) }, { res, mode => distilled.json_body<ListSystemEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2922,6 +2974,7 @@ pub fn list_systems(req: ListSystemsRequest) -> ListSystemsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListSystems", method: "resiliencehubv2/ListSystems", system: "aws-api", attributes: [("url.template", .Str("/v2/list-systems"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ouId", distilled.told(req.ou_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_systems_match(f) }, { res, mode => distilled.json_body<ListSystemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2991,6 +3044,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTagsForResource", method: "resiliencehubv2/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v2/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3036,6 +3090,7 @@ pub fn list_test_run_dependencies(req: ListTestRunDependenciesRequest) -> ListTe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTestRunDependencies", method: "resiliencehubv2/ListTestRunDependencies", system: "aws-api", attributes: [("url.template", .Str("/v2/test-runs/{testRunId}/dependencies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testRunId", distilled.to_value(req.test_run_id)), ("serviceArn", distilled.to_value(req.service_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_run_dependencies_match(f) }, { res, mode => distilled.json_body<ListTestRunDependenciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3118,6 +3173,7 @@ pub fn list_test_run_events(req: ListTestRunEventsRequest) -> ListTestRunEventsR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTestRunEvents", method: "resiliencehubv2/ListTestRunEvents", system: "aws-api", attributes: [("url.template", .Str("/v2/test-runs/{testRunId}/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testRunId", distilled.to_value(req.test_run_id)), ("serviceArn", distilled.to_value(req.service_arn)), ("startedAt", distilled.told(req.started_at)), ("endedAt", distilled.told(req.ended_at)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_run_events_match(f) }, { res, mode => distilled.json_body<ListTestRunEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3195,6 +3251,7 @@ pub fn list_test_runs(req: ListTestRunsRequest) -> ListTestRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTestRuns", method: "resiliencehubv2/ListTestRuns", system: "aws-api", attributes: [("url.template", .Str("/v2/list-test-runs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("testId", distilled.told(req.test_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_runs_match(f) }, { res, mode => distilled.json_body<ListTestRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3273,6 +3330,7 @@ pub fn list_test_run_source_events(req: ListTestRunSourceEventsRequest) -> ListT
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTestRunSourceEvents", method: "resiliencehubv2/ListTestRunSourceEvents", system: "aws-api", attributes: [("url.template", .Str("/v2/test-runs/{testRunId}/source-events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testRunId", distilled.to_value(req.test_run_id)), ("serviceArn", distilled.to_value(req.service_arn)), ("sourceArn", distilled.to_value(req.source_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_run_source_events_match(f) }, { res, mode => distilled.json_body<ListTestRunSourceEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3353,6 +3411,7 @@ pub fn list_test_run_sources(req: ListTestRunSourcesRequest) -> ListTestRunSourc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTestRunSources", method: "resiliencehubv2/ListTestRunSources", system: "aws-api", attributes: [("url.template", .Str("/v2/test-runs/{testRunId}/sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testRunId", distilled.to_value(req.test_run_id)), ("serviceArn", distilled.to_value(req.service_arn)), ("type", distilled.told(req.r#type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_run_sources_match(f) }, { res, mode => distilled.json_body<ListTestRunSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3427,6 +3486,7 @@ pub fn list_tests(req: ListTestsRequest) -> ListTestsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTests", method: "resiliencehubv2/ListTests", system: "aws-api", attributes: [("url.template", .Str("/v2/list-tests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceArn", distilled.to_value(req.service_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tests_match(f) }, { res, mode => distilled.json_body<ListTestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3506,6 +3566,7 @@ pub fn list_test_sources(req: ListTestSourcesRequest) -> ListTestSourcesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTestSources", method: "resiliencehubv2/ListTestSources", system: "aws-api", attributes: [("url.template", .Str("/v2/tests/{testId}/sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testId", distilled.to_value(req.test_id)), ("serviceArn", distilled.to_value(req.service_arn)), ("type", distilled.told(req.r#type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_sources_match(f) }, { res, mode => distilled.json_body<ListTestSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3583,6 +3644,7 @@ pub fn list_test_templates(req: ListTestTemplatesRequest) -> ListTestTemplatesRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTestTemplates", method: "resiliencehubv2/ListTestTemplates", system: "aws-api", attributes: [("url.template", .Str("/v2/list-test-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("source", distilled.told(req.source)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_templates_match(f) }, { res, mode => distilled.json_body<ListTestTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3660,6 +3722,7 @@ pub fn list_test_template_versions(req: ListTestTemplateVersionsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListTestTemplateVersions", method: "resiliencehubv2/ListTestTemplateVersions", system: "aws-api", attributes: [("url.template", .Str("/v2/list-test-template-versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("testTemplateArn", distilled.to_value(req.test_template_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_template_versions_match(f) }, { res, mode => distilled.json_body<ListTestTemplateVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3735,6 +3798,7 @@ pub fn list_user_journeys(req: ListUserJourneysRequest) -> ListUserJourneysRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.ListUserJourneys", method: "resiliencehubv2/ListUserJourneys", system: "aws-api", attributes: [("url.template", .Str("/v2/list-user-journeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([("systemArn", distilled.to_value(req.system_arn)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_user_journeys_match(f) }, { res, mode => distilled.json_body<ListUserJourneysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3809,6 +3873,7 @@ pub fn put_scoring_configuration(req: PutScoringConfigurationRequest) -> PutScor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.PutScoringConfiguration", method: "resiliencehubv2/PutScoringConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v2/put-scoring-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_scoring_configuration_match(f) }, { res, mode => distilled.json_body<PutScoringConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3854,6 +3919,7 @@ pub fn put_test_sources(req: PutTestSourcesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.PutTestSources", method: "resiliencehubv2/PutTestSources", system: "aws-api", attributes: [("url.template", .Str("/v2/put-test-sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_test_sources_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3904,6 +3970,7 @@ pub fn start_dependency_insights(req: StartDependencyInsightsRequest) -> StartDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.StartDependencyInsights", method: "resiliencehubv2/StartDependencyInsights", system: "aws-api", attributes: [("url.template", .Str("/v2/start-dependency-insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_dependency_insights_match(f) }, { res, mode => distilled.json_body<StartDependencyInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3951,6 +4018,7 @@ pub fn start_failure_mode_assessment(req: StartFailureModeAssessmentRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.StartFailureModeAssessment", method: "resiliencehubv2/StartFailureModeAssessment", system: "aws-api", attributes: [("url.template", .Str("/v2/start-failure-mode-assessment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_failure_mode_assessment_match(f) }, { res, mode => distilled.json_body<StartFailureModeAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3996,6 +4064,7 @@ pub fn start_test_run(req: StartTestRunRequest) -> StartTestRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.StartTestRun", method: "resiliencehubv2/StartTestRun", system: "aws-api", attributes: [("url.template", .Str("/v2/start-test-run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_test_run_match(f) }, { res, mode => distilled.json_body<StartTestRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4039,6 +4108,7 @@ pub fn stop_test_run(req: StopTestRunRequest) -> StopTestRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.StopTestRun", method: "resiliencehubv2/StopTestRun", system: "aws-api", attributes: [("url.template", .Str("/v2/stop-test-run"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_test_run_match(f) }, { res, mode => distilled.json_body<StopTestRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4082,6 +4152,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.TagResource", method: "resiliencehubv2/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v2/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], ["tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4120,6 +4191,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UntagResource", method: "resiliencehubv2/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v2/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.told_secret(true))], ["tagKeys"], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4164,6 +4236,7 @@ pub fn update_assertion(req: UpdateAssertionRequest) -> UpdateAssertionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdateAssertion", method: "resiliencehubv2/UpdateAssertion", system: "aws-api", attributes: [("url.template", .Str("/v2/update-assertion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_assertion_match(f) }, { res, mode => distilled.json_body<UpdateAssertionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4209,6 +4282,7 @@ pub fn update_dependency(req: UpdateDependencyRequest) -> UpdateDependencyRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdateDependency", method: "resiliencehubv2/UpdateDependency", system: "aws-api", attributes: [("url.template", .Str("/v2/update-dependency"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dependency_match(f) }, { res, mode => distilled.json_body<UpdateDependencyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4254,6 +4328,7 @@ pub fn update_failure_mode_finding(req: UpdateFailureModeFindingRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdateFailureModeFinding", method: "resiliencehubv2/UpdateFailureModeFinding", system: "aws-api", attributes: [("url.template", .Str("/v2/update-failure-mode-finding"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_failure_mode_finding_match(f) }, { res, mode => distilled.json_body<UpdateFailureModeFindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4302,6 +4377,7 @@ pub fn update_policy(req: UpdatePolicyRequest) -> UpdatePolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdatePolicy", method: "resiliencehubv2/UpdatePolicy", system: "aws-api", attributes: [("url.template", .Str("/v2/update-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_policy_match(f) }, { res, mode => distilled.json_body<UpdatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4354,6 +4430,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdateService", method: "resiliencehubv2/UpdateService", system: "aws-api", attributes: [("url.template", .Str("/v2/update-service"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<UpdateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4401,6 +4478,7 @@ pub fn update_service_function(req: UpdateServiceFunctionRequest) -> UpdateServi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdateServiceFunction", method: "resiliencehubv2/UpdateServiceFunction", system: "aws-api", attributes: [("url.template", .Str("/v2/update-function"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_function_match(f) }, { res, mode => distilled.json_body<UpdateServiceFunctionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4445,6 +4523,7 @@ pub fn update_system(req: UpdateSystemRequest) -> UpdateSystemResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdateSystem", method: "resiliencehubv2/UpdateSystem", system: "aws-api", attributes: [("url.template", .Str("/v2/update-system"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_system_match(f) }, { res, mode => distilled.json_body<UpdateSystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4493,6 +4572,7 @@ pub fn update_test(req: UpdateTestRequest) -> UpdateTestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdateTest", method: "resiliencehubv2/UpdateTest", system: "aws-api", attributes: [("url.template", .Str("/v2/update-test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_test_match(f) }, { res, mode => distilled.json_body<UpdateTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4541,6 +4621,7 @@ pub fn update_test_template(req: UpdateTestTemplateRequest) -> UpdateTestTemplat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdateTestTemplate", method: "resiliencehubv2/UpdateTestTemplate", system: "aws-api", attributes: [("url.template", .Str("/v2/update-test-template"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tags"], []) }
     match move distilled.execute(op, to, call, { f => update_test_template_match(f) }, { res, mode => distilled.json_body<UpdateTestTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4588,6 +4669,7 @@ pub fn update_user_journey(req: UpdateUserJourneyRequest) -> UpdateUserJourneyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "resiliencehubv2.UpdateUserJourney", method: "resiliencehubv2/UpdateUserJourney", system: "aws-api", attributes: [("url.template", .Str("/v2/update-user-journey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_journey_match(f) }, { res, mode => distilled.json_body<UpdateUserJourneyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

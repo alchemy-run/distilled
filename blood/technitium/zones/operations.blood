@@ -31,6 +31,7 @@ pub fn add_private_key(req: AddPrivateKeyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.AddPrivateKey", method: "Service/AddPrivateKey", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/addPrivateKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["pemPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -122,6 +123,7 @@ pub fn add_record(req: AddRecordRequest) -> AddRecordResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.AddRecord", method: "Service/AddRecord", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/records/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["proxyPassword"], ["proxyPassword"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<AddRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -146,6 +148,7 @@ pub fn clone_zone(req: CloneZoneRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.CloneZone", method: "Service/CloneZone", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/clone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -169,6 +172,7 @@ pub fn convert_to_nsec(req: ConvertToNsecRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ConvertToNsec", method: "Service/ConvertToNsec", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/convertToNSEC"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -192,6 +196,7 @@ pub fn convert_to_nsec3(req: ConvertToNsec3Request) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ConvertToNsec3", method: "Service/ConvertToNsec3", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/convertToNSEC3"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -216,6 +221,7 @@ pub fn convert_zone_type(req: ConvertZoneTypeRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ConvertZoneType", method: "Service/ConvertZoneType", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/convert"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -255,6 +261,7 @@ pub fn create_zone(req: CreateZoneRequest) -> CreateZoneResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.CreateZone", method: "Service/CreateZone", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["proxyPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<CreateZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -279,6 +286,7 @@ pub fn delete_private_key(req: DeletePrivateKeyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeletePrivateKey", method: "Service/DeletePrivateKey", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/deletePrivateKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -349,6 +357,7 @@ pub fn delete_record(req: DeleteRecordRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteRecord", method: "Service/DeleteRecord", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/records/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -373,6 +382,7 @@ pub fn delete_zone(req: DeleteZoneRequest) -> DeleteZoneResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DeleteZone", method: "Service/DeleteZone", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<DeleteZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -396,6 +406,7 @@ pub fn disable_zone(req: DisableZoneRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.DisableZone", method: "Service/DisableZone", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -419,6 +430,7 @@ pub fn enable_zone(req: EnableZoneRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.EnableZone", method: "Service/EnableZone", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -442,6 +454,7 @@ pub fn get_dnssec_properties(req: GetDnssecPropertiesRequest) -> GetDnssecProper
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetDnssecProperties", method: "Service/GetDnssecProperties", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetDnssecPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -465,6 +478,7 @@ pub fn get_ds_info(req: GetDsInfoRequest) -> GetDsInfoResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetDsInfo", method: "Service/GetDsInfo", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/viewDS"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetDsInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -490,6 +504,7 @@ pub fn get_records(req: GetRecordsRequest) -> GetRecordsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetRecords", method: "Service/GetRecords", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/records/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["proxyPassword"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -515,6 +530,7 @@ pub fn get_zone_options(req: GetZoneOptionsRequest) -> GetZoneOptionsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetZoneOptions", method: "Service/GetZoneOptions", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/options/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetZoneOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -539,6 +555,7 @@ pub fn get_zone_permissions(req: GetZonePermissionsRequest) -> GetZonePermission
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.GetZonePermissions", method: "Service/GetZonePermissions", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/permissions/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<GetZonePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -561,6 +578,7 @@ pub fn list_catalog_zones(req: ListCatalogZonesRequest) -> ListCatalogZonesRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListCatalogZones", method: "Service/ListCatalogZones", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/catalogs/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListCatalogZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -587,6 +605,7 @@ pub fn list_zones(req: ListZonesRequest) -> ListZonesResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ListZones", method: "Service/ListZones", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<ListZonesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -611,6 +630,7 @@ pub fn publish_all_private_keys(req: PublishAllPrivateKeysRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.PublishAllPrivateKeys", method: "Service/PublishAllPrivateKeys", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/publishAllPrivateKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -634,6 +654,7 @@ pub fn resync_zone(req: ResyncZoneRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.ResyncZone", method: "Service/ResyncZone", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/resync"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -658,6 +679,7 @@ pub fn retire_dnskey(req: RetireDnskeyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.RetireDnskey", method: "Service/RetireDnskey", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/retireDnsKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -682,6 +704,7 @@ pub fn rollover_dnskey(req: RolloverDnskeyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.RolloverDnskey", method: "Service/RolloverDnskey", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/rolloverDnsKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -724,6 +747,7 @@ pub fn set_zone_options(req: SetZoneOptionsRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetZoneOptions", method: "Service/SetZoneOptions", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/options/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -749,6 +773,7 @@ pub fn set_zone_permissions(req: SetZonePermissionsRequest) -> SetZonePermission
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SetZonePermissions", method: "Service/SetZonePermissions", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/permissions/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<SetZonePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -784,6 +809,7 @@ pub fn sign_zone(req: SignZoneRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.SignZone", method: "Service/SignZone", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/sign"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["pemKskPrivateKey", "pemZskPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -807,6 +833,7 @@ pub fn unsign_zone(req: UnsignZoneRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.UnsignZone", method: "Service/UnsignZone", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/unsign"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -831,6 +858,7 @@ pub fn update_dnskey_ttl(req: UpdateDnskeyTtlRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.UpdateDnskeyTtl", method: "Service/UpdateDnskeyTtl", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/updateDnsKeyTtl"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -856,6 +884,7 @@ pub fn update_nsec3_parameters(req: UpdateNsec3ParametersRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.UpdateNsec3Parameters", method: "Service/UpdateNsec3Parameters", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/updateNSEC3Params"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -881,6 +910,7 @@ pub fn update_private_key(req: UpdatePrivateKeyRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.UpdatePrivateKey", method: "Service/UpdatePrivateKey", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/dnssec/properties/updatePrivateKey"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)
@@ -1025,6 +1055,7 @@ pub fn update_record(req: UpdateRecordRequest) -> UpdateRecordResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Technitium.UpdateRecord", method: "Service/UpdateRecord", system: "technitium-api", attributes: [("url.template", .Str("/api/zones/records/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["proxyPassword"], ["proxyPassword"], []) }
     match move distilled.execute(op, to, call, { f => technitium.api_match(f) }, { res, mode => distilled.json_body<UpdateRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail technitium.api_error(found.id, failure)

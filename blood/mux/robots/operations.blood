@@ -25,6 +25,7 @@ pub fn cancel_job(req: CancelJobRequest) -> CancelJobResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Mux.CancelJob", method: "MuxRobots/CancelJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/{JOB_ID}/cancel")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_job_match(f) }, { res, mode => distilled.json_body<CancelJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn create_analyze_structure_job(req: CreateAnalyzeStructureJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateAnalyzeStructureJob", method: "MuxRobots/CreateAnalyzeStructureJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/analyze-structure"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_analyze_structure_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +99,7 @@ pub fn create_ask_questions_job(req: CreateAskQuestionsJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateAskQuestionsJob", method: "MuxRobots/CreateAskQuestionsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/ask-questions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ask_questions_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn create_directive(req: CreateDirectiveRequest) -> DirectiveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateDirective", method: "MuxRobots/CreateDirective", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/directives"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_directive_match(f) }, { res, mode => distilled.json_body<DirectiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +180,7 @@ pub fn create_edit_captions_job(req: CreateEditCaptionsJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateEditCaptionsJob", method: "MuxRobots/CreateEditCaptionsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/edit-captions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_edit_captions_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -216,6 +221,7 @@ pub fn create_find_best_thumbnails_job(req: CreateFindBestThumbnailsJobRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateFindBestThumbnailsJob", method: "MuxRobots/CreateFindBestThumbnailsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/find-best-thumbnails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_find_best_thumbnails_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +267,7 @@ pub fn create_find_key_moments_job(req: CreateFindKeyMomentsJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateFindKeyMomentsJob", method: "MuxRobots/CreateFindKeyMomentsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/find-key-moments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_find_key_moments_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +305,7 @@ pub fn create_generate_chapters_job(req: CreateGenerateChaptersJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateGenerateChaptersJob", method: "MuxRobots/CreateGenerateChaptersJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/generate-chapters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_generate_chapters_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +345,7 @@ pub fn create_generate_contextual_text_job(req: CreateGenerateContextualTextJobR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateGenerateContextualTextJob", method: "MuxRobots/CreateGenerateContextualTextJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/generate-contextual-text"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_generate_contextual_text_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +385,7 @@ pub fn create_generate_engagement_insights_job(req: CreateGenerateEngagementInsi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateGenerateEngagementInsightsJob", method: "MuxRobots/CreateGenerateEngagementInsightsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/generate-engagement-insights"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_generate_engagement_insights_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +422,7 @@ pub fn create_generate_premium_captions_job(req: CreateGeneratePremiumCaptionsJo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateGeneratePremiumCaptionsJob", method: "MuxRobots/CreateGeneratePremiumCaptionsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/generate-premium-captions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_generate_premium_captions_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +460,7 @@ pub fn create_moderate_job(req: CreateModerateJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateModerateJob", method: "MuxRobots/CreateModerateJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/moderate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_moderate_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +499,7 @@ pub fn create_summarize_job(req: CreateSummarizeJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateSummarizeJob", method: "MuxRobots/CreateSummarizeJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/summarize"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_summarize_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -523,6 +536,7 @@ pub fn create_translate_audio_job(req: CreateTranslateAudioJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateTranslateAudioJob", method: "MuxRobots/CreateTranslateAudioJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/translate-audio"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_translate_audio_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -559,6 +573,7 @@ pub fn create_translate_captions_job(req: CreateTranslateCaptionsJobRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.CreateTranslateCaptionsJob", method: "MuxRobots/CreateTranslateCaptionsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/translate-captions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_translate_captions_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +605,7 @@ pub fn delete_directive(req: DeleteDirectiveRequest) -> ()
     distilled.push_label(mut target, "DIRECTIVE_ID", req.directive_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Mux.DeleteDirective", method: "MuxRobots/DeleteDirective", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/directives/{DIRECTIVE_ID}")), ("mux.directive_id", .Str(req.directive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("DIRECTIVE_ID", distilled.to_value(req.directive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_directive_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +634,7 @@ pub fn get_analyze_structure_job(req: GetAnalyzeStructureJobRequest) -> AnalyzeS
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetAnalyzeStructureJob", method: "MuxRobots/GetAnalyzeStructureJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/analyze-structure/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_analyze_structure_job_match(f) }, { res, mode => distilled.json_body<AnalyzeStructureJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +663,7 @@ pub fn get_ask_questions_job(req: GetAskQuestionsJobRequest) -> AskQuestionsJobR
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetAskQuestionsJob", method: "MuxRobots/GetAskQuestionsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/ask-questions/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ask_questions_job_match(f) }, { res, mode => distilled.json_body<AskQuestionsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +691,7 @@ pub fn get_directive(req: GetDirectiveRequest) -> DirectiveResponse
     distilled.push_label(mut target, "DIRECTIVE_ID", req.directive_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetDirective", method: "MuxRobots/GetDirective", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/directives/{DIRECTIVE_ID}")), ("mux.directive_id", .Str(req.directive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("DIRECTIVE_ID", distilled.to_value(req.directive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_directive_match(f) }, { res, mode => distilled.json_body<DirectiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +722,7 @@ pub fn get_directive_run(req: GetDirectiveRunRequest) -> DirectiveRunResponse
     distilled.push_label(mut target, "RUN_ID", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetDirectiveRun", method: "MuxRobots/GetDirectiveRun", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/directives/{DIRECTIVE_ID}/runs/{RUN_ID}")), ("mux.directive_id", .Str(req.directive_id.clone())), ("mux.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("DIRECTIVE_ID", distilled.to_value(req.directive_id)), ("RUN_ID", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_directive_run_match(f) }, { res, mode => distilled.json_body<DirectiveRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +751,7 @@ pub fn get_edit_captions_job(req: GetEditCaptionsJobRequest) -> EditCaptionsJobR
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetEditCaptionsJob", method: "MuxRobots/GetEditCaptionsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/edit-captions/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_edit_captions_job_match(f) }, { res, mode => distilled.json_body<EditCaptionsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +780,7 @@ pub fn get_find_best_thumbnails_job(req: GetFindBestThumbnailsJobRequest) -> Fin
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetFindBestThumbnailsJob", method: "MuxRobots/GetFindBestThumbnailsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/find-best-thumbnails/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_find_best_thumbnails_job_match(f) }, { res, mode => distilled.json_body<FindBestThumbnailsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -787,6 +809,7 @@ pub fn get_find_key_moments_job(req: GetFindKeyMomentsJobRequest) -> FindKeyMome
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetFindKeyMomentsJob", method: "MuxRobots/GetFindKeyMomentsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/find-key-moments/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_find_key_moments_job_match(f) }, { res, mode => distilled.json_body<FindKeyMomentsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +838,7 @@ pub fn get_generate_chapters_job(req: GetGenerateChaptersJobRequest) -> Generate
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetGenerateChaptersJob", method: "MuxRobots/GetGenerateChaptersJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/generate-chapters/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_generate_chapters_job_match(f) }, { res, mode => distilled.json_body<GenerateChaptersJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -843,6 +867,7 @@ pub fn get_generate_contextual_text_job(req: GetGenerateContextualTextJobRequest
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetGenerateContextualTextJob", method: "MuxRobots/GetGenerateContextualTextJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/generate-contextual-text/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_generate_contextual_text_job_match(f) }, { res, mode => distilled.json_body<GenerateContextualTextJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +896,7 @@ pub fn get_generate_engagement_insights_job(req: GetGenerateEngagementInsightsJo
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetGenerateEngagementInsightsJob", method: "MuxRobots/GetGenerateEngagementInsightsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/generate-engagement-insights/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_generate_engagement_insights_job_match(f) }, { res, mode => distilled.json_body<GenerateEngagementInsightsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +925,7 @@ pub fn get_generate_premium_captions_job(req: GetGeneratePremiumCaptionsJobReque
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetGeneratePremiumCaptionsJob", method: "MuxRobots/GetGeneratePremiumCaptionsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/generate-premium-captions/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_generate_premium_captions_job_match(f) }, { res, mode => distilled.json_body<GeneratePremiumCaptionsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -927,6 +954,7 @@ pub fn get_moderate_job(req: GetModerateJobRequest) -> ModerateJobResponse
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetModerateJob", method: "MuxRobots/GetModerateJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/moderate/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_moderate_job_match(f) }, { res, mode => distilled.json_body<ModerateJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -955,6 +983,7 @@ pub fn get_summarize_job(req: GetSummarizeJobRequest) -> SummarizeJobResponse
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetSummarizeJob", method: "MuxRobots/GetSummarizeJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/summarize/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_summarize_job_match(f) }, { res, mode => distilled.json_body<SummarizeJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1012,7 @@ pub fn get_translate_audio_job(req: GetTranslateAudioJobRequest) -> TranslateAud
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetTranslateAudioJob", method: "MuxRobots/GetTranslateAudioJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/translate-audio/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_translate_audio_job_match(f) }, { res, mode => distilled.json_body<TranslateAudioJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1041,7 @@ pub fn get_translate_captions_job(req: GetTranslateCaptionsJobRequest) -> Transl
     distilled.push_label(mut target, "JOB_ID", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.GetTranslateCaptionsJob", method: "MuxRobots/GetTranslateCaptionsJob", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs/translate-captions/{JOB_ID}")), ("mux.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("JOB_ID", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_translate_captions_job_match(f) }, { res, mode => distilled.json_body<TranslateCaptionsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1077,7 @@ pub fn list_directive_runs(req: ListDirectiveRunsRequest) -> DirectiveRunListRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListDirectiveRuns", method: "MuxRobots/ListDirectiveRuns", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/directives/{DIRECTIVE_ID}/runs")), ("mux.directive_id", .Str(req.directive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("DIRECTIVE_ID", distilled.to_value(req.directive_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_directive_runs_match(f) }, { res, mode => distilled.json_body<DirectiveRunListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1145,7 @@ pub fn list_directives(req: ListDirectivesRequest) -> DirectiveListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListDirectives", method: "MuxRobots/ListDirectives", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/directives"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_directives_match(f) }, { res, mode => distilled.json_body<DirectiveListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1187,6 +1220,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mux.ListJobs", method: "MuxRobots/ListJobs", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workflow", distilled.told(req.workflow)), ("status", distilled.told(req.status)), ("asset_id", distilled.told(req.asset_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1290,7 @@ pub fn run_directive(req: RunDirectiveRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mux.RunDirective", method: "MuxRobots/RunDirective", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/directives/{DIRECTIVE_ID}/runs")), ("mux.directive_id", .Str(req.directive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("DIRECTIVE_ID", distilled.to_value(req.directive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_directive_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1301,6 +1336,7 @@ pub fn update_directive(req: UpdateDirectiveRequest) -> DirectiveResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mux.UpdateDirective", method: "MuxRobots/UpdateDirective", system: "mux-api", attributes: [("url.template", .Str("/robots/v1/directives/{DIRECTIVE_ID}")), ("mux.directive_id", .Str(req.directive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("DIRECTIVE_ID", distilled.to_value(req.directive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_directive_match(f) }, { res, mode => distilled.json_body<DirectiveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

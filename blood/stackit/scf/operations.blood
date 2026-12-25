@@ -34,6 +34,7 @@ pub fn apply_organization_quota(req: ApplyOrganizationQuotaRequest) -> Organizat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.ApplyOrganizationQuota", method: "Scf/ApplyOrganizationQuota", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/quota")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_organization_quota_match(f) }, { res, mode => distilled.json_body<OrganizationQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn create_organization(req: CreateOrganizationRequest) -> OrganizationCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateOrganization", method: "Scf/CreateOrganization", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organization_match(f) }, { res, mode => distilled.json_body<OrganizationCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +112,7 @@ pub fn create_org_manager(req: CreateOrgManagerRequest) -> OrgManagerResponse
     target.push("/organization_manager")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "STACKIT.CreateOrgManager", method: "Scf/CreateOrgManager", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/organization_manager")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_org_manager_match(f) }, { res, mode => distilled.json_body<OrgManagerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn create_org_role(req: CreateOrgRoleRequest) -> OrgRoleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateOrgRole", method: "Scf/CreateOrgRole", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/roles")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_org_role_match(f) }, { res, mode => distilled.json_body<OrgRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +193,7 @@ pub fn create_space(req: CreateSpaceRequest) -> Space
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateSpace", method: "Scf/CreateSpace", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/spaces")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_space_match(f) }, { res, mode => distilled.json_body<Space>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +237,7 @@ pub fn create_space_role(req: CreateSpaceRoleRequest) -> SpaceRoleCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.CreateSpaceRole", method: "Scf/CreateSpaceRole", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/spaces/{spaceId}/roles")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.space_id", .Str(req.space_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id)), ("spaceId", distilled.to_value(req.space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_space_role_match(f) }, { res, mode => distilled.json_body<SpaceRoleCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +269,7 @@ pub fn delete_organization(req: DeleteOrganizationRequest) -> OrganizationDelete
     distilled.push_label(mut target, "organizationId", req.organization_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteOrganization", method: "Scf/DeleteOrganization", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organization_match(f) }, { res, mode => distilled.json_body<OrganizationDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +302,7 @@ pub fn delete_org_manager(req: DeleteOrgManagerRequest) -> OrgManagerDeleteRespo
     target.push("/organization_manager")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteOrgManager", method: "Scf/DeleteOrgManager", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/organization_manager")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_org_manager_match(f) }, { res, mode => distilled.json_body<OrgManagerDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +336,7 @@ pub fn delete_space(req: DeleteSpaceRequest) -> SpaceDeleteResponse
     distilled.push_label(mut target, "spaceId", req.space_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "STACKIT.DeleteSpace", method: "Scf/DeleteSpace", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/spaces/{spaceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.space_id", .Str(req.space_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id)), ("spaceId", distilled.to_value(req.space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_space_match(f) }, { res, mode => distilled.json_body<SpaceDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +368,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_label(mut target, "organizationId", req.organization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetOrganization", method: "Scf/GetOrganization", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +402,7 @@ pub fn get_organization_quota(req: GetOrganizationQuotaRequest) -> Quota
     distilled.push_label(mut target, "quotaId", req.quota_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetOrganizationQuota", method: "Scf/GetOrganizationQuota", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/quotas/{quotaId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.quota_id", .Str(req.quota_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id)), ("quotaId", distilled.to_value(req.quota_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_quota_match(f) }, { res, mode => distilled.json_body<Quota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +435,7 @@ pub fn get_organization_usage_summary(req: GetOrganizationUsageSummaryRequest) -
     target.push("/usage_summary")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetOrganizationUsageSummary", method: "Scf/GetOrganizationUsageSummary", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/usage_summary")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_usage_summary_match(f) }, { res, mode => distilled.json_body<OrganizationUsageSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +468,7 @@ pub fn get_org_manager(req: GetOrgManagerRequest) -> OrgManager
     target.push("/organization_manager")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetOrgManager", method: "Scf/GetOrgManager", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/organization_manager")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_org_manager_match(f) }, { res, mode => distilled.json_body<OrgManager>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +500,7 @@ pub fn get_platform(req: GetPlatformRequest) -> Platforms
     distilled.push_label(mut target, "platformId", req.platform_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetPlatform", method: "Scf/GetPlatform", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/platforms/{platformId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.platform_id", .Str(req.platform_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("platformId", distilled.to_value(req.platform_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_platform_match(f) }, { res, mode => distilled.json_body<Platforms>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +534,7 @@ pub fn get_platform_quota(req: GetPlatformQuotaRequest) -> Quota
     distilled.push_label(mut target, "quotaId", req.quota_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetPlatformQuota", method: "Scf/GetPlatformQuota", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/platforms/{platformId}/quotas/{quotaId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.platform_id", .Str(req.platform_id.clone())), ("stackit.quota_id", .Str(req.quota_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("platformId", distilled.to_value(req.platform_id)), ("quotaId", distilled.to_value(req.quota_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_platform_quota_match(f) }, { res, mode => distilled.json_body<Quota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -553,6 +568,7 @@ pub fn get_space(req: GetSpaceRequest) -> Space
     distilled.push_label(mut target, "spaceId", req.space_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.GetSpace", method: "Scf/GetSpace", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/spaces/{spaceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.space_id", .Str(req.space_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id)), ("spaceId", distilled.to_value(req.space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_space_match(f) }, { res, mode => distilled.json_body<Space>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +601,7 @@ pub fn list_organization_quotas(req: ListOrganizationQuotasRequest) -> Vec<Quota
     target.push("/quotas")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListOrganizationQuotas", method: "Scf/ListOrganizationQuotas", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/quotas")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_quotas_match(f) }, { res, mode => distilled.json_body<Vec<Quota>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +644,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> OrganizationsList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListOrganizations", method: "Scf/ListOrganizations", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("withDetails", distilled.told(req.with_details)), ("orderBy", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_match(f) }, { res, mode => distilled.json_body<OrganizationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +677,7 @@ pub fn list_platform_quotas(req: ListPlatformQuotasRequest) -> Vec<Quota>
     target.push("/quotas")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPlatformQuotas", method: "Scf/ListPlatformQuotas", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/platforms/{platformId}/quotas")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.platform_id", .Str(req.platform_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("platformId", distilled.to_value(req.platform_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platform_quotas_match(f) }, { res, mode => distilled.json_body<Vec<Quota>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -695,6 +714,7 @@ pub fn list_platforms(req: ListPlatformsRequest) -> PlatformList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListPlatforms", method: "Scf/ListPlatforms", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/platforms")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platforms_match(f) }, { res, mode => distilled.json_body<PlatformList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +753,7 @@ pub fn list_spaces(req: ListSpacesRequest) -> SpacesList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "STACKIT.ListSpaces", method: "Scf/ListSpaces", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/spaces")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id)), ("page", distilled.told(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_spaces_match(f) }, { res, mode => distilled.json_body<SpacesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -771,6 +792,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateOrganization", method: "Scf/UpdateOrganization", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +832,7 @@ pub fn update_space(req: UpdateSpaceRequest) -> Space
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "STACKIT.UpdateSpace", method: "Scf/UpdateSpace", system: "stackit-api", attributes: [("url.template", .Str("/v1/projects/{projectId}/regions/{region}/organizations/{organizationId}/spaces/{spaceId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.region", .Str(req.r#region.clone())), ("stackit.organization_id", .Str(req.organization_id.clone())), ("stackit.space_id", .Str(req.space_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("organizationId", distilled.to_value(req.organization_id)), ("spaceId", distilled.to_value(req.space_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_space_match(f) }, { res, mode => distilled.json_body<Space>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

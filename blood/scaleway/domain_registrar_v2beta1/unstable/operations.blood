@@ -32,6 +32,7 @@ pub fn buy_domains(req: BuyDomainsRequest) -> OrderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.BuyDomains", method: "DomainRegistrarV2beta1/BuyDomains", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/buy-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<OrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn check_contacts_compatibility(req: CheckContactsCompatibilityRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CheckContactsCompatibility", method: "DomainRegistrarV2beta1/CheckContactsCompatibility", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/check-contacts-compatibility"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<CheckContactsCompatibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -104,6 +106,7 @@ pub fn create_contact(req: CreateContactRequest) -> Contact
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateContact", method: "DomainRegistrarV2beta1/CreateContact", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -127,6 +130,7 @@ pub fn create_domain_host(req: CreateDomainHostRequest) -> Host
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateDomainHost", method: "DomainRegistrarV2beta1/CreateDomainHost", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/hosts")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Host>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -144,6 +148,7 @@ pub fn delete_domain_host(req: DeleteDomainHostRequest) -> Host
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteDomainHost", method: "DomainRegistrarV2beta1/DeleteDomainHost", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/hosts/{name}")), ("scaleway.domain", .Str(req.domain.clone())), ("scaleway.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Host>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn delete_external_domain(req: DeleteExternalDomainRequest) -> std.json.Valu
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteExternalDomain", method: "DomainRegistrarV2beta1/DeleteExternalDomain", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/external-domains/{domain}")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -176,6 +182,7 @@ pub fn disable_domain_auto_renew(req: DisableDomainAutoRenewRequest) -> Domain
     target.push("/disable-auto-renew")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.DisableDomainAutoRenew", method: "DomainRegistrarV2beta1/DisableDomainAutoRenew", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/disable-auto-renew")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn disable_domain_dnssec(req: DisableDomainDNSSECRequest) -> Domain
     target.push("/disable-dnssec")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.DisableDomainDNSSEC", method: "DomainRegistrarV2beta1/DisableDomainDNSSEC", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/disable-dnssec")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -209,6 +217,7 @@ pub fn enable_domain_auto_renew(req: EnableDomainAutoRenewRequest) -> Domain
     target.push("/enable-auto-renew")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.EnableDomainAutoRenew", method: "DomainRegistrarV2beta1/EnableDomainAutoRenew", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/enable-auto-renew")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -232,6 +241,7 @@ pub fn enable_domain_dnssec(req: EnableDomainDNSSECRequest) -> Domain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.EnableDomainDNSSEC", method: "DomainRegistrarV2beta1/EnableDomainDNSSEC", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/enable-dnssec")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -247,6 +257,7 @@ pub fn get_contact(req: GetContactRequest) -> Contact
     distilled.push_label(mut target, "contact_id", req.contact_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetContact", method: "DomainRegistrarV2beta1/GetContact", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/contacts/{contact_id}")), ("scaleway.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -262,6 +273,7 @@ pub fn get_domain(req: GetDomainRequest) -> Domain
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetDomain", method: "DomainRegistrarV2beta1/GetDomain", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -281,6 +293,7 @@ pub fn get_domain_auth_code(req: GetDomainAuthCodeRequest) -> GetDomainAuthCodeR
     target.push("/auth-code")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetDomainAuthCode", method: "DomainRegistrarV2beta1/GetDomainAuthCode", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/auth-code")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GetDomainAuthCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -338,6 +351,7 @@ pub fn list_contacts(req: ListContactsRequest) -> ListContactsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListContacts", method: "DomainRegistrarV2beta1/ListContacts", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("domain", distilled.told(req.domain)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("role", distilled.told(req.role)), ("email_status", distilled.told(req.email_status)), ("order_by", distilled.told(req.order_by)), ("status", distilled.told(req.status)), ("legal_form", distilled.told(req.legal_form)), ("email", distilled.told(req.email)), ("search", distilled.told(req.search)), ("compatibility_domains", distilled.told(req.compatibility_domains)), ("compatibility_role", distilled.told(req.compatibility_role))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -394,6 +408,7 @@ pub fn list_domain_hosts(req: ListDomainHostsRequest) -> ListDomainHostsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDomainHosts", method: "DomainRegistrarV2beta1/ListDomainHosts", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/hosts")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDomainHostsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -469,6 +484,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListDomains", method: "DomainRegistrarV2beta1/ListDomains", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("registrar", distilled.told(req.registrar)), ("status", distilled.told(req.status)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("is_external", distilled.told(req.is_external)), ("domain", distilled.told(req.domain))], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -525,6 +541,7 @@ pub fn list_inbound_transfers(req: ListInboundTransfersRequest) -> ListInboundTr
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListInboundTransfers", method: "DomainRegistrarV2beta1/ListInboundTransfers", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/inbound-transfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.to_value(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.to_value(req.project_id)), ("organization_id", distilled.to_value(req.organization_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListInboundTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -589,6 +606,7 @@ pub fn list_renewable_domains(req: ListRenewableDomainsRequest) -> ListRenewable
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListRenewableDomains", method: "DomainRegistrarV2beta1/ListRenewableDomains", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/renewable-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListRenewableDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -662,6 +680,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListTasks", method: "DomainRegistrarV2beta1/ListTasks", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("project_id", distilled.told(req.project_id)), ("organization_id", distilled.told(req.organization_id)), ("domain", distilled.told(req.domain)), ("types", distilled.told(req.types)), ("statuses", distilled.told(req.statuses)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -722,6 +741,7 @@ pub fn list_tlds(req: ListTldsRequest) -> ListTldsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListTlds", method: "DomainRegistrarV2beta1/ListTlds", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/tlds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tlds", distilled.told(req.tlds)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListTldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -773,6 +793,7 @@ pub fn lock_domain_transfer(req: LockDomainTransferRequest) -> Domain
     target.push("/lock-transfer")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.LockDomainTransfer", method: "DomainRegistrarV2beta1/LockDomainTransfer", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/lock-transfer")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -794,6 +815,7 @@ pub fn register_external_domain(req: RegisterExternalDomainRequest) -> RegisterE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.RegisterExternalDomain", method: "DomainRegistrarV2beta1/RegisterExternalDomain", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/external-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<RegisterExternalDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -816,6 +838,7 @@ pub fn renew_domains(req: RenewDomainsRequest) -> OrderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.RenewDomains", method: "DomainRegistrarV2beta1/RenewDomains", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/renew-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<OrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -839,6 +862,7 @@ pub fn retry_inbound_transfer(req: RetryInboundTransferRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.RetryInboundTransfer", method: "DomainRegistrarV2beta1/RetryInboundTransfer", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/retry-inbound-transfer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -860,6 +884,7 @@ pub fn search_available_domains(req: SearchAvailableDomainsRequest) -> SearchAva
     distilled.push_query(mut target, "include_exact_match", "${req.include_exact_match}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.SearchAvailableDomains", method: "DomainRegistrarV2beta1/SearchAvailableDomains", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/search-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domains", distilled.to_value(req.domains)), ("tlds", distilled.told(req.tlds)), ("strict_search", distilled.to_value(req.strict_search)), ("include_exact_match", distilled.to_value(req.include_exact_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SearchAvailableDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -889,6 +914,7 @@ pub fn trade_domain(req: TradeDomainRequest) -> OrderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.TradeDomain", method: "DomainRegistrarV2beta1/TradeDomain", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/trade")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<OrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -917,6 +943,7 @@ pub fn transfer_in_domain(req: TransferInDomainRequest) -> OrderResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.TransferInDomain", method: "DomainRegistrarV2beta1/TransferInDomain", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/transfer-domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<OrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -934,6 +961,7 @@ pub fn unlock_domain_transfer(req: UnlockDomainTransferRequest) -> Domain
     target.push("/unlock-transfer")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Scaleway.UnlockDomainTransfer", method: "DomainRegistrarV2beta1/UnlockDomainTransfer", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/unlock-transfer")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -974,6 +1002,7 @@ pub fn update_contact(req: UpdateContactRequest) -> Contact
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateContact", method: "DomainRegistrarV2beta1/UpdateContact", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/contacts/{contact_id}")), ("scaleway.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1002,6 +1031,7 @@ pub fn update_domain(req: UpdateDomainRequest) -> Domain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateDomain", method: "DomainRegistrarV2beta1/UpdateDomain", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}")), ("scaleway.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["validation_token"], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Domain>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -1025,6 +1055,7 @@ pub fn update_domain_host(req: UpdateDomainHostRequest) -> Host
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateDomainHost", method: "DomainRegistrarV2beta1/UpdateDomainHost", system: "scaleway-api", attributes: [("url.template", .Str("/domain/v2beta1/domains/{domain}/hosts/{name}")), ("scaleway.domain", .Str(req.domain.clone())), ("scaleway.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Host>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

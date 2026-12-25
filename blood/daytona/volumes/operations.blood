@@ -30,6 +30,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> VolumeDto
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Daytona.CreateVolume", method: "Volumes/CreateVolume", system: "daytona-api", attributes: [("url.template", .Str("/volumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_volume_match(f) }, { res, mode => distilled.json_body<VolumeDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Daytona.DeleteVolume", method: "Volumes/DeleteVolume", system: "daytona-api", attributes: [("url.template", .Str("/volumes/{volumeId}")), ("daytona.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeId", distilled.to_value(req.volume_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +90,7 @@ pub fn get_volume(req: GetVolumeRequest) -> VolumeDto
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetVolume", method: "Volumes/GetVolume", system: "daytona-api", attributes: [("url.template", .Str("/volumes/{volumeId}")), ("daytona.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("volumeId", distilled.to_value(req.volume_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_match(f) }, { res, mode => distilled.json_body<VolumeDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +118,7 @@ pub fn get_volume_by_name(req: GetVolumeByNameRequest) -> VolumeDto
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetVolumeByName", method: "Volumes/GetVolumeByName", system: "daytona-api", attributes: [("url.template", .Str("/volumes/by-name/{name}")), ("daytona.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_volume_by_name_match(f) }, { res, mode => distilled.json_body<VolumeDto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +143,7 @@ pub fn list_volumes(req: ListVolumesRequest) -> Vec<VolumeDto>
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.ListVolumes", method: "Volumes/ListVolumes", system: "daytona-api", attributes: [("url.template", .Str("/volumes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("includeDeleted", distilled.told(req.include_deleted)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Vec<VolumeDto>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

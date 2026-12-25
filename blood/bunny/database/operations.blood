@@ -32,6 +32,7 @@ pub fn create_database_v3(req: CreateDatabaseV3Request) -> CreateDatabaseV3Respo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CreateDatabaseV3", method: "Database/CreateDatabaseV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_database_v3_match(f) }, { res, mode => distilled.json_body<CreateDatabaseV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -60,6 +61,7 @@ pub fn delete_database_v3(req: DeleteDatabaseV3Request) -> DeletedDatabaseV3Resp
     distilled.push_label(mut target, "db_id", req.db_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bunny.DeleteDatabaseV3", method: "Database/DeleteDatabaseV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases/{db_id}")), ("bunny.db_id", .Str(req.db_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("db_id", distilled.to_value(req.db_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_database_v3_match(f) }, { res, mode => distilled.json_body<DeletedDatabaseV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn generate_database_token_v3(req: GenerateDatabaseTokenV3Request) -> Genera
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.GenerateDatabaseTokenV3", method: "Database/GenerateDatabaseTokenV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases/{db_id}/auth/generate")), ("bunny.db_id", .Str(req.db_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("db_id", distilled.to_value(req.db_id))], [], ["Token"], []) }
     match move distilled.execute(op, to, call, { f => generate_database_token_v3_match(f) }, { res, mode => distilled.json_body<GenerateTokenDatabaseV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn get_active_databases_usage_v3(req: GetActiveDatabasesUsageV3Request) -> A
     let target: str = "/v3/databases/active_usage"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetActiveDatabasesUsageV3", method: "Database/GetActiveDatabasesUsageV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases/active_usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_active_databases_usage_v3_match(f) }, { res, mode => distilled.json_body<ActiveStatsV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +156,7 @@ pub fn get_database_statistics_v3(req: GetDatabaseStatisticsV3Request) -> StatsD
     distilled.push_query(mut target, "to", req.to)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetDatabaseStatisticsV3", method: "Database/GetDatabaseStatisticsV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases/{db_id}/statistics")), ("bunny.db_id", .Str(req.db_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("db_id", distilled.to_value(req.db_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_statistics_v3_match(f) }, { res, mode => distilled.json_body<StatsDatabaseV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +188,7 @@ pub fn get_database_usage_v3(req: GetDatabaseUsageV3Request) -> UsageDatabaseV3R
     distilled.push_query(mut target, "to", req.to)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetDatabaseUsageV3", method: "Database/GetDatabaseUsageV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases/{db_id}/usage")), ("bunny.db_id", .Str(req.db_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("db_id", distilled.to_value(req.db_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_usage_v3_match(f) }, { res, mode => distilled.json_body<UsageDatabaseV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -210,6 +216,7 @@ pub fn get_database_v3(req: GetDatabaseV3Request) -> ReadDatabaseV3Response
     distilled.push_label(mut target, "db_id", req.db_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetDatabaseV3", method: "Database/GetDatabaseV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases/{db_id}")), ("bunny.db_id", .Str(req.db_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("db_id", distilled.to_value(req.db_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_v3_match(f) }, { res, mode => distilled.json_body<ReadDatabaseV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +242,7 @@ pub fn get_limits_v3(req: GetLimitsV3Request) -> LimitsV3Response
     let target: str = "/v3/config/limits"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetLimitsV3", method: "Database/GetLimitsV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/config/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_limits_v3_match(f) }, { res, mode => distilled.json_body<LimitsV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +277,7 @@ pub fn get_live_databases_metrics_v3(req: GetLiveDatabasesMetricsV3Request) -> L
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.GetLiveDatabasesMetricsV3", method: "Database/GetLiveDatabasesMetricsV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/live/live_db"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_live_databases_metrics_v3_match(f) }, { res, mode => distilled.json_body<LiveMetricsDatabasesV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +304,7 @@ pub fn get_optimal_config_v3(req: GetOptimalConfigV3Request) -> OptimalConfigV3R
     distilled.push_query(mut target, "cdnServerToken", req.cdn_server_token)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetOptimalConfigV3", method: "Database/GetOptimalConfigV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/config/optimal"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cdnServerToken", distilled.to_value(req.cdn_server_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_optimal_config_v3_match(f) }, { res, mode => distilled.json_body<OptimalConfigV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +332,7 @@ pub fn get_optimal_single_region_config_v3(req: GetOptimalSingleRegionConfigV3Re
     distilled.push_query(mut target, "cdnServerToken", req.cdn_server_token)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetOptimalSingleRegionConfigV3", method: "Database/GetOptimalSingleRegionConfigV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/config/optimal_single"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cdnServerToken", distilled.to_value(req.cdn_server_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_optimal_single_region_config_v3_match(f) }, { res, mode => distilled.json_body<OptimalSingleConfigV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +357,7 @@ pub fn list_config_v3(req: ListConfigV3Request) -> ListConfigV3Response
     let target: str = "/v3/config"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListConfigV3", method: "Database/ListConfigV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_config_v3_match(f) }, { res, mode => distilled.json_body<ListConfigV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +389,7 @@ pub fn list_databases_v3(req: ListDatabasesV3Request) -> ListDatabaseV3Response
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListDatabasesV3", method: "Database/ListDatabasesV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("page", distilled.to_value(req.page)), ("perPage", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_databases_v3_match(f) }, { res, mode => distilled.json_body<ListDatabaseV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +452,7 @@ pub fn revoke_database_tokens_v3(req: RevokeDatabaseTokensV3Request) -> ()
     target.push("/auth/revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Bunny.RevokeDatabaseTokensV3", method: "Database/RevokeDatabaseTokensV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases/{db_id}/auth/revoke")), ("bunny.db_id", .Str(req.db_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("db_id", distilled.to_value(req.db_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_database_tokens_v3_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -475,6 +489,7 @@ pub fn update_database_v3(req: UpdateDatabaseV3Request) -> UpdateDatabaseV3Respo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.UpdateDatabaseV3", method: "Database/UpdateDatabaseV3", system: "bunny-api", attributes: [("url.template", .Str("/v3/databases/{db_id}")), ("bunny.db_id", .Str(req.db_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("db_id", distilled.to_value(req.db_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_database_v3_match(f) }, { res, mode => distilled.json_body<UpdateDatabaseV3Response>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

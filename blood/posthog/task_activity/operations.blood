@@ -27,6 +27,7 @@ pub fn list_task_activity(req: ListTaskActivityRequest) -> TaskActivityPageDTO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListTaskActivity", method: "TaskActivity/ListTaskActivity", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_activity/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("before", distilled.told(req.before)), ("before_id", distilled.told(req.before_id)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TaskActivityPageDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn task_activity_mark_read_create(req: TaskActivityMarkReadCreateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TaskActivityMarkReadCreate", method: "TaskActivity/TaskActivityMarkReadCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/task_activity/mark_read/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TaskActivityMarkReadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

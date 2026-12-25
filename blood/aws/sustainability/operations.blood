@@ -44,6 +44,7 @@ pub fn get_estimated_carbon_emissions(req: GetEstimatedCarbonEmissionsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Sustainability.GetEstimatedCarbonEmissions", method: "Sustainability/GetEstimatedCarbonEmissions", system: "aws-api", attributes: [("url.template", .Str("/v1/estimated-carbon-emissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_estimated_carbon_emissions_match(f) }, { res, mode => distilled.json_body<GetEstimatedCarbonEmissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +122,7 @@ pub fn get_estimated_carbon_emissions_dimension_values(req: GetEstimatedCarbonEm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Sustainability.GetEstimatedCarbonEmissionsDimensionValues", method: "Sustainability/GetEstimatedCarbonEmissionsDimensionValues", system: "aws-api", attributes: [("url.template", .Str("/v1/estimated-carbon-emissions-dimension-values"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_estimated_carbon_emissions_dimension_values_match(f) }, { res, mode => distilled.json_body<GetEstimatedCarbonEmissionsDimensionValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +204,7 @@ pub fn get_estimated_water_allocation(req: GetEstimatedWaterAllocationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Sustainability.GetEstimatedWaterAllocation", method: "Sustainability/GetEstimatedWaterAllocation", system: "aws-api", attributes: [("url.template", .Str("/v1/estimated-water-allocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_estimated_water_allocation_match(f) }, { res, mode => distilled.json_body<GetEstimatedWaterAllocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +282,7 @@ pub fn get_estimated_water_allocation_dimension_values(req: GetEstimatedWaterAll
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Sustainability.GetEstimatedWaterAllocationDimensionValues", method: "Sustainability/GetEstimatedWaterAllocationDimensionValues", system: "aws-api", attributes: [("url.template", .Str("/v1/estimated-water-allocation-dimension-values"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_estimated_water_allocation_dimension_values_match(f) }, { res, mode => distilled.json_body<GetEstimatedWaterAllocationDimensionValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

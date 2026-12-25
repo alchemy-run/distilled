@@ -45,6 +45,7 @@ pub fn create_batch_v1_namespaced_cron_job(req: CreateBatchV1NamespacedCronJobRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateBatchV1NamespacedCronJob", method: "Batch/CreateBatchV1NamespacedCronJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_v1_namespaced_cron_job_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1CronJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_batch_v1_namespaced_job(req: CreateBatchV1NamespacedJobRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateBatchV1NamespacedJob", method: "Batch/CreateBatchV1NamespacedJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_v1_namespaced_job_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +168,7 @@ pub fn delete_batch_v1_collection_namespaced_cron_job(req: DeleteBatchV1Collecti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteBatchV1CollectionNamespacedCronJob", method: "Batch/DeleteBatchV1CollectionNamespacedCronJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -235,6 +238,7 @@ pub fn delete_batch_v1_collection_namespaced_job(req: DeleteBatchV1CollectionNam
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteBatchV1CollectionNamespacedJob", method: "Batch/DeleteBatchV1CollectionNamespacedJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -284,6 +288,7 @@ pub fn delete_batch_v1_namespaced_cron_job(req: DeleteBatchV1NamespacedCronJobRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteBatchV1NamespacedCronJob", method: "Batch/DeleteBatchV1NamespacedCronJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_batch_v1_namespaced_cron_job_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +342,7 @@ pub fn delete_batch_v1_namespaced_job(req: DeleteBatchV1NamespacedJobRequest) ->
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteBatchV1NamespacedJob", method: "Batch/DeleteBatchV1NamespacedJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_batch_v1_namespaced_job_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +361,7 @@ pub fn get_batch_api_group(req: GetBatchAPIGroupRequest) -> IoK8sApimachineryPkg
     let target: str = "/apis/batch/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetBatchAPIGroup", method: "Batch/GetBatchAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -369,6 +376,7 @@ pub fn get_batch_v1_api_resources(req: GetBatchV1APIResourcesRequest) -> IoK8sAp
     let target: str = "/apis/batch/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetBatchV1APIResources", method: "Batch/GetBatchV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -419,6 +427,7 @@ pub fn list_batch_v1_cron_job_for_all_namespaces(req: ListBatchV1CronJobForAllNa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListBatchV1CronJobForAllNamespaces", method: "Batch/ListBatchV1CronJobForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/cronjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1CronJobList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -469,6 +478,7 @@ pub fn list_batch_v1_job_for_all_namespaces(req: ListBatchV1JobForAllNamespacesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListBatchV1JobForAllNamespaces", method: "Batch/ListBatchV1JobForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1JobList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -521,6 +531,7 @@ pub fn list_batch_v1_namespaced_cron_job(req: ListBatchV1NamespacedCronJobReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListBatchV1NamespacedCronJob", method: "Batch/ListBatchV1NamespacedCronJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1CronJobList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -573,6 +584,7 @@ pub fn list_batch_v1_namespaced_job(req: ListBatchV1NamespacedJobRequest) -> IoK
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListBatchV1NamespacedJob", method: "Batch/ListBatchV1NamespacedJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1JobList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -627,6 +639,7 @@ pub fn patch_batch_v1_namespaced_cron_job(req: PatchBatchV1NamespacedCronJobRequ
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchBatchV1NamespacedCronJob", method: "Batch/PatchBatchV1NamespacedCronJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_batch_v1_namespaced_cron_job_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1CronJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +700,7 @@ pub fn patch_batch_v1_namespaced_cron_job_status(req: PatchBatchV1NamespacedCron
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchBatchV1NamespacedCronJobStatus", method: "Batch/PatchBatchV1NamespacedCronJobStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_batch_v1_namespaced_cron_job_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1CronJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -746,6 +760,7 @@ pub fn patch_batch_v1_namespaced_job(req: PatchBatchV1NamespacedJobRequest) -> I
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchBatchV1NamespacedJob", method: "Batch/PatchBatchV1NamespacedJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_batch_v1_namespaced_job_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -806,6 +821,7 @@ pub fn patch_batch_v1_namespaced_job_status(req: PatchBatchV1NamespacedJobStatus
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchBatchV1NamespacedJobStatus", method: "Batch/PatchBatchV1NamespacedJobStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_batch_v1_namespaced_job_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +852,7 @@ pub fn read_batch_v1_namespaced_cron_job(req: ReadBatchV1NamespacedCronJobReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadBatchV1NamespacedCronJob", method: "Batch/ReadBatchV1NamespacedCronJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_batch_v1_namespaced_cron_job_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1CronJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +882,7 @@ pub fn read_batch_v1_namespaced_cron_job_status(req: ReadBatchV1NamespacedCronJo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadBatchV1NamespacedCronJobStatus", method: "Batch/ReadBatchV1NamespacedCronJobStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_batch_v1_namespaced_cron_job_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1CronJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -893,6 +911,7 @@ pub fn read_batch_v1_namespaced_job(req: ReadBatchV1NamespacedJobRequest) -> IoK
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadBatchV1NamespacedJob", method: "Batch/ReadBatchV1NamespacedJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_batch_v1_namespaced_job_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +941,7 @@ pub fn read_batch_v1_namespaced_job_status(req: ReadBatchV1NamespacedJobStatusRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadBatchV1NamespacedJobStatus", method: "Batch/ReadBatchV1NamespacedJobStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_batch_v1_namespaced_job_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +991,7 @@ pub fn replace_batch_v1_namespaced_cron_job(req: ReplaceBatchV1NamespacedCronJob
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceBatchV1NamespacedCronJob", method: "Batch/ReplaceBatchV1NamespacedCronJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_batch_v1_namespaced_cron_job_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1CronJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1023,6 +1044,7 @@ pub fn replace_batch_v1_namespaced_cron_job_status(req: ReplaceBatchV1Namespaced
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceBatchV1NamespacedCronJobStatus", method: "Batch/ReplaceBatchV1NamespacedCronJobStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/cronjobs/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_batch_v1_namespaced_cron_job_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1CronJob>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1096,7 @@ pub fn replace_batch_v1_namespaced_job(req: ReplaceBatchV1NamespacedJobRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceBatchV1NamespacedJob", method: "Batch/ReplaceBatchV1NamespacedJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_batch_v1_namespaced_job_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1126,6 +1149,7 @@ pub fn replace_batch_v1_namespaced_job_status(req: ReplaceBatchV1NamespacedJobSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceBatchV1NamespacedJobStatus", method: "Batch/ReplaceBatchV1NamespacedJobStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/namespaces/{namespace}/jobs/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_batch_v1_namespaced_job_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiBatchV1Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1182,6 +1206,7 @@ pub fn watch_batch_v1_cron_job_list_for_all_namespaces(req: WatchBatchV1CronJobL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchBatchV1CronJobListForAllNamespaces", method: "Batch/WatchBatchV1CronJobListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/watch/cronjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1233,6 +1258,7 @@ pub fn watch_batch_v1_job_list_for_all_namespaces(req: WatchBatchV1JobListForAll
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchBatchV1JobListForAllNamespaces", method: "Batch/WatchBatchV1JobListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/watch/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1287,6 +1313,7 @@ pub fn watch_batch_v1_namespaced_cron_job(req: WatchBatchV1NamespacedCronJobRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchBatchV1NamespacedCronJob", method: "Batch/WatchBatchV1NamespacedCronJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/watch/namespaces/{namespace}/cronjobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1340,6 +1367,7 @@ pub fn watch_batch_v1_namespaced_cron_job_list(req: WatchBatchV1NamespacedCronJo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchBatchV1NamespacedCronJobList", method: "Batch/WatchBatchV1NamespacedCronJobList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/watch/namespaces/{namespace}/cronjobs")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1394,6 +1422,7 @@ pub fn watch_batch_v1_namespaced_job(req: WatchBatchV1NamespacedJobRequest) -> I
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchBatchV1NamespacedJob", method: "Batch/WatchBatchV1NamespacedJob", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/watch/namespaces/{namespace}/jobs/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1447,6 +1476,7 @@ pub fn watch_batch_v1_namespaced_job_list(req: WatchBatchV1NamespacedJobListRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchBatchV1NamespacedJobList", method: "Batch/WatchBatchV1NamespacedJobList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/batch/v1/watch/namespaces/{namespace}/jobs")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

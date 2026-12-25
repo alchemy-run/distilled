@@ -33,6 +33,7 @@ pub fn associate_traffic_filter_associate(req: AssociateTrafficFilterAssociateRe
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.AssociateTrafficFilterAssociate", method: "Elastic/AssociateTrafficFilterAssociate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/associateTrafficFilter")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("rulesetId", distilled.told(req.ruleset_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => associate_traffic_filter_associate_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn create_create_and_associate_ip_filter(req: CreateCreateAndAssociateIPFilt
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.CreateCreateAndAssociateIPFilter", method: "Elastic/CreateCreateAndAssociateIPFilter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/createAndAssociateIPFilter")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("ips", distilled.told(req.ips)), ("name", distilled.told(req.name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_create_and_associate_ip_filter_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -106,6 +108,7 @@ pub fn create_create_and_associate_pl_filter(req: CreateCreateAndAssociatePLFilt
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.CreateCreateAndAssociatePLFilter", method: "Elastic/CreateCreateAndAssociatePLFilter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/createAndAssociatePLFilter")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("name", distilled.told(req.name)), ("privateEndpointGuid", distilled.told(req.private_endpoint_guid)), ("privateEndpointName", distilled.told(req.private_endpoint_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_create_and_associate_pl_filter_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -146,6 +149,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> CreateMonitorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.CreateMonitor", method: "Elastic/CreateMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_monitor_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -171,6 +175,7 @@ pub fn delete_detach_and_delete_traffic_filter(req: DeleteDetachAndDeleteTraffic
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.DeleteDetachAndDeleteTrafficFilter", method: "Elastic/DeleteDetachAndDeleteTrafficFilter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/detachAndDeleteTrafficFilter")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("rulesetId", distilled.told(req.ruleset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -199,6 +204,7 @@ pub fn delete_monitor(req: DeleteMonitorRequest) -> DeleteMonitorResponse
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elastic.DeleteMonitor", method: "Elastic/DeleteMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_monitor_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -229,6 +235,7 @@ pub fn delete_monitored_subscription(req: DeleteMonitoredSubscriptionRequest) ->
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elastic.DeleteMonitoredSubscription", method: "Elastic/DeleteMonitoredSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/monitoredSubscriptions/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_monitored_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -252,6 +259,7 @@ pub fn delete_open_ai(req: DeleteOpenAIRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elastic.DeleteOpenAI", method: "Elastic/DeleteOpenAI", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/openAIIntegrations/{integrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.integration_name", .Str(req.integration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("integrationName", distilled.to_value(req.integration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -282,6 +290,7 @@ pub fn delete_tag_rule(req: DeleteTagRuleRequest) -> DeleteTagRuleResponse
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elastic.DeleteTagRule", method: "Elastic/DeleteTagRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/tagRules/{ruleSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("ruleSetName", distilled.to_value(req.rule_set_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_tag_rule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -307,6 +316,7 @@ pub fn delete_traffic_filter(req: DeleteTrafficFilterRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.DeleteTrafficFilter", method: "Elastic/DeleteTrafficFilter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/deleteTrafficFilter")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("rulesetId", distilled.told(req.ruleset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -339,6 +349,7 @@ pub fn external_user_create_or_update(req: ExternalUserCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.ExternalUserCreateOrUpdate", method: "Elastic/ExternalUserCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/createOrUpdateExternalUser")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExternalUserCreationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -361,6 +372,7 @@ pub fn get_billing_info(req: GetBillingInfoRequest) -> BillingInfoResponse
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.GetBillingInfo", method: "Elastic/GetBillingInfo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/getBillingInfo")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<BillingInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -382,6 +394,7 @@ pub fn get_monitor(req: GetMonitorRequest) -> GetMonitorResponse
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elastic.GetMonitor", method: "Elastic/GetMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -405,6 +418,7 @@ pub fn get_monitored_subscription(req: GetMonitoredSubscriptionRequest) -> GetMo
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elastic.GetMonitoredSubscription", method: "Elastic/GetMonitoredSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/monitoredSubscriptions/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMonitoredSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -427,6 +441,7 @@ pub fn get_open_ai(req: GetOpenAIRequest) -> GetOpenAIResponse
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elastic.GetOpenAI", method: "Elastic/GetOpenAI", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/openAIIntegrations/{integrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.integration_name", .Str(req.integration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("integrationName", distilled.to_value(req.integration_name))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOpenAIResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -451,6 +466,7 @@ pub fn get_open_ai_status(req: GetOpenAIStatusRequest) -> OpenAIIntegrationStatu
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.GetOpenAIStatus", method: "Elastic/GetOpenAIStatus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/openAIIntegrations/{integrationName}/getStatus")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.integration_name", .Str(req.integration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("integrationName", distilled.to_value(req.integration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OpenAIIntegrationStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -476,6 +492,7 @@ pub fn get_organization_api_key(req: GetOrganizationApiKeyRequest) -> UserApiKey
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.GetOrganizationApiKey", method: "Elastic/GetOrganizationApiKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Elastic/getOrganizationApiKey")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserApiKeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -495,6 +512,7 @@ pub fn get_organization_elastic_to_azure_subscription_mapping(req: GetOrganizati
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.GetOrganizationElasticToAzureSubscriptionMapping", method: "Elastic/GetOrganizationElasticToAzureSubscriptionMapping", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Elastic/getElasticOrganizationToAzureSubscriptionMapping")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ElasticOrganizationToAzureSubscriptionMappingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -517,6 +535,7 @@ pub fn get_tag_rule(req: GetTagRuleRequest) -> GetTagRuleResponse
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elastic.GetTagRule", method: "Elastic/GetTagRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/tagRules/{ruleSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("ruleSetName", distilled.to_value(req.rule_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTagRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -539,6 +558,7 @@ pub fn list_all_traffic_filters(req: ListAllTrafficFiltersRequest) -> ElasticTra
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.ListAllTrafficFilters", method: "Elastic/ListAllTrafficFilters", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/listAllTrafficFilters")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ElasticTrafficFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -562,6 +582,7 @@ pub fn list_connected_partner_resources(req: ListConnectedPartnerResourcesReques
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListConnectedPartnerResources", method: "Elastic/ListConnectedPartnerResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/listConnectedPartnerResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectedPartnerResourcesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -618,6 +639,7 @@ pub fn list_deployment_info(req: ListDeploymentInfoRequest) -> DeploymentInfoRes
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.ListDeploymentInfo", method: "Elastic/ListDeploymentInfo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/listDeploymentInfo")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -639,6 +661,7 @@ pub fn list_elastic_versions(req: ListElasticVersionsRequest) -> ElasticVersions
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListElasticVersions", method: "Elastic/ListElasticVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Elastic/elasticVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("region", distilled.to_value(req.r#region)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ElasticVersionsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -695,6 +718,7 @@ pub fn list_list_associated_traffic_filters(req: ListListAssociatedTrafficFilter
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.ListListAssociatedTrafficFilters", method: "Elastic/ListListAssociatedTrafficFilters", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/listAssociatedTrafficFilters")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ElasticTrafficFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -716,6 +740,7 @@ pub fn list_monitor_by_resource_group(req: ListMonitorByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListMonitorByResourceGroup", method: "Elastic/ListMonitorByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ElasticMonitorResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -773,6 +798,7 @@ pub fn list_monitored_resources(req: ListMonitoredResourcesRequest) -> Monitored
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListMonitoredResources", method: "Elastic/ListMonitoredResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/listMonitoredResources")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MonitoredResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -830,6 +856,7 @@ pub fn list_monitored_subscriptions(req: ListMonitoredSubscriptionsRequest) -> M
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListMonitoredSubscriptions", method: "Elastic/ListMonitoredSubscriptions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/monitoredSubscriptions")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MonitoredSubscriptionPropertiesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -883,6 +910,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> ElasticMonitorResourceListResp
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListMonitors", method: "Elastic/ListMonitors", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.Elastic/monitors")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ElasticMonitorResourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -940,6 +968,7 @@ pub fn list_open_ai(req: ListOpenAIRequest) -> OpenAIIntegrationRPModelListRespo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListOpenAI", method: "Elastic/ListOpenAI", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/openAIIntegrations")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], ["key"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OpenAIIntegrationRPModelListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -990,6 +1019,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListOperations", method: "Elastic/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Elastic/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1047,6 +1077,7 @@ pub fn list_tag_rules(req: ListTagRulesRequest) -> MonitoringTagRulesListRespons
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListTagRules", method: "Elastic/ListTagRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/tagRules")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MonitoringTagRulesListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1104,6 +1135,7 @@ pub fn list_vm_host(req: ListVMHostRequest) -> VMHostListResponse
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-06-01")? }
     let op = described(distilled.Operation { name: "Elastic.ListVMHost", method: "Elastic/ListVMHost", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/listVMHost")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VMHostListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1173,6 +1205,7 @@ pub fn monitor_upgrade(req: MonitorUpgradeRequest) -> MonitorUpgradeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.MonitorUpgrade", method: "Elastic/MonitorUpgrade", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/upgrade")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => monitor_upgrade_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1202,6 +1235,7 @@ pub fn open_ai_create_or_update(req: OpenAICreateOrUpdateRequest) -> OpenAICreat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.OpenAICreateOrUpdate", method: "Elastic/OpenAICreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/openAIIntegrations/{integrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.integration_name", .Str(req.integration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("integrationName", distilled.to_value(req.integration_name))], ["key"], ["key"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OpenAICreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1240,6 +1274,7 @@ pub fn organizations_resubscribe(req: OrganizationsResubscribeRequest) -> Organi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.OrganizationsResubscribe", method: "Elastic/OrganizationsResubscribe", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/resubscribe")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => organizations_resubscribe_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1269,6 +1304,7 @@ pub fn tag_rules_create_or_update(req: TagRulesCreateOrUpdateRequest) -> TagRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.TagRulesCreateOrUpdate", method: "Elastic/TagRulesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/tagRules/{ruleSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.rule_set_name", .Str(req.rule_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("ruleSetName", distilled.to_value(req.rule_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TagRulesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1301,6 +1337,7 @@ pub fn update_detach_traffic_filter(req: UpdateDetachTrafficFilterRequest) -> Up
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.UpdateDetachTrafficFilter", method: "Elastic/UpdateDetachTrafficFilter", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/detachTrafficFilter")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("rulesetId", distilled.told(req.ruleset_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_detach_traffic_filter_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1335,6 +1372,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> UpdateMonitorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.UpdateMonitor", method: "Elastic/UpdateMonitor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_monitor_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1372,6 +1410,7 @@ pub fn update_monitored_subscription(req: UpdateMonitoredSubscriptionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.UpdateMonitoredSubscription", method: "Elastic/UpdateMonitoredSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/monitoredSubscriptions/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_monitored_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1409,6 +1448,7 @@ pub fn update_monitored_subscriptions_createor(req: UpdateMonitoredSubscriptions
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.UpdateMonitoredSubscriptionsCreateor", method: "Elastic/UpdateMonitoredSubscriptionsCreateor", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/monitoredSubscriptions/{configurationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone())), ("azure.configuration_name", .Str(req.configuration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name)), ("configurationName", distilled.to_value(req.configuration_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_monitored_subscriptions_createor_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1438,6 +1478,7 @@ pub fn update_vm_collection(req: UpdateVMCollectionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elastic.UpdateVMCollection", method: "Elastic/UpdateVMCollection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/vmCollectionUpdate")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1460,6 +1501,7 @@ pub fn upgradable_versions_details(req: UpgradableVersionsDetailsRequest) -> Upg
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.UpgradableVersionsDetails", method: "Elastic/UpgradableVersionsDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/listUpgradableVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpgradableVersionsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1482,6 +1524,7 @@ pub fn vm_ingestion_details(req: VMIngestionDetailsRequest) -> VMIngestionDetail
     distilled.push_query(mut target, "api-version", "2025-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Elastic.VMIngestionDetails", method: "Elastic/VMIngestionDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Elastic/monitors/{monitorName}/vmIngestionDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.Elastic")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.monitor_name", .Str(req.monitor_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("monitorName", distilled.to_value(req.monitor_name))], [], ["ingestionKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VMIngestionDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

@@ -4,12 +4,12 @@ namespace aws.iam
 /// Where the service is in the caller's region.
 pub fn endpoint() -> distilled.Endpoint needs { aws.Credentials } fails { distilled.CredentialsError } {
     let at = aws.current_region()?
-    if at.starts_with("us-gov-") || at == "aws-us-gov-global" { return aws.endpoint_at("iam", "https://iam.us-gov.amazonaws.com", "us-gov-west-1")? }
-    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.endpoint_at("iam", "https://iam.cn-north-1.amazonaws.com.cn", "cn-north-1")? }
-    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.endpoint_at("iam", "https://iam.us-iso-east-1.c2s.ic.gov", "us-iso-east-1")? }
-    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.endpoint_at("iam", "https://iam.us-isob-east-1.sc2s.sgov.gov", "us-isob-east-1")? }
-    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.endpoint_at("iam", "https://iam.us-isof-south-1.csp.hci.ic.gov", "us-isof-south-1")? }
-    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.endpoint_at("iam", "https://iam.eu-isoe-west-1.cloud.adc-e.uk", "eu-isoe-west-1")? }
-    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.endpoint_at("iam", "https://iam.eusc-de-east-1.amazonaws.eu", "eusc-de-east-1")? }
-    aws.endpoint_at("iam", "https://iam.amazonaws.com", "us-east-1")?
+    if at.starts_with("us-gov-") || at == "aws-us-gov-global" { return aws.query(aws.endpoint_at("iam", "https://iam.us-gov.amazonaws.com", "us-gov-west-1")?) }
+    if at.starts_with("cn-") || at == "aws-cn-global" { return aws.query(aws.endpoint_at("iam", "https://iam.cn-north-1.amazonaws.com.cn", "cn-north-1")?) }
+    if at.starts_with("us-iso-") || at == "aws-iso-global" { return aws.query(aws.endpoint_at("iam", "https://iam.us-iso-east-1.c2s.ic.gov", "us-iso-east-1")?) }
+    if at.starts_with("us-isob-") || at == "aws-iso-b-global" { return aws.query(aws.endpoint_at("iam", "https://iam.us-isob-east-1.sc2s.sgov.gov", "us-isob-east-1")?) }
+    if at.starts_with("us-isof-") || at == "aws-iso-f-global" { return aws.query(aws.endpoint_at("iam", "https://iam.us-isof-south-1.csp.hci.ic.gov", "us-isof-south-1")?) }
+    if at.starts_with("eu-isoe-") || at == "aws-iso-e-global" { return aws.query(aws.endpoint_at("iam", "https://iam.eu-isoe-west-1.cloud.adc-e.uk", "eu-isoe-west-1")?) }
+    if at.starts_with("eusc-") || at == "aws-eusc-global" { return aws.query(aws.endpoint_at("iam", "https://iam.eusc-de-east-1.amazonaws.eu", "eusc-de-east-1")?) }
+    aws.query(aws.endpoint_at("iam", "https://iam.amazonaws.com", "us-east-1")?)
 }

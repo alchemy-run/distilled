@@ -23,6 +23,7 @@ pub fn create_bulk_import(req: CreateBulkImportRequest) -> APIEntitiesBulkImport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateBulkImport", method: "GitLabImports/CreateBulkImport", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/bulk_imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBulkImport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn create_bulk_import_cancel(req: CreateBulkImportCancelRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/bulk_imports/{import_id}/cancel"))]
     distilled.set_fact(mut facts, "gitlab.import_id", .Int(req.import_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateBulkImportCancel", method: "GitLabImports/CreateBulkImportCancel", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("import_id", distilled.to_value(req.import_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBulkImport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn create_import_github_gist(req: CreateImportGithubGistRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateImportGithubGist", method: "GitLabImports/CreateImportGithubGist", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/import/github/gists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["personal_access_token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn get_bulk_import(req: GetBulkImportRequest) -> APIEntitiesBulkImport
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/bulk_imports/{import_id}"))]
     distilled.set_fact(mut facts, "gitlab.import_id", .Int(req.import_id))
     let op = described(distilled.Operation { name: "Gitlab.GetBulkImport", method: "GitLabImports/GetBulkImport", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("import_id", distilled.to_value(req.import_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBulkImport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -115,6 +119,7 @@ priv fn get_bulk_import_entities_linked(req: GetBulkImportEntitiesRequest) -> (V
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/bulk_imports/{import_id}/entities"))]
     distilled.set_fact(mut facts, "gitlab.import_id", .Int(req.import_id))
     let op = described(distilled.Operation { name: "Gitlab.GetBulkImportEntities", method: "GitLabImports/GetBulkImportEntities", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("import_id", distilled.to_value(req.import_id)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_bulk_import_entities_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -178,6 +183,7 @@ pub fn get_bulk_import_entity(req: GetBulkImportEntityRequest) -> APIEntitiesBul
     distilled.set_fact(mut facts, "gitlab.import_id", .Int(req.import_id))
     distilled.set_fact(mut facts, "gitlab.entity_id", .Int(req.entity_id))
     let op = described(distilled.Operation { name: "Gitlab.GetBulkImportEntity", method: "GitLabImports/GetBulkImportEntity", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("import_id", distilled.to_value(req.import_id)), ("entity_id", distilled.to_value(req.entity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBulkImportsEntity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -200,6 +206,7 @@ pub fn get_bulk_import_entity_failures(req: GetBulkImportEntityFailuresRequest) 
     distilled.set_fact(mut facts, "gitlab.import_id", .Int(req.import_id))
     distilled.set_fact(mut facts, "gitlab.entity_id", .Int(req.entity_id))
     let op = described(distilled.Operation { name: "Gitlab.GetBulkImportEntityFailures", method: "GitLabImports/GetBulkImportEntityFailures", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("import_id", distilled.to_value(req.import_id)), ("entity_id", distilled.to_value(req.entity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesBulkImportsEntityFailure>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -230,6 +237,7 @@ priv fn get_bulk_imports_linked(req: GetBulkImportsRequest) -> (Vec<APIEntitiesB
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetBulkImports", method: "GitLabImports/GetBulkImports", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/bulk_imports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_bulk_imports_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -301,6 +309,7 @@ priv fn get_bulk_imports_entities_linked(req: GetBulkImportsEntitiesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetBulkImportsEntities", method: "GitLabImports/GetBulkImportsEntities", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/bulk_imports/entities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_bulk_imports_entities_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

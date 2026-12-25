@@ -32,6 +32,7 @@ pub fn assign_subscriber_plan(req: AssignSubscriberPlanRequest) -> SubscriberRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.AssignSubscriberPlan", method: "UniFiCarrierFabric/AssignSubscriberPlan", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/subscribers/{id}/plan")), ("unifi.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => assign_subscriber_plan_match(f) }, { res, mode => distilled.json_body<SubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn attach_subscriber_host(req: AttachSubscriberHostRequest) -> HostLinkRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.AttachSubscriberHost", method: "UniFiCarrierFabric/AttachSubscriberHost", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/subscribers/{id}/host")), ("unifi.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_subscriber_host_match(f) }, { res, mode => distilled.json_body<HostLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn create_subscriber(req: CreateSubscriberRequest) -> SubscriberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.CreateSubscriber", method: "UniFiCarrierFabric/CreateSubscriber", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/subscribers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscriber_match(f) }, { res, mode => distilled.json_body<SubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +155,7 @@ pub fn detach_subscriber_host(req: DetachSubscriberHostRequest) -> HostLinkRespo
     target.push("/host")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Unifi.DetachSubscriberHost", method: "UniFiCarrierFabric/DetachSubscriberHost", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/subscribers/{id}/host")), ("unifi.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_subscriber_host_match(f) }, { res, mode => distilled.json_body<HostLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +184,7 @@ pub fn get_service_plan(req: GetServicePlanRequest) -> ServicePlanResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetServicePlan", method: "UniFiCarrierFabric/GetServicePlan", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/service-plans/{id}")), ("unifi.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_plan_match(f) }, { res, mode => distilled.json_body<ServicePlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +213,7 @@ pub fn get_subscriber(req: GetSubscriberRequest) -> SubscriberResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.GetSubscriber", method: "UniFiCarrierFabric/GetSubscriber", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/subscribers/{id}")), ("unifi.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscriber_match(f) }, { res, mode => distilled.json_body<SubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +239,7 @@ pub fn list_service_plans(req: ListServicePlansRequest) -> ServicePlanListRespon
     let target: str = "/v1/carrier/service-plans"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListServicePlans", method: "UniFiCarrierFabric/ListServicePlans", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/service-plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_plans_match(f) }, { res, mode => distilled.json_body<ServicePlanListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +280,7 @@ pub fn list_subscribers(req: ListSubscribersRequest) -> SubscriberListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Unifi.ListSubscribers", method: "UniFiCarrierFabric/ListSubscribers", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/subscribers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("sort", distilled.told(req.sort)), ("planId", distilled.told(req.plan_id)), ("suspended", distilled.told(req.suspended))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscribers_match(f) }, { res, mode => distilled.json_body<SubscriberListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +343,7 @@ pub fn resume_subscriber(req: ResumeSubscriberRequest) -> SubscriberResponse
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Unifi.ResumeSubscriber", method: "UniFiCarrierFabric/ResumeSubscriber", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/subscribers/{id}/resume")), ("unifi.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_subscriber_match(f) }, { res, mode => distilled.json_body<SubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +379,7 @@ pub fn suspend_subscriber(req: SuspendSubscriberRequest) -> SubscriberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.SuspendSubscriber", method: "UniFiCarrierFabric/SuspendSubscriber", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/subscribers/{id}/suspend")), ("unifi.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => suspend_subscriber_match(f) }, { res, mode => distilled.json_body<SubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +421,7 @@ pub fn update_subscriber(req: UpdateSubscriberRequest) -> SubscriberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Unifi.UpdateSubscriber", method: "UniFiCarrierFabric/UpdateSubscriber", system: "unifi-api", attributes: [("url.template", .Str("/v1/carrier/subscribers/{id}")), ("unifi.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscriber_match(f) }, { res, mode => distilled.json_body<SubscriberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

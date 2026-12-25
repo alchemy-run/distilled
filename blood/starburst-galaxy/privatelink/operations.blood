@@ -23,6 +23,7 @@ pub fn get_private_link(req: GetPrivateLinkRequest) -> Privatelink
     distilled.push_label(mut target, "privatelinkId", req.privatelink_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.GetPrivateLink", method: "PrivatelinkService/GetPrivateLink", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/privatelink/{privatelinkId}")), ("starburst_galaxy.privatelink_id", .Str(req.privatelink_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privatelinkId", distilled.to_value(req.privatelink_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_private_link_match(f) }, { res, mode => distilled.json_body<Privatelink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn list_private_links(req: ListPrivateLinksRequest) -> PaginatedPrivatelink
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "StarburstGalaxy.ListPrivateLinks", method: "PrivatelinkService/ListPrivateLinks", system: "starburst-galaxy-api", attributes: [("url.template", .Str("/public/api/v1/privatelink"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_private_links_match(f) }, { res, mode => distilled.json_body<PaginatedPrivatelink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

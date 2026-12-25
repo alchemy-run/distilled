@@ -46,6 +46,7 @@ pub fn create_rescore_execution_plan(req: CreateRescoreExecutionPlanRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KendraRanking.CreateRescoreExecutionPlan", method: "KendraRanking/CreateRescoreExecutionPlan", system: "aws-api", attributes: [("url.template", .Str("/rescore-execution-plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rescore_execution_plan_match(f) }, { res, mode => distilled.json_body<CreateRescoreExecutionPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn delete_rescore_execution_plan(req: DeleteRescoreExecutionPlanRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KendraRanking.DeleteRescoreExecutionPlan", method: "KendraRanking/DeleteRescoreExecutionPlan", system: "aws-api", attributes: [("url.template", .Str("/rescore-execution-plans/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rescore_execution_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -129,6 +131,7 @@ pub fn describe_rescore_execution_plan(req: DescribeRescoreExecutionPlanRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KendraRanking.DescribeRescoreExecutionPlan", method: "KendraRanking/DescribeRescoreExecutionPlan", system: "aws-api", attributes: [("url.template", .Str("/rescore-execution-plans/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_rescore_execution_plan_match(f) }, { res, mode => distilled.json_body<DescribeRescoreExecutionPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn list_rescore_execution_plans(req: ListRescoreExecutionPlansRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KendraRanking.ListRescoreExecutionPlans", method: "KendraRanking/ListRescoreExecutionPlans", system: "aws-api", attributes: [("url.template", .Str("/rescore-execution-plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rescore_execution_plans_match(f) }, { res, mode => distilled.json_body<ListRescoreExecutionPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +228,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KendraRanking.ListTagsForResource", method: "KendraRanking/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +273,7 @@ pub fn rescore(req: RescoreRequest) -> RescoreResult
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KendraRanking.Rescore", method: "KendraRanking/Rescore", system: "aws-api", attributes: [("url.template", .Str("/rescore-execution-plans/{RescoreExecutionPlanId}/rescore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rescore_match(f) }, { res, mode => distilled.json_body<RescoreResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +317,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KendraRanking.TagResource", method: "KendraRanking/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +359,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KendraRanking.UntagResource", method: "KendraRanking/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +407,7 @@ pub fn update_rescore_execution_plan(req: UpdateRescoreExecutionPlanRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KendraRanking.UpdateRescoreExecutionPlan", method: "KendraRanking/UpdateRescoreExecutionPlan", system: "aws-api", attributes: [("url.template", .Str("/rescore-execution-plans/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rescore_execution_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -17,6 +17,7 @@ pub fn bulk_delete_advanced_dns_protection_config_dns_protection_rules(req: Bulk
     target.push("/magic/advanced_dns_protection/configs/dns_protection/rules")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRules", method: "MagicTransit/BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRules", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn bulk_delete_advanced_tcp_protection_config_allowlist(req: BulkDeleteAdvan
     target.push("/magic/advanced_tcp_protection/configs/allowlist")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteAdvancedTcpProtectionConfigAllowlist", method: "MagicTransit/BulkDeleteAdvancedTcpProtectionConfigAllowlist", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -49,6 +51,7 @@ pub fn bulk_delete_advanced_tcp_protection_config_prefixes(req: BulkDeleteAdvanc
     target.push("/magic/advanced_tcp_protection/configs/prefixes")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteAdvancedTcpProtectionConfigPrefixes", method: "MagicTransit/BulkDeleteAdvancedTcpProtectionConfigPrefixes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -65,6 +68,7 @@ pub fn bulk_delete_advanced_tcp_protection_config_syn_protection_filters(req: Bu
     target.push("/magic/advanced_tcp_protection/configs/syn_protection/filters")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteAdvancedTcpProtectionConfigSynProtectionFilters", method: "MagicTransit/BulkDeleteAdvancedTcpProtectionConfigSynProtectionFilters", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -81,6 +85,7 @@ pub fn bulk_delete_advanced_tcp_protection_config_syn_protection_rules(req: Bulk
     target.push("/magic/advanced_tcp_protection/configs/syn_protection/rules")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteAdvancedTcpProtectionConfigSynProtectionRules", method: "MagicTransit/BulkDeleteAdvancedTcpProtectionConfigSynProtectionRules", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -97,6 +102,7 @@ pub fn bulk_delete_advanced_tcp_protection_config_tcp_flow_protection_filters(re
     target.push("/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilters", method: "MagicTransit/BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilters", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -113,6 +119,7 @@ pub fn bulk_delete_advanced_tcp_protection_config_tcp_flow_protection_rules(req:
     target.push("/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRules", method: "MagicTransit/BulkDeleteAdvancedTcpProtectionConfigTcpFlowProtectionRules", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -135,6 +142,7 @@ pub fn bulk_delete_routes(req: BulkDeleteRoutesRequest) -> BulkDeleteRoutesRespo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteRoutes", method: "MagicTransit/BulkDeleteRoutes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/routes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -163,6 +171,7 @@ pub fn bulk_set_ipsec_tunnel_psk(req: BulkSetIpsecTunnelPskRequest) -> BulkSetIp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkSetIpsecTunnelPsk", method: "MagicTransit/BulkSetIpsecTunnelPsk", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/ipsec_tunnels/psk")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("validate_only", distilled.told(req.validate_only))], ["psk"], ["psk"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkSetIpsecTunnelPskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -185,6 +194,7 @@ pub fn bulk_update_cf_interconnects(req: BulkUpdateCfInterconnectsRequest) -> Bu
     }
     let call = distilled.Call { method: http.Method.Put, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.BulkUpdateCfInterconnects", method: "MagicTransit/BulkUpdateCfInterconnects", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf_interconnects")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkUpdateCfInterconnectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -206,6 +216,7 @@ pub fn bulk_update_gre_tunnels(req: BulkUpdateGreTunnelsRequest) -> BulkUpdateGr
     }
     let call = distilled.Call { method: http.Method.Put, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.BulkUpdateGreTunnels", method: "MagicTransit/BulkUpdateGreTunnels", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/gre_tunnels")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkUpdateGreTunnelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -228,6 +239,7 @@ pub fn bulk_update_ipsec_tunnels(req: BulkUpdateIpsecTunnelsRequest) -> BulkUpda
     }
     let call = distilled.Call { method: http.Method.Put, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.BulkUpdateIpsecTunnels", method: "MagicTransit/BulkUpdateIpsecTunnels", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/ipsec_tunnels")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkUpdateIpsecTunnelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -252,6 +264,7 @@ pub fn bulk_update_routes(req: BulkUpdateRoutesRequest) -> BulkUpdateRoutesRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkUpdateRoutes", method: "MagicTransit/BulkUpdateRoutes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/routes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkUpdateRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -280,6 +293,7 @@ pub fn create_advanced_dns_protection_config_dns_protection_rule(req: CreateAdva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAdvancedDnsProtectionConfigDnsProtectionRule", method: "MagicTransit/CreateAdvancedDnsProtectionConfigDnsProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateAdvancedDnsProtectionConfigDnsProtectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -310,6 +324,7 @@ pub fn create_advanced_tcp_protection_config_allowlist(req: CreateAdvancedTcpPro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAdvancedTcpProtectionConfigAllowlist", method: "MagicTransit/CreateAdvancedTcpProtectionConfigAllowlist", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advanced_tcp_protection_config_allowlist_match(f) }, { res, mode => distilled.json_body<CreateAdvancedTcpProtectionConfigAllowlistResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +353,7 @@ pub fn create_advanced_tcp_protection_config_prefix(req: CreateAdvancedTcpProtec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAdvancedTcpProtectionConfigPrefix", method: "MagicTransit/CreateAdvancedTcpProtectionConfigPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateAdvancedTcpProtectionConfigPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -357,6 +373,7 @@ pub fn create_advanced_tcp_protection_config_prefix_bulk(req: CreateAdvancedTcpP
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAdvancedTcpProtectionConfigPrefixBulk", method: "MagicTransit/CreateAdvancedTcpProtectionConfigPrefixBulk", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/bulk")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AdvancedDdosProtectionPrefix>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -386,6 +403,7 @@ pub fn create_advanced_tcp_protection_config_syn_protection_filter(req: CreateAd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAdvancedTcpProtectionConfigSynProtectionFilter", method: "MagicTransit/CreateAdvancedTcpProtectionConfigSynProtectionFilter", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advanced_tcp_protection_config_syn_protection_filter_match(f) }, { res, mode => distilled.json_body<CreateAdvancedTcpProtectionConfigSynProtectionFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +441,7 @@ pub fn create_advanced_tcp_protection_config_syn_protection_rule(req: CreateAdva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAdvancedTcpProtectionConfigSynProtectionRule", method: "MagicTransit/CreateAdvancedTcpProtectionConfigSynProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advanced_tcp_protection_config_syn_protection_rule_match(f) }, { res, mode => distilled.json_body<CreateAdvancedTcpProtectionConfigSynProtectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +475,7 @@ pub fn create_advanced_tcp_protection_config_tcp_flow_protection_filter(req: Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilter", method: "MagicTransit/CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilter", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advanced_tcp_protection_config_tcp_flow_protection_filter_match(f) }, { res, mode => distilled.json_body<CreateAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +512,7 @@ pub fn create_advanced_tcp_protection_config_tcp_flow_protection_rule(req: Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateAdvancedTcpProtectionConfigTcpFlowProtectionRule", method: "MagicTransit/CreateAdvancedTcpProtectionConfigTcpFlowProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_advanced_tcp_protection_config_tcp_flow_protection_rule_match(f) }, { res, mode => distilled.json_body<CreateAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -529,6 +550,7 @@ pub fn create_app(req: CreateAppRequest) -> CreateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateApp", method: "MagicTransit/CreateApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_app_match(f) }, { res, mode => distilled.json_body<CreateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +576,7 @@ pub fn create_cf1_site(req: CreateCf1SiteRequest) -> Option<Vec<Cf1Site>>
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCf1Site", method: "MagicTransit/CreateCf1Site", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf1_sites")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Cf1Site>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -575,6 +598,7 @@ pub fn create_cf1_site_ramp(req: CreateCf1SiteRampRequest) -> Option<Vec<Cf1Site
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateCf1SiteRamp", method: "MagicTransit/CreateCf1SiteRamp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cf1_site_id", .Str(req.cf1_site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf1_site_id", distilled.to_value(req.cf1_site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Cf1SiteRamp>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -618,6 +642,7 @@ pub fn create_gre_tunnel(req: CreateGreTunnelRequest) -> CreateGreTunnelResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateGreTunnel", method: "MagicTransit/CreateGreTunnel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/gre_tunnels")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gre_tunnel_match(f) }, { res, mode => distilled.json_body<CreateGreTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +692,7 @@ pub fn create_ipsec_tunnel(req: CreateIpsecTunnelRequest) -> CreateIpsecTunnelRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateIpsecTunnel", method: "MagicTransit/CreateIpsecTunnel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/ipsec_tunnels")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], ["psk"], [], []) }
     match move distilled.execute(op, to, call, { f => create_ipsec_tunnel_match(f) }, { res, mode => distilled.json_body<CreateIpsecTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +727,7 @@ pub fn create_pcap(req: CreatePcapRequest) -> Option<CreatePcapResponseResult>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePcap", method: "MagicTransit/CreatePcap", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pcaps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<CreatePcapResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -723,6 +750,7 @@ pub fn create_pcap_ownership(req: CreatePcapOwnershipRequest) -> CreatePcapOwner
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreatePcapOwnership", method: "MagicTransit/CreatePcapOwnership", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pcaps/ownership")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreatePcapOwnershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -747,6 +775,7 @@ pub fn create_redundancy_group(req: CreateRedundancyGroupRequest) -> CreateRedun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRedundancyGroup", method: "MagicTransit/CreateRedundancyGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/redundancy_groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateRedundancyGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -781,6 +810,7 @@ pub fn create_route(req: CreateRouteRequest) -> CreateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateRoute", method: "MagicTransit/CreateRoute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/routes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_route_match(f) }, { res, mode => distilled.json_body<CreateRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +849,7 @@ pub fn create_site(req: CreateSiteRequest) -> CreateSiteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSite", method: "MagicTransit/CreateSite", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_site_match(f) }, { res, mode => distilled.json_body<CreateSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -861,6 +892,7 @@ pub fn create_site_acl(req: CreateSiteAclRequest) -> CreateSiteAclResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSiteAcl", method: "MagicTransit/CreateSiteAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/acls")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_site_acl_match(f) }, { res, mode => distilled.json_body<CreateSiteAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +926,7 @@ pub fn create_site_app_configuration(req: CreateSiteAppConfigurationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSiteAppConfiguration", method: "MagicTransit/CreateSiteAppConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/app_configs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<AppConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -936,6 +969,7 @@ pub fn create_site_lan(req: CreateSiteLanRequest) -> Option<Vec<MagicLan>>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSiteLan", method: "MagicTransit/CreateSiteLan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/lans")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_site_lan_match(f) }, { res, mode => distilled.json_body<Option<Vec<MagicLan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -969,6 +1003,7 @@ pub fn create_site_netflow_config(req: CreateSiteNetflowConfigRequest) -> Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSiteNetflowConfig", method: "MagicTransit/CreateSiteNetflowConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/netflow_config")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateSiteNetflowConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1008,6 +1043,7 @@ pub fn create_site_wan(req: CreateSiteWanRequest) -> Option<Vec<MagicWan>>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSiteWan", method: "MagicTransit/CreateSiteWan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/wans")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_site_wan_match(f) }, { res, mode => distilled.json_body<Option<Vec<MagicWan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1066,7 @@ pub fn delete_advanced_dns_protection_config_dns_protection_rule(req: DeleteAdva
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAdvancedDnsProtectionConfigDnsProtectionRule", method: "MagicTransit/DeleteAdvancedDnsProtectionConfigDnsProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1054,6 +1091,7 @@ pub fn delete_advanced_tcp_protection_config_allowlist_prefix(req: DeleteAdvance
     distilled.push_label(mut target, "prefix_id", req.prefix_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAdvancedTcpProtectionConfigAllowlistPrefix", method: "MagicTransit/DeleteAdvancedTcpProtectionConfigAllowlistPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advanced_tcp_protection_config_allowlist_prefix_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1114,7 @@ pub fn delete_advanced_tcp_protection_config_prefix(req: DeleteAdvancedTcpProtec
     distilled.push_label(mut target, "prefix_id", req.prefix_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAdvancedTcpProtectionConfigPrefix", method: "MagicTransit/DeleteAdvancedTcpProtectionConfigPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1100,6 +1139,7 @@ pub fn delete_advanced_tcp_protection_config_syn_protection_filter(req: DeleteAd
     distilled.push_label(mut target, "filter_id", req.filter_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAdvancedTcpProtectionConfigSynProtectionFilter", method: "MagicTransit/DeleteAdvancedTcpProtectionConfigSynProtectionFilter", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filter_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advanced_tcp_protection_config_syn_protection_filter_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1169,7 @@ pub fn delete_advanced_tcp_protection_config_syn_protection_rule(req: DeleteAdva
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAdvancedTcpProtectionConfigSynProtectionRule", method: "MagicTransit/DeleteAdvancedTcpProtectionConfigSynProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advanced_tcp_protection_config_syn_protection_rule_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1159,6 +1200,7 @@ pub fn delete_advanced_tcp_protection_config_tcp_flow_protection_filter(req: Del
     distilled.push_label(mut target, "filter_id", req.filter_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilter", method: "MagicTransit/DeleteAdvancedTcpProtectionConfigTcpFlowProtectionFilter", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filter_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advanced_tcp_protection_config_tcp_flow_protection_filter_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1188,6 +1230,7 @@ pub fn delete_advanced_tcp_protection_config_tcp_flow_protection_rule(req: Delet
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteAdvancedTcpProtectionConfigTcpFlowProtectionRule", method: "MagicTransit/DeleteAdvancedTcpProtectionConfigTcpFlowProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_advanced_tcp_protection_config_tcp_flow_protection_rule_match(f) }, { res, mode => distilled.json_body<BulkDeleteAdvancedDnsProtectionConfigDnsProtectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1218,6 +1261,7 @@ pub fn delete_app(req: DeleteAppRequest) -> DeleteAppResponse
     distilled.push_label(mut target, "account_app_id", req.account_app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteApp", method: "MagicTransit/DeleteApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/apps/{account_app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.account_app_id", .Str(req.account_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("account_app_id", distilled.to_value(req.account_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_app_match(f) }, { res, mode => distilled.json_body<DeleteAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1241,6 +1285,7 @@ pub fn delete_cf1_site(req: DeleteCf1SiteRequest) -> DeleteCf1SiteResponse
     distilled.push_label(mut target, "cf1_site_id", req.cf1_site_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCf1Site", method: "MagicTransit/DeleteCf1Site", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cf1_site_id", .Str(req.cf1_site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf1_site_id", distilled.to_value(req.cf1_site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCf1SiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1260,6 +1305,7 @@ pub fn delete_cf1_site_ramp(req: DeleteCf1SiteRampRequest) -> DeleteCf1SiteRampR
     distilled.push_label(mut target, "ramp_id", req.ramp_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteCf1SiteRamp", method: "MagicTransit/DeleteCf1SiteRamp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps/{ramp_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cf1_site_id", .Str(req.cf1_site_id.clone())), ("cloudflare.ramp_id", .Str(req.ramp_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf1_site_id", distilled.to_value(req.cf1_site_id)), ("ramp_id", distilled.to_value(req.ramp_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteCf1SiteRampResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1289,6 +1335,7 @@ pub fn delete_gre_tunnel(req: DeleteGreTunnelRequest) -> DeleteGreTunnelResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteGreTunnel", method: "MagicTransit/DeleteGreTunnel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/gre_tunnels/{gre_tunnel_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gre_tunnel_id", .Str(req.gre_tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gre_tunnel_id", distilled.to_value(req.gre_tunnel_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gre_tunnel_match(f) }, { res, mode => distilled.json_body<DeleteGreTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1324,6 +1371,7 @@ pub fn delete_ipsec_tunnel(req: DeleteIpsecTunnelRequest) -> DeleteIpsecTunnelRe
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteIpsecTunnel", method: "MagicTransit/DeleteIpsecTunnel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ipsec_tunnel_id", .Str(req.ipsec_tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ipsec_tunnel_id", distilled.to_value(req.ipsec_tunnel_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ipsec_tunnel_match(f) }, { res, mode => distilled.json_body<DeleteIpsecTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1346,6 +1394,7 @@ pub fn delete_pcap_ownership(req: DeletePcapOwnershipRequest) -> ()
     distilled.push_label(mut target, "ownership_id", req.ownership_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePcapOwnership", method: "MagicTransit/DeletePcapOwnership", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pcaps/ownership/{ownership_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ownership_id", .Str(req.ownership_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ownership_id", distilled.to_value(req.ownership_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1364,6 +1413,7 @@ pub fn delete_redundancy_group(req: DeleteRedundancyGroupRequest) -> DeleteRedun
     distilled.push_label(mut target, "redundancy_group_id", req.redundancy_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRedundancyGroup", method: "MagicTransit/DeleteRedundancyGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/redundancy_groups/{redundancy_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.redundancy_group_id", .Str(req.redundancy_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("redundancy_group_id", distilled.to_value(req.redundancy_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteRedundancyGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1388,6 +1438,7 @@ pub fn delete_route(req: DeleteRouteRequest) -> DeleteRouteResponse
     distilled.push_label(mut target, "route_id", req.route_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteRoute", method: "MagicTransit/DeleteRoute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/routes/{route_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_route_match(f) }, { res, mode => distilled.json_body<DeleteRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1418,6 +1469,7 @@ pub fn delete_site(req: DeleteSiteRequest) -> DeleteSiteResponse
     distilled.push_label(mut target, "site_id", req.site_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSite", method: "MagicTransit/DeleteSite", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_site_match(f) }, { res, mode => distilled.json_body<DeleteSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1451,6 +1503,7 @@ pub fn delete_site_acl(req: DeleteSiteAclRequest) -> DeleteSiteAclResponse
     distilled.push_label(mut target, "acl_id", req.acl_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSiteAcl", method: "MagicTransit/DeleteSiteAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_site_acl_match(f) }, { res, mode => distilled.json_body<DeleteSiteAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1476,6 +1529,7 @@ pub fn delete_site_app_configuration(req: DeleteSiteAppConfigurationRequest) -> 
     distilled.push_label(mut target, "app_config_id", req.app_config_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSiteAppConfiguration", method: "MagicTransit/DeleteSiteAppConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/app_configs/{app_config_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.app_config_id", .Str(req.app_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("app_config_id", distilled.to_value(req.app_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<AppConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1503,6 +1557,7 @@ pub fn delete_site_lan(req: DeleteSiteLanRequest) -> DeleteSiteLanResponse
     distilled.push_label(mut target, "lan_id", req.lan_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSiteLan", method: "MagicTransit/DeleteSiteLan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.lan_id", .Str(req.lan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("lan_id", distilled.to_value(req.lan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_site_lan_match(f) }, { res, mode => distilled.json_body<DeleteSiteLanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1527,6 +1582,7 @@ pub fn delete_site_netflow_config(req: DeleteSiteNetflowConfigRequest) -> Delete
     target.push("/netflow_config")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSiteNetflowConfig", method: "MagicTransit/DeleteSiteNetflowConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/netflow_config")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSiteNetflowConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1554,6 +1610,7 @@ pub fn delete_site_wan(req: DeleteSiteWanRequest) -> DeleteSiteWanResponse
     distilled.push_label(mut target, "wan_id", req.wan_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSiteWan", method: "MagicTransit/DeleteSiteWan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.wan_id", .Str(req.wan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("wan_id", distilled.to_value(req.wan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_site_wan_match(f) }, { res, mode => distilled.json_body<DeleteSiteWanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1652,7 @@ pub fn edit_app(req: EditAppRequest) -> EditAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditApp", method: "MagicTransit/EditApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/apps/{account_app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.account_app_id", .Str(req.account_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("account_app_id", distilled.to_value(req.account_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_app_match(f) }, { res, mode => distilled.json_body<EditAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1637,6 +1695,7 @@ pub fn edit_site(req: EditSiteRequest) -> EditSiteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSite", method: "MagicTransit/EditSite", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_site_match(f) }, { res, mode => distilled.json_body<EditSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1682,6 +1741,7 @@ pub fn edit_site_acl(req: EditSiteAclRequest) -> EditSiteAclResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSiteAcl", method: "MagicTransit/EditSiteAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_site_acl_match(f) }, { res, mode => distilled.json_body<EditSiteAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1717,6 +1777,7 @@ pub fn edit_site_app_configuration(req: EditSiteAppConfigurationRequest) -> Opti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSiteAppConfiguration", method: "MagicTransit/EditSiteAppConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/app_configs/{app_config_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.app_config_id", .Str(req.app_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("app_config_id", distilled.to_value(req.app_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<AppConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1760,6 +1821,7 @@ pub fn edit_site_lan(req: EditSiteLanRequest) -> EditSiteLanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSiteLan", method: "MagicTransit/EditSiteLan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.lan_id", .Str(req.lan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("lan_id", distilled.to_value(req.lan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_site_lan_match(f) }, { res, mode => distilled.json_body<EditSiteLanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1794,6 +1856,7 @@ pub fn edit_site_netflow_config(req: EditSiteNetflowConfigRequest) -> EditSiteNe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSiteNetflowConfig", method: "MagicTransit/EditSiteNetflowConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/netflow_config")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditSiteNetflowConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1835,6 +1898,7 @@ pub fn edit_site_wan(req: EditSiteWanRequest) -> EditSiteWanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSiteWan", method: "MagicTransit/EditSiteWan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.wan_id", .Str(req.wan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("wan_id", distilled.to_value(req.wan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_site_wan_match(f) }, { res, mode => distilled.json_body<EditSiteWanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1862,6 +1926,7 @@ pub fn generate_ipsec_tunnel_psk(req: GenerateIpsecTunnelPskRequest) -> Generate
     target.push("/psk_generate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.GenerateIpsecTunnelPsk", method: "MagicTransit/GenerateIpsecTunnelPsk", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ipsec_tunnel_id", .Str(req.ipsec_tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ipsec_tunnel_id", distilled.to_value(req.ipsec_tunnel_id))], [], ["psk"], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GenerateIpsecTunnelPskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1879,6 +1944,7 @@ pub fn get_advanced_dns_protection_config_dns_protection_rule(req: GetAdvancedDn
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAdvancedDnsProtectionConfigDnsProtectionRule", method: "MagicTransit/GetAdvancedDnsProtectionConfigDnsProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAdvancedDnsProtectionConfigDnsProtectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1903,6 +1969,7 @@ pub fn get_advanced_tcp_protection_config_allowlist_prefix(req: GetAdvancedTcpPr
     distilled.push_label(mut target, "prefix_id", req.prefix_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAdvancedTcpProtectionConfigAllowlistPrefix", method: "MagicTransit/GetAdvancedTcpProtectionConfigAllowlistPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advanced_tcp_protection_config_allowlist_prefix_match(f) }, { res, mode => distilled.json_body<GetAdvancedTcpProtectionConfigAllowlistPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1925,6 +1992,7 @@ pub fn get_advanced_tcp_protection_config_prefix(req: GetAdvancedTcpProtectionCo
     distilled.push_label(mut target, "prefix_id", req.prefix_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAdvancedTcpProtectionConfigPrefix", method: "MagicTransit/GetAdvancedTcpProtectionConfigPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAdvancedTcpProtectionConfigPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1949,6 +2017,7 @@ pub fn get_advanced_tcp_protection_config_syn_protection_filter(req: GetAdvanced
     distilled.push_label(mut target, "filter_id", req.filter_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAdvancedTcpProtectionConfigSynProtectionFilter", method: "MagicTransit/GetAdvancedTcpProtectionConfigSynProtectionFilter", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filter_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advanced_tcp_protection_config_syn_protection_filter_match(f) }, { res, mode => distilled.json_body<GetAdvancedTcpProtectionConfigSynProtectionFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2047,7 @@ pub fn get_advanced_tcp_protection_config_syn_protection_rule(req: GetAdvancedTc
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAdvancedTcpProtectionConfigSynProtectionRule", method: "MagicTransit/GetAdvancedTcpProtectionConfigSynProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advanced_tcp_protection_config_syn_protection_rule_match(f) }, { res, mode => distilled.json_body<GetAdvancedTcpProtectionConfigSynProtectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2007,6 +2077,7 @@ pub fn get_advanced_tcp_protection_config_tcp_flow_protection_filter(req: GetAdv
     distilled.push_label(mut target, "filter_id", req.filter_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAdvancedTcpProtectionConfigTcpFlowProtectionFilter", method: "MagicTransit/GetAdvancedTcpProtectionConfigTcpFlowProtectionFilter", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filter_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advanced_tcp_protection_config_tcp_flow_protection_filter_match(f) }, { res, mode => distilled.json_body<GetAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2036,6 +2107,7 @@ pub fn get_advanced_tcp_protection_config_tcp_flow_protection_rule(req: GetAdvan
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAdvancedTcpProtectionConfigTcpFlowProtectionRule", method: "MagicTransit/GetAdvancedTcpProtectionConfigTcpFlowProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_advanced_tcp_protection_config_tcp_flow_protection_rule_match(f) }, { res, mode => distilled.json_body<GetAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2057,6 +2129,7 @@ pub fn get_advanced_tcp_protection_config_tcp_protection_status(req: GetAdvanced
     target.push("/magic/advanced_tcp_protection/configs/tcp_protection_status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetAdvancedTcpProtectionConfigTcpProtectionStatus", method: "MagicTransit/GetAdvancedTcpProtectionConfigTcpProtectionStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_protection_status")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetAdvancedTcpProtectionConfigTcpProtectionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2074,6 +2147,7 @@ pub fn get_cf1_site(req: GetCf1SiteRequest) -> GetCf1SiteResponse
     distilled.push_label(mut target, "cf1_site_id", req.cf1_site_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCf1Site", method: "MagicTransit/GetCf1Site", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cf1_site_id", .Str(req.cf1_site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf1_site_id", distilled.to_value(req.cf1_site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCf1SiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2093,6 +2167,7 @@ pub fn get_cf1_site_ramp(req: GetCf1SiteRampRequest) -> GetCf1SiteRampResponse
     distilled.push_label(mut target, "ramp_id", req.ramp_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetCf1SiteRamp", method: "MagicTransit/GetCf1SiteRamp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps/{ramp_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cf1_site_id", .Str(req.cf1_site_id.clone())), ("cloudflare.ramp_id", .Str(req.ramp_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf1_site_id", distilled.to_value(req.cf1_site_id)), ("ramp_id", distilled.to_value(req.ramp_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCf1SiteRampResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2114,6 +2189,7 @@ pub fn get_cf_interconnect(req: GetCfInterconnectRequest) -> GetCfInterconnectRe
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetCfInterconnect", method: "MagicTransit/GetCfInterconnect", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cf_interconnect_id", .Str(req.cf_interconnect_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf_interconnect_id", distilled.to_value(req.cf_interconnect_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetCfInterconnectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2142,6 +2218,7 @@ pub fn get_gre_tunnel(req: GetGreTunnelRequest) -> GetGreTunnelResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetGreTunnel", method: "MagicTransit/GetGreTunnel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/gre_tunnels/{gre_tunnel_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gre_tunnel_id", .Str(req.gre_tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gre_tunnel_id", distilled.to_value(req.gre_tunnel_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_gre_tunnel_match(f) }, { res, mode => distilled.json_body<GetGreTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2175,6 +2252,7 @@ pub fn get_ipsec_tunnel(req: GetIpsecTunnelRequest) -> GetIpsecTunnelResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetIpsecTunnel", method: "MagicTransit/GetIpsecTunnel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ipsec_tunnel_id", .Str(req.ipsec_tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ipsec_tunnel_id", distilled.to_value(req.ipsec_tunnel_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ipsec_tunnel_match(f) }, { res, mode => distilled.json_body<GetIpsecTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2197,6 +2275,7 @@ pub fn get_pcap(req: GetPcapRequest) -> Option<GetPcapResponseResult>
     distilled.push_label(mut target, "pcap_id", req.pcap_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPcap", method: "MagicTransit/GetPcap", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pcaps/{pcap_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pcap_id", .Str(req.pcap_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pcap_id", distilled.to_value(req.pcap_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<GetPcapResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2215,6 +2294,7 @@ pub fn get_pcap_download(req: GetPcapDownloadRequest) -> ()
     target.push("/download")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPcapDownload", method: "MagicTransit/GetPcapDownload", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pcaps/{pcap_id}/download")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pcap_id", .Str(req.pcap_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pcap_id", distilled.to_value(req.pcap_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2231,6 +2311,7 @@ pub fn get_pcap_ownership(req: GetPcapOwnershipRequest) -> Option<Vec<PcapsOwner
     target.push("/pcaps/ownership")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPcapOwnership", method: "MagicTransit/GetPcapOwnership", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pcaps/ownership")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<PcapsOwnershipResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2249,6 +2330,7 @@ pub fn get_redundancy_group(req: GetRedundancyGroupRequest) -> GetRedundancyGrou
     distilled.push_label(mut target, "redundancy_group_id", req.redundancy_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRedundancyGroup", method: "MagicTransit/GetRedundancyGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/redundancy_groups/{redundancy_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.redundancy_group_id", .Str(req.redundancy_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("redundancy_group_id", distilled.to_value(req.redundancy_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRedundancyGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2273,6 +2355,7 @@ pub fn get_route(req: GetRouteRequest) -> GetRouteResponse
     distilled.push_label(mut target, "route_id", req.route_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRoute", method: "MagicTransit/GetRoute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/routes/{route_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_route_match(f) }, { res, mode => distilled.json_body<GetRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2307,6 +2390,7 @@ pub fn get_site(req: GetSiteRequest) -> GetSiteResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.GetSite", method: "MagicTransit/GetSite", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_site_match(f) }, { res, mode => distilled.json_body<GetSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2340,6 +2424,7 @@ pub fn get_site_acl(req: GetSiteAclRequest) -> GetSiteAclResponse
     distilled.push_label(mut target, "acl_id", req.acl_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSiteAcl", method: "MagicTransit/GetSiteAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_site_acl_match(f) }, { res, mode => distilled.json_body<GetSiteAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2373,6 +2458,7 @@ pub fn get_site_lan(req: GetSiteLanRequest) -> GetSiteLanResponse
     distilled.push_label(mut target, "lan_id", req.lan_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSiteLan", method: "MagicTransit/GetSiteLan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.lan_id", .Str(req.lan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("lan_id", distilled.to_value(req.lan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_site_lan_match(f) }, { res, mode => distilled.json_body<GetSiteLanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2397,6 +2483,7 @@ pub fn get_site_netflow_config(req: GetSiteNetflowConfigRequest) -> GetSiteNetfl
     target.push("/netflow_config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSiteNetflowConfig", method: "MagicTransit/GetSiteNetflowConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/netflow_config")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSiteNetflowConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2424,6 +2511,7 @@ pub fn get_site_wan(req: GetSiteWanRequest) -> GetSiteWanResponse
     distilled.push_label(mut target, "wan_id", req.wan_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSiteWan", method: "MagicTransit/GetSiteWan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.wan_id", .Str(req.wan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("wan_id", distilled.to_value(req.wan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_site_wan_match(f) }, { res, mode => distilled.json_body<GetSiteWanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2462,6 +2550,7 @@ priv fn list_advanced_dns_protection_config_dns_protection_rules_linked(req: Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAdvancedDnsProtectionConfigDnsProtectionRules", method: "MagicTransit/ListAdvancedDnsProtectionConfigDnsProtectionRules", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_advanced_dns_protection_config_dns_protection_rules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2541,6 +2630,7 @@ priv fn list_advanced_tcp_protection_config_allowlist_linked(req: ListAdvancedTc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAdvancedTcpProtectionConfigAllowlist", method: "MagicTransit/ListAdvancedTcpProtectionConfigAllowlist", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advanced_tcp_protection_config_allowlist_match(f) }, { res, mode => list_advanced_tcp_protection_config_allowlist_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2618,6 +2708,7 @@ priv fn list_advanced_tcp_protection_config_prefixes_linked(req: ListAdvancedTcp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAdvancedTcpProtectionConfigPrefixes", method: "MagicTransit/ListAdvancedTcpProtectionConfigPrefixes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_advanced_tcp_protection_config_prefixes_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -2700,6 +2791,7 @@ priv fn list_advanced_tcp_protection_config_syn_protection_filters_linked(req: L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAdvancedTcpProtectionConfigSynProtectionFilters", method: "MagicTransit/ListAdvancedTcpProtectionConfigSynProtectionFilters", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("mode", distilled.told(req.mode)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advanced_tcp_protection_config_syn_protection_filters_match(f) }, { res, mode => list_advanced_tcp_protection_config_syn_protection_filters_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2783,6 +2875,7 @@ priv fn list_advanced_tcp_protection_config_syn_protection_rules_linked(req: Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAdvancedTcpProtectionConfigSynProtectionRules", method: "MagicTransit/ListAdvancedTcpProtectionConfigSynProtectionRules", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advanced_tcp_protection_config_syn_protection_rules_match(f) }, { res, mode => list_advanced_tcp_protection_config_syn_protection_rules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2869,6 +2962,7 @@ priv fn list_advanced_tcp_protection_config_tcp_flow_protection_filters_linked(r
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAdvancedTcpProtectionConfigTcpFlowProtectionFilters", method: "MagicTransit/ListAdvancedTcpProtectionConfigTcpFlowProtectionFilters", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("mode", distilled.told(req.mode)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advanced_tcp_protection_config_tcp_flow_protection_filters_match(f) }, { res, mode => list_advanced_tcp_protection_config_tcp_flow_protection_filters_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2952,6 +3046,7 @@ priv fn list_advanced_tcp_protection_config_tcp_flow_protection_rules_linked(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAdvancedTcpProtectionConfigTcpFlowProtectionRules", method: "MagicTransit/ListAdvancedTcpProtectionConfigTcpFlowProtectionRules", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_advanced_tcp_protection_config_tcp_flow_protection_rules_match(f) }, { res, mode => list_advanced_tcp_protection_config_tcp_flow_protection_rules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3020,6 +3115,7 @@ pub fn list_apps(req: ListAppsRequest) -> Option<Vec<MagicApp>>
     target.push("/magic/apps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListApps", method: "MagicTransit/ListApps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/apps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<Option<Vec<MagicApp>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3044,6 +3140,7 @@ pub fn list_cf1_site_ramps(req: ListCf1SiteRampsRequest) -> Option<Vec<Cf1SiteRa
     target.push("/ramps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCf1SiteRamps", method: "MagicTransit/ListCf1SiteRamps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}/ramps")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cf1_site_id", .Str(req.cf1_site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf1_site_id", distilled.to_value(req.cf1_site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Cf1SiteRamp>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3061,6 +3158,7 @@ pub fn list_cf1_sites(req: ListCf1SitesRequest) -> Option<Vec<Cf1Site>>
     target.push("/magic/cf1_sites")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListCf1Sites", method: "MagicTransit/ListCf1Sites", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf1_sites")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Cf1Site>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3081,6 +3179,7 @@ pub fn list_cf_interconnects(req: ListCfInterconnectsRequest) -> ListCfInterconn
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ListCfInterconnects", method: "MagicTransit/ListCfInterconnects", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf_interconnects")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListCfInterconnectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3107,6 +3206,7 @@ pub fn list_gre_tunnels(req: ListGreTunnelsRequest) -> ListGreTunnelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ListGreTunnels", method: "MagicTransit/ListGreTunnels", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/gre_tunnels")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gre_tunnels_match(f) }, { res, mode => distilled.json_body<ListGreTunnelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3137,6 +3237,7 @@ pub fn list_ipsec_tunnels(req: ListIpsecTunnelsRequest) -> ListIpsecTunnelsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.ListIpsecTunnels", method: "MagicTransit/ListIpsecTunnels", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/ipsec_tunnels")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ipsec_tunnels_match(f) }, { res, mode => distilled.json_body<ListIpsecTunnelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3157,6 +3258,7 @@ pub fn list_pcaps(req: ListPcapsRequest) -> Option<Vec<ListPcapsResponseResultIt
     target.push("/pcaps")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPcaps", method: "MagicTransit/ListPcaps", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pcaps")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ListPcapsResponseResultItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3174,6 +3276,7 @@ pub fn list_redundancy_groups(req: ListRedundancyGroupsRequest) -> ListRedundanc
     target.push("/magic/redundancy_groups")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRedundancyGroups", method: "MagicTransit/ListRedundancyGroups", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/redundancy_groups")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListRedundancyGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3196,6 +3299,7 @@ pub fn list_routes(req: ListRoutesRequest) -> ListRoutesResponse
     target.push("/magic/routes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListRoutes", method: "MagicTransit/ListRoutes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/routes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_routes_match(f) }, { res, mode => distilled.json_body<ListRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3225,6 +3329,7 @@ pub fn list_site_acls(req: ListSiteAclsRequest) -> Option<Vec<MagicAcl>>
     target.push("/acls")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSiteAcls", method: "MagicTransit/ListSiteAcls", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/acls")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_site_acls_match(f) }, { res, mode => distilled.json_body<Option<Vec<MagicAcl>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3248,6 +3353,7 @@ pub fn list_site_app_configuration(req: ListSiteAppConfigurationRequest) -> Opti
     target.push("/app_configs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSiteAppConfiguration", method: "MagicTransit/ListSiteAppConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/app_configs")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<AppConfig>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3273,6 +3379,7 @@ pub fn list_site_lans(req: ListSiteLansRequest) -> Option<Vec<MagicLan>>
     target.push("/lans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSiteLans", method: "MagicTransit/ListSiteLans", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/lans")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_site_lans_match(f) }, { res, mode => distilled.json_body<Option<Vec<MagicLan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3305,6 +3412,7 @@ pub fn list_sites(req: ListSitesRequest) -> Option<Vec<MagicSite>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSites", method: "MagicTransit/ListSites", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("connectorid", distilled.told(req.connectorid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sites_match(f) }, { res, mode => distilled.json_body<Option<Vec<MagicSite>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3335,6 +3443,7 @@ pub fn list_site_wans(req: ListSiteWansRequest) -> Option<Vec<MagicWan>>
     target.push("/wans")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSiteWans", method: "MagicTransit/ListSiteWans", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/wans")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_site_wans_match(f) }, { res, mode => distilled.json_body<Option<Vec<MagicWan>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3358,6 +3467,7 @@ pub fn stop_pcap(req: StopPcapRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudflare.StopPcap", method: "MagicTransit/StopPcap", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pcaps/{pcap_id}/stop")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.pcap_id", .Str(req.pcap_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("pcap_id", distilled.to_value(req.pcap_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3385,6 +3495,7 @@ pub fn update_advanced_dns_protection_config_dns_protection_rule(req: UpdateAdva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAdvancedDnsProtectionConfigDnsProtectionRule", method: "MagicTransit/UpdateAdvancedDnsProtectionConfigDnsProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_dns_protection/configs/dns_protection/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateAdvancedDnsProtectionConfigDnsProtectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3416,6 +3527,7 @@ pub fn update_advanced_tcp_protection_config_allowlist_prefix(req: UpdateAdvance
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAdvancedTcpProtectionConfigAllowlistPrefix", method: "MagicTransit/UpdateAdvancedTcpProtectionConfigAllowlistPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/allowlist/{prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_advanced_tcp_protection_config_allowlist_prefix_match(f) }, { res, mode => distilled.json_body<UpdateAdvancedTcpProtectionConfigAllowlistPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3445,6 +3557,7 @@ pub fn update_advanced_tcp_protection_config_prefix(req: UpdateAdvancedTcpProtec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAdvancedTcpProtectionConfigPrefix", method: "MagicTransit/UpdateAdvancedTcpProtectionConfigPrefix", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/prefixes/{prefix_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.prefix_id", .Str(req.prefix_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("prefix_id", distilled.to_value(req.prefix_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateAdvancedTcpProtectionConfigPrefixResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3476,6 +3589,7 @@ pub fn update_advanced_tcp_protection_config_syn_protection_filter(req: UpdateAd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAdvancedTcpProtectionConfigSynProtectionFilter", method: "MagicTransit/UpdateAdvancedTcpProtectionConfigSynProtectionFilter", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/filters/{filter_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_advanced_tcp_protection_config_syn_protection_filter_match(f) }, { res, mode => distilled.json_body<UpdateAdvancedTcpProtectionConfigSynProtectionFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3514,6 +3628,7 @@ pub fn update_advanced_tcp_protection_config_syn_protection_rule(req: UpdateAdva
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAdvancedTcpProtectionConfigSynProtectionRule", method: "MagicTransit/UpdateAdvancedTcpProtectionConfigSynProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/syn_protection/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_advanced_tcp_protection_config_syn_protection_rule_match(f) }, { res, mode => distilled.json_body<UpdateAdvancedTcpProtectionConfigSynProtectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3551,6 +3666,7 @@ pub fn update_advanced_tcp_protection_config_tcp_flow_protection_filter(req: Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilter", method: "MagicTransit/UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilter", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/filters/{filter_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.filter_id", .Str(req.filter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("filter_id", distilled.to_value(req.filter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_advanced_tcp_protection_config_tcp_flow_protection_filter_match(f) }, { res, mode => distilled.json_body<UpdateAdvancedTcpProtectionConfigTcpFlowProtectionFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3588,6 +3704,7 @@ pub fn update_advanced_tcp_protection_config_tcp_flow_protection_rule(req: Updat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRule", method: "MagicTransit/UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRule", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_flow_protection/rules/{rule_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_advanced_tcp_protection_config_tcp_flow_protection_rule_match(f) }, { res, mode => distilled.json_body<UpdateAdvancedTcpProtectionConfigTcpFlowProtectionRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3615,6 +3732,7 @@ pub fn update_advanced_tcp_protection_config_tcp_protection_status(req: UpdateAd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateAdvancedTcpProtectionConfigTcpProtectionStatus", method: "MagicTransit/UpdateAdvancedTcpProtectionConfigTcpProtectionStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/advanced_tcp_protection/configs/tcp_protection_status")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateAdvancedTcpProtectionConfigTcpProtectionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3650,6 +3768,7 @@ pub fn update_app(req: UpdateAppRequest) -> UpdateAppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateApp", method: "MagicTransit/UpdateApp", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/apps/{account_app_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.account_app_id", .Str(req.account_app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("account_app_id", distilled.to_value(req.account_app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_app_match(f) }, { res, mode => distilled.json_body<UpdateAppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3682,6 +3801,7 @@ pub fn update_cf1_site(req: UpdateCf1SiteRequest) -> UpdateCf1SiteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCf1Site", method: "MagicTransit/UpdateCf1Site", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf1_sites/{cf1_site_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cf1_site_id", .Str(req.cf1_site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf1_site_id", distilled.to_value(req.cf1_site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCf1SiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3719,6 +3839,7 @@ pub fn update_cf_interconnect(req: UpdateCfInterconnectRequest) -> UpdateCfInter
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateCfInterconnect", method: "MagicTransit/UpdateCfInterconnect", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/cf_interconnects/{cf_interconnect_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.cf_interconnect_id", .Str(req.cf_interconnect_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cf_interconnect_id", distilled.to_value(req.cf_interconnect_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateCfInterconnectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3763,6 +3884,7 @@ pub fn update_gre_tunnel(req: UpdateGreTunnelRequest) -> UpdateGreTunnelResponse
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateGreTunnel", method: "MagicTransit/UpdateGreTunnel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/gre_tunnels/{gre_tunnel_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.gre_tunnel_id", .Str(req.gre_tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("gre_tunnel_id", distilled.to_value(req.gre_tunnel_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gre_tunnel_match(f) }, { res, mode => distilled.json_body<UpdateGreTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3815,6 +3937,7 @@ pub fn update_ipsec_tunnel(req: UpdateIpsecTunnelRequest) -> UpdateIpsecTunnelRe
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateIpsecTunnel", method: "MagicTransit/UpdateIpsecTunnel", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.ipsec_tunnel_id", .Str(req.ipsec_tunnel_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("ipsec_tunnel_id", distilled.to_value(req.ipsec_tunnel_id)), ("x-magic-new-hc-target", distilled.told(req.x_magic_new_hc_target))], ["psk"], [], []) }
     match move distilled.execute(op, to, call, { f => update_ipsec_tunnel_match(f) }, { res, mode => distilled.json_body<UpdateIpsecTunnelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3846,6 +3969,7 @@ pub fn update_redundancy_group(req: UpdateRedundancyGroupRequest) -> UpdateRedun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRedundancyGroup", method: "MagicTransit/UpdateRedundancyGroup", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/redundancy_groups/{redundancy_group_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.redundancy_group_id", .Str(req.redundancy_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("redundancy_group_id", distilled.to_value(req.redundancy_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateRedundancyGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -3882,6 +4006,7 @@ pub fn update_route(req: UpdateRouteRequest) -> UpdateRouteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRoute", method: "MagicTransit/UpdateRoute", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/routes/{route_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.route_id", .Str(req.route_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("route_id", distilled.to_value(req.route_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_route_match(f) }, { res, mode => distilled.json_body<UpdateRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3923,6 +4048,7 @@ pub fn update_site(req: UpdateSiteRequest) -> UpdateSiteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSite", method: "MagicTransit/UpdateSite", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_site_match(f) }, { res, mode => distilled.json_body<UpdateSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3968,6 +4094,7 @@ pub fn update_site_acl(req: UpdateSiteAclRequest) -> UpdateSiteAclResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSiteAcl", method: "MagicTransit/UpdateSiteAcl", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/acls/{acl_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.acl_id", .Str(req.acl_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("acl_id", distilled.to_value(req.acl_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_site_acl_match(f) }, { res, mode => distilled.json_body<UpdateSiteAclResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4003,6 +4130,7 @@ pub fn update_site_app_configuration(req: UpdateSiteAppConfigurationRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSiteAppConfiguration", method: "MagicTransit/UpdateSiteAppConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/app_configs/{app_config_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.app_config_id", .Str(req.app_config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("app_config_id", distilled.to_value(req.app_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<AppConfig>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -4046,6 +4174,7 @@ pub fn update_site_lan(req: UpdateSiteLanRequest) -> UpdateSiteLanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSiteLan", method: "MagicTransit/UpdateSiteLan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/lans/{lan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.lan_id", .Str(req.lan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("lan_id", distilled.to_value(req.lan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_site_lan_match(f) }, { res, mode => distilled.json_body<UpdateSiteLanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4080,6 +4209,7 @@ pub fn update_site_netflow_config(req: UpdateSiteNetflowConfigRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSiteNetflowConfig", method: "MagicTransit/UpdateSiteNetflowConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/netflow_config")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateSiteNetflowConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -4121,6 +4251,7 @@ pub fn update_site_wan(req: UpdateSiteWanRequest) -> UpdateSiteWanResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSiteWan", method: "MagicTransit/UpdateSiteWan", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/magic/sites/{site_id}/wans/{wan_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.site_id", .Str(req.site_id.clone())), ("cloudflare.wan_id", .Str(req.wan_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("site_id", distilled.to_value(req.site_id)), ("wan_id", distilled.to_value(req.wan_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_site_wan_match(f) }, { res, mode => distilled.json_body<UpdateSiteWanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4150,6 +4281,7 @@ pub fn validate_pcap_ownership(req: ValidatePcapOwnershipRequest) -> ValidatePca
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ValidatePcapOwnership", method: "MagicTransit/ValidatePcapOwnership", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pcaps/ownership/validate")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ValidatePcapOwnershipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -27,6 +27,7 @@ pub fn create_taxonomy_suggestions_regroup(req: CreateTaxonomySuggestionsRegroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTaxonomySuggestionsRegroup", method: "TaxonomySuggestions/CreateTaxonomySuggestionsRegroup", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/taxonomy_suggestions/{id}/regroup/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TaxonomySuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn create_taxonomy_suggestions_reopen(req: CreateTaxonomySuggestionsReopenRe
     target.push("/reopen/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.CreateTaxonomySuggestionsReopen", method: "TaxonomySuggestions/CreateTaxonomySuggestionsReopen", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/taxonomy_suggestions/{id}/reopen/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TaxonomySuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn get_taxonomy_suggestions_decision(req: GetTaxonomySuggestionsDecisionRequ
     target.push("/decisions/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTaxonomySuggestionsDecision", method: "TaxonomySuggestions/GetTaxonomySuggestionsDecision", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/taxonomy_suggestions/{id}/decisions/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<SuggestionDecision>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn get_taxonomy_suggestions_trend(req: GetTaxonomySuggestionsTrendRequest) -
     target.push("/trend/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTaxonomySuggestionsTrend", method: "TaxonomySuggestions/GetTaxonomySuggestionsTrend", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/taxonomy_suggestions/{id}/trend/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SuggestionTrend>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -112,6 +116,7 @@ pub fn list_taxonomy_suggestions(req: ListTaxonomySuggestionsRequest) -> Paginat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListTaxonomySuggestions", method: "TaxonomySuggestions/ListTaxonomySuggestions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/taxonomy_suggestions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("status", distilled.told(req.status)), ("stopped", distilled.told(req.stopped))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedTaxonomySuggestionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -138,6 +143,7 @@ pub fn taxonomy_suggestions_accept_create(req: TaxonomySuggestionsAcceptCreateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TaxonomySuggestionsAcceptCreate", method: "TaxonomySuggestions/TaxonomySuggestionsAcceptCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/taxonomy_suggestions/{id}/accept/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TaxonomySuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn taxonomy_suggestions_add_to_action_create(req: TaxonomySuggestionsAddToAc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TaxonomySuggestionsAddToActionCreate", method: "TaxonomySuggestions/TaxonomySuggestionsAddToActionCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/taxonomy_suggestions/{id}/add_to_action/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TaxonomySuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -189,6 +196,7 @@ pub fn taxonomy_suggestions_bulk_review_create(req: TaxonomySuggestionsBulkRevie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TaxonomySuggestionsBulkReviewCreate", method: "TaxonomySuggestions/TaxonomySuggestionsBulkReviewCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/taxonomy_suggestions/bulk_review/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<BulkReviewResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -215,6 +223,7 @@ pub fn taxonomy_suggestions_reject_create(req: TaxonomySuggestionsRejectCreateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.TaxonomySuggestionsRejectCreate", method: "TaxonomySuggestions/TaxonomySuggestionsRejectCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/taxonomy_suggestions/{id}/reject/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TaxonomySuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

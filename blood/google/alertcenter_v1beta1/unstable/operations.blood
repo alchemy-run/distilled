@@ -33,6 +33,7 @@ pub fn batch_delete_alerts(req: BatchDeleteAlertsRequest) -> BatchDeleteAlertsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alertcenter.BatchDeleteAlerts", method: "alertcenter/BatchDeleteAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/alerts:batchDelete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_alerts_match(f) }, { res, mode => distilled.json_body<BatchDeleteAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn batch_undelete_alerts(req: BatchUndeleteAlertsRequest) -> BatchUndeleteAl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alertcenter.BatchUndeleteAlerts", method: "alertcenter/BatchUndeleteAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/alerts:batchUndelete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_undelete_alerts_match(f) }, { res, mode => distilled.json_body<BatchUndeleteAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn create_alerts_feedback(req: CreateAlertsFeedbackRequest) -> AlertFeedback
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alertcenter.CreateAlertsFeedback", method: "alertcenter/CreateAlertsFeedback", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/alerts/{alertId}/feedback")), ("gcp.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.told(req.customer_id)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_alerts_feedback_match(f) }, { res, mode => distilled.json_body<AlertFeedback>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -156,6 +159,7 @@ pub fn delete_alerts(req: DeleteAlertsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Alertcenter.DeleteAlerts", method: "alertcenter/DeleteAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/alerts/{alertId}")), ("gcp.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.told(req.customer_id)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_alerts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +193,7 @@ pub fn get_alerts(req: GetAlertsRequest) -> Alert
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertcenter.GetAlerts", method: "alertcenter/GetAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/alerts/{alertId}")), ("gcp.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("alertId", distilled.to_value(req.alert_id)), ("customerId", distilled.told(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +227,7 @@ pub fn get_metadata_alerts(req: GetMetadataAlertsRequest) -> AlertMetadata
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertcenter.GetMetadataAlerts", method: "alertcenter/GetMetadataAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/alerts/{alertId}/metadata")), ("gcp.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.told(req.customer_id)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_alerts_match(f) }, { res, mode => distilled.json_body<AlertMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +258,7 @@ pub fn get_settings_v1beta1(req: GetSettingsV1beta1Request) -> Settings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertcenter.GetSettingsV1beta1", method: "alertcenter/GetSettingsV1beta1", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.told(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_settings_v1beta1_match(f) }, { res, mode => distilled.json_body<Settings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +301,7 @@ pub fn list_alerts(req: ListAlertsRequest) -> ListAlertsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertcenter.ListAlerts", method: "alertcenter/ListAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/alerts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("customerId", distilled.told(req.customer_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alerts_match(f) }, { res, mode => distilled.json_body<ListAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +354,7 @@ pub fn list_alerts_feedback(req: ListAlertsFeedbackRequest) -> ListAlertFeedback
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Alertcenter.ListAlertsFeedback", method: "alertcenter/ListAlertsFeedback", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/alerts/{alertId}/feedback")), ("gcp.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.told(req.customer_id)), ("filter", distilled.told(req.filter)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_alerts_feedback_match(f) }, { res, mode => distilled.json_body<ListAlertFeedbackResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +395,7 @@ pub fn undelete_alerts(req: UndeleteAlertsRequest) -> Alert
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Alertcenter.UndeleteAlerts", method: "alertcenter/UndeleteAlerts", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/alerts/{alertId}:undelete")), ("gcp.alert_id", .Str(req.alert_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("alertId", distilled.to_value(req.alert_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_alerts_match(f) }, { res, mode => distilled.json_body<Alert>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +436,7 @@ pub fn update_settings_v1beta1(req: UpdateSettingsV1beta1Request) -> Settings
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Alertcenter.UpdateSettingsV1beta1", method: "alertcenter/UpdateSettingsV1beta1", system: "gcp-api", attributes: [("gcp.client.service", .Str("alertcenter")), ("url.template", .Str("v1beta1/settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.told(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_settings_v1beta1_match(f) }, { res, mode => distilled.json_body<Settings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

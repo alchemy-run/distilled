@@ -30,6 +30,7 @@ pub fn describe_report_creation(req: DescribeReportCreationInput) -> DescribeRep
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroupsTaggingAPI.DescribeReportCreation", method: "ResourceGroupsTaggingAPI/DescribeReportCreation", system: "aws-api", attributes: [("url.template", .Str("/DescribeReportCreation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_report_creation_match(f) }, { res, mode => distilled.json_body<DescribeReportCreationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn get_compliance_summary(req: GetComplianceSummaryInput) -> GetComplianceSu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroupsTaggingAPI.GetComplianceSummary", method: "ResourceGroupsTaggingAPI/GetComplianceSummary", system: "aws-api", attributes: [("url.template", .Str("/GetComplianceSummary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_compliance_summary_match(f) }, { res, mode => distilled.json_body<GetComplianceSummaryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +180,7 @@ pub fn get_resources(req: GetResourcesInput) -> GetResourcesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroupsTaggingAPI.GetResources", method: "ResourceGroupsTaggingAPI/GetResources", system: "aws-api", attributes: [("url.template", .Str("/GetResources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resources_match(f) }, { res, mode => distilled.json_body<GetResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +258,7 @@ pub fn get_tag_keys(req: GetTagKeysInput) -> GetTagKeysOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroupsTaggingAPI.GetTagKeys", method: "ResourceGroupsTaggingAPI/GetTagKeys", system: "aws-api", attributes: [("url.template", .Str("/GetTagKeys"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tag_keys_match(f) }, { res, mode => distilled.json_body<GetTagKeysOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -334,6 +338,7 @@ pub fn get_tag_values(req: GetTagValuesInput) -> GetTagValuesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroupsTaggingAPI.GetTagValues", method: "ResourceGroupsTaggingAPI/GetTagValues", system: "aws-api", attributes: [("url.template", .Str("/GetTagValues"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tag_values_match(f) }, { res, mode => distilled.json_body<GetTagValuesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +411,7 @@ pub fn list_required_tags(req: ListRequiredTagsInput) -> ListRequiredTagsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroupsTaggingAPI.ListRequiredTags", method: "ResourceGroupsTaggingAPI/ListRequiredTags", system: "aws-api", attributes: [("url.template", .Str("/ListRequiredTags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_required_tags_match(f) }, { res, mode => distilled.json_body<ListRequiredTagsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +500,7 @@ pub fn start_report_creation(req: StartReportCreationInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroupsTaggingAPI.StartReportCreation", method: "ResourceGroupsTaggingAPI/StartReportCreation", system: "aws-api", attributes: [("url.template", .Str("/StartReportCreation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_report_creation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +573,7 @@ pub fn tag_resources(req: TagResourcesInput) -> TagResourcesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroupsTaggingAPI.TagResources", method: "ResourceGroupsTaggingAPI/TagResources", system: "aws-api", attributes: [("url.template", .Str("/TagResources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resources_match(f) }, { res, mode => distilled.json_body<TagResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +626,7 @@ pub fn untag_resources(req: UntagResourcesInput) -> UntagResourcesOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ResourceGroupsTaggingAPI.UntagResources", method: "ResourceGroupsTaggingAPI/UntagResources", system: "aws-api", attributes: [("url.template", .Str("/UntagResources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resources_match(f) }, { res, mode => distilled.json_body<UntagResourcesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

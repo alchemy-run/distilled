@@ -53,6 +53,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.CreateApplication", method: "AppIntegrations/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +112,7 @@ pub fn create_data_integration(req: CreateDataIntegrationRequest) -> CreateDataI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.CreateDataIntegration", method: "AppIntegrations/CreateDataIntegration", system: "aws-api", attributes: [("url.template", .Str("/dataIntegrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_integration_match(f) }, { res, mode => distilled.json_body<CreateDataIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +166,7 @@ pub fn create_data_integration_association(req: CreateDataIntegrationAssociation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.CreateDataIntegrationAssociation", method: "AppIntegrations/CreateDataIntegrationAssociation", system: "aws-api", attributes: [("url.template", .Str("/dataIntegrations/{DataIntegrationIdentifier}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataIntegrationIdentifier", distilled.to_value(req.data_integration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_integration_association_match(f) }, { res, mode => distilled.json_body<CreateDataIntegrationAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +221,7 @@ pub fn create_event_integration(req: CreateEventIntegrationRequest) -> CreateEve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.CreateEventIntegration", method: "AppIntegrations/CreateEventIntegration", system: "aws-api", attributes: [("url.template", .Str("/eventIntegrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_integration_match(f) }, { res, mode => distilled.json_body<CreateEventIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +267,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.DeleteApplication", method: "AppIntegrations/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +313,7 @@ pub fn delete_data_integration(req: DeleteDataIntegrationRequest) -> ()
     distilled.push_label(mut target, "DataIntegrationIdentifier", req.data_integration_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.DeleteDataIntegration", method: "AppIntegrations/DeleteDataIntegration", system: "aws-api", attributes: [("url.template", .Str("/dataIntegrations/{DataIntegrationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataIntegrationIdentifier", distilled.to_value(req.data_integration_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -348,6 +354,7 @@ pub fn delete_event_integration(req: DeleteEventIntegrationRequest) -> ()
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.DeleteEventIntegration", method: "AppIntegrations/DeleteEventIntegration", system: "aws-api", attributes: [("url.template", .Str("/eventIntegrations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +394,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.GetApplication", method: "AppIntegrations/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +438,7 @@ pub fn get_data_integration(req: GetDataIntegrationRequest) -> GetDataIntegratio
     distilled.push_label(mut target, "Identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.GetDataIntegration", method: "AppIntegrations/GetDataIntegration", system: "aws-api", attributes: [("url.template", .Str("/dataIntegrations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_integration_match(f) }, { res, mode => distilled.json_body<GetDataIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +478,7 @@ pub fn get_event_integration(req: GetEventIntegrationRequest) -> GetEventIntegra
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.GetEventIntegration", method: "AppIntegrations/GetEventIntegration", system: "aws-api", attributes: [("url.template", .Str("/eventIntegrations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_integration_match(f) }, { res, mode => distilled.json_body<GetEventIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +525,7 @@ pub fn list_application_associations(req: ListApplicationAssociationsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.ListApplicationAssociations", method: "AppIntegrations/ListApplicationAssociations", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_associations_match(f) }, { res, mode => distilled.json_body<ListApplicationAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +605,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.ListApplications", method: "AppIntegrations/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("applicationType", distilled.told(req.application_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +689,7 @@ pub fn list_data_integration_associations(req: ListDataIntegrationAssociationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.ListDataIntegrationAssociations", method: "AppIntegrations/ListDataIntegrationAssociations", system: "aws-api", attributes: [("url.template", .Str("/dataIntegrations/{DataIntegrationIdentifier}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataIntegrationIdentifier", distilled.to_value(req.data_integration_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_integration_associations_match(f) }, { res, mode => distilled.json_body<ListDataIntegrationAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +770,7 @@ pub fn list_data_integrations(req: ListDataIntegrationsRequest) -> ListDataInteg
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.ListDataIntegrations", method: "AppIntegrations/ListDataIntegrations", system: "aws-api", attributes: [("url.template", .Str("/dataIntegrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_integrations_match(f) }, { res, mode => distilled.json_body<ListDataIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +850,7 @@ pub fn list_event_integration_associations(req: ListEventIntegrationAssociations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.ListEventIntegrationAssociations", method: "AppIntegrations/ListEventIntegrationAssociations", system: "aws-api", attributes: [("url.template", .Str("/eventIntegrations/{EventIntegrationName}/associations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EventIntegrationName", distilled.to_value(req.event_integration_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_integration_associations_match(f) }, { res, mode => distilled.json_body<ListEventIntegrationAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +927,7 @@ pub fn list_event_integrations(req: ListEventIntegrationsRequest) -> ListEventIn
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.ListEventIntegrations", method: "AppIntegrations/ListEventIntegrations", system: "aws-api", attributes: [("url.template", .Str("/eventIntegrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_integrations_match(f) }, { res, mode => distilled.json_body<ListEventIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -984,6 +1000,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.ListTagsForResource", method: "AppIntegrations/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1031,6 +1048,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.TagResource", method: "AppIntegrations/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1092,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.UntagResource", method: "AppIntegrations/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1152,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.UpdateApplication", method: "AppIntegrations/UpdateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1185,6 +1205,7 @@ pub fn update_data_integration(req: UpdateDataIntegrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.UpdateDataIntegration", method: "AppIntegrations/UpdateDataIntegration", system: "aws-api", attributes: [("url.template", .Str("/dataIntegrations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1234,6 +1255,7 @@ pub fn update_data_integration_association(req: UpdateDataIntegrationAssociation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.UpdateDataIntegrationAssociation", method: "AppIntegrations/UpdateDataIntegrationAssociation", system: "aws-api", attributes: [("url.template", .Str("/dataIntegrations/{DataIntegrationIdentifier}/associations/{DataIntegrationAssociationIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataIntegrationIdentifier", distilled.to_value(req.data_integration_identifier)), ("DataIntegrationAssociationIdentifier", distilled.to_value(req.data_integration_association_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_integration_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1301,7 @@ pub fn update_event_integration(req: UpdateEventIntegrationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppIntegrations.UpdateEventIntegration", method: "AppIntegrations/UpdateEventIntegration", system: "aws-api", attributes: [("url.template", .Str("/eventIntegrations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_integration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

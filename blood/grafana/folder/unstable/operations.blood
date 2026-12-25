@@ -33,6 +33,7 @@ pub fn hybrid_search_folders(req: HybridSearchFoldersRequest) -> HybridSearchRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.HybridSearchFolders", method: "GrafanaFolderV1/HybridSearchFolders", system: "grafana-api", attributes: [("url.template", .Str("/apis/folder.grafana.app/v1/namespaces/{namespace}/folders/search/hybrid")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<HybridSearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn search_folders(req: SearchFoldersRequest) -> SearchResults
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.SearchFolders", method: "GrafanaFolderV1/SearchFolders", system: "grafana-api", attributes: [("url.template", .Str("/apis/folder.grafana.app/v1/namespaces/{namespace}/folders/search")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<SearchResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)

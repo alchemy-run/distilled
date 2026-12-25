@@ -42,6 +42,7 @@ pub fn create_projects_locations_catalogs(req: CreateProjectsLocationsCatalogsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.CreateProjectsLocationsCatalogs", method: "biglake/CreateProjectsLocationsCatalogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+parent}/catalogs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("catalogId", distilled.told(req.catalog_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_catalogs_match(f) }, { res, mode => distilled.json_body<Catalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn create_projects_locations_catalogs_databases(req: CreateProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.CreateProjectsLocationsCatalogsDatabases", method: "biglake/CreateProjectsLocationsCatalogsDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+parent}/databases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("databaseId", distilled.told(req.database_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_catalogs_databases_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn create_projects_locations_catalogs_databases_tables(req: CreateProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.CreateProjectsLocationsCatalogsDatabasesTables", method: "biglake/CreateProjectsLocationsCatalogsDatabasesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+parent}/tables")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tableId", distilled.told(req.table_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_catalogs_databases_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn delete_projects_locations_catalogs(req: DeleteProjectsLocationsCatalogsRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Biglake.DeleteProjectsLocationsCatalogs", method: "biglake/DeleteProjectsLocationsCatalogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_catalogs_match(f) }, { res, mode => distilled.json_body<Catalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +215,7 @@ pub fn delete_projects_locations_catalogs_databases(req: DeleteProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Biglake.DeleteProjectsLocationsCatalogsDatabases", method: "biglake/DeleteProjectsLocationsCatalogsDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_catalogs_databases_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -245,6 +250,7 @@ pub fn delete_projects_locations_catalogs_databases_tables(req: DeleteProjectsLo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Biglake.DeleteProjectsLocationsCatalogsDatabasesTables", method: "biglake/DeleteProjectsLocationsCatalogsDatabasesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_catalogs_databases_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +287,7 @@ pub fn get_iam_policy_projects_catalogs(req: GetIamPolicyProjectsCatalogsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.GetIamPolicyProjectsCatalogs", method: "biglake/GetIamPolicyProjectsCatalogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_catalogs_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +322,7 @@ pub fn get_iam_policy_projects_catalogs_namespaces(req: GetIamPolicyProjectsCata
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.GetIamPolicyProjectsCatalogsNamespaces", method: "biglake/GetIamPolicyProjectsCatalogsNamespaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_catalogs_namespaces_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +357,7 @@ pub fn get_iam_policy_projects_catalogs_namespaces_tables(req: GetIamPolicyProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.GetIamPolicyProjectsCatalogsNamespacesTables", method: "biglake/GetIamPolicyProjectsCatalogsNamespacesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_catalogs_namespaces_tables_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +391,7 @@ pub fn get_iam_policy_projects_catalogs_namespaces_views(req: GetIamPolicyProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.GetIamPolicyProjectsCatalogsNamespacesViews", method: "biglake/GetIamPolicyProjectsCatalogsNamespacesViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_catalogs_namespaces_views_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +421,7 @@ pub fn get_projects_locations_catalogs(req: GetProjectsLocationsCatalogsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.GetProjectsLocationsCatalogs", method: "biglake/GetProjectsLocationsCatalogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_catalogs_match(f) }, { res, mode => distilled.json_body<Catalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +452,7 @@ pub fn get_projects_locations_catalogs_databases(req: GetProjectsLocationsCatalo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.GetProjectsLocationsCatalogsDatabases", method: "biglake/GetProjectsLocationsCatalogsDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_catalogs_databases_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +483,7 @@ pub fn get_projects_locations_catalogs_databases_tables(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.GetProjectsLocationsCatalogsDatabasesTables", method: "biglake/GetProjectsLocationsCatalogsDatabasesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_catalogs_databases_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +521,7 @@ pub fn list_projects_locations_catalogs(req: ListProjectsLocationsCatalogsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.ListProjectsLocationsCatalogs", method: "biglake/ListProjectsLocationsCatalogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+parent}/catalogs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_catalogs_match(f) }, { res, mode => distilled.json_body<ListCatalogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +575,7 @@ pub fn list_projects_locations_catalogs_databases(req: ListProjectsLocationsCata
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.ListProjectsLocationsCatalogsDatabases", method: "biglake/ListProjectsLocationsCatalogsDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+parent}/databases")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_catalogs_databases_match(f) }, { res, mode => distilled.json_body<ListDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -617,6 +632,7 @@ pub fn list_projects_locations_catalogs_databases_tables(req: ListProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Biglake.ListProjectsLocationsCatalogsDatabasesTables", method: "biglake/ListProjectsLocationsCatalogsDatabasesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+parent}/tables")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("view", distilled.told(req.r#view)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_catalogs_databases_tables_match(f) }, { res, mode => distilled.json_body<ListTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -679,6 +695,7 @@ pub fn patch_projects_locations_catalogs_databases(req: PatchProjectsLocationsCa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.PatchProjectsLocationsCatalogsDatabases", method: "biglake/PatchProjectsLocationsCatalogsDatabases", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_catalogs_databases_match(f) }, { res, mode => distilled.json_body<Database>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +745,7 @@ pub fn patch_projects_locations_catalogs_databases_tables(req: PatchProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.PatchProjectsLocationsCatalogsDatabasesTables", method: "biglake/PatchProjectsLocationsCatalogsDatabasesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_catalogs_databases_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +787,7 @@ pub fn rename_projects_locations_catalogs_databases_tables(req: RenameProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.RenameProjectsLocationsCatalogsDatabasesTables", method: "biglake/RenameProjectsLocationsCatalogsDatabasesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+name}:rename")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_projects_locations_catalogs_databases_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +830,7 @@ pub fn set_iam_policy_projects_catalogs(req: SetIamPolicyProjectsCatalogsRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.SetIamPolicyProjectsCatalogs", method: "biglake/SetIamPolicyProjectsCatalogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_catalogs_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -853,6 +873,7 @@ pub fn set_iam_policy_projects_catalogs_namespaces(req: SetIamPolicyProjectsCata
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.SetIamPolicyProjectsCatalogsNamespaces", method: "biglake/SetIamPolicyProjectsCatalogsNamespaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_catalogs_namespaces_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +916,7 @@ pub fn set_iam_policy_projects_catalogs_namespaces_tables(req: SetIamPolicyProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.SetIamPolicyProjectsCatalogsNamespacesTables", method: "biglake/SetIamPolicyProjectsCatalogsNamespacesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_catalogs_namespaces_tables_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -936,6 +958,7 @@ pub fn set_iam_policy_projects_catalogs_namespaces_views(req: SetIamPolicyProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.SetIamPolicyProjectsCatalogsNamespacesViews", method: "biglake/SetIamPolicyProjectsCatalogsNamespacesViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_catalogs_namespaces_views_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -976,6 +999,7 @@ pub fn test_iam_permissions_projects_catalogs(req: TestIamPermissionsProjectsCat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.TestIamPermissionsProjectsCatalogs", method: "biglake/TestIamPermissionsProjectsCatalogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_catalogs_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1017,6 +1041,7 @@ pub fn test_iam_permissions_projects_catalogs_namespaces(req: TestIamPermissions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.TestIamPermissionsProjectsCatalogsNamespaces", method: "biglake/TestIamPermissionsProjectsCatalogsNamespaces", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_catalogs_namespaces_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1083,7 @@ pub fn test_iam_permissions_projects_catalogs_namespaces_tables(req: TestIamPerm
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.TestIamPermissionsProjectsCatalogsNamespacesTables", method: "biglake/TestIamPermissionsProjectsCatalogsNamespacesTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_catalogs_namespaces_tables_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1098,6 +1124,7 @@ pub fn test_iam_permissions_projects_catalogs_namespaces_views(req: TestIamPermi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Biglake.TestIamPermissionsProjectsCatalogsNamespacesViews", method: "biglake/TestIamPermissionsProjectsCatalogsNamespacesViews", system: "gcp-api", attributes: [("gcp.client.service", .Str("biglake")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_catalogs_namespaces_views_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

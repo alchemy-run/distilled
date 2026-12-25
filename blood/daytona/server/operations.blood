@@ -28,6 +28,7 @@ pub fn initialize(req: InitializeRequest) -> Map<str, str>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.Initialize", method: "Server/Initialize", system: "daytona-api", attributes: [("url.template", .Str("/init"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn update_env(req: UpdateEnvRequest) -> Map<str, str>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Daytona.UpdateEnv", method: "Server/UpdateEnv", system: "daytona-api", attributes: [("url.template", .Str("/env"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<Map<str, str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

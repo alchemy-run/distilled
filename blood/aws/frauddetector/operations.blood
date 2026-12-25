@@ -34,6 +34,7 @@ pub fn batch_create_variable(req: BatchCreateVariableRequest) -> BatchCreateVari
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.BatchCreateVariable", method: "FraudDetector/BatchCreateVariable", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_variable_match(f) }, { res, mode => distilled.json_body<BatchCreateVariableResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn batch_get_variable(req: BatchGetVariableRequest) -> BatchGetVariableResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.BatchGetVariable", method: "FraudDetector/BatchGetVariable", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_variable_match(f) }, { res, mode => distilled.json_body<BatchGetVariableResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn cancel_batch_import_job(req: CancelBatchImportJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CancelBatchImportJob", method: "FraudDetector/CancelBatchImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_batch_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +151,7 @@ pub fn cancel_batch_prediction_job(req: CancelBatchPredictionJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CancelBatchPredictionJob", method: "FraudDetector/CancelBatchPredictionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_batch_prediction_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +196,7 @@ pub fn create_batch_import_job(req: CreateBatchImportJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CreateBatchImportJob", method: "FraudDetector/CreateBatchImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +243,7 @@ pub fn create_batch_prediction_job(req: CreateBatchPredictionJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CreateBatchPredictionJob", method: "FraudDetector/CreateBatchPredictionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_batch_prediction_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +289,7 @@ pub fn create_detector_version(req: CreateDetectorVersionRequest) -> CreateDetec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CreateDetectorVersion", method: "FraudDetector/CreateDetectorVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_detector_version_match(f) }, { res, mode => distilled.json_body<CreateDetectorVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +334,7 @@ pub fn create_list(req: CreateListRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CreateList", method: "FraudDetector/CreateList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["elements"], [], []) }
     match move distilled.execute(op, to, call, { f => create_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +376,7 @@ pub fn create_model(req: CreateModelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CreateModel", method: "FraudDetector/CreateModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +421,7 @@ pub fn create_model_version(req: CreateModelVersionRequest) -> CreateModelVersio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CreateModelVersion", method: "FraudDetector/CreateModelVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_model_version_match(f) }, { res, mode => distilled.json_body<CreateModelVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +466,7 @@ pub fn create_rule(req: CreateRuleRequest) -> CreateRuleResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CreateRule", method: "FraudDetector/CreateRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["expression"], [], []) }
     match move distilled.execute(op, to, call, { f => create_rule_match(f) }, { res, mode => distilled.json_body<CreateRuleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +510,7 @@ pub fn create_variable(req: CreateVariableRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.CreateVariable", method: "FraudDetector/CreateVariable", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +549,7 @@ pub fn delete_batch_import_job(req: DeleteBatchImportJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteBatchImportJob", method: "FraudDetector/DeleteBatchImportJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_batch_import_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +587,7 @@ pub fn delete_batch_prediction_job(req: DeleteBatchPredictionJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteBatchPredictionJob", method: "FraudDetector/DeleteBatchPredictionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_batch_prediction_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -615,6 +629,7 @@ pub fn delete_detector(req: DeleteDetectorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteDetector", method: "FraudDetector/DeleteDetector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_detector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +673,7 @@ pub fn delete_detector_version(req: DeleteDetectorVersionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteDetectorVersion", method: "FraudDetector/DeleteDetectorVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_detector_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +716,7 @@ pub fn delete_entity_type(req: DeleteEntityTypeRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteEntityType", method: "FraudDetector/DeleteEntityType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_entity_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +760,7 @@ pub fn delete_event(req: DeleteEventRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteEvent", method: "FraudDetector/DeleteEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +800,7 @@ pub fn delete_events_by_event_type(req: DeleteEventsByEventTypeRequest) -> Delet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteEventsByEventType", method: "FraudDetector/DeleteEventsByEventType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_events_by_event_type_match(f) }, { res, mode => distilled.json_body<DeleteEventsByEventTypeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +843,7 @@ pub fn delete_event_type(req: DeleteEventTypeRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteEventType", method: "FraudDetector/DeleteEventType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +885,7 @@ pub fn delete_external_model(req: DeleteExternalModelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteExternalModel", method: "FraudDetector/DeleteExternalModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_external_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +927,7 @@ pub fn delete_label(req: DeleteLabelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteLabel", method: "FraudDetector/DeleteLabel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_label_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +967,7 @@ pub fn delete_list(req: DeleteListRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteList", method: "FraudDetector/DeleteList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1011,7 @@ pub fn delete_model(req: DeleteModelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteModel", method: "FraudDetector/DeleteModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1032,6 +1056,7 @@ pub fn delete_model_version(req: DeleteModelVersionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteModelVersion", method: "FraudDetector/DeleteModelVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_model_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1073,6 +1098,7 @@ pub fn delete_outcome(req: DeleteOutcomeRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteOutcome", method: "FraudDetector/DeleteOutcome", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_outcome_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1140,7 @@ pub fn delete_rule(req: DeleteRuleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteRule", method: "FraudDetector/DeleteRule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1184,7 @@ pub fn delete_variable(req: DeleteVariableRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DeleteVariable", method: "FraudDetector/DeleteVariable", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1198,6 +1226,7 @@ pub fn describe_detector(req: DescribeDetectorRequest) -> DescribeDetectorResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DescribeDetector", method: "FraudDetector/DescribeDetector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_detector_match(f) }, { res, mode => distilled.json_body<DescribeDetectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1242,6 +1271,7 @@ pub fn describe_model_versions(req: DescribeModelVersionsRequest) -> DescribeMod
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.DescribeModelVersions", method: "FraudDetector/DescribeModelVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_model_versions_match(f) }, { res, mode => distilled.json_body<DescribeModelVersionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1303,6 +1333,7 @@ pub fn get_batch_import_jobs(req: GetBatchImportJobsRequest) -> GetBatchImportJo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetBatchImportJobs", method: "FraudDetector/GetBatchImportJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_import_jobs_match(f) }, { res, mode => distilled.json_body<GetBatchImportJobsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1364,6 +1395,7 @@ pub fn get_batch_prediction_jobs(req: GetBatchPredictionJobsRequest) -> GetBatch
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetBatchPredictionJobs", method: "FraudDetector/GetBatchPredictionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_batch_prediction_jobs_match(f) }, { res, mode => distilled.json_body<GetBatchPredictionJobsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1419,6 +1451,7 @@ pub fn get_delete_events_by_event_type_status(req: GetDeleteEventsByEventTypeSta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetDeleteEventsByEventTypeStatus", method: "FraudDetector/GetDeleteEventsByEventTypeStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_delete_events_by_event_type_status_match(f) }, { res, mode => distilled.json_body<GetDeleteEventsByEventTypeStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1465,6 +1498,7 @@ pub fn get_detectors(req: GetDetectorsRequest) -> GetDetectorsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetDetectors", method: "FraudDetector/GetDetectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_detectors_match(f) }, { res, mode => distilled.json_body<GetDetectorsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1521,6 +1555,7 @@ pub fn get_detector_version(req: GetDetectorVersionRequest) -> GetDetectorVersio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetDetectorVersion", method: "FraudDetector/GetDetectorVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_detector_version_match(f) }, { res, mode => distilled.json_body<GetDetectorVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1567,6 +1602,7 @@ pub fn get_entity_types(req: GetEntityTypesRequest) -> GetEntityTypesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetEntityTypes", method: "FraudDetector/GetEntityTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_entity_types_match(f) }, { res, mode => distilled.json_body<GetEntityTypesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1624,6 +1660,7 @@ pub fn get_event(req: GetEventRequest) -> GetEventResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetEvent", method: "FraudDetector/GetEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["entities", "eventVariables"], []) }
     match move distilled.execute(op, to, call, { f => get_event_match(f) }, { res, mode => distilled.json_body<GetEventResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1673,6 +1710,7 @@ pub fn get_event_prediction(req: GetEventPredictionRequest) -> GetEventPredictio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetEventPrediction", method: "FraudDetector/GetEventPrediction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["entities", "eventVariables", "externalModelEndpointDataBlobs"], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_prediction_match(f) }, { res, mode => distilled.json_body<GetEventPredictionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1719,6 +1757,7 @@ pub fn get_event_prediction_metadata(req: GetEventPredictionMetadataRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetEventPredictionMetadata", method: "FraudDetector/GetEventPredictionMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["expression", "expressionWithValues", "inputVariables", "name", "outputVariables", "source", "value"], []) }
     match move distilled.execute(op, to, call, { f => get_event_prediction_metadata_match(f) }, { res, mode => distilled.json_body<GetEventPredictionMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1764,6 +1803,7 @@ pub fn get_event_types(req: GetEventTypesRequest) -> GetEventTypesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetEventTypes", method: "FraudDetector/GetEventTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["eventTypes"], []) }
     match move distilled.execute(op, to, call, { f => get_event_types_match(f) }, { res, mode => distilled.json_body<GetEventTypesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1826,6 +1866,7 @@ pub fn get_external_models(req: GetExternalModelsRequest) -> GetExternalModelsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetExternalModels", method: "FraudDetector/GetExternalModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_external_models_match(f) }, { res, mode => distilled.json_body<GetExternalModelsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1876,6 +1917,7 @@ pub fn get_kms_encryption_key(req: GetKMSEncryptionKeyRequest) -> GetKMSEncrypti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetKMSEncryptionKey", method: "FraudDetector/GetKMSEncryptionKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_kms_encryption_key_match(f) }, { res, mode => distilled.json_body<GetKMSEncryptionKeyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1920,6 +1962,7 @@ pub fn get_labels(req: GetLabelsRequest) -> GetLabelsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetLabels", method: "FraudDetector/GetLabels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_labels_match(f) }, { res, mode => distilled.json_body<GetLabelsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1977,6 +2020,7 @@ pub fn get_list_elements(req: GetListElementsRequest) -> GetListElementsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetListElements", method: "FraudDetector/GetListElements", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["elements"], []) }
     match move distilled.execute(op, to, call, { f => get_list_elements_match(f) }, { res, mode => distilled.json_body<GetListElementsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2034,6 +2078,7 @@ pub fn get_lists_metadata(req: GetListsMetadataRequest) -> GetListsMetadataResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetListsMetadata", method: "FraudDetector/GetListsMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lists_metadata_match(f) }, { res, mode => distilled.json_body<GetListsMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2099,6 +2144,7 @@ pub fn get_models(req: GetModelsRequest) -> GetModelsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetModels", method: "FraudDetector/GetModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_models_match(f) }, { res, mode => distilled.json_body<GetModelsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2156,6 +2202,7 @@ pub fn get_model_version(req: GetModelVersionRequest) -> GetModelVersionResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetModelVersion", method: "FraudDetector/GetModelVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_model_version_match(f) }, { res, mode => distilled.json_body<GetModelVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2201,6 +2248,7 @@ pub fn get_outcomes(req: GetOutcomesRequest) -> GetOutcomesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetOutcomes", method: "FraudDetector/GetOutcomes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_outcomes_match(f) }, { res, mode => distilled.json_body<GetOutcomesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2267,6 +2315,7 @@ pub fn get_rules(req: GetRulesRequest) -> GetRulesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetRules", method: "FraudDetector/GetRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["expression"], []) }
     match move distilled.execute(op, to, call, { f => get_rules_match(f) }, { res, mode => distilled.json_body<GetRulesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2328,6 +2377,7 @@ pub fn get_variables(req: GetVariablesRequest) -> GetVariablesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.GetVariables", method: "FraudDetector/GetVariables", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_variables_match(f) }, { res, mode => distilled.json_body<GetVariablesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2396,6 +2446,7 @@ pub fn list_event_predictions(req: ListEventPredictionsRequest) -> ListEventPred
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.ListEventPredictions", method: "FraudDetector/ListEventPredictions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_predictions_match(f) }, { res, mode => distilled.json_body<ListEventPredictionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2453,6 +2504,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.ListTagsForResource", method: "FraudDetector/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2510,6 +2562,7 @@ pub fn put_detector(req: PutDetectorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.PutDetector", method: "FraudDetector/PutDetector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_detector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2554,6 +2607,7 @@ pub fn put_entity_type(req: PutEntityTypeRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.PutEntityType", method: "FraudDetector/PutEntityType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_entity_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2605,6 +2659,7 @@ pub fn put_event_type(req: PutEventTypeRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.PutEventType", method: "FraudDetector/PutEventType", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_event_type_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2652,6 +2707,7 @@ pub fn put_external_model(req: PutExternalModelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.PutExternalModel", method: "FraudDetector/PutExternalModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_external_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2692,6 +2748,7 @@ pub fn put_kms_encryption_key(req: PutKMSEncryptionKeyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.PutKMSEncryptionKey", method: "FraudDetector/PutKMSEncryptionKey", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_kms_encryption_key_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2736,6 +2793,7 @@ pub fn put_label(req: PutLabelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.PutLabel", method: "FraudDetector/PutLabel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_label_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2777,6 +2835,7 @@ pub fn put_outcome(req: PutOutcomeRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.PutOutcome", method: "FraudDetector/PutOutcome", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_outcome_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2825,6 +2884,7 @@ pub fn send_event(req: SendEventRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.SendEvent", method: "FraudDetector/SendEvent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["entities", "eventVariables"], [], []) }
     match move distilled.execute(op, to, call, { f => send_event_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2865,6 +2925,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.TagResource", method: "FraudDetector/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2903,6 +2964,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UntagResource", method: "FraudDetector/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2950,6 +3012,7 @@ pub fn update_detector_version(req: UpdateDetectorVersionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateDetectorVersion", method: "FraudDetector/UpdateDetectorVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_detector_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2993,6 +3056,7 @@ pub fn update_detector_version_metadata(req: UpdateDetectorVersionMetadataReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateDetectorVersionMetadata", method: "FraudDetector/UpdateDetectorVersionMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_detector_version_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3038,6 +3102,7 @@ pub fn update_detector_version_status(req: UpdateDetectorVersionStatusRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateDetectorVersionStatus", method: "FraudDetector/UpdateDetectorVersionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_detector_version_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3082,6 +3147,7 @@ pub fn update_event_label(req: UpdateEventLabelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateEventLabel", method: "FraudDetector/UpdateEventLabel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_label_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3127,6 +3193,7 @@ pub fn update_list(req: UpdateListRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateList", method: "FraudDetector/UpdateList", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["elements"], [], []) }
     match move distilled.execute(op, to, call, { f => update_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3170,6 +3237,7 @@ pub fn update_model(req: UpdateModelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateModel", method: "FraudDetector/UpdateModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3219,6 +3287,7 @@ pub fn update_model_version(req: UpdateModelVersionRequest) -> UpdateModelVersio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateModelVersion", method: "FraudDetector/UpdateModelVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_model_version_match(f) }, { res, mode => distilled.json_body<UpdateModelVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3267,6 +3336,7 @@ pub fn update_model_version_status(req: UpdateModelVersionStatusRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateModelVersionStatus", method: "FraudDetector/UpdateModelVersionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_model_version_status_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3309,6 +3379,7 @@ pub fn update_rule_metadata(req: UpdateRuleMetadataRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateRuleMetadata", method: "FraudDetector/UpdateRuleMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3356,6 +3427,7 @@ pub fn update_rule_version(req: UpdateRuleVersionRequest) -> UpdateRuleVersionRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateRuleVersion", method: "FraudDetector/UpdateRuleVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["expression"], [], []) }
     match move distilled.execute(op, to, call, { f => update_rule_version_match(f) }, { res, mode => distilled.json_body<UpdateRuleVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3400,6 +3472,7 @@ pub fn update_variable(req: UpdateVariableRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FraudDetector.UpdateVariable", method: "FraudDetector/UpdateVariable", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_variable_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

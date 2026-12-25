@@ -15,6 +15,7 @@ pub fn list_versions(req: ListVersionsRequest) -> ListVersionsResponse
     let target: str = "/managed-kubernetes/v1/versions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListVersions", method: "VersionService/ListVersions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kubernetes/v1/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

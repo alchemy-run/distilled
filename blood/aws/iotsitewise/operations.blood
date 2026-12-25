@@ -49,6 +49,7 @@ pub fn associate_assets(req: AssociateAssetsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.AssociateAssets", method: "IoTSiteWise/AssociateAssets", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_assets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +100,7 @@ pub fn associate_time_series_to_asset_property(req: AssociateTimeSeriesToAssetPr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.AssociateTimeSeriesToAssetProperty", method: "IoTSiteWise/AssociateTimeSeriesToAssetProperty", system: "aws-api", attributes: [("url.template", .Str("/timeseries/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("alias", distilled.to_value(req.alias)), ("assetId", distilled.to_value(req.asset_id)), ("propertyId", distilled.to_value(req.property_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_time_series_to_asset_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +154,7 @@ pub fn batch_associate_data_segments_to_dataset(req: BatchAssociateDataSegmentsT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.BatchAssociateDataSegmentsToDataset", method: "IoTSiteWise/BatchAssociateDataSegmentsToDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets/{datasetId}/data-segments/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_data_segments_to_dataset_match(f) }, { res, mode => distilled.json_body<BatchAssociateDataSegmentsToDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +210,7 @@ pub fn batch_associate_project_assets(req: BatchAssociateProjectAssetsRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.BatchAssociateProjectAssets", method: "IoTSiteWise/BatchAssociateProjectAssets", system: "aws-api", attributes: [("url.template", .Str("/projects/{projectId}/assets/associate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_project_assets_match(f) }, { res, mode => distilled.json_body<BatchAssociateProjectAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +261,7 @@ pub fn batch_delete_dataset_data_segments(req: BatchDeleteDatasetDataSegmentsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.BatchDeleteDatasetDataSegments", method: "IoTSiteWise/BatchDeleteDatasetDataSegments", system: "aws-api", attributes: [("url.template", .Str("/datasets/{datasetId}/data-segments/batch-delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_dataset_data_segments_match(f) }, { res, mode => distilled.json_body<BatchDeleteDatasetDataSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +312,7 @@ pub fn batch_disassociate_data_segments_from_dataset(req: BatchDisassociateDataS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.BatchDisassociateDataSegmentsFromDataset", method: "IoTSiteWise/BatchDisassociateDataSegmentsFromDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets/{datasetId}/data-segments/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_data_segments_from_dataset_match(f) }, { res, mode => distilled.json_body<BatchDisassociateDataSegmentsFromDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +359,7 @@ pub fn batch_disassociate_project_assets(req: BatchDisassociateProjectAssetsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.BatchDisassociateProjectAssets", method: "IoTSiteWise/BatchDisassociateProjectAssets", system: "aws-api", attributes: [("url.template", .Str("/projects/{projectId}/assets/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_project_assets_match(f) }, { res, mode => distilled.json_body<BatchDisassociateProjectAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +406,7 @@ pub fn batch_get_asset_property_aggregates(req: BatchGetAssetPropertyAggregatesR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.BatchGetAssetPropertyAggregates", method: "IoTSiteWise/BatchGetAssetPropertyAggregates", system: "aws-api", attributes: [("url.template", .Str("/properties/batch/aggregates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_asset_property_aggregates_match(f) }, { res, mode => distilled.json_body<BatchGetAssetPropertyAggregatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -459,6 +467,7 @@ pub fn batch_get_asset_property_value(req: BatchGetAssetPropertyValueRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.BatchGetAssetPropertyValue", method: "IoTSiteWise/BatchGetAssetPropertyValue", system: "aws-api", attributes: [("url.template", .Str("/properties/batch/latest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_asset_property_value_match(f) }, { res, mode => distilled.json_body<BatchGetAssetPropertyValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +529,7 @@ pub fn batch_get_asset_property_value_history(req: BatchGetAssetPropertyValueHis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.BatchGetAssetPropertyValueHistory", method: "IoTSiteWise/BatchGetAssetPropertyValueHistory", system: "aws-api", attributes: [("url.template", .Str("/properties/batch/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_asset_property_value_history_match(f) }, { res, mode => distilled.json_body<BatchGetAssetPropertyValueHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +613,7 @@ pub fn batch_put_asset_property_value(req: BatchPutAssetPropertyValueRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.BatchPutAssetPropertyValue", method: "IoTSiteWise/BatchPutAssetPropertyValue", system: "aws-api", attributes: [("url.template", .Str("/properties"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_put_asset_property_value_match(f) }, { res, mode => distilled.json_body<BatchPutAssetPropertyValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +675,7 @@ pub fn cancel_enrichment_job(req: CancelEnrichmentJobRequest) -> CancelEnrichmen
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CancelEnrichmentJob", method: "IoTSiteWise/CancelEnrichmentJob", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/enrichment-jobs/{jobId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_enrichment_job_match(f) }, { res, mode => distilled.json_body<CancelEnrichmentJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +735,7 @@ pub fn cancel_pipeline_execution(req: CancelPipelineExecutionRequest) -> CancelP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CancelPipelineExecution", method: "IoTSiteWise/CancelPipelineExecution", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("pipelineName", distilled.to_value(req.pipeline_name)), ("pipelineExecutionId", distilled.to_value(req.pipeline_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_pipeline_execution_match(f) }, { res, mode => distilled.json_body<CancelPipelineExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +781,7 @@ pub fn cancel_query(req: CancelQueryRequest) -> CancelQueryResponse
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CancelQuery", method: "IoTSiteWise/CancelQuery", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/queries/{queryId}/cancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_query_match(f) }, { res, mode => distilled.json_body<CancelQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +841,7 @@ pub fn create_access_policy(req: CreateAccessPolicyRequest) -> CreateAccessPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateAccessPolicy", method: "IoTSiteWise/CreateAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/access-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_access_policy_match(f) }, { res, mode => distilled.json_body<CreateAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +896,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateApplication", method: "IoTSiteWise/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -938,6 +954,7 @@ pub fn create_asset(req: CreateAssetRequest) -> CreateAssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateAsset", method: "IoTSiteWise/CreateAsset", system: "aws-api", attributes: [("url.template", .Str("/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_asset_match(f) }, { res, mode => distilled.json_body<CreateAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1025,7 @@ pub fn create_asset_model(req: CreateAssetModelRequest) -> CreateAssetModelRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateAssetModel", method: "IoTSiteWise/CreateAssetModel", system: "aws-api", attributes: [("url.template", .Str("/asset-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_asset_model_match(f) }, { res, mode => distilled.json_body<CreateAssetModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1112,7 @@ pub fn create_asset_model_composite_model(req: CreateAssetModelCompositeModelReq
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateAssetModelCompositeModel", method: "IoTSiteWise/CreateAssetModelCompositeModel", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/composite-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("Match-For-Version-Type", distilled.told(req.match_for_version_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_asset_model_composite_model_match(f) }, { res, mode => distilled.json_body<CreateAssetModelCompositeModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1165,6 +1184,7 @@ pub fn create_bulk_import_job(req: CreateBulkImportJobRequest) -> CreateBulkImpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateBulkImportJob", method: "IoTSiteWise/CreateBulkImportJob", system: "aws-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bulk_import_job_match(f) }, { res, mode => distilled.json_body<CreateBulkImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1239,7 @@ pub fn create_computation_model(req: CreateComputationModelRequest) -> CreateCom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateComputationModel", method: "IoTSiteWise/CreateComputationModel", system: "aws-api", attributes: [("url.template", .Str("/computation-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_computation_model_match(f) }, { res, mode => distilled.json_body<CreateComputationModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1277,6 +1298,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> CreateDashboardResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateDashboard", method: "IoTSiteWise/CreateDashboard", system: "aws-api", attributes: [("url.template", .Str("/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboard_match(f) }, { res, mode => distilled.json_body<CreateDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1336,6 +1358,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateDataset", method: "IoTSiteWise/CreateDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<CreateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1393,6 +1416,7 @@ pub fn create_dataset_export_job(req: CreateDatasetExportJobRequest) -> CreateDa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateDatasetExportJob", method: "IoTSiteWise/CreateDatasetExportJob", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/dataset-export-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_export_job_match(f) }, { res, mode => distilled.json_body<CreateDatasetExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1463,6 +1487,7 @@ pub fn create_enrichment_job(req: CreateEnrichmentJobRequest) -> CreateEnrichmen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateEnrichmentJob", method: "IoTSiteWise/CreateEnrichmentJob", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/enrichment-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_enrichment_job_match(f) }, { res, mode => distilled.json_body<CreateEnrichmentJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1515,6 +1540,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> CreateGatewayResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateGateway", method: "IoTSiteWise/CreateGateway", system: "aws-api", attributes: [("url.template", .Str("/20200301/gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_match(f) }, { res, mode => distilled.json_body<CreateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1577,6 +1603,7 @@ pub fn create_pipeline(req: CreatePipelineRequest) -> CreatePipelineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreatePipeline", method: "IoTSiteWise/CreatePipeline", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], ["environmentVariables"], [], []) }
     match move distilled.execute(op, to, call, { f => create_pipeline_match(f) }, { res, mode => distilled.json_body<CreatePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1645,6 +1672,7 @@ pub fn create_portal(req: CreatePortalRequest) -> CreatePortalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreatePortal", method: "IoTSiteWise/CreatePortal", system: "aws-api", attributes: [("url.template", .Str("/portals"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["notificationSenderEmail", "portalContactEmail"], [], []) }
     match move distilled.execute(op, to, call, { f => create_portal_match(f) }, { res, mode => distilled.json_body<CreatePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1701,6 +1729,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateProject", method: "IoTSiteWise/CreateProject", system: "aws-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1761,6 +1790,7 @@ pub fn create_task(req: CreateTaskRequest) -> CreateTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateTask", method: "IoTSiteWise/CreateTask", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], ["command", "ecrUri", "environmentVariables", "taskExecutionRole"], [], []) }
     match move distilled.execute(op, to, call, { f => create_task_match(f) }, { res, mode => distilled.json_body<CreateTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1819,6 +1849,7 @@ pub fn create_workspace(req: CreateWorkspaceRequest) -> CreateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.CreateWorkspace", method: "IoTSiteWise/CreateWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1862,6 +1893,7 @@ pub fn delete_access_policy(req: DeleteAccessPolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteAccessPolicy", method: "IoTSiteWise/DeleteAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/access-policies/{accessPolicyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessPolicyId", distilled.to_value(req.access_policy_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1904,6 +1936,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteApplication", method: "IoTSiteWise/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/applications/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1952,6 +1985,7 @@ pub fn delete_asset(req: DeleteAssetRequest) -> DeleteAssetResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteAsset", method: "IoTSiteWise/DeleteAsset", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_match(f) }, { res, mode => distilled.json_body<DeleteAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2011,6 +2045,7 @@ pub fn delete_asset_model(req: DeleteAssetModelRequest) -> DeleteAssetModelRespo
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteAssetModel", method: "IoTSiteWise/DeleteAssetModel", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("clientToken", distilled.told(req.client_token)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("Match-For-Version-Type", distilled.told(req.match_for_version_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_model_match(f) }, { res, mode => distilled.json_body<DeleteAssetModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2073,6 +2108,7 @@ pub fn delete_asset_model_composite_model(req: DeleteAssetModelCompositeModelReq
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteAssetModelCompositeModel", method: "IoTSiteWise/DeleteAssetModelCompositeModel", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/composite-models/{assetModelCompositeModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("assetModelCompositeModelId", distilled.to_value(req.asset_model_composite_model_id)), ("clientToken", distilled.told(req.client_token)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("Match-For-Version-Type", distilled.told(req.match_for_version_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_model_composite_model_match(f) }, { res, mode => distilled.json_body<DeleteAssetModelCompositeModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2119,6 +2155,7 @@ pub fn delete_asset_model_interface_relationship(req: DeleteAssetModelInterfaceR
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteAssetModelInterfaceRelationship", method: "IoTSiteWise/DeleteAssetModelInterfaceRelationship", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("interfaceAssetModelId", distilled.to_value(req.interface_asset_model_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_model_interface_relationship_match(f) }, { res, mode => distilled.json_body<DeleteAssetModelInterfaceRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2161,6 +2198,7 @@ pub fn delete_computation_model(req: DeleteComputationModelRequest) -> DeleteCom
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteComputationModel", method: "IoTSiteWise/DeleteComputationModel", system: "aws-api", attributes: [("url.template", .Str("/computation-models/{computationModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("computationModelId", distilled.to_value(req.computation_model_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_computation_model_match(f) }, { res, mode => distilled.json_body<DeleteComputationModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2201,6 +2239,7 @@ pub fn delete_dashboard(req: DeleteDashboardRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteDashboard", method: "IoTSiteWise/DeleteDashboard", system: "aws-api", attributes: [("url.template", .Str("/dashboards/{dashboardId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboard_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2249,6 +2288,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> DeleteDatasetResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteDataset", method: "IoTSiteWise/DeleteDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets/{datasetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasetId", distilled.to_value(req.dataset_id)), ("workspaceName", distilled.told(req.workspace_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { res, mode => distilled.json_body<DeleteDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2289,6 +2329,7 @@ pub fn delete_gateway(req: DeleteGatewayRequest) -> ()
     distilled.push_label(mut target, "gatewayId", req.gateway_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteGateway", method: "IoTSiteWise/DeleteGateway", system: "aws-api", attributes: [("url.template", .Str("/20200301/gateways/{gatewayId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2336,6 +2377,7 @@ pub fn delete_pipeline(req: DeletePipelineRequest) -> DeletePipelineResponse
     distilled.push_label(mut target, "pipelineName", req.pipeline_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeletePipeline", method: "IoTSiteWise/DeletePipeline", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines/{pipelineName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pipeline_match(f) }, { res, mode => distilled.json_body<DeletePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2391,6 +2433,7 @@ pub fn delete_pipeline_execution_artifacts(req: DeletePipelineExecutionArtifacts
     target.push("/artifacts")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeletePipelineExecutionArtifacts", method: "IoTSiteWise/DeletePipelineExecutionArtifacts", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("pipelineName", distilled.to_value(req.pipeline_name)), ("pipelineExecutionId", distilled.to_value(req.pipeline_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_pipeline_execution_artifacts_match(f) }, { res, mode => distilled.json_body<DeletePipelineExecutionArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2435,6 +2478,7 @@ pub fn delete_portal(req: DeletePortalRequest) -> DeletePortalResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeletePortal", method: "IoTSiteWise/DeletePortal", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_portal_match(f) }, { res, mode => distilled.json_body<DeletePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2475,6 +2519,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteProject", method: "IoTSiteWise/DeleteProject", system: "aws-api", attributes: [("url.template", .Str("/projects/{projectId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2519,6 +2564,7 @@ pub fn delete_task(req: DeleteTaskRequest) -> DeleteTaskResponse
     distilled.push_label(mut target, "taskName", req.task_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteTask", method: "IoTSiteWise/DeleteTask", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/tasks/{taskName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_task_match(f) }, { res, mode => distilled.json_body<DeleteTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2631,7 @@ pub fn delete_time_series(req: DeleteTimeSeriesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteTimeSeries", method: "IoTSiteWise/DeleteTimeSeries", system: "aws-api", attributes: [("url.template", .Str("/timeseries/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("alias", distilled.told(req.alias)), ("assetId", distilled.told(req.asset_id)), ("propertyId", distilled.told(req.property_id)), ("workspaceName", distilled.told(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_time_series_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2630,6 +2677,7 @@ pub fn delete_workspace(req: DeleteWorkspaceRequest) -> DeleteWorkspaceResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DeleteWorkspace", method: "IoTSiteWise/DeleteWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("clientToken", distilled.told(req.client_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_match(f) }, { res, mode => distilled.json_body<DeleteWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2669,6 +2717,7 @@ pub fn describe_access_policy(req: DescribeAccessPolicyRequest) -> DescribeAcces
     distilled.push_label(mut target, "accessPolicyId", req.access_policy_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeAccessPolicy", method: "IoTSiteWise/DescribeAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/access-policies/{accessPolicyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessPolicyId", distilled.to_value(req.access_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_access_policy_match(f) }, { res, mode => distilled.json_body<DescribeAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2705,6 +2754,7 @@ pub fn describe_action(req: DescribeActionRequest) -> DescribeActionResponse
     distilled.push_label(mut target, "actionId", req.action_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeAction", method: "IoTSiteWise/DescribeAction", system: "aws-api", attributes: [("url.template", .Str("/actions/{actionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("actionId", distilled.to_value(req.action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_action_match(f) }, { res, mode => distilled.json_body<DescribeActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2745,6 +2795,7 @@ pub fn describe_application(req: DescribeApplicationRequest) -> DescribeApplicat
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeApplication", method: "IoTSiteWise/DescribeApplication", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/applications/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_application_match(f) }, { res, mode => distilled.json_body<DescribeApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2785,6 +2836,7 @@ pub fn describe_asset(req: DescribeAssetRequest) -> DescribeAssetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeAsset", method: "IoTSiteWise/DescribeAsset", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id)), ("excludeProperties", distilled.told(req.exclude_properties))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_asset_match(f) }, { res, mode => distilled.json_body<DescribeAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2826,6 +2878,7 @@ pub fn describe_asset_composite_model(req: DescribeAssetCompositeModelRequest) -
     distilled.push_label(mut target, "assetCompositeModelId", req.asset_composite_model_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeAssetCompositeModel", method: "IoTSiteWise/DescribeAssetCompositeModel", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}/composite-models/{assetCompositeModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id)), ("assetCompositeModelId", distilled.to_value(req.asset_composite_model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_asset_composite_model_match(f) }, { res, mode => distilled.json_body<DescribeAssetCompositeModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2877,6 +2930,7 @@ pub fn describe_asset_model(req: DescribeAssetModelRequest) -> DescribeAssetMode
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeAssetModel", method: "IoTSiteWise/DescribeAssetModel", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("excludeProperties", distilled.told(req.exclude_properties)), ("assetModelVersion", distilled.told(req.asset_model_version))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => describe_asset_model_match(f) }, { res, mode => describe_asset_model_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2921,6 +2975,7 @@ pub fn describe_asset_model_composite_model(req: DescribeAssetModelCompositeMode
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeAssetModelCompositeModel", method: "IoTSiteWise/DescribeAssetModelCompositeModel", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/composite-models/{assetModelCompositeModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("assetModelCompositeModelId", distilled.to_value(req.asset_model_composite_model_id)), ("assetModelVersion", distilled.told(req.asset_model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_asset_model_composite_model_match(f) }, { res, mode => distilled.json_body<DescribeAssetModelCompositeModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2961,6 +3016,7 @@ pub fn describe_asset_model_interface_relationship(req: DescribeAssetModelInterf
     target.push("/asset-model-interface-relationship")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeAssetModelInterfaceRelationship", method: "IoTSiteWise/DescribeAssetModelInterfaceRelationship", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("interfaceAssetModelId", distilled.to_value(req.interface_asset_model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_asset_model_interface_relationship_match(f) }, { res, mode => distilled.json_body<DescribeAssetModelInterfaceRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3004,6 +3060,7 @@ pub fn describe_asset_property(req: DescribeAssetPropertyRequest) -> DescribeAss
     distilled.push_label(mut target, "propertyId", req.property_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeAssetProperty", method: "IoTSiteWise/DescribeAssetProperty", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}/properties/{propertyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id)), ("propertyId", distilled.to_value(req.property_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_asset_property_match(f) }, { res, mode => distilled.json_body<DescribeAssetPropertyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3045,6 +3102,7 @@ pub fn describe_bulk_import_job(req: DescribeBulkImportJobRequest) -> DescribeBu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeBulkImportJob", method: "IoTSiteWise/DescribeBulkImportJob", system: "aws-api", attributes: [("url.template", .Str("/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id)), ("workspaceName", distilled.told(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bulk_import_job_match(f) }, { res, mode => distilled.json_body<DescribeBulkImportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3084,6 +3142,7 @@ pub fn describe_computation_model(req: DescribeComputationModelRequest) -> Descr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeComputationModel", method: "IoTSiteWise/DescribeComputationModel", system: "aws-api", attributes: [("url.template", .Str("/computation-models/{computationModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("computationModelId", distilled.to_value(req.computation_model_id)), ("computationModelVersion", distilled.told(req.computation_model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_computation_model_match(f) }, { res, mode => distilled.json_body<DescribeComputationModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3127,6 +3186,7 @@ pub fn describe_computation_model_execution_summary(req: DescribeComputationMode
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeComputationModelExecutionSummary", method: "IoTSiteWise/DescribeComputationModelExecutionSummary", system: "aws-api", attributes: [("url.template", .Str("/computation-models/{computationModelId}/execution-summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("computationModelId", distilled.to_value(req.computation_model_id)), ("resolveToResourceType", distilled.told(req.resolve_to_resource_type)), ("resolveToResourceId", distilled.told(req.resolve_to_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_computation_model_execution_summary_match(f) }, { res, mode => distilled.json_body<DescribeComputationModelExecutionSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3163,6 +3223,7 @@ pub fn describe_dashboard(req: DescribeDashboardRequest) -> DescribeDashboardRes
     distilled.push_label(mut target, "dashboardId", req.dashboard_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeDashboard", method: "IoTSiteWise/DescribeDashboard", system: "aws-api", attributes: [("url.template", .Str("/dashboards/{dashboardId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dashboard_match(f) }, { res, mode => distilled.json_body<DescribeDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3205,6 +3266,7 @@ pub fn describe_dataset(req: DescribeDatasetRequest) -> DescribeDatasetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeDataset", method: "IoTSiteWise/DescribeDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets/{datasetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasetId", distilled.to_value(req.dataset_id)), ("workspaceName", distilled.told(req.workspace_name)), ("datasetVersion", distilled.told(req.dataset_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_match(f) }, { res, mode => distilled.json_body<DescribeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3245,6 +3307,7 @@ pub fn describe_dataset_export_job(req: DescribeDatasetExportJobRequest) -> Desc
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeDatasetExportJob", method: "IoTSiteWise/DescribeDatasetExportJob", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/dataset-export-jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_export_job_match(f) }, { res, mode => distilled.json_body<DescribeDatasetExportJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3284,6 +3347,7 @@ pub fn describe_default_encryption_configuration(req: DescribeDefaultEncryptionC
     let target: str = "/configuration/account/encryption"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeDefaultEncryptionConfiguration", method: "IoTSiteWise/DescribeDefaultEncryptionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/account/encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_default_encryption_configuration_match(f) }, { res, mode => distilled.json_body<DescribeDefaultEncryptionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3340,6 +3404,7 @@ pub fn describe_enrichment_job(req: DescribeEnrichmentJobRequest) -> DescribeEnr
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeEnrichmentJob", method: "IoTSiteWise/DescribeEnrichmentJob", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/enrichment-jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_enrichment_job_match(f) }, { res, mode => distilled.json_body<DescribeEnrichmentJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3379,6 +3444,7 @@ pub fn describe_execution(req: DescribeExecutionRequest) -> DescribeExecutionRes
     distilled.push_label(mut target, "executionId", req.execution_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeExecution", method: "IoTSiteWise/DescribeExecution", system: "aws-api", attributes: [("url.template", .Str("/executions/{executionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("executionId", distilled.to_value(req.execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_execution_match(f) }, { res, mode => distilled.json_body<DescribeExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3415,6 +3481,7 @@ pub fn describe_gateway(req: DescribeGatewayRequest) -> DescribeGatewayResponse
     distilled.push_label(mut target, "gatewayId", req.gateway_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeGateway", method: "IoTSiteWise/DescribeGateway", system: "aws-api", attributes: [("url.template", .Str("/20200301/gateways/{gatewayId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_gateway_match(f) }, { res, mode => distilled.json_body<DescribeGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3465,6 +3532,7 @@ pub fn describe_gateway_capability_configuration(req: DescribeGatewayCapabilityC
     distilled.push_label(mut target, "capabilityNamespace", req.capability_namespace)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeGatewayCapabilityConfiguration", method: "IoTSiteWise/DescribeGatewayCapabilityConfiguration", system: "aws-api", attributes: [("url.template", .Str("/20200301/gateways/{gatewayId}/capability/{capabilityNamespace}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id)), ("capabilityNamespace", distilled.to_value(req.capability_namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_gateway_capability_configuration_match(f) }, { res, mode => distilled.json_body<DescribeGatewayCapabilityConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3503,6 +3571,7 @@ pub fn describe_logging_options(req: DescribeLoggingOptionsRequest) -> DescribeL
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeLoggingOptions", method: "IoTSiteWise/DescribeLoggingOptions", system: "aws-api", attributes: [("url.template", .Str("/logging"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.told(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_logging_options_match(f) }, { res, mode => distilled.json_body<DescribeLoggingOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3546,6 +3615,7 @@ pub fn describe_pipeline(req: DescribePipelineRequest) -> DescribePipelineRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribePipeline", method: "IoTSiteWise/DescribePipeline", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines/{pipelineName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("pipelineName", distilled.to_value(req.pipeline_name)), ("version", distilled.told(req.pipeline_version))], [], ["environmentVariables"], []) }
     match move distilled.execute(op, to, call, { f => describe_pipeline_match(f) }, { res, mode => distilled.json_body<DescribePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3598,6 +3668,7 @@ pub fn describe_pipeline_execution(req: DescribePipelineExecutionRequest) -> Des
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribePipelineExecution", method: "IoTSiteWise/DescribePipelineExecution", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("pipelineName", distilled.to_value(req.pipeline_name)), ("pipelineExecutionId", distilled.to_value(req.pipeline_execution_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["executionEnvironmentVariables", "requestEnvironmentVariables"], []) }
     match move distilled.execute(op, to, call, { f => describe_pipeline_execution_match(f) }, { res, mode => distilled.json_body<DescribePipelineExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3669,6 +3740,7 @@ pub fn describe_portal(req: DescribePortalRequest) -> DescribePortalResponse
     distilled.push_label(mut target, "portalId", req.portal_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribePortal", method: "IoTSiteWise/DescribePortal", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id))], [], ["notificationSenderEmail", "portalContactEmail"], []) }
     match move distilled.execute(op, to, call, { f => describe_portal_match(f) }, { res, mode => distilled.json_body<DescribePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3705,6 +3777,7 @@ pub fn describe_project(req: DescribeProjectRequest) -> DescribeProjectResponse
     distilled.push_label(mut target, "projectId", req.project_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeProject", method: "IoTSiteWise/DescribeProject", system: "aws-api", attributes: [("url.template", .Str("/projects/{projectId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_project_match(f) }, { res, mode => distilled.json_body<DescribeProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3745,6 +3818,7 @@ pub fn describe_query(req: DescribeQueryRequest) -> DescribeQueryResponse
     distilled.push_label(mut target, "queryId", req.query_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeQuery", method: "IoTSiteWise/DescribeQuery", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/queries/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_query_match(f) }, { res, mode => distilled.json_body<DescribeQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3789,6 +3863,7 @@ pub fn describe_search(req: DescribeSearchRequest) -> DescribeSearchResponse
     distilled.push_label(mut target, "searchId", req.search_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeSearch", method: "IoTSiteWise/DescribeSearch", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/searches/{searchId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("searchId", distilled.to_value(req.search_id))], [], ["queryStatement"], []) }
     match move distilled.execute(op, to, call, { f => describe_search_match(f) }, { res, mode => distilled.json_body<DescribeSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3829,6 +3904,7 @@ pub fn describe_storage_configuration(req: DescribeStorageConfigurationRequest) 
     let target: str = "/configuration/account/storage"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeStorageConfiguration", method: "IoTSiteWise/DescribeStorageConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/account/storage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_storage_configuration_match(f) }, { res, mode => distilled.json_body<DescribeStorageConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3874,6 +3950,7 @@ pub fn describe_task(req: DescribeTaskRequest) -> DescribeTaskResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeTask", method: "IoTSiteWise/DescribeTask", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/tasks/{taskName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("taskName", distilled.to_value(req.task_name)), ("version", distilled.told(req.task_version))], [], ["command", "ecrUri", "environmentVariables", "taskExecutionRole"], []) }
     match move distilled.execute(op, to, call, { f => describe_task_match(f) }, { res, mode => distilled.json_body<DescribeTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3927,6 +4004,7 @@ pub fn describe_time_series(req: DescribeTimeSeriesRequest) -> DescribeTimeSerie
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeTimeSeries", method: "IoTSiteWise/DescribeTimeSeries", system: "aws-api", attributes: [("url.template", .Str("/timeseries/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([("alias", distilled.told(req.alias)), ("assetId", distilled.told(req.asset_id)), ("propertyId", distilled.told(req.property_id)), ("workspaceName", distilled.told(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_time_series_match(f) }, { res, mode => distilled.json_body<DescribeTimeSeriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3965,6 +4043,7 @@ pub fn describe_workspace(req: DescribeWorkspaceRequest) -> DescribeWorkspaceRes
     distilled.push_label(mut target, "workspaceName", req.workspace_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DescribeWorkspace", method: "IoTSiteWise/DescribeWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4015,6 +4094,7 @@ pub fn disassociate_assets(req: DisassociateAssetsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DisassociateAssets", method: "IoTSiteWise/DisassociateAssets", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_assets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4063,6 +4143,7 @@ pub fn disassociate_time_series_from_asset_property(req: DisassociateTimeSeriesF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.DisassociateTimeSeriesFromAssetProperty", method: "IoTSiteWise/DisassociateTimeSeriesFromAssetProperty", system: "aws-api", attributes: [("url.template", .Str("/timeseries/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("alias", distilled.to_value(req.alias)), ("assetId", distilled.to_value(req.asset_id)), ("propertyId", distilled.to_value(req.property_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_time_series_from_asset_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4113,6 +4194,7 @@ pub fn execute_action(req: ExecuteActionRequest) -> ExecuteActionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ExecuteAction", method: "IoTSiteWise/ExecuteAction", system: "aws-api", attributes: [("url.template", .Str("/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_action_match(f) }, { res, mode => distilled.json_body<ExecuteActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4164,6 +4246,7 @@ pub fn execute_query(req: ExecuteQueryRequest) -> ExecuteQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ExecuteQuery", method: "IoTSiteWise/ExecuteQuery", system: "aws-api", attributes: [("url.template", .Str("/queries/execution"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["queryStatement"], [], []) }
     match move distilled.execute(op, to, call, { f => execute_query_match(f) }, { res, mode => distilled.json_body<ExecuteQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4272,6 +4355,7 @@ pub fn get_asset_property_aggregates(req: GetAssetPropertyAggregatesRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.GetAssetPropertyAggregates", method: "IoTSiteWise/GetAssetPropertyAggregates", system: "aws-api", attributes: [("url.template", .Str("/properties/aggregates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.told(req.asset_id)), ("propertyId", distilled.told(req.property_id)), ("propertyAlias", distilled.told(req.property_alias)), ("aggregateTypes", distilled.to_value(req.aggregate_types)), ("resolution", distilled.to_value(req.resolution)), ("qualities", distilled.told(req.qualities)), ("startDate", distilled.to_value(req.start_date)), ("endDate", distilled.to_value(req.end_date)), ("timeOrdering", distilled.told(req.time_ordering)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_property_aggregates_match(f) }, { res, mode => distilled.json_body<GetAssetPropertyAggregatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4362,6 +4446,7 @@ pub fn get_asset_property_value(req: GetAssetPropertyValueRequest) -> GetAssetPr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.GetAssetPropertyValue", method: "IoTSiteWise/GetAssetPropertyValue", system: "aws-api", attributes: [("url.template", .Str("/properties/latest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.told(req.asset_id)), ("propertyId", distilled.told(req.property_id)), ("propertyAlias", distilled.told(req.property_alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_property_value_match(f) }, { res, mode => distilled.json_body<GetAssetPropertyValueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4436,6 +4521,7 @@ pub fn get_asset_property_value_history(req: GetAssetPropertyValueHistoryRequest
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.GetAssetPropertyValueHistory", method: "IoTSiteWise/GetAssetPropertyValueHistory", system: "aws-api", attributes: [("url.template", .Str("/properties/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.told(req.asset_id)), ("propertyId", distilled.told(req.property_id)), ("propertyAlias", distilled.told(req.property_alias)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date)), ("qualities", distilled.told(req.qualities)), ("timeOrdering", distilled.told(req.time_ordering)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asset_property_value_history_match(f) }, { res, mode => distilled.json_body<GetAssetPropertyValueHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4521,6 +4607,7 @@ pub fn get_capture_data(req: GetCaptureDataRequest) -> GetCaptureDataResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.GetCaptureData", method: "IoTSiteWise/GetCaptureData", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/get-capture-data"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_capture_data_match(f) }, { res, mode => distilled.json_body<GetCaptureDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4598,6 +4685,7 @@ pub fn get_interpolated_asset_property_values(req: GetInterpolatedAssetPropertyV
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.GetInterpolatedAssetPropertyValues", method: "IoTSiteWise/GetInterpolatedAssetPropertyValues", system: "aws-api", attributes: [("url.template", .Str("/properties/interpolated"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.told(req.asset_id)), ("propertyId", distilled.told(req.property_id)), ("propertyAlias", distilled.told(req.property_alias)), ("startTimeInSeconds", distilled.to_value(req.start_time_in_seconds)), ("startTimeOffsetInNanos", distilled.told(req.start_time_offset_in_nanos)), ("endTimeInSeconds", distilled.to_value(req.end_time_in_seconds)), ("endTimeOffsetInNanos", distilled.told(req.end_time_offset_in_nanos)), ("quality", distilled.to_value(req.quality)), ("intervalInSeconds", distilled.to_value(req.interval_in_seconds)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("type", distilled.to_value(req.r#type)), ("intervalWindowInSeconds", distilled.told(req.interval_window_in_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_interpolated_asset_property_values_match(f) }, { res, mode => distilled.json_body<GetInterpolatedAssetPropertyValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4681,6 +4769,7 @@ pub fn get_query_results(req: GetQueryResultsRequest) -> GetQueryResultsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.GetQueryResults", method: "IoTSiteWise/GetQueryResults", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/queries/{queryId}/results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("queryId", distilled.to_value(req.query_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_results_match(f) }, { res, mode => distilled.json_body<GetQueryResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4768,6 +4857,7 @@ pub fn get_search_results(req: GetSearchResultsRequest) -> GetSearchResultsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.GetSearchResults", method: "IoTSiteWise/GetSearchResults", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/searches/{searchId}/results"))] })
+    if distilled.Telemetry.verbose() { op.tell([("searchId", distilled.to_value(req.search_id)), ("workspaceName", distilled.to_value(req.workspace_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_search_results_match(f) }, { res, mode => distilled.json_body<GetSearchResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4854,6 +4944,7 @@ pub fn invoke_assistant(req: InvokeAssistantRequest, f: (move ResponseStream) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.InvokeAssistant", method: "IoTSiteWise/InvokeAssistant", system: "aws-api", attributes: [("url.template", .Str("/assistant/invocation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["message"], [], [("x-amz-iotsitewise-assistant-conversation-id", "x-amz-iotsitewise-assistant-conversation-id")]) }
     match move distilled.stream<ResponseStream>(op, to, call, { f => invoke_assistant_match(f) }, .EventStream(distilled.EventStreamOptions { payloads: [] }), { move item => f(move item)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -4913,6 +5004,7 @@ pub fn list_access_policies(req: ListAccessPoliciesRequest) -> ListAccessPolicie
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListAccessPolicies", method: "IoTSiteWise/ListAccessPolicies", system: "aws-api", attributes: [("url.template", .Str("/access-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identityType", distilled.told(req.identity_type)), ("identityId", distilled.told(req.identity_id)), ("resourceType", distilled.told(req.resource_type)), ("resourceId", distilled.told(req.resource_id)), ("iamArn", distilled.told(req.iam_arn)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_access_policies_match(f) }, { res, mode => distilled.json_body<ListAccessPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4995,6 +5087,7 @@ pub fn list_actions(req: ListActionsRequest) -> ListActionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListActions", method: "IoTSiteWise/ListActions", system: "aws-api", attributes: [("url.template", .Str("/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetResourceType", distilled.to_value(req.target_resource_type)), ("targetResourceId", distilled.to_value(req.target_resource_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("resolveToResourceType", distilled.told(req.resolve_to_resource_type)), ("resolveToResourceId", distilled.told(req.resolve_to_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_actions_match(f) }, { res, mode => distilled.json_body<ListActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5072,6 +5165,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListApplications", method: "IoTSiteWise/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5153,6 +5247,7 @@ pub fn list_asset_model_composite_models(req: ListAssetModelCompositeModelsReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListAssetModelCompositeModels", method: "IoTSiteWise/ListAssetModelCompositeModels", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/composite-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("assetModelVersion", distilled.told(req.asset_model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_model_composite_models_match(f) }, { res, mode => distilled.json_body<ListAssetModelCompositeModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5238,6 +5333,7 @@ pub fn list_asset_model_properties(req: ListAssetModelPropertiesRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListAssetModelProperties", method: "IoTSiteWise/ListAssetModelProperties", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/properties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("filter", distilled.told(req.filter)), ("assetModelVersion", distilled.told(req.asset_model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_model_properties_match(f) }, { res, mode => distilled.json_body<ListAssetModelPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5319,6 +5415,7 @@ pub fn list_asset_models(req: ListAssetModelsRequest) -> ListAssetModelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListAssetModels", method: "IoTSiteWise/ListAssetModels", system: "aws-api", attributes: [("url.template", .Str("/asset-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelTypes", distilled.told(req.asset_model_types)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("assetModelVersion", distilled.told(req.asset_model_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_models_match(f) }, { res, mode => distilled.json_body<ListAssetModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5401,6 +5498,7 @@ pub fn list_asset_properties(req: ListAssetPropertiesRequest) -> ListAssetProper
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListAssetProperties", method: "IoTSiteWise/ListAssetProperties", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}/properties"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_properties_match(f) }, { res, mode => distilled.json_body<ListAssetPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5480,6 +5578,7 @@ pub fn list_asset_relationships(req: ListAssetRelationshipsRequest) -> ListAsset
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListAssetRelationships", method: "IoTSiteWise/ListAssetRelationships", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}/assetRelationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id)), ("traversalType", distilled.to_value(req.traversal_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asset_relationships_match(f) }, { res, mode => distilled.json_body<ListAssetRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5567,6 +5666,7 @@ pub fn list_assets(req: ListAssetsRequest) -> ListAssetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListAssets", method: "IoTSiteWise/ListAssets", system: "aws-api", attributes: [("url.template", .Str("/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("assetModelId", distilled.told(req.asset_model_id)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_assets_match(f) }, { res, mode => distilled.json_body<ListAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5652,6 +5752,7 @@ pub fn list_associated_assets(req: ListAssociatedAssetsRequest) -> ListAssociate
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListAssociatedAssets", method: "IoTSiteWise/ListAssociatedAssets", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}/hierarchies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id)), ("hierarchyId", distilled.told(req.hierarchy_id)), ("traversalDirection", distilled.told(req.traversal_direction)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_assets_match(f) }, { res, mode => distilled.json_body<ListAssociatedAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5735,6 +5836,7 @@ pub fn list_bulk_import_jobs(req: ListBulkImportJobsRequest) -> ListBulkImportJo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListBulkImportJobs", method: "IoTSiteWise/ListBulkImportJobs", system: "aws-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("filter", distilled.told(req.filter)), ("workspaceName", distilled.told(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bulk_import_jobs_match(f) }, { res, mode => distilled.json_body<ListBulkImportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5813,6 +5915,7 @@ pub fn list_composition_relationships(req: ListCompositionRelationshipsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListCompositionRelationships", method: "IoTSiteWise/ListCompositionRelationships", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/composition-relationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_composition_relationships_match(f) }, { res, mode => distilled.json_body<ListCompositionRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5890,6 +5993,7 @@ pub fn list_computation_model_data_binding_usages(req: ListComputationModelDataB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListComputationModelDataBindingUsages", method: "IoTSiteWise/ListComputationModelDataBindingUsages", system: "aws-api", attributes: [("url.template", .Str("/computation-models/data-binding-usages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_computation_model_data_binding_usages_match(f) }, { res, mode => distilled.json_body<ListComputationModelDataBindingUsagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5967,6 +6071,7 @@ pub fn list_computation_model_resolve_to_resources(req: ListComputationModelReso
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListComputationModelResolveToResources", method: "IoTSiteWise/ListComputationModelResolveToResources", system: "aws-api", attributes: [("url.template", .Str("/computation-models/{computationModelId}/resolve-to-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("computationModelId", distilled.to_value(req.computation_model_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_computation_model_resolve_to_resources_match(f) }, { res, mode => distilled.json_body<ListComputationModelResolveToResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6043,6 +6148,7 @@ pub fn list_computation_models(req: ListComputationModelsRequest) -> ListComputa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListComputationModels", method: "IoTSiteWise/ListComputationModels", system: "aws-api", attributes: [("url.template", .Str("/computation-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("computationModelType", distilled.told(req.computation_model_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_computation_models_match(f) }, { res, mode => distilled.json_body<ListComputationModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6116,6 +6222,7 @@ pub fn list_dashboards(req: ListDashboardsRequest) -> ListDashboardsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListDashboards", method: "IoTSiteWise/ListDashboards", system: "aws-api", attributes: [("url.template", .Str("/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dashboards_match(f) }, { res, mode => distilled.json_body<ListDashboardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6195,6 +6302,7 @@ pub fn list_dataset_data_segment_relationships(req: ListDatasetDataSegmentRelati
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListDatasetDataSegmentRelationships", method: "IoTSiteWise/ListDatasetDataSegmentRelationships", system: "aws-api", attributes: [("url.template", .Str("/datasets/{datasetId}/data-segment-relationships"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasetId", distilled.to_value(req.dataset_id)), ("workspaceName", distilled.to_value(req.workspace_name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_data_segment_relationships_match(f) }, { res, mode => distilled.json_body<ListDatasetDataSegmentRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6277,6 +6385,7 @@ pub fn list_dataset_data_segments(req: ListDatasetDataSegmentsRequest) -> ListDa
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListDatasetDataSegments", method: "IoTSiteWise/ListDatasetDataSegments", system: "aws-api", attributes: [("url.template", .Str("/datasets/{datasetId}/data-segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasetId", distilled.to_value(req.dataset_id)), ("workspaceName", distilled.to_value(req.workspace_name)), ("datasetVersion", distilled.told(req.dataset_version)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_data_segments_match(f) }, { res, mode => distilled.json_body<ListDatasetDataSegmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6359,6 +6468,7 @@ pub fn list_dataset_export_jobs(req: ListDatasetExportJobsRequest) -> ListDatase
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListDatasetExportJobs", method: "IoTSiteWise/ListDatasetExportJobs", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/dataset-export-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("filter", distilled.told(req.filter)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_export_jobs_match(f) }, { res, mode => distilled.json_body<ListDatasetExportJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6442,6 +6552,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> ListDatasetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListDatasets", method: "IoTSiteWise/ListDatasets", system: "aws-api", attributes: [("url.template", .Str("/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("sourceType", distilled.to_value(req.source_type)), ("workspaceName", distilled.told(req.workspace_name)), ("datasetType", distilled.told(req.dataset_type)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<ListDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6563,6 +6674,7 @@ pub fn list_enrichment_jobs(req: ListEnrichmentJobsRequest) -> ListEnrichmentJob
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListEnrichmentJobs", method: "IoTSiteWise/ListEnrichmentJobs", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/enrichment-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("datasetId", distilled.told(req.dataset_id)), ("propertyAlias", distilled.told(req.property_alias)), ("timeSeriesId", distilled.told(req.time_series_id)), ("status", distilled.told(req.status)), ("jobType", distilled.told(req.job_type)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_enrichment_jobs_match(f) }, { res, mode => distilled.json_body<ListEnrichmentJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6652,6 +6764,7 @@ pub fn list_executions(req: ListExecutionsRequest) -> ListExecutionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListExecutions", method: "IoTSiteWise/ListExecutions", system: "aws-api", attributes: [("url.template", .Str("/executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("targetResourceType", distilled.to_value(req.target_resource_type)), ("targetResourceId", distilled.to_value(req.target_resource_id)), ("resolveToResourceType", distilled.told(req.resolve_to_resource_type)), ("resolveToResourceId", distilled.told(req.resolve_to_resource_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("actionType", distilled.told(req.action_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_executions_match(f) }, { res, mode => distilled.json_body<ListExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6725,6 +6838,7 @@ pub fn list_gateways(req: ListGatewaysRequest) -> ListGatewaysResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListGateways", method: "IoTSiteWise/ListGateways", system: "aws-api", attributes: [("url.template", .Str("/20200301/gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateways_match(f) }, { res, mode => distilled.json_body<ListGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6802,6 +6916,7 @@ pub fn list_interface_relationships(req: ListInterfaceRelationshipsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListInterfaceRelationships", method: "IoTSiteWise/ListInterfaceRelationships", system: "aws-api", attributes: [("url.template", .Str("/interface/{interfaceAssetModelId}/asset-models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("interfaceAssetModelId", distilled.to_value(req.interface_asset_model_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_interface_relationships_match(f) }, { res, mode => distilled.json_body<ListInterfaceRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6903,6 +7018,7 @@ pub fn list_pipeline_executions(req: ListPipelineExecutionsRequest) -> ListPipel
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListPipelineExecutions", method: "IoTSiteWise/ListPipelineExecutions", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines/{pipelineName}/executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("pipelineName", distilled.to_value(req.pipeline_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("state", distilled.told(req.state)), ("startTimeAfter", distilled.told(req.start_time_after)), ("startTimeBefore", distilled.told(req.start_time_before)), ("endTimeAfter", distilled.told(req.end_time_after)), ("endTimeBefore", distilled.told(req.end_time_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pipeline_executions_match(f) }, { res, mode => distilled.json_body<ListPipelineExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6984,6 +7100,7 @@ pub fn list_pipelines(req: ListPipelinesRequest) -> ListPipelinesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListPipelines", method: "IoTSiteWise/ListPipelines", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pipelines_match(f) }, { res, mode => distilled.json_body<ListPipelinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7058,6 +7175,7 @@ pub fn list_portals(req: ListPortalsRequest) -> ListPortalsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListPortals", method: "IoTSiteWise/ListPortals", system: "aws-api", attributes: [("url.template", .Str("/portals"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_portals_match(f) }, { res, mode => distilled.json_body<ListPortalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7132,6 +7250,7 @@ pub fn list_project_assets(req: ListProjectAssetsRequest) -> ListProjectAssetsRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListProjectAssets", method: "IoTSiteWise/ListProjectAssets", system: "aws-api", attributes: [("url.template", .Str("/projects/{projectId}/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_assets_match(f) }, { res, mode => distilled.json_body<ListProjectAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7205,6 +7324,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListProjects", method: "IoTSiteWise/ListProjects", system: "aws-api", attributes: [("url.template", .Str("/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ListProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7286,6 +7406,7 @@ pub fn list_queries(req: ListQueriesRequest) -> ListQueriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListQueries", method: "IoTSiteWise/ListQueries", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("filter", distilled.told(req.filter)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queries_match(f) }, { res, mode => distilled.json_body<ListQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7370,6 +7491,7 @@ pub fn list_searches(req: ListSearchesRequest) -> ListSearchesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListSearches", method: "IoTSiteWise/ListSearches", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/searches/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], [], ["queryStatement"], []) }
     match move distilled.execute(op, to, call, { f => list_searches_match(f) }, { res, mode => distilled.json_body<ListSearchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7447,6 +7569,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListTagsForResource", method: "IoTSiteWise/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7496,6 +7619,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListTasks", method: "IoTSiteWise/ListTasks", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tasks_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7584,6 +7708,7 @@ pub fn list_time_series(req: ListTimeSeriesRequest) -> ListTimeSeriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListTimeSeries", method: "IoTSiteWise/ListTimeSeries", system: "aws-api", attributes: [("url.template", .Str("/timeseries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("assetId", distilled.told(req.asset_id)), ("aliasPrefix", distilled.told(req.alias_prefix)), ("timeSeriesType", distilled.told(req.time_series_type)), ("workspaceName", distilled.told(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_time_series_match(f) }, { res, mode => distilled.json_body<ListTimeSeriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7660,6 +7785,7 @@ pub fn list_workspaces(req: ListWorkspacesRequest) -> ListWorkspacesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.ListWorkspaces", method: "IoTSiteWise/ListWorkspaces", system: "aws-api", attributes: [("url.template", .Str("/workspaces"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspaces_match(f) }, { res, mode => distilled.json_body<ListWorkspacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7746,6 +7872,7 @@ pub fn put_asset_model_interface_relationship(req: PutAssetModelInterfaceRelatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.PutAssetModelInterfaceRelationship", method: "IoTSiteWise/PutAssetModelInterfaceRelationship", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/interface/{interfaceAssetModelId}/asset-model-interface-relationship"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("interfaceAssetModelId", distilled.to_value(req.interface_asset_model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_asset_model_interface_relationship_match(f) }, { res, mode => distilled.json_body<PutAssetModelInterfaceRelationshipResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7797,6 +7924,7 @@ pub fn put_default_encryption_configuration(req: PutDefaultEncryptionConfigurati
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.PutDefaultEncryptionConfiguration", method: "IoTSiteWise/PutDefaultEncryptionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/account/encryption"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_default_encryption_configuration_match(f) }, { res, mode => distilled.json_body<PutDefaultEncryptionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7843,6 +7971,7 @@ pub fn put_logging_options(req: PutLoggingOptionsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.PutLoggingOptions", method: "IoTSiteWise/PutLoggingOptions", system: "aws-api", attributes: [("url.template", .Str("/logging"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_logging_options_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7895,6 +8024,7 @@ pub fn put_storage_configuration(req: PutStorageConfigurationRequest) -> PutStor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.PutStorageConfiguration", method: "IoTSiteWise/PutStorageConfiguration", system: "aws-api", attributes: [("url.template", .Str("/configuration/account/storage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_storage_configuration_match(f) }, { res, mode => distilled.json_body<PutStorageConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7964,6 +8094,7 @@ pub fn redrive_pipeline_execution(req: RedrivePipelineExecutionRequest) -> Redri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.RedrivePipelineExecution", method: "IoTSiteWise/RedrivePipelineExecution", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/redrive"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("pipelineName", distilled.to_value(req.pipeline_name)), ("pipelineExecutionId", distilled.to_value(req.pipeline_execution_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => redrive_pipeline_execution_match(f) }, { res, mode => distilled.json_body<RedrivePipelineExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8027,6 +8158,7 @@ pub fn start_pipeline_execution(req: StartPipelineExecutionRequest) -> StartPipe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.StartPipelineExecution", method: "IoTSiteWise/StartPipelineExecution", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines/{pipelineName}/executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], ["executionEnvironmentVariableOverrides"], [], []) }
     match move distilled.execute(op, to, call, { f => start_pipeline_execution_match(f) }, { res, mode => distilled.json_body<StartPipelineExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8080,6 +8212,7 @@ pub fn start_query(req: StartQueryRequest) -> StartQueryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.StartQuery", method: "IoTSiteWise/StartQuery", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], ["queryStatement"], [], []) }
     match move distilled.execute(op, to, call, { f => start_query_match(f) }, { res, mode => distilled.json_body<StartQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8141,6 +8274,7 @@ pub fn start_search(req: StartSearchRequest) -> StartSearchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.StartSearch", method: "IoTSiteWise/StartSearch", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/searches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], ["queryStatement"], [], []) }
     match move distilled.execute(op, to, call, { f => start_search_match(f) }, { res, mode => distilled.json_body<StartSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8193,6 +8327,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.TagResource", method: "IoTSiteWise/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8240,6 +8375,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UntagResource", method: "IoTSiteWise/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8295,6 +8431,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateAccessPolicy", method: "IoTSiteWise/UpdateAccessPolicy", system: "aws-api", attributes: [("url.template", .Str("/access-policies/{accessPolicyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accessPolicyId", distilled.to_value(req.access_policy_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_access_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8345,6 +8482,7 @@ pub fn update_asset(req: UpdateAssetRequest) -> UpdateAssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateAsset", method: "IoTSiteWise/UpdateAsset", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_asset_match(f) }, { res, mode => distilled.json_body<UpdateAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8423,6 +8561,7 @@ pub fn update_asset_model(req: UpdateAssetModelRequest) -> UpdateAssetModelRespo
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateAssetModel", method: "IoTSiteWise/UpdateAssetModel", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("Match-For-Version-Type", distilled.told(req.match_for_version_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_asset_model_match(f) }, { res, mode => distilled.json_body<UpdateAssetModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8504,6 +8643,7 @@ pub fn update_asset_model_composite_model(req: UpdateAssetModelCompositeModelReq
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateAssetModelCompositeModel", method: "IoTSiteWise/UpdateAssetModelCompositeModel", system: "aws-api", attributes: [("url.template", .Str("/asset-models/{assetModelId}/composite-models/{assetModelCompositeModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetModelId", distilled.to_value(req.asset_model_id)), ("assetModelCompositeModelId", distilled.to_value(req.asset_model_composite_model_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match)), ("Match-For-Version-Type", distilled.told(req.match_for_version_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_asset_model_composite_model_match(f) }, { res, mode => distilled.json_body<UpdateAssetModelCompositeModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8563,6 +8703,7 @@ pub fn update_asset_property(req: UpdateAssetPropertyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateAssetProperty", method: "IoTSiteWise/UpdateAssetProperty", system: "aws-api", attributes: [("url.template", .Str("/assets/{assetId}/properties/{propertyId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("assetId", distilled.to_value(req.asset_id)), ("propertyId", distilled.to_value(req.property_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_asset_property_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8615,6 +8756,7 @@ pub fn update_computation_model(req: UpdateComputationModelRequest) -> UpdateCom
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateComputationModel", method: "IoTSiteWise/UpdateComputationModel", system: "aws-api", attributes: [("url.template", .Str("/computation-models/{computationModelId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("computationModelId", distilled.to_value(req.computation_model_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_computation_model_match(f) }, { res, mode => distilled.json_body<UpdateComputationModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8670,6 +8812,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateDashboard", method: "IoTSiteWise/UpdateDashboard", system: "aws-api", attributes: [("url.template", .Str("/dashboards/{dashboardId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dashboardId", distilled.to_value(req.dashboard_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8723,6 +8866,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> UpdateDatasetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateDataset", method: "IoTSiteWise/UpdateDataset", system: "aws-api", attributes: [("url.template", .Str("/datasets/{datasetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_match(f) }, { res, mode => distilled.json_body<UpdateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8770,6 +8914,7 @@ pub fn update_gateway(req: UpdateGatewayRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateGateway", method: "IoTSiteWise/UpdateGateway", system: "aws-api", attributes: [("url.template", .Str("/20200301/gateways/{gatewayId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8833,6 +8978,7 @@ pub fn update_gateway_capability_configuration(req: UpdateGatewayCapabilityConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateGatewayCapabilityConfiguration", method: "IoTSiteWise/UpdateGatewayCapabilityConfiguration", system: "aws-api", attributes: [("url.template", .Str("/20200301/gateways/{gatewayId}/capability"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_capability_configuration_match(f) }, { res, mode => distilled.json_body<UpdateGatewayCapabilityConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8891,6 +9037,7 @@ pub fn update_pipeline(req: UpdatePipelineRequest) -> UpdatePipelineResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdatePipeline", method: "IoTSiteWise/UpdatePipeline", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/pipelines/{pipelineName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("pipelineName", distilled.to_value(req.pipeline_name))], ["environmentVariables"], [], []) }
     match move distilled.execute(op, to, call, { f => update_pipeline_match(f) }, { res, mode => distilled.json_body<UpdatePipelineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8954,6 +9101,7 @@ pub fn update_portal(req: UpdatePortalRequest) -> UpdatePortalResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdatePortal", method: "IoTSiteWise/UpdatePortal", system: "aws-api", attributes: [("url.template", .Str("/portals/{portalId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("portalId", distilled.to_value(req.portal_id))], ["notificationSenderEmail", "portalContactEmail"], [], []) }
     match move distilled.execute(op, to, call, { f => update_portal_match(f) }, { res, mode => distilled.json_body<UpdatePortalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9006,6 +9154,7 @@ pub fn update_project(req: UpdateProjectRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateProject", method: "IoTSiteWise/UpdateProject", system: "aws-api", attributes: [("url.template", .Str("/projects/{projectId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9058,6 +9207,7 @@ pub fn update_task(req: UpdateTaskRequest) -> UpdateTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateTask", method: "IoTSiteWise/UpdateTask", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}/tasks/{taskName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name)), ("taskName", distilled.to_value(req.task_name))], ["command", "ecrUri", "environmentVariables", "taskExecutionRole"], [], []) }
     match move distilled.execute(op, to, call, { f => update_task_match(f) }, { res, mode => distilled.json_body<UpdateTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -9113,6 +9263,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTSiteWise.UpdateWorkspace", method: "IoTSiteWise/UpdateWorkspace", system: "aws-api", attributes: [("url.template", .Str("/workspaces/{workspaceName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_match(f) }, { res, mode => distilled.json_body<UpdateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

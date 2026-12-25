@@ -17,6 +17,7 @@ pub fn get_unstable_build(req: GetUnstableBuildRequest) -> BuildInfo
     distilled.push_label(mut target, "buildID", req.build_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetUnstableBuild", method: "Unstable/GetUnstableBuild", system: "e2b-api", attributes: [("url.template", .Str("/unstable/builds/{buildID}")), ("e2b.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("buildID", distilled.to_value(req.build_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<BuildInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn list_unstable_builds(req: ListUnstableBuildsRequest) -> BuildsListRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListUnstableBuilds", method: "Unstable/ListUnstableBuilds", system: "e2b-api", attributes: [("url.template", .Str("/unstable/builds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("build_id_or_template", distilled.told(req.build_id_or_template)), ("statuses", distilled.told(req.statuses)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<BuildsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn list_unstable_build_statuses(req: ListUnstableBuildStatusesRequest) -> Bu
     if parts.len() > 0 { distilled.push_query(mut target, "build_ids", std.text.join(parts, ",")) }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListUnstableBuildStatuses", method: "Unstable/ListUnstableBuildStatuses", system: "e2b-api", attributes: [("url.template", .Str("/unstable/builds/statuses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("build_ids", distilled.to_value(req.build_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<BuildsStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn search_templates(req: SearchTemplatesRequest) -> TemplateSearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.SearchTemplates", method: "Unstable/SearchTemplates", system: "e2b-api", attributes: [("url.template", .Str("/unstable/templates/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("search", distilled.told(req.search)), ("sort", distilled.told(req.sort)), ("public", distilled.told(req.public)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

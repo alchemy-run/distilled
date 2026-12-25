@@ -24,6 +24,7 @@ pub fn generate_workflow_data_suggestion(req: GenerateWorkflowDataSuggestionRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.GenerateWorkflowDataSuggestion", method: "WorkflowDataSuggestions/GenerateWorkflowDataSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/workflow_data_suggestions/generate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn workflow_data_suggestions_build(req: WorkflowDataSuggestionsBuildRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WorkflowDataSuggestionsBuild", method: "WorkflowDataSuggestions/WorkflowDataSuggestionsBuild", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/workflow_data_suggestions/build/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataSuggestionBuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn workflow_data_suggestions_build_for_events(req: WorkflowDataSuggestionsBu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WorkflowDataSuggestionsBuildForEvents", method: "WorkflowDataSuggestions/WorkflowDataSuggestionsBuildForEvents", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/workflow_data_suggestions/build_for_events/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EventWorkflowsBuildResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn workflow_data_suggestions_current(req: WorkflowDataSuggestionsCurrentRequ
     target.push("/workflow_data_suggestions/current/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.WorkflowDataSuggestionsCurrent", method: "WorkflowDataSuggestions/WorkflowDataSuggestionsCurrent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/workflow_data_suggestions/current/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DataSuggestionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

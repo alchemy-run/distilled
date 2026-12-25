@@ -53,6 +53,7 @@ pub fn search_account_reports(req: SearchAccountReportsRequest) -> GoogleAdsHome
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Localservices.SearchAccountReports", method: "localservices/SearchAccountReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("localservices")), ("url.template", .Str("v1/accountReports:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("startDate.month", distilled.told(req.start_date_month)), ("startDate.year", distilled.told(req.start_date_year)), ("endDate.month", distilled.told(req.end_date_month)), ("query", distilled.told(req.query)), ("startDate.day", distilled.told(req.start_date_day)), ("endDate.day", distilled.told(req.end_date_day)), ("endDate.year", distilled.told(req.end_date_year)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_account_reports_match(f) }, { res, mode => distilled.json_body<GoogleAdsHomeservicesLocalservicesV1SearchAccountReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +126,7 @@ pub fn search_detailed_lead_reports(req: SearchDetailedLeadReportsRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Localservices.SearchDetailedLeadReports", method: "localservices/SearchDetailedLeadReports", system: "gcp-api", attributes: [("gcp.client.service", .Str("localservices")), ("url.template", .Str("v1/detailedLeadReports:search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("startDate.day", distilled.told(req.start_date_day)), ("endDate.month", distilled.told(req.end_date_month)), ("startDate.month", distilled.told(req.start_date_month)), ("endDate.day", distilled.told(req.end_date_day)), ("startDate.year", distilled.told(req.start_date_year)), ("endDate.year", distilled.told(req.end_date_year)), ("query", distilled.told(req.query)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_detailed_lead_reports_match(f) }, { res, mode => distilled.json_body<GoogleAdsHomeservicesLocalservicesV1SearchDetailedLeadReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

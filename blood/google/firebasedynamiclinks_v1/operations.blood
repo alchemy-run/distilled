@@ -42,6 +42,7 @@ pub fn create_managed_short_links(req: CreateManagedShortLinksRequest) -> Create
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedynamiclinks.CreateManagedShortLinks", method: "firebasedynamiclinks/CreateManagedShortLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedynamiclinks")), ("url.template", .Str("v1/managedShortLinks:create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_managed_short_links_match(f) }, { res, mode => distilled.json_body<CreateManagedShortLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn create_short_links(req: CreateShortLinksRequest) -> CreateShortDynamicLin
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedynamiclinks.CreateShortLinks", method: "firebasedynamiclinks/CreateShortLinks", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedynamiclinks")), ("url.template", .Str("v1/shortLinks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_short_links_match(f) }, { res, mode => distilled.json_body<CreateShortDynamicLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +126,7 @@ pub fn get_link_stats_v1(req: GetLinkStatsV1Request) -> DynamicLinkStats
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebasedynamiclinks.GetLinkStatsV1", method: "firebasedynamiclinks/GetLinkStatsV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedynamiclinks")), ("url.template", .Str("v1/{dynamicLink}/linkStats")), ("gcp.dynamic_link", .Str(req.dynamic_link.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sdkVersion", distilled.told(req.sdk_version)), ("durationDays", distilled.told(req.duration_days)), ("dynamicLink", distilled.to_value(req.dynamic_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_link_stats_v1_match(f) }, { res, mode => distilled.json_body<DynamicLinkStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn install_attribution_v1(req: InstallAttributionV1Request) -> GetIosPostIns
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedynamiclinks.InstallAttributionV1", method: "firebasedynamiclinks/InstallAttributionV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedynamiclinks")), ("url.template", .Str("v1/installAttribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => install_attribution_v1_match(f) }, { res, mode => distilled.json_body<GetIosPostInstallAttributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn reopen_attribution_v1(req: ReopenAttributionV1Request) -> GetIosReopenAtt
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebasedynamiclinks.ReopenAttributionV1", method: "firebasedynamiclinks/ReopenAttributionV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebasedynamiclinks")), ("url.template", .Str("v1/reopenAttribution"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reopen_attribution_v1_match(f) }, { res, mode => distilled.json_body<GetIosReopenAttributionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

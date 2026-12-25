@@ -17,6 +17,7 @@ pub fn get_friends_demographics(req: GetFriendsDemographicsRequest) -> GetFriend
     let target: str = "/v2/bot/insight/demographic"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetFriendsDemographics", method: "LineInsight/GetFriendsDemographics", system: "line-api", attributes: [("url.template", .Str("/v2/bot/insight/demographic"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetFriendsDemographicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn get_message_event(req: GetMessageEventRequest) -> GetMessageEventResponse
     distilled.push_query(mut target, "requestId", req.request_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetMessageEvent", method: "LineInsight/GetMessageEvent", system: "line-api", attributes: [("url.template", .Str("/v2/bot/insight/message/event"))] })
+    if distilled.Telemetry.verbose() { op.tell([("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetMessageEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -51,6 +53,7 @@ pub fn get_number_of_followers(req: GetNumberOfFollowersRequest) -> GetNumberOfF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetNumberOfFollowers", method: "LineInsight/GetNumberOfFollowers", system: "line-api", attributes: [("url.template", .Str("/v2/bot/insight/followers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.told(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetNumberOfFollowersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -67,6 +70,7 @@ pub fn get_number_of_message_deliveries(req: GetNumberOfMessageDeliveriesRequest
     distilled.push_query(mut target, "date", req.date)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetNumberOfMessageDeliveries", method: "LineInsight/GetNumberOfMessageDeliveries", system: "line-api", attributes: [("url.template", .Str("/v2/bot/insight/message/delivery"))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetNumberOfMessageDeliveriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)
@@ -95,6 +99,7 @@ pub fn get_rich_menu_insight_daily(req: GetRichMenuInsightDailyRequest) -> GetRi
     distilled.push_query(mut target, "to", req.to)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRichMenuInsightDaily", method: "LineInsight/GetRichMenuInsightDaily", system: "line-api", attributes: [("url.template", .Str("/v2/bot/insight/richmenu/{richMenuId}/daily")), ("line.rich_menu_id", .Str(req.rich_menu_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuId", distilled.to_value(req.rich_menu_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rich_menu_insight_daily_match(f) }, { res, mode => distilled.json_body<GetRichMenuInsightDailyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +132,7 @@ pub fn get_rich_menu_insight_summary(req: GetRichMenuInsightSummaryRequest) -> G
     distilled.push_query(mut target, "to", req.to)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetRichMenuInsightSummary", method: "LineInsight/GetRichMenuInsightSummary", system: "line-api", attributes: [("url.template", .Str("/v2/bot/insight/richmenu/{richMenuId}/summary")), ("line.rich_menu_id", .Str(req.rich_menu_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("richMenuId", distilled.to_value(req.rich_menu_id)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rich_menu_insight_summary_match(f) }, { res, mode => distilled.json_body<GetRichMenuInsightSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +155,7 @@ pub fn get_statistics_per_unit(req: GetStatisticsPerUnitRequest) -> GetStatistic
     distilled.push_query(mut target, "to", req.to)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Line.GetStatisticsPerUnit", method: "LineInsight/GetStatisticsPerUnit", system: "line-api", attributes: [("url.template", .Str("/v2/bot/insight/message/event/aggregation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("customAggregationUnit", distilled.to_value(req.custom_aggregation_unit)), ("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => line.api_match(f) }, { res, mode => distilled.json_body<GetStatisticsPerUnitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail line.api_error(found.id, failure)

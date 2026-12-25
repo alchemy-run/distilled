@@ -33,6 +33,7 @@ pub fn applications_create_or_update(req: ApplicationsCreateOrUpdateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicefabric.ApplicationsCreateOrUpdate", method: "Servicefabric/ApplicationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications/{applicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationName", distilled.to_value(req.application_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn application_types_create_or_update(req: ApplicationTypesCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicefabric.ApplicationTypesCreateOrUpdate", method: "Servicefabric/ApplicationTypesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applicationTypes/{applicationTypeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_type_name", .Str(req.application_type_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationTypeName", distilled.to_value(req.application_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationTypesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn application_type_versions_create_or_update(req: ApplicationTypeVersionsCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicefabric.ApplicationTypeVersionsCreateOrUpdate", method: "Servicefabric/ApplicationTypeVersionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applicationTypes/{applicationTypeName}/versions/{version}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_type_name", .Str(req.application_type_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationTypeName", distilled.to_value(req.application_type_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -126,6 +129,7 @@ pub fn clusters_create_or_update(req: ClustersCreateOrUpdateRequest) -> Clusters
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicefabric.ClustersCreateOrUpdate", method: "Servicefabric/ClustersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClustersCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -149,6 +153,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicefabric.DeleteApplication", method: "Servicefabric/DeleteApplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications/{applicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationName", distilled.to_value(req.application_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn delete_application_type(req: DeleteApplicationTypeRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicefabric.DeleteApplicationType", method: "Servicefabric/DeleteApplicationType", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applicationTypes/{applicationTypeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_type_name", .Str(req.application_type_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationTypeName", distilled.to_value(req.application_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -197,6 +203,7 @@ pub fn delete_application_type_version(req: DeleteApplicationTypeVersionRequest)
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicefabric.DeleteApplicationTypeVersion", method: "Servicefabric/DeleteApplicationTypeVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applicationTypes/{applicationTypeName}/versions/{version}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_type_name", .Str(req.application_type_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationTypeName", distilled.to_value(req.application_type_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -218,6 +225,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicefabric.DeleteCluster", method: "Servicefabric/DeleteCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -243,6 +251,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Servicefabric.DeleteService", method: "Servicefabric/DeleteService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications/{applicationName}/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_name", .Str(req.application_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationName", distilled.to_value(req.application_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -266,6 +275,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicefabric.GetApplication", method: "Servicefabric/GetApplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications/{applicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationName", distilled.to_value(req.application_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -289,6 +299,7 @@ pub fn get_application_type(req: GetApplicationTypeRequest) -> GetApplicationTyp
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicefabric.GetApplicationType", method: "Servicefabric/GetApplicationType", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applicationTypes/{applicationTypeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_type_name", .Str(req.application_type_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationTypeName", distilled.to_value(req.application_type_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApplicationTypeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -315,6 +326,7 @@ pub fn get_application_type_version(req: GetApplicationTypeVersionRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicefabric.GetApplicationTypeVersion", method: "Servicefabric/GetApplicationTypeVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applicationTypes/{applicationTypeName}/versions/{version}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_type_name", .Str(req.application_type_name.clone())), ("azure.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationTypeName", distilled.to_value(req.application_type_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApplicationTypeVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -336,6 +348,7 @@ pub fn get_cluster(req: GetClusterRequest) -> GetClusterResponse
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicefabric.GetCluster", method: "Servicefabric/GetCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -357,6 +370,7 @@ pub fn get_cluster_version(req: GetClusterVersionRequest) -> ClusterCodeVersions
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicefabric.GetClusterVersion", method: "Servicefabric/GetClusterVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ServiceFabric/locations/{location}/clusterVersions/{clusterVersion}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.cluster_version", .Str(req.cluster_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("clusterVersion", distilled.to_value(req.cluster_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterCodeVersionsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -383,6 +397,7 @@ pub fn get_cluster_version_by_environment(req: GetClusterVersionByEnvironmentReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ServiceFabric/locations/{location}/environments/{environment}/clusterVersions/{clusterVersion}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.cluster_version", .Str(req.cluster_version.clone()))]
     distilled.set_fact(mut facts, "azure.environment", .Str(req.environment.to_str()))
     let op = described(distilled.Operation { name: "Servicefabric.GetClusterVersionByEnvironment", method: "Servicefabric/GetClusterVersionByEnvironment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("environment", distilled.to_value(req.environment)), ("clusterVersion", distilled.to_value(req.cluster_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterCodeVersionsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -408,6 +423,7 @@ pub fn get_service(req: GetServiceRequest) -> GetServiceResponse
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicefabric.GetService", method: "Servicefabric/GetService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications/{applicationName}/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_name", .Str(req.application_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationName", distilled.to_value(req.application_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -432,6 +448,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ApplicationResourceLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Servicefabric.ListApplications", method: "Servicefabric/ListApplications", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -490,6 +507,7 @@ pub fn list_application_types(req: ListApplicationTypesRequest) -> ApplicationTy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Servicefabric.ListApplicationTypes", method: "Servicefabric/ListApplicationTypes", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applicationTypes")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationTypeResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -550,6 +568,7 @@ pub fn list_application_type_versions(req: ListApplicationTypeVersionsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Servicefabric.ListApplicationTypeVersions", method: "Servicefabric/ListApplicationTypeVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applicationTypes/{applicationTypeName}/versions")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_type_name", .Str(req.application_type_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationTypeName", distilled.to_value(req.application_type_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationTypeVersionResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -606,6 +625,7 @@ pub fn list_cluster_by_resource_group(req: ListClusterByResourceGroupRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Servicefabric.ListClusterByResourceGroup", method: "Servicefabric/ListClusterByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourcegroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -660,6 +680,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ClusterListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Servicefabric.ListClusters", method: "Servicefabric/ListClusters", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ServiceFabric/clusters")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -725,6 +746,7 @@ pub fn list_cluster_upgradable_versions(req: ListClusterUpgradableVersionsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Servicefabric.ListClusterUpgradableVersions", method: "Servicefabric/ListClusterUpgradableVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/listUpgradableVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpgradableVersionPathResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -749,6 +771,7 @@ pub fn list_cluster_version_by_environment(req: ListClusterVersionByEnvironmentR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ServiceFabric/locations/{location}/environments/{environment}/clusterVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))]
     distilled.set_fact(mut facts, "azure.environment", .Str(req.environment.to_str()))
     let op = described(distilled.Operation { name: "Servicefabric.ListClusterVersionByEnvironment", method: "Servicefabric/ListClusterVersionByEnvironment", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("environment", distilled.to_value(req.environment))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterCodeVersionsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -769,6 +792,7 @@ pub fn list_cluster_versions(req: ListClusterVersionsRequest) -> ClusterCodeVers
     distilled.push_query(mut target, "api-version", "2021-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Servicefabric.ListClusterVersions", method: "Servicefabric/ListClusterVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ServiceFabric/locations/{location}/clusterVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterCodeVersionsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -786,6 +810,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Servicefabric.ListOperations", method: "Servicefabric/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ServiceFabric/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -846,6 +871,7 @@ pub fn list_services(req: ListServicesRequest) -> ServiceResourceList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-06-01")? }
     let op = described(distilled.Operation { name: "Servicefabric.ListServices", method: "Servicefabric/ListServices", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications/{applicationName}/services")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationName", distilled.to_value(req.application_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ServiceResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -913,6 +939,7 @@ pub fn services_create_or_update(req: ServicesCreateOrUpdateRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Servicefabric.ServicesCreateOrUpdate", method: "Servicefabric/ServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications/{applicationName}/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_name", .Str(req.application_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationName", distilled.to_value(req.application_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -944,6 +971,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicefabric.UpdateApplication", method: "Servicefabric/UpdateApplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications/{applicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationName", distilled.to_value(req.application_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -972,6 +1000,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicefabric.UpdateCluster", method: "Servicefabric/UpdateCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1005,6 +1034,7 @@ pub fn update_service(req: UpdateServiceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Servicefabric.UpdateService", method: "Servicefabric/UpdateService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceFabric/clusters/{clusterName}/applications/{applicationName}/services/{serviceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ServiceFabric")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.application_name", .Str(req.application_name.clone())), ("azure.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("applicationName", distilled.to_value(req.application_name)), ("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

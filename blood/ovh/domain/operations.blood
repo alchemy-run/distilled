@@ -24,6 +24,7 @@ pub fn approve_domain_outgoing_transfer(req: ApproveDomainOutgoingTransferReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ApproveDomainOutgoingTransfer", method: "Domain/ApproveDomainOutgoingTransfer", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/outgoingTransfer/approve")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn cancel_domain_task(req: CancelDomainTaskRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/task/{id}/cancel")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CancelDomainTask", method: "Domain/CancelDomainTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn cancel_domain_zone_task(req: CancelDomainZoneTaskRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/task/{id}/cancel")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CancelDomainZoneTask", method: "Domain/CancelDomainZoneTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn change_password_dyn_dns_login(req: ChangePasswordDynDnsLoginRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ChangePasswordDynDnsLogin", method: "Domain/ChangePasswordDynDnsLogin", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dynHost/login/{login}/changePassword")), ("ovh.zone_name", .Str(req.zone_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("login", distilled.to_value(req.login))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn check_domain_configuration_rule(req: CheckDomainConfigurationRuleRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CheckDomainConfigurationRule", method: "Domain/CheckDomainConfigurationRule", system: "ovh-api", attributes: [("url.template", .Str("/domain/configurationRule/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([("action", distilled.to_value(req.action)), ("domain", distilled.to_value(req.domain))], ["authInfo"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -140,6 +145,7 @@ pub fn confirm_domain_zone_termination(req: ConfirmDomainZoneTerminationRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.ConfirmDomainZoneTermination", method: "Domain/ConfirmDomainZoneTermination", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/confirmTermination")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -199,6 +205,7 @@ pub fn create_contact(req: CreateContactRequest) -> DomainContact
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateContact", method: "Domain/CreateContact", system: "ovh-api", attributes: [("url.template", .Str("/domain/contact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainContact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -223,6 +230,7 @@ pub fn create_domain_change_contact(req: CreateDomainChangeContactRequest) -> Ve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDomainChangeContact", method: "Domain/CreateDomainChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/changeContact")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -243,6 +251,7 @@ pub fn create_domain_data_smd(req: CreateDomainDataSmdRequest) -> DomainDataSmdS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDomainDataSmd", method: "Domain/CreateDomainDataSmd", system: "ovh-api", attributes: [("url.template", .Str("/domain/data/smd"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDataSmdSmd>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -265,6 +274,7 @@ pub fn create_domain_ds_record(req: CreateDomainDsRecordRequest) -> DomainTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDomainDsRecord", method: "Domain/CreateDomainDsRecord", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/dsRecord")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -288,6 +298,7 @@ pub fn create_domain_glue_record(req: CreateDomainGlueRecordRequest) -> DomainTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDomainGlueRecord", method: "Domain/CreateDomainGlueRecord", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/glueRecord")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -310,6 +321,7 @@ pub fn create_domain_name_server(req: CreateDomainNameServerRequest) -> DomainTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDomainNameServer", method: "Domain/CreateDomainNameServer", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/nameServer")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -340,6 +352,7 @@ pub fn create_domain_order(req: CreateDomainOrderRequest) -> DomainOrderOrderRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDomainOrder", method: "Domain/CreateDomainOrder", system: "ovh-api", attributes: [("url.template", .Str("/domain/order/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dryRun", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainOrderOrderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -360,6 +373,7 @@ pub fn create_domain_task_accelerate(req: CreateDomainTaskAccelerateRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/task/{id}/accelerate")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateDomainTaskAccelerate", method: "Domain/CreateDomainTaskAccelerate", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -380,6 +394,7 @@ pub fn create_domain_task_relaunch(req: CreateDomainTaskRelaunchRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/task/{id}/relaunch")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateDomainTaskRelaunch", method: "Domain/CreateDomainTaskRelaunch", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -402,6 +417,7 @@ pub fn create_domain_uk_outgoing_transfer(req: CreateDomainUkOutgoingTransferReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDomainUkOutgoingTransfer", method: "Domain/CreateDomainUkOutgoingTransfer", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/ukOutgoingTransfer")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -426,6 +442,7 @@ pub fn create_domain_zone_change_contact(req: CreateDomainZoneChangeContactReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDomainZoneChangeContact", method: "Domain/CreateDomainZoneChangeContact", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/changeContact")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -446,6 +463,7 @@ pub fn create_domain_zone_task_accelerate(req: CreateDomainZoneTaskAccelerateReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/task/{id}/accelerate")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateDomainZoneTaskAccelerate", method: "Domain/CreateDomainZoneTaskAccelerate", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -466,6 +484,7 @@ pub fn create_domain_zone_task_relaunch(req: CreateDomainZoneTaskRelaunchRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/task/{id}/relaunch")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.CreateDomainZoneTaskRelaunch", method: "Domain/CreateDomainZoneTaskRelaunch", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -490,6 +509,7 @@ pub fn create_dyn_dns_login(req: CreateDynDnsLoginRequest) -> DomainZoneDynHostL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDynDnsLogin", method: "Domain/CreateDynDnsLogin", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dynHost/login")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneDynHostLogin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -513,6 +533,7 @@ pub fn create_dyn_dns_record(req: CreateDynDnsRecordRequest) -> DomainZoneDynHos
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateDynDnsRecord", method: "Domain/CreateDynDnsRecord", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dynHost/record")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneDynHostRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -538,6 +559,7 @@ pub fn create_record(req: CreateRecordRequest) -> DomainZoneRecord
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateRecord", method: "Domain/CreateRecord", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/record")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -565,6 +587,7 @@ pub fn create_redirection(req: CreateRedirectionRequest) -> DomainZoneRedirectio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.CreateRedirection", method: "Domain/CreateRedirection", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/redirection")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneRedirection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -580,6 +603,7 @@ pub fn delete_domain_data_smd(req: DeleteDomainDataSmdRequest) -> ()
     distilled.push_label(mut target, "smdId", req.smd_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDomainDataSmd", method: "Domain/DeleteDomainDataSmd", system: "ovh-api", attributes: [("url.template", .Str("/domain/data/smd/{smdId}")), ("ovh.smd_id", .Str(req.smd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("smdId", distilled.to_value(req.smd_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -597,6 +621,7 @@ pub fn delete_domain_glue_record(req: DeleteDomainGlueRecordRequest) -> DomainTa
     distilled.push_label(mut target, "host", req.host)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDomainGlueRecord", method: "Domain/DeleteDomainGlueRecord", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/glueRecord/{host}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("host", distilled.to_value(req.host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -616,6 +641,7 @@ pub fn delete_domain_name_server(req: DeleteDomainNameServerRequest) -> DomainTa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/nameServer/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteDomainNameServer", method: "Domain/DeleteDomainNameServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -635,6 +661,7 @@ pub fn delete_domain_option(req: DeleteDomainOptionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/option/{option}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.option", .Str(req.option.to_str()))
     let op = described(distilled.Operation { name: "OVH.DeleteDomainOption", method: "Domain/DeleteDomainOption", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("option", distilled.to_value(req.option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -652,6 +679,7 @@ pub fn delete_dyn_host_login(req: DeleteDynHostLoginRequest) -> ()
     distilled.push_label(mut target, "login", req.login)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DeleteDynHostLogin", method: "Domain/DeleteDynHostLogin", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dynHost/login/{login}")), ("ovh.zone_name", .Str(req.zone_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -671,6 +699,7 @@ pub fn delete_dyn_host_record(req: DeleteDynHostRecordRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/dynHost/record/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteDynHostRecord", method: "Domain/DeleteDynHostRecord", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -690,6 +719,7 @@ pub fn delete_record(req: DeleteRecordRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/record/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteRecord", method: "Domain/DeleteRecord", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -709,6 +739,7 @@ pub fn delete_redirection(req: DeleteRedirectionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/redirection/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.DeleteRedirection", method: "Domain/DeleteRedirection", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -725,6 +756,7 @@ pub fn disable_dnssec(req: DisableDNSSECRequest) -> ()
     target.push("/dnssec")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "OVH.DisableDNSSEC", method: "Domain/DisableDNSSEC", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dnssec")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -747,6 +779,7 @@ pub fn edit_domain(req: EditDomainRequest) -> DomainDomainService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.EditDomain", method: "Domain/EditDomain", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDomainService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -770,6 +803,7 @@ pub fn edit_dyn_dns_login(req: EditDynDnsLoginRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.EditDynDnsLogin", method: "Domain/EditDynDnsLogin", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dynHost/login/{login}")), ("ovh.zone_name", .Str(req.zone_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -796,6 +830,7 @@ pub fn edit_dyn_dns_record(req: EditDynDnsRecordRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/dynHost/record/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.EditDynDnsRecord", method: "Domain/EditDynDnsRecord", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -823,6 +858,7 @@ pub fn edit_record(req: EditRecordRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/record/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.EditRecord", method: "Domain/EditRecord", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -852,6 +888,7 @@ pub fn edit_redirection(req: EditRedirectionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/redirection/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.EditRedirection", method: "Domain/EditRedirection", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -868,6 +905,7 @@ pub fn enable_dnssec(req: EnableDNSSECRequest) -> ()
     target.push("/dnssec")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.EnableDNSSEC", method: "Domain/EnableDNSSEC", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dnssec")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -885,6 +923,7 @@ pub fn get_contact(req: GetContactRequest) -> DomainContact
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/contact/{contactId}"))]
     distilled.set_fact(mut facts, "ovh.contact_id", .Int(req.contact_id))
     let op = described(distilled.Operation { name: "OVH.GetContact", method: "Domain/GetContact", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainContact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -899,6 +938,7 @@ pub fn get_contacts(req: GetContactsRequest) -> Vec<DomainContact>
     let target: str = "/domain/contact"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetContacts", method: "Domain/GetContacts", system: "ovh-api", attributes: [("url.template", .Str("/domain/contact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainContact>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -915,6 +955,7 @@ pub fn get_dnssec_status(req: GetDNSSECStatusRequest) -> DomainZoneDnssec
     target.push("/dnssec")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDNSSECStatus", method: "Domain/GetDNSSECStatus", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dnssec")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneDnssec>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -930,6 +971,7 @@ pub fn get_domain(req: GetDomainRequest) -> DomainDomainServiceWithIAM
     distilled.push_label(mut target, "serviceName", req.service_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomain", method: "Domain/GetDomain", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDomainServiceWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -946,6 +988,7 @@ pub fn get_domain_auth_info(req: GetDomainAuthInfoRequest) -> str
     target.push("/authInfo")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.GetDomainAuthInfo", method: "Domain/GetDomainAuthInfo", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/authInfo")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -962,6 +1005,7 @@ pub fn get_domain_configuration_data(req: GetDomainConfigurationDataRequest) -> 
     target.push("/configurations/data")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainConfigurationData", method: "Domain/GetDomainConfigurationData", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/configurations/data")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["authInfo"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainConfigurationsCustomFields>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -978,6 +1022,7 @@ pub fn get_domain_configuration_rule(req: GetDomainConfigurationRuleRequest) -> 
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainConfigurationRule", method: "Domain/GetDomainConfigurationRule", system: "ovh-api", attributes: [("url.template", .Str("/domain/configurationRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("action", distilled.to_value(req.action)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainConfigurationRulesRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -993,6 +1038,7 @@ pub fn get_domain_data_claim_notice(req: GetDomainDataClaimNoticeRequest) -> Dom
     distilled.push_query(mut target, "domain", req.domain)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainDataClaimNotice", method: "Domain/GetDomainDataClaimNotice", system: "ovh-api", attributes: [("url.template", .Str("/domain/data/claimNotice"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDataClaimNoticeClaimNotice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1008,6 +1054,7 @@ pub fn get_domain_data_smd(req: GetDomainDataSmdRequest) -> DomainDataSmdSmd
     distilled.push_label(mut target, "smdId", req.smd_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainDataSmd", method: "Domain/GetDomainDataSmd", system: "ovh-api", attributes: [("url.template", .Str("/domain/data/smd/{smdId}")), ("ovh.smd_id", .Str(req.smd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("smdId", distilled.to_value(req.smd_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDataSmdSmd>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1027,6 +1074,7 @@ pub fn get_domain_ds_record(req: GetDomainDsRecordRequest) -> DnssecKey
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/dsRecord/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetDomainDsRecord", method: "Domain/GetDomainDsRecord", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DnssecKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1042,6 +1090,7 @@ pub fn get_domain_extension(req: GetDomainExtensionRequest) -> DomainExtensionsE
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainExtension", method: "Domain/GetDomainExtension", system: "ovh-api", attributes: [("url.template", .Str("/domain/extensions/{name}")), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainExtensionsExtension>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1058,6 +1107,7 @@ pub fn get_domain_extension_registry_configurations(req: GetDomainExtensionRegis
     target.push("/registryConfigurations")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainExtensionRegistryConfigurations", method: "Domain/GetDomainExtensionRegistryConfigurations", system: "ovh-api", attributes: [("url.template", .Str("/domain/extensions/{name}/registryConfigurations")), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainExtensionsRegistryConfigurationsRegistryConfigurations>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1075,6 +1125,7 @@ pub fn get_domain_glue_record(req: GetDomainGlueRecordRequest) -> DomainGlueReco
     distilled.push_label(mut target, "host", req.host)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainGlueRecord", method: "Domain/GetDomainGlueRecord", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/glueRecord/{host}")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("host", distilled.to_value(req.host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainGlueRecordGlueRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1094,6 +1145,7 @@ pub fn get_domain_name_server(req: GetDomainNameServerRequest) -> DomainNameServ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/nameServer/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetDomainNameServer", method: "Domain/GetDomainNameServer", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainNameServerFullNameServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1114,6 +1166,7 @@ pub fn get_domain_name_server_status(req: GetDomainNameServerStatusRequest) -> D
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/nameServer/{id}/status")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetDomainNameServerStatus", method: "Domain/GetDomainNameServerStatus", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainNameServerNameServerStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1133,6 +1186,7 @@ pub fn get_domain_option(req: GetDomainOptionRequest) -> DomainOption
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/option/{option}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.option", .Str(req.option.to_str()))
     let op = described(distilled.Operation { name: "OVH.GetDomainOption", method: "Domain/GetDomainOption", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("option", distilled.to_value(req.option))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1149,6 +1203,7 @@ pub fn get_domain_options(req: GetDomainOptionsRequest) -> DomainServiceOptions
     target.push("/options")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainOptions", method: "Domain/GetDomainOptions", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/options")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainServiceOptions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1169,6 +1224,7 @@ pub fn get_domains(req: GetDomainsRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomains", method: "Domain/GetDomains", system: "ovh-api", attributes: [("url.template", .Str("/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags)), ("whoisOwner", distilled.told(req.whois_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1185,6 +1241,7 @@ pub fn get_domain_service_infos(req: GetDomainServiceInfosRequest) -> ServicesSe
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainServiceInfos", method: "Domain/GetDomainServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1204,6 +1261,7 @@ pub fn get_domain_task(req: GetDomainTaskRequest) -> DomainTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/{serviceName}/task/{id}")), ("ovh.service_name", .Str(req.service_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetDomainTask", method: "Domain/GetDomainTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1220,6 +1278,7 @@ pub fn get_domain_zone_capabilities(req: GetDomainZoneCapabilitiesRequest) -> Do
     target.push("/capabilities")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainZoneCapabilities", method: "Domain/GetDomainZoneCapabilities", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/capabilities")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneCapabilities>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1236,6 +1295,7 @@ pub fn get_domain_zone_export(req: GetDomainZoneExportRequest) -> str
     target.push("/export")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.GetDomainZoneExport", method: "Domain/GetDomainZoneExport", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/export")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1253,6 +1313,7 @@ pub fn get_domain_zone_history(req: GetDomainZoneHistoryRequest) -> DomainZoneZo
     distilled.push_label(mut target, "creationDate", req.creation_date)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainZoneHistory", method: "Domain/GetDomainZoneHistory", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/history/{creationDate}")), ("ovh.zone_name", .Str(req.zone_name.clone())), ("ovh.creation_date", .Str(req.creation_date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("creationDate", distilled.to_value(req.creation_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneZoneRestorePoint>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1270,6 +1331,7 @@ pub fn get_domain_zone_option(req: GetDomainZoneOptionRequest) -> DomainZoneOpti
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainZoneOption", method: "Domain/GetDomainZoneOption", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/option/{name}")), ("ovh.zone_name", .Str(req.zone_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneOption>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1288,6 +1350,7 @@ pub fn get_domain_zone_option_service_infos(req: GetDomainZoneOptionServiceInfos
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainZoneOptionServiceInfos", method: "Domain/GetDomainZoneOptionServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/option/{name}/serviceInfos")), ("ovh.zone_name", .Str(req.zone_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1304,6 +1367,7 @@ pub fn get_domain_zone_service_infos(req: GetDomainZoneServiceInfosRequest) -> S
     target.push("/serviceInfos")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainZoneServiceInfos", method: "Domain/GetDomainZoneServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/serviceInfos")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<ServicesService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1320,6 +1384,7 @@ pub fn get_domain_zone_soa(req: GetDomainZoneSoaRequest) -> DomainZoneSoa
     target.push("/soa")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDomainZoneSoa", method: "Domain/GetDomainZoneSoa", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/soa")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneSoa>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1339,6 +1404,7 @@ pub fn get_domain_zone_task(req: GetDomainZoneTaskRequest) -> DomainZoneTask
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/task/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetDomainZoneTask", method: "Domain/GetDomainZoneTask", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1356,6 +1422,7 @@ pub fn get_dyn_host_login(req: GetDynHostLoginRequest) -> DomainZoneDynHostLogin
     distilled.push_label(mut target, "login", req.login)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDynHostLogin", method: "Domain/GetDynHostLogin", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dynHost/login/{login}")), ("ovh.zone_name", .Str(req.zone_name.clone())), ("ovh.login", .Str(req.login.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("login", distilled.to_value(req.login))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneDynHostLogin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1378,6 +1445,7 @@ pub fn get_dyn_host_logins(req: GetDynHostLoginsRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDynHostLogins", method: "Domain/GetDynHostLogins", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dynHost/login")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("login", distilled.told(req.login)), ("subDomain", distilled.told(req.sub_domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1397,6 +1465,7 @@ pub fn get_dyn_host_record(req: GetDynHostRecordRequest) -> DomainZoneDynHostRec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/dynHost/record/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetDynHostRecord", method: "Domain/GetDynHostRecord", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneDynHostRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1416,6 +1485,7 @@ pub fn get_dyn_host_records(req: GetDynHostRecordsRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetDynHostRecords", method: "Domain/GetDynHostRecords", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/dynHost/record")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("subDomain", distilled.told(req.sub_domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1435,6 +1505,7 @@ pub fn get_record(req: GetRecordRequest) -> DomainZoneRecord
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/record/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetRecord", method: "Domain/GetRecord", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1457,6 +1528,7 @@ pub fn get_records(req: GetRecordsRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetRecords", method: "Domain/GetRecords", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/record")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("fieldType", distilled.told(req.field_type)), ("subDomain", distilled.told(req.sub_domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1476,6 +1548,7 @@ pub fn get_redirection(req: GetRedirectionRequest) -> DomainZoneRedirection
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/zone/{zoneName}/redirection/{id}")), ("ovh.zone_name", .Str(req.zone_name.clone()))]
     distilled.set_fact(mut facts, "ovh.id", .Int(req.id))
     let op = described(distilled.Operation { name: "OVH.GetRedirection", method: "Domain/GetRedirection", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneRedirection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1495,6 +1568,7 @@ pub fn get_redirections(req: GetRedirectionsRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetRedirections", method: "Domain/GetRedirections", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/redirection")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("subDomain", distilled.told(req.sub_domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1510,6 +1584,7 @@ pub fn get_zone(req: GetZoneRequest) -> DomainZoneWithIAM
     distilled.push_label(mut target, "zoneName", req.zone_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetZone", method: "Domain/GetZone", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1527,6 +1602,7 @@ pub fn get_zones(req: GetZonesRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetZones", method: "Domain/GetZones", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1549,6 +1625,7 @@ pub fn import_domain_zone(req: ImportDomainZoneRequest) -> DomainZoneTask
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ImportDomainZone", method: "Domain/ImportDomainZone", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/import")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1565,6 +1642,7 @@ pub fn list_domain_configuration_obfuscated_emails(req: ListDomainConfigurationO
     target.push("/configurations/obfuscatedEmails")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainConfigurationObfuscatedEmails", method: "Domain/ListDomainConfigurationObfuscatedEmails", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/configurations/obfuscatedEmails")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainConfigurationsObfuscatedEmail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1581,6 +1659,7 @@ pub fn list_domain_configuration_optin(req: ListDomainConfigurationOptinRequest)
     target.push("/configurations/optin")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainConfigurationOptin", method: "Domain/ListDomainConfigurationOptin", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/configurations/optin")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainConfigurationsOptin>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1595,6 +1674,7 @@ pub fn list_domain_data_smd(req: ListDomainDataSmdRequest) -> Vec<DomainDataSmdS
     let target: str = "/domain/data/smd"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainDataSmd", method: "Domain/ListDomainDataSmd", system: "ovh-api", attributes: [("url.template", .Str("/domain/data/smd"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainDataSmdSmd>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1617,6 +1697,7 @@ pub fn list_domain_ds_record(req: ListDomainDsRecordRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainDsRecord", method: "Domain/ListDomainDsRecord", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/dsRecord")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("flags", distilled.told(req.flags)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1635,6 +1716,7 @@ pub fn list_domain_extension_by_category(req: ListDomainExtensionByCategoryReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainExtensionByCategory", method: "Domain/ListDomainExtensionByCategory", system: "ovh-api", attributes: [("url.template", .Str("/domain/extensions/byCategory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("categoryType", distilled.told(req.category_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainExtensionsExtensionsByCategory>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1652,6 +1734,7 @@ pub fn list_domain_extension_highlighted(req: ListDomainExtensionHighlightedRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainExtensionHighlighted", method: "Domain/ListDomainExtensionHighlighted", system: "ovh-api", attributes: [("url.template", .Str("/domain/extensions/highlighted"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ovhSubsidiary", distilled.told(req.ovh_subsidiary))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1671,6 +1754,7 @@ pub fn list_domain_extension_pricing_attributes(req: ListDomainExtensionPricingA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainExtensionPricingAttributes", method: "Domain/ListDomainExtensionPricingAttributes", system: "ovh-api", attributes: [("url.template", .Str("/domain/extensions/pricingAttributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ovhSubsidiary", distilled.told(req.ovh_subsidiary))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainExtensionsExtensionsPricingAttributes>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1697,6 +1781,7 @@ pub fn list_domain_extensions(req: ListDomainExtensionsRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainExtensions", method: "Domain/ListDomainExtensions", system: "ovh-api", attributes: [("url.template", .Str("/domain/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("geolocalizations", distilled.told(req.geolocalizations)), ("orderBy", distilled.told(req.order_by)), ("ovhSubsidiary", distilled.told(req.ovh_subsidiary)), ("thematics", distilled.told(req.thematics))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1716,6 +1801,7 @@ pub fn list_domain_glue_record(req: ListDomainGlueRecordRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainGlueRecord", method: "Domain/ListDomainGlueRecord", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/glueRecord")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("host", distilled.told(req.host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1732,6 +1818,7 @@ pub fn list_domain_name_server(req: ListDomainNameServerRequest) -> Vec<i64>
     target.push("/nameServer")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainNameServer", method: "Domain/ListDomainNameServer", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/nameServer")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1748,6 +1835,7 @@ pub fn list_domain_option(req: ListDomainOptionRequest) -> Vec<DomainDomainOptio
     target.push("/option")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainOption", method: "Domain/ListDomainOption", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/option")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainDomainOptionEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1764,6 +1852,7 @@ pub fn list_domain_rule_emails_obfuscation(req: ListDomainRuleEmailsObfuscationR
     target.push("/rules/emailsObfuscation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainRuleEmailsObfuscation", method: "Domain/ListDomainRuleEmailsObfuscation", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/rules/emailsObfuscation")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainConfigurationsContactTypeEnum>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1780,6 +1869,7 @@ pub fn list_domain_rule_optin(req: ListDomainRuleOptinRequest) -> Vec<DomainRule
     target.push("/rules/optin")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainRuleOptin", method: "Domain/ListDomainRuleOptin", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/rules/optin")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainRulesOptin>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1805,6 +1895,7 @@ pub fn list_domain_task(req: ListDomainTaskRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainTask", method: "Domain/ListDomainTask", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/task")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("function", distilled.told(req.function)), ("status", distilled.told(req.status)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1821,6 +1912,7 @@ pub fn list_domain_uk_registrars(req: ListDomainUkRegistrarsRequest) -> Vec<Doma
     target.push("/ukRegistrars")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainUkRegistrars", method: "Domain/ListDomainUkRegistrars", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/ukRegistrars")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainUkRegistrar>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1843,6 +1935,7 @@ pub fn list_domain_zone_history(req: ListDomainZoneHistoryRequest) -> Vec<str>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainZoneHistory", method: "Domain/ListDomainZoneHistory", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/history")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("creationDate.from", distilled.told(req.creation_date_from)), ("creationDate.to", distilled.told(req.creation_date_to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1859,6 +1952,7 @@ pub fn list_domain_zone_option(req: ListDomainZoneOptionRequest) -> Vec<str>
     target.push("/option")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainZoneOption", method: "Domain/ListDomainZoneOption", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/option")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1875,6 +1969,7 @@ pub fn list_domain_zone_status(req: ListDomainZoneStatusRequest) -> DomainZoneSt
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainZoneStatus", method: "Domain/ListDomainZoneStatus", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/status")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1897,6 +1992,7 @@ pub fn list_domain_zone_task(req: ListDomainZoneTaskRequest) -> Vec<i64>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListDomainZoneTask", method: "Domain/ListDomainZoneTask", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/task")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("function", distilled.told(req.function)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1919,6 +2015,7 @@ pub fn put_domain_configuration_data(req: PutDomainConfigurationDataRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDomainConfigurationData", method: "Domain/PutDomainConfigurationData", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/configurations/data")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], ["authInfo"], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainConfigurationsCustomFields>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1941,6 +2038,7 @@ pub fn put_domain_configuration_obfuscated_emails(req: PutDomainConfigurationObf
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDomainConfigurationObfuscatedEmails", method: "Domain/PutDomainConfigurationObfuscatedEmails", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/configurations/obfuscatedEmails")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainConfigurationsObfuscatedEmail>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1963,6 +2061,7 @@ pub fn put_domain_configuration_optin(req: PutDomainConfigurationOptinRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDomainConfigurationOptin", method: "Domain/PutDomainConfigurationOptin", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/configurations/optin")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<DomainConfigurationsOptin>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -1984,6 +2083,7 @@ pub fn put_domain_data_smd(req: PutDomainDataSmdRequest) -> DomainDataSmdSmd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDomainDataSmd", method: "Domain/PutDomainDataSmd", system: "ovh-api", attributes: [("url.template", .Str("/domain/data/smd/{smdId}")), ("ovh.smd_id", .Str(req.smd_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("smdId", distilled.to_value(req.smd_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainDataSmdSmd>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2006,6 +2106,7 @@ pub fn put_domain_service_infos(req: PutDomainServiceInfosRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDomainServiceInfos", method: "Domain/PutDomainServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/serviceInfos")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2030,6 +2131,7 @@ pub fn put_domain_zone_option_service_infos(req: PutDomainZoneOptionServiceInfos
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDomainZoneOptionServiceInfos", method: "Domain/PutDomainZoneOptionServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/option/{name}/serviceInfos")), ("ovh.zone_name", .Str(req.zone_name.clone())), ("ovh.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2052,6 +2154,7 @@ pub fn put_domain_zone_service_infos(req: PutDomainZoneServiceInfosRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDomainZoneServiceInfos", method: "Domain/PutDomainZoneServiceInfos", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/serviceInfos")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2080,6 +2183,7 @@ pub fn put_domain_zone_soa(req: PutDomainZoneSoaRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutDomainZoneSoa", method: "Domain/PutDomainZoneSoa", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/soa")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2102,6 +2206,7 @@ pub fn refresh_domain_configurations_obfuscated_email(req: RefreshDomainConfigur
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.RefreshDomainConfigurationsObfuscatedEmail", method: "Domain/RefreshDomainConfigurationsObfuscatedEmail", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/configurations/obfuscatedEmails/refresh")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2118,6 +2223,7 @@ pub fn refresh_zone(req: RefreshZoneRequest) -> ()
     target.push("/refresh")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RefreshZone", method: "Domain/RefreshZone", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/refresh")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2141,6 +2247,7 @@ pub fn reset_domain_zone(req: ResetDomainZoneRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.ResetDomainZone", method: "Domain/ResetDomainZone", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/reset")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2159,6 +2266,7 @@ pub fn restore_domain_zone_history(req: RestoreDomainZoneHistoryRequest) -> Doma
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.RestoreDomainZoneHistory", method: "Domain/RestoreDomainZoneHistory", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/history/{creationDate}/restore")), ("ovh.zone_name", .Str(req.zone_name.clone())), ("ovh.creation_date", .Str(req.creation_date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name)), ("creationDate", distilled.to_value(req.creation_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainZoneTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2175,6 +2283,7 @@ pub fn terminate_domain_zone(req: TerminateDomainZoneRequest) -> str
     target.push("/terminate")
     let call = distilled.Call { method: http.Method.Post, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "OVH.TerminateDomainZone", method: "Domain/TerminateDomainZone", system: "ovh-api", attributes: [("url.template", .Str("/domain/zone/{zoneName}/terminate")), ("ovh.zone_name", .Str(req.zone_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zoneName", distilled.to_value(req.zone_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2237,6 +2346,7 @@ pub fn update_contact(req: UpdateContactRequest) -> DomainContact
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/domain/contact/{contactId}"))]
     distilled.set_fact(mut facts, "ovh.contact_id", .Int(req.contact_id))
     let op = described(distilled.Operation { name: "OVH.UpdateContact", method: "Domain/UpdateContact", system: "ovh-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("contactId", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainContact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2261,6 +2371,7 @@ pub fn update_domain_glue_record(req: UpdateDomainGlueRecordRequest) -> DomainTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateDomainGlueRecord", method: "Domain/UpdateDomainGlueRecord", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/glueRecord/{host}/update")), ("ovh.service_name", .Str(req.service_name.clone())), ("ovh.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name)), ("host", distilled.to_value(req.host))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -2283,6 +2394,7 @@ pub fn update_domain_name_server(req: UpdateDomainNameServerRequest) -> DomainTa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "OVH.UpdateDomainNameServer", method: "Domain/UpdateDomainNameServer", system: "ovh-api", attributes: [("url.template", .Str("/domain/{serviceName}/nameServers/update")), ("ovh.service_name", .Str(req.service_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceName", distilled.to_value(req.service_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<DomainTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

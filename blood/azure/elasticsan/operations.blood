@@ -37,6 +37,7 @@ pub fn create_elastic_san(req: CreateElasticSanRequest) -> CreateElasticSanRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.CreateElasticSan", method: "Elasticsan/CreateElasticSan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_elastic_san_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -73,6 +74,7 @@ pub fn create_private_endpoint_connection(req: CreatePrivateEndpointConnectionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.CreatePrivateEndpointConnection", method: "Elasticsan/CreatePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -111,6 +113,7 @@ pub fn create_volume(req: CreateVolumeRequest) -> CreateVolumeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.CreateVolume", method: "Elasticsan/CreateVolume", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/volumes/{volumeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone())), ("azure.volume_name", .Str(req.volume_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name)), ("volumeName", distilled.to_value(req.volume_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_volume_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -148,6 +151,7 @@ pub fn create_volume_group(req: CreateVolumeGroupRequest) -> CreateVolumeGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.CreateVolumeGroup", method: "Elasticsan/CreateVolumeGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_volume_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -186,6 +190,7 @@ pub fn create_volume_snapshot(req: CreateVolumeSnapshotRequest) -> CreateVolumeS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.CreateVolumeSnapshot", method: "Elasticsan/CreateVolumeSnapshot", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/snapshots/{snapshotName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone())), ("azure.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name)), ("snapshotName", distilled.to_value(req.snapshot_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_volume_snapshot_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -213,6 +218,7 @@ pub fn delete_elastic_san(req: DeleteElasticSanRequest) -> DeleteElasticSanRespo
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elasticsan.DeleteElasticSan", method: "Elasticsan/DeleteElasticSan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_elastic_san_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -242,6 +248,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elasticsan.DeletePrivateEndpointConnection", method: "Elasticsan/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -280,6 +287,7 @@ pub fn delete_volume(req: DeleteVolumeRequest) -> DeleteVolumeResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Elasticsan.DeleteVolume", method: "Elasticsan/DeleteVolume", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/volumes/{volumeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone())), ("azure.volume_name", .Str(req.volume_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name)), ("volumeName", distilled.to_value(req.volume_name)), ("x-ms-delete-snapshots", distilled.told(req.x_ms_delete_snapshots)), ("x-ms-force-delete", distilled.told(req.x_ms_force_delete))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_volume_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -309,6 +317,7 @@ pub fn delete_volume_group(req: DeleteVolumeGroupRequest) -> DeleteVolumeGroupRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elasticsan.DeleteVolumeGroup", method: "Elasticsan/DeleteVolumeGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_volume_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -340,6 +349,7 @@ pub fn delete_volume_snapshot(req: DeleteVolumeSnapshotRequest) -> DeleteVolumeS
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Elasticsan.DeleteVolumeSnapshot", method: "Elasticsan/DeleteVolumeSnapshot", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/snapshots/{snapshotName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone())), ("azure.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name)), ("snapshotName", distilled.to_value(req.snapshot_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_volume_snapshot_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -360,6 +370,7 @@ pub fn get_elastic_san(req: GetElasticSanRequest) -> GetElasticSanResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsan.GetElasticSan", method: "Elasticsan/GetElasticSan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetElasticSanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -382,6 +393,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsan.GetPrivateEndpointConnection", method: "Elasticsan/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -406,6 +418,7 @@ pub fn get_volume(req: GetVolumeRequest) -> GetVolumeResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsan.GetVolume", method: "Elasticsan/GetVolume", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/volumes/{volumeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone())), ("azure.volume_name", .Str(req.volume_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name)), ("volumeName", distilled.to_value(req.volume_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -428,6 +441,7 @@ pub fn get_volume_group(req: GetVolumeGroupRequest) -> GetVolumeGroupResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsan.GetVolumeGroup", method: "Elasticsan/GetVolumeGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVolumeGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -452,6 +466,7 @@ pub fn get_volume_snapshot(req: GetVolumeSnapshotRequest) -> GetVolumeSnapshotRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsan.GetVolumeSnapshot", method: "Elasticsan/GetVolumeSnapshot", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/snapshots/{snapshotName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone())), ("azure.snapshot_name", .Str(req.snapshot_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name)), ("snapshotName", distilled.to_value(req.snapshot_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVolumeSnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -472,6 +487,7 @@ pub fn list_elastic_san_by_resource_group(req: ListElasticSanByResourceGroupRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Elasticsan.ListElasticSanByResourceGroup", method: "Elasticsan/ListElasticSanByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ElasticSanList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -524,6 +540,7 @@ pub fn list_elastic_san_by_subscription(req: ListElasticSanBySubscriptionRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Elasticsan.ListElasticSanBySubscription", method: "Elasticsan/ListElasticSanBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ElasticSan/elasticSans")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ElasticSanList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -574,6 +591,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Elasticsan.ListOperations", method: "Elasticsan/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ElasticSan/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -630,6 +648,7 @@ pub fn list_private_endpoint_connections(req: ListPrivateEndpointConnectionsRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Elasticsan.ListPrivateEndpointConnections", method: "Elasticsan/ListPrivateEndpointConnections", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -685,6 +704,7 @@ pub fn list_private_link_resource_by_elastic_san(req: ListPrivateLinkResourceByE
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Elasticsan.ListPrivateLinkResourceByElasticSan", method: "Elasticsan/ListPrivateLinkResourceByElasticSan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -707,6 +727,7 @@ pub fn list_skus(req: ListSkusRequest) -> SkuInformationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Elasticsan.ListSkus", method: "Elasticsan/ListSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ElasticSan/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SkuInformationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -765,6 +786,7 @@ pub fn list_volume_by_volume_group(req: ListVolumeByVolumeGroupRequest) -> Volum
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Elasticsan.ListVolumeByVolumeGroup", method: "Elasticsan/ListVolumeByVolumeGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/volumes")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VolumeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -821,6 +843,7 @@ pub fn list_volume_group_by_elastic_san(req: ListVolumeGroupByElasticSanRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Elasticsan.ListVolumeGroupByElasticSan", method: "Elasticsan/ListVolumeGroupByElasticSan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VolumeGroupList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -882,6 +905,7 @@ pub fn list_volume_snapshot_by_volume_group(req: ListVolumeSnapshotByVolumeGroup
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Elasticsan.ListVolumeSnapshotByVolumeGroup", method: "Elasticsan/ListVolumeSnapshotByVolumeGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/snapshots")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SnapshotList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -953,6 +977,7 @@ pub fn restore_volumes_pre(req: RestoreVolumesPreRequest) -> PreValidationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.RestoreVolumesPre", method: "Elasticsan/RestoreVolumesPre", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/preRestore")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => restore_volumes_pre_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -988,6 +1013,7 @@ pub fn update_elastic_san(req: UpdateElasticSanRequest) -> UpdateElasticSanRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.UpdateElasticSan", method: "Elasticsan/UpdateElasticSan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_elastic_san_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1026,6 +1052,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> UpdateVolumeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.UpdateVolume", method: "Elasticsan/UpdateVolume", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/volumes/{volumeName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone())), ("azure.volume_name", .Str(req.volume_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name)), ("volumeName", distilled.to_value(req.volume_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_volume_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1063,6 +1090,7 @@ pub fn update_volume_group(req: UpdateVolumeGroupRequest) -> UpdateVolumeGroupRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.UpdateVolumeGroup", method: "Elasticsan/UpdateVolumeGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_volume_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1100,6 +1128,7 @@ pub fn volumes_pre_backup(req: VolumesPreBackupRequest) -> PreValidationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Elasticsan.VolumesPreBackup", method: "Elasticsan/VolumesPreBackup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ElasticSan/elasticSans/{elasticSanName}/volumegroups/{volumeGroupName}/preBackup")), ("azure.resource_provider.namespace", .Str("Microsoft.ElasticSan")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.elastic_san_name", .Str(req.elastic_san_name.clone())), ("azure.volume_group_name", .Str(req.volume_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("elasticSanName", distilled.to_value(req.elastic_san_name)), ("volumeGroupName", distilled.to_value(req.volume_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => volumes_pre_backup_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

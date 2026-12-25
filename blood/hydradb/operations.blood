@@ -15,6 +15,7 @@ pub fn clear_webhook_signing_secret(req: ClearWebhookSigningSecretRequest) -> We
     let target: str = "/webhooks/indexing/signing-secret"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hydradb.ClearWebhookSigningSecret", method: "HydraDB/ClearWebhookSigningSecret", system: "hydradb-api", attributes: [("url.template", .Str("/webhooks/indexing/signing-secret"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<WebhooksWebhookRegisterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn configure_connector(req: ConfigureConnectorRequest) -> HandlerConfigureRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.ConfigureConnector", method: "HydraDB/ConfigureConnector", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/configure")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConfigureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn create_byog_database(req: CreateByogDatabaseRequest) -> HandlerBYOGDataba
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.CreateByogDatabase", method: "HydraDB/CreateByogDatabase", system: "hydradb-api", attributes: [("url.template", .Str("/byog/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_byog_database_match(f) }, { res, mode => distilled.json_body<HandlerBYOGDatabaseCreated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +104,7 @@ pub fn create_claimable_database(req: CreateClaimableDatabaseRequest) -> Handler
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Hydradb.CreateClaimableDatabase", method: "HydraDB/CreateClaimableDatabase", system: "hydradb-api", attributes: [("url.template", .Str("/databases/claimable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-HydraDB-Device", distilled.told(req.x_hydra_db_device))], [], ["api_key"], []) }
     match move distilled.execute(op, to, call, { f => create_claimable_database_match(f) }, { res, mode => distilled.json_body<HandlerClaimableDatabaseCreated>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +134,7 @@ pub fn create_claim_link(req: CreateClaimLinkRequest) -> HandlerClaimLink
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.CreateClaimLink", method: "HydraDB/CreateClaimLink", system: "hydradb-api", attributes: [("url.template", .Str("/databases/claimable/link"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_claim_link_match(f) }, { res, mode => distilled.json_body<HandlerClaimLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +173,7 @@ pub fn create_connector(req: CreateConnectorRequest) -> HandlerConnectorCreateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.CreateConnector", method: "HydraDB/CreateConnector", system: "hydradb-api", attributes: [("url.template", .Str("/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -204,6 +210,7 @@ pub fn create_connector_resource(req: CreateConnectorResourceRequest) -> Handler
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.CreateConnectorResource", method: "HydraDB/CreateConnectorResource", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/resources")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerResourceCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -235,6 +242,7 @@ pub fn create_database(req: CreateDatabaseRequest) -> TenantsTenantCreateAccepte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.CreateDatabase", method: "HydraDB/CreateDatabase", system: "hydradb-api", attributes: [("url.template", .Str("/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_database_match(f) }, { res, mode => distilled.json_body<TenantsTenantCreateAcceptedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +273,7 @@ pub fn delete_byog_collection(req: DeleteByogCollectionRequest) -> HandlerBYOGCo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.DeleteByogCollection", method: "HydraDB/DeleteByogCollection", system: "hydradb-api", attributes: [("url.template", .Str("/byog/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_byog_collection_match(f) }, { res, mode => distilled.json_body<HandlerBYOGCollectionDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -295,6 +304,7 @@ pub fn delete_byog_database(req: DeleteByogDatabaseRequest) -> HandlerBYOGDataba
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.DeleteByogDatabase", method: "HydraDB/DeleteByogDatabase", system: "hydradb-api", attributes: [("url.template", .Str("/byog/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_byog_database_match(f) }, { res, mode => distilled.json_body<HandlerBYOGDatabaseDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +330,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> TenantsSubTenantDelete
     distilled.push_query(mut target, "collection", req.collection)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hydradb.DeleteCollection", method: "HydraDB/DeleteCollection", system: "hydradb-api", attributes: [("url.template", .Str("/databases/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.to_value(req.database)), ("collection", distilled.to_value(req.collection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_match(f) }, { res, mode => distilled.json_body<TenantsSubTenantDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -338,6 +349,7 @@ pub fn delete_connector(req: DeleteConnectorRequest) -> HandlerConnectorDeleteRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hydradb.DeleteConnector", method: "HydraDB/DeleteConnector", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -355,6 +367,7 @@ pub fn delete_connector_resource(req: DeleteConnectorResourceRequest) -> Handler
     distilled.push_label(mut target, "resource_id", req.resource_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hydradb.DeleteConnectorResource", method: "HydraDB/DeleteConnectorResource", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/resources/{resource_id}")), ("hydradb.id", .Str(req.id.clone())), ("hydradb.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("resource_id", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerResourceDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -386,6 +399,7 @@ pub fn delete_context(req: DeleteContextRequest) -> SourcesMemoryDeleteResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers, body: content }
     let op = described(distilled.Operation { name: "Hydradb.DeleteContext", method: "HydraDB/DeleteContext", system: "hydradb-api", attributes: [("url.template", .Str("/context"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-HydraDB-Delete-Status", distilled.told(req.x_hydra_db_delete_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<SourcesMemoryDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -406,6 +420,7 @@ pub fn delete_database(req: DeleteDatabaseRequest) -> TenantsTenantDeleteRespons
     distilled.push_query(mut target, "database", req.database)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hydradb.DeleteDatabase", method: "HydraDB/DeleteDatabase", system: "hydradb-api", attributes: [("url.template", .Str("/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_database_match(f) }, { res, mode => distilled.json_body<TenantsTenantDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +439,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> WebhooksWebhookDeleteRespons
     let target: str = "/webhooks/indexing"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hydradb.DeleteWebhook", method: "HydraDB/DeleteWebhook", system: "hydradb-api", attributes: [("url.template", .Str("/webhooks/indexing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<WebhooksWebhookDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -448,6 +464,7 @@ pub fn discover_connector_resources(req: DiscoverConnectorResourcesRequest) -> H
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.DiscoverConnectorResources", method: "HydraDB/DiscoverConnectorResources", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/discover")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerDiscoverResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -463,6 +480,7 @@ pub fn get_claimable_database(req: GetClaimableDatabaseRequest) -> HandlerClaima
     let target: str = "/databases/claimable"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetClaimableDatabase", method: "HydraDB/GetClaimableDatabase", system: "hydradb-api", attributes: [("url.template", .Str("/databases/claimable"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerClaimableDatabase>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -478,6 +496,7 @@ pub fn get_connector(req: GetConnectorRequest) -> HandlerConnectorAPIView
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetConnector", method: "HydraDB/GetConnector", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorAPIView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -497,6 +516,7 @@ pub fn get_connector_status(req: GetConnectorStatusRequest) -> HandlerConnectorS
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetConnectorStatus", method: "HydraDB/GetConnectorStatus", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/status")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -527,6 +547,7 @@ pub fn get_context_status(req: GetContextStatusRequest) -> IngestionV2BatchProce
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetContextStatus", method: "HydraDB/GetContextStatus", system: "hydradb-api", attributes: [("url.template", .Str("/context/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("ids", distilled.told(req.ids)), ("database", distilled.to_value(req.database)), ("collection", distilled.told(req.collection)), ("tenant_id", distilled.told(req.tenant_id)), ("sub_tenant_id", distilled.told(req.sub_tenant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<IngestionV2BatchProcessingStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -565,6 +586,7 @@ pub fn get_context_subgraph(req: GetContextSubgraphRequest) -> GraphSourceSubgra
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetContextSubgraph", method: "HydraDB/GetContextSubgraph", system: "hydradb-api", attributes: [("url.template", .Str("/context/subgraph"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("database", distilled.to_value(req.database)), ("collection", distilled.told(req.collection)), ("tenant_id", distilled.told(req.tenant_id)), ("sub_tenant_id", distilled.told(req.sub_tenant_id)), ("type", distilled.told(req.r#type)), ("depth", distilled.told(req.depth)), ("max_sources", distilled.told(req.max_sources)), ("acl", distilled.told(req.acl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<GraphSourceSubgraphResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -603,6 +625,7 @@ pub fn get_context_subgraph_by_id(req: GetContextSubgraphByIdRequest) -> GraphSo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetContextSubgraphById", method: "HydraDB/GetContextSubgraphById", system: "hydradb-api", attributes: [("url.template", .Str("/context/{id}/subgraph")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("database", distilled.to_value(req.database)), ("collection", distilled.told(req.collection)), ("tenant_id", distilled.told(req.tenant_id)), ("sub_tenant_id", distilled.told(req.sub_tenant_id)), ("type", distilled.told(req.r#type)), ("depth", distilled.told(req.depth)), ("max_sources", distilled.told(req.max_sources)), ("acl", distilled.told(req.acl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<GraphSourceSubgraphResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -623,6 +646,7 @@ pub fn get_database_stats(req: GetDatabaseStatsRequest) -> TenantsTenantStatsRes
     distilled.push_query(mut target, "database", req.database)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetDatabaseStats", method: "HydraDB/GetDatabaseStats", system: "hydradb-api", attributes: [("url.template", .Str("/databases/stats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_stats_match(f) }, { res, mode => distilled.json_body<TenantsTenantStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +670,7 @@ pub fn get_database_status(req: GetDatabaseStatusRequest) -> TenantsInfraStatusR
     distilled.push_query(mut target, "database", req.database)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetDatabaseStatus", method: "HydraDB/GetDatabaseStatus", system: "hydradb-api", attributes: [("url.template", .Str("/databases/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_database_status_match(f) }, { res, mode => distilled.json_body<TenantsInfraStatusResponseV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +695,7 @@ pub fn get_metadata_schema(req: GetMetadataSchemaRequest) -> TenantsTenantMetada
     target.push("/metadata-schema")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetMetadataSchema", method: "HydraDB/GetMetadataSchema", system: "hydradb-api", attributes: [("url.template", .Str("/databases/{database}/metadata-schema")), ("hydradb.database", .Str(req.database.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_schema_match(f) }, { res, mode => distilled.json_body<TenantsTenantMetadataSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +714,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> WebhooksWebhookGetResponse
     let target: str = "/webhooks/indexing"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetWebhook", method: "HydraDB/GetWebhook", system: "hydradb-api", attributes: [("url.template", .Str("/webhooks/indexing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<WebhooksWebhookGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -703,6 +730,7 @@ pub fn get_webhook_delivery(req: GetWebhookDeliveryRequest) -> WebhooksDeliveryI
     distilled.push_label(mut target, "delivery_id", req.delivery_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.GetWebhookDelivery", method: "HydraDB/GetWebhookDelivery", system: "hydradb-api", attributes: [("url.template", .Str("/webhooks/indexing/deliveries/{delivery_id}")), ("hydradb.delivery_id", .Str(req.delivery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delivery_id", distilled.to_value(req.delivery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<WebhooksDeliveryItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -771,6 +799,7 @@ pub fn ingest_context(req: IngestContextRequest) -> IngestionV2IngestResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Hydradb.IngestContext", method: "HydraDB/IngestContext", system: "hydradb-api", attributes: [("url.template", .Str("/context/ingest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ingest_context_match(f) }, { res, mode => distilled.json_body<IngestionV2IngestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +840,7 @@ pub fn inspect_context(req: InspectContextRequest) -> FetchV2SourceFetchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.InspectContext", method: "HydraDB/InspectContext", system: "hydradb-api", attributes: [("url.template", .Str("/context/inspect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("database", distilled.to_value(req.database)), ("collection", distilled.told(req.collection)), ("tenant_id", distilled.told(req.tenant_id)), ("sub_tenant_id", distilled.told(req.sub_tenant_id)), ("expiry_seconds", distilled.told(req.expiry_seconds)), ("mode", distilled.told(req.mode)), ("acl", distilled.told(req.acl))], [], ["presigned_url"], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<FetchV2SourceFetchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -827,6 +857,7 @@ pub fn list_byog_collections(req: ListByogCollectionsRequest) -> HandlerBYOGColl
     distilled.push_query(mut target, "database", req.database)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.ListByogCollections", method: "HydraDB/ListByogCollections", system: "hydradb-api", attributes: [("url.template", .Str("/byog/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerBYOGCollections>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -847,6 +878,7 @@ pub fn list_collections(req: ListCollectionsRequest) -> TenantsSubTenantIdsRespo
     distilled.push_query(mut target, "database", req.database)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.ListCollections", method: "HydraDB/ListCollections", system: "hydradb-api", attributes: [("url.template", .Str("/databases/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collections_match(f) }, { res, mode => distilled.json_body<TenantsSubTenantIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -869,6 +901,7 @@ pub fn list_connector_providers(req: ListConnectorProvidersRequest) -> ListConne
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.ListConnectorProviders", method: "HydraDB/ListConnectorProviders", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<ListConnectorProvidersResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -885,6 +918,7 @@ pub fn list_connector_resources(req: ListConnectorResourcesRequest) -> HandlerCo
     target.push("/resources")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.ListConnectorResources", method: "HydraDB/ListConnectorResources", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/resources")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -905,6 +939,7 @@ pub fn list_connectors(req: ListConnectorsRequest) -> HandlerConnectorListRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.ListConnectors", method: "HydraDB/ListConnectors", system: "hydradb-api", attributes: [("url.template", .Str("/connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.told(req.provider)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -937,6 +972,7 @@ pub fn list_context(req: ListContextRequest) -> ListV2ListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.ListContext", method: "HydraDB/ListContext", system: "hydradb-api", attributes: [("url.template", .Str("/context/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<ListV2ListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -978,6 +1014,7 @@ pub fn list_context_relations(req: ListContextRelationsRequest) -> GraphGraphRel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.ListContextRelations", method: "HydraDB/ListContextRelations", system: "hydradb-api", attributes: [("url.template", .Str("/context/relations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.to_value(req.database)), ("collection", distilled.told(req.collection)), ("tenant_id", distilled.told(req.tenant_id)), ("sub_tenant_id", distilled.told(req.sub_tenant_id)), ("id", distilled.told(req.id)), ("type", distilled.told(req.r#type)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("acl", distilled.told(req.acl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<GraphGraphRelationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -992,6 +1029,7 @@ pub fn list_databases(req: ListDatabasesRequest) -> TenantsTenantIdsResponse
     let target: str = "/databases"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.ListDatabases", method: "HydraDB/ListDatabases", system: "hydradb-api", attributes: [("url.template", .Str("/databases"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<TenantsTenantIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1016,6 +1054,7 @@ pub fn list_webhook_deliveries(req: ListWebhookDeliveriesRequest) -> WebhooksDel
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hydradb.ListWebhookDeliveries", method: "HydraDB/ListWebhookDeliveries", system: "hydradb-api", attributes: [("url.template", .Str("/webhooks/indexing/deliveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<WebhooksDeliveryListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1033,6 +1072,7 @@ pub fn pause_connector(req: PauseConnectorRequest) -> HandlerConnectorPauseRespo
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hydradb.PauseConnector", method: "HydraDB/PauseConnector", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/pause")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorPauseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1091,6 +1131,7 @@ pub fn query(req: QueryRequest) -> QueryResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.Query", method: "HydraDB/Query", system: "hydradb-api", attributes: [("url.template", .Str("/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_match(f) }, { res, mode => distilled.json_body<QueryResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1124,6 +1165,7 @@ pub fn query_byog(req: QueryByogRequest) -> Vec<Map<str, std.json.Value>>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.QueryByog", method: "HydraDB/QueryByog", system: "hydradb-api", attributes: [("url.template", .Str("/byog/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_byog_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1159,6 +1201,7 @@ pub fn query_byog_managed(req: QueryByogManagedRequest) -> Vec<Map<str, std.json
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.QueryByogManaged", method: "HydraDB/QueryByogManaged", system: "hydradb-api", attributes: [("url.template", .Str("/byog"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_byog_managed_match(f) }, { res, mode => distilled.json_body<Vec<Map<str, std.json.Value>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1186,6 +1229,7 @@ pub fn register_webhook(req: RegisterWebhookRequest) -> WebhooksWebhookRegisterR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.RegisterWebhook", method: "HydraDB/RegisterWebhook", system: "hydradb-api", attributes: [("url.template", .Str("/webhooks/indexing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["signing_secret"], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<WebhooksWebhookRegisterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1203,6 +1247,7 @@ pub fn resume_connector(req: ResumeConnectorRequest) -> HandlerConnectorPauseRes
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hydradb.ResumeConnector", method: "HydraDB/ResumeConnector", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/resume")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorPauseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1220,6 +1265,7 @@ pub fn retry_webhook_delivery(req: RetryWebhookDeliveryRequest) -> WebhooksRetry
     target.push("/retry")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hydradb.RetryWebhookDelivery", method: "HydraDB/RetryWebhookDelivery", system: "hydradb-api", attributes: [("url.template", .Str("/webhooks/indexing/deliveries/{delivery_id}/retry")), ("hydradb.delivery_id", .Str(req.delivery_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("delivery_id", distilled.to_value(req.delivery_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<WebhooksRetryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1241,6 +1287,7 @@ pub fn set_webhook_signing_secret(req: SetWebhookSigningSecretRequest) -> Webhoo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.SetWebhookSigningSecret", method: "HydraDB/SetWebhookSigningSecret", system: "hydradb-api", attributes: [("url.template", .Str("/webhooks/indexing/signing-secret"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["signing_secret"], ["signing_secret"], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<WebhooksSigningSecretResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1272,6 +1319,7 @@ pub fn submit_feedback(req: SubmitFeedbackRequest) -> FeedbackSubmitResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.SubmitFeedback", method: "HydraDB/SubmitFeedback", system: "hydradb-api", attributes: [("url.template", .Str("/feedback"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<FeedbackSubmitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1289,6 +1337,7 @@ pub fn sync_connector(req: SyncConnectorRequest) -> HandlerConnectorSyncResponse
     target.push("/sync")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hydradb.SyncConnector", method: "HydraDB/SyncConnector", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/sync")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorSyncResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1304,6 +1353,7 @@ pub fn test_webhook(req: TestWebhookRequest) -> WebhooksWebhookTestResponse
     let target: str = "/webhooks/indexing/test"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hydradb.TestWebhook", method: "HydraDB/TestWebhook", system: "hydradb-api", attributes: [("url.template", .Str("/webhooks/indexing/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<WebhooksWebhookTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1330,6 +1380,7 @@ pub fn update_connector(req: UpdateConnectorRequest) -> HandlerConnectorUpdateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.UpdateConnector", method: "HydraDB/UpdateConnector", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerConnectorUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1356,6 +1407,7 @@ pub fn update_connector_resource(req: UpdateConnectorResourceRequest) -> Handler
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.UpdateConnectorResource", method: "HydraDB/UpdateConnectorResource", system: "hydradb-api", attributes: [("url.template", .Str("/connectors/{id}/resources/{resource_id}")), ("hydradb.id", .Str(req.id.clone())), ("hydradb.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("resource_id", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<HandlerResourceUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1389,6 +1441,7 @@ pub fn update_context_metadata(req: UpdateContextMetadataRequest) -> GithubComHy
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.UpdateContextMetadata", method: "HydraDB/UpdateContextMetadata", system: "hydradb-api", attributes: [("url.template", .Str("/context/{id}/metadata")), ("hydradb.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hydradb.api_match(f) }, { res, mode => distilled.json_body<GithubComHydradbHydradbApplicationInternalServiceMetadataEditResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hydradb.api_error(found.id, failure)
@@ -1417,6 +1470,7 @@ pub fn update_metadata_schema(req: UpdateMetadataSchemaRequest) -> HandlerMetada
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hydradb.UpdateMetadataSchema", method: "HydraDB/UpdateMetadataSchema", system: "hydradb-api", attributes: [("url.template", .Str("/databases/{database}/metadata-schema")), ("hydradb.database", .Str(req.database.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.to_value(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_metadata_schema_match(f) }, { res, mode => distilled.json_body<HandlerMetadataSchemaUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -24,6 +24,7 @@ pub fn add_resource(req: AddResourceRequest) -> AddResourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddResource", method: "CommunityService/AddResource", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{resourceId}:addResource")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_community(req: CreateCommunityRequest) -> CreateCommunityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateCommunity", method: "CommunityService/CreateCommunity", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateCommunityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn delete_community(req: DeleteCommunityRequest) -> DeleteCommunityResponse
     distilled.push_label(mut target, "communityId", req.community_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteCommunity", method: "CommunityService/DeleteCommunity", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{communityId}")), ("yandex_cloud.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteCommunityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn get_community(req: GetCommunityRequest) -> GetCommunityResponse
     distilled.push_label(mut target, "communityId", req.community_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetCommunity", method: "CommunityService/GetCommunity", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{communityId}")), ("yandex_cloud.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetCommunityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -95,6 +99,7 @@ pub fn get_restrictions(req: GetRestrictionsRequest) -> GetRestrictionsResponse
     target.push(":restrictions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRestrictions", method: "CommunityService/GetRestrictions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{communityId}:restrictions")), ("yandex_cloud.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRestrictionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -109,6 +114,7 @@ pub fn get_restrictions_meta(req: GetRestrictionsMetaRequest) -> GetRestrictions
     let target: str = "/datasphere/v2/communities/restrictionsMeta"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRestrictionsMeta", method: "CommunityService/GetRestrictionsMeta", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/restrictionsMeta"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRestrictionsMetaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -131,6 +137,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "CommunityService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{resourceId}:accessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -197,6 +204,7 @@ pub fn list_communities(req: ListCommunitiesRequest) -> ListCommunitiesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListCommunities", method: "CommunityService/ListCommunities", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("nameOrDescriptionPattern", distilled.told(req.name_or_description_pattern)), ("ownedById", distilled.told(req.owned_by_id)), ("listPublic", distilled.told(req.list_public)), ("organizationId", distilled.told(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListCommunitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -254,6 +262,7 @@ pub fn remove_resource(req: RemoveResourceRequest) -> RemoveResourceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveResource", method: "CommunityService/RemoveResource", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{resourceId}:removeResource")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -276,6 +285,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "CommunityService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -298,6 +308,7 @@ pub fn set_restrictions(req: SetRestrictionsRequest) -> SetRestrictionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetRestrictions", method: "CommunityService/SetRestrictions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{communityId}:setRestrictions")), ("yandex_cloud.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetRestrictionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -320,6 +331,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "CommunityService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -344,6 +356,7 @@ pub fn update_community(req: UpdateCommunityRequest) -> UpdateCommunityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateCommunity", method: "CommunityService/UpdateCommunity", system: "yandex-cloud-api", attributes: [("url.template", .Str("/datasphere/v2/communities/{communityId}")), ("yandex_cloud.community_id", .Str(req.community_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("communityId", distilled.to_value(req.community_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateCommunityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

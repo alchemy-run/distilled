@@ -31,6 +31,7 @@ pub fn exchange_oidc_token(req: ExchangeOidcTokenRequest) -> ExchangeOidcTokenRe
     distilled.push_label(mut target, "package_name", req.package_name)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Npm.ExchangeOidcToken", method: "Oidc/ExchangeOidcToken", system: "npm-api", attributes: [("url.template", .Str("/-/npm/v1/oidc/token/exchange/package/{package_name}")), ("npm.package_name", .Str(req.package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_oidc_token_match(f) }, { res, mode => distilled.json_body<ExchangeOidcTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -42,6 +42,7 @@ pub fn create_discoverer(req: CreateDiscovererRequest) -> CreateDiscovererRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "schemas.CreateDiscoverer", method: "schemas/CreateDiscoverer", system: "aws-api", attributes: [("url.template", .Str("/v1/discoverers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_discoverer_match(f) }, { res, mode => distilled.json_body<CreateDiscovererResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "schemas.CreateRegistry", method: "schemas/CreateRegistry", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_registry_match(f) }, { res, mode => distilled.json_body<CreateRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +139,7 @@ pub fn create_schema(req: CreateSchemaRequest) -> CreateSchemaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "schemas.CreateSchema", method: "schemas/CreateSchema", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schema_match(f) }, { res, mode => distilled.json_body<CreateSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +178,7 @@ pub fn delete_discoverer(req: DeleteDiscovererRequest) -> ()
     distilled.push_label(mut target, "DiscovererId", req.discoverer_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.DeleteDiscoverer", method: "schemas/DeleteDiscoverer", system: "aws-api", attributes: [("url.template", .Str("/v1/discoverers/id/{DiscovererId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DiscovererId", distilled.to_value(req.discoverer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_discoverer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -215,6 +219,7 @@ pub fn delete_registry(req: DeleteRegistryRequest) -> ()
     distilled.push_label(mut target, "RegistryName", req.registry_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.DeleteRegistry", method: "schemas/DeleteRegistry", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_registry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +262,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.DeleteResourcePolicy", method: "schemas/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryName", distilled.told(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +305,7 @@ pub fn delete_schema(req: DeleteSchemaRequest) -> ()
     distilled.push_label(mut target, "SchemaName", req.schema_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.DeleteSchema", method: "schemas/DeleteSchema", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +350,7 @@ pub fn delete_schema_version(req: DeleteSchemaVersionRequest) -> ()
     distilled.push_label(mut target, "SchemaVersion", req.schema_version)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.DeleteSchemaVersion", method: "schemas/DeleteSchemaVersion", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/version/{SchemaVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name)), ("SchemaVersion", distilled.to_value(req.schema_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_version_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +398,7 @@ pub fn describe_code_binding(req: DescribeCodeBindingRequest) -> DescribeCodeBin
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.DescribeCodeBinding", method: "schemas/DescribeCodeBinding", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/language/{Language}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Language", distilled.to_value(req.language)), ("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name)), ("schemaVersion", distilled.told(req.schema_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_code_binding_match(f) }, { res, mode => distilled.json_body<DescribeCodeBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +439,7 @@ pub fn describe_discoverer(req: DescribeDiscovererRequest) -> DescribeDiscoverer
     distilled.push_label(mut target, "DiscovererId", req.discoverer_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.DescribeDiscoverer", method: "schemas/DescribeDiscoverer", system: "aws-api", attributes: [("url.template", .Str("/v1/discoverers/id/{DiscovererId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DiscovererId", distilled.to_value(req.discoverer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_discoverer_match(f) }, { res, mode => distilled.json_body<DescribeDiscovererResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -470,6 +480,7 @@ pub fn describe_registry(req: DescribeRegistryRequest) -> DescribeRegistryRespon
     distilled.push_label(mut target, "RegistryName", req.registry_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.DescribeRegistry", method: "schemas/DescribeRegistry", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_registry_match(f) }, { res, mode => distilled.json_body<DescribeRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +526,7 @@ pub fn describe_schema(req: DescribeSchemaRequest) -> DescribeSchemaResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.DescribeSchema", method: "schemas/DescribeSchema", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name)), ("schemaVersion", distilled.told(req.schema_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_schema_match(f) }, { res, mode => distilled.json_body<DescribeSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -563,6 +575,7 @@ pub fn export_schema(req: ExportSchemaRequest) -> ExportSchemaResponse
     distilled.push_query(mut target, "type", req.r#type)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.ExportSchema", method: "schemas/ExportSchema", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/export"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name)), ("schemaVersion", distilled.told(req.schema_version)), ("type", distilled.to_value(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_schema_match(f) }, { res, mode => distilled.json_body<ExportSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +626,7 @@ pub fn get_code_binding_source(req: GetCodeBindingSourceRequest, f: ([u8]) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.GetCodeBindingSource", method: "schemas/GetCodeBindingSource", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/language/{Language}/source"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Language", distilled.to_value(req.language)), ("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name)), ("schemaVersion", distilled.told(req.schema_version))], [], [], []) }
     match move distilled.download(op, to, call, { f => get_code_binding_source_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -657,6 +671,7 @@ pub fn get_discovered_schema(req: GetDiscoveredSchemaRequest) -> GetDiscoveredSc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "schemas.GetDiscoveredSchema", method: "schemas/GetDiscoveredSchema", system: "aws-api", attributes: [("url.template", .Str("/v1/discover"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_discovered_schema_match(f) }, { res, mode => distilled.json_body<GetDiscoveredSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -698,6 +713,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.GetResourcePolicy", method: "schemas/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryName", distilled.told(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -747,6 +763,7 @@ pub fn list_discoverers(req: ListDiscoverersRequest) -> ListDiscoverersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.ListDiscoverers", method: "schemas/ListDiscoverers", system: "aws-api", attributes: [("url.template", .Str("/v1/discoverers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("discovererIdPrefix", distilled.told(req.discoverer_id_prefix)), ("limit", distilled.told(req.limit)), ("nextToken", distilled.told(req.next_token)), ("sourceArnPrefix", distilled.told(req.source_arn_prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_discoverers_match(f) }, { res, mode => distilled.json_body<ListDiscoverersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +846,7 @@ pub fn list_registries(req: ListRegistriesRequest) -> ListRegistriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.ListRegistries", method: "schemas/ListRegistries", system: "aws-api", attributes: [("url.template", .Str("/v1/registries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("nextToken", distilled.told(req.next_token)), ("registryNamePrefix", distilled.told(req.registry_name_prefix)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_registries_match(f) }, { res, mode => distilled.json_body<ListRegistriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +928,7 @@ pub fn list_schemas(req: ListSchemasRequest) -> ListSchemasResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.ListSchemas", method: "schemas/ListSchemas", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("nextToken", distilled.told(req.next_token)), ("RegistryName", distilled.to_value(req.registry_name)), ("schemaNamePrefix", distilled.told(req.schema_name_prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schemas_match(f) }, { res, mode => distilled.json_body<ListSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1011,7 @@ pub fn list_schema_versions(req: ListSchemaVersionsRequest) -> ListSchemaVersion
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.ListSchemaVersions", method: "schemas/ListSchemaVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("nextToken", distilled.told(req.next_token)), ("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_versions_match(f) }, { res, mode => distilled.json_body<ListSchemaVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1062,6 +1082,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.ListTagsForResource", method: "schemas/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1111,6 +1132,7 @@ pub fn put_code_binding(req: PutCodeBindingRequest) -> PutCodeBindingResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.PutCodeBinding", method: "schemas/PutCodeBinding", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}/language/{Language}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Language", distilled.to_value(req.language)), ("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name)), ("schemaVersion", distilled.told(req.schema_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_code_binding_match(f) }, { res, mode => distilled.json_body<PutCodeBindingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1164,6 +1186,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "schemas.PutResourcePolicy", method: "schemas/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryName", distilled.told(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1211,6 +1234,7 @@ pub fn search_schemas(req: SearchSchemasRequest) -> SearchSchemasResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.SearchSchemas", method: "schemas/SearchSchemas", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("keywords", distilled.to_value(req.keywords)), ("limit", distilled.told(req.limit)), ("nextToken", distilled.told(req.next_token)), ("RegistryName", distilled.to_value(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_schemas_match(f) }, { res, mode => distilled.json_body<SearchSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1285,6 +1309,7 @@ pub fn start_discoverer(req: StartDiscovererRequest) -> StartDiscovererResponse
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.StartDiscoverer", method: "schemas/StartDiscoverer", system: "aws-api", attributes: [("url.template", .Str("/v1/discoverers/id/{DiscovererId}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DiscovererId", distilled.to_value(req.discoverer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_discoverer_match(f) }, { res, mode => distilled.json_body<StartDiscovererResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1326,6 +1351,7 @@ pub fn stop_discoverer(req: StopDiscovererRequest) -> StopDiscovererResponse
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.StopDiscoverer", method: "schemas/StopDiscoverer", system: "aws-api", attributes: [("url.template", .Str("/v1/discoverers/id/{DiscovererId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DiscovererId", distilled.to_value(req.discoverer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_discoverer_match(f) }, { res, mode => distilled.json_body<StopDiscovererResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1368,6 +1394,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "schemas.TagResource", method: "schemas/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1403,6 +1430,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "schemas.UntagResource", method: "schemas/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1448,6 +1476,7 @@ pub fn update_discoverer(req: UpdateDiscovererRequest) -> UpdateDiscovererRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "schemas.UpdateDiscoverer", method: "schemas/UpdateDiscoverer", system: "aws-api", attributes: [("url.template", .Str("/v1/discoverers/id/{DiscovererId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DiscovererId", distilled.to_value(req.discoverer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_discoverer_match(f) }, { res, mode => distilled.json_body<UpdateDiscovererResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1494,6 +1523,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> UpdateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "schemas.UpdateRegistry", method: "schemas/UpdateRegistry", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_registry_match(f) }, { res, mode => distilled.json_body<UpdateRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1575,7 @@ pub fn update_schema(req: UpdateSchemaRequest) -> UpdateSchemaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "schemas.UpdateSchema", method: "schemas/UpdateSchema", system: "aws-api", attributes: [("url.template", .Str("/v1/registries/name/{RegistryName}/schemas/name/{SchemaName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("RegistryName", distilled.to_value(req.registry_name)), ("SchemaName", distilled.to_value(req.schema_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schema_match(f) }, { res, mode => distilled.json_body<UpdateSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

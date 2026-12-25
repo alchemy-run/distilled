@@ -43,6 +43,7 @@ pub fn aggregate_users_dataset(req: AggregateUsersDatasetRequest) -> AggregateRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fitness.AggregateUsersDataset", method: "fitness/AggregateUsersDataset", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataset:aggregate")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aggregate_users_dataset_match(f) }, { res, mode => distilled.json_body<AggregateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +109,7 @@ pub fn create_users_data_sources(req: CreateUsersDataSourcesRequest) -> DataSour
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Fitness.CreateUsersDataSources", method: "fitness/CreateUsersDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataSources")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_users_data_sources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn delete_users_data_sources(req: DeleteUsersDataSourcesRequest) -> DataSour
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fitness.DeleteUsersDataSources", method: "fitness/DeleteUsersDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataSources/{dataSourceId}")), ("gcp.data_source_id", .Str(req.data_source_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataSourceId", distilled.to_value(req.data_source_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_data_sources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +186,7 @@ pub fn delete_users_data_sources_datasets(req: DeleteUsersDataSourcesDatasetsReq
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fitness.DeleteUsersDataSourcesDatasets", method: "fitness/DeleteUsersDataSourcesDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataSources/{dataSourceId}/datasets/{datasetId}")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.data_source_id", .Str(req.data_source_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("dataSourceId", distilled.to_value(req.data_source_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_data_sources_datasets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +221,7 @@ pub fn delete_users_sessions(req: DeleteUsersSessionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Fitness.DeleteUsersSessions", method: "fitness/DeleteUsersSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/sessions/{sessionId}")), ("gcp.session_id", .Str(req.session_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sessionId", distilled.to_value(req.session_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_sessions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -249,6 +254,7 @@ pub fn get_users_data_sources(req: GetUsersDataSourcesRequest) -> DataSource
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fitness.GetUsersDataSources", method: "fitness/GetUsersDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataSources/{dataSourceId}")), ("gcp.data_source_id", .Str(req.data_source_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataSourceId", distilled.to_value(req.data_source_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_data_sources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +296,7 @@ pub fn get_users_data_sources_datasets(req: GetUsersDataSourcesDatasetsRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fitness.GetUsersDataSourcesDatasets", method: "fitness/GetUsersDataSourcesDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataSources/{dataSourceId}/datasets/{datasetId}")), ("gcp.data_source_id", .Str(req.data_source_id.clone())), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataSourceId", distilled.to_value(req.data_source_id)), ("pageToken", distilled.told(req.page_token)), ("userId", distilled.to_value(req.user_id)), ("limit", distilled.told(req.limit)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_data_sources_datasets_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +347,7 @@ pub fn list_users_data_sources(req: ListUsersDataSourcesRequest) -> ListDataSour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fitness.ListUsersDataSources", method: "fitness/ListUsersDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataSources")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataTypeName", distilled.told(req.data_type_name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_data_sources_match(f) }, { res, mode => distilled.json_body<ListDataSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +385,7 @@ pub fn list_users_data_sources_data_point_changes(req: ListUsersDataSourcesDataP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fitness.ListUsersDataSourcesDataPointChanges", method: "fitness/ListUsersDataSourcesDataPointChanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataSources/{dataSourceId}/dataPointChanges")), ("gcp.data_source_id", .Str(req.data_source_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("dataSourceId", distilled.to_value(req.data_source_id)), ("pageToken", distilled.told(req.page_token)), ("limit", distilled.told(req.limit)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_data_sources_data_point_changes_match(f) }, { res, mode => distilled.json_body<ListDataPointChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +446,7 @@ pub fn list_users_sessions(req: ListUsersSessionsRequest) -> ListSessionsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Fitness.ListUsersSessions", method: "fitness/ListUsersSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/sessions")), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("endTime", distilled.told(req.end_time)), ("userId", distilled.to_value(req.user_id)), ("pageToken", distilled.told(req.page_token)), ("activityType", distilled.told(req.activity_type)), ("includeDeleted", distilled.told(req.include_deleted)), ("startTime", distilled.told(req.start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +509,7 @@ pub fn patch_users_data_sources_datasets(req: PatchUsersDataSourcesDatasetsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Fitness.PatchUsersDataSourcesDatasets", method: "fitness/PatchUsersDataSourcesDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataSources/{dataSourceId}/datasets/{datasetId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.data_source_id", .Str(req.data_source_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("dataSourceId", distilled.to_value(req.data_source_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_data_sources_datasets_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -548,6 +559,7 @@ pub fn update_users_data_sources(req: UpdateUsersDataSourcesRequest) -> DataSour
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Fitness.UpdateUsersDataSources", method: "fitness/UpdateUsersDataSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/dataSources/{dataSourceId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.data_source_id", .Str(req.data_source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("dataSourceId", distilled.to_value(req.data_source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_users_data_sources_match(f) }, { res, mode => distilled.json_body<DataSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -596,6 +608,7 @@ pub fn update_users_sessions(req: UpdateUsersSessionsRequest) -> Session
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Fitness.UpdateUsersSessions", method: "fitness/UpdateUsersSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("fitness")), ("url.template", .Str("{userId}/sessions/{sessionId}")), ("gcp.session_id", .Str(req.session_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sessionId", distilled.to_value(req.session_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_users_sessions_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

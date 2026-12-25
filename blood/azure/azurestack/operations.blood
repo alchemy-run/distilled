@@ -30,6 +30,7 @@ pub fn create_customer_subscription(req: CreateCustomerSubscriptionRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurestack.CreateCustomerSubscription", method: "Azurestack/CreateCustomerSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/customerSubscriptions/{customerSubscriptionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone())), ("azure.customer_subscription_name", .Str(req.customer_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("customerSubscriptionName", distilled.to_value(req.customer_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateCustomerSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn create_deployment_license(req: CreateDeploymentLicenseRequest) -> Deploym
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Azurestack.CreateDeploymentLicense", method: "Azurestack/CreateDeploymentLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureStack/generateDeploymentLicense")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DeploymentLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn delete_customer_subscription(req: DeleteCustomerSubscriptionRequest) -> (
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurestack.DeleteCustomerSubscription", method: "Azurestack/DeleteCustomerSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/customerSubscriptions/{customerSubscriptionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone())), ("azure.customer_subscription_name", .Str(req.customer_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("customerSubscriptionName", distilled.to_value(req.customer_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn delete_registration(req: DeleteRegistrationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Azurestack.DeleteRegistration", method: "Azurestack/DeleteRegistration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn enable_registration_remote_management(req: EnableRegistrationRemoteManage
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurestack.EnableRegistrationRemoteManagement", method: "Azurestack/EnableRegistrationRemoteManagement", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/enableRemoteManagement")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -135,6 +140,7 @@ pub fn get_cloud_manifest_file(req: GetCloudManifestFileRequest) -> GetCloudMani
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurestack.GetCloudManifestFile", method: "Azurestack/GetCloudManifestFile", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureStack/cloudManifestFiles/{verificationVersion}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.verification_version", .Str(req.verification_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("verificationVersion", distilled.to_value(req.verification_version)), ("versionCreationDate", distilled.told(req.version_creation_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCloudManifestFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -157,6 +163,7 @@ pub fn get_customer_subscription(req: GetCustomerSubscriptionRequest) -> GetCust
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurestack.GetCustomerSubscription", method: "Azurestack/GetCustomerSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/customerSubscriptions/{customerSubscriptionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone())), ("azure.customer_subscription_name", .Str(req.customer_subscription_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("customerSubscriptionName", distilled.to_value(req.customer_subscription_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCustomerSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -179,6 +186,7 @@ pub fn get_product(req: GetProductRequest) -> GetProductResponse
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurestack.GetProduct", method: "Azurestack/GetProduct", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/products/{productName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("productName", distilled.to_value(req.product_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProductResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -202,6 +210,7 @@ pub fn get_product_product(req: GetProductProductRequest) -> GetProductProductRe
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurestack.GetProductProduct", method: "Azurestack/GetProductProduct", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/products/{productName}/getProduct")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("productName", distilled.to_value(req.product_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProductProductResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +234,7 @@ pub fn get_product_products(req: GetProductProductsRequest) -> ProductList
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurestack.GetProductProducts", method: "Azurestack/GetProductProducts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/products/{productName}/getProducts")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("productName", distilled.to_value(req.product_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +255,7 @@ pub fn get_registration(req: GetRegistrationRequest) -> GetRegistrationResponse
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurestack.GetRegistration", method: "Azurestack/GetRegistration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -266,6 +277,7 @@ pub fn get_registration_activation_key(req: GetRegistrationActivationKeyRequest)
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurestack.GetRegistrationActivationKey", method: "Azurestack/GetRegistrationActivationKey", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/getactivationkey")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ActivationKeyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -281,6 +293,7 @@ pub fn list_cloud_manifest_file(req: ListCloudManifestFileRequest) -> ListCloudM
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Azurestack.ListCloudManifestFile", method: "Azurestack/ListCloudManifestFile", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureStack/cloudManifestFiles")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListCloudManifestFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -303,6 +316,7 @@ pub fn list_customer_subscriptions(req: ListCustomerSubscriptionsRequest) -> Cus
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-06-01")? }
     let op = described(distilled.Operation { name: "Azurestack.ListCustomerSubscriptions", method: "Azurestack/ListCustomerSubscriptions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/customerSubscriptions")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CustomerSubscriptionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -353,6 +367,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-06-01")? }
     let op = described(distilled.Operation { name: "Azurestack.ListOperations", method: "Azurestack/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AzureStack/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -410,6 +425,7 @@ pub fn list_product_details(req: ListProductDetailsRequest) -> ExtendedProduct
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurestack.ListProductDetails", method: "Azurestack/ListProductDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/products/{productName}/listDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("productName", distilled.to_value(req.product_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExtendedProduct>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -433,6 +449,7 @@ pub fn list_product_products(req: ListProductProductsRequest) -> ProductList
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurestack.ListProductProducts", method: "Azurestack/ListProductProducts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/products/{productName}/listProducts")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("productName", distilled.to_value(req.product_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -455,6 +472,7 @@ pub fn list_products(req: ListProductsRequest) -> ProductList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-06-01")? }
     let op = described(distilled.Operation { name: "Azurestack.ListProducts", method: "Azurestack/ListProducts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/products")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -507,6 +525,7 @@ pub fn list_registration_by_subscription(req: ListRegistrationBySubscriptionRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-06-01")? }
     let op = described(distilled.Operation { name: "Azurestack.ListRegistrationBySubscription", method: "Azurestack/ListRegistrationBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AzureStack/registrations")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -561,6 +580,7 @@ pub fn list_registrations(req: ListRegistrationsRequest) -> RegistrationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-06-01")? }
     let op = described(distilled.Operation { name: "Azurestack.ListRegistrations", method: "Azurestack/ListRegistrations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -622,6 +642,7 @@ pub fn registrations_create_or_update(req: RegistrationsCreateOrUpdateRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Azurestack.RegistrationsCreateOrUpdate", method: "Azurestack/RegistrationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name))], ["registrationToken"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -649,6 +670,7 @@ pub fn update_registration(req: UpdateRegistrationRequest) -> UpdateRegistration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Azurestack.UpdateRegistration", method: "Azurestack/UpdateRegistration", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name))], ["registrationToken"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -672,6 +694,7 @@ pub fn upload_product_log(req: UploadProductLogRequest) -> ProductLog
     distilled.push_query(mut target, "api-version", "2022-06-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Azurestack.UploadProductLog", method: "Azurestack/UploadProductLog", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.AzureStack/registrations/{registrationName}/products/{productName}/uploadProductLog")), ("azure.resource_provider.namespace", .Str("Microsoft.AzureStack")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group", .Str(req.resource_group.clone())), ("azure.registration_name", .Str(req.registration_name.clone())), ("azure.product_name", .Str(req.product_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroup", distilled.to_value(req.resource_group)), ("registrationName", distilled.to_value(req.registration_name)), ("productName", distilled.to_value(req.product_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProductLog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

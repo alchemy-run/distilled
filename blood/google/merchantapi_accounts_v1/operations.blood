@@ -34,6 +34,7 @@ pub fn accept_terms_of_service(req: AcceptTermsOfServiceRequest) -> AcceptTermsO
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Merchantapi.AcceptTermsOfService", method: "merchantapi/AcceptTermsOfService", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:accept")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("regionCode", distilled.told(req.region_code)), ("account", distilled.told(req.account)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_terms_of_service_match(f) }, { res, mode => distilled.json_body<AcceptTermsOfServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn approve_accounts_services(req: ApproveAccountsServicesRequest) -> Account
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.ApproveAccountsServices", method: "merchantapi/ApproveAccountsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:approve")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_accounts_services_match(f) }, { res, mode => distilled.json_body<AccountService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn batch_create_accounts_regions(req: BatchCreateAccountsRegionsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.BatchCreateAccountsRegions", method: "merchantapi/BatchCreateAccountsRegions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/regions:batchCreate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_accounts_regions_match(f) }, { res, mode => distilled.json_body<BatchCreateRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +157,7 @@ pub fn batch_delete_accounts_regions(req: BatchDeleteAccountsRegionsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.BatchDeleteAccountsRegions", method: "merchantapi/BatchDeleteAccountsRegions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/regions:batchDelete")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_accounts_regions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn batch_update_accounts_regions(req: BatchUpdateAccountsRegionsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.BatchUpdateAccountsRegions", method: "merchantapi/BatchUpdateAccountsRegions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/regions:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_accounts_regions_match(f) }, { res, mode => distilled.json_body<BatchUpdateRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +246,7 @@ pub fn claim_accounts_homepage(req: ClaimAccountsHomepageRequest) -> Homepage
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.ClaimAccountsHomepage", method: "merchantapi/ClaimAccountsHomepage", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:claim")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => claim_accounts_homepage_match(f) }, { res, mode => distilled.json_body<Homepage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +294,7 @@ pub fn create_accounts_omnichannel_settings(req: CreateAccountsOmnichannelSettin
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateAccountsOmnichannelSettings", method: "merchantapi/CreateAccountsOmnichannelSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/omnichannelSettings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_omnichannel_settings_match(f) }, { res, mode => distilled.json_body<OmnichannelSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -341,6 +348,7 @@ pub fn create_accounts_online_return_policies(req: CreateAccountsOnlineReturnPol
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateAccountsOnlineReturnPolicies", method: "merchantapi/CreateAccountsOnlineReturnPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/onlineReturnPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_online_return_policies_match(f) }, { res, mode => distilled.json_body<OnlineReturnPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +395,7 @@ pub fn create_accounts_programs_checkout_settings(req: CreateAccountsProgramsChe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateAccountsProgramsCheckoutSettings", method: "merchantapi/CreateAccountsProgramsCheckoutSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/checkoutSettings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_programs_checkout_settings_match(f) }, { res, mode => distilled.json_body<CheckoutSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +436,7 @@ pub fn create_accounts_programs_loyalty_programs(req: CreateAccountsProgramsLoya
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateAccountsProgramsLoyaltyPrograms", method: "merchantapi/CreateAccountsProgramsLoyaltyPrograms", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/loyaltyPrograms")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_programs_loyalty_programs_match(f) }, { res, mode => distilled.json_body<AccountLoyaltyProgram>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +486,7 @@ pub fn create_accounts_regions(req: CreateAccountsRegionsRequest) -> Region
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateAccountsRegions", method: "merchantapi/CreateAccountsRegions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/regions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("regionId", distilled.told(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_regions_match(f) }, { res, mode => distilled.json_body<Region>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +531,7 @@ pub fn create_accounts_users(req: CreateAccountsUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateAccountsUsers", method: "merchantapi/CreateAccountsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.told(req.user_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +574,7 @@ pub fn create_and_configure_accounts(req: CreateAndConfigureAccountsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateAndConfigureAccounts", method: "merchantapi/CreateAndConfigureAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/accounts:createAndConfigure"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_and_configure_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -617,6 +630,7 @@ pub fn create_test_account_accounts(req: CreateTestAccountAccountsRequest) -> Ac
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.CreateTestAccountAccounts", method: "merchantapi/CreateTestAccountAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}:createTestAccount")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_test_account_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +672,7 @@ pub fn delete_accounts(req: DeleteAccountsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Merchantapi.DeleteAccounts", method: "merchantapi/DeleteAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +705,7 @@ pub fn delete_accounts_online_return_policies(req: DeleteAccountsOnlineReturnPol
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Merchantapi.DeleteAccountsOnlineReturnPolicies", method: "merchantapi/DeleteAccountsOnlineReturnPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_online_return_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -722,6 +738,7 @@ pub fn delete_accounts_programs_loyalty_programs(req: DeleteAccountsProgramsLoya
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Merchantapi.DeleteAccountsProgramsLoyaltyPrograms", method: "merchantapi/DeleteAccountsProgramsLoyaltyPrograms", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_programs_loyalty_programs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -755,6 +772,7 @@ pub fn delete_accounts_regions(req: DeleteAccountsRegionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Merchantapi.DeleteAccountsRegions", method: "merchantapi/DeleteAccountsRegions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_regions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +806,7 @@ pub fn delete_accounts_users(req: DeleteAccountsUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Merchantapi.DeleteAccountsUsers", method: "merchantapi/DeleteAccountsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_accounts_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -820,6 +839,7 @@ pub fn delete_checkout_settings_accounts_programs_checkout_settings(req: DeleteC
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Merchantapi.DeleteCheckoutSettingsAccountsProgramsCheckoutSettings", method: "merchantapi/DeleteCheckoutSettingsAccountsProgramsCheckoutSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_checkout_settings_accounts_programs_checkout_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -858,6 +878,7 @@ pub fn disable_accounts_programs(req: DisableAccountsProgramsRequest) -> Program
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.DisableAccountsPrograms", method: "merchantapi/DisableAccountsPrograms", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:disable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_accounts_programs_match(f) }, { res, mode => distilled.json_body<Program>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +924,7 @@ pub fn enable_accounts_programs(req: EnableAccountsProgramsRequest) -> Program
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.EnableAccountsPrograms", method: "merchantapi/EnableAccountsPrograms", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:enable")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_accounts_programs_match(f) }, { res, mode => distilled.json_body<Program>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -940,6 +962,7 @@ pub fn find_accounts_omnichannel_settings_lfp_providers(req: FindAccountsOmnicha
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.FindAccountsOmnichannelSettingsLfpProviders", method: "merchantapi/FindAccountsOmnichannelSettingsLfpProviders", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/lfpProviders:find")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_accounts_omnichannel_settings_lfp_providers_match(f) }, { res, mode => distilled.json_body<FindLfpProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -985,6 +1008,7 @@ pub fn get_account_for_gcp_registration_accounts_developer_registration(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountForGcpRegistrationAccountsDeveloperRegistration", method: "merchantapi/GetAccountForGcpRegistrationAccountsDeveloperRegistration", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/accounts:getAccountForGcpRegistration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_for_gcp_registration_accounts_developer_registration_match(f) }, { res, mode => distilled.json_body<GetAccountForGcpRegistrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1014,6 +1038,7 @@ pub fn get_accounts(req: GetAccountsRequest) -> Account
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccounts", method: "merchantapi/GetAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1042,6 +1067,7 @@ pub fn get_accounts_omnichannel_settings(req: GetAccountsOmnichannelSettingsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsOmnichannelSettings", method: "merchantapi/GetAccountsOmnichannelSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_omnichannel_settings_match(f) }, { res, mode => distilled.json_body<OmnichannelSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1070,6 +1096,7 @@ pub fn get_accounts_online_return_policies(req: GetAccountsOnlineReturnPoliciesR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsOnlineReturnPolicies", method: "merchantapi/GetAccountsOnlineReturnPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_online_return_policies_match(f) }, { res, mode => distilled.json_body<OnlineReturnPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1098,6 +1125,7 @@ pub fn get_accounts_programs(req: GetAccountsProgramsRequest) -> Program
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsPrograms", method: "merchantapi/GetAccountsPrograms", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_programs_match(f) }, { res, mode => distilled.json_body<Program>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1126,6 +1154,7 @@ pub fn get_accounts_programs_loyalty_programs(req: GetAccountsProgramsLoyaltyPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsProgramsLoyaltyPrograms", method: "merchantapi/GetAccountsProgramsLoyaltyPrograms", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_programs_loyalty_programs_match(f) }, { res, mode => distilled.json_body<AccountLoyaltyProgram>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1154,6 +1183,7 @@ pub fn get_accounts_regions(req: GetAccountsRegionsRequest) -> Region
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsRegions", method: "merchantapi/GetAccountsRegions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_regions_match(f) }, { res, mode => distilled.json_body<Region>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1182,6 +1212,7 @@ pub fn get_accounts_relationships(req: GetAccountsRelationshipsRequest) -> Accou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsRelationships", method: "merchantapi/GetAccountsRelationships", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_relationships_match(f) }, { res, mode => distilled.json_body<AccountRelationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1210,6 +1241,7 @@ pub fn get_accounts_services(req: GetAccountsServicesRequest) -> AccountService
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsServices", method: "merchantapi/GetAccountsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_services_match(f) }, { res, mode => distilled.json_body<AccountService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1238,6 +1270,7 @@ pub fn get_accounts_terms_of_service_agreement_states(req: GetAccountsTermsOfSer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsTermsOfServiceAgreementStates", method: "merchantapi/GetAccountsTermsOfServiceAgreementStates", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_terms_of_service_agreement_states_match(f) }, { res, mode => distilled.json_body<TermsOfServiceAgreementState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1299,7 @@ pub fn get_accounts_users(req: GetAccountsUsersRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAccountsUsers", method: "merchantapi/GetAccountsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1294,6 +1328,7 @@ pub fn get_autofeed_settings_accounts_autofeed_settings(req: GetAutofeedSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAutofeedSettingsAccountsAutofeedSettings", method: "merchantapi/GetAutofeedSettingsAccountsAutofeedSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_autofeed_settings_accounts_autofeed_settings_match(f) }, { res, mode => distilled.json_body<AutofeedSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1357,7 @@ pub fn get_automatic_improvements_accounts_automatic_improvements(req: GetAutoma
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetAutomaticImprovementsAccountsAutomaticImprovements", method: "merchantapi/GetAutomaticImprovementsAccountsAutomaticImprovements", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automatic_improvements_accounts_automatic_improvements_match(f) }, { res, mode => distilled.json_body<AutomaticImprovements>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1350,6 +1386,7 @@ pub fn get_business_identity_accounts_business_identity(req: GetBusinessIdentity
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetBusinessIdentityAccountsBusinessIdentity", method: "merchantapi/GetBusinessIdentityAccountsBusinessIdentity", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_business_identity_accounts_business_identity_match(f) }, { res, mode => distilled.json_body<BusinessIdentity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1378,6 +1415,7 @@ pub fn get_business_info_accounts_business_info(req: GetBusinessInfoAccountsBusi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetBusinessInfoAccountsBusinessInfo", method: "merchantapi/GetBusinessInfoAccountsBusinessInfo", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_business_info_accounts_business_info_match(f) }, { res, mode => distilled.json_body<BusinessInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,6 +1445,7 @@ pub fn get_checkout_settings_accounts_programs_checkout_settings(req: GetCheckou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetCheckoutSettingsAccountsProgramsCheckoutSettings", method: "merchantapi/GetCheckoutSettingsAccountsProgramsCheckoutSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_checkout_settings_accounts_programs_checkout_settings_match(f) }, { res, mode => distilled.json_body<CheckoutSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1435,6 +1474,7 @@ pub fn get_developer_registration_accounts_developer_registration(req: GetDevelo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetDeveloperRegistrationAccountsDeveloperRegistration", method: "merchantapi/GetDeveloperRegistrationAccountsDeveloperRegistration", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_developer_registration_accounts_developer_registration_match(f) }, { res, mode => distilled.json_body<DeveloperRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1465,6 +1505,7 @@ pub fn get_email_preferences_accounts_email_preferences(req: GetEmailPreferences
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetEmailPreferencesAccountsEmailPreferences", method: "merchantapi/GetEmailPreferencesAccountsEmailPreferences", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_preferences_accounts_email_preferences_match(f) }, { res, mode => distilled.json_body<EmailPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1496,6 +1537,7 @@ pub fn get_for_application_accounts_terms_of_service_agreement_states(req: GetFo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetForApplicationAccountsTermsOfServiceAgreementStates", method: "merchantapi/GetForApplicationAccountsTermsOfServiceAgreementStates", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/termsOfServiceAgreementStates:retrieveForApplication")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_for_application_accounts_terms_of_service_agreement_states_match(f) }, { res, mode => distilled.json_body<TermsOfServiceAgreementState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1524,6 +1566,7 @@ pub fn get_homepage_accounts_homepage(req: GetHomepageAccountsHomepageRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetHomepageAccountsHomepage", method: "merchantapi/GetHomepageAccountsHomepage", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_homepage_accounts_homepage_match(f) }, { res, mode => distilled.json_body<Homepage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1557,6 +1600,7 @@ pub fn get_latest_terms_of_service(req: GetLatestTermsOfServiceRequest) -> Terms
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetLatestTermsOfService", method: "merchantapi/GetLatestTermsOfService", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/termsOfService:retrieveLatest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("kind", distilled.told(req.kind)), ("regionCode", distilled.told(req.region_code))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_latest_terms_of_service_match(f) }, { res, mode => distilled.json_body<TermsOfService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1629,7 @@ pub fn get_shipping_settings_accounts_shipping_settings(req: GetShippingSettings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetShippingSettingsAccountsShippingSettings", method: "merchantapi/GetShippingSettingsAccountsShippingSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_shipping_settings_accounts_shipping_settings_match(f) }, { res, mode => distilled.json_body<ShippingSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1613,6 +1658,7 @@ pub fn get_terms_of_service(req: GetTermsOfServiceRequest) -> TermsOfService
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.GetTermsOfService", method: "merchantapi/GetTermsOfService", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_terms_of_service_match(f) }, { res, mode => distilled.json_body<TermsOfService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1653,6 +1699,7 @@ pub fn insert_accounts_shipping_settings(req: InsertAccountsShippingSettingsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.InsertAccountsShippingSettings", method: "merchantapi/InsertAccountsShippingSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/shippingSettings:insert")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_accounts_shipping_settings_match(f) }, { res, mode => distilled.json_body<ShippingSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1741,7 @@ pub fn link_gbp_account_accounts_gbp_accounts(req: LinkGbpAccountAccountsGbpAcco
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.LinkGbpAccountAccountsGbpAccounts", method: "merchantapi/LinkGbpAccountAccountsGbpAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/gbpAccounts:linkGbpAccount")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_gbp_account_accounts_gbp_accounts_match(f) }, { res, mode => distilled.json_body<LinkGbpAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1733,6 +1781,7 @@ pub fn link_lfp_provider_accounts_omnichannel_settings_lfp_providers(req: LinkLf
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.LinkLfpProviderAccountsOmnichannelSettingsLfpProviders", method: "merchantapi/LinkLfpProviderAccountsOmnichannelSettingsLfpProviders", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:linkLfpProvider")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_lfp_provider_accounts_omnichannel_settings_lfp_providers_match(f) }, { res, mode => distilled.json_body<LinkLfpProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1775,6 +1824,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> ListAccountsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccounts", method: "merchantapi/ListAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_match(f) }, { res, mode => distilled.json_body<ListAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1826,6 +1876,7 @@ pub fn list_accounts_gbp_accounts(req: ListAccountsGbpAccountsRequest) -> ListGb
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsGbpAccounts", method: "merchantapi/ListAccountsGbpAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/gbpAccounts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_gbp_accounts_match(f) }, { res, mode => distilled.json_body<ListGbpAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1886,6 +1937,7 @@ pub fn list_accounts_issues(req: ListAccountsIssuesRequest) -> ListAccountIssues
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsIssues", method: "merchantapi/ListAccountsIssues", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/issues")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("languageCode", distilled.told(req.language_code)), ("timeZone", distilled.told(req.time_zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_issues_match(f) }, { res, mode => distilled.json_body<ListAccountIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1937,6 +1989,7 @@ pub fn list_accounts_omnichannel_settings(req: ListAccountsOmnichannelSettingsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsOmnichannelSettings", method: "merchantapi/ListAccountsOmnichannelSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/omnichannelSettings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_omnichannel_settings_match(f) }, { res, mode => distilled.json_body<ListOmnichannelSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1988,6 +2041,7 @@ pub fn list_accounts_online_return_policies(req: ListAccountsOnlineReturnPolicie
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsOnlineReturnPolicies", method: "merchantapi/ListAccountsOnlineReturnPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/onlineReturnPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_online_return_policies_match(f) }, { res, mode => distilled.json_body<ListOnlineReturnPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2039,6 +2093,7 @@ pub fn list_accounts_programs(req: ListAccountsProgramsRequest) -> ListProgramsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsPrograms", method: "merchantapi/ListAccountsPrograms", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/programs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_programs_match(f) }, { res, mode => distilled.json_body<ListProgramsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2090,6 +2145,7 @@ pub fn list_accounts_programs_loyalty_programs(req: ListAccountsProgramsLoyaltyP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsProgramsLoyaltyPrograms", method: "merchantapi/ListAccountsProgramsLoyaltyPrograms", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/loyaltyPrograms")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_programs_loyalty_programs_match(f) }, { res, mode => distilled.json_body<ListLoyaltyProgramsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2141,6 +2197,7 @@ pub fn list_accounts_regions(req: ListAccountsRegionsRequest) -> ListRegionsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsRegions", method: "merchantapi/ListAccountsRegions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/regions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_regions_match(f) }, { res, mode => distilled.json_body<ListRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2192,6 +2249,7 @@ pub fn list_accounts_relationships(req: ListAccountsRelationshipsRequest) -> Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsRelationships", method: "merchantapi/ListAccountsRelationships", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/relationships")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_relationships_match(f) }, { res, mode => distilled.json_body<ListAccountRelationshipsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2243,6 +2301,7 @@ pub fn list_accounts_services(req: ListAccountsServicesRequest) -> ListAccountSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsServices", method: "merchantapi/ListAccountsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/services")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_services_match(f) }, { res, mode => distilled.json_body<ListAccountServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2294,6 +2353,7 @@ pub fn list_accounts_users(req: ListAccountsUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListAccountsUsers", method: "merchantapi/ListAccountsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/users")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2348,6 +2408,7 @@ pub fn list_subaccounts_accounts(req: ListSubaccountsAccountsRequest) -> ListSub
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Merchantapi.ListSubaccountsAccounts", method: "merchantapi/ListSubaccountsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+provider}:listSubaccounts")), ("gcp.provider", .Str(req.provider.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("provider", distilled.to_value(req.provider)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subaccounts_accounts_match(f) }, { res, mode => distilled.json_body<ListSubAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2410,6 +2471,7 @@ pub fn patch_accounts(req: PatchAccountsRequest) -> Account
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.PatchAccounts", method: "merchantapi/PatchAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_match(f) }, { res, mode => distilled.json_body<Account>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2458,6 +2520,7 @@ pub fn patch_accounts_omnichannel_settings(req: PatchAccountsOmnichannelSettings
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.PatchAccountsOmnichannelSettings", method: "merchantapi/PatchAccountsOmnichannelSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_omnichannel_settings_match(f) }, { res, mode => distilled.json_body<OmnichannelSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2505,6 +2568,7 @@ pub fn patch_accounts_programs_loyalty_programs(req: PatchAccountsProgramsLoyalt
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.PatchAccountsProgramsLoyaltyPrograms", method: "merchantapi/PatchAccountsProgramsLoyaltyPrograms", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_programs_loyalty_programs_match(f) }, { res, mode => distilled.json_body<AccountLoyaltyProgram>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2552,6 +2616,7 @@ pub fn patch_accounts_regions(req: PatchAccountsRegionsRequest) -> Region
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.PatchAccountsRegions", method: "merchantapi/PatchAccountsRegions", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_regions_match(f) }, { res, mode => distilled.json_body<Region>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2595,6 +2660,7 @@ pub fn patch_accounts_relationships(req: PatchAccountsRelationshipsRequest) -> A
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.PatchAccountsRelationships", method: "merchantapi/PatchAccountsRelationships", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_relationships_match(f) }, { res, mode => distilled.json_body<AccountRelationship>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2637,6 +2703,7 @@ pub fn patch_accounts_users(req: PatchAccountsUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.PatchAccountsUsers", method: "merchantapi/PatchAccountsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_accounts_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2677,6 +2744,7 @@ pub fn propose_accounts_services(req: ProposeAccountsServicesRequest) -> Account
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.ProposeAccountsServices", method: "merchantapi/ProposeAccountsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+parent}/services:propose")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => propose_accounts_services_match(f) }, { res, mode => distilled.json_body<AccountService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2728,6 +2796,7 @@ pub fn register_gcp_accounts_developer_registration(req: RegisterGcpAccountsDeve
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.RegisterGcpAccountsDeveloperRegistration", method: "merchantapi/RegisterGcpAccountsDeveloperRegistration", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:registerGcp")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_gcp_accounts_developer_registration_match(f) }, { res, mode => distilled.json_body<DeveloperRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2766,6 +2835,7 @@ pub fn reject_accounts_services(req: RejectAccountsServicesRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.RejectAccountsServices", method: "merchantapi/RejectAccountsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:reject")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_accounts_services_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2804,6 +2874,7 @@ pub fn request_inventory_verification_accounts_omnichannel_settings(req: Request
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.RequestInventoryVerificationAccountsOmnichannelSettings", method: "merchantapi/RequestInventoryVerificationAccountsOmnichannelSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:requestInventoryVerification")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_inventory_verification_accounts_omnichannel_settings_match(f) }, { res, mode => distilled.json_body<RequestInventoryVerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2847,6 +2918,7 @@ pub fn unclaim_accounts_homepage(req: UnclaimAccountsHomepageRequest) -> Homepag
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.UnclaimAccountsHomepage", method: "merchantapi/UnclaimAccountsHomepage", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:unclaim")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unclaim_accounts_homepage_match(f) }, { res, mode => distilled.json_body<Homepage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2893,6 +2965,7 @@ pub fn unregister_gcp_accounts_developer_registration(req: UnregisterGcpAccounts
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.UnregisterGcpAccountsDeveloperRegistration", method: "merchantapi/UnregisterGcpAccountsDeveloperRegistration", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}:unregisterGcp")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unregister_gcp_accounts_developer_registration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2935,6 +3008,7 @@ pub fn update_autofeed_settings_accounts_autofeed_settings(req: UpdateAutofeedSe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.UpdateAutofeedSettingsAccountsAutofeedSettings", method: "merchantapi/UpdateAutofeedSettingsAccountsAutofeedSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_autofeed_settings_accounts_autofeed_settings_match(f) }, { res, mode => distilled.json_body<AutofeedSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2978,6 +3052,7 @@ pub fn update_automatic_improvements_accounts_automatic_improvements(req: Update
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.UpdateAutomaticImprovementsAccountsAutomaticImprovements", method: "merchantapi/UpdateAutomaticImprovementsAccountsAutomaticImprovements", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_automatic_improvements_accounts_automatic_improvements_match(f) }, { res, mode => distilled.json_body<AutomaticImprovements>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3024,6 +3099,7 @@ pub fn update_business_identity_accounts_business_identity(req: UpdateBusinessId
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.UpdateBusinessIdentityAccountsBusinessIdentity", method: "merchantapi/UpdateBusinessIdentityAccountsBusinessIdentity", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_business_identity_accounts_business_identity_match(f) }, { res, mode => distilled.json_body<BusinessIdentity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3069,6 +3145,7 @@ pub fn update_business_info_accounts_business_info(req: UpdateBusinessInfoAccoun
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.UpdateBusinessInfoAccountsBusinessInfo", method: "merchantapi/UpdateBusinessInfoAccountsBusinessInfo", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_business_info_accounts_business_info_match(f) }, { res, mode => distilled.json_body<BusinessInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3116,6 +3193,7 @@ pub fn update_checkout_settings_accounts_programs_checkout_settings(req: UpdateC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.UpdateCheckoutSettingsAccountsProgramsCheckoutSettings", method: "merchantapi/UpdateCheckoutSettingsAccountsProgramsCheckoutSettings", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_checkout_settings_accounts_programs_checkout_settings_match(f) }, { res, mode => distilled.json_body<CheckoutSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3162,6 +3240,7 @@ pub fn update_email_preferences_accounts_email_preferences(req: UpdateEmailPrefe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.UpdateEmailPreferencesAccountsEmailPreferences", method: "merchantapi/UpdateEmailPreferencesAccountsEmailPreferences", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_email_preferences_accounts_email_preferences_match(f) }, { res, mode => distilled.json_body<EmailPreferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3204,6 +3283,7 @@ pub fn update_homepage_accounts_homepage(req: UpdateHomepageAccountsHomepageRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.UpdateHomepageAccountsHomepage", method: "merchantapi/UpdateHomepageAccountsHomepage", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_homepage_accounts_homepage_match(f) }, { res, mode => distilled.json_body<Homepage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3242,6 +3322,7 @@ pub fn verify_self_accounts_users_me(req: VerifySelfAccountsUsersMeRequest) -> U
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Merchantapi.VerifySelfAccountsUsersMe", method: "merchantapi/VerifySelfAccountsUsersMe", system: "gcp-api", attributes: [("gcp.client.service", .Str("merchantapi")), ("url.template", .Str("accounts/v1/{+account}/users/me:verifySelf")), ("gcp.account", .Str(req.account.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("account", distilled.to_value(req.account))], [], [], []) }
     match move distilled.execute(op, to, call, { f => verify_self_accounts_users_me_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

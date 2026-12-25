@@ -32,6 +32,7 @@ pub fn dialog_open(req: DialogOpenRequest) -> DialogOpenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.DialogOpen", method: "Dialog/DialogOpen", system: "slack-api", attributes: [("url.template", .Str("/dialog.open"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<DialogOpenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

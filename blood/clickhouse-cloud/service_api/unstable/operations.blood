@@ -48,6 +48,7 @@ pub fn create_jwt_provider(req: CreateJwtProviderRequest) -> JwtProvider
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateJwtProvider", method: "Services/CreateJwtProvider", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/jwtProviders")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_jwt_provider_match(f) }, { res, mode => distilled.json_body<JwtProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn delete_jwt_provider(req: DeleteJwtProviderRequest) -> DeleteJwtProviderRe
     distilled.push_label(mut target, "jwtProviderName", req.jwt_provider_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteJwtProvider", method: "Services/DeleteJwtProvider", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/jwtProviders/{jwtProviderName}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.jwt_provider_name", .Str(req.jwt_provider_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("jwtProviderName", distilled.to_value(req.jwt_provider_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_jwt_provider_match(f) }, { res, mode => distilled.json_body<DeleteJwtProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn delete_service_click_house_setting(req: DeleteServiceClickHouseSettingReq
     distilled.push_label(mut target, "settingName", req.setting_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteServiceClickHouseSetting", method: "Services/DeleteServiceClickHouseSetting", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/{settingName}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.setting_name", .Str(req.setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("settingName", distilled.to_value(req.setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_click_house_setting_match(f) }, { res, mode => distilled.json_body<ServiceClickhouseSettingDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -151,6 +154,7 @@ pub fn get_instance_byoc_connection_endpoint(req: GetInstanceByocConnectionEndpo
     target.push("/byocConnectionEndpoints")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetInstanceByocConnectionEndpoint", method: "Services/GetInstanceByocConnectionEndpoint", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/byocConnectionEndpoints")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ByocConnectionEndpoints>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -182,6 +186,7 @@ pub fn get_jwt_provider(req: GetJwtProviderRequest) -> JwtProvider
     distilled.push_label(mut target, "jwtProviderName", req.jwt_provider_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetJwtProvider", method: "Services/GetJwtProvider", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/jwtProviders/{jwtProviderName}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.jwt_provider_name", .Str(req.jwt_provider_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("jwtProviderName", distilled.to_value(req.jwt_provider_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_jwt_provider_match(f) }, { res, mode => distilled.json_body<JwtProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +219,7 @@ pub fn get_service_click_house_setting(req: GetServiceClickHouseSettingRequest) 
     distilled.push_label(mut target, "settingName", req.setting_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetServiceClickHouseSetting", method: "Services/GetServiceClickHouseSetting", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/{settingName}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.setting_name", .Str(req.setting_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("settingName", distilled.to_value(req.setting_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_click_house_setting_match(f) }, { res, mode => distilled.json_body<ServiceClickhouseSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +250,7 @@ pub fn get_service_click_house_settings_schema(req: GetServiceClickHouseSettings
     target.push("/clickhouseSettings/schema")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetServiceClickHouseSettingsSchema", method: "Services/GetServiceClickHouseSettingsSchema", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings/schema")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_click_house_settings_schema_match(f) }, { res, mode => distilled.json_body<ServiceClickhouseSettingsSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +284,7 @@ pub fn list_jwt_providers(req: ListJwtProvidersRequest) -> Vec<JwtProvider>
     target.push("/jwtProviders")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListJwtProviders", method: "Services/ListJwtProviders", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/jwtProviders")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jwt_providers_match(f) }, { res, mode => distilled.json_body<Vec<JwtProvider>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +315,7 @@ pub fn list_service_click_house_settings(req: ListServiceClickHouseSettingsReque
     target.push("/clickhouseSettings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListServiceClickHouseSettings", method: "Services/ListServiceClickHouseSettings", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_click_house_settings_match(f) }, { res, mode => distilled.json_body<ServiceClickhouseSettingsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +362,7 @@ pub fn update_jwt_provider(req: UpdateJwtProviderRequest) -> JwtProvider
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateJwtProvider", method: "Services/UpdateJwtProvider", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/jwtProviders/{jwtProviderName}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone())), ("clickhouse_cloud.jwt_provider_name", .Str(req.jwt_provider_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id)), ("jwtProviderName", distilled.to_value(req.jwt_provider_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_jwt_provider_match(f) }, { res, mode => distilled.json_body<JwtProvider>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +407,7 @@ pub fn update_service_click_house_settings(req: UpdateServiceClickHouseSettingsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateServiceClickHouseSettings", method: "Services/UpdateServiceClickHouseSettings", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/services/{serviceId}/clickhouseSettings")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_click_house_settings_match(f) }, { res, mode => distilled.json_body<ServiceClickhouseSettingsPatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

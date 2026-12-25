@@ -24,6 +24,7 @@ pub fn get_hog_function_template(req: GetHogFunctionTemplateRequest) -> HogFunct
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetHogFunctionTemplate", method: "HogFunctionTemplates/GetHogFunctionTemplate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_function_templates/{template_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("template_id", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hog_function_template_match(f) }, { res, mode => distilled.json_body<HogFunctionTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -65,6 +66,7 @@ pub fn list_hog_function_templates(req: ListHogFunctionTemplatesRequest) -> Pagi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListHogFunctionTemplates", method: "HogFunctionTemplates/ListHogFunctionTemplates", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/hog_function_templates/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("template_id", distilled.told(req.template_id)), ("type", distilled.told(req.r#type)), ("types", distilled.told(req.types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_hog_function_templates_match(f) }, { res, mode => distilled.json_body<PaginatedHogFunctionTemplateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +106,7 @@ pub fn list_public_hog_function_templates(req: ListPublicHogFunctionTemplatesReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListPublicHogFunctionTemplates", method: "HogFunctionTemplates/ListPublicHogFunctionTemplates", system: "posthog-api", attributes: [("url.template", .Str("/api/public_hog_function_templates/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("template_id", distilled.told(req.template_id)), ("type", distilled.told(req.r#type)), ("types", distilled.told(req.types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_public_hog_function_templates_match(f) }, { res, mode => distilled.json_body<PaginatedHogFunctionTemplateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

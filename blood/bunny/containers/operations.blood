@@ -42,6 +42,7 @@ pub fn add_application(req: AddApplicationRequest) -> AddApplicationResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.AddApplication", method: "Containers/AddApplication", system: "bunny-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_application_match(f) }, { res, mode => distilled.json_body<AddApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn add_application_container_template(req: AddApplicationContainerTemplateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.AddApplicationContainerTemplate", method: "Containers/AddApplicationContainerTemplate", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/containers")), ("bunny.app_id", .Str(req.app_id.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_application_container_template_match(f) }, { res, mode => distilled.json_body<ContainerTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn add_application_endpoint(req: AddApplicationEndpointRequest) -> SaveEndpo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.AddApplicationEndpoint", method: "Containers/AddApplicationEndpoint", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/containers/{containerId}/endpoints")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_application_endpoint_match(f) }, { res, mode => distilled.json_body<SaveEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +178,7 @@ pub fn add_container_registry(req: AddContainerRegistryRequest) -> SaveContainer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.AddContainerRegistry", method: "Containers/AddContainerRegistry", system: "bunny-api", attributes: [("url.template", .Str("/registries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => add_container_registry_match(f) }, { res, mode => distilled.json_body<SaveContainerRegistryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn create_log_forwarding_configuration(req: CreateLogForwardingConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.CreateLogForwardingConfiguration", method: "Containers/CreateLogForwardingConfiguration", system: "bunny-api", attributes: [("url.template", .Str("/log/forwarding"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_log_forwarding_configuration_match(f) }, { res, mode => distilled.json_body<LogForwardingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +248,7 @@ pub fn delete_all_volume_instances(req: DeleteAllVolumeInstancesRequest) -> Dele
     distilled.push_label(mut target, "volumeId", req.volume_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bunny.DeleteAllVolumeInstances", method: "Containers/DeleteAllVolumeInstances", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/volumes/{volumeId}")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_all_volume_instances_match(f) }, { res, mode => distilled.json_body<DeleteAllVolumeInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -271,6 +277,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "appId", req.app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bunny.DeleteApplication", method: "Containers/DeleteApplication", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +308,7 @@ pub fn delete_application_container_template(req: DeleteApplicationContainerTemp
     distilled.push_label(mut target, "containerId", req.container_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bunny.DeleteApplicationContainerTemplate", method: "Containers/DeleteApplicationContainerTemplate", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/containers/{containerId}")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_container_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -333,6 +341,7 @@ pub fn delete_application_endpoint(req: DeleteApplicationEndpointRequest) -> ()
     distilled.push_label(mut target, "endpointId", req.endpoint_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bunny.DeleteApplicationEndpoint", method: "Containers/DeleteApplicationEndpoint", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/endpoints/{endpointId}")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +370,7 @@ pub fn delete_container_registry(req: DeleteContainerRegistryRequest) -> RemoveC
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/registries/{registryId}"))]
     distilled.set_fact(mut facts, "bunny.registry_id", .Int(req.registry_id))
     let op = described(distilled.Operation { name: "Bunny.DeleteContainerRegistry", method: "Containers/DeleteContainerRegistry", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_container_registry_match(f) }, { res, mode => distilled.json_body<RemoveContainerRegistryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +396,7 @@ pub fn delete_log_forwarding_configuration(req: DeleteLogForwardingConfiguration
     distilled.push_label(mut target, "appId", req.app_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bunny.DeleteLogForwardingConfiguration", method: "Containers/DeleteLogForwardingConfiguration", system: "bunny-api", attributes: [("url.template", .Str("/log/forwarding/{appId}")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_log_forwarding_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +428,7 @@ pub fn delete_volume_instance(req: DeleteVolumeInstanceRequest) -> DeleteVolumeI
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bunny.DeleteVolumeInstance", method: "Containers/DeleteVolumeInstance", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/volumes/{volumeId}/instances/{instanceId}")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.volume_id", .Str(req.volume_id.clone())), ("bunny.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("volumeId", distilled.to_value(req.volume_id)), ("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_volume_instance_match(f) }, { res, mode => distilled.json_body<DeleteVolumeInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +459,7 @@ pub fn deploy_application(req: DeployApplicationRequest) -> ()
     target.push("/deploy")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Bunny.DeployApplication", method: "Containers/DeployApplication", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/deploy")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +490,7 @@ pub fn detach_volume(req: DetachVolumeRequest) -> DetachVolumeResponse
     target.push("/detach")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Bunny.DetachVolume", method: "Containers/DetachVolume", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/volumes/{volumeId}/detach")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_volume_match(f) }, { res, mode => distilled.json_body<DetachVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +530,7 @@ pub fn exec_app(req: ExecAppRequest) -> ExecSessionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.ExecApp", method: "Containers/ExecApp", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/exec")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => exec_app_match(f) }, { res, mode => distilled.json_body<ExecSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +575,7 @@ pub fn find_container_image(req: FindContainerImageRequest) -> FindContainerImag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.FindContainerImage", method: "Containers/FindContainerImage", system: "bunny-api", attributes: [("url.template", .Str("/registries/images/find"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_container_image_match(f) }, { res, mode => distilled.json_body<FindContainerImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +604,7 @@ pub fn get_application(req: GetApplicationRequest) -> Application
     distilled.push_label(mut target, "appId", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetApplication", method: "Containers/GetApplication", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -617,6 +634,7 @@ pub fn get_application_autoscaling(req: GetApplicationAutoscalingRequest) -> Aut
     target.push("/autoscaling")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetApplicationAutoscaling", method: "Containers/GetApplicationAutoscaling", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/autoscaling")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_autoscaling_match(f) }, { res, mode => distilled.json_body<AutoscalingSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -644,6 +662,7 @@ pub fn get_application_by_slug(req: GetApplicationBySlugRequest) -> Application
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetApplicationBySlug", method: "Containers/GetApplicationBySlug", system: "bunny-api", attributes: [("url.template", .Str("/apps/by-slug/{slug}")), ("bunny.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_by_slug_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +693,7 @@ pub fn get_application_container_template(req: GetApplicationContainerTemplateRe
     distilled.push_label(mut target, "containerId", req.container_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetApplicationContainerTemplate", method: "Containers/GetApplicationContainerTemplate", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/containers/{containerId}")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_container_template_match(f) }, { res, mode => distilled.json_body<ContainerTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +732,7 @@ pub fn get_application_log_label_values(req: GetApplicationLogLabelValuesRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/apps/{appId}/logs/labels/{labelId}")), ("bunny.app_id", .Str(req.app_id.clone()))]
     distilled.set_fact(mut facts, "bunny.label_id", .Str(req.label_id.to_str()))
     let op = described(distilled.Operation { name: "Bunny.GetApplicationLogLabelValues", method: "Containers/GetApplicationLogLabelValues", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("labelId", distilled.to_value(req.label_id)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_log_label_values_match(f) }, { res, mode => distilled.json_body<GetApplicationLogLabelValuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +795,7 @@ pub fn get_application_logs(req: GetApplicationLogsRequest) -> SearchApplication
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetApplicationLogs", method: "Containers/GetApplicationLogs", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/logs")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("pod", distilled.told(req.pod)), ("container", distilled.told(req.container)), ("source", distilled.told(req.source)), ("search", distilled.told(req.search)), ("region", distilled.told(req.r#region)), ("sort", distilled.told(req.sort)), ("orderBy", distilled.told(req.order_by)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_logs_match(f) }, { res, mode => distilled.json_body<SearchApplicationLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +826,7 @@ pub fn get_application_overview(req: GetApplicationOverviewRequest) -> Overview
     target.push("/overview")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetApplicationOverview", method: "Containers/GetApplicationOverview", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/overview")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_overview_match(f) }, { res, mode => distilled.json_body<Overview>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -833,6 +856,7 @@ pub fn get_application_region_settings(req: GetApplicationRegionSettingsRequest)
     target.push("/region-settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetApplicationRegionSettings", method: "Containers/GetApplicationRegionSettings", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/region-settings")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_region_settings_match(f) }, { res, mode => distilled.json_body<RegionSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -870,6 +894,7 @@ pub fn get_application_statistics_charts(req: GetApplicationStatisticsChartsRequ
     distilled.push_query(mut target, "granularity", req.granularity.to_str())
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetApplicationStatisticsCharts", method: "Containers/GetApplicationStatisticsCharts", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/statistics/charts")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("fromDate", distilled.to_value(req.from_date)), ("toDate", distilled.told(req.to_date)), ("granularity", distilled.to_value(req.granularity))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_statistics_charts_match(f) }, { res, mode => distilled.json_body<StatisticsCharts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +925,7 @@ pub fn get_application_usage_summary(req: GetApplicationUsageSummaryRequest) -> 
     target.push("/summary")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetApplicationUsageSummary", method: "Containers/GetApplicationUsageSummary", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/summary")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_usage_summary_match(f) }, { res, mode => distilled.json_body<UsageSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -935,6 +961,7 @@ pub fn get_container_config_suggestions(req: GetContainerConfigSuggestionsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.GetContainerConfigSuggestions", method: "Containers/GetContainerConfigSuggestions", system: "bunny-api", attributes: [("url.template", .Str("/registries/config-suggestions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_config_suggestions_match(f) }, { res, mode => distilled.json_body<ContainerConfigSuggestions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +998,7 @@ pub fn get_container_image_tag_digest(req: GetContainerImageTagDigestRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.GetContainerImageTagDigest", method: "Containers/GetContainerImageTagDigest", system: "bunny-api", attributes: [("url.template", .Str("/registries/digest"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_container_image_tag_digest_match(f) }, { res, mode => distilled.json_body<ImageTagInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1001,6 +1029,7 @@ pub fn get_container_registry(req: GetContainerRegistryRequest) -> ContainerRegi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/registries/{registryId}"))]
     distilled.set_fact(mut facts, "bunny.registry_id", .Int(req.registry_id))
     let op = described(distilled.Operation { name: "Bunny.GetContainerRegistry", method: "Containers/GetContainerRegistry", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], ["firstPasswordSymbols", "lastPasswordSymbols"], []) }
     match move distilled.execute(op, to, call, { f => get_container_registry_match(f) }, { res, mode => distilled.json_body<ContainerRegistry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1059,7 @@ pub fn get_image_config(req: GetImageConfigRequest) -> ImageConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.GetImageConfig", method: "Containers/GetImageConfig", system: "bunny-api", attributes: [("url.template", .Str("/registries/image-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<ImageConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1051,6 +1081,7 @@ pub fn get_limits(req: GetLimitsRequest) -> UserLimits
     let target: str = "/limits"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetLimits", method: "Containers/GetLimits", system: "bunny-api", attributes: [("url.template", .Str("/limits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_limits_match(f) }, { res, mode => distilled.json_body<UserLimits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1107,7 @@ pub fn get_log_forwarding_configuration(req: GetLogForwardingConfigurationReques
     distilled.push_label(mut target, "appId", req.app_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetLogForwardingConfiguration", method: "Containers/GetLogForwardingConfiguration", system: "bunny-api", attributes: [("url.template", .Str("/log/forwarding/{appId}")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_log_forwarding_configuration_match(f) }, { res, mode => distilled.json_body<LogForwardingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1105,6 +1137,7 @@ pub fn get_optimal_base_region(req: GetOptimalBaseRegionRequest) -> OptimalBaseR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.GetOptimalBaseRegion", method: "Containers/GetOptimalBaseRegion", system: "bunny-api", attributes: [("url.template", .Str("/regions/optimal"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cdnServerToken", distilled.told_secret(req.cdn_server_token is .Some(_))), ("gpuType", distilled.told(req.gpu_type)), ("gpuCount", distilled.told(req.gpu_count))], ["cdnServerToken"], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<OptimalBaseRegionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1129,6 +1162,7 @@ pub fn list_application_endpoints(req: ListApplicationEndpointsRequest) -> ListE
     target.push("/endpoints")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListApplicationEndpoints", method: "Containers/ListApplicationEndpoints", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/endpoints")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_endpoints_match(f) }, { res, mode => distilled.json_body<ListEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1156,6 +1190,7 @@ pub fn list_application_log_labels(req: ListApplicationLogLabelsRequest) -> List
     target.push("/logs/labels")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListApplicationLogLabels", method: "Containers/ListApplicationLogLabels", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/logs/labels")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_log_labels_match(f) }, { res, mode => distilled.json_body<ListApplicationLogLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1186,6 +1221,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListApplications", method: "Containers/ListApplications", system: "bunny-api", attributes: [("url.template", .Str("/apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextCursor", distilled.told(req.next_cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1287,7 @@ pub fn list_container_images(req: ListContainerImagesRequest) -> Vec<ContainerIm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.ListContainerImages", method: "Containers/ListContainerImages", system: "bunny-api", attributes: [("url.template", .Str("/registries/images"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_container_images_match(f) }, { res, mode => distilled.json_body<Vec<ContainerImage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1283,6 +1320,7 @@ pub fn list_container_image_tags(req: ListContainerImageTagsRequest) -> Vec<Cont
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.ListContainerImageTags", method: "Containers/ListContainerImageTags", system: "bunny-api", attributes: [("url.template", .Str("/registries/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_container_image_tags_match(f) }, { res, mode => distilled.json_body<Vec<ContainerImageTag>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1358,7 @@ pub fn list_container_image_tags_page(req: ListContainerImageTagsPageRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.ListContainerImageTagsPage", method: "Containers/ListContainerImageTagsPage", system: "bunny-api", attributes: [("url.template", .Str("/registries/tags/paged"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_container_image_tags_page_match(f) }, { res, mode => distilled.json_body<ListContainerImageTagsPageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1340,6 +1379,7 @@ pub fn list_container_registries(req: ListContainerRegistriesRequest) -> ListCon
     let target: str = "/registries"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListContainerRegistries", method: "Containers/ListContainerRegistries", system: "bunny-api", attributes: [("url.template", .Str("/registries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["firstPasswordSymbols", "lastPasswordSymbols"], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<ListContainerRegistriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1356,6 +1396,7 @@ pub fn list_log_forwarding_configurations(req: ListLogForwardingConfigurationsRe
     let target: str = "/log/forwarding"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListLogForwardingConfigurations", method: "Containers/ListLogForwardingConfigurations", system: "bunny-api", attributes: [("url.template", .Str("/log/forwarding"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<LogForwardingConfiguration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1376,6 +1417,7 @@ pub fn list_nodes(req: ListNodesRequest) -> ListNodesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListNodes", method: "Containers/ListNodes", system: "bunny-api", attributes: [("url.template", .Str("/nodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextCursor", distilled.told(req.next_cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<ListNodesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1425,6 +1467,7 @@ pub fn list_nodes_plain(req: ListNodesPlainRequest) -> Vec<str>
     let target: str = "/nodes/plain"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListNodesPlain", method: "Containers/ListNodesPlain", system: "bunny-api", attributes: [("url.template", .Str("/nodes/plain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1458,6 +1501,7 @@ pub fn list_regions(req: ListRegionsRequest) -> ListRegionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListRegions", method: "Containers/ListRegions", system: "bunny-api", attributes: [("url.template", .Str("/regions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("gpuType", distilled.told(req.gpu_type)), ("gpuCount", distilled.told(req.gpu_count)), ("nextCursor", distilled.told(req.next_cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_regions_match(f) }, { res, mode => distilled.json_body<ListRegionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1513,6 +1557,7 @@ pub fn list_volumes(req: ListVolumesRequest) -> ListVolumesResponse
     target.push("/volumes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bunny.ListVolumes", method: "Containers/ListVolumes", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/volumes")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bunny.api_match(f) }, { res, mode => distilled.json_body<ListVolumesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bunny.api_error(found.id, failure)
@@ -1556,6 +1601,7 @@ pub fn patch_application(req: PatchApplicationRequest) -> Application
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.PatchApplication", method: "Containers/PatchApplication", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_application_match(f) }, { res, mode => distilled.json_body<Application>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1608,6 +1654,7 @@ pub fn patch_application_container_template(req: PatchApplicationContainerTempla
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.PatchApplicationContainerTemplate", method: "Containers/PatchApplicationContainerTemplate", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/containers/{containerId}")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_application_container_template_match(f) }, { res, mode => distilled.json_body<ContainerTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1643,6 +1690,7 @@ pub fn recreate_pod(req: RecreatePodRequest) -> ()
     target.push("/recreate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Bunny.RecreatePod", method: "Containers/RecreatePod", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/pods/{podId}/recreate")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.pod_id", .Str(req.pod_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("podId", distilled.to_value(req.pod_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => recreate_pod_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1676,6 +1724,7 @@ pub fn restart_application(req: RestartApplicationRequest) -> ()
     target.push("/restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Bunny.RestartApplication", method: "Containers/RestartApplication", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/restart")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1711,6 +1760,7 @@ pub fn search_for_public_container_images(req: SearchForPublicContainerImagesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.SearchForPublicContainerImages", method: "Containers/SearchForPublicContainerImages", system: "bunny-api", attributes: [("url.template", .Str("/registries/public-images/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_for_public_container_images_match(f) }, { res, mode => distilled.json_body<Vec<ContainerImage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1747,6 +1797,7 @@ pub fn set_container_environment_variables(req: SetContainerEnvironmentVariables
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.SetContainerEnvironmentVariables", method: "Containers/SetContainerEnvironmentVariables", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/containers/{containerId}/env")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.container_id", .Str(req.container_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("containerId", distilled.to_value(req.container_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_container_environment_variables_match(f) }, { res, mode => distilled.json_body<ContainerTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1787,6 +1838,7 @@ pub fn set_volume_mounts(req: SetVolumeMountsRequest) -> SetVolumeMountsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.SetVolumeMounts", method: "Containers/SetVolumeMounts", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/volumes/{volumeId}/mounts")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_volume_mounts_match(f) }, { res, mode => distilled.json_body<SetVolumeMountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1817,6 +1869,7 @@ pub fn undeploy_application(req: UndeployApplicationRequest) -> ()
     target.push("/undeploy")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Bunny.UndeployApplication", method: "Containers/UndeployApplication", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/undeploy")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undeploy_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1865,6 +1918,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> AddApplicationRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.UpdateApplication", method: "Containers/UpdateApplication", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<AddApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1906,6 +1960,7 @@ pub fn update_application_autoscaling(req: UpdateApplicationAutoscalingRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.UpdateApplicationAutoscaling", method: "Containers/UpdateApplicationAutoscaling", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/autoscaling")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_autoscaling_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1948,6 +2003,7 @@ pub fn update_application_endpoint(req: UpdateApplicationEndpointRequest) -> Sav
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.UpdateApplicationEndpoint", method: "Containers/UpdateApplicationEndpoint", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/endpoints/{endpointId}")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.endpoint_id", .Str(req.endpoint_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("endpointId", distilled.to_value(req.endpoint_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_endpoint_match(f) }, { res, mode => distilled.json_body<SaveEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1992,6 +2048,7 @@ pub fn update_application_region_settings(req: UpdateApplicationRegionSettingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.UpdateApplicationRegionSettings", method: "Containers/UpdateApplicationRegionSettings", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/region-settings")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_region_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2034,6 +2091,7 @@ pub fn update_container_registry(req: UpdateContainerRegistryRequest) -> SaveCon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/registries/{registryId}"))]
     distilled.set_fact(mut facts, "bunny.registry_id", .Int(req.registry_id))
     let op = described(distilled.Operation { name: "Bunny.UpdateContainerRegistry", method: "Containers/UpdateContainerRegistry", system: "bunny-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_registry_match(f) }, { res, mode => distilled.json_body<SaveContainerRegistryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2074,6 +2132,7 @@ pub fn update_log_forwarding_configuration(req: UpdateLogForwardingConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.UpdateLogForwardingConfiguration", method: "Containers/UpdateLogForwardingConfiguration", system: "bunny-api", attributes: [("url.template", .Str("/log/forwarding/{appId}")), ("bunny.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => update_log_forwarding_configuration_match(f) }, { res, mode => distilled.json_body<LogForwardingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2111,6 +2170,7 @@ pub fn update_volume(req: UpdateVolumeRequest) -> UpdateVolumeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bunny.UpdateVolume", method: "Containers/UpdateVolume", system: "bunny-api", attributes: [("url.template", .Str("/apps/{appId}/volumes/{volumeId}")), ("bunny.app_id", .Str(req.app_id.clone())), ("bunny.volume_id", .Str(req.volume_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("appId", distilled.to_value(req.app_id)), ("volumeId", distilled.to_value(req.volume_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_volume_match(f) }, { res, mode => distilled.json_body<UpdateVolumeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -30,6 +30,7 @@ pub fn create_sandbox_preview_url(req: CreateSandboxPreviewUrlRequest) -> Previe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandboxes/{sandbox_id}/ports/{port}/preview-url")), ("daytona_v2.sandbox_id", .Str(req.sandbox_id.clone()))]
     distilled.set_fact(mut facts, "daytona_v2.port", .Int(req.port))
     let op = described(distilled.Operation { name: "DaytonaV2.CreateSandboxPreviewUrl", method: "Previews/CreateSandboxPreviewUrl", system: "daytona-v2-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", distilled.to_value(req.sandbox_id)), ("port", distilled.to_value(req.port))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_preview_url_match(f) }, { res, mode => distilled.json_body<PreviewUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn create_sandbox_signed_preview_url(req: CreateSandboxSignedPreviewUrlReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandboxes/{sandbox_id}/ports/{port}/signed-preview-urls")), ("daytona_v2.sandbox_id", .Str(req.sandbox_id.clone()))]
     distilled.set_fact(mut facts, "daytona_v2.port", .Int(req.port))
     let op = described(distilled.Operation { name: "DaytonaV2.CreateSandboxSignedPreviewUrl", method: "Previews/CreateSandboxSignedPreviewUrl", system: "daytona-v2-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", distilled.to_value(req.sandbox_id)), ("port", distilled.to_value(req.port))], [], ["token", "url"], []) }
     match move distilled.execute(op, to, call, { f => create_sandbox_signed_preview_url_match(f) }, { res, mode => distilled.json_body<SignedPreviewUrl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn delete_sandbox_port(req: DeleteSandboxPortRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandboxes/{sandbox_id}/ports/{port}")), ("daytona_v2.sandbox_id", .Str(req.sandbox_id.clone()))]
     distilled.set_fact(mut facts, "daytona_v2.port", .Int(req.port))
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteSandboxPort", method: "Previews/DeleteSandboxPort", system: "daytona-v2-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", distilled.to_value(req.sandbox_id)), ("port", distilled.to_value(req.port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sandbox_port_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +139,7 @@ pub fn get_sandbox_port(req: GetSandboxPortRequest) -> SandboxPort
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandboxes/{sandbox_id}/ports/{port}")), ("daytona_v2.sandbox_id", .Str(req.sandbox_id.clone()))]
     distilled.set_fact(mut facts, "daytona_v2.port", .Int(req.port))
     let op = described(distilled.Operation { name: "DaytonaV2.GetSandboxPort", method: "Previews/GetSandboxPort", system: "daytona-v2-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", distilled.to_value(req.sandbox_id)), ("port", distilled.to_value(req.port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sandbox_port_match(f) }, { res, mode => distilled.json_body<SandboxPort>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -172,6 +176,7 @@ pub fn list_sandbox_ports(req: ListSandboxPortsRequest) -> SandboxPortPage
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListSandboxPorts", method: "Previews/ListSandboxPorts", system: "daytona-v2-api", attributes: [("url.template", .Str("/sandboxes/{sandbox_id}/ports")), ("daytona_v2.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", distilled.to_value(req.sandbox_id)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sandbox_ports_match(f) }, { res, mode => distilled.json_body<SandboxPortPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +242,7 @@ pub fn revoke_sandbox_signed_preview_urls(req: RevokeSandboxSignedPreviewUrlsReq
     target.push("/signed-preview-urls/revoke")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "DaytonaV2.RevokeSandboxSignedPreviewUrls", method: "Previews/RevokeSandboxSignedPreviewUrls", system: "daytona-v2-api", attributes: [("url.template", .Str("/sandboxes/{sandbox_id}/signed-preview-urls/revoke")), ("daytona_v2.sandbox_id", .Str(req.sandbox_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", distilled.to_value(req.sandbox_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_sandbox_signed_preview_urls_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +282,7 @@ pub fn set_sandbox_port(req: SetSandboxPortRequest) -> SandboxPort
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/sandboxes/{sandbox_id}/ports/{port}")), ("daytona_v2.sandbox_id", .Str(req.sandbox_id.clone()))]
     distilled.set_fact(mut facts, "daytona_v2.port", .Int(req.port))
     let op = described(distilled.Operation { name: "DaytonaV2.SetSandboxPort", method: "Previews/SetSandboxPort", system: "daytona-v2-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("sandbox_id", distilled.to_value(req.sandbox_id)), ("port", distilled.to_value(req.port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_sandbox_port_match(f) }, { res, mode => distilled.json_body<SandboxPort>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

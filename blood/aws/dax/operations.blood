@@ -69,6 +69,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.CreateCluster", method: "DAX/CreateCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CreateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +127,7 @@ pub fn create_parameter_group(req: CreateParameterGroupRequest) -> CreateParamet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.CreateParameterGroup", method: "DAX/CreateParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_parameter_group_match(f) }, { res, mode => distilled.json_body<CreateParameterGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +173,7 @@ pub fn create_subnet_group(req: CreateSubnetGroupRequest) -> CreateSubnetGroupRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.CreateSubnetGroup", method: "DAX/CreateSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_subnet_group_match(f) }, { res, mode => distilled.json_body<CreateSubnetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +225,7 @@ pub fn decrease_replication_factor(req: DecreaseReplicationFactorRequest) -> Dec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DecreaseReplicationFactor", method: "DAX/DecreaseReplicationFactor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => decrease_replication_factor_match(f) }, { res, mode => distilled.json_body<DecreaseReplicationFactorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +273,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DeleteCluster", method: "DAX/DeleteCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => distilled.json_body<DeleteClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +318,7 @@ pub fn delete_parameter_group(req: DeleteParameterGroupRequest) -> DeleteParamet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DeleteParameterGroup", method: "DAX/DeleteParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_parameter_group_match(f) }, { res, mode => distilled.json_body<DeleteParameterGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +358,7 @@ pub fn delete_subnet_group(req: DeleteSubnetGroupRequest) -> DeleteSubnetGroupRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DeleteSubnetGroup", method: "DAX/DeleteSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_subnet_group_match(f) }, { res, mode => distilled.json_body<DeleteSubnetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +408,7 @@ pub fn describe_clusters(req: DescribeClustersRequest) -> DescribeClustersRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DescribeClusters", method: "DAX/DescribeClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_clusters_match(f) }, { res, mode => distilled.json_body<DescribeClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +448,7 @@ pub fn describe_default_parameters(req: DescribeDefaultParametersRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DescribeDefaultParameters", method: "DAX/DescribeDefaultParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_default_parameters_match(f) }, { res, mode => distilled.json_body<DescribeDefaultParametersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +495,7 @@ pub fn describe_events(req: DescribeEventsRequest) -> DescribeEventsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DescribeEvents", method: "DAX/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_events_match(f) }, { res, mode => distilled.json_body<DescribeEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -528,6 +538,7 @@ pub fn describe_parameter_groups(req: DescribeParameterGroupsRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DescribeParameterGroups", method: "DAX/DescribeParameterGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_parameter_groups_match(f) }, { res, mode => distilled.json_body<DescribeParameterGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +582,7 @@ pub fn describe_parameters(req: DescribeParametersRequest) -> DescribeParameters
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DescribeParameters", method: "DAX/DescribeParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_parameters_match(f) }, { res, mode => distilled.json_body<DescribeParametersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +621,7 @@ pub fn describe_subnet_groups(req: DescribeSubnetGroupsRequest) -> DescribeSubne
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.DescribeSubnetGroups", method: "DAX/DescribeSubnetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_subnet_groups_match(f) }, { res, mode => distilled.json_body<DescribeSubnetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +671,7 @@ pub fn increase_replication_factor(req: IncreaseReplicationFactorRequest) -> Inc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.IncreaseReplicationFactor", method: "DAX/IncreaseReplicationFactor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => increase_replication_factor_match(f) }, { res, mode => distilled.json_body<IncreaseReplicationFactorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -709,6 +723,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.ListTags", method: "DAX/ListTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +773,7 @@ pub fn reboot_node(req: RebootNodeRequest) -> RebootNodeResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.RebootNode", method: "DAX/RebootNode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_node_match(f) }, { res, mode => distilled.json_body<RebootNodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +823,7 @@ pub fn tag_resource(req: TagResourceRequest) -> TagResourceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.TagResource", method: "DAX/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { res, mode => distilled.json_body<TagResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -858,6 +875,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> UntagResourceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.UntagResource", method: "DAX/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { res, mode => distilled.json_body<UntagResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +932,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.UpdateCluster", method: "DAX/UpdateCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_match(f) }, { res, mode => distilled.json_body<UpdateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -961,6 +980,7 @@ pub fn update_parameter_group(req: UpdateParameterGroupRequest) -> UpdateParamet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.UpdateParameterGroup", method: "DAX/UpdateParameterGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_parameter_group_match(f) }, { res, mode => distilled.json_body<UpdateParameterGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1003,6 +1023,7 @@ pub fn update_subnet_group(req: UpdateSubnetGroupRequest) -> UpdateSubnetGroupRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DAX.UpdateSubnetGroup", method: "DAX/UpdateSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subnet_group_match(f) }, { res, mode => distilled.json_body<UpdateSubnetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

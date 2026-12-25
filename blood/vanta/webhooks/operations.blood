@@ -25,6 +25,7 @@ pub fn v1_audit_deleted(req: V1AuditDeletedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1AuditDeleted", method: "Webhooks/V1AuditDeleted", system: "vanta-api", attributes: [("url.template", .Str("/v1.audit.deleted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn v1_control_comment_created(req: V1ControlCommentCreatedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1ControlCommentCreated", method: "Webhooks/V1ControlCommentCreated", system: "vanta-api", attributes: [("url.template", .Str("/v1.control.comment.created"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn v1_control_comment_deleted(req: V1ControlCommentDeletedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1ControlCommentDeleted", method: "Webhooks/V1ControlCommentDeleted", system: "vanta-api", attributes: [("url.template", .Str("/v1.control.comment.deleted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn v1_control_comment_updated(req: V1ControlCommentUpdatedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1ControlCommentUpdated", method: "Webhooks/V1ControlCommentUpdated", system: "vanta-api", attributes: [("url.template", .Str("/v1.control.comment.updated"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn v1_evidence_comment_created(req: V1EvidenceCommentCreatedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1EvidenceCommentCreated", method: "Webhooks/V1EvidenceCommentCreated", system: "vanta-api", attributes: [("url.template", .Str("/v1.evidence.comment.created"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn v1_evidence_comment_deleted(req: V1EvidenceCommentDeletedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1EvidenceCommentDeleted", method: "Webhooks/V1EvidenceCommentDeleted", system: "vanta-api", attributes: [("url.template", .Str("/v1.evidence.comment.deleted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn v1_evidence_comment_updated(req: V1EvidenceCommentUpdatedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1EvidenceCommentUpdated", method: "Webhooks/V1EvidenceCommentUpdated", system: "vanta-api", attributes: [("url.template", .Str("/v1.evidence.comment.updated"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -194,6 +201,7 @@ pub fn v1_evidence_created(req: V1EvidenceCreatedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1EvidenceCreated", method: "Webhooks/V1EvidenceCreated", system: "vanta-api", attributes: [("url.template", .Str("/v1.evidence.created"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -219,6 +227,7 @@ pub fn v1_evidence_deleted(req: V1EvidenceDeletedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1EvidenceDeleted", method: "Webhooks/V1EvidenceDeleted", system: "vanta-api", attributes: [("url.template", .Str("/v1.evidence.deleted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -259,6 +268,7 @@ pub fn v1_evidence_status_changed(req: V1EvidenceStatusChangedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1EvidenceStatusChanged", method: "Webhooks/V1EvidenceStatusChanged", system: "vanta-api", attributes: [("url.template", .Str("/v1.evidence.status-changed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -285,6 +295,7 @@ pub fn v1_information_request_comment_created(req: V1InformationRequestCommentCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1InformationRequestCommentCreated", method: "Webhooks/V1InformationRequestCommentCreated", system: "vanta-api", attributes: [("url.template", .Str("/v1.information-request.comment.created"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -307,6 +318,7 @@ pub fn v1_information_request_comment_deleted(req: V1InformationRequestCommentDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1InformationRequestCommentDeleted", method: "Webhooks/V1InformationRequestCommentDeleted", system: "vanta-api", attributes: [("url.template", .Str("/v1.information-request.comment.deleted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -333,6 +345,7 @@ pub fn v1_information_request_comment_updated(req: V1InformationRequestCommentUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1InformationRequestCommentUpdated", method: "Webhooks/V1InformationRequestCommentUpdated", system: "vanta-api", attributes: [("url.template", .Str("/v1.information-request.comment.updated"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -356,6 +369,7 @@ pub fn v1_information_request_created(req: V1InformationRequestCreatedRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1InformationRequestCreated", method: "Webhooks/V1InformationRequestCreated", system: "vanta-api", attributes: [("url.template", .Str("/v1.information-request.created"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -381,6 +395,7 @@ pub fn v1_information_request_deleted(req: V1InformationRequestDeletedRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1InformationRequestDeleted", method: "Webhooks/V1InformationRequestDeleted", system: "vanta-api", attributes: [("url.template", .Str("/v1.information-request.deleted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -406,6 +421,7 @@ pub fn v1_information_request_evidence_created(req: V1InformationRequestEvidence
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1InformationRequestEvidenceCreated", method: "Webhooks/V1InformationRequestEvidenceCreated", system: "vanta-api", attributes: [("url.template", .Str("/v1.information-request.evidence.created"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -430,6 +446,7 @@ pub fn v1_information_request_evidence_deleted(req: V1InformationRequestEvidence
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1InformationRequestEvidenceDeleted", method: "Webhooks/V1InformationRequestEvidenceDeleted", system: "vanta-api", attributes: [("url.template", .Str("/v1.information-request.evidence.deleted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -461,6 +478,7 @@ pub fn v1_information_request_status_changed(req: V1InformationRequestStatusChan
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1InformationRequestStatusChanged", method: "Webhooks/V1InformationRequestStatusChanged", system: "vanta-api", attributes: [("url.template", .Str("/v1.information-request.status-changed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -489,6 +507,7 @@ pub fn v1_information_request_updated(req: V1InformationRequestUpdatedRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1InformationRequestUpdated", method: "Webhooks/V1InformationRequestUpdated", system: "vanta-api", attributes: [("url.template", .Str("/v1.information-request.updated"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -509,6 +528,7 @@ pub fn v1_questionnaire_created(req: V1QuestionnaireCreatedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1QuestionnaireCreated", method: "Webhooks/V1QuestionnaireCreated", system: "vanta-api", attributes: [("url.template", .Str("/v1.questionnaire.created"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -529,6 +549,7 @@ pub fn v1_questionnaire_deleted(req: V1QuestionnaireDeletedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1QuestionnaireDeleted", method: "Webhooks/V1QuestionnaireDeleted", system: "vanta-api", attributes: [("url.template", .Str("/v1.questionnaire.deleted"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -550,6 +571,7 @@ pub fn v1_questionnaire_export_completed(req: V1QuestionnaireExportCompletedRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1QuestionnaireExportCompleted", method: "Webhooks/V1QuestionnaireExportCompleted", system: "vanta-api", attributes: [("url.template", .Str("/v1.questionnaire.export-completed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -571,6 +593,7 @@ pub fn v1_questionnaire_export_failed(req: V1QuestionnaireExportFailedRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1QuestionnaireExportFailed", method: "Webhooks/V1QuestionnaireExportFailed", system: "vanta-api", attributes: [("url.template", .Str("/v1.questionnaire.export-failed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -591,6 +614,7 @@ pub fn v1_questionnaire_status_changed(req: V1QuestionnaireStatusChangedRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1QuestionnaireStatusChanged", method: "Webhooks/V1QuestionnaireStatusChanged", system: "vanta-api", attributes: [("url.template", .Str("/v1.questionnaire.status-changed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -613,6 +637,7 @@ pub fn v1_trust_center_access_request_approved(req: V1TrustCenterAccessRequestAp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1TrustCenterAccessRequestApproved", method: "Webhooks/V1TrustCenterAccessRequestApproved", system: "vanta-api", attributes: [("url.template", .Str("/v1.trust-center.access-request.approved"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -634,6 +659,7 @@ pub fn v1_trust_center_access_request_denied(req: V1TrustCenterAccessRequestDeni
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1TrustCenterAccessRequestDenied", method: "Webhooks/V1TrustCenterAccessRequestDenied", system: "vanta-api", attributes: [("url.template", .Str("/v1.trust-center.access-request.denied"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -655,6 +681,7 @@ pub fn v1_trust_center_access_request_received(req: V1TrustCenterAccessRequestRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1TrustCenterAccessRequestReceived", method: "Webhooks/V1TrustCenterAccessRequestReceived", system: "vanta-api", attributes: [("url.template", .Str("/v1.trust-center.access-request.received"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -675,6 +702,7 @@ pub fn v1_vendor_decision_created(req: V1VendorDecisionCreatedRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V1VendorDecisionCreated", method: "Webhooks/V1VendorDecisionCreated", system: "vanta-api", attributes: [("url.template", .Str("/v1.vendor.decision.created"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)
@@ -708,6 +736,7 @@ pub fn v2_trust_center_access_request_received(req: V2TrustCenterAccessRequestRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vanta.V2TrustCenterAccessRequestReceived", method: "Webhooks/V2TrustCenterAccessRequestReceived", system: "vanta-api", attributes: [("url.template", .Str("/v2.trust-center.access-request.received"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => vanta.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail vanta.api_error(found.id, failure)

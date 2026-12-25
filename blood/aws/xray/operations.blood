@@ -34,6 +34,7 @@ pub fn batch_get_traces(req: BatchGetTracesRequest) -> BatchGetTracesResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.BatchGetTraces", method: "XRay/BatchGetTraces", system: "aws-api", attributes: [("url.template", .Str("/Traces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_traces_match(f) }, { res, mode => distilled.json_body<BatchGetTracesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn cancel_trace_retrieval(req: CancelTraceRetrievalRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.CancelTraceRetrieval", method: "XRay/CancelTraceRetrieval", system: "aws-api", attributes: [("url.template", .Str("/CancelTraceRetrieval"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_trace_retrieval_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn create_group(req: CreateGroupRequest) -> CreateGroupResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.CreateGroup", method: "XRay/CreateGroup", system: "aws-api", attributes: [("url.template", .Str("/CreateGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_group_match(f) }, { res, mode => distilled.json_body<CreateGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn create_sampling_rule(req: CreateSamplingRuleRequest) -> CreateSamplingRul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.CreateSamplingRule", method: "XRay/CreateSamplingRule", system: "aws-api", attributes: [("url.template", .Str("/CreateSamplingRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sampling_rule_match(f) }, { res, mode => distilled.json_body<CreateSamplingRuleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +225,7 @@ pub fn delete_group(req: DeleteGroupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.DeleteGroup", method: "XRay/DeleteGroup", system: "aws-api", attributes: [("url.template", .Str("/DeleteGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +262,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.DeleteResourcePolicy", method: "XRay/DeleteResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/DeleteResourcePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +298,7 @@ pub fn delete_sampling_rule(req: DeleteSamplingRuleRequest) -> DeleteSamplingRul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.DeleteSamplingRule", method: "XRay/DeleteSamplingRule", system: "aws-api", attributes: [("url.template", .Str("/DeleteSamplingRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sampling_rule_match(f) }, { res, mode => distilled.json_body<DeleteSamplingRuleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn get_encryption_config(req: GetEncryptionConfigRequest) -> GetEncryptionCo
     let target: str = "/EncryptionConfig"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetEncryptionConfig", method: "XRay/GetEncryptionConfig", system: "aws-api", attributes: [("url.template", .Str("/EncryptionConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_encryption_config_match(f) }, { res, mode => distilled.json_body<GetEncryptionConfigResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +361,7 @@ pub fn get_group(req: GetGroupRequest) -> GetGroupResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetGroup", method: "XRay/GetGroup", system: "aws-api", attributes: [("url.template", .Str("/GetGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_group_match(f) }, { res, mode => distilled.json_body<GetGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +395,7 @@ pub fn get_groups(req: GetGroupsRequest) -> GetGroupsResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetGroups", method: "XRay/GetGroups", system: "aws-api", attributes: [("url.template", .Str("/Groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_groups_match(f) }, { res, mode => distilled.json_body<GetGroupsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +466,7 @@ pub fn get_indexing_rules(req: GetIndexingRulesRequest) -> GetIndexingRulesResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetIndexingRules", method: "XRay/GetIndexingRules", system: "aws-api", attributes: [("url.template", .Str("/GetIndexingRules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_indexing_rules_match(f) }, { res, mode => distilled.json_body<GetIndexingRulesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +501,7 @@ pub fn get_insight(req: GetInsightRequest) -> GetInsightResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetInsight", method: "XRay/GetInsight", system: "aws-api", attributes: [("url.template", .Str("/Insight"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insight_match(f) }, { res, mode => distilled.json_body<GetInsightResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -526,6 +538,7 @@ pub fn get_insight_events(req: GetInsightEventsRequest) -> GetInsightEventsResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetInsightEvents", method: "XRay/GetInsightEvents", system: "aws-api", attributes: [("url.template", .Str("/InsightEvents"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insight_events_match(f) }, { res, mode => distilled.json_body<GetInsightEventsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +592,7 @@ pub fn get_insight_impact_graph(req: GetInsightImpactGraphRequest) -> GetInsight
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetInsightImpactGraph", method: "XRay/GetInsightImpactGraph", system: "aws-api", attributes: [("url.template", .Str("/InsightImpactGraph"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insight_impact_graph_match(f) }, { res, mode => distilled.json_body<GetInsightImpactGraphResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +632,7 @@ pub fn get_insight_summaries(req: GetInsightSummariesRequest) -> GetInsightSumma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetInsightSummaries", method: "XRay/GetInsightSummaries", system: "aws-api", attributes: [("url.template", .Str("/InsightSummaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insight_summaries_match(f) }, { res, mode => distilled.json_body<GetInsightSummariesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +695,7 @@ pub fn get_retrieved_traces_graph(req: GetRetrievedTracesGraphRequest) -> GetRet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetRetrievedTracesGraph", method: "XRay/GetRetrievedTracesGraph", system: "aws-api", attributes: [("url.template", .Str("/GetRetrievedTracesGraph"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_retrieved_traces_graph_match(f) }, { res, mode => distilled.json_body<GetRetrievedTracesGraphResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +729,7 @@ pub fn get_sampling_rules(req: GetSamplingRulesRequest) -> GetSamplingRulesResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetSamplingRules", method: "XRay/GetSamplingRules", system: "aws-api", attributes: [("url.template", .Str("/GetSamplingRules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sampling_rules_match(f) }, { res, mode => distilled.json_body<GetSamplingRulesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -779,6 +796,7 @@ pub fn get_sampling_statistic_summaries(req: GetSamplingStatisticSummariesReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetSamplingStatisticSummaries", method: "XRay/GetSamplingStatisticSummaries", system: "aws-api", attributes: [("url.template", .Str("/SamplingStatisticSummaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sampling_statistic_summaries_match(f) }, { res, mode => distilled.json_body<GetSamplingStatisticSummariesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -846,6 +864,7 @@ pub fn get_sampling_targets(req: GetSamplingTargetsRequest) -> GetSamplingTarget
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetSamplingTargets", method: "XRay/GetSamplingTargets", system: "aws-api", attributes: [("url.template", .Str("/SamplingTargets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sampling_targets_match(f) }, { res, mode => distilled.json_body<GetSamplingTargetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +906,7 @@ pub fn get_service_graph(req: GetServiceGraphRequest) -> GetServiceGraphResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetServiceGraph", method: "XRay/GetServiceGraph", system: "aws-api", attributes: [("url.template", .Str("/ServiceGraph"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_graph_match(f) }, { res, mode => distilled.json_body<GetServiceGraphResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -960,6 +980,7 @@ pub fn get_time_series_service_statistics(req: GetTimeSeriesServiceStatisticsReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetTimeSeriesServiceStatistics", method: "XRay/GetTimeSeriesServiceStatistics", system: "aws-api", attributes: [("url.template", .Str("/TimeSeriesServiceStatistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_time_series_service_statistics_match(f) }, { res, mode => distilled.json_body<GetTimeSeriesServiceStatisticsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1048,7 @@ pub fn get_trace_graph(req: GetTraceGraphRequest) -> GetTraceGraphResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetTraceGraph", method: "XRay/GetTraceGraph", system: "aws-api", attributes: [("url.template", .Str("/TraceGraph"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trace_graph_match(f) }, { res, mode => distilled.json_body<GetTraceGraphResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1093,6 +1115,7 @@ pub fn get_trace_segment_destination(req: GetTraceSegmentDestinationRequest) -> 
     let target: str = "/GetTraceSegmentDestination"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetTraceSegmentDestination", method: "XRay/GetTraceSegmentDestination", system: "aws-api", attributes: [("url.template", .Str("/GetTraceSegmentDestination"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trace_segment_destination_match(f) }, { res, mode => distilled.json_body<GetTraceSegmentDestinationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1140,6 +1163,7 @@ pub fn get_trace_summaries(req: GetTraceSummariesRequest) -> GetTraceSummariesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.GetTraceSummaries", method: "XRay/GetTraceSummaries", system: "aws-api", attributes: [("url.template", .Str("/TraceSummaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trace_summaries_match(f) }, { res, mode => distilled.json_body<GetTraceSummariesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1230,7 @@ pub fn list_resource_policies(req: ListResourcePoliciesRequest) -> ListResourceP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.ListResourcePolicies", method: "XRay/ListResourcePolicies", system: "aws-api", attributes: [("url.template", .Str("/ListResourcePolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_policies_match(f) }, { res, mode => distilled.json_body<ListResourcePoliciesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1314,7 @@ pub fn list_retrieved_traces(req: ListRetrievedTracesRequest) -> ListRetrievedTr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.ListRetrievedTraces", method: "XRay/ListRetrievedTraces", system: "aws-api", attributes: [("url.template", .Str("/ListRetrievedTraces"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_retrieved_traces_match(f) }, { res, mode => distilled.json_body<ListRetrievedTracesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1326,6 +1352,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.ListTagsForResource", method: "XRay/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/ListTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1394,6 +1421,7 @@ pub fn put_encryption_config(req: PutEncryptionConfigRequest) -> PutEncryptionCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.PutEncryptionConfig", method: "XRay/PutEncryptionConfig", system: "aws-api", attributes: [("url.template", .Str("/PutEncryptionConfig"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_encryption_config_match(f) }, { res, mode => distilled.json_body<PutEncryptionConfigResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1437,6 +1465,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.PutResourcePolicy", method: "XRay/PutResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/PutResourcePolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1476,6 +1505,7 @@ pub fn put_telemetry_records(req: PutTelemetryRecordsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.PutTelemetryRecords", method: "XRay/PutTelemetryRecords", system: "aws-api", attributes: [("url.template", .Str("/TelemetryRecords"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_telemetry_records_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1572,7 @@ pub fn put_trace_segments(req: PutTraceSegmentsRequest) -> PutTraceSegmentsResul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.PutTraceSegments", method: "XRay/PutTraceSegments", system: "aws-api", attributes: [("url.template", .Str("/TraceSegments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_trace_segments_match(f) }, { res, mode => distilled.json_body<PutTraceSegmentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1590,6 +1621,7 @@ pub fn start_trace_retrieval(req: StartTraceRetrievalRequest) -> StartTraceRetri
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.StartTraceRetrieval", method: "XRay/StartTraceRetrieval", system: "aws-api", attributes: [("url.template", .Str("/StartTraceRetrieval"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_trace_retrieval_match(f) }, { res, mode => distilled.json_body<StartTraceRetrievalResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1628,6 +1660,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.TagResource", method: "XRay/TagResource", system: "aws-api", attributes: [("url.template", .Str("/TagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1699,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.UntagResource", method: "XRay/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/UntagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1703,6 +1737,7 @@ pub fn update_group(req: UpdateGroupRequest) -> UpdateGroupResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.UpdateGroup", method: "XRay/UpdateGroup", system: "aws-api", attributes: [("url.template", .Str("/UpdateGroup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_group_match(f) }, { res, mode => distilled.json_body<UpdateGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1742,6 +1777,7 @@ pub fn update_indexing_rule(req: UpdateIndexingRuleRequest) -> UpdateIndexingRul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.UpdateIndexingRule", method: "XRay/UpdateIndexingRule", system: "aws-api", attributes: [("url.template", .Str("/UpdateIndexingRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_indexing_rule_match(f) }, { res, mode => distilled.json_body<UpdateIndexingRuleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1776,6 +1812,7 @@ pub fn update_sampling_rule(req: UpdateSamplingRuleRequest) -> UpdateSamplingRul
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.UpdateSamplingRule", method: "XRay/UpdateSamplingRule", system: "aws-api", attributes: [("url.template", .Str("/UpdateSamplingRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sampling_rule_match(f) }, { res, mode => distilled.json_body<UpdateSamplingRuleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1814,6 +1851,7 @@ pub fn update_trace_segment_destination(req: UpdateTraceSegmentDestinationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "XRay.UpdateTraceSegmentDestination", method: "XRay/UpdateTraceSegmentDestination", system: "aws-api", attributes: [("url.template", .Str("/UpdateTraceSegmentDestination"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trace_segment_destination_match(f) }, { res, mode => distilled.json_body<UpdateTraceSegmentDestinationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

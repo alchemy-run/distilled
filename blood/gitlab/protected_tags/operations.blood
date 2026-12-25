@@ -26,6 +26,7 @@ pub fn create_project_protected_tag(req: CreateProjectProtectedTagRequest) -> AP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectProtectedTag", method: "GitLabProtectedTags/CreateProjectProtectedTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_tags")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_project_protected_tag(req: DeleteProjectProtectedTagRequest) -> ()
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectProtectedTag", method: "GitLabProtectedTags/DeleteProjectProtectedTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_tags/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn get_project_protected_tag(req: GetProjectProtectedTagRequest) -> APIEntit
     distilled.push_label(mut target, "name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectProtectedTag", method: "GitLabProtectedTags/GetProjectProtectedTag", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_tags/{name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesProtectedTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -87,6 +90,7 @@ priv fn get_project_protected_tags_linked(req: GetProjectProtectedTagsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectProtectedTags", method: "GitLabProtectedTags/GetProjectProtectedTags", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/protected_tags")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_protected_tags_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

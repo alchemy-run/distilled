@@ -32,6 +32,7 @@ pub fn create_egress_policy(req: CreateEgressPolicyRequest) -> CreateEgressPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.CreateEgressPolicy", method: "EgressPolicyService/CreateEgressPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.network.v1beta.EgressPolicyService/CreateEgressPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_egress_policy_match(f) }, { res, mode => distilled.json_body<CreateEgressPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn delete_egress_policy(req: DeleteEgressPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.DeleteEgressPolicy", method: "EgressPolicyService/DeleteEgressPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.network.v1beta.EgressPolicyService/DeleteEgressPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_egress_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn get_egress_policy(req: GetEgressPolicyRequest) -> GetEgressPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetEgressPolicy", method: "EgressPolicyService/GetEgressPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.network.v1beta.EgressPolicyService/GetEgressPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_egress_policy_match(f) }, { res, mode => distilled.json_body<GetEgressPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +151,7 @@ pub fn list_egress_policies(req: ListEgressPoliciesRequest) -> ListEgressPolicie
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.ListEgressPolicies", method: "EgressPolicyService/ListEgressPolicies", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.network.v1beta.EgressPolicyService/ListEgressPolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_egress_policies_match(f) }, { res, mode => distilled.json_body<ListEgressPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +193,7 @@ pub fn update_egress_policy(req: UpdateEgressPolicyRequest) -> UpdateEgressPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.UpdateEgressPolicy", method: "EgressPolicyService/UpdateEgressPolicy", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.network.v1beta.EgressPolicyService/UpdateEgressPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_egress_policy_match(f) }, { res, mode => distilled.json_body<UpdateEgressPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

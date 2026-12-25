@@ -24,6 +24,7 @@ pub fn cancel_registration_contact_update(req: CancelRegistrationContactUpdateRe
     target.push("/contacts/update-cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.CancelRegistrationContactUpdate", method: "Registrar/CancelRegistrationContactUpdate", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}/contacts/update-cancel")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CancelRegistrationContactUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn get_registration_contact(req: GetRegistrationContactRequest) -> GetRegist
     target.push("/contacts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRegistrationContact", method: "Registrar/GetRegistrationContact", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}/contacts")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRegistrationContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn get_registration_contact_update_status(req: GetRegistrationContactUpdateS
     target.push("/contacts/update-status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRegistrationContactUpdateStatus", method: "Registrar/GetRegistrationContactUpdateStatus", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}/contacts/update-status")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRegistrationContactUpdateStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -128,6 +131,7 @@ pub fn update_registration_contact(req: UpdateRegistrationContactRequest) -> Upd
     }
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateRegistrationContact", method: "Registrar/UpdateRegistrationContact", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/registrar/registrations/{domain_name}/contacts")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.domain_name", .Str(req.domain_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("domain_name", distilled.to_value(req.domain_name)), ("Prefer", distilled.told(req.prefer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateRegistrationContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

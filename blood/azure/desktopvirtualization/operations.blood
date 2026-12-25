@@ -29,6 +29,7 @@ pub fn app_attach_package_create_or_update(req: AppAttachPackageCreateOrUpdateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.AppAttachPackageCreateOrUpdate", method: "Desktopvirtualization/AppAttachPackageCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/appAttachPackages/{appAttachPackageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.app_attach_package_name", .Str(req.app_attach_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("appAttachPackageName", distilled.to_value(req.app_attach_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppAttachPackageCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn application_groups_create_or_update(req: ApplicationGroupsCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ApplicationGroupsCreateOrUpdate", method: "Desktopvirtualization/ApplicationGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationGroupsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn applications_create_or_update(req: ApplicationsCreateOrUpdateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ApplicationsCreateOrUpdate", method: "Desktopvirtualization/ApplicationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}/applications/{applicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone())), ("azure.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name)), ("applicationName", distilled.to_value(req.application_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn create_scaling_plan(req: CreateScalingPlanRequest) -> CreateScalingPlanRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.CreateScalingPlan", method: "Desktopvirtualization/CreateScalingPlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateScalingPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -151,6 +155,7 @@ pub fn create_scaling_plan_personal_schedule(req: CreateScalingPlanPersonalSched
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.CreateScalingPlanPersonalSchedule", method: "Desktopvirtualization/CreateScalingPlanPersonalSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/personalSchedules/{scalingPlanScheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone())), ("azure.scaling_plan_schedule_name", .Str(req.scaling_plan_schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("scalingPlanScheduleName", distilled.to_value(req.scaling_plan_schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateScalingPlanPersonalScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -179,6 +184,7 @@ pub fn create_scaling_plan_pooled_schedule(req: CreateScalingPlanPooledScheduleR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.CreateScalingPlanPooledSchedule", method: "Desktopvirtualization/CreateScalingPlanPooledSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/pooledSchedules/{scalingPlanScheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone())), ("azure.scaling_plan_schedule_name", .Str(req.scaling_plan_schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("scalingPlanScheduleName", distilled.to_value(req.scaling_plan_schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateScalingPlanPooledScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -199,6 +205,7 @@ pub fn delete_app_attach_package(req: DeleteAppAttachPackageRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteAppAttachPackage", method: "Desktopvirtualization/DeleteAppAttachPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/appAttachPackages/{appAttachPackageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.app_attach_package_name", .Str(req.app_attach_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("appAttachPackageName", distilled.to_value(req.app_attach_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -221,6 +228,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteApplication", method: "Desktopvirtualization/DeleteApplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}/applications/{applicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone())), ("azure.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name)), ("applicationName", distilled.to_value(req.application_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -241,6 +249,7 @@ pub fn delete_application_group(req: DeleteApplicationGroupRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteApplicationGroup", method: "Desktopvirtualization/DeleteApplicationGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -264,6 +273,7 @@ pub fn delete_host_pool(req: DeleteHostPoolRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteHostPool", method: "Desktopvirtualization/DeleteHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -286,6 +296,7 @@ pub fn delete_msix_package(req: DeleteMSIXPackageRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteMSIXPackage", method: "Desktopvirtualization/DeleteMSIXPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/msixPackages/{msixPackageFullName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.msix_package_full_name", .Str(req.msix_package_full_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("msixPackageFullName", distilled.to_value(req.msix_package_full_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -308,6 +319,7 @@ pub fn delete_private_endpoint_connection_by_host_pool(req: DeletePrivateEndpoin
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeletePrivateEndpointConnectionByHostPool", method: "Desktopvirtualization/DeletePrivateEndpointConnectionByHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -330,6 +342,7 @@ pub fn delete_private_endpoint_connection_by_workspace(req: DeletePrivateEndpoin
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeletePrivateEndpointConnectionByWorkspace", method: "Desktopvirtualization/DeletePrivateEndpointConnectionByWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -350,6 +363,7 @@ pub fn delete_scaling_plan(req: DeleteScalingPlanRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteScalingPlan", method: "Desktopvirtualization/DeleteScalingPlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -372,6 +386,7 @@ pub fn delete_scaling_plan_personal_schedule(req: DeleteScalingPlanPersonalSched
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteScalingPlanPersonalSchedule", method: "Desktopvirtualization/DeleteScalingPlanPersonalSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/personalSchedules/{scalingPlanScheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone())), ("azure.scaling_plan_schedule_name", .Str(req.scaling_plan_schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("scalingPlanScheduleName", distilled.to_value(req.scaling_plan_schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -394,6 +409,7 @@ pub fn delete_scaling_plan_pooled_schedule(req: DeleteScalingPlanPooledScheduleR
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteScalingPlanPooledSchedule", method: "Desktopvirtualization/DeleteScalingPlanPooledSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/pooledSchedules/{scalingPlanScheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone())), ("azure.scaling_plan_schedule_name", .Str(req.scaling_plan_schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("scalingPlanScheduleName", distilled.to_value(req.scaling_plan_schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -419,6 +435,7 @@ pub fn delete_session_host(req: DeleteSessionHostRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteSessionHost", method: "Desktopvirtualization/DeleteSessionHost", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/sessionHosts/{sessionHostName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.session_host_name", .Str(req.session_host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("sessionHostName", distilled.to_value(req.session_host_name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -446,6 +463,7 @@ pub fn delete_user_session(req: DeleteUserSessionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteUserSession", method: "Desktopvirtualization/DeleteUserSession", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/sessionHosts/{sessionHostName}/userSessions/{userSessionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.session_host_name", .Str(req.session_host_name.clone())), ("azure.user_session_id", .Str(req.user_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("sessionHostName", distilled.to_value(req.session_host_name)), ("userSessionId", distilled.to_value(req.user_session_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -466,6 +484,7 @@ pub fn delete_workspace(req: DeleteWorkspaceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DeleteWorkspace", method: "Desktopvirtualization/DeleteWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -491,6 +510,7 @@ pub fn disconnect_user_session(req: DisconnectUserSessionRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.DisconnectUserSession", method: "Desktopvirtualization/DisconnectUserSession", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/sessionHosts/{sessionHostName}/userSessions/{userSessionId}/disconnect")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.session_host_name", .Str(req.session_host_name.clone())), ("azure.user_session_id", .Str(req.user_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("sessionHostName", distilled.to_value(req.session_host_name)), ("userSessionId", distilled.to_value(req.user_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -511,6 +531,7 @@ pub fn get_app_attach_package(req: GetAppAttachPackageRequest) -> GetAppAttachPa
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetAppAttachPackage", method: "Desktopvirtualization/GetAppAttachPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/appAttachPackages/{appAttachPackageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.app_attach_package_name", .Str(req.app_attach_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("appAttachPackageName", distilled.to_value(req.app_attach_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAppAttachPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -533,6 +554,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetApplication", method: "Desktopvirtualization/GetApplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}/applications/{applicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone())), ("azure.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name)), ("applicationName", distilled.to_value(req.application_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -553,6 +575,7 @@ pub fn get_application_group(req: GetApplicationGroupRequest) -> GetApplicationG
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetApplicationGroup", method: "Desktopvirtualization/GetApplicationGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApplicationGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -575,6 +598,7 @@ pub fn get_desktop(req: GetDesktopRequest) -> GetDesktopResponse
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetDesktop", method: "Desktopvirtualization/GetDesktop", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}/desktops/{desktopName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone())), ("azure.desktop_name", .Str(req.desktop_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name)), ("desktopName", distilled.to_value(req.desktop_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDesktopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -595,6 +619,7 @@ pub fn get_host_pool(req: GetHostPoolRequest) -> GetHostPoolResponse
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetHostPool", method: "Desktopvirtualization/GetHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name))], [], ["ssoClientSecretKeyVaultPath", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHostPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -616,6 +641,7 @@ pub fn get_host_pool_registration_token(req: GetHostPoolRegistrationTokenRequest
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetHostPoolRegistrationToken", method: "Desktopvirtualization/GetHostPoolRegistrationToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/retrieveRegistrationToken")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -638,6 +664,7 @@ pub fn get_msix_package(req: GetMSIXPackageRequest) -> GetMSIXPackageResponse
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetMSIXPackage", method: "Desktopvirtualization/GetMSIXPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/msixPackages/{msixPackageFullName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.msix_package_full_name", .Str(req.msix_package_full_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("msixPackageFullName", distilled.to_value(req.msix_package_full_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMSIXPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -660,6 +687,7 @@ pub fn get_private_endpoint_connection_by_host_pool(req: GetPrivateEndpointConne
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetPrivateEndpointConnectionByHostPool", method: "Desktopvirtualization/GetPrivateEndpointConnectionByHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionByHostPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -682,6 +710,7 @@ pub fn get_private_endpoint_connection_by_workspace(req: GetPrivateEndpointConne
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetPrivateEndpointConnectionByWorkspace", method: "Desktopvirtualization/GetPrivateEndpointConnectionByWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionByWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -702,6 +731,7 @@ pub fn get_scaling_plan(req: GetScalingPlanRequest) -> GetScalingPlanResponse
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetScalingPlan", method: "Desktopvirtualization/GetScalingPlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScalingPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -724,6 +754,7 @@ pub fn get_scaling_plan_personal_schedule(req: GetScalingPlanPersonalScheduleReq
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetScalingPlanPersonalSchedule", method: "Desktopvirtualization/GetScalingPlanPersonalSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/personalSchedules/{scalingPlanScheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone())), ("azure.scaling_plan_schedule_name", .Str(req.scaling_plan_schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("scalingPlanScheduleName", distilled.to_value(req.scaling_plan_schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScalingPlanPersonalScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -746,6 +777,7 @@ pub fn get_scaling_plan_pooled_schedule(req: GetScalingPlanPooledScheduleRequest
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetScalingPlanPooledSchedule", method: "Desktopvirtualization/GetScalingPlanPooledSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/pooledSchedules/{scalingPlanScheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone())), ("azure.scaling_plan_schedule_name", .Str(req.scaling_plan_schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("scalingPlanScheduleName", distilled.to_value(req.scaling_plan_schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScalingPlanPooledScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -768,6 +800,7 @@ pub fn get_session_host(req: GetSessionHostRequest) -> GetSessionHostResponse
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetSessionHost", method: "Desktopvirtualization/GetSessionHost", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/sessionHosts/{sessionHostName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.session_host_name", .Str(req.session_host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("sessionHostName", distilled.to_value(req.session_host_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSessionHostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -792,6 +825,7 @@ pub fn get_user_session(req: GetUserSessionRequest) -> GetUserSessionResponse
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetUserSession", method: "Desktopvirtualization/GetUserSession", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/sessionHosts/{sessionHostName}/userSessions/{userSessionId}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.session_host_name", .Str(req.session_host_name.clone())), ("azure.user_session_id", .Str(req.user_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("sessionHostName", distilled.to_value(req.session_host_name)), ("userSessionId", distilled.to_value(req.user_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetUserSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -812,6 +846,7 @@ pub fn get_workspace(req: GetWorkspaceRequest) -> GetWorkspaceResponse
     distilled.push_query(mut target, "api-version", "2026-04-16")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Desktopvirtualization.GetWorkspace", method: "Desktopvirtualization/GetWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -845,6 +880,7 @@ pub fn host_pools_create_or_update(req: HostPoolsCreateOrUpdateRequest) -> HostP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.HostPoolsCreateOrUpdate", method: "Desktopvirtualization/HostPoolsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name))], ["ssoClientSecretKeyVaultPath", "token"], ["ssoClientSecretKeyVaultPath", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HostPoolsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -874,6 +910,7 @@ pub fn import_app_attach_package_info(req: ImportAppAttachPackageInfoRequest) ->
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ImportAppAttachPackageInfo", method: "Desktopvirtualization/ImportAppAttachPackageInfo", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/importAppAttachPackageInfo")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppAttachPackageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -931,6 +968,7 @@ pub fn list_app_attach_package_by_resource_group(req: ListAppAttachPackageByReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListAppAttachPackageByResourceGroup", method: "Desktopvirtualization/ListAppAttachPackageByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/appAttachPackages")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppAttachPackageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -986,6 +1024,7 @@ pub fn list_app_attach_package_by_subscription(req: ListAppAttachPackageBySubscr
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListAppAttachPackageBySubscription", method: "Desktopvirtualization/ListAppAttachPackageBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DesktopVirtualization/appAttachPackages")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AppAttachPackageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1052,6 +1091,7 @@ pub fn list_application_group_by_resource_group(req: ListApplicationGroupByResou
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListApplicationGroupByResourceGroup", method: "Desktopvirtualization/ListApplicationGroupByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationGroupList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1107,6 +1147,7 @@ pub fn list_application_group_by_subscription(req: ListApplicationGroupBySubscri
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListApplicationGroupBySubscription", method: "Desktopvirtualization/ListApplicationGroupBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DesktopVirtualization/applicationGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationGroupList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1172,6 +1213,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ApplicationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListApplications", method: "Desktopvirtualization/ListApplications", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}/applications")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplicationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1237,6 +1279,7 @@ pub fn list_desktops(req: ListDesktopsRequest) -> DesktopList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListDesktops", method: "Desktopvirtualization/ListDesktops", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}/desktops")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DesktopList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1300,6 +1343,7 @@ pub fn list_host_pool_by_resource_group(req: ListHostPoolByResourceGroupRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListHostPoolByResourceGroup", method: "Desktopvirtualization/ListHostPoolByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], ["ssoClientSecretKeyVaultPath", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HostPoolList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1356,6 +1400,7 @@ pub fn list_host_pool_registration_tokens(req: ListHostPoolRegistrationTokensReq
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListHostPoolRegistrationTokens", method: "Desktopvirtualization/ListHostPoolRegistrationTokens", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/listRegistrationTokens")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("nextLink", distilled.told(req.next_link))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistrationTokenList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1417,6 +1462,7 @@ pub fn list_host_pools(req: ListHostPoolsRequest) -> HostPoolList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListHostPools", method: "Desktopvirtualization/ListHostPools", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DesktopVirtualization/hostPools")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], ["ssoClientSecretKeyVaultPath", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HostPoolList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1482,6 +1528,7 @@ pub fn list_msix_packages(req: ListMSIXPackagesRequest) -> MSIXPackageList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListMSIXPackages", method: "Desktopvirtualization/ListMSIXPackages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/msixPackages")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MSIXPackageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1532,6 +1579,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ResourceProviderOperationL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListOperations", method: "Desktopvirtualization/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.DesktopVirtualization/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceProviderOperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1597,6 +1645,7 @@ pub fn list_private_endpoint_connection_by_host_pool(req: ListPrivateEndpointCon
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListPrivateEndpointConnectionByHostPool", method: "Desktopvirtualization/ListPrivateEndpointConnectionByHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResultWithSystemData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1653,6 +1702,7 @@ pub fn list_private_endpoint_connection_by_workspace(req: ListPrivateEndpointCon
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListPrivateEndpointConnectionByWorkspace", method: "Desktopvirtualization/ListPrivateEndpointConnectionByWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResultWithSystemData>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1718,6 +1768,7 @@ pub fn list_private_link_resource_by_host_pool(req: ListPrivateLinkResourceByHos
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListPrivateLinkResourceByHostPool", method: "Desktopvirtualization/ListPrivateLinkResourceByHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1783,6 +1834,7 @@ pub fn list_private_link_resource_by_workspace(req: ListPrivateLinkResourceByWor
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListPrivateLinkResourceByWorkspace", method: "Desktopvirtualization/ListPrivateLinkResourceByWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1848,6 +1900,7 @@ pub fn list_scaling_plan_by_host_pool(req: ListScalingPlanByHostPoolRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListScalingPlanByHostPool", method: "Desktopvirtualization/ListScalingPlanByHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/scalingPlans")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScalingPlanList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1911,6 +1964,7 @@ pub fn list_scaling_plan_by_resource_group(req: ListScalingPlanByResourceGroupRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListScalingPlanByResourceGroup", method: "Desktopvirtualization/ListScalingPlanByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScalingPlanList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1972,6 +2026,7 @@ pub fn list_scaling_plan_by_subscription(req: ListScalingPlanBySubscriptionReque
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListScalingPlanBySubscription", method: "Desktopvirtualization/ListScalingPlanBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DesktopVirtualization/scalingPlans")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScalingPlanList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2037,6 +2092,7 @@ pub fn list_scaling_plan_personal_schedules(req: ListScalingPlanPersonalSchedule
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListScalingPlanPersonalSchedules", method: "Desktopvirtualization/ListScalingPlanPersonalSchedules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/personalSchedules")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScalingPlanPersonalScheduleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2102,6 +2158,7 @@ pub fn list_scaling_plan_pooled_schedules(req: ListScalingPlanPooledSchedulesReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListScalingPlanPooledSchedules", method: "Desktopvirtualization/ListScalingPlanPooledSchedules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/pooledSchedules")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScalingPlanPooledScheduleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2167,6 +2224,7 @@ pub fn list_session_hosts(req: ListSessionHostsRequest) -> SessionHostList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListSessionHosts", method: "Desktopvirtualization/ListSessionHosts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/sessionHosts")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SessionHostList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2232,6 +2290,7 @@ pub fn list_start_menu_items(req: ListStartMenuItemsRequest) -> StartMenuItemLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListStartMenuItems", method: "Desktopvirtualization/ListStartMenuItems", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}/startMenuItems")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StartMenuItemList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2300,6 +2359,7 @@ pub fn list_user_session_by_host_pool(req: ListUserSessionByHostPoolRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListUserSessionByHostPool", method: "Desktopvirtualization/ListUserSessionByHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/userSessions")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("$$filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserSessionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2367,6 +2427,7 @@ pub fn list_user_sessions(req: ListUserSessionsRequest) -> UserSessionList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListUserSessions", method: "Desktopvirtualization/ListUserSessions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/sessionHosts/{sessionHostName}/userSessions")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.session_host_name", .Str(req.session_host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("sessionHostName", distilled.to_value(req.session_host_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UserSessionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2430,6 +2491,7 @@ pub fn list_workspace_by_resource_group(req: ListWorkspaceByResourceGroupRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListWorkspaceByResourceGroup", method: "Desktopvirtualization/ListWorkspaceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("pageSize", distilled.told(req.page_size)), ("isDescending", distilled.told(req.is_descending)), ("initialSkip", distilled.told(req.initial_skip)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2482,6 +2544,7 @@ pub fn list_workspace_by_subscription(req: ListWorkspaceBySubscriptionRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.ListWorkspaceBySubscription", method: "Desktopvirtualization/ListWorkspaceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.DesktopVirtualization/workspaces")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspaceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2545,6 +2608,7 @@ pub fn msix_images_expand(req: MsixImagesExpandRequest) -> ExpandMsixImageList
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-16")? }
     let op = described(distilled.Operation { name: "Desktopvirtualization.MsixImagesExpand", method: "Desktopvirtualization/MsixImagesExpand", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/expandMsixImage")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExpandMsixImageList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2607,6 +2671,7 @@ pub fn msix_packages_create_or_update(req: MSIXPackagesCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.MSIXPackagesCreateOrUpdate", method: "Desktopvirtualization/MSIXPackagesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/msixPackages/{msixPackageFullName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.msix_package_full_name", .Str(req.msix_package_full_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("msixPackageFullName", distilled.to_value(req.msix_package_full_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MSIXPackagesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2639,6 +2704,7 @@ pub fn send_user_session_message(req: SendUserSessionMessageRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.SendUserSessionMessage", method: "Desktopvirtualization/SendUserSessionMessage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/sessionHosts/{sessionHostName}/userSessions/{userSessionId}/sendMessage")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.session_host_name", .Str(req.session_host_name.clone())), ("azure.user_session_id", .Str(req.user_session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("sessionHostName", distilled.to_value(req.session_host_name)), ("userSessionId", distilled.to_value(req.user_session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2666,6 +2732,7 @@ pub fn update_app_attach_package(req: UpdateAppAttachPackageRequest) -> UpdateAp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateAppAttachPackage", method: "Desktopvirtualization/UpdateAppAttachPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/appAttachPackages/{appAttachPackageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.app_attach_package_name", .Str(req.app_attach_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("appAttachPackageName", distilled.to_value(req.app_attach_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAppAttachPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2694,6 +2761,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateApplication", method: "Desktopvirtualization/UpdateApplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}/applications/{applicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone())), ("azure.application_name", .Str(req.application_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name)), ("applicationName", distilled.to_value(req.application_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2721,6 +2789,7 @@ pub fn update_application_group(req: UpdateApplicationGroupRequest) -> UpdateApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateApplicationGroup", method: "Desktopvirtualization/UpdateApplicationGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateApplicationGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2749,6 +2818,7 @@ pub fn update_desktop(req: UpdateDesktopRequest) -> UpdateDesktopResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateDesktop", method: "Desktopvirtualization/UpdateDesktop", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/applicationGroups/{applicationGroupName}/desktops/{desktopName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.application_group_name", .Str(req.application_group_name.clone())), ("azure.desktop_name", .Str(req.desktop_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("applicationGroupName", distilled.to_value(req.application_group_name)), ("desktopName", distilled.to_value(req.desktop_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateDesktopResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2777,6 +2847,7 @@ pub fn update_host_pool(req: UpdateHostPoolRequest) -> UpdateHostPoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateHostPool", method: "Desktopvirtualization/UpdateHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name))], ["ssoClientSecretKeyVaultPath"], ["ssoClientSecretKeyVaultPath", "token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateHostPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2805,6 +2876,7 @@ pub fn update_msix_package(req: UpdateMSIXPackageRequest) -> UpdateMSIXPackageRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateMSIXPackage", method: "Desktopvirtualization/UpdateMSIXPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/msixPackages/{msixPackageFullName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.msix_package_full_name", .Str(req.msix_package_full_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("msixPackageFullName", distilled.to_value(req.msix_package_full_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateMSIXPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2833,6 +2905,7 @@ pub fn update_private_endpoint_connection_by_host_pool(req: UpdatePrivateEndpoin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdatePrivateEndpointConnectionByHostPool", method: "Desktopvirtualization/UpdatePrivateEndpointConnectionByHostPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdatePrivateEndpointConnectionByHostPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2861,6 +2934,7 @@ pub fn update_private_endpoint_connection_by_workspace(req: UpdatePrivateEndpoin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdatePrivateEndpointConnectionByWorkspace", method: "Desktopvirtualization/UpdatePrivateEndpointConnectionByWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdatePrivateEndpointConnectionByWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2888,6 +2962,7 @@ pub fn update_scaling_plan(req: UpdateScalingPlanRequest) -> UpdateScalingPlanRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateScalingPlan", method: "Desktopvirtualization/UpdateScalingPlan", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateScalingPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2916,6 +2991,7 @@ pub fn update_scaling_plan_personal_schedule(req: UpdateScalingPlanPersonalSched
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateScalingPlanPersonalSchedule", method: "Desktopvirtualization/UpdateScalingPlanPersonalSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/personalSchedules/{scalingPlanScheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone())), ("azure.scaling_plan_schedule_name", .Str(req.scaling_plan_schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("scalingPlanScheduleName", distilled.to_value(req.scaling_plan_schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateScalingPlanPersonalScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2944,6 +3020,7 @@ pub fn update_scaling_plan_pooled_schedule(req: UpdateScalingPlanPooledScheduleR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateScalingPlanPooledSchedule", method: "Desktopvirtualization/UpdateScalingPlanPooledSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/scalingPlans/{scalingPlanName}/pooledSchedules/{scalingPlanScheduleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.scaling_plan_name", .Str(req.scaling_plan_name.clone())), ("azure.scaling_plan_schedule_name", .Str(req.scaling_plan_schedule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("scalingPlanName", distilled.to_value(req.scaling_plan_name)), ("scalingPlanScheduleName", distilled.to_value(req.scaling_plan_schedule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateScalingPlanPooledScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2975,6 +3052,7 @@ pub fn update_session_host(req: UpdateSessionHostRequest) -> UpdateSessionHostRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateSessionHost", method: "Desktopvirtualization/UpdateSessionHost", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/hostPools/{hostPoolName}/sessionHosts/{sessionHostName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.host_pool_name", .Str(req.host_pool_name.clone())), ("azure.session_host_name", .Str(req.session_host_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hostPoolName", distilled.to_value(req.host_pool_name)), ("sessionHostName", distilled.to_value(req.session_host_name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateSessionHostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3002,6 +3080,7 @@ pub fn update_workspace(req: UpdateWorkspaceRequest) -> UpdateWorkspaceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.UpdateWorkspace", method: "Desktopvirtualization/UpdateWorkspace", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateWorkspaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3035,6 +3114,7 @@ pub fn workspaces_create_or_update(req: WorkspacesCreateOrUpdateRequest) -> Work
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Desktopvirtualization.WorkspacesCreateOrUpdate", method: "Desktopvirtualization/WorkspacesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.DesktopVirtualization/workspaces/{workspaceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.DesktopVirtualization")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.workspace_name", .Str(req.workspace_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("workspaceName", distilled.to_value(req.workspace_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkspacesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

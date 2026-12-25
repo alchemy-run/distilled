@@ -39,6 +39,7 @@ pub fn cancel_admin_projects_locations_operations(req: CancelAdminProjectsLocati
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.CancelAdminProjectsLocationsOperations", method: "pubsublite/CancelAdminProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_admin_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -79,6 +80,7 @@ pub fn commit_cursor_cursor_projects_locations_subscriptions(req: CommitCursorCu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.CommitCursorCursorProjectsLocationsSubscriptions", method: "pubsublite/CommitCursorCursorProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/cursor/{+subscription}:commitCursor")), ("gcp.subscription", .Str(req.subscription.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subscription", distilled.to_value(req.subscription))], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_cursor_cursor_projects_locations_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn compute_head_cursor_topic_stats_projects_locations_topics(req: ComputeHea
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.ComputeHeadCursorTopicStatsProjectsLocationsTopics", method: "pubsublite/ComputeHeadCursorTopicStatsProjectsLocationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/topicStats/{+topic}:computeHeadCursor")), ("gcp.topic", .Str(req.topic.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("topic", distilled.to_value(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_head_cursor_topic_stats_projects_locations_topics_match(f) }, { res, mode => distilled.json_body<ComputeHeadCursorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn compute_message_stats_topic_stats_projects_locations_topics(req: ComputeM
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.ComputeMessageStatsTopicStatsProjectsLocationsTopics", method: "pubsublite/ComputeMessageStatsTopicStatsProjectsLocationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/topicStats/{+topic}:computeMessageStats")), ("gcp.topic", .Str(req.topic.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("topic", distilled.to_value(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_message_stats_topic_stats_projects_locations_topics_match(f) }, { res, mode => distilled.json_body<ComputeMessageStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +206,7 @@ pub fn compute_time_cursor_topic_stats_projects_locations_topics(req: ComputeTim
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.ComputeTimeCursorTopicStatsProjectsLocationsTopics", method: "pubsublite/ComputeTimeCursorTopicStatsProjectsLocationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/topicStats/{+topic}:computeTimeCursor")), ("gcp.topic", .Str(req.topic.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("topic", distilled.to_value(req.topic))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_time_cursor_topic_stats_projects_locations_topics_match(f) }, { res, mode => distilled.json_body<ComputeTimeCursorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +251,7 @@ pub fn create_admin_projects_locations_reservations(req: CreateAdminProjectsLoca
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.CreateAdminProjectsLocationsReservations", method: "pubsublite/CreateAdminProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+parent}/reservations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("reservationId", distilled.told(req.reservation_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_admin_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -296,6 +302,7 @@ pub fn create_admin_projects_locations_subscriptions(req: CreateAdminProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.CreateAdminProjectsLocationsSubscriptions", method: "pubsublite/CreateAdminProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+parent}/subscriptions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("subscriptionId", distilled.told(req.subscription_id)), ("skipBacklog", distilled.told(req.skip_backlog))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_admin_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +350,7 @@ pub fn create_admin_projects_locations_topics(req: CreateAdminProjectsLocationsT
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.CreateAdminProjectsLocationsTopics", method: "pubsublite/CreateAdminProjectsLocationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+parent}/topics")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("topicId", distilled.told(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_admin_projects_locations_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +386,7 @@ pub fn delete_admin_projects_locations_operations(req: DeleteAdminProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Pubsublite.DeleteAdminProjectsLocationsOperations", method: "pubsublite/DeleteAdminProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admin_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +419,7 @@ pub fn delete_admin_projects_locations_reservations(req: DeleteAdminProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Pubsublite.DeleteAdminProjectsLocationsReservations", method: "pubsublite/DeleteAdminProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admin_projects_locations_reservations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +452,7 @@ pub fn delete_admin_projects_locations_subscriptions(req: DeleteAdminProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Pubsublite.DeleteAdminProjectsLocationsSubscriptions", method: "pubsublite/DeleteAdminProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admin_projects_locations_subscriptions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -474,6 +485,7 @@ pub fn delete_admin_projects_locations_topics(req: DeleteAdminProjectsLocationsT
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Pubsublite.DeleteAdminProjectsLocationsTopics", method: "pubsublite/DeleteAdminProjectsLocationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_admin_projects_locations_topics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -505,6 +517,7 @@ pub fn get_admin_projects_locations_operations(req: GetAdminProjectsLocationsOpe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.GetAdminProjectsLocationsOperations", method: "pubsublite/GetAdminProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_admin_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +546,7 @@ pub fn get_admin_projects_locations_reservations(req: GetAdminProjectsLocationsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.GetAdminProjectsLocationsReservations", method: "pubsublite/GetAdminProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_admin_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +575,7 @@ pub fn get_admin_projects_locations_subscriptions(req: GetAdminProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.GetAdminProjectsLocationsSubscriptions", method: "pubsublite/GetAdminProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_admin_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -589,6 +604,7 @@ pub fn get_admin_projects_locations_topics(req: GetAdminProjectsLocationsTopicsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.GetAdminProjectsLocationsTopics", method: "pubsublite/GetAdminProjectsLocationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_admin_projects_locations_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +634,7 @@ pub fn get_partitions_admin_projects_locations_topics(req: GetPartitionsAdminPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.GetPartitionsAdminProjectsLocationsTopics", method: "pubsublite/GetPartitionsAdminProjectsLocationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}/partitions")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_partitions_admin_projects_locations_topics_match(f) }, { res, mode => distilled.json_body<TopicPartitions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +677,7 @@ pub fn list_admin_projects_locations_operations(req: ListAdminProjectsLocationsO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.ListAdminProjectsLocationsOperations", method: "pubsublite/ListAdminProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_admin_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -711,6 +729,7 @@ pub fn list_admin_projects_locations_reservations(req: ListAdminProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.ListAdminProjectsLocationsReservations", method: "pubsublite/ListAdminProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+parent}/reservations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_admin_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<ListReservationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +781,7 @@ pub fn list_admin_projects_locations_reservations_topics(req: ListAdminProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.ListAdminProjectsLocationsReservationsTopics", method: "pubsublite/ListAdminProjectsLocationsReservationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}/topics")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_admin_projects_locations_reservations_topics_match(f) }, { res, mode => distilled.json_body<ListReservationTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -813,6 +833,7 @@ pub fn list_admin_projects_locations_subscriptions(req: ListAdminProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.ListAdminProjectsLocationsSubscriptions", method: "pubsublite/ListAdminProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+parent}/subscriptions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_admin_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -864,6 +885,7 @@ pub fn list_admin_projects_locations_topics(req: ListAdminProjectsLocationsTopic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.ListAdminProjectsLocationsTopics", method: "pubsublite/ListAdminProjectsLocationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+parent}/topics")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_admin_projects_locations_topics_match(f) }, { res, mode => distilled.json_body<ListTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +937,7 @@ pub fn list_admin_projects_locations_topics_subscriptions(req: ListAdminProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.ListAdminProjectsLocationsTopicsSubscriptions", method: "pubsublite/ListAdminProjectsLocationsTopicsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}/subscriptions")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_admin_projects_locations_topics_subscriptions_match(f) }, { res, mode => distilled.json_body<ListTopicSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +989,7 @@ pub fn list_cursor_projects_locations_subscriptions_cursors(req: ListCursorProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pubsublite.ListCursorProjectsLocationsSubscriptionsCursors", method: "pubsublite/ListCursorProjectsLocationsSubscriptionsCursors", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/cursor/{+parent}/cursors")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cursor_projects_locations_subscriptions_cursors_match(f) }, { res, mode => distilled.json_body<ListPartitionCursorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1045,7 @@ pub fn patch_admin_projects_locations_reservations(req: PatchAdminProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.PatchAdminProjectsLocationsReservations", method: "pubsublite/PatchAdminProjectsLocationsReservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admin_projects_locations_reservations_match(f) }, { res, mode => distilled.json_body<Reservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1064,6 +1089,7 @@ pub fn patch_admin_projects_locations_subscriptions(req: PatchAdminProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.PatchAdminProjectsLocationsSubscriptions", method: "pubsublite/PatchAdminProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admin_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<Subscription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1107,6 +1133,7 @@ pub fn patch_admin_projects_locations_topics(req: PatchAdminProjectsLocationsTop
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.PatchAdminProjectsLocationsTopics", method: "pubsublite/PatchAdminProjectsLocationsTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_admin_projects_locations_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1158,6 +1185,7 @@ pub fn seek_admin_projects_locations_subscriptions(req: SeekAdminProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Pubsublite.SeekAdminProjectsLocationsSubscriptions", method: "pubsublite/SeekAdminProjectsLocationsSubscriptions", system: "gcp-api", attributes: [("gcp.client.service", .Str("pubsublite")), ("url.template", .Str("v1/admin/{+name}:seek")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => seek_admin_projects_locations_subscriptions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

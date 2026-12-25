@@ -40,6 +40,7 @@ pub fn create_cashback_rule(req: CreateCashbackRuleRequest) -> CashbackRule
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateCashbackRule", method: "CashbackRules/CreateCashbackRule", system: "whop-api", attributes: [("url.template", .Str("/cashback_rule"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cashback_rule_match(f) }, { res, mode => distilled.json_body<CashbackRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn list_cashback_rules(req: ListCashbackRulesRequest) -> ListCashbackRulesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListCashbackRules", method: "CashbackRules/ListCashbackRules", system: "whop-api", attributes: [("url.template", .Str("/cashback_rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cashback_rules_match(f) }, { res, mode => distilled.json_body<ListCashbackRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +163,7 @@ pub fn payout_cashback_rules(req: PayoutCashbackRulesRequest) -> CashbackPayout
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.PayoutCashbackRules", method: "CashbackRules/PayoutCashbackRules", system: "whop-api", attributes: [("url.template", .Str("/cashback_rules/payout"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => payout_cashback_rules_match(f) }, { res, mode => distilled.json_body<CashbackPayout>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +203,7 @@ pub fn update_cashback_rule(req: UpdateCashbackRuleRequest) -> CashbackRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateCashbackRule", method: "CashbackRules/UpdateCashbackRule", system: "whop-api", attributes: [("url.template", .Str("/cashback_rules/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cashback_rule_match(f) }, { res, mode => distilled.json_body<CashbackRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

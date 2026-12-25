@@ -31,6 +31,7 @@ pub fn change_ftp_account_password(req: ChangeFtpAccountPasswordRequest) -> FtpA
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ChangeFtpAccountPassword", method: "WebhostingFtpAccountV1/ChangeFtpAccountPassword", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("username", distilled.to_value(req.username))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<FtpAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn create_ftp_account(req: CreateFtpAccountRequest) -> FtpAccount
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateFtpAccount", method: "WebhostingFtpAccountV1/CreateFtpAccount", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<FtpAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -97,6 +99,7 @@ pub fn list_ftp_accounts(req: ListFtpAccountsRequest) -> ListFtpAccountsResponse
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListFtpAccounts", method: "WebhostingFtpAccountV1/ListFtpAccounts", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("order_by", distilled.told(req.order_by)), ("domain", distilled.told(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListFtpAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -155,6 +158,7 @@ pub fn remove_ftp_account(req: RemoveFtpAccountRequest) -> FtpAccount
         distilled.set_fact(mut facts, "scaleway.region", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.RemoveFtpAccount", method: "WebhostingFtpAccountV1/RemoveFtpAccount", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("region", distilled.told(req.r#region)), ("hosting_id", distilled.to_value(req.hosting_id)), ("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<FtpAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

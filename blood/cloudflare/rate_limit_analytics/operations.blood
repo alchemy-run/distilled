@@ -22,6 +22,7 @@ pub fn get_rate_limit_analytics(req: GetRateLimitAnalyticsRequest) -> GetRateLim
     distilled.push_query(mut target, "time_delta", "${req.time_delta}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetRateLimitAnalytics", method: "RateLimitAnalytics/GetRateLimitAnalytics", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/rate_limit_analytics")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("since", distilled.to_value(req.since)), ("until", distilled.to_value(req.until)), ("time_delta", distilled.to_value(req.time_delta))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetRateLimitAnalyticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -34,6 +34,7 @@ pub fn create_repository_snapshot(req: CreateRepositorySnapshotRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateRepositorySnapshot", method: "DependencyGraph/CreateRepositorySnapshot", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependency-graph/snapshots")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CreateRepositorySnapshotResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -58,6 +59,7 @@ pub fn diff_range(req: DiffRangeRequest) -> Vec<DependencyGraphDiffItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.DiffRange", method: "DependencyGraph/DiffRange", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependency-graph/compare/{basehead}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.basehead", .Str(req.basehead.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("basehead", distilled.to_value(req.basehead)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<Vec<DependencyGraphDiffItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn fetch_sbom_report(req: FetchSbomReportRequest) -> ()
     distilled.push_label(mut target, "sbom_uuid", req.sbom_uuid)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.FetchSbomReport", method: "DependencyGraph/FetchSbomReport", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependency-graph/sbom/fetch-report/{sbom_uuid}")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone())), ("github.sbom_uuid", .Str(req.sbom_uuid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo)), ("sbom_uuid", distilled.to_value(req.sbom_uuid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn generate_sbom_report(req: GenerateSbomReportRequest) -> GenerateSbomRepor
     target.push("/dependency-graph/sbom/generate-report")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GenerateSbomReport", method: "DependencyGraph/GenerateSbomReport", system: "github-api", attributes: [("url.template", .Str("/repos/{owner}/{repo}/dependency-graph/sbom/generate-report")), ("github.owner", .Str(req.owner.clone())), ("github.repo", .Str(req.repo.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("owner", distilled.to_value(req.owner)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GenerateSbomReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

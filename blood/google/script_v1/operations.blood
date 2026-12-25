@@ -33,6 +33,7 @@ pub fn create_projects(req: CreateProjectsRequest) -> Project
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Script.CreateProjects", method: "script/CreateProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn create_projects_deployments(req: CreateProjectsDeploymentsRequest) -> Dep
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Script.CreateProjectsDeployments", method: "script/CreateProjectsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/deployments")), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptId", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_deployments_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -115,6 +117,7 @@ pub fn create_projects_versions(req: CreateProjectsVersionsRequest) -> Version
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Script.CreateProjectsVersions", method: "script/CreateProjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/versions")), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptId", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +152,7 @@ pub fn delete_projects_deployments(req: DeleteProjectsDeploymentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Script.DeleteProjectsDeployments", method: "script/DeleteProjectsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/deployments/{deploymentId}")), ("gcp.script_id", .Str(req.script_id.clone())), ("gcp.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptId", distilled.to_value(req.script_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_deployments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +188,7 @@ pub fn get_content_projects(req: GetContentProjectsRequest) -> Content
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Script.GetContentProjects", method: "script/GetContentProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/content")), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptId", distilled.to_value(req.script_id)), ("versionNumber", distilled.told(req.version_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_content_projects_match(f) }, { res, mode => distilled.json_body<Content>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn get_metrics_projects(req: GetMetricsProjectsRequest) -> Metrics
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Script.GetMetricsProjects", method: "script/GetMetricsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/metrics")), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("metricsGranularity", distilled.told(req.metrics_granularity)), ("metricsFilter.deploymentId", distilled.told(req.metrics_filter_deployment_id)), ("scriptId", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metrics_projects_match(f) }, { res, mode => distilled.json_body<Metrics>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +253,7 @@ pub fn get_projects(req: GetProjectsRequest) -> Project
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Script.GetProjects", method: "script/GetProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}")), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptId", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_match(f) }, { res, mode => distilled.json_body<Project>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +284,7 @@ pub fn get_projects_deployments(req: GetProjectsDeploymentsRequest) -> Deploymen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Script.GetProjectsDeployments", method: "script/GetProjectsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/deployments/{deploymentId}")), ("gcp.deployment_id", .Str(req.deployment_id.clone())), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deploymentId", distilled.to_value(req.deployment_id)), ("scriptId", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_deployments_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +317,7 @@ pub fn get_projects_versions(req: GetProjectsVersionsRequest) -> Version
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/versions/{versionNumber}")), ("gcp.script_id", .Str(req.script_id.clone()))]
     distilled.set_fact(mut facts, "gcp.version_number", .Int(req.version_number))
     let op = described(distilled.Operation { name: "Script.GetProjectsVersions", method: "script/GetProjectsVersions", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("versionNumber", distilled.to_value(req.version_number)), ("scriptId", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_versions_match(f) }, { res, mode => distilled.json_body<Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -370,6 +379,7 @@ pub fn list_processes(req: ListProcessesRequest) -> ListUserProcessesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Script.ListProcesses", method: "script/ListProcesses", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/processes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("userProcessFilter.endTime", distilled.told(req.user_process_filter_end_time)), ("userProcessFilter.deploymentId", distilled.told(req.user_process_filter_deployment_id)), ("userProcessFilter.userAccessLevels", distilled.told(req.user_process_filter_user_access_levels)), ("userProcessFilter.startTime", distilled.told(req.user_process_filter_start_time)), ("userProcessFilter.types", distilled.told(req.user_process_filter_types)), ("userProcessFilter.functionName", distilled.told(req.user_process_filter_function_name)), ("userProcessFilter.scriptId", distilled.told(req.user_process_filter_script_id)), ("pageToken", distilled.told(req.page_token)), ("userProcessFilter.statuses", distilled.told(req.user_process_filter_statuses)), ("userProcessFilter.projectName", distilled.told(req.user_process_filter_project_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_processes_match(f) }, { res, mode => distilled.json_body<ListUserProcessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +431,7 @@ pub fn list_projects_deployments(req: ListProjectsDeploymentsRequest) -> ListDep
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Script.ListProjectsDeployments", method: "script/ListProjectsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/deployments")), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("scriptId", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_deployments_match(f) }, { res, mode => distilled.json_body<ListDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +483,7 @@ pub fn list_projects_versions(req: ListProjectsVersionsRequest) -> ListVersionsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Script.ListProjectsVersions", method: "script/ListProjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/versions")), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptId", distilled.to_value(req.script_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_versions_match(f) }, { res, mode => distilled.json_body<ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -545,6 +557,7 @@ pub fn list_script_processes_processes(req: ListScriptProcessesProcessesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Script.ListScriptProcessesProcesses", method: "script/ListScriptProcessesProcesses", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/processes:listScriptProcesses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptProcessFilter.userAccessLevels", distilled.told(req.script_process_filter_user_access_levels)), ("scriptProcessFilter.types", distilled.told(req.script_process_filter_types)), ("scriptProcessFilter.startTime", distilled.told(req.script_process_filter_start_time)), ("scriptProcessFilter.functionName", distilled.told(req.script_process_filter_function_name)), ("pageToken", distilled.told(req.page_token)), ("scriptProcessFilter.endTime", distilled.told(req.script_process_filter_end_time)), ("scriptId", distilled.told(req.script_id)), ("pageSize", distilled.told(req.page_size)), ("scriptProcessFilter.statuses", distilled.told(req.script_process_filter_statuses)), ("scriptProcessFilter.deploymentId", distilled.told(req.script_process_filter_deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_script_processes_processes_match(f) }, { res, mode => distilled.json_body<ListScriptProcessesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -600,6 +613,7 @@ pub fn run_scripts(req: RunScriptsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Script.RunScripts", method: "script/RunScripts", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/scripts/{scriptId}:run")), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptId", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_scripts_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -642,6 +656,7 @@ pub fn update_content_projects(req: UpdateContentProjectsRequest) -> Content
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Script.UpdateContentProjects", method: "script/UpdateContentProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/content")), ("gcp.script_id", .Str(req.script_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptId", distilled.to_value(req.script_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_content_projects_match(f) }, { res, mode => distilled.json_body<Content>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -682,6 +697,7 @@ pub fn update_projects_deployments(req: UpdateProjectsDeploymentsRequest) -> Dep
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Script.UpdateProjectsDeployments", method: "script/UpdateProjectsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("script")), ("url.template", .Str("v1/projects/{scriptId}/deployments/{deploymentId}")), ("gcp.script_id", .Str(req.script_id.clone())), ("gcp.deployment_id", .Str(req.deployment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("scriptId", distilled.to_value(req.script_id)), ("deploymentId", distilled.to_value(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_deployments_match(f) }, { res, mode => distilled.json_body<Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

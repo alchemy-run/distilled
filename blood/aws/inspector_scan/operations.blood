@@ -49,6 +49,7 @@ pub fn scan_sbom(req: ScanSbomRequest) -> ScanSbomResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "InspectorScan.ScanSbom", method: "InspectorScan/ScanSbom", system: "aws-api", attributes: [("url.template", .Str("/scan/sbom"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scan_sbom_match(f) }, { res, mode => distilled.json_body<ScanSbomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

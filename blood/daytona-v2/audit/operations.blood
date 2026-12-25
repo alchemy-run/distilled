@@ -23,6 +23,7 @@ pub fn list_audit_actions(req: ListAuditActionsRequest) -> AuditActionList
     let target: str = "/audit/actions"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListAuditActions", method: "Audit/ListAuditActions", system: "daytona-v2-api", attributes: [("url.template", .Str("/audit/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_audit_actions_match(f) }, { res, mode => distilled.json_body<AuditActionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

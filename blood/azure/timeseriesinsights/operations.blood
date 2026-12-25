@@ -29,6 +29,7 @@ pub fn access_policies_create_or_update(req: AccessPoliciesCreateOrUpdateRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Timeseriesinsights.AccessPoliciesCreateOrUpdate", method: "Timeseriesinsights/AccessPoliciesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/accessPolicies/{accessPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.access_policy_name", .Str(req.access_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("accessPolicyName", distilled.to_value(req.access_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessPoliciesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn delete_access_policy(req: DeleteAccessPolicyRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.DeleteAccessPolicy", method: "Timeseriesinsights/DeleteAccessPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/accessPolicies/{accessPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.access_policy_name", .Str(req.access_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("accessPolicyName", distilled.to_value(req.access_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn delete_environment(req: DeleteEnvironmentRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.DeleteEnvironment", method: "Timeseriesinsights/DeleteEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -96,6 +99,7 @@ pub fn delete_event_source(req: DeleteEventSourceRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.DeleteEventSource", method: "Timeseriesinsights/DeleteEventSource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/eventSources/{eventSourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.event_source_name", .Str(req.event_source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("eventSourceName", distilled.to_value(req.event_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn delete_reference_data_set(req: DeleteReferenceDataSetRequest) -> ()
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.DeleteReferenceDataSet", method: "Timeseriesinsights/DeleteReferenceDataSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/referenceDataSets/{referenceDataSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.reference_data_set_name", .Str(req.reference_data_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("referenceDataSetName", distilled.to_value(req.reference_data_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -142,6 +147,7 @@ pub fn environments_create_or_update(req: EnvironmentsCreateOrUpdateRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Timeseriesinsights.EnvironmentsCreateOrUpdate", method: "Timeseriesinsights/EnvironmentsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnvironmentResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -167,6 +173,7 @@ pub fn event_sources_create_or_update(req: EventSourcesCreateOrUpdateRequest) ->
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Timeseriesinsights.EventSourcesCreateOrUpdate", method: "Timeseriesinsights/EventSourcesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/eventSources/{eventSourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.event_source_name", .Str(req.event_source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("eventSourceName", distilled.to_value(req.event_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventSourceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -189,6 +196,7 @@ pub fn get_access_policy(req: GetAccessPolicyRequest) -> GetAccessPolicyResponse
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.GetAccessPolicy", method: "Timeseriesinsights/GetAccessPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/accessPolicies/{accessPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.access_policy_name", .Str(req.access_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("accessPolicyName", distilled.to_value(req.access_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -212,6 +220,7 @@ pub fn get_environment(req: GetEnvironmentRequest) -> EnvironmentResource
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.GetEnvironment", method: "Timeseriesinsights/GetEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnvironmentResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -234,6 +243,7 @@ pub fn get_event_source(req: GetEventSourceRequest) -> EventSourceResource
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.GetEventSource", method: "Timeseriesinsights/GetEventSource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/eventSources/{eventSourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.event_source_name", .Str(req.event_source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("eventSourceName", distilled.to_value(req.event_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventSourceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -256,6 +266,7 @@ pub fn get_reference_data_set(req: GetReferenceDataSetRequest) -> GetReferenceDa
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.GetReferenceDataSet", method: "Timeseriesinsights/GetReferenceDataSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/referenceDataSets/{referenceDataSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.reference_data_set_name", .Str(req.reference_data_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("referenceDataSetName", distilled.to_value(req.reference_data_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetReferenceDataSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -277,6 +288,7 @@ pub fn list_access_policy_by_environment(req: ListAccessPolicyByEnvironmentReque
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.ListAccessPolicyByEnvironment", method: "Timeseriesinsights/ListAccessPolicyByEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/accessPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessPolicyListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -297,6 +309,7 @@ pub fn list_environment_by_resource_group(req: ListEnvironmentByResourceGroupReq
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.ListEnvironmentByResourceGroup", method: "Timeseriesinsights/ListEnvironmentByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnvironmentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -314,6 +327,7 @@ pub fn list_environment_by_subscription(req: ListEnvironmentBySubscriptionReques
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.ListEnvironmentBySubscription", method: "Timeseriesinsights/ListEnvironmentBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.TimeSeriesInsights/environments")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnvironmentListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -336,6 +350,7 @@ pub fn list_event_source_by_environment(req: ListEventSourceByEnvironmentRequest
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.ListEventSourceByEnvironment", method: "Timeseriesinsights/ListEventSourceByEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/eventSources")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventSourceListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -352,6 +367,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2020-05-15")? }
     let op = described(distilled.Operation { name: "Timeseriesinsights.ListOperations", method: "Timeseriesinsights/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.TimeSeriesInsights/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -408,6 +424,7 @@ pub fn list_reference_data_set_by_environment(req: ListReferenceDataSetByEnviron
     distilled.push_query(mut target, "api-version", "2020-05-15")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Timeseriesinsights.ListReferenceDataSetByEnvironment", method: "Timeseriesinsights/ListReferenceDataSetByEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/referenceDataSets")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReferenceDataSetListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -438,6 +455,7 @@ pub fn reference_data_sets_create_or_update(req: ReferenceDataSetsCreateOrUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Timeseriesinsights.ReferenceDataSetsCreateOrUpdate", method: "Timeseriesinsights/ReferenceDataSetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/referenceDataSets/{referenceDataSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.reference_data_set_name", .Str(req.reference_data_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("referenceDataSetName", distilled.to_value(req.reference_data_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReferenceDataSetsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -467,6 +485,7 @@ pub fn update_access_policy(req: UpdateAccessPolicyRequest) -> UpdateAccessPolic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Timeseriesinsights.UpdateAccessPolicy", method: "Timeseriesinsights/UpdateAccessPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/accessPolicies/{accessPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.access_policy_name", .Str(req.access_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("accessPolicyName", distilled.to_value(req.access_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -491,6 +510,7 @@ pub fn update_environment(req: UpdateEnvironmentRequest) -> EnvironmentResource
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Timeseriesinsights.UpdateEnvironment", method: "Timeseriesinsights/UpdateEnvironment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EnvironmentResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -517,6 +537,7 @@ pub fn update_event_source(req: UpdateEventSourceRequest) -> EventSourceResource
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Timeseriesinsights.UpdateEventSource", method: "Timeseriesinsights/UpdateEventSource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/eventSources/{eventSourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.event_source_name", .Str(req.event_source_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("eventSourceName", distilled.to_value(req.event_source_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventSourceResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -546,6 +567,7 @@ pub fn update_reference_data_set(req: UpdateReferenceDataSetRequest) -> UpdateRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Timeseriesinsights.UpdateReferenceDataSet", method: "Timeseriesinsights/UpdateReferenceDataSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.TimeSeriesInsights/environments/{environmentName}/referenceDataSets/{referenceDataSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.TimeSeriesInsights")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.environment_name", .Str(req.environment_name.clone())), ("azure.reference_data_set_name", .Str(req.reference_data_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("environmentName", distilled.to_value(req.environment_name)), ("referenceDataSetName", distilled.to_value(req.reference_data_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateReferenceDataSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

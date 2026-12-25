@@ -29,6 +29,7 @@ pub fn create_template(req: CreateTemplateRequest) -> TemplateRequestResponseV3
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.CreateTemplate", method: "Templates/CreateTemplate", system: "e2b-api", attributes: [("url.template", .Str("/v3/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateRequestResponseV3>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn delete_template(req: DeleteTemplateRequest) -> ()
     distilled.push_label(mut target, "templateID", req.template_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "E2b.DeleteTemplate", method: "Templates/DeleteTemplate", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}")), ("e2b.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +82,7 @@ pub fn get_template(req: GetTemplateRequest) -> GetTemplateResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetTemplate", method: "Templates/GetTemplate", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}")), ("e2b.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit))], [], [], [("X-Next-Token", "x-next-token")]) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => get_template_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -107,6 +110,7 @@ pub fn get_template_build_status(req: GetTemplateBuildStatusRequest) -> Template
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetTemplateBuildStatus", method: "Templates/GetTemplateBuildStatus", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}/builds/{buildID}/status")), ("e2b.template_id", .Str(req.template_id.clone())), ("e2b.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id)), ("buildID", distilled.to_value(req.build_id)), ("logsOffset", distilled.told(req.logs_offset)), ("limit", distilled.told(req.limit)), ("level", distilled.told(req.level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateBuildInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn get_template_by_alias(req: GetTemplateByAliasRequest) -> TemplateAliasRes
     distilled.push_label(mut target, "alias", req.alias)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetTemplateByAlias", method: "Templates/GetTemplateByAlias", system: "e2b-api", attributes: [("url.template", .Str("/templates/aliases/{alias}")), ("e2b.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateAliasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -138,6 +143,7 @@ pub fn get_template_by_template_id(req: GetTemplateByTemplateIDRequest) -> Templ
     distilled.push_label(mut target, "templateID", req.template_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetTemplateByTemplateID", method: "Templates/GetTemplateByTemplateID", system: "e2b-api", attributes: [("url.template", .Str("/v2/templates/{templateID}")), ("e2b.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateV2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -155,6 +161,7 @@ pub fn get_template_file_upload_link(req: GetTemplateFileUploadLinkRequest) -> T
     distilled.push_label(mut target, "hash", req.hash)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.GetTemplateFileUploadLink", method: "Templates/GetTemplateFileUploadLink", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}/files/{hash}")), ("e2b.template_id", .Str(req.template_id.clone())), ("e2b.hash", .Str(req.hash.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id)), ("hash", distilled.to_value(req.hash))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateBuildFileUpload>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -175,6 +182,7 @@ pub fn list_default_templates(req: ListDefaultTemplatesRequest) -> Vec<Template>
     let target: str = "/default-templates"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListDefaultTemplates", method: "Templates/ListDefaultTemplates", system: "e2b-api", attributes: [("url.template", .Str("/default-templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<Vec<Template>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -208,6 +216,7 @@ pub fn list_template_build_logs(req: ListTemplateBuildLogsRequest) -> TemplateBu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListTemplateBuildLogs", method: "Templates/ListTemplateBuildLogs", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}/builds/{buildID}/logs")), ("e2b.template_id", .Str(req.template_id.clone())), ("e2b.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id)), ("buildID", distilled.to_value(req.build_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit)), ("direction", distilled.told(req.direction)), ("level", distilled.told(req.level)), ("source", distilled.told(req.source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateBuildLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -249,6 +258,7 @@ pub fn list_template_builds(req: ListTemplateBuildsRequest) -> ListTemplateBuild
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListTemplateBuilds", method: "Templates/ListTemplateBuilds", system: "e2b-api", attributes: [("url.template", .Str("/templates/{templateID}/builds")), ("e2b.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit)), ("statuses", distilled.told(req.statuses)), ("tags", distilled.told(req.tags))], [], [], [("X-Next-Token", "x-next-token")]) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => list_template_builds_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -313,6 +323,7 @@ pub fn list_templates(req: ListTemplatesRequest) -> ListTemplatesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "E2b.ListTemplates", method: "Templates/ListTemplates", system: "e2b-api", attributes: [("url.template", .Str("/v2/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamID", distilled.told(req.team_id)), ("nextToken", distilled.told(req.next_token)), ("limit", distilled.told(req.limit))], [], [], [("X-Next-Token", "x-next-token")]) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => list_templates_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -377,6 +388,7 @@ pub fn start_template_build(req: StartTemplateBuildRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "E2b.StartTemplateBuild", method: "Templates/StartTemplateBuild", system: "e2b-api", attributes: [("url.template", .Str("/v2/templates/{templateID}/builds/{buildID}")), ("e2b.template_id", .Str(req.template_id.clone())), ("e2b.build_id", .Str(req.build_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id)), ("buildID", distilled.to_value(req.build_id))], ["awsSecretAccessKey", "password", "serviceAccountJson"], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)
@@ -398,6 +410,7 @@ pub fn update_template(req: UpdateTemplateRequest) -> TemplateUpdateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "E2b.UpdateTemplate", method: "Templates/UpdateTemplate", system: "e2b-api", attributes: [("url.template", .Str("/v2/templates/{templateID}")), ("e2b.template_id", .Str(req.template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("templateID", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => e2b.api_match(f) }, { res, mode => distilled.json_body<TemplateUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail e2b.api_error(found.id, failure)

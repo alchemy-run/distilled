@@ -42,6 +42,7 @@ pub fn describe_job_execution(req: DescribeJobExecutionRequest) -> DescribeJobEx
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTJobsDataPlane.DescribeJobExecution", method: "IoTJobsDataPlane/DescribeJobExecution", system: "aws-api", attributes: [("url.template", .Str("/things/{thingName}/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id)), ("thingName", distilled.to_value(req.thing_name)), ("includeJobDocument", distilled.told(req.include_job_document)), ("executionNumber", distilled.told(req.execution_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_job_execution_match(f) }, { res, mode => distilled.json_body<DescribeJobExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn get_pending_job_executions(req: GetPendingJobExecutionsRequest) -> GetPen
     target.push("/jobs")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTJobsDataPlane.GetPendingJobExecutions", method: "IoTJobsDataPlane/GetPendingJobExecutions", system: "aws-api", attributes: [("url.template", .Str("/things/{thingName}/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingName", distilled.to_value(req.thing_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pending_job_executions_match(f) }, { res, mode => distilled.json_body<GetPendingJobExecutionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +134,7 @@ pub fn start_command_execution(req: StartCommandExecutionRequest) -> StartComman
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTJobsDataPlane.StartCommandExecution", method: "IoTJobsDataPlane/StartCommandExecution", system: "aws-api", attributes: [("url.template", .Str("/command-executions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_command_execution_match(f) }, { res, mode => distilled.json_body<StartCommandExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn start_next_pending_job_execution(req: StartNextPendingJobExecutionRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTJobsDataPlane.StartNextPendingJobExecution", method: "IoTJobsDataPlane/StartNextPendingJobExecution", system: "aws-api", attributes: [("url.template", .Str("/things/{thingName}/jobs/$$next"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingName", distilled.to_value(req.thing_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_next_pending_job_execution_match(f) }, { res, mode => distilled.json_body<StartNextPendingJobExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +236,7 @@ pub fn update_job_execution(req: UpdateJobExecutionRequest) -> UpdateJobExecutio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTJobsDataPlane.UpdateJobExecution", method: "IoTJobsDataPlane/UpdateJobExecution", system: "aws-api", attributes: [("url.template", .Str("/things/{thingName}/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id)), ("thingName", distilled.to_value(req.thing_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_job_execution_match(f) }, { res, mode => distilled.json_body<UpdateJobExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

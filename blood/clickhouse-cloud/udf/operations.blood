@@ -27,6 +27,7 @@ pub fn attach_udf(req: AttachUdfRequest) -> UdfAttachment
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.AttachUdf", method: "Udfs/AttachUdf", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs/{functionName}/attachments/{serviceId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.function_name", .Str(req.function_name.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("functionName", distilled.to_value(req.function_name)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<UdfAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn create_udf(req: CreateUdfRequest) -> Udf
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateUdf", method: "Udfs/CreateUdf", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Udf>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn create_udf_upload_url(req: CreateUdfUploadUrlRequest) -> UdfUploadSession
     target.push("/udfUploads/url")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateUdfUploadUrl", method: "Udfs/CreateUdfUploadUrl", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfUploads/url")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<UdfUploadSession>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn create_udf_version(req: CreateUdfVersionRequest) -> Udf
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateUdfVersion", method: "Udfs/CreateUdfVersion", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs/{functionName}/versions")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("functionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Udf>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn delete_udf(req: DeleteUdfRequest) -> DeleteUdfResponse
     distilled.push_label(mut target, "functionName", req.function_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteUdf", method: "Udfs/DeleteUdf", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs/{functionName}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("functionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteUdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn delete_udf_version(req: DeleteUdfVersionRequest) -> DeleteUdfVersionRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1/organizations/{organizationId}/udfs/{functionName}/versions/{version}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.function_name", .Str(req.function_name.clone()))]
     distilled.set_fact(mut facts, "clickhouse_cloud.version", .Int(req.version))
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteUdfVersion", method: "Udfs/DeleteUdfVersion", system: "clickhouse-cloud-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("functionName", distilled.to_value(req.function_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteUdfVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -151,6 +157,7 @@ pub fn detach_udf(req: DetachUdfRequest) -> DetachUdfResponse
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DetachUdf", method: "Udfs/DetachUdf", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs/{functionName}/attachments/{serviceId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.function_name", .Str(req.function_name.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("functionName", distilled.to_value(req.function_name)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DetachUdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -168,6 +175,7 @@ pub fn get_udf(req: GetUdfRequest) -> Udf
     distilled.push_label(mut target, "functionName", req.function_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetUdf", method: "Udfs/GetUdf", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs/{functionName}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("functionName", distilled.to_value(req.function_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Udf>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -187,6 +195,7 @@ pub fn get_udf_attachment(req: GetUdfAttachmentRequest) -> UdfAttachment
     distilled.push_label(mut target, "serviceId", req.service_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetUdfAttachment", method: "Udfs/GetUdfAttachment", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs/{functionName}/attachments/{serviceId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.function_name", .Str(req.function_name.clone())), ("clickhouse_cloud.service_id", .Str(req.service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("functionName", distilled.to_value(req.function_name)), ("serviceId", distilled.to_value(req.service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<UdfAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -213,6 +222,7 @@ pub fn list_udf_attachments(req: ListUdfAttachmentsRequest) -> ListUdfAttachment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListUdfAttachments", method: "Udfs/ListUdfAttachments", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs/{functionName}/attachments")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("functionName", distilled.to_value(req.function_name)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ListUdfAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -270,6 +280,7 @@ pub fn list_udfs(req: ListUdfsRequest) -> ListUdfsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListUdfs", method: "Udfs/ListUdfs", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ListUdfsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -329,6 +340,7 @@ pub fn list_udf_versions(req: ListUdfVersionsRequest) -> ListUdfVersionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListUdfVersions", method: "Udfs/ListUdfVersions", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/udfs/{functionName}/versions")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.function_name", .Str(req.function_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("functionName", distilled.to_value(req.function_name)), ("cursor", distilled.told(req.cursor)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ListUdfVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

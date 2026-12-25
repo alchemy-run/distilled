@@ -35,6 +35,7 @@ pub fn complete_locations_verifications(req: CompleteLocationsVerificationsReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinessverifications.CompleteLocationsVerifications", method: "mybusinessverifications/CompleteLocationsVerifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessverifications")), ("url.template", .Str("v1/{+name}:complete")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_locations_verifications_match(f) }, { res, mode => distilled.json_body<CompleteVerificationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn fetch_verification_options_locations(req: FetchVerificationOptionsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinessverifications.FetchVerificationOptionsLocations", method: "mybusinessverifications/FetchVerificationOptionsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessverifications")), ("url.template", .Str("v1/{+location}:fetchVerificationOptions")), ("gcp.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_verification_options_locations_match(f) }, { res, mode => distilled.json_body<FetchVerificationOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -112,6 +114,7 @@ pub fn generate_verification_tokens(req: GenerateVerificationTokensRequest) -> G
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinessverifications.GenerateVerificationTokens", method: "mybusinessverifications/GenerateVerificationTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessverifications")), ("url.template", .Str("v1/verificationTokens:generate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], ["instantVerificationToken"], []) }
     match move distilled.execute(op, to, call, { f => generate_verification_tokens_match(f) }, { res, mode => distilled.json_body<GenerateInstantVerificationTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn get_voice_of_merchant_state_locations(req: GetVoiceOfMerchantStateLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessverifications.GetVoiceOfMerchantStateLocations", method: "mybusinessverifications/GetVoiceOfMerchantStateLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessverifications")), ("url.template", .Str("v1/{+name}/VoiceOfMerchantState")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_voice_of_merchant_state_locations_match(f) }, { res, mode => distilled.json_body<VoiceOfMerchantState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +182,7 @@ pub fn list_locations_verifications(req: ListLocationsVerificationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessverifications.ListLocationsVerifications", method: "mybusinessverifications/ListLocationsVerifications", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessverifications")), ("url.template", .Str("v1/{+parent}/verifications")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_locations_verifications_match(f) }, { res, mode => distilled.json_body<ListVerificationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -238,6 +243,7 @@ pub fn verify_locations(req: VerifyLocationsRequest) -> VerifyLocationResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinessverifications.VerifyLocations", method: "mybusinessverifications/VerifyLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessverifications")), ("url.template", .Str("v1/{+name}:verify")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], ["tokenString", "trustedPartnerToken"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_locations_match(f) }, { res, mode => distilled.json_body<VerifyLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

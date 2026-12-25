@@ -26,6 +26,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> CreateConnectionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateConnection", method: "ConnectionService/CreateConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/connection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "userPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> DeleteConnectionRespon
     distilled.push_label(mut target, "connectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteConnection", method: "ConnectionService/DeleteConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/connection/{connectionId}")), ("yandex_cloud.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_connection(req: GetConnectionRequest) -> GetConnectionResponse
     distilled.push_label(mut target, "connectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetConnection", method: "ConnectionService/GetConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/connection/{connectionId}")), ("yandex_cloud.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], [], ["lockboxSecret", "password", "userPassword"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn list_connection(req: ListConnectionRequest) -> ListConnectionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListConnection", method: "ConnectionService/ListConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("mdbClusterId", distilled.told(req.mdb_cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("namePatternOrId", distilled.told(req.name_pattern_or_id)), ("authorId", distilled.told(req.author_id)), ("withCanUse", distilled.told(req.with_can_use)), ("isOnpremise", distilled.told(req.is_onpremise)), ("isManual", distilled.told(req.is_manual)), ("dbType", distilled.told(req.db_type))], [], ["lockboxSecret", "password", "userPassword"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -157,6 +161,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "ConnectionService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.told(req.connection_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -209,6 +214,7 @@ pub fn resolve_cluster(req: ResolveClusterRequest) -> ResolveClusterResponse
     distilled.push_label(mut target, "connectionId", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ResolveCluster", method: "ConnectionService/ResolveCluster", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/connection/resolveCluster/{connectionId}")), ("yandex_cloud.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], [], ["lockboxSecret", "password", "userPassword"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ResolveClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -234,6 +240,7 @@ pub fn update_connection(req: UpdateConnectionRequest) -> UpdateConnectionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateConnection", method: "ConnectionService/UpdateConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/v1/connection/{connectionId}")), ("yandex_cloud.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectionId", distilled.to_value(req.connection_id))], ["password", "userPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

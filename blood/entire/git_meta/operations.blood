@@ -34,6 +34,7 @@ pub fn get_git_meta(req: GetGitMetaRequest) -> RepoMetaReadOutputBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetGitMeta", method: "GitMeta/GetGitMeta", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/meta")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("namespace", distilled.to_value(req.r#namespace)), ("target", distilled.to_value(req.target)), ("key", distilled.told(req.key)), ("prefix", distilled.told(req.prefix)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoMetaReadOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -111,6 +112,7 @@ pub fn list_git_meta_targets(req: ListGitMetaTargetsRequest) -> RepoMetaTargetsO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListGitMetaTargets", method: "GitMeta/ListGitMetaTargets", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/meta/targets")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("namespace", distilled.to_value(req.r#namespace)), ("targetPath", distilled.told(req.target_path)), ("ref", distilled.told(req.ref)), ("key", distilled.told(req.key)), ("prefix", distilled.told(req.prefix)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("includeAuthorship", distilled.told(req.include_authorship))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<RepoMetaTargetsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -179,6 +181,7 @@ pub fn write_git_meta(req: WriteGitMetaRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.WriteGitMeta", method: "GitMeta/WriteGitMeta", system: "entire-api", attributes: [("url.template", .Str("/api/v1/repos/{repo_id}/meta")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("namespace", distilled.to_value(req.r#namespace)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

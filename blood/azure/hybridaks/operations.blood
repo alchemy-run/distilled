@@ -28,6 +28,7 @@ pub fn agent_pool_create_or_update(req: AgentPoolCreateOrUpdateRequest) -> Agent
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridaks.AgentPoolCreateOrUpdate", method: "Hybridaks/AgentPoolCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/agentPools/{agentPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone())), ("azure.agent_pool_name", .Str(req.agent_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri)), ("agentPoolName", distilled.to_value(req.agent_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AgentPoolCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn delete_agent_pool(req: DeleteAgentPoolRequest) -> DeleteAgentPoolResponse
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridaks.DeleteAgentPool", method: "Hybridaks/DeleteAgentPool", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/agentPools/{agentPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone())), ("azure.agent_pool_name", .Str(req.agent_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri)), ("agentPoolName", distilled.to_value(req.agent_pool_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_agent_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -77,6 +79,7 @@ pub fn delete_hybrid_identity_metadata(req: DeleteHybridIdentityMetadataRequest)
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridaks.DeleteHybridIdentityMetadata", method: "Hybridaks/DeleteHybridIdentityMetadata", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/hybridIdentityMetadata/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_hybrid_identity_metadata_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn delete_kubernetes_versions(req: DeleteKubernetesVersionsRequest) -> Delet
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridaks.DeleteKubernetesVersions", method: "Hybridaks/DeleteKubernetesVersions", system: "azure-api", attributes: [("url.template", .Str("/{customLocationResourceUri}/providers/Microsoft.HybridContainerService/kubernetesVersions/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.custom_location_resource_uri", .Str(req.custom_location_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customLocationResourceUri", distilled.to_value(req.custom_location_resource_uri))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_kubernetes_versions_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn delete_provisioned_cluster_instance(req: DeleteProvisionedClusterInstance
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridaks.DeleteProvisionedClusterInstance", method: "Hybridaks/DeleteProvisionedClusterInstance", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_provisioned_cluster_instance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -150,6 +155,7 @@ pub fn delete_virtual_network(req: DeleteVirtualNetworkRequest) -> DeleteVirtual
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridaks.DeleteVirtualNetwork", method: "Hybridaks/DeleteVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridContainerService/virtualNetworks/{virtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_virtual_network_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -173,6 +179,7 @@ pub fn delete_vm_skus(req: DeleteVMSkusRequest) -> DeleteVMSkusResponse
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Hybridaks.DeleteVMSkus", method: "Hybridaks/DeleteVMSkus", system: "azure-api", attributes: [("url.template", .Str("/{customLocationResourceUri}/providers/Microsoft.HybridContainerService/skus/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.custom_location_resource_uri", .Str(req.custom_location_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customLocationResourceUri", distilled.to_value(req.custom_location_resource_uri))], [], [], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_vm_skus_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn get_agent_pool(req: GetAgentPoolRequest) -> GetAgentPoolResponse
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridaks.GetAgentPool", method: "Hybridaks/GetAgentPool", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/agentPools/{agentPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone())), ("azure.agent_pool_name", .Str(req.agent_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri)), ("agentPoolName", distilled.to_value(req.agent_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAgentPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -209,6 +217,7 @@ pub fn get_hybrid_identity_metadata(req: GetHybridIdentityMetadataRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridaks.GetHybridIdentityMetadata", method: "Hybridaks/GetHybridIdentityMetadata", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/hybridIdentityMetadata/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHybridIdentityMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -227,6 +236,7 @@ pub fn get_kubernetes_versions(req: GetKubernetesVersionsRequest) -> GetKubernet
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridaks.GetKubernetesVersions", method: "Hybridaks/GetKubernetesVersions", system: "azure-api", attributes: [("url.template", .Str("/{customLocationResourceUri}/providers/Microsoft.HybridContainerService/kubernetesVersions/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.custom_location_resource_uri", .Str(req.custom_location_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customLocationResourceUri", distilled.to_value(req.custom_location_resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetKubernetesVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -244,6 +254,7 @@ pub fn get_provisioned_cluster_instance(req: GetProvisionedClusterInstanceReques
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridaks.GetProvisionedClusterInstance", method: "Hybridaks/GetProvisionedClusterInstance", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProvisionedClusterInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -262,6 +273,7 @@ pub fn get_provisioned_cluster_instance_upgrade_profile(req: GetProvisionedClust
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridaks.GetProvisionedClusterInstanceUpgradeProfile", method: "Hybridaks/GetProvisionedClusterInstanceUpgradeProfile", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/upgradeProfiles/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProvisionedClusterInstanceUpgradeProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -282,6 +294,7 @@ pub fn get_virtual_network(req: GetVirtualNetworkRequest) -> GetVirtualNetworkRe
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridaks.GetVirtualNetwork", method: "Hybridaks/GetVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridContainerService/virtualNetworks/{virtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVirtualNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -299,6 +312,7 @@ pub fn get_vm_skus(req: GetVMSkusRequest) -> GetVMSkusResponse
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hybridaks.GetVMSkus", method: "Hybridaks/GetVMSkus", system: "azure-api", attributes: [("url.template", .Str("/{customLocationResourceUri}/providers/Microsoft.HybridContainerService/skus/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.custom_location_resource_uri", .Str(req.custom_location_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customLocationResourceUri", distilled.to_value(req.custom_location_resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVMSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -318,6 +332,7 @@ pub fn list_agent_pool_by_provisioned_cluster(req: ListAgentPoolByProvisionedClu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-01-01")? }
     let op = described(distilled.Operation { name: "Hybridaks.ListAgentPoolByProvisionedCluster", method: "Hybridaks/ListAgentPoolByProvisionedCluster", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/agentPools")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AgentPoolListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -371,6 +386,7 @@ pub fn list_hybrid_identity_metadata_by_cluster(req: ListHybridIdentityMetadataB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-01-01")? }
     let op = described(distilled.Operation { name: "Hybridaks.ListHybridIdentityMetadataByCluster", method: "Hybridaks/ListHybridIdentityMetadataByCluster", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/hybridIdentityMetadata")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HybridIdentityMetadataList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -424,6 +440,7 @@ pub fn list_kubernetes_versions(req: ListKubernetesVersionsRequest) -> Kubernete
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-01-01")? }
     let op = described(distilled.Operation { name: "Hybridaks.ListKubernetesVersions", method: "Hybridaks/ListKubernetesVersions", system: "azure-api", attributes: [("url.template", .Str("/{customLocationResourceUri}/providers/Microsoft.HybridContainerService/kubernetesVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.custom_location_resource_uri", .Str(req.custom_location_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customLocationResourceUri", distilled.to_value(req.custom_location_resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<KubernetesVersionProfileList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -474,6 +491,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-01-01")? }
     let op = described(distilled.Operation { name: "Hybridaks.ListOperations", method: "Hybridaks/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.HybridContainerService/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -533,6 +551,7 @@ pub fn list_provisioned_cluster_instance_admin_kubeconfig(req: ListProvisionedCl
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hybridaks.ListProvisionedClusterInstanceAdminKubeconfig", method: "Hybridaks/ListProvisionedClusterInstanceAdminKubeconfig", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/listAdminKubeconfig")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri))], [], ["value"], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_provisioned_cluster_instance_admin_kubeconfig_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -552,6 +571,7 @@ pub fn list_provisioned_cluster_instances(req: ListProvisionedClusterInstancesRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-01-01")? }
     let op = described(distilled.Operation { name: "Hybridaks.ListProvisionedClusterInstances", method: "Hybridaks/ListProvisionedClusterInstances", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProvisionedClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -611,6 +631,7 @@ pub fn list_provisioned_cluster_instance_user_kubeconfig(req: ListProvisionedClu
     distilled.push_query(mut target, "api-version", "2024-01-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Hybridaks.ListProvisionedClusterInstanceUserKubeconfig", method: "Hybridaks/ListProvisionedClusterInstanceUserKubeconfig", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/listUserKubeconfig")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri))], [], ["value"], [("Location", "location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => list_provisioned_cluster_instance_user_kubeconfig_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -632,6 +653,7 @@ pub fn list_virtual_network_by_resource_group(req: ListVirtualNetworkByResourceG
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-01-01")? }
     let op = described(distilled.Operation { name: "Hybridaks.ListVirtualNetworkByResourceGroup", method: "Hybridaks/ListVirtualNetworkByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridContainerService/virtualNetworks")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualNetworksListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -685,6 +707,7 @@ pub fn list_virtual_network_by_subscription(req: ListVirtualNetworkBySubscriptio
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-01-01")? }
     let op = described(distilled.Operation { name: "Hybridaks.ListVirtualNetworkBySubscription", method: "Hybridaks/ListVirtualNetworkBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.HybridContainerService/virtualNetworks")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualNetworksListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -737,6 +760,7 @@ pub fn list_vm_skus(req: ListVMSkusRequest) -> VmSkuProfileList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-01-01")? }
     let op = described(distilled.Operation { name: "Hybridaks.ListVMSkus", method: "Hybridaks/ListVMSkus", system: "azure-api", attributes: [("url.template", .Str("/{customLocationResourceUri}/providers/Microsoft.HybridContainerService/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.custom_location_resource_uri", .Str(req.custom_location_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customLocationResourceUri", distilled.to_value(req.custom_location_resource_uri)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VmSkuProfileList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -796,6 +820,7 @@ pub fn provisioned_cluster_instances_create_or_update(req: ProvisionedClusterIns
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridaks.ProvisionedClusterInstancesCreateOrUpdate", method: "Hybridaks/ProvisionedClusterInstancesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProvisionedClusterInstancesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -820,6 +845,7 @@ pub fn put_hybrid_identity_metadata(req: PutHybridIdentityMetadataRequest) -> Pu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridaks.PutHybridIdentityMetadata", method: "Hybridaks/PutHybridIdentityMetadata", system: "azure-api", attributes: [("url.template", .Str("/{connectedClusterResourceUri}/providers/Microsoft.HybridContainerService/provisionedClusterInstances/default/hybridIdentityMetadata/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.connected_cluster_resource_uri", .Str(req.connected_cluster_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectedClusterResourceUri", distilled.to_value(req.connected_cluster_resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutHybridIdentityMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -845,6 +871,7 @@ pub fn put_kubernetes_versions(req: PutKubernetesVersionsRequest) -> PutKubernet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridaks.PutKubernetesVersions", method: "Hybridaks/PutKubernetesVersions", system: "azure-api", attributes: [("url.template", .Str("/{customLocationResourceUri}/providers/Microsoft.HybridContainerService/kubernetesVersions/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.custom_location_resource_uri", .Str(req.custom_location_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customLocationResourceUri", distilled.to_value(req.custom_location_resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutKubernetesVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -869,6 +896,7 @@ pub fn put_vm_skus(req: PutVMSkusRequest) -> PutVMSkusResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridaks.PutVMSkus", method: "Hybridaks/PutVMSkus", system: "azure-api", attributes: [("url.template", .Str("/{customLocationResourceUri}/providers/Microsoft.HybridContainerService/skus/default")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.custom_location_resource_uri", .Str(req.custom_location_resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customLocationResourceUri", distilled.to_value(req.custom_location_resource_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutVMSkusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -895,6 +923,7 @@ pub fn update_virtual_network(req: UpdateVirtualNetworkRequest) -> UpdateVirtual
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Hybridaks.UpdateVirtualNetwork", method: "Hybridaks/UpdateVirtualNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridContainerService/virtualNetworks/{virtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateVirtualNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -924,6 +953,7 @@ pub fn virtual_networks_create_or_update(req: VirtualNetworksCreateOrUpdateReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Hybridaks.VirtualNetworksCreateOrUpdate", method: "Hybridaks/VirtualNetworksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HybridContainerService/virtualNetworks/{virtualNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.HybridContainerService")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.virtual_network_name", .Str(req.virtual_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("virtualNetworkName", distilled.to_value(req.virtual_network_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualNetworksCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

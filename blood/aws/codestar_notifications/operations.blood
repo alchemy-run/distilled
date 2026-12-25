@@ -46,6 +46,7 @@ pub fn create_notification_rule(req: CreateNotificationRuleRequest) -> CreateNot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.CreateNotificationRule", method: "codestarnotifications/CreateNotificationRule", system: "aws-api", attributes: [("url.template", .Str("/createNotificationRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Name", "TargetAddress"], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_rule_match(f) }, { res, mode => distilled.json_body<CreateNotificationRuleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn delete_notification_rule(req: DeleteNotificationRuleRequest) -> DeleteNot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.DeleteNotificationRule", method: "codestarnotifications/DeleteNotificationRule", system: "aws-api", attributes: [("url.template", .Str("/deleteNotificationRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_rule_match(f) }, { res, mode => distilled.json_body<DeleteNotificationRuleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +116,7 @@ pub fn delete_target(req: DeleteTargetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.DeleteTarget", method: "codestarnotifications/DeleteTarget", system: "aws-api", attributes: [("url.template", .Str("/deleteTarget"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TargetAddress"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_target_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +149,7 @@ pub fn describe_notification_rule(req: DescribeNotificationRuleRequest) -> Descr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.DescribeNotificationRule", method: "codestarnotifications/DescribeNotificationRule", system: "aws-api", attributes: [("url.template", .Str("/describeNotificationRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Name", "TargetAddress"], []) }
     match move distilled.execute(op, to, call, { f => describe_notification_rule_match(f) }, { res, mode => distilled.json_body<DescribeNotificationRuleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +182,7 @@ pub fn list_event_types(req: ListEventTypesRequest) -> ListEventTypesResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.ListEventTypes", method: "codestarnotifications/ListEventTypes", system: "aws-api", attributes: [("url.template", .Str("/listEventTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_types_match(f) }, { res, mode => distilled.json_body<ListEventTypesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn list_notification_rules(req: ListNotificationRulesRequest) -> ListNotific
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.ListNotificationRules", method: "codestarnotifications/ListNotificationRules", system: "aws-api", attributes: [("url.template", .Str("/listNotificationRules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notification_rules_match(f) }, { res, mode => distilled.json_body<ListNotificationRulesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -311,6 +317,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.ListTagsForResource", method: "codestarnotifications/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/listTagsForResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +350,7 @@ pub fn list_targets(req: ListTargetsRequest) -> ListTargetsResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.ListTargets", method: "codestarnotifications/ListTargets", system: "aws-api", attributes: [("url.template", .Str("/listTargets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["TargetAddress"], []) }
     match move distilled.execute(op, to, call, { f => list_targets_match(f) }, { res, mode => distilled.json_body<ListTargetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +422,7 @@ pub fn subscribe(req: SubscribeRequest) -> SubscribeResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.Subscribe", method: "codestarnotifications/Subscribe", system: "aws-api", attributes: [("url.template", .Str("/subscribe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TargetAddress"], [], []) }
     match move distilled.execute(op, to, call, { f => subscribe_match(f) }, { res, mode => distilled.json_body<SubscribeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +459,7 @@ pub fn tag_resource(req: TagResourceRequest) -> TagResourceResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.TagResource", method: "codestarnotifications/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tagResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { res, mode => distilled.json_body<TagResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -486,6 +496,7 @@ pub fn unsubscribe(req: UnsubscribeRequest) -> UnsubscribeResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.Unsubscribe", method: "codestarnotifications/Unsubscribe", system: "aws-api", attributes: [("url.template", .Str("/unsubscribe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TargetAddress"], [], []) }
     match move distilled.execute(op, to, call, { f => unsubscribe_match(f) }, { res, mode => distilled.json_body<UnsubscribeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +526,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.UntagResource", method: "codestarnotifications/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/untagResource/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +570,7 @@ pub fn update_notification_rule(req: UpdateNotificationRuleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codestarnotifications.UpdateNotificationRule", method: "codestarnotifications/UpdateNotificationRule", system: "aws-api", attributes: [("url.template", .Str("/updateNotificationRule"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Name", "TargetAddress"], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

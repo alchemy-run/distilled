@@ -34,6 +34,7 @@ pub fn cancel_export_task(req: CancelExportTaskInput) -> CancelExportTaskOutput
     distilled.push_label(mut target, "taskIdentifier", req.task_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.CancelExportTask", method: "NeptuneGraph/CancelExportTask", system: "aws-api", attributes: [("url.template", .Str("/exporttasks/{taskIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskIdentifier", distilled.to_value(req.task_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_export_task_match(f) }, { res, mode => distilled.json_body<CancelExportTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn cancel_import_task(req: CancelImportTaskInput) -> CancelImportTaskOutput
     distilled.push_label(mut target, "taskIdentifier", req.task_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.CancelImportTask", method: "NeptuneGraph/CancelImportTask", system: "aws-api", attributes: [("url.template", .Str("/importtasks/{taskIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskIdentifier", distilled.to_value(req.task_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_import_task_match(f) }, { res, mode => distilled.json_body<CancelImportTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn cancel_query(req: CancelQueryInput) -> ()
     headers.push(("graphIdentifier", req.graph_identifier.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.CancelQuery", method: "NeptuneGraph/CancelQuery", system: "aws-api", attributes: [("url.template", .Str("/queries/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_query_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -178,6 +181,7 @@ pub fn create_graph(req: CreateGraphInput) -> CreateGraphOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.CreateGraph", method: "NeptuneGraph/CreateGraph", system: "aws-api", attributes: [("url.template", .Str("/graphs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_graph_match(f) }, { res, mode => distilled.json_body<CreateGraphOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +230,7 @@ pub fn create_graph_snapshot(req: CreateGraphSnapshotInput) -> CreateGraphSnapsh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.CreateGraphSnapshot", method: "NeptuneGraph/CreateGraphSnapshot", system: "aws-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_graph_snapshot_match(f) }, { res, mode => distilled.json_body<CreateGraphSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +304,7 @@ pub fn create_graph_using_import_task(req: CreateGraphUsingImportTaskInput) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.CreateGraphUsingImportTask", method: "NeptuneGraph/CreateGraphUsingImportTask", system: "aws-api", attributes: [("url.template", .Str("/importtasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_graph_using_import_task_match(f) }, { res, mode => distilled.json_body<CreateGraphUsingImportTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +357,7 @@ pub fn create_private_graph_endpoint(req: CreatePrivateGraphEndpointInput) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.CreatePrivateGraphEndpoint", method: "NeptuneGraph/CreatePrivateGraphEndpoint", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}/endpoints/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_private_graph_endpoint_match(f) }, { res, mode => distilled.json_body<CreatePrivateGraphEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +399,7 @@ pub fn delete_graph(req: DeleteGraphInput) -> DeleteGraphOutput
     distilled.push_query(mut target, "skipSnapshot", "${req.skip_snapshot}")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.DeleteGraph", method: "NeptuneGraph/DeleteGraph", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier)), ("skipSnapshot", distilled.to_value(req.skip_snapshot))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_graph_match(f) }, { res, mode => distilled.json_body<DeleteGraphOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +439,7 @@ pub fn delete_graph_snapshot(req: DeleteGraphSnapshotInput) -> DeleteGraphSnapsh
     distilled.push_label(mut target, "snapshotIdentifier", req.snapshot_identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.DeleteGraphSnapshot", method: "NeptuneGraph/DeleteGraphSnapshot", system: "aws-api", attributes: [("url.template", .Str("/snapshots/{snapshotIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotIdentifier", distilled.to_value(req.snapshot_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_graph_snapshot_match(f) }, { res, mode => distilled.json_body<DeleteGraphSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +481,7 @@ pub fn delete_private_graph_endpoint(req: DeletePrivateGraphEndpointInput) -> De
     distilled.push_label(mut target, "vpcId", req.vpc_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.DeletePrivateGraphEndpoint", method: "NeptuneGraph/DeletePrivateGraphEndpoint", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}/endpoints/{vpcId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier)), ("vpcId", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_private_graph_endpoint_match(f) }, { res, mode => distilled.json_body<DeletePrivateGraphEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +545,7 @@ pub fn execute_query(req: ExecuteQueryInput, f: ([u8]) -> () fails E) -> http.Cl
     headers.push(("graphIdentifier", req.graph_identifier.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.ExecuteQuery", method: "NeptuneGraph/ExecuteQuery", system: "aws-api", attributes: [("url.template", .Str("/queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier))], [], [], []) }
     match move distilled.download(op, to, call, { f => execute_query_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -573,6 +584,7 @@ pub fn get_export_task(req: GetExportTaskInput) -> GetExportTaskOutput
     distilled.push_label(mut target, "taskIdentifier", req.task_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.GetExportTask", method: "NeptuneGraph/GetExportTask", system: "aws-api", attributes: [("url.template", .Str("/exporttasks/{taskIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskIdentifier", distilled.to_value(req.task_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_task_match(f) }, { res, mode => distilled.json_body<GetExportTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -609,6 +621,7 @@ pub fn get_graph(req: GetGraphInput) -> GetGraphOutput
     distilled.push_label(mut target, "graphIdentifier", req.graph_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.GetGraph", method: "NeptuneGraph/GetGraph", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_graph_match(f) }, { res, mode => distilled.json_body<GetGraphOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -645,6 +658,7 @@ pub fn get_graph_snapshot(req: GetGraphSnapshotInput) -> GetGraphSnapshotOutput
     distilled.push_label(mut target, "snapshotIdentifier", req.snapshot_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.GetGraphSnapshot", method: "NeptuneGraph/GetGraphSnapshot", system: "aws-api", attributes: [("url.template", .Str("/snapshots/{snapshotIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotIdentifier", distilled.to_value(req.snapshot_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_graph_snapshot_match(f) }, { res, mode => distilled.json_body<GetGraphSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +706,7 @@ pub fn get_graph_summary(req: GetGraphSummaryInput) -> GetGraphSummaryOutput
     headers.push(("graphIdentifier", req.graph_identifier.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.GetGraphSummary", method: "NeptuneGraph/GetGraphSummary", system: "aws-api", attributes: [("url.template", .Str("/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier)), ("mode", distilled.told(req.mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_graph_summary_match(f) }, { res, mode => distilled.json_body<GetGraphSummaryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -729,6 +744,7 @@ pub fn get_import_task(req: GetImportTaskInput) -> GetImportTaskOutput
     distilled.push_label(mut target, "taskIdentifier", req.task_identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.GetImportTask", method: "NeptuneGraph/GetImportTask", system: "aws-api", attributes: [("url.template", .Str("/importtasks/{taskIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("taskIdentifier", distilled.to_value(req.task_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_import_task_match(f) }, { res, mode => distilled.json_body<GetImportTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -767,6 +783,7 @@ pub fn get_private_graph_endpoint(req: GetPrivateGraphEndpointInput) -> GetPriva
     distilled.push_label(mut target, "vpcId", req.vpc_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.GetPrivateGraphEndpoint", method: "NeptuneGraph/GetPrivateGraphEndpoint", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}/endpoints/{vpcId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier)), ("vpcId", distilled.to_value(req.vpc_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_private_graph_endpoint_match(f) }, { res, mode => distilled.json_body<GetPrivateGraphEndpointOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -814,6 +831,7 @@ pub fn get_query(req: GetQueryInput) -> GetQueryOutput
     headers.push(("graphIdentifier", req.graph_identifier.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.GetQuery", method: "NeptuneGraph/GetQuery", system: "aws-api", attributes: [("url.template", .Str("/queries/{queryId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier)), ("queryId", distilled.to_value(req.query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_match(f) }, { res, mode => distilled.json_body<GetQueryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +877,7 @@ pub fn list_export_tasks(req: ListExportTasksInput) -> ListExportTasksOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.ListExportTasks", method: "NeptuneGraph/ListExportTasks", system: "aws-api", attributes: [("url.template", .Str("/exporttasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.told(req.graph_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_export_tasks_match(f) }, { res, mode => distilled.json_body<ListExportTasksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -932,6 +951,7 @@ pub fn list_graphs(req: ListGraphsInput) -> ListGraphsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.ListGraphs", method: "NeptuneGraph/ListGraphs", system: "aws-api", attributes: [("url.template", .Str("/graphs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_graphs_match(f) }, { res, mode => distilled.json_body<ListGraphsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1009,6 +1029,7 @@ pub fn list_graph_snapshots(req: ListGraphSnapshotsInput) -> ListGraphSnapshotsO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.ListGraphSnapshots", method: "NeptuneGraph/ListGraphSnapshots", system: "aws-api", attributes: [("url.template", .Str("/snapshots"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.told(req.graph_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_graph_snapshots_match(f) }, { res, mode => distilled.json_body<ListGraphSnapshotsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1087,6 +1108,7 @@ pub fn list_import_tasks(req: ListImportTasksInput) -> ListImportTasksOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.ListImportTasks", method: "NeptuneGraph/ListImportTasks", system: "aws-api", attributes: [("url.template", .Str("/importtasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.told(req.graph_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_import_tasks_match(f) }, { res, mode => distilled.json_body<ListImportTasksOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1164,6 +1186,7 @@ pub fn list_private_graph_endpoints(req: ListPrivateGraphEndpointsInput) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.ListPrivateGraphEndpoints", method: "NeptuneGraph/ListPrivateGraphEndpoints", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}/endpoints/"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_private_graph_endpoints_match(f) }, { res, mode => distilled.json_body<ListPrivateGraphEndpointsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1244,6 +1267,7 @@ pub fn list_queries(req: ListQueriesInput) -> ListQueriesOutput
     headers.push(("graphIdentifier", req.graph_identifier.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.ListQueries", method: "NeptuneGraph/ListQueries", system: "aws-api", attributes: [("url.template", .Str("/queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier)), ("maxResults", distilled.to_value(req.max_results)), ("state", distilled.told(req.state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queries_match(f) }, { res, mode => distilled.json_body<ListQueriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1304,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.ListTagsForResource", method: "NeptuneGraph/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1324,6 +1349,7 @@ pub fn reset_graph(req: ResetGraphInput) -> ResetGraphOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.ResetGraph", method: "NeptuneGraph/ResetGraph", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_graph_match(f) }, { res, mode => distilled.json_body<ResetGraphOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1378,6 +1404,7 @@ pub fn restore_graph_from_snapshot(req: RestoreGraphFromSnapshotInput) -> Restor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.RestoreGraphFromSnapshot", method: "NeptuneGraph/RestoreGraphFromSnapshot", system: "aws-api", attributes: [("url.template", .Str("/snapshots/{snapshotIdentifier}/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([("snapshotIdentifier", distilled.to_value(req.snapshot_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_graph_from_snapshot_match(f) }, { res, mode => distilled.json_body<RestoreGraphFromSnapshotOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1431,6 +1458,7 @@ pub fn start_export_task(req: StartExportTaskInput) -> StartExportTaskOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.StartExportTask", method: "NeptuneGraph/StartExportTask", system: "aws-api", attributes: [("url.template", .Str("/exporttasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_export_task_match(f) }, { res, mode => distilled.json_body<StartExportTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1473,6 +1501,7 @@ pub fn start_graph(req: StartGraphInput) -> StartGraphOutput
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.StartGraph", method: "NeptuneGraph/StartGraph", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_graph_match(f) }, { res, mode => distilled.json_body<StartGraphOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1529,6 +1558,7 @@ pub fn start_import_task(req: StartImportTaskInput) -> StartImportTaskOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.StartImportTask", method: "NeptuneGraph/StartImportTask", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}/importtasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_import_task_match(f) }, { res, mode => distilled.json_body<StartImportTaskOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1571,6 +1601,7 @@ pub fn stop_graph(req: StopGraphInput) -> StopGraphOutput
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.StopGraph", method: "NeptuneGraph/StopGraph", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_graph_match(f) }, { res, mode => distilled.json_body<StopGraphOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1645,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.TagResource", method: "NeptuneGraph/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1651,6 +1683,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.UntagResource", method: "NeptuneGraph/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1698,6 +1731,7 @@ pub fn update_graph(req: UpdateGraphInput) -> UpdateGraphOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "NeptuneGraph.UpdateGraph", method: "NeptuneGraph/UpdateGraph", system: "aws-api", attributes: [("url.template", .Str("/graphs/{graphIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("graphIdentifier", distilled.to_value(req.graph_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_graph_match(f) }, { res, mode => distilled.json_body<UpdateGraphOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

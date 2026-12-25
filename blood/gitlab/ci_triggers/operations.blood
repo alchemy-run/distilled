@@ -30,6 +30,7 @@ pub fn create_project_ref_trigger_pipeline(req: CreateProjectRefTriggerPipelineR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectRefTriggerPipeline", method: "GitLabCiTriggers/CreateProjectRefTriggerPipeline", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/ref/{ref}/trigger/pipeline")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.ref", .Str(req.ref.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("ref", distilled.to_value(req.ref))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn create_project_trigger(req: CreateProjectTriggerRequest) -> APIEntitiesTr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectTrigger", method: "GitLabCiTriggers/CreateProjectTrigger", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/triggers")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn create_project_trigger_pipeline(req: CreateProjectTriggerPipelineRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectTriggerPipeline", method: "GitLabCiTriggers/CreateProjectTriggerPipeline", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/trigger/pipeline")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiPipeline>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn delete_project_trigger(req: DeleteProjectTriggerRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/triggers/{trigger_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.trigger_id", .Int(req.trigger_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectTrigger", method: "GitLabCiTriggers/DeleteProjectTrigger", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("trigger_id", distilled.to_value(req.trigger_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn get_project_trigger(req: GetProjectTriggerRequest) -> APIEntitiesTrigger
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/triggers/{trigger_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.trigger_id", .Int(req.trigger_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectTrigger", method: "GitLabCiTriggers/GetProjectTrigger", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("trigger_id", distilled.to_value(req.trigger_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -144,6 +149,7 @@ priv fn get_project_triggers_linked(req: GetProjectTriggersRequest) -> (Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectTriggers", method: "GitLabCiTriggers/GetProjectTriggers", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/triggers")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_triggers_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -212,6 +218,7 @@ pub fn put_project_trigger(req: PutProjectTriggerRequest) -> APIEntitiesTrigger
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/triggers/{trigger_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.trigger_id", .Int(req.trigger_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectTrigger", method: "GitLabCiTriggers/PutProjectTrigger", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("trigger_id", distilled.to_value(req.trigger_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesTrigger>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -22,6 +22,7 @@ pub fn create_runner_controller(req: CreateRunnerControllerRequest) -> APIEntiti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateRunnerController", method: "GitLabRunnerControllers/CreateRunnerController", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/runner_controllers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRunnerController>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn create_runner_controller_scopes_instance(req: CreateRunnerControllerScope
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/runner_controllers/{id}/scopes/instance"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.CreateRunnerControllerScopesInstance", method: "GitLabRunnerControllers/CreateRunnerControllerScopesInstance", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRunnerControllerInstanceLevelScoping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn delete_runner_controller(req: DeleteRunnerControllerRequest) -> APIEntiti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/runner_controllers/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteRunnerController", method: "GitLabRunnerControllers/DeleteRunnerController", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRunnerController>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -77,6 +80,7 @@ pub fn delete_runner_controller_scopes_instance(req: DeleteRunnerControllerScope
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/runner_controllers/{id}/scopes/instance"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteRunnerControllerScopesInstance", method: "GitLabRunnerControllers/DeleteRunnerControllerScopesInstance", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -98,6 +102,7 @@ pub fn delete_runner_controller_scopes_runner(req: DeleteRunnerControllerScopesR
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteRunnerControllerScopesRunner", method: "GitLabRunnerControllers/DeleteRunnerControllerScopesRunner", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -115,6 +120,7 @@ pub fn get_runner_controller(req: GetRunnerControllerRequest) -> APIEntitiesCiRu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/runner_controllers/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetRunnerController", method: "GitLabRunnerControllers/GetRunnerController", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRunnerControllerDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -139,6 +145,7 @@ priv fn get_runner_controllers_linked(req: GetRunnerControllersRequest) -> (Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetRunnerControllers", method: "GitLabRunnerControllers/GetRunnerControllers", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/runner_controllers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_runner_controllers_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -198,6 +205,7 @@ pub fn get_runner_controller_scopes(req: GetRunnerControllerScopesRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/runner_controllers/{id}/scopes"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetRunnerControllerScopes", method: "GitLabRunnerControllers/GetRunnerControllerScopes", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -222,6 +230,7 @@ pub fn put_runner_controller(req: PutRunnerControllerRequest) -> APIEntitiesCiRu
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/runner_controllers/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutRunnerController", method: "GitLabRunnerControllers/PutRunnerController", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRunnerController>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -245,6 +254,7 @@ pub fn update_runner_controller_scopes_runner(req: UpdateRunnerControllerScopesR
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     distilled.set_fact(mut facts, "gitlab.runner_id", .Int(req.runner_id))
     let op = described(distilled.Operation { name: "Gitlab.UpdateRunnerControllerScopesRunner", method: "GitLabRunnerControllers/UpdateRunnerControllerScopesRunner", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("runner_id", distilled.to_value(req.runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiRunnerControllerRunnerLevelScoping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

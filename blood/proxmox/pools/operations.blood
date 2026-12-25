@@ -16,6 +16,7 @@ pub fn delete_pools(req: DeletePoolsRequest) -> std.json.Value
     distilled.push_query(mut target, "poolid", req.poolid)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeletePools", method: "Pools/DeletePools", system: "proxmox-api", attributes: [("url.template", .Str("/pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("poolid", distilled.to_value(req.poolid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn delete_pools_by_poolid(req: DeletePoolsByPoolidRequest) -> std.json.Value
     distilled.push_label(mut target, "poolid", req.poolid)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Proxmox.DeletePoolsByPoolid", method: "Pools/DeletePoolsByPoolid", system: "proxmox-api", attributes: [("url.template", .Str("/pools/{poolid}")), ("proxmox.poolid", .Str(req.poolid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("poolid", distilled.to_value(req.poolid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -51,6 +53,7 @@ pub fn get_pools(req: GetPoolsRequest) -> Vec<GetPoolsResultItem>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetPools", method: "Pools/GetPools", system: "proxmox-api", attributes: [("url.template", .Str("/pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("poolid", distilled.told(req.poolid)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetPoolsResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -69,6 +72,7 @@ pub fn get_pools_by_poolid(req: GetPoolsByPoolidRequest) -> GetPoolsByPoolidResu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetPoolsByPoolid", method: "Pools/GetPoolsByPoolid", system: "proxmox-api", attributes: [("url.template", .Str("/pools/{poolid}")), ("proxmox.poolid", .Str(req.poolid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("poolid", distilled.to_value(req.poolid)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetPoolsByPoolidResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -90,6 +94,7 @@ pub fn post_pools(req: PostPoolsRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostPools", method: "Pools/PostPools", system: "proxmox-api", attributes: [("url.template", .Str("/pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn put_pools(req: PutPoolsRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutPools", method: "Pools/PutPools", system: "proxmox-api", attributes: [("url.template", .Str("/pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -150,6 +156,7 @@ pub fn put_pools_by_poolid(req: PutPoolsByPoolidRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutPoolsByPoolid", method: "Pools/PutPoolsByPoolid", system: "proxmox-api", attributes: [("url.template", .Str("/pools/{poolid}")), ("proxmox.poolid", .Str(req.poolid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("poolid", distilled.to_value(req.poolid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

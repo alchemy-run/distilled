@@ -25,6 +25,7 @@ pub fn get_notification_setting_accounts(req: GetNotificationSettingAccountsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Mybusinessnotifications.GetNotificationSettingAccounts", method: "mybusinessnotifications/GetNotificationSettingAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessnotifications")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_notification_setting_accounts_match(f) }, { res, mode => distilled.json_body<NotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn update_notification_setting_accounts(req: UpdateNotificationSettingAccoun
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Mybusinessnotifications.UpdateNotificationSettingAccounts", method: "mybusinessnotifications/UpdateNotificationSettingAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("mybusinessnotifications")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_setting_accounts_match(f) }, { res, mode => distilled.json_body<NotificationSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

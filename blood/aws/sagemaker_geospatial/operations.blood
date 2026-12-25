@@ -34,6 +34,7 @@ pub fn delete_earth_observation_job(req: DeleteEarthObservationJobInput) -> ()
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.DeleteEarthObservationJob", method: "SageMakerGeospatial/DeleteEarthObservationJob", system: "aws-api", attributes: [("url.template", .Str("/earth-observation-jobs/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_earth_observation_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn delete_vector_enrichment_job(req: DeleteVectorEnrichmentJobInput) -> ()
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.DeleteVectorEnrichmentJob", method: "SageMakerGeospatial/DeleteVectorEnrichmentJob", system: "aws-api", attributes: [("url.template", .Str("/vector-enrichment-jobs/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vector_enrichment_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn export_earth_observation_job(req: ExportEarthObservationJobInput) -> Expo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.ExportEarthObservationJob", method: "SageMakerGeospatial/ExportEarthObservationJob", system: "aws-api", attributes: [("url.template", .Str("/export-earth-observation-job"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_earth_observation_job_match(f) }, { res, mode => distilled.json_body<ExportEarthObservationJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn export_vector_enrichment_job(req: ExportVectorEnrichmentJobInput) -> Expo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.ExportVectorEnrichmentJob", method: "SageMakerGeospatial/ExportVectorEnrichmentJob", system: "aws-api", attributes: [("url.template", .Str("/export-vector-enrichment-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_vector_enrichment_job_match(f) }, { res, mode => distilled.json_body<ExportVectorEnrichmentJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn get_earth_observation_job(req: GetEarthObservationJobInput) -> GetEarthOb
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.GetEarthObservationJob", method: "SageMakerGeospatial/GetEarthObservationJob", system: "aws-api", attributes: [("url.template", .Str("/earth-observation-jobs/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], ["TimeRangeFilter"], []) }
     match move distilled.execute(op, to, call, { f => get_earth_observation_job_match(f) }, { res, mode => distilled.json_body<GetEarthObservationJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +260,7 @@ pub fn get_raster_data_collection(req: GetRasterDataCollectionInput) -> GetRaste
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.GetRasterDataCollection", method: "SageMakerGeospatial/GetRasterDataCollection", system: "aws-api", attributes: [("url.template", .Str("/raster-data-collection/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_raster_data_collection_match(f) }, { res, mode => distilled.json_body<GetRasterDataCollectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +324,7 @@ pub fn get_tile(req: GetTileInput, f: ([u8]) -> () fails E) -> http.ClientHeader
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.GetTile", method: "SageMakerGeospatial/GetTile", system: "aws-api", attributes: [("url.template", .Str("/tile/{z}/{x}/{y}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x", distilled.to_value(req.x)), ("y", distilled.to_value(req.y)), ("z", distilled.to_value(req.z)), ("ImageAssets", distilled.to_value(req.image_assets)), ("Target", distilled.to_value(req.target)), ("Arn", distilled.to_value(req.arn)), ("ImageMask", distilled.told(req.image_mask)), ("OutputFormat", distilled.told(req.output_format)), ("TimeRangeFilter", distilled.told(req.time_range_filter)), ("PropertyFilters", distilled.told(req.property_filters)), ("OutputDataType", distilled.told(req.output_data_type)), ("ExecutionRoleArn", distilled.told(req.execution_role_arn))], [], [], []) }
     match move distilled.download(op, to, call, { f => get_tile_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -355,6 +362,7 @@ pub fn get_vector_enrichment_job(req: GetVectorEnrichmentJobInput) -> GetVectorE
     distilled.push_label(mut target, "Arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.GetVectorEnrichmentJob", method: "SageMakerGeospatial/GetVectorEnrichmentJob", system: "aws-api", attributes: [("url.template", .Str("/vector-enrichment-jobs/{Arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vector_enrichment_job_match(f) }, { res, mode => distilled.json_body<GetVectorEnrichmentJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +410,7 @@ pub fn list_earth_observation_jobs(req: ListEarthObservationJobInput) -> ListEar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.ListEarthObservationJobs", method: "SageMakerGeospatial/ListEarthObservationJobs", system: "aws-api", attributes: [("url.template", .Str("/list-earth-observation-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["NextToken"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_earth_observation_jobs_match(f) }, { res, mode => distilled.json_body<ListEarthObservationJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -478,6 +487,7 @@ pub fn list_raster_data_collections(req: ListRasterDataCollectionsInput) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.ListRasterDataCollections", method: "SageMakerGeospatial/ListRasterDataCollections", system: "aws-api", attributes: [("url.template", .Str("/raster-data-collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("NextToken", distilled.told_secret(req.next_token is .Some(_))), ("MaxResults", distilled.told(req.max_results))], ["NextToken"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_raster_data_collections_match(f) }, { res, mode => distilled.json_body<ListRasterDataCollectionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +559,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.ListTagsForResource", method: "SageMakerGeospatial/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +606,7 @@ pub fn list_vector_enrichment_jobs(req: ListVectorEnrichmentJobInput) -> ListVec
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.ListVectorEnrichmentJobs", method: "SageMakerGeospatial/ListVectorEnrichmentJobs", system: "aws-api", attributes: [("url.template", .Str("/list-vector-enrichment-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["NextToken"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => list_vector_enrichment_jobs_match(f) }, { res, mode => distilled.json_body<ListVectorEnrichmentJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -674,6 +686,7 @@ pub fn search_raster_data_collection(req: SearchRasterDataCollectionInput) -> Se
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.SearchRasterDataCollection", method: "SageMakerGeospatial/SearchRasterDataCollection", system: "aws-api", attributes: [("url.template", .Str("/search-raster-data-collection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["NextToken", "TimeRangeFilter"], ["NextToken"], []) }
     match move distilled.execute(op, to, call, { f => search_raster_data_collection_match(f) }, { res, mode => distilled.json_body<SearchRasterDataCollectionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +756,7 @@ pub fn start_earth_observation_job(req: StartEarthObservationJobInput) -> StartE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.StartEarthObservationJob", method: "SageMakerGeospatial/StartEarthObservationJob", system: "aws-api", attributes: [("url.template", .Str("/earth-observation-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TimeRangeFilter"], ["TimeRangeFilter"], []) }
     match move distilled.execute(op, to, call, { f => start_earth_observation_job_match(f) }, { res, mode => distilled.json_body<StartEarthObservationJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +813,7 @@ pub fn start_vector_enrichment_job(req: StartVectorEnrichmentJobInput) -> StartV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.StartVectorEnrichmentJob", method: "SageMakerGeospatial/StartVectorEnrichmentJob", system: "aws-api", attributes: [("url.template", .Str("/vector-enrichment-jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_vector_enrichment_job_match(f) }, { res, mode => distilled.json_body<StartVectorEnrichmentJobOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -845,6 +860,7 @@ pub fn stop_earth_observation_job(req: StopEarthObservationJobInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.StopEarthObservationJob", method: "SageMakerGeospatial/StopEarthObservationJob", system: "aws-api", attributes: [("url.template", .Str("/earth-observation-jobs/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_earth_observation_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -890,6 +906,7 @@ pub fn stop_vector_enrichment_job(req: StopVectorEnrichmentJobInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.StopVectorEnrichmentJob", method: "SageMakerGeospatial/StopVectorEnrichmentJob", system: "aws-api", attributes: [("url.template", .Str("/vector-enrichment-jobs/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_vector_enrichment_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +951,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.TagResource", method: "SageMakerGeospatial/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -972,6 +990,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SageMakerGeospatial.UntagResource", method: "SageMakerGeospatial/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

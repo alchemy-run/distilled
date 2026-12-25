@@ -17,6 +17,7 @@ pub fn complete_file_upload(req: CompleteFileUploadRequest) -> FileUploadObjectR
     target.push("/complete")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Notion.CompleteFileUpload", method: "FileUploads/CompleteFileUpload", system: "notion-api", attributes: [("url.template", .Str("/v1/file_uploads/{file_upload_id}/complete")), ("notion.file_upload_id", .Str(req.file_upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("file_upload_id", distilled.to_value(req.file_upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<FileUploadObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn create_file_upload(req: CreateFileUploadRequest) -> FileUploadObjectRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Notion.CreateFileUpload", method: "FileUploads/CreateFileUpload", system: "notion-api", attributes: [("url.template", .Str("/v1/file_uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<FileUploadObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -56,6 +58,7 @@ pub fn get_file_upload(req: GetFileUploadRequest) -> FileUploadObjectResponse
     distilled.push_label(mut target, "file_upload_id", req.file_upload_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.GetFileUpload", method: "FileUploads/GetFileUpload", system: "notion-api", attributes: [("url.template", .Str("/v1/file_uploads/{file_upload_id}")), ("notion.file_upload_id", .Str(req.file_upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("file_upload_id", distilled.to_value(req.file_upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<FileUploadObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn list_file_uploads(req: ListFileUploadsRequest) -> ListFileUploadsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Notion.ListFileUploads", method: "FileUploads/ListFileUploads", system: "notion-api", attributes: [("url.template", .Str("/v1/file_uploads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("start_cursor", distilled.told(req.start_cursor)), ("page_size", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<ListFileUploadsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn send_file_upload(req: SendFileUploadRequest) -> FileUploadObjectResponse
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Notion.SendFileUpload", method: "FileUploads/SendFileUpload", system: "notion-api", attributes: [("url.template", .Str("/v1/file_uploads/{file_upload_id}/send")), ("notion.file_upload_id", .Str(req.file_upload_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("file_upload_id", distilled.to_value(req.file_upload_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => notion.api_match(f) }, { res, mode => distilled.json_body<FileUploadObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail notion.api_error(found.id, failure)

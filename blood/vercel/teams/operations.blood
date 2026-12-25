@@ -33,6 +33,7 @@ pub fn create_team(req: CreateTeamRequest) -> CreateTeamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateTeam", method: "Teams/CreateTeam", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_team_match(f) }, { res, mode => distilled.json_body<CreateTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn create_team_dsync_role(req: CreateTeamDsyncRoleRequest) -> CreateTeamDsyn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.CreateTeamDsyncRole", method: "Teams/CreateTeamDsyncRole", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/dsync-roles")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_team_dsync_role_match(f) }, { res, mode => distilled.json_body<CreateTeamDsyncRoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -106,6 +108,7 @@ pub fn delete_microfrontends_group(req: DeleteMicrofrontendsGroupRequest) -> std
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteMicrofrontendsGroup", method: "Teams/DeleteMicrofrontendsGroup", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/microfrontends/{groupId}")), ("vercel.team_id", .Str(req.team_id.clone())), ("vercel.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("groupId", distilled.to_value(req.group_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_microfrontends_group_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +153,7 @@ pub fn delete_team(req: DeleteTeamRequest) -> DeleteTeamResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.DeleteTeam", method: "Teams/DeleteTeam", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("newDefaultTeamId", distilled.told(req.new_default_team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_match(f) }, { res, mode => distilled.json_body<DeleteTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -181,6 +185,7 @@ pub fn delete_team_invite_code(req: DeleteTeamInviteCodeRequest) -> DeleteTeamIn
     distilled.push_label(mut target, "inviteId", req.invite_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteTeamInviteCode", method: "Teams/DeleteTeamInviteCode", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/invites/{inviteId}")), ("vercel.team_id", .Str(req.team_id.clone())), ("vercel.invite_id", .Str(req.invite_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("inviteId", distilled.to_value(req.invite_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_invite_code_match(f) }, { res, mode => distilled.json_body<DeleteTeamInviteCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -211,6 +216,7 @@ pub fn get_team(req: GetTeamRequest) -> Team
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetTeam", method: "Teams/GetTeam", system: "vercel-api", attributes: [("url.template", .Str("/v2/teams/{teamId}")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_team_match(f) }, { res, mode => distilled.json_body<Team>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +248,7 @@ pub fn get_team_access_request(req: GetTeamAccessRequestRequest) -> GetTeamAcces
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetTeamAccessRequest", method: "Teams/GetTeamAccessRequest", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/request/{userId}")), ("vercel.team_id", .Str(req.team_id.clone())), ("vercel.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_team_access_request_match(f) }, { res, mode => distilled.json_body<GetTeamAccessRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -294,6 +301,7 @@ pub fn get_team_members(req: GetTeamMembersRequest) -> GetTeamMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetTeamMembers", method: "Teams/GetTeamMembers", system: "vercel-api", attributes: [("url.template", .Str("/v3/teams/{teamId}/members")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("search", distilled.told(req.search)), ("role", distilled.told(req.role)), ("excludeProject", distilled.told(req.exclude_project)), ("eligibleMembersForProjectId", distilled.told(req.eligible_members_for_project_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_team_members_match(f) }, { res, mode => distilled.json_body<GetTeamMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -330,6 +338,7 @@ pub fn get_teams(req: GetTeamsRequest) -> GetTeamsResponseBody
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetTeams", method: "Teams/GetTeams", system: "vercel-api", attributes: [("url.template", .Str("/v2/teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_teams_match(f) }, { res, mode => distilled.json_body<GetTeamsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -369,6 +378,7 @@ pub fn invite_user_to_team(req: InviteUserToTeamRequest) -> InvitedTeamMember
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.InviteUserToTeam", method: "Teams/InviteUserToTeam", system: "vercel-api", attributes: [("url.template", .Str("/v2/teams/{teamId}/members")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invite_user_to_team_match(f) }, { res, mode => distilled.json_body<InvitedTeamMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +416,7 @@ pub fn join_team(req: JoinTeamRequest) -> JoinTeamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.JoinTeam", method: "Teams/JoinTeam", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/members/teams/join")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => join_team_match(f) }, { res, mode => distilled.json_body<JoinTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -446,6 +457,7 @@ pub fn remove_team_member(req: RemoveTeamMemberRequest) -> RemoveTeamMemberRespo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.RemoveTeamMember", method: "Teams/RemoveTeamMember", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/members/{uid}")), ("vercel.team_id", .Str(req.team_id.clone())), ("vercel.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("uid", distilled.to_value(req.uid)), ("newDefaultTeamId", distilled.told(req.new_default_team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_team_member_match(f) }, { res, mode => distilled.json_body<RemoveTeamMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +496,7 @@ pub fn request_access_to_team(req: RequestAccessToTeamRequest) -> RequestAccessT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.RequestAccessToTeam", method: "Teams/RequestAccessToTeam", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/request")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => request_access_to_team_match(f) }, { res, mode => distilled.json_body<RequestAccessToTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +538,7 @@ pub fn update_microfrontends_group(req: UpdateMicrofrontendsGroupRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateMicrofrontendsGroup", method: "Teams/UpdateMicrofrontendsGroup", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/microfrontends/{groupId}")), ("vercel.team_id", .Str(req.team_id.clone())), ("vercel.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("groupId", distilled.to_value(req.group_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_microfrontends_group_match(f) }, { res, mode => distilled.json_body<UpdateMicrofrontendsGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -591,6 +605,7 @@ pub fn update_team(req: UpdateTeamRequest) -> Team
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateTeam", method: "Teams/UpdateTeam", system: "vercel-api", attributes: [("url.template", .Str("/v2/teams/{teamId}")), ("vercel.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("slug", distilled.told(req.slug))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_team_match(f) }, { res, mode => distilled.json_body<Team>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +658,7 @@ pub fn update_team_member(req: UpdateTeamMemberRequest) -> UpdateTeamMemberRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateTeamMember", method: "Teams/UpdateTeamMember", system: "vercel-api", attributes: [("url.template", .Str("/v1/teams/{teamId}/members/{uid}")), ("vercel.team_id", .Str(req.team_id.clone())), ("vercel.uid", .Str(req.uid.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("uid", distilled.to_value(req.uid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_team_member_match(f) }, { res, mode => distilled.json_body<UpdateTeamMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

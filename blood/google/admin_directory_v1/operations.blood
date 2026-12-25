@@ -46,6 +46,7 @@ pub fn action_chromeosdevices(req: ActionChromeosdevicesRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.ActionChromeosdevices", method: "admin/ActionChromeosdevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos/{resourceId}/action")), ("gcp.resource_id", .Str(req.resource_id.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => action_chromeosdevices_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn action_mobiledevices(req: ActionMobiledevicesRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.ActionMobiledevices", method: "admin/ActionMobiledevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/mobile/{resourceId}/action")), ("gcp.resource_id", .Str(req.resource_id.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => action_mobiledevices_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn batch_change_status_customer_devices_chromeos(req: BatchChangeStatusCusto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.BatchChangeStatusCustomerDevicesChromeos", method: "admin/BatchChangeStatusCustomerDevicesChromeos", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos:batchChangeStatus")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_change_status_customer_devices_chromeos_match(f) }, { res, mode => distilled.json_body<BatchChangeChromeOsDeviceStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn batch_create_printers_customers_chrome_printers(req: BatchCreatePrintersC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.BatchCreatePrintersCustomersChromePrinters", method: "admin/BatchCreatePrintersCustomersChromePrinters", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+parent}/chrome/printers:batchCreatePrinters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_printers_customers_chrome_printers_match(f) }, { res, mode => distilled.json_body<BatchCreatePrintersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +212,7 @@ pub fn batch_create_print_servers_customers_chrome_print_servers(req: BatchCreat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.BatchCreatePrintServersCustomersChromePrintServers", method: "admin/BatchCreatePrintServersCustomersChromePrintServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+parent}/chrome/printServers:batchCreatePrintServers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_print_servers_customers_chrome_print_servers_match(f) }, { res, mode => distilled.json_body<BatchCreatePrintServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +252,7 @@ pub fn batch_delete_printers_customers_chrome_printers(req: BatchDeletePrintersC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.BatchDeletePrintersCustomersChromePrinters", method: "admin/BatchDeletePrintersCustomersChromePrinters", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+parent}/chrome/printers:batchDeletePrinters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_printers_customers_chrome_printers_match(f) }, { res, mode => distilled.json_body<BatchDeletePrintersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +292,7 @@ pub fn batch_delete_print_servers_customers_chrome_print_servers(req: BatchDelet
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.BatchDeletePrintServersCustomersChromePrintServers", method: "admin/BatchDeletePrintServersCustomersChromePrintServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+parent}/chrome/printServers:batchDeletePrintServers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_print_servers_customers_chrome_print_servers_match(f) }, { res, mode => distilled.json_body<BatchDeletePrintServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +333,7 @@ pub fn count_chrome_os_devices_customer_devices_chromeos(req: CountChromeOsDevic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.CountChromeOsDevicesCustomerDevicesChromeos", method: "admin/CountChromeOsDevicesCustomerDevicesChromeos", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos:countChromeOsDevices")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeChildOrgunits", distilled.told(req.include_child_orgunits)), ("customerId", distilled.to_value(req.customer_id)), ("orgUnitPath", distilled.told(req.org_unit_path)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_chrome_os_devices_customer_devices_chromeos_match(f) }, { res, mode => distilled.json_body<CountChromeOsDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +380,7 @@ pub fn create_customers_chrome_printers(req: CreateCustomersChromePrintersReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.CreateCustomersChromePrinters", method: "admin/CreateCustomersChromePrinters", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+parent}/chrome/printers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_customers_chrome_printers_match(f) }, { res, mode => distilled.json_body<Printer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +426,7 @@ pub fn create_customers_chrome_print_servers(req: CreateCustomersChromePrintServ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.CreateCustomersChromePrintServers", method: "admin/CreateCustomersChromePrintServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+parent}/chrome/printServers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_customers_chrome_print_servers_match(f) }, { res, mode => distilled.json_body<PrintServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +466,7 @@ pub fn create_guest_users(req: CreateGuestUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.CreateGuestUsers", method: "admin/CreateGuestUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users:createGuest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_guest_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +503,7 @@ pub fn delete_asps(req: DeleteAspsRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/asps/{codeId}")), ("gcp.user_key", .Str(req.user_key.clone()))]
     distilled.set_fact(mut facts, "gcp.code_id", .Int(req.code_id))
     let op = described(distilled.Operation { name: "Admin.DeleteAsps", method: "admin/DeleteAsps", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key)), ("codeId", distilled.to_value(req.code_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asps_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +536,7 @@ pub fn delete_customers_chrome_printers(req: DeleteCustomersChromePrintersReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteCustomersChromePrinters", method: "admin/DeleteCustomersChromePrinters", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customers_chrome_printers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +569,7 @@ pub fn delete_customers_chrome_print_servers(req: DeleteCustomersChromePrintServ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteCustomersChromePrintServers", method: "admin/DeleteCustomersChromePrintServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_customers_chrome_print_servers_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +604,7 @@ pub fn delete_domain_aliases(req: DeleteDomainAliasesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteDomainAliases", method: "admin/DeleteDomainAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/domainaliases/{domainAliasName}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.domain_alias_name", .Str(req.domain_alias_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("domainAliasName", distilled.to_value(req.domain_alias_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_aliases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +639,7 @@ pub fn delete_domains(req: DeleteDomainsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteDomains", method: "admin/DeleteDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/domains/{domainName}")), ("gcp.domain_name", .Str(req.domain_name.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domainName", distilled.to_value(req.domain_name)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domains_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -656,6 +672,7 @@ pub fn delete_groups(req: DeleteGroupsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteGroups", method: "admin/DeleteGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}")), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +707,7 @@ pub fn delete_groups_aliases(req: DeleteGroupsAliasesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteGroupsAliases", method: "admin/DeleteGroupsAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/aliases/{alias}")), ("gcp.group_key", .Str(req.group_key.clone())), ("gcp.alias", .Str(req.alias.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupKey", distilled.to_value(req.group_key)), ("alias", distilled.to_value(req.alias))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_groups_aliases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -724,6 +742,7 @@ pub fn delete_members(req: DeleteMembersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteMembers", method: "admin/DeleteMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/members/{memberKey}")), ("gcp.member_key", .Str(req.member_key.clone())), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("memberKey", distilled.to_value(req.member_key)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_members_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +777,7 @@ pub fn delete_mobiledevices(req: DeleteMobiledevicesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteMobiledevices", method: "admin/DeleteMobiledevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/mobile/{resourceId}")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mobiledevices_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +812,7 @@ pub fn delete_orgunits(req: DeleteOrgunitsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteOrgunits", method: "admin/DeleteOrgunits", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/orgunits/{+orgUnitPath}")), ("gcp.org_unit_path", .Str(req.org_unit_path.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orgUnitPath", distilled.to_value(req.org_unit_path)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_orgunits_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +847,7 @@ pub fn delete_resources_buildings(req: DeleteResourcesBuildingsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteResourcesBuildings", method: "admin/DeleteResourcesBuildings", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/buildings/{buildingId}")), ("gcp.building_id", .Str(req.building_id.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("buildingId", distilled.to_value(req.building_id)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resources_buildings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +882,7 @@ pub fn delete_resources_calendars(req: DeleteResourcesCalendarsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteResourcesCalendars", method: "admin/DeleteResourcesCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/calendars/{calendarResourceId}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.calendar_resource_id", .Str(req.calendar_resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("calendarResourceId", distilled.to_value(req.calendar_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resources_calendars_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +917,7 @@ pub fn delete_resources_features(req: DeleteResourcesFeaturesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteResourcesFeatures", method: "admin/DeleteResourcesFeatures", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/features/{featureKey}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.feature_key", .Str(req.feature_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("featureKey", distilled.to_value(req.feature_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resources_features_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +952,7 @@ pub fn delete_role_assignments(req: DeleteRoleAssignmentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteRoleAssignments", method: "admin/DeleteRoleAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roleassignments/{roleAssignmentId}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.role_assignment_id", .Str(req.role_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("roleAssignmentId", distilled.to_value(req.role_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_role_assignments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +987,7 @@ pub fn delete_roles(req: DeleteRolesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteRoles", method: "admin/DeleteRoles", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roles/{roleId}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.role_id", .Str(req.role_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("roleId", distilled.to_value(req.role_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_roles_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -996,6 +1022,7 @@ pub fn delete_schemas(req: DeleteSchemasRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteSchemas", method: "admin/DeleteSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/schemas/{schemaKey}")), ("gcp.schema_key", .Str(req.schema_key.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("schemaKey", distilled.to_value(req.schema_key)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schemas_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1030,6 +1057,7 @@ pub fn delete_tokens(req: DeleteTokensRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteTokens", method: "admin/DeleteTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/tokens/{clientId}")), ("gcp.client_id", .Str(req.client_id.clone())), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientId", distilled.to_value(req.client_id)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1063,6 +1091,7 @@ pub fn delete_users(req: DeleteUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteUsers", method: "admin/DeleteUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1098,6 +1127,7 @@ pub fn delete_users_aliases(req: DeleteUsersAliasesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteUsersAliases", method: "admin/DeleteUsersAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/aliases/{alias}")), ("gcp.alias", .Str(req.alias.clone())), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("alias", distilled.to_value(req.alias)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_aliases_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1131,6 +1161,7 @@ pub fn delete_users_photos(req: DeleteUsersPhotosRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Admin.DeleteUsersPhotos", method: "admin/DeleteUsersPhotos", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/photos/thumbnail")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_users_photos_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1164,6 +1195,7 @@ pub fn generate_verification_codes(req: GenerateVerificationCodesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Admin.GenerateVerificationCodes", method: "admin/GenerateVerificationCodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/verificationCodes/generate")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_verification_codes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1198,6 +1230,7 @@ pub fn get_asps(req: GetAspsRequest) -> Asp
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/asps/{codeId}")), ("gcp.user_key", .Str(req.user_key.clone()))]
     distilled.set_fact(mut facts, "gcp.code_id", .Int(req.code_id))
     let op = described(distilled.Operation { name: "Admin.GetAsps", method: "admin/GetAsps", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("codeId", distilled.to_value(req.code_id)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_asps_match(f) }, { res, mode => distilled.json_body<Asp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1231,6 +1264,7 @@ pub fn get_chromeosdevices(req: GetChromeosdevicesRequest) -> ChromeOsDevice
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetChromeosdevices", method: "admin/GetChromeosdevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("deviceId", distilled.to_value(req.device_id)), ("projection", distilled.told(req.projection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_chromeosdevices_match(f) }, { res, mode => distilled.json_body<ChromeOsDevice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1297,7 @@ pub fn get_customer_devices_chromeos_commands(req: GetCustomerDevicesChromeosCom
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetCustomerDevicesChromeosCommands", method: "admin/GetCustomerDevicesChromeosCommands", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}/commands/{commandId}")), ("gcp.command_id", .Str(req.command_id.clone())), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("commandId", distilled.to_value(req.command_id)), ("deviceId", distilled.to_value(req.device_id)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customer_devices_chromeos_commands_match(f) }, { res, mode => distilled.json_body<DirectoryChromeosdevicesCommand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1291,6 +1326,7 @@ pub fn get_customers(req: GetCustomersRequest) -> Customer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetCustomers", method: "admin/GetCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customers/{customerKey}")), ("gcp.customer_key", .Str(req.customer_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerKey", distilled.to_value(req.customer_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1319,6 +1355,7 @@ pub fn get_customers_chrome_printers(req: GetCustomersChromePrintersRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetCustomersChromePrinters", method: "admin/GetCustomersChromePrinters", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_chrome_printers_match(f) }, { res, mode => distilled.json_body<Printer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1384,7 @@ pub fn get_customers_chrome_print_servers(req: GetCustomersChromePrintServersReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetCustomersChromePrintServers", method: "admin/GetCustomersChromePrintServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_customers_chrome_print_servers_match(f) }, { res, mode => distilled.json_body<PrintServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1415,7 @@ pub fn get_domain_aliases(req: GetDomainAliasesRequest) -> DomainAlias
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetDomainAliases", method: "admin/GetDomainAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/domainaliases/{domainAliasName}")), ("gcp.domain_alias_name", .Str(req.domain_alias_name.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domainAliasName", distilled.to_value(req.domain_alias_name)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_aliases_match(f) }, { res, mode => distilled.json_body<DomainAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,6 +1446,7 @@ pub fn get_domains(req: GetDomainsRequest) -> Domains
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetDomains", method: "admin/GetDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/domains/{domainName}")), ("gcp.domain_name", .Str(req.domain_name.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domainName", distilled.to_value(req.domain_name)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domains_match(f) }, { res, mode => distilled.json_body<Domains>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1435,6 +1475,7 @@ pub fn get_groups(req: GetGroupsRequest) -> Group
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetGroups", method: "admin/GetGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}")), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_groups_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1465,6 +1506,7 @@ pub fn get_members(req: GetMembersRequest) -> Member
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetMembers", method: "admin/GetMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/members/{memberKey}")), ("gcp.member_key", .Str(req.member_key.clone())), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("memberKey", distilled.to_value(req.member_key)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_members_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1498,6 +1540,7 @@ pub fn get_mobiledevices(req: GetMobiledevicesRequest) -> MobileDevice
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetMobiledevices", method: "admin/GetMobiledevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/mobile/{resourceId}")), ("gcp.resource_id", .Str(req.resource_id.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resourceId", distilled.to_value(req.resource_id)), ("projection", distilled.told(req.projection)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mobiledevices_match(f) }, { res, mode => distilled.json_body<MobileDevice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1528,6 +1571,7 @@ pub fn get_orgunits(req: GetOrgunitsRequest) -> OrgUnit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetOrgunits", method: "admin/GetOrgunits", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/orgunits/{+orgUnitPath}")), ("gcp.org_unit_path", .Str(req.org_unit_path.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orgUnitPath", distilled.to_value(req.org_unit_path)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_orgunits_match(f) }, { res, mode => distilled.json_body<OrgUnit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1558,6 +1602,7 @@ pub fn get_resources_buildings(req: GetResourcesBuildingsRequest) -> Building
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetResourcesBuildings", method: "admin/GetResourcesBuildings", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/buildings/{buildingId}")), ("gcp.building_id", .Str(req.building_id.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("buildingId", distilled.to_value(req.building_id)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resources_buildings_match(f) }, { res, mode => distilled.json_body<Building>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1633,7 @@ pub fn get_resources_calendars(req: GetResourcesCalendarsRequest) -> CalendarRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetResourcesCalendars", method: "admin/GetResourcesCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/calendars/{calendarResourceId}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.calendar_resource_id", .Str(req.calendar_resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("calendarResourceId", distilled.to_value(req.calendar_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resources_calendars_match(f) }, { res, mode => distilled.json_body<CalendarResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1618,6 +1664,7 @@ pub fn get_resources_features(req: GetResourcesFeaturesRequest) -> Feature
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetResourcesFeatures", method: "admin/GetResourcesFeatures", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/features/{featureKey}")), ("gcp.feature_key", .Str(req.feature_key.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("featureKey", distilled.to_value(req.feature_key)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resources_features_match(f) }, { res, mode => distilled.json_body<Feature>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1648,6 +1695,7 @@ pub fn get_role_assignments(req: GetRoleAssignmentsRequest) -> RoleAssignment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetRoleAssignments", method: "admin/GetRoleAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roleassignments/{roleAssignmentId}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.role_assignment_id", .Str(req.role_assignment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("roleAssignmentId", distilled.to_value(req.role_assignment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_role_assignments_match(f) }, { res, mode => distilled.json_body<RoleAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1678,6 +1726,7 @@ pub fn get_roles(req: GetRolesRequest) -> Role
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetRoles", method: "admin/GetRoles", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roles/{roleId}")), ("gcp.role_id", .Str(req.role_id.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("roleId", distilled.to_value(req.role_id)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_roles_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1708,6 +1757,7 @@ pub fn get_schemas(req: GetSchemasRequest) -> AdminSchema
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetSchemas", method: "admin/GetSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/schemas/{schemaKey}")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.schema_key", .Str(req.schema_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("schemaKey", distilled.to_value(req.schema_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schemas_match(f) }, { res, mode => distilled.json_body<AdminSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1738,6 +1788,7 @@ pub fn get_tokens(req: GetTokensRequest) -> Token
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetTokens", method: "admin/GetTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/tokens/{clientId}")), ("gcp.client_id", .Str(req.client_id.clone())), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientId", distilled.to_value(req.client_id)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tokens_match(f) }, { res, mode => distilled.json_body<Token>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1775,6 +1826,7 @@ pub fn get_users(req: GetUsersRequest) -> User
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetUsers", method: "admin/GetUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("viewType", distilled.told(req.view_type)), ("projection", distilled.told(req.projection)), ("userKey", distilled.to_value(req.user_key)), ("customFieldMask", distilled.told(req.custom_field_mask))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1804,6 +1856,7 @@ pub fn get_users_photos(req: GetUsersPhotosRequest) -> UserPhoto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.GetUsersPhotos", method: "admin/GetUsersPhotos", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/photos/thumbnail")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_users_photos_match(f) }, { res, mode => distilled.json_body<UserPhoto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1839,6 +1892,7 @@ pub fn has_member_members(req: HasMemberMembersRequest) -> MembersHasMember
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.HasMemberMembers", method: "admin/HasMemberMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/hasMember/{memberKey}")), ("gcp.member_key", .Str(req.member_key.clone())), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("memberKey", distilled.to_value(req.member_key)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => has_member_members_match(f) }, { res, mode => distilled.json_body<MembersHasMember>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1881,6 +1935,7 @@ pub fn insert_domain_aliases(req: InsertDomainAliasesRequest) -> DomainAlias
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertDomainAliases", method: "admin/InsertDomainAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/domainaliases")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_domain_aliases_match(f) }, { res, mode => distilled.json_body<DomainAlias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1926,6 +1981,7 @@ pub fn insert_domains(req: InsertDomainsRequest) -> Domains
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertDomains", method: "admin/InsertDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/domains")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_domains_match(f) }, { res, mode => distilled.json_body<Domains>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1973,6 +2029,7 @@ pub fn insert_groups(req: InsertGroupsRequest) -> Group
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertGroups", method: "admin/InsertGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_groups_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2016,6 +2073,7 @@ pub fn insert_groups_aliases(req: InsertGroupsAliasesRequest) -> Alias
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertGroupsAliases", method: "admin/InsertGroupsAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/aliases")), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_groups_aliases_match(f) }, { res, mode => distilled.json_body<Alias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2062,6 +2120,7 @@ pub fn insert_members(req: InsertMembersRequest) -> Member
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertMembers", method: "admin/InsertMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/members")), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_members_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2109,6 +2168,7 @@ pub fn insert_orgunits(req: InsertOrgunitsRequest) -> OrgUnit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertOrgunits", method: "admin/InsertOrgunits", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/orgunits")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_orgunits_match(f) }, { res, mode => distilled.json_body<OrgUnit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2158,6 +2218,7 @@ pub fn insert_resources_buildings(req: InsertResourcesBuildingsRequest) -> Build
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertResourcesBuildings", method: "admin/InsertResourcesBuildings", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/buildings")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("coordinatesSource", distilled.told(req.coordinates_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_resources_buildings_match(f) }, { res, mode => distilled.json_body<Building>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2211,6 +2272,7 @@ pub fn insert_resources_calendars(req: InsertResourcesCalendarsRequest) -> Calen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertResourcesCalendars", method: "admin/InsertResourcesCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/calendars")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_resources_calendars_match(f) }, { res, mode => distilled.json_body<CalendarResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2252,6 +2314,7 @@ pub fn insert_resources_features(req: InsertResourcesFeaturesRequest) -> Feature
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertResourcesFeatures", method: "admin/InsertResourcesFeatures", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/features")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_resources_features_match(f) }, { res, mode => distilled.json_body<Feature>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2300,6 +2363,7 @@ pub fn insert_role_assignments(req: InsertRoleAssignmentsRequest) -> RoleAssignm
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertRoleAssignments", method: "admin/InsertRoleAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roleassignments")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_role_assignments_match(f) }, { res, mode => distilled.json_body<RoleAssignment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2346,6 +2410,7 @@ pub fn insert_roles(req: InsertRolesRequest) -> Role
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertRoles", method: "admin/InsertRoles", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roles")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_roles_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2387,6 +2452,7 @@ pub fn insert_schemas(req: InsertSchemasRequest) -> AdminSchema
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertSchemas", method: "admin/InsertSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/schemas")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_schemas_match(f) }, { res, mode => distilled.json_body<AdminSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2490,6 +2556,7 @@ pub fn insert_users(req: InsertUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertUsers", method: "admin/InsertUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resolveConflictAccount", distilled.told(req.resolve_conflict_account))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => insert_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2533,6 +2600,7 @@ pub fn insert_users_aliases(req: InsertUsersAliasesRequest) -> Alias
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.InsertUsersAliases", method: "admin/InsertUsersAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/aliases")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_users_aliases_match(f) }, { res, mode => distilled.json_body<Alias>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2566,6 +2634,7 @@ pub fn invalidate_verification_codes(req: InvalidateVerificationCodesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Admin.InvalidateVerificationCodes", method: "admin/InvalidateVerificationCodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/verificationCodes/invalidate")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => invalidate_verification_codes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2608,6 +2677,7 @@ pub fn issue_command_customer_devices_chromeos(req: IssueCommandCustomerDevicesC
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.IssueCommandCustomerDevicesChromeos", method: "admin/IssueCommandCustomerDevicesChromeos", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}:issueCommand")), ("gcp.device_id", .Str(req.device_id.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deviceId", distilled.to_value(req.device_id)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_command_customer_devices_chromeos_match(f) }, { res, mode => distilled.json_body<DirectoryChromeosdevicesIssueCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2639,6 +2709,7 @@ pub fn list_asps(req: ListAspsRequest) -> Asps
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListAsps", method: "admin/ListAsps", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/asps")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_asps_match(f) }, { res, mode => distilled.json_body<Asps>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2692,6 +2763,7 @@ pub fn list_chromeosdevices(req: ListChromeosdevicesRequest) -> ChromeOsDevices
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListChromeosdevices", method: "admin/ListChromeosdevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("sortOrder", distilled.told(req.sort_order)), ("pageToken", distilled.told(req.page_token)), ("projection", distilled.told(req.projection)), ("includeChildOrgunits", distilled.told(req.include_child_orgunits)), ("customerId", distilled.to_value(req.customer_id)), ("orgUnitPath", distilled.told(req.org_unit_path)), ("orderBy", distilled.told(req.order_by)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_chromeosdevices_match(f) }, { res, mode => distilled.json_body<ChromeOsDevices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2752,6 +2824,7 @@ pub fn list_customers_chrome_printers(req: ListCustomersChromePrintersRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListCustomersChromePrinters", method: "admin/ListCustomersChromePrinters", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+parent}/chrome/printers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("orgUnitId", distilled.told(req.org_unit_id)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_chrome_printers_match(f) }, { res, mode => distilled.json_body<ListPrintersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2812,6 +2885,7 @@ pub fn list_customers_chrome_print_servers(req: ListCustomersChromePrintServersR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListCustomersChromePrintServers", method: "admin/ListCustomersChromePrintServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+parent}/chrome/printServers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("orgUnitId", distilled.told(req.org_unit_id)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_customers_chrome_print_servers_match(f) }, { res, mode => distilled.json_body<ListPrintServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2860,6 +2934,7 @@ pub fn list_domain_aliases(req: ListDomainAliasesRequest) -> DomainAliases
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListDomainAliases", method: "admin/ListDomainAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/domainaliases")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("parentDomainName", distilled.told(req.parent_domain_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domain_aliases_match(f) }, { res, mode => distilled.json_body<DomainAliases>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2889,6 +2964,7 @@ pub fn list_domains(req: ListDomainsRequest) -> Domains2
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListDomains", method: "admin/ListDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/domains")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<Domains2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2940,6 +3016,7 @@ pub fn list_groups(req: ListGroupsRequest) -> Groups
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListGroups", method: "admin/ListGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("customer", distilled.told(req.customer)), ("userKey", distilled.told(req.user_key)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("query", distilled.told(req.query)), ("domain", distilled.told(req.domain)), ("sortOrder", distilled.told(req.sort_order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_match(f) }, { res, mode => distilled.json_body<Groups>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2985,6 +3062,7 @@ pub fn list_groups_aliases(req: ListGroupsAliasesRequest) -> Aliases
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListGroupsAliases", method: "admin/ListGroupsAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/aliases")), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_groups_aliases_match(f) }, { res, mode => distilled.json_body<Aliases>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3028,6 +3106,7 @@ pub fn list_members(req: ListMembersRequest) -> Members
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListMembers", method: "admin/ListMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/members")), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("groupKey", distilled.to_value(req.group_key)), ("roles", distilled.told(req.roles)), ("includeDerivedMembership", distilled.told(req.include_derived_membership)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_members_match(f) }, { res, mode => distilled.json_body<Members>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3095,6 +3174,7 @@ pub fn list_mobiledevices(req: ListMobiledevicesRequest) -> MobileDevices
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListMobiledevices", method: "admin/ListMobiledevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/mobile")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("query", distilled.told(req.query)), ("maxResults", distilled.told(req.max_results)), ("orderBy", distilled.told(req.order_by)), ("sortOrder", distilled.told(req.sort_order)), ("pageToken", distilled.told(req.page_token)), ("projection", distilled.told(req.projection)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_mobiledevices_match(f) }, { res, mode => distilled.json_body<MobileDevices>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3146,6 +3226,7 @@ pub fn list_orgunits(req: ListOrgunitsRequest) -> OrgUnits
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListOrgunits", method: "admin/ListOrgunits", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/orgunits")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("orgUnitPath", distilled.told(req.org_unit_path)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_orgunits_match(f) }, { res, mode => distilled.json_body<OrgUnits>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3184,6 +3265,7 @@ pub fn list_printer_models_customers_chrome_printers(req: ListPrinterModelsCusto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListPrinterModelsCustomersChromePrinters", method: "admin/ListPrinterModelsCustomersChromePrinters", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+parent}/chrome/printers:listPrinterModels")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_printer_models_customers_chrome_printers_match(f) }, { res, mode => distilled.json_body<ListPrinterModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3229,6 +3311,7 @@ pub fn list_privileges(req: ListPrivilegesRequest) -> Privileges
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListPrivileges", method: "admin/ListPrivileges", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roles/ALL/privileges")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_privileges_match(f) }, { res, mode => distilled.json_body<Privileges>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3264,6 +3347,7 @@ pub fn list_resources_buildings(req: ListResourcesBuildingsRequest) -> Buildings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListResourcesBuildings", method: "admin/ListResourcesBuildings", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/buildings")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("customer", distilled.to_value(req.customer)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_buildings_match(f) }, { res, mode => distilled.json_body<Buildings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3321,6 +3405,7 @@ pub fn list_resources_calendars(req: ListResourcesCalendarsRequest) -> CalendarR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListResourcesCalendars", method: "admin/ListResourcesCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/calendars")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("query", distilled.told(req.query)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("customer", distilled.to_value(req.customer)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_calendars_match(f) }, { res, mode => distilled.json_body<CalendarResources>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3390,6 +3475,7 @@ pub fn list_resources_features(req: ListResourcesFeaturesRequest) -> Features
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListResourcesFeatures", method: "admin/ListResourcesFeatures", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/features")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_features_match(f) }, { res, mode => distilled.json_body<Features>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3450,6 +3536,7 @@ pub fn list_role_assignments(req: ListRoleAssignmentsRequest) -> RoleAssignments
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListRoleAssignments", method: "admin/ListRoleAssignments", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roleassignments")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token)), ("includeIndirectRoleAssignments", distilled.told(req.include_indirect_role_assignments)), ("userKey", distilled.told(req.user_key)), ("roleId", distilled.told(req.role_id)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_role_assignments_match(f) }, { res, mode => distilled.json_body<RoleAssignments>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3519,6 +3606,7 @@ pub fn list_roles(req: ListRolesRequest) -> Roles
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListRoles", method: "admin/ListRoles", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roles")), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("customer", distilled.to_value(req.customer)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_roles_match(f) }, { res, mode => distilled.json_body<Roles>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3582,6 +3670,7 @@ pub fn list_schemas(req: ListSchemasRequest) -> Schemas
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListSchemas", method: "admin/ListSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/schemas")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schemas_match(f) }, { res, mode => distilled.json_body<Schemas>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3611,6 +3700,7 @@ pub fn list_tokens(req: ListTokensRequest) -> Tokens
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListTokens", method: "admin/ListTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/tokens")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tokens_match(f) }, { res, mode => distilled.json_body<Tokens>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3674,6 +3764,7 @@ pub fn list_users(req: ListUsersRequest) -> Users
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListUsers", method: "admin/ListUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("viewType", distilled.told(req.view_type)), ("projection", distilled.told(req.projection)), ("customer", distilled.told(req.customer)), ("customFieldMask", distilled.told(req.custom_field_mask)), ("query", distilled.told(req.query)), ("event", distilled.told(req.event)), ("domain", distilled.told(req.domain)), ("showDeleted", distilled.told(req.show_deleted)), ("maxResults", distilled.told(req.max_results)), ("sortOrder", distilled.told(req.sort_order)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<Users>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3722,6 +3813,7 @@ pub fn list_users_aliases(req: ListUsersAliasesRequest) -> Aliases
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListUsersAliases", method: "admin/ListUsersAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/aliases")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key)), ("event", distilled.told(req.event))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_aliases_match(f) }, { res, mode => distilled.json_body<Aliases>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3751,6 +3843,7 @@ pub fn list_verification_codes(req: ListVerificationCodesRequest) -> Verificatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Admin.ListVerificationCodes", method: "admin/ListVerificationCodes", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/verificationCodes")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_verification_codes_match(f) }, { res, mode => distilled.json_body<VerificationCodes>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3789,6 +3882,7 @@ pub fn make_admin_users(req: MakeAdminUsersRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.MakeAdminUsers", method: "admin/MakeAdminUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/makeAdmin")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => make_admin_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3831,6 +3925,7 @@ pub fn move_devices_to_ou_chromeosdevices(req: MoveDevicesToOuChromeosdevicesReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.MoveDevicesToOuChromeosdevices", method: "admin/MoveDevicesToOuChromeosdevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos/moveDevicesToOu")), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("orgUnitPath", distilled.to_value(req.org_unit_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_devices_to_ou_chromeosdevices_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3928,6 +4023,7 @@ pub fn patch_chromeosdevices(req: PatchChromeosdevicesRequest) -> ChromeOsDevice
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchChromeosdevices", method: "admin/PatchChromeosdevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("projection", distilled.told(req.projection)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_chromeosdevices_match(f) }, { res, mode => distilled.json_body<ChromeOsDevice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3974,6 +4070,7 @@ pub fn patch_customers(req: PatchCustomersRequest) -> Customer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchCustomers", method: "admin/PatchCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customers/{customerKey}")), ("gcp.customer_key", .Str(req.customer_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerKey", distilled.to_value(req.customer_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4026,6 +4123,7 @@ pub fn patch_customers_chrome_printers(req: PatchCustomersChromePrintersRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchCustomersChromePrinters", method: "admin/PatchCustomersChromePrinters", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clearMask", distilled.told(req.clear_mask)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_customers_chrome_printers_match(f) }, { res, mode => distilled.json_body<Printer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4072,6 +4170,7 @@ pub fn patch_customers_chrome_print_servers(req: PatchCustomersChromePrintServer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchCustomersChromePrintServers", method: "admin/PatchCustomersChromePrintServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_customers_chrome_print_servers_match(f) }, { res, mode => distilled.json_body<PrintServer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4121,6 +4220,7 @@ pub fn patch_groups(req: PatchGroupsRequest) -> Group
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchGroups", method: "admin/PatchGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}")), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_groups_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4169,6 +4269,7 @@ pub fn patch_members(req: PatchMembersRequest) -> Member
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchMembers", method: "admin/PatchMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/members/{memberKey}")), ("gcp.member_key", .Str(req.member_key.clone())), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("memberKey", distilled.to_value(req.member_key)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_members_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4217,6 +4318,7 @@ pub fn patch_orgunits(req: PatchOrgunitsRequest) -> OrgUnit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchOrgunits", method: "admin/PatchOrgunits", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/orgunits/{+orgUnitPath}")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.org_unit_path", .Str(req.org_unit_path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("orgUnitPath", distilled.to_value(req.org_unit_path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_orgunits_match(f) }, { res, mode => distilled.json_body<OrgUnit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4266,6 +4368,7 @@ pub fn patch_resources_buildings(req: PatchResourcesBuildingsRequest) -> Buildin
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchResourcesBuildings", method: "admin/PatchResourcesBuildings", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/buildings/{buildingId}")), ("gcp.building_id", .Str(req.building_id.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("coordinatesSource", distilled.told(req.coordinates_source)), ("buildingId", distilled.to_value(req.building_id)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_resources_buildings_match(f) }, { res, mode => distilled.json_body<Building>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4320,6 +4423,7 @@ pub fn patch_resources_calendars(req: PatchResourcesCalendarsRequest) -> Calenda
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchResourcesCalendars", method: "admin/PatchResourcesCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/calendars/{calendarResourceId}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.calendar_resource_id", .Str(req.calendar_resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("calendarResourceId", distilled.to_value(req.calendar_resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_resources_calendars_match(f) }, { res, mode => distilled.json_body<CalendarResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4362,6 +4466,7 @@ pub fn patch_resources_features(req: PatchResourcesFeaturesRequest) -> Feature
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchResourcesFeatures", method: "admin/PatchResourcesFeatures", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/features/{featureKey}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.feature_key", .Str(req.feature_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("featureKey", distilled.to_value(req.feature_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_resources_features_match(f) }, { res, mode => distilled.json_body<Feature>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4408,6 +4513,7 @@ pub fn patch_roles(req: PatchRolesRequest) -> Role
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchRoles", method: "admin/PatchRoles", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roles/{roleId}")), ("gcp.role_id", .Str(req.role_id.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("roleId", distilled.to_value(req.role_id)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_roles_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4450,6 +4556,7 @@ pub fn patch_schemas(req: PatchSchemasRequest) -> AdminSchema
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchSchemas", method: "admin/PatchSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/schemas/{schemaKey}")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.schema_key", .Str(req.schema_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id)), ("schemaKey", distilled.to_value(req.schema_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_schemas_match(f) }, { res, mode => distilled.json_body<AdminSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4543,6 +4650,7 @@ pub fn patch_users(req: PatchUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchUsers", method: "admin/PatchUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => patch_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4591,6 +4699,7 @@ pub fn patch_users_photos(req: PatchUsersPhotosRequest) -> UserPhoto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Admin.PatchUsersPhotos", method: "admin/PatchUsersPhotos", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/photos/thumbnail")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_users_photos_match(f) }, { res, mode => distilled.json_body<UserPhoto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4632,6 +4741,7 @@ pub fn rename_resources_features(req: RenameResourcesFeaturesRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.RenameResourcesFeatures", method: "admin/RenameResourcesFeatures", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/features/{oldName}/rename")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.old_name", .Str(req.old_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("oldName", distilled.to_value(req.old_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rename_resources_features_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4666,6 +4776,7 @@ pub fn sign_out_users(req: SignOutUsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Admin.SignOutUsers", method: "admin/SignOutUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/signOut")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sign_out_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4712,6 +4823,7 @@ pub fn stop_channels(req: StopChannelsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.StopChannels", method: "admin/StopChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory_v1/channels/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => stop_channels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4745,6 +4857,7 @@ pub fn turn_off_two_step_verification(req: TurnOffTwoStepVerificationRequest) ->
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Admin.TurnOffTwoStepVerification", method: "admin/TurnOffTwoStepVerification", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/twoStepVerification/turnOff")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => turn_off_two_step_verification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4784,6 +4897,7 @@ pub fn undelete_users(req: UndeleteUsersRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UndeleteUsers", method: "admin/UndeleteUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/undelete")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_users_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4880,6 +4994,7 @@ pub fn update_chromeosdevices(req: UpdateChromeosdevicesRequest) -> ChromeOsDevi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateChromeosdevices", method: "admin/UpdateChromeosdevices", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}")), ("gcp.customer_id", .Str(req.customer_id.clone())), ("gcp.device_id", .Str(req.device_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerId", distilled.to_value(req.customer_id)), ("projection", distilled.told(req.projection)), ("deviceId", distilled.to_value(req.device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_chromeosdevices_match(f) }, { res, mode => distilled.json_body<ChromeOsDevice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4926,6 +5041,7 @@ pub fn update_customers(req: UpdateCustomersRequest) -> Customer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateCustomers", method: "admin/UpdateCustomers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customers/{customerKey}")), ("gcp.customer_key", .Str(req.customer_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customerKey", distilled.to_value(req.customer_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_customers_match(f) }, { res, mode => distilled.json_body<Customer>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4974,6 +5090,7 @@ pub fn update_groups(req: UpdateGroupsRequest) -> Group
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateGroups", method: "admin/UpdateGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}")), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_groups_match(f) }, { res, mode => distilled.json_body<Group>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5021,6 +5138,7 @@ pub fn update_members(req: UpdateMembersRequest) -> Member
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateMembers", method: "admin/UpdateMembers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/groups/{groupKey}/members/{memberKey}")), ("gcp.member_key", .Str(req.member_key.clone())), ("gcp.group_key", .Str(req.group_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("memberKey", distilled.to_value(req.member_key)), ("groupKey", distilled.to_value(req.group_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_members_match(f) }, { res, mode => distilled.json_body<Member>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5068,6 +5186,7 @@ pub fn update_orgunits(req: UpdateOrgunitsRequest) -> OrgUnit
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateOrgunits", method: "admin/UpdateOrgunits", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/orgunits/{+orgUnitPath}")), ("gcp.org_unit_path", .Str(req.org_unit_path.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orgUnitPath", distilled.to_value(req.org_unit_path)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_orgunits_match(f) }, { res, mode => distilled.json_body<OrgUnit>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5117,6 +5236,7 @@ pub fn update_resources_buildings(req: UpdateResourcesBuildingsRequest) -> Build
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateResourcesBuildings", method: "admin/UpdateResourcesBuildings", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/buildings/{buildingId}")), ("gcp.customer", .Str(req.customer.clone())), ("gcp.building_id", .Str(req.building_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("customer", distilled.to_value(req.customer)), ("buildingId", distilled.to_value(req.building_id)), ("coordinatesSource", distilled.told(req.coordinates_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resources_buildings_match(f) }, { res, mode => distilled.json_body<Building>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5173,6 +5293,7 @@ pub fn update_resources_calendars(req: UpdateResourcesCalendarsRequest) -> Calen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateResourcesCalendars", method: "admin/UpdateResourcesCalendars", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/calendars/{calendarResourceId}")), ("gcp.calendar_resource_id", .Str(req.calendar_resource_id.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("calendarResourceId", distilled.to_value(req.calendar_resource_id)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resources_calendars_match(f) }, { res, mode => distilled.json_body<CalendarResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5215,6 +5336,7 @@ pub fn update_resources_features(req: UpdateResourcesFeaturesRequest) -> Feature
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateResourcesFeatures", method: "admin/UpdateResourcesFeatures", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/resources/features/{featureKey}")), ("gcp.feature_key", .Str(req.feature_key.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("featureKey", distilled.to_value(req.feature_key)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resources_features_match(f) }, { res, mode => distilled.json_body<Feature>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5261,6 +5383,7 @@ pub fn update_roles(req: UpdateRolesRequest) -> Role
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateRoles", method: "admin/UpdateRoles", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customer}/roles/{roleId}")), ("gcp.role_id", .Str(req.role_id.clone())), ("gcp.customer", .Str(req.customer.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("roleId", distilled.to_value(req.role_id)), ("customer", distilled.to_value(req.customer))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_roles_match(f) }, { res, mode => distilled.json_body<Role>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5303,6 +5426,7 @@ pub fn update_schemas(req: UpdateSchemasRequest) -> AdminSchema
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateSchemas", method: "admin/UpdateSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/customer/{customerId}/schemas/{schemaKey}")), ("gcp.schema_key", .Str(req.schema_key.clone())), ("gcp.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("schemaKey", distilled.to_value(req.schema_key)), ("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schemas_match(f) }, { res, mode => distilled.json_body<AdminSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5397,6 +5521,7 @@ pub fn update_users(req: UpdateUsersRequest) -> User
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateUsers", method: "admin/UpdateUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => update_users_match(f) }, { res, mode => distilled.json_body<User>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5444,6 +5569,7 @@ pub fn update_users_photos(req: UpdateUsersPhotosRequest) -> UserPhoto
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Admin.UpdateUsersPhotos", method: "admin/UpdateUsersPhotos", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/photos/thumbnail")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userKey", distilled.to_value(req.user_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_users_photos_match(f) }, { res, mode => distilled.json_body<UserPhoto>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5526,6 +5652,7 @@ pub fn watch_users(req: WatchUsersRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.WatchUsers", method: "admin/WatchUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/watch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domain", distilled.told(req.domain)), ("query", distilled.told(req.query)), ("showDeleted", distilled.told(req.show_deleted)), ("event", distilled.told(req.event)), ("sortOrder", distilled.told(req.sort_order)), ("projection", distilled.told(req.projection)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("viewType", distilled.told(req.view_type)), ("customer", distilled.told(req.customer)), ("maxResults", distilled.told(req.max_results)), ("customFieldMask", distilled.told(req.custom_field_mask))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => watch_users_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5577,6 +5704,7 @@ pub fn watch_users_aliases(req: WatchUsersAliasesRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Admin.WatchUsersAliases", method: "admin/WatchUsersAliases", system: "gcp-api", attributes: [("gcp.client.service", .Str("admin")), ("url.template", .Str("admin/directory/v1/users/{userKey}/aliases/watch")), ("gcp.user_key", .Str(req.user_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("event", distilled.told(req.event)), ("userKey", distilled.to_value(req.user_key))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => watch_users_aliases_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

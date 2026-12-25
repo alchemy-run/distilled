@@ -52,6 +52,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> DashboardOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateDashboard", method: "Dashboards/CreateDashboard", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dashboards/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format)), ("include_dashboards", distilled.told(req.include_dashboards))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn create_dashboards_reorder_tile(req: CreateDashboardsReorderTileRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/reorder_tiles/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateDashboardsReorderTile", method: "Dashboards/CreateDashboardsReorderTile", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboards_reorder_tile_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn create_dashboards_sharing_password(req: CreateDashboardsSharingPasswordRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{dashboard_id}/sharing/passwords/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.dashboard_id", .Int(req.dashboard_id))
     let op = described(distilled.Operation { name: "PostHog.CreateDashboardsSharingPassword", method: "Dashboards/CreateDashboardsSharingPassword", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dashboard_id", distilled.to_value(req.dashboard_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => create_dashboards_sharing_password_match(f) }, { res, mode => distilled.json_body<SharingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +171,7 @@ pub fn create_dashboards_widgets_batch(req: CreateDashboardsWidgetsBatchRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/widgets/batch/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.CreateDashboardsWidgetsBatch", method: "Dashboards/CreateDashboardsWidgetsBatch", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AddDashboardWidgetsBatchResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -200,6 +204,7 @@ pub fn dashboards_add_insight_create(req: DashboardsAddInsightCreateRequest) -> 
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/add_insight/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsAddInsightCreate", method: "Dashboards/DashboardsAddInsightCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DashboardTileBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -224,6 +229,7 @@ pub fn dashboards_bulk_delete_create(req: DashboardsBulkDeleteCreateRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.DashboardsBulkDeleteCreate", method: "Dashboards/DashboardsBulkDeleteCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dashboards/bulk_delete/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DashboardBulkDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -254,6 +260,7 @@ pub fn dashboards_copy_group_create(req: DashboardsCopyGroupCreateRequest) -> Da
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/copy_group/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsCopyGroupCreate", method: "Dashboards/DashboardsCopyGroupCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -291,6 +298,7 @@ pub fn dashboards_copy_tile_create(req: DashboardsCopyTileCreateRequest) -> Dash
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/copy_tile/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsCopyTileCreate", method: "Dashboards/DashboardsCopyTileCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dashboards_copy_tile_create_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -331,6 +339,7 @@ pub fn dashboards_create_text_tile_create(req: DashboardsCreateTextTileCreateReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/create_text_tile/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsCreateTextTileCreate", method: "Dashboards/DashboardsCreateTextTileCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DashboardTileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -361,6 +370,7 @@ pub fn dashboards_destroy(req: DashboardsDestroyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsDestroy", method: "Dashboards/DashboardsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dashboards_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +405,7 @@ pub fn dashboards_move_tile_create(req: DashboardsMoveTileCreateRequest) -> Dash
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/move_tile/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsMoveTileCreate", method: "Dashboards/DashboardsMoveTileCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -423,6 +434,7 @@ pub fn dashboards_sharing_passwords_destroy(req: DashboardsSharingPasswordsDestr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{dashboard_id}/sharing/passwords/{password_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.password_id", .Str(req.password_id.clone()))]
     distilled.set_fact(mut facts, "posthog.dashboard_id", .Int(req.dashboard_id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsSharingPasswordsDestroy", method: "Dashboards/DashboardsSharingPasswordsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dashboard_id", distilled.to_value(req.dashboard_id)), ("password_id", distilled.to_value(req.password_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dashboards_sharing_passwords_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +474,7 @@ pub fn dashboards_sharing_refresh_create(req: DashboardsSharingRefreshCreateRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{dashboard_id}/sharing/refresh/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.dashboard_id", .Int(req.dashboard_id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsSharingRefreshCreate", method: "Dashboards/DashboardsSharingRefreshCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dashboard_id", distilled.to_value(req.dashboard_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => dashboards_sharing_refresh_create_match(f) }, { res, mode => distilled.json_body<SharingConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +505,7 @@ pub fn dashboards_subscribe_nudge_create(req: DashboardsSubscribeNudgeCreateRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/subscribe_nudge/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsSubscribeNudgeCreate", method: "Dashboards/DashboardsSubscribeNudgeCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DashboardSubscribeNudgeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -525,6 +539,7 @@ pub fn dashboards_update_text_tile_create(req: DashboardsUpdateTextTileCreateReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/update_text_tile/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DashboardsUpdateTextTileCreate", method: "Dashboards/DashboardsUpdateTextTileCreate", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DashboardTileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -556,6 +571,7 @@ pub fn delete_dashboard_tile(req: DeleteDashboardTileRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/delete_tile/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.DeleteDashboardTile", method: "Dashboards/DeleteDashboardTile", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -597,6 +613,7 @@ pub fn get_dashboard(req: GetDashboardRequest) -> DashboardOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetDashboard", method: "Dashboards/GetDashboard", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("filters_override", distilled.told(req.filters_override)), ("format", distilled.told(req.format)), ("include_dashboards", distilled.told(req.include_dashboards)), ("omit_tile_results", distilled.told(req.omit_tile_results)), ("variables_override", distilled.told(req.variables_override))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +643,7 @@ pub fn get_dashboards_activity_summary(req: GetDashboardsActivitySummaryRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/activity_summary/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetDashboardsActivitySummary", method: "Dashboards/GetDashboardsActivitySummary", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<DashboardActivitySummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -657,6 +675,7 @@ pub fn get_dashboards_cached_tile(req: GetDashboardsCachedTileRequest) -> Cached
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/cached_tiles/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetDashboardsCachedTile", method: "Dashboards/GetDashboardsCachedTile", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("filters_override", distilled.told(req.filters_override)), ("format", distilled.told(req.format)), ("tile_ids", distilled.to_value(req.tile_ids)), ("variables_override", distilled.told(req.variables_override))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CachedTilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -705,6 +724,7 @@ pub fn get_dashboards_run_insight(req: GetDashboardsRunInsightRequest) -> RunIns
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/run_insights/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetDashboardsRunInsight", method: "Dashboards/GetDashboardsRunInsight", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("filters_override", distilled.told(req.filters_override)), ("format", distilled.told(req.format)), ("max_result_chars", distilled.told(req.max_result_chars)), ("output_format", distilled.told(req.output_format)), ("refresh", distilled.told(req.refresh)), ("tile_ids", distilled.told(req.tile_ids)), ("variables_override", distilled.told(req.variables_override))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dashboards_run_insight_match(f) }, { res, mode => distilled.json_body<RunInsightsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +753,7 @@ pub fn get_dashboards_run_widget(req: GetDashboardsRunWidgetRequest) -> RunWidge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/run_widgets/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetDashboardsRunWidget", method: "Dashboards/GetDashboardsRunWidget", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format)), ("tile_ids", distilled.to_value(req.tile_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<RunWidgetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -772,6 +793,7 @@ pub fn get_dashboards_stream_query_result(req: GetDashboardsStreamQueryResultReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/stream_query_results/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetDashboardsStreamQueryResult", method: "Dashboards/GetDashboardsStreamQueryResult", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("cached_first", distilled.told(req.cached_first)), ("client_query_id", distilled.to_value(req.client_query_id)), ("debug", distilled.told(req.debug)), ("filters_override", distilled.told(req.filters_override)), ("format", distilled.told(req.format)), ("refresh", distilled.to_value(req.refresh)), ("tile_ids", distilled.to_value(req.tile_ids)), ("variables_override", distilled.told(req.variables_override))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -812,6 +834,7 @@ pub fn get_dashboards_stream_tile(req: GetDashboardsStreamTileRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/stream_tiles/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetDashboardsStreamTile", method: "Dashboards/GetDashboardsStreamTile", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("filters_override", distilled.told(req.filters_override)), ("format", distilled.told(req.format)), ("layoutSize", distilled.told(req.layout_size)), ("variables_override", distilled.told(req.variables_override))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dashboards_stream_tile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -841,6 +864,7 @@ pub fn get_dashboards_widget_catalog(req: GetDashboardsWidgetCatalogRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetDashboardsWidgetCatalog", method: "Dashboards/GetDashboardsWidgetCatalog", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dashboards/widget_catalog/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format)), ("widget_type", distilled.told(req.widget_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WidgetCatalogResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -893,6 +917,7 @@ pub fn list_dashboards(req: ListDashboardsRequest) -> PaginatedDashboardBasicLis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListDashboards", method: "Dashboards/ListDashboards", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/dashboards/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by", distilled.told(req.created_by)), ("exclude_generated", distilled.told(req.exclude_generated)), ("folder", distilled.told(req.folder)), ("format", distilled.told(req.format)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("ordering", distilled.told(req.ordering)), ("pinned", distilled.told(req.pinned)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dashboards_match(f) }, { res, mode => distilled.json_body<PaginatedDashboardBasicList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -923,6 +948,7 @@ pub fn list_dashboards_sharing(req: ListDashboardsSharingRequest) -> Vec<Sharing
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{dashboard_id}/sharing/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.dashboard_id", .Int(req.dashboard_id))
     let op = described(distilled.Operation { name: "PostHog.ListDashboardsSharing", method: "Dashboards/ListDashboardsSharing", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dashboard_id", distilled.to_value(req.dashboard_id))], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => list_dashboards_sharing_match(f) }, { res, mode => distilled.json_body<Vec<SharingConfiguration>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -982,6 +1008,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> DashboardOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateDashboard", method: "Dashboards/UpdateDashboard", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format)), ("include_dashboards", distilled.told(req.include_dashboards))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1041,6 +1068,7 @@ pub fn update_dashboards_partial(req: UpdateDashboardsPartialRequest) -> Dashboa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateDashboardsPartial", method: "Dashboards/UpdateDashboardsPartial", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format)), ("include_dashboards", distilled.told(req.include_dashboards))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboards_partial_match(f) }, { res, mode => distilled.json_body<DashboardOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1108,7 @@ pub fn update_dashboard_widgets_batch(req: UpdateDashboardWidgetsBatchRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/dashboards/{id}/widgets/batch_update/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateDashboardWidgetsBatch", method: "Dashboards/UpdateDashboardWidgetsBatch", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<UpdateDashboardWidgetsBatchResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

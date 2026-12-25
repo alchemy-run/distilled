@@ -25,6 +25,7 @@ pub fn bulk_delete_vectors(req: BulkDeleteVectorsRequest) -> BulkDeleteVectorsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkDeleteVectors", method: "Vectorize/BulkDeleteVectors", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/delete_by_ids")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<BulkDeleteVectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn bulk_get_vectors(req: BulkGetVectorsRequest) -> Option<Vec<IndexGetVector
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkGetVectors", method: "Vectorize/BulkGetVectors", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/get_by_ids")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<IndexGetVectorsByIdResponseItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn create_deprecated_index(req: CreateDeprecatedIndexRequest) -> CreateDepre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDeprecatedIndex", method: "Vectorize/CreateDeprecatedIndex", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDeprecatedIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn create_deprecated_index_delete_by_ids(req: CreateDeprecatedIndexDeleteByI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDeprecatedIndexDeleteByIds", method: "Vectorize/CreateDeprecatedIndexDeleteByIds", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes/{index_name}/delete-by-ids")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDeprecatedIndexDeleteByIdsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn create_deprecated_index_get_by_ids(req: CreateDeprecatedIndexGetByIdsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDeprecatedIndexGetByIds", method: "Vectorize/CreateDeprecatedIndexGetByIds", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes/{index_name}/get-by-ids")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<IndexGetVectorsByIdResponseItem>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -147,6 +152,7 @@ pub fn create_deprecated_index_insert(req: CreateDeprecatedIndexInsertRequest) -
     headers.push(("Content-Type", "application/x-ndjson"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDeprecatedIndexInsert", method: "Vectorize/CreateDeprecatedIndexInsert", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes/{index_name}/insert")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDeprecatedIndexInsertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -175,6 +181,7 @@ pub fn create_deprecated_index_query(req: CreateDeprecatedIndexQueryRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDeprecatedIndexQuery", method: "Vectorize/CreateDeprecatedIndexQuery", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes/{index_name}/query")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDeprecatedIndexQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -199,6 +206,7 @@ pub fn create_deprecated_index_upsert(req: CreateDeprecatedIndexUpsertRequest) -
     headers.push(("Content-Type", "application/x-ndjson"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDeprecatedIndexUpsert", method: "Vectorize/CreateDeprecatedIndexUpsert", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes/{index_name}/upsert")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDeprecatedIndexUpsertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -232,6 +240,7 @@ pub fn create_metadata_index(req: CreateMetadataIndexRequest) -> CreateMetadataI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateMetadataIndex", method: "Vectorize/CreateMetadataIndex", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/metadata_index/create")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_metadata_index_match(f) }, { res, mode => distilled.json_body<CreateMetadataIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +277,7 @@ pub fn create_vectorize(req: CreateVectorizeRequest) -> CreateVectorizeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateVectorize", method: "Vectorize/CreateVectorize", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vectorize_match(f) }, { res, mode => distilled.json_body<CreateVectorizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -290,6 +300,7 @@ pub fn delete_deprecated_index(req: DeleteDeprecatedIndexRequest) -> Option<std.
     distilled.push_label(mut target, "index_name", req.index_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteDeprecatedIndex", method: "Vectorize/DeleteDeprecatedIndex", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes/{index_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -322,6 +333,7 @@ pub fn delete_metadata_index(req: DeleteMetadataIndexRequest) -> DeleteMetadataI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteMetadataIndex", method: "Vectorize/DeleteMetadataIndex", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/metadata_index/delete")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_metadata_index_match(f) }, { res, mode => distilled.json_body<DeleteMetadataIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +363,7 @@ pub fn delete_vectorize(req: DeleteVectorizeRequest) -> Option<std.json.Value>
     distilled.push_label(mut target, "index_name", req.index_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteVectorize", method: "Vectorize/DeleteVectorize", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vectorize_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +385,7 @@ pub fn get_deprecated_index(req: GetDeprecatedIndexRequest) -> GetDeprecatedInde
     distilled.push_label(mut target, "index_name", req.index_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDeprecatedIndex", method: "Vectorize/GetDeprecatedIndex", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes/{index_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDeprecatedIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -396,6 +410,7 @@ pub fn get_vectorize(req: GetVectorizeRequest) -> GetVectorizeResponse
     distilled.push_label(mut target, "index_name", req.index_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVectorize", method: "Vectorize/GetVectorize", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vectorize_match(f) }, { res, mode => distilled.json_body<GetVectorizeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -418,6 +433,7 @@ pub fn get_vectorize_info(req: GetVectorizeInfoRequest) -> GetVectorizeInfoRespo
     target.push("/info")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetVectorizeInfo", method: "Vectorize/GetVectorizeInfo", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/info")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetVectorizeInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -445,6 +461,7 @@ pub fn insert_vector(req: InsertVectorRequest) -> InsertVectorResponse
     headers.push(("Content-Type", "application/x-ndjson"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.InsertVector", method: "Vectorize/InsertVector", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/insert")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name)), ("unparsable-behavior", distilled.told(req.unparsable_behavior))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<InsertVectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -461,6 +478,7 @@ pub fn list_deprecated_indexes(req: ListDeprecatedIndexesRequest) -> Option<Vec<
     target.push("/vectorize/indexes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDeprecatedIndexes", method: "Vectorize/ListDeprecatedIndexes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<CreateIndexResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -486,6 +504,7 @@ pub fn list_metadata_indexes(req: ListMetadataIndexesRequest) -> ListMetadataInd
     target.push("/metadata_index/list")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListMetadataIndexes", method: "Vectorize/ListMetadataIndexes", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/metadata_index/list")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_metadata_indexes_match(f) }, { res, mode => distilled.json_body<ListMetadataIndexesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +532,7 @@ pub fn list_vectorize(req: ListVectorizeRequest) -> Option<Vec<CreateIndexRespon
     target.push("/vectorize/v2/indexes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVectorize", method: "Vectorize/ListVectorize", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vectorize_match(f) }, { res, mode => distilled.json_body<Option<Vec<CreateIndexResponse>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -541,6 +561,7 @@ pub fn list_vectors(req: ListVectorsRequest) -> ListVectorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListVectors", method: "Vectorize/ListVectors", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/list")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name)), ("count", distilled.told(req.count)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListVectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -569,6 +590,7 @@ pub fn query_vector(req: QueryVectorRequest) -> QueryVectorResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.QueryVector", method: "Vectorize/QueryVector", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/query")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<QueryVectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -592,6 +614,7 @@ pub fn update_deprecated_index(req: UpdateDeprecatedIndexRequest) -> UpdateDepre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateDeprecatedIndex", method: "Vectorize/UpdateDeprecatedIndex", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/indexes/{index_name}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateDeprecatedIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -619,6 +642,7 @@ pub fn upsert_vector(req: UpsertVectorRequest) -> UpsertVectorResponse
     headers.push(("Content-Type", "application/x-ndjson"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpsertVector", method: "Vectorize/UpsertVector", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/vectorize/v2/indexes/{index_name}/upsert")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.index_name", .Str(req.index_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("index_name", distilled.to_value(req.index_name)), ("unparsable-behavior", distilled.told(req.unparsable_behavior))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpsertVectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

@@ -21,6 +21,7 @@ pub fn create_usage_data_increment_counter(req: CreateUsageDataIncrementCounterR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateUsageDataIncrementCounter", method: "GitLabUsageData/CreateUsageDataIncrementCounter", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/usage_data/increment_counter"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn create_usage_data_increment_unique_user(req: CreateUsageDataIncrementUniq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateUsageDataIncrementUniqueUser", method: "GitLabUsageData/CreateUsageDataIncrementUniqueUser", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/usage_data/increment_unique_users"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -64,6 +66,7 @@ pub fn create_usage_data_track_event(req: CreateUsageDataTrackEventRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateUsageDataTrackEvent", method: "GitLabUsageData/CreateUsageDataTrackEvent", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/usage_data/track_events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -100,6 +103,7 @@ pub fn create_usage_data_track_event2(req: CreateUsageDataTrackEventRequest2) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateUsageDataTrackEvent2", method: "GitLabUsageData/CreateUsageDataTrackEvent2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/usage_data/track_event"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -116,6 +120,7 @@ pub fn get_usage_data_non_sql_metrics(req: GetUsageDataNonSqlMetricsRequest) -> 
     let target: str = "/api/v4/usage_data/non_sql_metrics"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUsageDataNonSqlMetrics", method: "GitLabUsageData/GetUsageDataNonSqlMetrics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/usage_data/non_sql_metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn get_usage_data_queries(req: GetUsageDataQueriesRequest) -> ()
     let target: str = "/api/v4/usage_data/queries"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUsageDataQueries", method: "GitLabUsageData/GetUsageDataQueries", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/usage_data/queries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -149,6 +155,7 @@ pub fn get_usage_data_service_ping(req: GetUsageDataServicePingRequest) -> ()
     let target: str = "/api/v4/usage_data/service_ping"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetUsageDataServicePing", method: "GitLabUsageData/GetUsageDataServicePing", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/usage_data/service_ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -23,6 +23,7 @@ pub fn describe_ui_customization(req: DescribeUiCustomizationRequest) -> Customi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/ui_customization/{context}/schema/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.context", .Str(req.context.to_str()))
     let op = described(distilled.Operation { name: "PostHog.DescribeUiCustomization", method: "UiCustomization/DescribeUiCustomization", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("context", distilled.to_value(req.context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<CustomizationDescription>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn get_ui_customization(req: GetUiCustomizationRequest) -> Customization
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/ui_customization/{context}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.context", .Str(req.context.to_str()))
     let op = described(distilled.Operation { name: "PostHog.GetUiCustomization", method: "UiCustomization/GetUiCustomization", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("context", distilled.to_value(req.context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Customization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn ui_customization_destroy(req: UiCustomizationDestroyRequest) -> Customiza
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/ui_customization/{context}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.context", .Str(req.context.to_str()))
     let op = described(distilled.Operation { name: "PostHog.UiCustomizationDestroy", method: "UiCustomization/UiCustomizationDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("context", distilled.to_value(req.context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Customization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -95,6 +98,7 @@ pub fn update_ui_customization(req: UpdateUiCustomizationRequest) -> Customizati
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/ui_customization/{context}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.context", .Str(req.context.to_str()))
     let op = described(distilled.Operation { name: "PostHog.UpdateUiCustomization", method: "UiCustomization/UpdateUiCustomization", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("context", distilled.to_value(req.context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Customization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -28,6 +28,7 @@ pub fn delete_standby_container_group_pool(req: DeleteStandbyContainerGroupPoolR
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Standbypool.DeleteStandbyContainerGroupPool", method: "Standbypool/DeleteStandbyContainerGroupPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyContainerGroupPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_container_group_pool_name", .Str(req.standby_container_group_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyContainerGroupPoolName", distilled.to_value(req.standby_container_group_pool_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_standby_container_group_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn delete_standby_virtual_machine_pool(req: DeleteStandbyVirtualMachinePoolR
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Standbypool.DeleteStandbyVirtualMachinePool", method: "Standbypool/DeleteStandbyVirtualMachinePool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools/{standbyVirtualMachinePoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_virtual_machine_pool_name", .Str(req.standby_virtual_machine_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyVirtualMachinePoolName", distilled.to_value(req.standby_virtual_machine_pool_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_standby_virtual_machine_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -75,6 +77,7 @@ pub fn get_standby_container_group_pool(req: GetStandbyContainerGroupPoolRequest
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Standbypool.GetStandbyContainerGroupPool", method: "Standbypool/GetStandbyContainerGroupPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyContainerGroupPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_container_group_pool_name", .Str(req.standby_container_group_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyContainerGroupPoolName", distilled.to_value(req.standby_container_group_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStandbyContainerGroupPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn get_standby_container_group_pool_runtime_view(req: GetStandbyContainerGro
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Standbypool.GetStandbyContainerGroupPoolRuntimeView", method: "Standbypool/GetStandbyContainerGroupPoolRuntimeView", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyContainerGroupPoolName}/runtimeViews/{runtimeView}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_container_group_pool_name", .Str(req.standby_container_group_pool_name.clone())), ("azure.runtime_view", .Str(req.runtime_view.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyContainerGroupPoolName", distilled.to_value(req.standby_container_group_pool_name)), ("runtimeView", distilled.to_value(req.runtime_view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStandbyContainerGroupPoolRuntimeViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn get_standby_virtual_machine(req: GetStandbyVirtualMachineRequest) -> GetS
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Standbypool.GetStandbyVirtualMachine", method: "Standbypool/GetStandbyVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools/{standbyVirtualMachinePoolName}/standbyVirtualMachines/{standbyVirtualMachineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_virtual_machine_pool_name", .Str(req.standby_virtual_machine_pool_name.clone())), ("azure.standby_virtual_machine_name", .Str(req.standby_virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyVirtualMachinePoolName", distilled.to_value(req.standby_virtual_machine_pool_name)), ("standbyVirtualMachineName", distilled.to_value(req.standby_virtual_machine_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStandbyVirtualMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -139,6 +144,7 @@ pub fn get_standby_virtual_machine_pool(req: GetStandbyVirtualMachinePoolRequest
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Standbypool.GetStandbyVirtualMachinePool", method: "Standbypool/GetStandbyVirtualMachinePool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools/{standbyVirtualMachinePoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_virtual_machine_pool_name", .Str(req.standby_virtual_machine_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyVirtualMachinePoolName", distilled.to_value(req.standby_virtual_machine_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStandbyVirtualMachinePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -161,6 +167,7 @@ pub fn get_standby_virtual_machine_pool_runtime_view(req: GetStandbyVirtualMachi
     distilled.push_query(mut target, "api-version", "2026-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Standbypool.GetStandbyVirtualMachinePoolRuntimeView", method: "Standbypool/GetStandbyVirtualMachinePoolRuntimeView", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools/{standbyVirtualMachinePoolName}/runtimeViews/{runtimeView}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_virtual_machine_pool_name", .Str(req.standby_virtual_machine_pool_name.clone())), ("azure.runtime_view", .Str(req.runtime_view.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyVirtualMachinePoolName", distilled.to_value(req.standby_virtual_machine_pool_name)), ("runtimeView", distilled.to_value(req.runtime_view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetStandbyVirtualMachinePoolRuntimeViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -177,6 +184,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Standbypool.ListOperations", method: "Standbypool/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.StandbyPool/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -231,6 +239,7 @@ pub fn list_standby_container_group_pool_by_resource_group(req: ListStandbyConta
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Standbypool.ListStandbyContainerGroupPoolByResourceGroup", method: "Standbypool/ListStandbyContainerGroupPoolByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StandbyContainerGroupPoolResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -283,6 +292,7 @@ pub fn list_standby_container_group_pool_by_subscription(req: ListStandbyContain
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Standbypool.ListStandbyContainerGroupPoolBySubscription", method: "Standbypool/ListStandbyContainerGroupPoolBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StandbyPool/standbyContainerGroupPools")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StandbyContainerGroupPoolResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -339,6 +349,7 @@ pub fn list_standby_container_group_pool_runtime_view_by_standby_pool(req: ListS
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Standbypool.ListStandbyContainerGroupPoolRuntimeViewByStandbyPool", method: "Standbypool/ListStandbyContainerGroupPoolRuntimeViewByStandbyPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyContainerGroupPoolName}/runtimeViews")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_container_group_pool_name", .Str(req.standby_container_group_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyContainerGroupPoolName", distilled.to_value(req.standby_container_group_pool_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StandbyContainerGroupPoolRuntimeViewResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -395,6 +406,7 @@ pub fn list_standby_virtual_machine_by_standby_virtual_machine_pool_resource(req
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Standbypool.ListStandbyVirtualMachineByStandbyVirtualMachinePoolResource", method: "Standbypool/ListStandbyVirtualMachineByStandbyVirtualMachinePoolResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools/{standbyVirtualMachinePoolName}/standbyVirtualMachines")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_virtual_machine_pool_name", .Str(req.standby_virtual_machine_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyVirtualMachinePoolName", distilled.to_value(req.standby_virtual_machine_pool_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StandbyVirtualMachineResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -449,6 +461,7 @@ pub fn list_standby_virtual_machine_pool_by_resource_group(req: ListStandbyVirtu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Standbypool.ListStandbyVirtualMachinePoolByResourceGroup", method: "Standbypool/ListStandbyVirtualMachinePoolByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StandbyVirtualMachinePoolResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -501,6 +514,7 @@ pub fn list_standby_virtual_machine_pool_by_subscription(req: ListStandbyVirtual
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Standbypool.ListStandbyVirtualMachinePoolBySubscription", method: "Standbypool/ListStandbyVirtualMachinePoolBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StandbyVirtualMachinePoolResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -557,6 +571,7 @@ pub fn list_standby_virtual_machine_pool_runtime_view_by_standby_pool(req: ListS
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-04-01")? }
     let op = described(distilled.Operation { name: "Standbypool.ListStandbyVirtualMachinePoolRuntimeViewByStandbyPool", method: "Standbypool/ListStandbyVirtualMachinePoolRuntimeViewByStandbyPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools/{standbyVirtualMachinePoolName}/runtimeViews")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_virtual_machine_pool_name", .Str(req.standby_virtual_machine_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyVirtualMachinePoolName", distilled.to_value(req.standby_virtual_machine_pool_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StandbyVirtualMachinePoolRuntimeViewResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -626,6 +641,7 @@ pub fn standby_container_group_pools_create_or_update(req: StandbyContainerGroup
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Standbypool.StandbyContainerGroupPoolsCreateOrUpdate", method: "Standbypool/StandbyContainerGroupPoolsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyContainerGroupPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_container_group_pool_name", .Str(req.standby_container_group_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyContainerGroupPoolName", distilled.to_value(req.standby_container_group_pool_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => standby_container_group_pools_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -661,6 +677,7 @@ pub fn standby_virtual_machine_pools_create_or_update(req: StandbyVirtualMachine
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Standbypool.StandbyVirtualMachinePoolsCreateOrUpdate", method: "Standbypool/StandbyVirtualMachinePoolsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools/{standbyVirtualMachinePoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_virtual_machine_pool_name", .Str(req.standby_virtual_machine_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyVirtualMachinePoolName", distilled.to_value(req.standby_virtual_machine_pool_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => standby_virtual_machine_pools_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -688,6 +705,7 @@ pub fn update_standby_container_group_pool(req: UpdateStandbyContainerGroupPoolR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Standbypool.UpdateStandbyContainerGroupPool", method: "Standbypool/UpdateStandbyContainerGroupPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyContainerGroupPools/{standbyContainerGroupPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_container_group_pool_name", .Str(req.standby_container_group_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyContainerGroupPoolName", distilled.to_value(req.standby_container_group_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateStandbyContainerGroupPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -715,6 +733,7 @@ pub fn update_standby_virtual_machine_pool(req: UpdateStandbyVirtualMachinePoolR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Standbypool.UpdateStandbyVirtualMachinePool", method: "Standbypool/UpdateStandbyVirtualMachinePool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StandbyPool/standbyVirtualMachinePools/{standbyVirtualMachinePoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StandbyPool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.standby_virtual_machine_pool_name", .Str(req.standby_virtual_machine_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("standbyVirtualMachinePoolName", distilled.to_value(req.standby_virtual_machine_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateStandbyVirtualMachinePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

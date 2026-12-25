@@ -37,6 +37,7 @@ pub fn create_device_pool(req: CreateDevicePoolRequest) -> CreateDevicePoolResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.CreateDevicePool", method: "DeviceFarm/CreateDevicePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_device_pool_match(f) }, { res, mode => distilled.json_body<CreateDevicePoolResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn create_instance_profile(req: CreateInstanceProfileRequest) -> CreateInsta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.CreateInstanceProfile", method: "DeviceFarm/CreateInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_profile_match(f) }, { res, mode => distilled.json_body<CreateInstanceProfileResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn create_network_profile(req: CreateNetworkProfileRequest) -> CreateNetwork
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.CreateNetworkProfile", method: "DeviceFarm/CreateNetworkProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_profile_match(f) }, { res, mode => distilled.json_body<CreateNetworkProfileResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +171,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.CreateProject", method: "DeviceFarm/CreateProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -213,6 +217,7 @@ pub fn create_remote_access_session(req: CreateRemoteAccessSessionRequest) -> Cr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.CreateRemoteAccessSession", method: "DeviceFarm/CreateRemoteAccessSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["interactiveEndpoint", "remoteDriverEndpoint"], []) }
     match move distilled.execute(op, to, call, { f => create_remote_access_session_match(f) }, { res, mode => distilled.json_body<CreateRemoteAccessSessionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -252,6 +257,7 @@ pub fn create_test_grid_project(req: CreateTestGridProjectRequest) -> CreateTest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.CreateTestGridProject", method: "DeviceFarm/CreateTestGridProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_test_grid_project_match(f) }, { res, mode => distilled.json_body<CreateTestGridProjectResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +295,7 @@ pub fn create_test_grid_url(req: CreateTestGridUrlRequest) -> CreateTestGridUrlR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.CreateTestGridUrl", method: "DeviceFarm/CreateTestGridUrl", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => create_test_grid_url_match(f) }, { res, mode => distilled.json_body<CreateTestGridUrlResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -328,6 +335,7 @@ pub fn create_upload(req: CreateUploadRequest) -> CreateUploadResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.CreateUpload", method: "DeviceFarm/CreateUpload", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => create_upload_match(f) }, { res, mode => distilled.json_body<CreateUploadResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +376,7 @@ pub fn create_vpce_configuration(req: CreateVPCEConfigurationRequest) -> CreateV
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.CreateVPCEConfiguration", method: "DeviceFarm/CreateVPCEConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpce_configuration_match(f) }, { res, mode => distilled.json_body<CreateVPCEConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -405,6 +414,7 @@ pub fn delete_device_pool(req: DeleteDevicePoolRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.DeleteDevicePool", method: "DeviceFarm/DeleteDevicePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_device_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +452,7 @@ pub fn delete_instance_profile(req: DeleteInstanceProfileRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.DeleteInstanceProfile", method: "DeviceFarm/DeleteInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +490,7 @@ pub fn delete_network_profile(req: DeleteNetworkProfileRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.DeleteNetworkProfile", method: "DeviceFarm/DeleteNetworkProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -518,6 +530,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.DeleteProject", method: "DeviceFarm/DeleteProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +570,7 @@ pub fn delete_remote_access_session(req: DeleteRemoteAccessSessionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.DeleteRemoteAccessSession", method: "DeviceFarm/DeleteRemoteAccessSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_remote_access_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +609,7 @@ pub fn delete_run(req: DeleteRunRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.DeleteRun", method: "DeviceFarm/DeleteRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -634,6 +649,7 @@ pub fn delete_test_grid_project(req: DeleteTestGridProjectRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.DeleteTestGridProject", method: "DeviceFarm/DeleteTestGridProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_test_grid_project_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +687,7 @@ pub fn delete_upload(req: DeleteUploadRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.DeleteUpload", method: "DeviceFarm/DeleteUpload", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_upload_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -708,6 +725,7 @@ pub fn delete_vpce_configuration(req: DeleteVPCEConfigurationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.DeleteVPCEConfiguration", method: "DeviceFarm/DeleteVPCEConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpce_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +759,7 @@ pub fn get_account_settings(req: GetAccountSettingsRequest) -> GetAccountSetting
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetAccountSettings", method: "DeviceFarm/GetAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_settings_match(f) }, { res, mode => distilled.json_body<GetAccountSettingsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +797,7 @@ pub fn get_device(req: GetDeviceRequest) -> GetDeviceResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetDevice", method: "DeviceFarm/GetDevice", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_match(f) }, { res, mode => distilled.json_body<GetDeviceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -815,6 +835,7 @@ pub fn get_device_instance(req: GetDeviceInstanceRequest) -> GetDeviceInstanceRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetDeviceInstance", method: "DeviceFarm/GetDeviceInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_instance_match(f) }, { res, mode => distilled.json_body<GetDeviceInstanceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -852,6 +873,7 @@ pub fn get_device_pool(req: GetDevicePoolRequest) -> GetDevicePoolResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetDevicePool", method: "DeviceFarm/GetDevicePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_pool_match(f) }, { res, mode => distilled.json_body<GetDevicePoolResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +916,7 @@ pub fn get_device_pool_compatibility(req: GetDevicePoolCompatibilityRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetDevicePoolCompatibility", method: "DeviceFarm/GetDevicePoolCompatibility", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_device_pool_compatibility_match(f) }, { res, mode => distilled.json_body<GetDevicePoolCompatibilityResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +954,7 @@ pub fn get_instance_profile(req: GetInstanceProfileRequest) -> GetInstanceProfil
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetInstanceProfile", method: "DeviceFarm/GetInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_profile_match(f) }, { res, mode => distilled.json_body<GetInstanceProfileResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +992,7 @@ pub fn get_job(req: GetJobRequest) -> GetJobResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetJob", method: "DeviceFarm/GetJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["testDetailsUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_job_match(f) }, { res, mode => distilled.json_body<GetJobResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1030,7 @@ pub fn get_network_profile(req: GetNetworkProfileRequest) -> GetNetworkProfileRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetNetworkProfile", method: "DeviceFarm/GetNetworkProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_profile_match(f) }, { res, mode => distilled.json_body<GetNetworkProfileResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1047,6 +1073,7 @@ pub fn get_offering_status(req: GetOfferingStatusRequest) -> GetOfferingStatusRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetOfferingStatus", method: "DeviceFarm/GetOfferingStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_offering_status_match(f) }, { res, mode => distilled.json_body<GetOfferingStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1128,7 @@ pub fn get_project(req: GetProjectRequest) -> GetProjectResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetProject", method: "DeviceFarm/GetProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_match(f) }, { res, mode => distilled.json_body<GetProjectResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1138,6 +1166,7 @@ pub fn get_remote_access_session(req: GetRemoteAccessSessionRequest) -> GetRemot
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetRemoteAccessSession", method: "DeviceFarm/GetRemoteAccessSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["interactiveEndpoint", "remoteDriverEndpoint"], []) }
     match move distilled.execute(op, to, call, { f => get_remote_access_session_match(f) }, { res, mode => distilled.json_body<GetRemoteAccessSessionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1175,6 +1204,7 @@ pub fn get_run(req: GetRunRequest) -> GetRunResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetRun", method: "DeviceFarm/GetRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["jobDetailsUrl"], []) }
     match move distilled.execute(op, to, call, { f => get_run_match(f) }, { res, mode => distilled.json_body<GetRunResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1212,6 +1242,7 @@ pub fn get_suite(req: GetSuiteRequest) -> GetSuiteResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetSuite", method: "DeviceFarm/GetSuite", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_suite_match(f) }, { res, mode => distilled.json_body<GetSuiteResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1249,6 +1280,7 @@ pub fn get_test(req: GetTestRequest) -> GetTestResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetTest", method: "DeviceFarm/GetTest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_match(f) }, { res, mode => distilled.json_body<GetTestResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1285,6 +1317,7 @@ pub fn get_test_grid_project(req: GetTestGridProjectRequest) -> GetTestGridProje
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetTestGridProject", method: "DeviceFarm/GetTestGridProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_grid_project_match(f) }, { res, mode => distilled.json_body<GetTestGridProjectResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1325,6 +1358,7 @@ pub fn get_test_grid_session(req: GetTestGridSessionRequest) -> GetTestGridSessi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetTestGridSession", method: "DeviceFarm/GetTestGridSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_test_grid_session_match(f) }, { res, mode => distilled.json_body<GetTestGridSessionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1361,6 +1395,7 @@ pub fn get_upload(req: GetUploadRequest) -> GetUploadResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetUpload", method: "DeviceFarm/GetUpload", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => get_upload_match(f) }, { res, mode => distilled.json_body<GetUploadResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1398,6 +1433,7 @@ pub fn get_vpce_configuration(req: GetVPCEConfigurationRequest) -> GetVPCEConfig
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.GetVPCEConfiguration", method: "DeviceFarm/GetVPCEConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vpce_configuration_match(f) }, { res, mode => distilled.json_body<GetVPCEConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1436,6 +1472,7 @@ pub fn install_to_remote_access_session(req: InstallToRemoteAccessSessionRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.InstallToRemoteAccessSession", method: "DeviceFarm/InstallToRemoteAccessSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => install_to_remote_access_session_match(f) }, { res, mode => distilled.json_body<InstallToRemoteAccessSessionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1475,6 +1512,7 @@ pub fn list_artifacts(req: ListArtifactsRequest) -> ListArtifactsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListArtifacts", method: "DeviceFarm/ListArtifacts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_artifacts_match(f) }, { res, mode => distilled.json_body<ListArtifactsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1548,6 +1586,7 @@ pub fn list_device_instances(req: ListDeviceInstancesRequest) -> ListDeviceInsta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListDeviceInstances", method: "DeviceFarm/ListDeviceInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_device_instances_match(f) }, { res, mode => distilled.json_body<ListDeviceInstancesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1587,6 +1626,7 @@ pub fn list_device_pools(req: ListDevicePoolsRequest) -> ListDevicePoolsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListDevicePools", method: "DeviceFarm/ListDevicePools", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_device_pools_match(f) }, { res, mode => distilled.json_body<ListDevicePoolsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1660,6 +1700,7 @@ pub fn list_devices(req: ListDevicesRequest) -> ListDevicesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListDevices", method: "DeviceFarm/ListDevices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_match(f) }, { res, mode => distilled.json_body<ListDevicesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1732,6 +1773,7 @@ pub fn list_instance_profiles(req: ListInstanceProfilesRequest) -> ListInstanceP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListInstanceProfiles", method: "DeviceFarm/ListInstanceProfiles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_instance_profiles_match(f) }, { res, mode => distilled.json_body<ListInstanceProfilesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1770,6 +1812,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListJobs", method: "DeviceFarm/ListJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["testDetailsUrl"], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1843,6 +1886,7 @@ pub fn list_network_profiles(req: ListNetworkProfilesRequest) -> ListNetworkProf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListNetworkProfiles", method: "DeviceFarm/ListNetworkProfiles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_profiles_match(f) }, { res, mode => distilled.json_body<ListNetworkProfilesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1885,6 +1929,7 @@ pub fn list_offering_promotions(req: ListOfferingPromotionsRequest) -> ListOffer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListOfferingPromotions", method: "DeviceFarm/ListOfferingPromotions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offering_promotions_match(f) }, { res, mode => distilled.json_body<ListOfferingPromotionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1928,6 +1973,7 @@ pub fn list_offerings(req: ListOfferingsRequest) -> ListOfferingsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListOfferings", method: "DeviceFarm/ListOfferings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offerings_match(f) }, { res, mode => distilled.json_body<ListOfferingsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2005,6 +2051,7 @@ pub fn list_offering_transactions(req: ListOfferingTransactionsRequest) -> ListO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListOfferingTransactions", method: "DeviceFarm/ListOfferingTransactions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_offering_transactions_match(f) }, { res, mode => distilled.json_body<ListOfferingTransactionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2078,6 +2125,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ListProjectsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListProjects", method: "DeviceFarm/ListProjects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ListProjectsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2150,6 +2198,7 @@ pub fn list_remote_access_sessions(req: ListRemoteAccessSessionsRequest) -> List
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListRemoteAccessSessions", method: "DeviceFarm/ListRemoteAccessSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["interactiveEndpoint", "remoteDriverEndpoint"], []) }
     match move distilled.execute(op, to, call, { f => list_remote_access_sessions_match(f) }, { res, mode => distilled.json_body<ListRemoteAccessSessionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2188,6 +2237,7 @@ pub fn list_runs(req: ListRunsRequest) -> ListRunsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListRuns", method: "DeviceFarm/ListRuns", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["jobDetailsUrl"], []) }
     match move distilled.execute(op, to, call, { f => list_runs_match(f) }, { res, mode => distilled.json_body<ListRunsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2261,6 +2311,7 @@ pub fn list_samples(req: ListSamplesRequest) -> ListSamplesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListSamples", method: "DeviceFarm/ListSamples", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_samples_match(f) }, { res, mode => distilled.json_body<ListSamplesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2333,6 +2384,7 @@ pub fn list_suites(req: ListSuitesRequest) -> ListSuitesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListSuites", method: "DeviceFarm/ListSuites", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_suites_match(f) }, { res, mode => distilled.json_body<ListSuitesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2403,6 +2455,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListTagsForResource", method: "DeviceFarm/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2438,6 +2491,7 @@ pub fn list_test_grid_projects(req: ListTestGridProjectsRequest) -> ListTestGrid
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListTestGridProjects", method: "DeviceFarm/ListTestGridProjects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_grid_projects_match(f) }, { res, mode => distilled.json_body<ListTestGridProjectsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2490,6 +2544,7 @@ pub fn list_test_grid_session_actions(req: ListTestGridSessionActionsRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListTestGridSessionActions", method: "DeviceFarm/ListTestGridSessionActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_grid_session_actions_match(f) }, { res, mode => distilled.json_body<ListTestGridSessionActionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2544,6 +2599,7 @@ pub fn list_test_grid_session_artifacts(req: ListTestGridSessionArtifactsRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListTestGridSessionArtifacts", method: "DeviceFarm/ListTestGridSessionArtifacts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => list_test_grid_session_artifacts_match(f) }, { res, mode => distilled.json_body<ListTestGridSessionArtifactsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2602,6 +2658,7 @@ pub fn list_test_grid_sessions(req: ListTestGridSessionsRequest) -> ListTestGrid
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListTestGridSessions", method: "DeviceFarm/ListTestGridSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_test_grid_sessions_match(f) }, { res, mode => distilled.json_body<ListTestGridSessionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2655,6 +2712,7 @@ pub fn list_tests(req: ListTestsRequest) -> ListTestsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListTests", method: "DeviceFarm/ListTests", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tests_match(f) }, { res, mode => distilled.json_body<ListTestsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2731,6 +2789,7 @@ pub fn list_unique_problems(req: ListUniqueProblemsRequest) -> ListUniqueProblem
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListUniqueProblems", method: "DeviceFarm/ListUniqueProblems", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_unique_problems_match(f) }, { res, mode => distilled.json_body<ListUniqueProblemsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2786,6 +2845,7 @@ pub fn list_uploads(req: ListUploadsRequest) -> ListUploadsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListUploads", method: "DeviceFarm/ListUploads", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => list_uploads_match(f) }, { res, mode => distilled.json_body<ListUploadsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2857,6 +2917,7 @@ pub fn list_vpce_configurations(req: ListVPCEConfigurationsRequest) -> ListVPCEC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ListVPCEConfigurations", method: "DeviceFarm/ListVPCEConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpce_configurations_match(f) }, { res, mode => distilled.json_body<ListVPCEConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2899,6 +2960,7 @@ pub fn purchase_offering(req: PurchaseOfferingRequest) -> PurchaseOfferingResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.PurchaseOffering", method: "DeviceFarm/PurchaseOffering", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => purchase_offering_match(f) }, { res, mode => distilled.json_body<PurchaseOfferingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2943,6 +3005,7 @@ pub fn renew_offering(req: RenewOfferingRequest) -> RenewOfferingResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.RenewOffering", method: "DeviceFarm/RenewOffering", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => renew_offering_match(f) }, { res, mode => distilled.json_body<RenewOfferingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2989,6 +3052,7 @@ pub fn schedule_run(req: ScheduleRunRequest) -> ScheduleRunResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.ScheduleRun", method: "DeviceFarm/ScheduleRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["jobDetailsUrl"], []) }
     match move distilled.execute(op, to, call, { f => schedule_run_match(f) }, { res, mode => distilled.json_body<ScheduleRunResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3030,6 +3094,7 @@ pub fn stop_job(req: StopJobRequest) -> StopJobResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.StopJob", method: "DeviceFarm/StopJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["testDetailsUrl"], []) }
     match move distilled.execute(op, to, call, { f => stop_job_match(f) }, { res, mode => distilled.json_body<StopJobResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3067,6 +3132,7 @@ pub fn stop_remote_access_session(req: StopRemoteAccessSessionRequest) -> StopRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.StopRemoteAccessSession", method: "DeviceFarm/StopRemoteAccessSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["interactiveEndpoint", "remoteDriverEndpoint"], []) }
     match move distilled.execute(op, to, call, { f => stop_remote_access_session_match(f) }, { res, mode => distilled.json_body<StopRemoteAccessSessionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3108,6 +3174,7 @@ pub fn stop_run(req: StopRunRequest) -> StopRunResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.StopRun", method: "DeviceFarm/StopRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["jobDetailsUrl"], []) }
     match move distilled.execute(op, to, call, { f => stop_run_match(f) }, { res, mode => distilled.json_body<StopRunResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3149,6 +3216,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.TagResource", method: "DeviceFarm/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3187,6 +3255,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.UntagResource", method: "DeviceFarm/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3225,6 +3294,7 @@ pub fn update_device_instance(req: UpdateDeviceInstanceRequest) -> UpdateDeviceI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.UpdateDeviceInstance", method: "DeviceFarm/UpdateDeviceInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_device_instance_match(f) }, { res, mode => distilled.json_body<UpdateDeviceInstanceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3269,6 +3339,7 @@ pub fn update_device_pool(req: UpdateDevicePoolRequest) -> UpdateDevicePoolResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.UpdateDevicePool", method: "DeviceFarm/UpdateDevicePool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_device_pool_match(f) }, { res, mode => distilled.json_body<UpdateDevicePoolResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3311,6 +3382,7 @@ pub fn update_instance_profile(req: UpdateInstanceProfileRequest) -> UpdateInsta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.UpdateInstanceProfile", method: "DeviceFarm/UpdateInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_profile_match(f) }, { res, mode => distilled.json_body<UpdateInstanceProfileResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3359,6 +3431,7 @@ pub fn update_network_profile(req: UpdateNetworkProfileRequest) -> UpdateNetwork
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.UpdateNetworkProfile", method: "DeviceFarm/UpdateNetworkProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_profile_match(f) }, { res, mode => distilled.json_body<UpdateNetworkProfileResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3401,6 +3474,7 @@ pub fn update_project(req: UpdateProjectRequest) -> UpdateProjectResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.UpdateProject", method: "DeviceFarm/UpdateProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_match(f) }, { res, mode => distilled.json_body<UpdateProjectResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3441,6 +3515,7 @@ pub fn update_test_grid_project(req: UpdateTestGridProjectRequest) -> UpdateTest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.UpdateTestGridProject", method: "DeviceFarm/UpdateTestGridProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_test_grid_project_match(f) }, { res, mode => distilled.json_body<UpdateTestGridProjectResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3481,6 +3556,7 @@ pub fn update_upload(req: UpdateUploadRequest) -> UpdateUploadResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.UpdateUpload", method: "DeviceFarm/UpdateUpload", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["url"], []) }
     match move distilled.execute(op, to, call, { f => update_upload_match(f) }, { res, mode => distilled.json_body<UpdateUploadResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3522,6 +3598,7 @@ pub fn update_vpce_configuration(req: UpdateVPCEConfigurationRequest) -> UpdateV
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DeviceFarm.UpdateVPCEConfiguration", method: "DeviceFarm/UpdateVPCEConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpce_configuration_match(f) }, { res, mode => distilled.json_body<UpdateVPCEConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

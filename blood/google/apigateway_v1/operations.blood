@@ -39,6 +39,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.CancelProjectsLocationsOperations", method: "apigateway/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn create_projects_locations_apis(req: CreateProjectsLocationsApisRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.CreateProjectsLocationsApis", method: "apigateway/CreateProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+parent}/apis")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("apiId", distilled.told(req.api_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -139,6 +141,7 @@ pub fn create_projects_locations_apis_configs(req: CreateProjectsLocationsApisCo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.CreateProjectsLocationsApisConfigs", method: "apigateway/CreateProjectsLocationsApisConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+parent}/configs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("apiConfigId", distilled.told(req.api_config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_apis_configs_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +193,7 @@ pub fn create_projects_locations_gateways(req: CreateProjectsLocationsGatewaysRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.CreateProjectsLocationsGateways", method: "apigateway/CreateProjectsLocationsGateways", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+parent}/gateways")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("gatewayId", distilled.told(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_gateways_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -222,6 +226,7 @@ pub fn delete_projects_locations_apis(req: DeleteProjectsLocationsApisRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apigateway.DeleteProjectsLocationsApis", method: "apigateway/DeleteProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +259,7 @@ pub fn delete_projects_locations_apis_configs(req: DeleteProjectsLocationsApisCo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apigateway.DeleteProjectsLocationsApisConfigs", method: "apigateway/DeleteProjectsLocationsApisConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_apis_configs_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +292,7 @@ pub fn delete_projects_locations_gateways(req: DeleteProjectsLocationsGatewaysRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apigateway.DeleteProjectsLocationsGateways", method: "apigateway/DeleteProjectsLocationsGateways", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_gateways_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -320,6 +327,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apigateway.DeleteProjectsLocationsOperations", method: "apigateway/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +363,7 @@ pub fn get_iam_policy_projects_locations_apis(req: GetIamPolicyProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.GetIamPolicyProjectsLocationsApis", method: "apigateway/GetIamPolicyProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<ApigatewayPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +397,7 @@ pub fn get_iam_policy_projects_locations_apis_configs(req: GetIamPolicyProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.GetIamPolicyProjectsLocationsApisConfigs", method: "apigateway/GetIamPolicyProjectsLocationsApisConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_apis_configs_match(f) }, { res, mode => distilled.json_body<ApigatewayPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +431,7 @@ pub fn get_iam_policy_projects_locations_gateways(req: GetIamPolicyProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.GetIamPolicyProjectsLocationsGateways", method: "apigateway/GetIamPolicyProjectsLocationsGateways", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource)), ("options.requestedPolicyVersion", distilled.told(req.options_requested_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_gateways_match(f) }, { res, mode => distilled.json_body<ApigatewayPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -449,6 +460,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> ApigatewayLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.GetProjectsLocations", method: "apigateway/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<ApigatewayLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +489,7 @@ pub fn get_projects_locations_apis(req: GetProjectsLocationsApisRequest) -> Apig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.GetProjectsLocationsApis", method: "apigateway/GetProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<ApigatewayApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -508,6 +521,7 @@ pub fn get_projects_locations_apis_configs(req: GetProjectsLocationsApisConfigsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.GetProjectsLocationsApisConfigs", method: "apigateway/GetProjectsLocationsApisConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_apis_configs_match(f) }, { res, mode => distilled.json_body<ApigatewayApiConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +550,7 @@ pub fn get_projects_locations_gateways(req: GetProjectsLocationsGatewaysRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.GetProjectsLocationsGateways", method: "apigateway/GetProjectsLocationsGateways", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_gateways_match(f) }, { res, mode => distilled.json_body<ApigatewayGateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -565,6 +580,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.GetProjectsLocationsOperations", method: "apigateway/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -614,6 +630,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ApigatewayL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.ListProjectsLocations", method: "apigateway/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ApigatewayListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +688,7 @@ pub fn list_projects_locations_apis(req: ListProjectsLocationsApisRequest) -> Ap
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.ListProjectsLocationsApis", method: "apigateway/ListProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+parent}/apis")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<ApigatewayListApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +746,7 @@ pub fn list_projects_locations_apis_configs(req: ListProjectsLocationsApisConfig
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.ListProjectsLocationsApisConfigs", method: "apigateway/ListProjectsLocationsApisConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+parent}/configs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_apis_configs_match(f) }, { res, mode => distilled.json_body<ApigatewayListApiConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -785,6 +804,7 @@ pub fn list_projects_locations_gateways(req: ListProjectsLocationsGatewaysReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.ListProjectsLocationsGateways", method: "apigateway/ListProjectsLocationsGateways", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+parent}/gateways")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_gateways_match(f) }, { res, mode => distilled.json_body<ApigatewayListGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -843,6 +863,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apigateway.ListProjectsLocationsOperations", method: "apigateway/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ApigatewayListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +924,7 @@ pub fn patch_projects_locations_apis(req: PatchProjectsLocationsApisRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.PatchProjectsLocationsApis", method: "apigateway/PatchProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -953,6 +975,7 @@ pub fn patch_projects_locations_apis_configs(req: PatchProjectsLocationsApisConf
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.PatchProjectsLocationsApisConfigs", method: "apigateway/PatchProjectsLocationsApisConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_apis_configs_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1025,7 @@ pub fn patch_projects_locations_gateways(req: PatchProjectsLocationsGatewaysRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.PatchProjectsLocationsGateways", method: "apigateway/PatchProjectsLocationsGateways", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(1000), cap_ms: .Some(60000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_gateways_match(f) }, { res, mode => distilled.json_body<ApigatewayOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1043,6 +1067,7 @@ pub fn set_iam_policy_projects_locations_apis(req: SetIamPolicyProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.SetIamPolicyProjectsLocationsApis", method: "apigateway/SetIamPolicyProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<ApigatewayPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1109,7 @@ pub fn set_iam_policy_projects_locations_apis_configs(req: SetIamPolicyProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.SetIamPolicyProjectsLocationsApisConfigs", method: "apigateway/SetIamPolicyProjectsLocationsApisConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_apis_configs_match(f) }, { res, mode => distilled.json_body<ApigatewayPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1125,6 +1151,7 @@ pub fn set_iam_policy_projects_locations_gateways(req: SetIamPolicyProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.SetIamPolicyProjectsLocationsGateways", method: "apigateway/SetIamPolicyProjectsLocationsGateways", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_gateways_match(f) }, { res, mode => distilled.json_body<ApigatewayPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1167,6 +1194,7 @@ pub fn test_iam_permissions_projects_locations_apis(req: TestIamPermissionsProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.TestIamPermissionsProjectsLocationsApis", method: "apigateway/TestIamPermissionsProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<ApigatewayTestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1237,7 @@ pub fn test_iam_permissions_projects_locations_apis_configs(req: TestIamPermissi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.TestIamPermissionsProjectsLocationsApisConfigs", method: "apigateway/TestIamPermissionsProjectsLocationsApisConfigs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_apis_configs_match(f) }, { res, mode => distilled.json_body<ApigatewayTestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1280,7 @@ pub fn test_iam_permissions_projects_locations_gateways(req: TestIamPermissionsP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apigateway.TestIamPermissionsProjectsLocationsGateways", method: "apigateway/TestIamPermissionsProjectsLocationsGateways", system: "gcp-api", attributes: [("gcp.client.service", .Str("apigateway")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_gateways_match(f) }, { res, mode => distilled.json_body<ApigatewayTestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -49,6 +49,7 @@ pub fn create_documents_reviews(req: CreateDocumentsReviewsRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deepreview.CreateDocumentsReviews", method: "deepreview/CreateDocumentsReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/{+parent}/reviews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent)), ("reviewId", distilled.told(req.review_id))], ["geminiApiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_documents_reviews_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn delete_documents(req: DeleteDocumentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Deepreview.DeleteDocuments", method: "deepreview/DeleteDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("allowMissing", distilled.told(req.allow_missing)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_documents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn download_media(req: DownloadMediaRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deepreview.DownloadMedia", method: "deepreview/DownloadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/{+name}:download")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_media_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +168,7 @@ pub fn estimate_review_cost_documents(req: EstimateReviewCostDocumentsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Deepreview.EstimateReviewCostDocuments", method: "deepreview/EstimateReviewCostDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/{+document}:estimateReviewCost")), ("gcp.document", .Str(req.document.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("document", distilled.to_value(req.document))], ["geminiApiKey"], [], []) }
     match move distilled.execute(op, to, call, { f => estimate_review_cost_documents_match(f) }, { res, mode => distilled.json_body<EstimateReviewCostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn get_documents(req: GetDocumentsRequest) -> Document
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deepreview.GetDocuments", method: "deepreview/GetDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_documents_match(f) }, { res, mode => distilled.json_body<Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -224,6 +229,7 @@ pub fn get_documents_reviews(req: GetDocumentsReviewsRequest) -> Review
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deepreview.GetDocumentsReviews", method: "deepreview/GetDocumentsReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["geminiApiKey"], []) }
     match move distilled.execute(op, to, call, { f => get_documents_reviews_match(f) }, { res, mode => distilled.json_body<Review>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +259,7 @@ pub fn get_operations_documents_reviews(req: GetOperationsDocumentsReviewsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deepreview.GetOperationsDocumentsReviews", method: "deepreview/GetOperationsDocumentsReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_documents_reviews_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +288,7 @@ pub fn get_user_quota_v1(req: GetUserQuotaV1Request) -> UserQuota
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deepreview.GetUserQuotaV1", method: "deepreview/GetUserQuotaV1", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_user_quota_v1_match(f) }, { res, mode => distilled.json_body<UserQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +329,7 @@ pub fn list_documents(req: ListDocumentsRequest) -> ListDocumentsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deepreview.ListDocuments", method: "deepreview/ListDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/documents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_documents_match(f) }, { res, mode => distilled.json_body<ListDocumentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +387,7 @@ pub fn list_documents_reviews(req: ListDocumentsReviewsRequest) -> ListReviewsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Deepreview.ListDocumentsReviews", method: "deepreview/ListDocumentsReviews", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/{+parent}/reviews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], ["geminiApiKey"], []) }
     match move distilled.execute(op, to, call, { f => list_documents_reviews_match(f) }, { res, mode => distilled.json_body<ListReviewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +453,7 @@ pub fn upload_media(req: UploadMediaRequest) -> Document
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://deepreview.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Deepreview.UploadMedia", method: "deepreview/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/documents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("documentId", distilled.told(req.document_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<Document>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -485,6 +496,7 @@ pub fn upload_media_open(req: UploadMediaRequest, file: distilled.SessionFile) -
     let media_target: str = "upload/v1/documents"
     call = distilled.open_session_call(mut to, call, media_target, "https://deepreview.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Deepreview.UploadMedia", method: "deepreview/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("deepreview")), ("url.template", .Str("v1/documents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("documentId", distilled.told(req.document_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

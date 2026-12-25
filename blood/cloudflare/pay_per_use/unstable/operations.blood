@@ -26,6 +26,7 @@ pub fn accept_deal(req: AcceptDealRequest) -> AcceptDealResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.AcceptDeal", method: "PayPerUse/AcceptDeal", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/deals/{deal_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.deal_id", .Str(req.deal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("deal_id", distilled.to_value(req.deal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<AcceptDealResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn create_deal(req: CreateDealRequest) -> CreateDealResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateDeal", method: "PayPerUse/CreateDeal", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/deals")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateDealResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn edit_buyer_configuration(req: EditBuyerConfigurationRequest) -> EditBuyer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditBuyerConfiguration", method: "PayPerUse/EditBuyerConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/buyer/configuration")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditBuyerConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -103,6 +106,7 @@ pub fn get_buyer_configuration(req: GetBuyerConfigurationRequest) -> GetBuyerCon
     target.push("/pay-per-use/buyer/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBuyerConfiguration", method: "PayPerUse/GetBuyerConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/buyer/configuration")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBuyerConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -139,6 +143,7 @@ pub fn get_buyer_usage_stat(req: GetBuyerUsageStatRequest) -> GetBuyerUsageStatR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetBuyerUsageStat", method: "PayPerUse/GetBuyerUsageStat", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/buyer/usage-stats")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("since", distilled.to_value(req.since)), ("until", distilled.to_value(req.until)), ("publisher_id", distilled.told(req.publisher_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetBuyerUsageStatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -158,6 +163,7 @@ pub fn get_deal(req: GetDealRequest) -> GetDealResponse
     distilled.push_label(mut target, "deal_id", req.deal_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetDeal", method: "PayPerUse/GetDeal", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/deals/{deal_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.deal_id", .Str(req.deal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("deal_id", distilled.to_value(req.deal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetDealResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -189,6 +195,7 @@ pub fn get_publisher_balance(req: GetPublisherBalanceRequest) -> GetPublisherBal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPublisherBalance", method: "PayPerUse/GetPublisherBalance", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/publisher/balance")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("billable", distilled.told(req.billable)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPublisherBalanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -208,6 +215,7 @@ pub fn get_publisher_configuration(req: GetPublisherConfigurationRequest) -> Get
     target.push("/pay-per-use/publisher/configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPublisherConfiguration", method: "PayPerUse/GetPublisherConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/publisher/configuration")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPublisherConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -225,6 +233,7 @@ pub fn get_publisher_suggested_pricing(req: GetPublisherSuggestedPricingRequest)
     target.push("/pay-per-use/publisher/suggested-pricing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPublisherSuggestedPricing", method: "PayPerUse/GetPublisherSuggestedPricing", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/publisher/suggested-pricing")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPublisherSuggestedPricingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -257,6 +266,7 @@ pub fn get_publisher_usage_stat(req: GetPublisherUsageStatRequest) -> GetPublish
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetPublisherUsageStat", method: "PayPerUse/GetPublisherUsageStat", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/publisher/usage-stats")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("since", distilled.to_value(req.since)), ("until", distilled.to_value(req.until)), ("buyer_id", distilled.told(req.buyer_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetPublisherUsageStatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -285,6 +295,7 @@ pub fn list_deals(req: ListDealsRequest) -> ListDealsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListDeals", method: "PayPerUse/ListDeals", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/deals")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListDealsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -318,6 +329,7 @@ pub fn list_enabled_publishers(req: ListEnabledPublishersRequest) -> ListEnabled
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListEnabledPublishers", method: "PayPerUse/ListEnabledPublishers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/enabled-publishers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListEnabledPublishersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -346,6 +358,7 @@ pub fn list_publishers(req: ListPublishersRequest) -> ListPublishersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListPublishers", method: "PayPerUse/ListPublishers", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/publishers")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ListPublishersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -370,6 +383,7 @@ pub fn replace_buyer_configuration(req: ReplaceBuyerConfigurationRequest) -> Rep
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceBuyerConfiguration", method: "PayPerUse/ReplaceBuyerConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/buyer/configuration")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceBuyerConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -395,6 +409,7 @@ pub fn replace_publisher_suggested_pricing(req: ReplacePublisherSuggestedPricing
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplacePublisherSuggestedPricing", method: "PayPerUse/ReplacePublisherSuggestedPricing", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/publisher/suggested-pricing")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplacePublisherSuggestedPricingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -412,6 +427,7 @@ pub fn submit_usage_report(req: SubmitUsageReportRequest) -> SubmitUsageReportRe
     target.push("/pay-per-use/usage-reports")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudflare.SubmitUsageReport", method: "PayPerUse/SubmitUsageReport", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/pay-per-use/usage-reports")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<SubmitUsageReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

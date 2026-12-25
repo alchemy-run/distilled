@@ -27,6 +27,7 @@ pub fn create_bucket(req: CreateBucketRequest) -> Configv1CreateBucketResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateBucket", method: "Chronosphere/CreateBucket", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/buckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bucket_match(f) }, { res, mode => distilled.json_body<Configv1CreateBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn create_classic_dashboard(req: CreateClassicDashboardRequest) -> Configv1C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateClassicDashboard", method: "Chronosphere/CreateClassicDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/classic-dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_classic_dashboard_match(f) }, { res, mode => distilled.json_body<Configv1CreateClassicDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> Configv1CreateCollecti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateCollection", method: "Chronosphere/CreateCollection", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_collection_match(f) }, { res, mode => distilled.json_body<Configv1CreateCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +120,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> Configv1CreateDashboardR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateDashboard", method: "Chronosphere/CreateDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboard_match(f) }, { res, mode => distilled.json_body<Configv1CreateDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +151,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> Configv1CreateDatasetRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateDataset", method: "Chronosphere/CreateDataset", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<Configv1CreateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +182,7 @@ pub fn create_derived_label(req: CreateDerivedLabelRequest) -> Configv1CreateDer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateDerivedLabel", method: "Chronosphere/CreateDerivedLabel", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_derived_label_match(f) }, { res, mode => distilled.json_body<Configv1CreateDerivedLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -207,6 +213,7 @@ pub fn create_derived_metric(req: CreateDerivedMetricRequest) -> Configv1CreateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateDerivedMetric", method: "Chronosphere/CreateDerivedMetric", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_derived_metric_match(f) }, { res, mode => distilled.json_body<Configv1CreateDerivedMetricResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -237,6 +244,7 @@ pub fn create_drop_rule(req: CreateDropRuleRequest) -> Configv1CreateDropRuleRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateDropRule", method: "Chronosphere/CreateDropRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/drop-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_drop_rule_match(f) }, { res, mode => distilled.json_body<Configv1CreateDropRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -267,6 +275,7 @@ pub fn create_gcp_metrics_integration(req: CreateGcpMetricsIntegrationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateGcpMetricsIntegration", method: "Chronosphere/CreateGcpMetricsIntegration", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/gcp-metrics-integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gcp_metrics_integration_match(f) }, { res, mode => distilled.json_body<Configv1CreateGcpMetricsIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +306,7 @@ pub fn create_grafana_dashboard(req: CreateGrafanaDashboardRequest) -> Configv1C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateGrafanaDashboard", method: "Chronosphere/CreateGrafanaDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/grafana-dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_grafana_dashboard_match(f) }, { res, mode => distilled.json_body<Configv1CreateGrafanaDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +337,7 @@ pub fn create_log_allocation_config(req: CreateLogAllocationConfigRequest) -> Co
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateLogAllocationConfig", method: "Chronosphere/CreateLogAllocationConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-allocation-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_log_allocation_config_match(f) }, { res, mode => distilled.json_body<Configv1CreateLogAllocationConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +368,7 @@ pub fn create_log_ingest_config(req: CreateLogIngestConfigRequest) -> Configv1Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateLogIngestConfig", method: "Chronosphere/CreateLogIngestConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-ingest-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_log_ingest_config_match(f) }, { res, mode => distilled.json_body<Configv1CreateLogIngestConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +399,7 @@ pub fn create_log_scale_action(req: CreateLogScaleActionRequest) -> Configv1Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateLogScaleAction", method: "Chronosphere/CreateLogScaleAction", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_token", "ingest_token"], ["api_token", "ingest_token"], []) }
     match move distilled.execute(op, to, call, { f => create_log_scale_action_match(f) }, { res, mode => distilled.json_body<Configv1CreateLogScaleActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +430,7 @@ pub fn create_log_scale_alert(req: CreateLogScaleAlertRequest) -> Configv1Create
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateLogScaleAlert", method: "Chronosphere/CreateLogScaleAlert", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-alerts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_log_scale_alert_match(f) }, { res, mode => distilled.json_body<Configv1CreateLogScaleAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -447,6 +461,7 @@ pub fn create_mapping_rule(req: CreateMappingRuleRequest) -> Configv1CreateMappi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateMappingRule", method: "Chronosphere/CreateMappingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/mapping-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_mapping_rule_match(f) }, { res, mode => distilled.json_body<Configv1CreateMappingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +492,7 @@ pub fn create_monitor(req: CreateMonitorRequest) -> Configv1CreateMonitorRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateMonitor", method: "Chronosphere/CreateMonitor", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_monitor_match(f) }, { res, mode => distilled.json_body<Configv1CreateMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -507,6 +523,7 @@ pub fn create_muting_rule(req: CreateMutingRuleRequest) -> Configv1CreateMutingR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateMutingRule", method: "Chronosphere/CreateMutingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/muting-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_muting_rule_match(f) }, { res, mode => distilled.json_body<Configv1CreateMutingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -537,6 +554,7 @@ pub fn create_notification_policy(req: CreateNotificationPolicyRequest) -> Confi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateNotificationPolicy", method: "Chronosphere/CreateNotificationPolicy", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notification-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_notification_policy_match(f) }, { res, mode => distilled.json_body<Configv1CreateNotificationPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +585,7 @@ pub fn create_notifier(req: CreateNotifierRequest) -> Configv1CreateNotifierResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateNotifier", method: "Chronosphere/CreateNotifier", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notifiers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["api_key", "bearer_token", "password"], ["api_key", "bearer_token", "password"], []) }
     match move distilled.execute(op, to, call, { f => create_notifier_match(f) }, { res, mode => distilled.json_body<Configv1CreateNotifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +616,7 @@ pub fn create_otel_metrics_ingestion(req: CreateOtelMetricsIngestionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateOtelMetricsIngestion", method: "Chronosphere/CreateOtelMetricsIngestion", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/otel-metrics-ingestion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_otel_metrics_ingestion_match(f) }, { res, mode => distilled.json_body<Configv1CreateOtelMetricsIngestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +647,7 @@ pub fn create_recording_rule(req: CreateRecordingRuleRequest) -> Configv1CreateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateRecordingRule", method: "Chronosphere/CreateRecordingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/recording-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_recording_rule_match(f) }, { res, mode => distilled.json_body<Configv1CreateRecordingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -658,6 +679,7 @@ pub fn create_resource_pools(req: CreateResourcePoolsRequest) -> Configv1CreateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateResourcePools", method: "Chronosphere/CreateResourcePools", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/resource-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_pools_match(f) }, { res, mode => distilled.json_body<Configv1CreateResourcePoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +710,7 @@ pub fn create_rollup_rule(req: CreateRollupRuleRequest) -> Configv1CreateRollupR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateRollupRule", method: "Chronosphere/CreateRollupRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/rollup-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rollup_rule_match(f) }, { res, mode => distilled.json_body<Configv1CreateRollupRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -718,6 +741,7 @@ pub fn create_service_account(req: CreateServiceAccountRequest) -> Configv1Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateServiceAccount", method: "Chronosphere/CreateServiceAccount", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/service-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_service_account_match(f) }, { res, mode => distilled.json_body<Configv1CreateServiceAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +772,7 @@ pub fn create_slo(req: CreateSLORequest) -> Configv1CreateSLOResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateSLO", method: "Chronosphere/CreateSLO", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/slos"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_slo_match(f) }, { res, mode => distilled.json_body<Configv1CreateSLOResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +803,7 @@ pub fn create_team(req: CreateTeamRequest) -> Configv1CreateTeamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateTeam", method: "Chronosphere/CreateTeam", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_team_match(f) }, { res, mode => distilled.json_body<Configv1CreateTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +834,7 @@ pub fn create_trace_behavior(req: CreateTraceBehaviorRequest) -> Configv1CreateT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateTraceBehavior", method: "Chronosphere/CreateTraceBehavior", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-behaviors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trace_behavior_match(f) }, { res, mode => distilled.json_body<Configv1CreateTraceBehaviorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -838,6 +865,7 @@ pub fn create_trace_behavior_config(req: CreateTraceBehaviorConfigRequest) -> Co
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateTraceBehaviorConfig", method: "Chronosphere/CreateTraceBehaviorConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-behavior-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trace_behavior_config_match(f) }, { res, mode => distilled.json_body<Configv1CreateTraceBehaviorConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -868,6 +896,7 @@ pub fn create_trace_jaeger_remote_sampling_strategy(req: CreateTraceJaegerRemote
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateTraceJaegerRemoteSamplingStrategy", method: "Chronosphere/CreateTraceJaegerRemoteSamplingStrategy", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-jaeger-remote-sampling-strategies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trace_jaeger_remote_sampling_strategy_match(f) }, { res, mode => distilled.json_body<Configv1CreateTraceJaegerRemoteSamplingStrategyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -899,6 +928,7 @@ pub fn create_trace_metrics_rule(req: CreateTraceMetricsRuleRequest) -> Configv1
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateTraceMetricsRule", method: "Chronosphere/CreateTraceMetricsRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-metrics-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trace_metrics_rule_match(f) }, { res, mode => distilled.json_body<Configv1CreateTraceMetricsRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -930,6 +960,7 @@ pub fn create_trace_tail_sampling_rules(req: CreateTraceTailSamplingRulesRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.CreateTraceTailSamplingRules", method: "Chronosphere/CreateTraceTailSamplingRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-tail-sampling-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trace_tail_sampling_rules_match(f) }, { res, mode => distilled.json_body<Configv1CreateTraceTailSamplingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -957,6 +988,7 @@ pub fn delete_bucket(req: DeleteBucketRequest) -> Configv1DeleteBucketResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteBucket", method: "Chronosphere/DeleteBucket", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/buckets/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("force_delete", distilled.told(req.force_delete))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bucket_match(f) }, { res, mode => distilled.json_body<Configv1DeleteBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -981,6 +1013,7 @@ pub fn delete_classic_dashboard(req: DeleteClassicDashboardRequest) -> std.json.
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteClassicDashboard", method: "Chronosphere/DeleteClassicDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/classic-dashboards/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_classic_dashboard_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1038,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteCollection", method: "Chronosphere/DeleteCollection", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/collections/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1063,7 @@ pub fn delete_dashboard(req: DeleteDashboardRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteDashboard", method: "Chronosphere/DeleteDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/dashboards/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboard_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1053,6 +1088,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteDataset", method: "Chronosphere/DeleteDataset", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/datasets/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1113,7 @@ pub fn delete_derived_label(req: DeleteDerivedLabelRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteDerivedLabel", method: "Chronosphere/DeleteDerivedLabel", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-labels/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_derived_label_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1101,6 +1138,7 @@ pub fn delete_derived_metric(req: DeleteDerivedMetricRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteDerivedMetric", method: "Chronosphere/DeleteDerivedMetric", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-metrics/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_derived_metric_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1125,6 +1163,7 @@ pub fn delete_drop_rule(req: DeleteDropRuleRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteDropRule", method: "Chronosphere/DeleteDropRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/drop-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_drop_rule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1188,7 @@ pub fn delete_gcp_metrics_integration(req: DeleteGcpMetricsIntegrationRequest) -
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteGcpMetricsIntegration", method: "Chronosphere/DeleteGcpMetricsIntegration", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/gcp-metrics-integrations/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gcp_metrics_integration_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1213,7 @@ pub fn delete_grafana_dashboard(req: DeleteGrafanaDashboardRequest) -> std.json.
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteGrafanaDashboard", method: "Chronosphere/DeleteGrafanaDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/grafana-dashboards/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_grafana_dashboard_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1196,6 +1237,7 @@ pub fn delete_log_allocation_config(req: DeleteLogAllocationConfigRequest) -> st
     let target: str = "/api/v1/config/log-allocation-config"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteLogAllocationConfig", method: "Chronosphere/DeleteLogAllocationConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-allocation-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_log_allocation_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1261,7 @@ pub fn delete_log_ingest_config(req: DeleteLogIngestConfigRequest) -> std.json.V
     let target: str = "/api/v1/config/log-ingest-config"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteLogIngestConfig", method: "Chronosphere/DeleteLogIngestConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-ingest-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_log_ingest_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1243,6 +1286,7 @@ pub fn delete_log_scale_action(req: DeleteLogScaleActionRequest) -> std.json.Val
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteLogScaleAction", method: "Chronosphere/DeleteLogScaleAction", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-actions/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_log_scale_action_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1267,6 +1311,7 @@ pub fn delete_log_scale_alert(req: DeleteLogScaleAlertRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteLogScaleAlert", method: "Chronosphere/DeleteLogScaleAlert", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-alerts/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_log_scale_alert_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1291,6 +1336,7 @@ pub fn delete_mapping_rule(req: DeleteMappingRuleRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteMappingRule", method: "Chronosphere/DeleteMappingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/mapping-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mapping_rule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1315,6 +1361,7 @@ pub fn delete_monitor(req: DeleteMonitorRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteMonitor", method: "Chronosphere/DeleteMonitor", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/monitors/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_monitor_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1339,6 +1386,7 @@ pub fn delete_muting_rule(req: DeleteMutingRuleRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteMutingRule", method: "Chronosphere/DeleteMutingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/muting-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_muting_rule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1363,6 +1411,7 @@ pub fn delete_notification_policy(req: DeleteNotificationPolicyRequest) -> std.j
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteNotificationPolicy", method: "Chronosphere/DeleteNotificationPolicy", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notification-policies/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notification_policy_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1387,6 +1436,7 @@ pub fn delete_notifier(req: DeleteNotifierRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteNotifier", method: "Chronosphere/DeleteNotifier", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notifiers/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_notifier_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1410,6 +1460,7 @@ pub fn delete_otel_metrics_ingestion(req: DeleteOtelMetricsIngestionRequest) -> 
     let target: str = "/api/v1/config/otel-metrics-ingestion"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteOtelMetricsIngestion", method: "Chronosphere/DeleteOtelMetricsIngestion", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/otel-metrics-ingestion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_otel_metrics_ingestion_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1434,6 +1485,7 @@ pub fn delete_recording_rule(req: DeleteRecordingRuleRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteRecordingRule", method: "Chronosphere/DeleteRecordingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/recording-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_recording_rule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1460,6 +1512,7 @@ pub fn delete_resource_pools(req: DeleteResourcePoolsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteResourcePools", method: "Chronosphere/DeleteResourcePools", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/resource-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dry_run", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_pools_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1484,6 +1537,7 @@ pub fn delete_rollup_rule(req: DeleteRollupRuleRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteRollupRule", method: "Chronosphere/DeleteRollupRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/rollup-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rollup_rule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1562,7 @@ pub fn delete_service_account(req: DeleteServiceAccountRequest) -> std.json.Valu
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteServiceAccount", method: "Chronosphere/DeleteServiceAccount", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/service-accounts/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_account_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1532,6 +1587,7 @@ pub fn delete_slo(req: DeleteSLORequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteSLO", method: "Chronosphere/DeleteSLO", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/slos/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_slo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1556,6 +1612,7 @@ pub fn delete_team(req: DeleteTeamRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteTeam", method: "Chronosphere/DeleteTeam", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/teams/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_team_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1580,6 +1637,7 @@ pub fn delete_trace_behavior(req: DeleteTraceBehaviorRequest) -> std.json.Value
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteTraceBehavior", method: "Chronosphere/DeleteTraceBehavior", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-behaviors/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trace_behavior_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1606,6 +1664,7 @@ pub fn delete_trace_behavior_config(req: DeleteTraceBehaviorConfigRequest) -> st
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteTraceBehaviorConfig", method: "Chronosphere/DeleteTraceBehaviorConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-behavior-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dry_run", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trace_behavior_config_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1630,6 +1689,7 @@ pub fn delete_trace_jaeger_remote_sampling_strategy(req: DeleteTraceJaegerRemote
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteTraceJaegerRemoteSamplingStrategy", method: "Chronosphere/DeleteTraceJaegerRemoteSamplingStrategy", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-jaeger-remote-sampling-strategies/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trace_jaeger_remote_sampling_strategy_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1654,6 +1714,7 @@ pub fn delete_trace_metrics_rule(req: DeleteTraceMetricsRuleRequest) -> std.json
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteTraceMetricsRule", method: "Chronosphere/DeleteTraceMetricsRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-metrics-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trace_metrics_rule_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1680,6 +1741,7 @@ pub fn delete_trace_tail_sampling_rules(req: DeleteTraceTailSamplingRulesRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Chronosphere.DeleteTraceTailSamplingRules", method: "Chronosphere/DeleteTraceTailSamplingRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-tail-sampling-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dry_run", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trace_tail_sampling_rules_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1709,6 +1771,7 @@ pub fn list_buckets(req: ListBucketsRequest) -> Configv1ListBucketsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListBuckets", method: "Chronosphere/ListBuckets", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/buckets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -1777,6 +1840,7 @@ pub fn list_classic_dashboards(req: ListClassicDashboardsRequest) -> Configv1Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListClassicDashboards", method: "Chronosphere/ListClassicDashboards", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/classic-dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("bucket_slugs", distilled.told(req.bucket_slugs)), ("collection_slugs", distilled.told(req.collection_slugs)), ("names", distilled.told(req.names)), ("include_dashboard_json", distilled.told(req.include_dashboard_json))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListClassicDashboardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -1842,6 +1906,7 @@ pub fn list_collections(req: ListCollectionsRequest) -> Configv1ListCollectionsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListCollections", method: "Chronosphere/ListCollections", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("team_slugs", distilled.told(req.team_slugs)), ("names", distilled.told(req.names)), ("notification_policy_slugs", distilled.told(req.notification_policy_slugs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListCollectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -1907,6 +1972,7 @@ pub fn list_dashboards(req: ListDashboardsRequest) -> Configv1ListDashboardsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListDashboards", method: "Chronosphere/ListDashboards", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("collection_slugs", distilled.told(req.collection_slugs)), ("names", distilled.told(req.names)), ("include_dashboard_json", distilled.told(req.include_dashboard_json))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListDashboardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -1969,6 +2035,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> Configv1ListDatasetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListDatasets", method: "Chronosphere/ListDatasets", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2028,6 +2095,7 @@ pub fn list_derived_labels(req: ListDerivedLabelsRequest) -> Configv1ListDerived
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListDerivedLabels", method: "Chronosphere/ListDerivedLabels", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListDerivedLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2087,6 +2155,7 @@ pub fn list_derived_metrics(req: ListDerivedMetricsRequest) -> Configv1ListDeriv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListDerivedMetrics", method: "Chronosphere/ListDerivedMetrics", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListDerivedMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2146,6 +2215,7 @@ pub fn list_drop_rules(req: ListDropRulesRequest) -> Configv1ListDropRulesRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListDropRules", method: "Chronosphere/ListDropRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/drop-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListDropRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2205,6 +2275,7 @@ pub fn list_gcp_metrics_integrations(req: ListGcpMetricsIntegrationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListGcpMetricsIntegrations", method: "Chronosphere/ListGcpMetricsIntegrations", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/gcp-metrics-integrations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListGcpMetricsIntegrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2273,6 +2344,7 @@ pub fn list_grafana_dashboards(req: ListGrafanaDashboardsRequest) -> Configv1Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListGrafanaDashboards", method: "Chronosphere/ListGrafanaDashboards", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/grafana-dashboards"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("bucket_slugs", distilled.told(req.bucket_slugs)), ("collection_slugs", distilled.told(req.collection_slugs)), ("names", distilled.told(req.names)), ("include_dashboard_json", distilled.told(req.include_dashboard_json))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListGrafanaDashboardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2332,6 +2404,7 @@ pub fn list_log_scale_actions(req: ListLogScaleActionsRequest) -> Configv1ListLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListLogScaleActions", method: "Chronosphere/ListLogScaleActions", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], ["api_token", "ingest_token"], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListLogScaleActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2391,6 +2464,7 @@ pub fn list_log_scale_alerts(req: ListLogScaleAlertsRequest) -> Configv1ListLogS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListLogScaleAlerts", method: "Chronosphere/ListLogScaleAlerts", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-alerts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListLogScaleAlertsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2453,6 +2527,7 @@ pub fn list_mapping_rules(req: ListMappingRulesRequest) -> Configv1ListMappingRu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListMappingRules", method: "Chronosphere/ListMappingRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/mapping-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("bucket_slugs", distilled.told(req.bucket_slugs)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListMappingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2521,6 +2596,7 @@ pub fn list_monitors(req: ListMonitorsRequest) -> Configv1ListMonitorsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListMonitors", method: "Chronosphere/ListMonitors", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/monitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("bucket_slugs", distilled.told(req.bucket_slugs)), ("collection_slugs", distilled.told(req.collection_slugs)), ("names", distilled.told(req.names)), ("team_slugs", distilled.told(req.team_slugs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListMonitorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2583,6 +2659,7 @@ pub fn list_muting_rules(req: ListMutingRulesRequest) -> Configv1ListMutingRules
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListMutingRules", method: "Chronosphere/ListMutingRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/muting-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names)), ("states", distilled.told(req.states))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListMutingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2648,6 +2725,7 @@ pub fn list_notification_policies(req: ListNotificationPoliciesRequest) -> Confi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListNotificationPolicies", method: "Chronosphere/ListNotificationPolicies", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notification-policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names)), ("bucket_slugs", distilled.told(req.bucket_slugs)), ("team_slugs", distilled.told(req.team_slugs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListNotificationPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2707,6 +2785,7 @@ pub fn list_notifiers(req: ListNotifiersRequest) -> Configv1ListNotifiersRespons
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListNotifiers", method: "Chronosphere/ListNotifiers", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notifiers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], ["api_key", "bearer_token", "password"], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListNotifiersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2772,6 +2851,7 @@ pub fn list_recording_rules(req: ListRecordingRulesRequest) -> Configv1ListRecor
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListRecordingRules", method: "Chronosphere/ListRecordingRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/recording-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names)), ("bucket_slugs", distilled.told(req.bucket_slugs)), ("execution_groups", distilled.told(req.execution_groups))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListRecordingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2834,6 +2914,7 @@ pub fn list_rollup_rules(req: ListRollupRulesRequest) -> Configv1ListRollupRules
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListRollupRules", method: "Chronosphere/ListRollupRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/rollup-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names)), ("bucket_slugs", distilled.told(req.bucket_slugs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListRollupRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2893,6 +2974,7 @@ pub fn list_service_accounts(req: ListServiceAccountsRequest) -> Configv1ListSer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListServiceAccounts", method: "Chronosphere/ListServiceAccounts", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/service-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListServiceAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -2958,6 +3040,7 @@ pub fn list_sl_os(req: ListSLOsRequest) -> Configv1ListSLOsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListSLOs", method: "Chronosphere/ListSLOs", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/slos"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names)), ("collection_slugs", distilled.told(req.collection_slugs)), ("service_slugs", distilled.told(req.service_slugs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListSLOsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -3017,6 +3100,7 @@ pub fn list_teams(req: ListTeamsRequest) -> Configv1ListTeamsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListTeams", method: "Chronosphere/ListTeams", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListTeamsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -3076,6 +3160,7 @@ pub fn list_trace_behaviors(req: ListTraceBehaviorsRequest) -> Configv1ListTrace
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListTraceBehaviors", method: "Chronosphere/ListTraceBehaviors", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-behaviors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListTraceBehaviorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -3141,6 +3226,7 @@ pub fn list_trace_jaeger_remote_sampling_strategies(req: ListTraceJaegerRemoteSa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListTraceJaegerRemoteSamplingStrategies", method: "Chronosphere/ListTraceJaegerRemoteSamplingStrategies", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-jaeger-remote-sampling-strategies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names)), ("service_names", distilled.told(req.service_names)), ("name_or_service_contains", distilled.told(req.name_or_service_contains))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListTraceJaegerRemoteSamplingStrategiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -3203,6 +3289,7 @@ pub fn list_trace_metrics_rules(req: ListTraceMetricsRulesRequest) -> Configv1Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ListTraceMetricsRules", method: "Chronosphere/ListTraceMetricsRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-metrics-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page.max_size", distilled.told(req.page_max_size)), ("page.token", distilled.told(req.page_token)), ("slugs", distilled.told(req.slugs)), ("names", distilled.told(req.names)), ("metric_names", distilled.told(req.metric_names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => chronosphere.api_match(f) }, { res, mode => distilled.json_body<Configv1ListTraceMetricsRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail chronosphere.api_error(found.id, failure)
@@ -3256,6 +3343,7 @@ pub fn read_bucket(req: ReadBucketRequest) -> Configv1ReadBucketResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadBucket", method: "Chronosphere/ReadBucket", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/buckets/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_bucket_match(f) }, { res, mode => distilled.json_body<Configv1ReadBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3278,6 +3366,7 @@ pub fn read_classic_dashboard(req: ReadClassicDashboardRequest) -> Configv1ReadC
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadClassicDashboard", method: "Chronosphere/ReadClassicDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/classic-dashboards/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_classic_dashboard_match(f) }, { res, mode => distilled.json_body<Configv1ReadClassicDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3300,6 +3389,7 @@ pub fn read_collection(req: ReadCollectionRequest) -> Configv1ReadCollectionResp
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadCollection", method: "Chronosphere/ReadCollection", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/collections/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_collection_match(f) }, { res, mode => distilled.json_body<Configv1ReadCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3322,6 +3412,7 @@ pub fn read_dashboard(req: ReadDashboardRequest) -> Configv1ReadDashboardRespons
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadDashboard", method: "Chronosphere/ReadDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/dashboards/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_dashboard_match(f) }, { res, mode => distilled.json_body<Configv1ReadDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3344,6 +3435,7 @@ pub fn read_dataset(req: ReadDatasetRequest) -> Configv1ReadDatasetResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadDataset", method: "Chronosphere/ReadDataset", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/datasets/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_dataset_match(f) }, { res, mode => distilled.json_body<Configv1ReadDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3366,6 +3458,7 @@ pub fn read_derived_label(req: ReadDerivedLabelRequest) -> Configv1ReadDerivedLa
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadDerivedLabel", method: "Chronosphere/ReadDerivedLabel", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-labels/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_derived_label_match(f) }, { res, mode => distilled.json_body<Configv1ReadDerivedLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3388,6 +3481,7 @@ pub fn read_derived_metric(req: ReadDerivedMetricRequest) -> Configv1ReadDerived
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadDerivedMetric", method: "Chronosphere/ReadDerivedMetric", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-metrics/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_derived_metric_match(f) }, { res, mode => distilled.json_body<Configv1ReadDerivedMetricResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3410,6 +3504,7 @@ pub fn read_drop_rule(req: ReadDropRuleRequest) -> Configv1ReadDropRuleResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadDropRule", method: "Chronosphere/ReadDropRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/drop-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_drop_rule_match(f) }, { res, mode => distilled.json_body<Configv1ReadDropRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3432,6 +3527,7 @@ pub fn read_gcp_metrics_integration(req: ReadGcpMetricsIntegrationRequest) -> Co
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadGcpMetricsIntegration", method: "Chronosphere/ReadGcpMetricsIntegration", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/gcp-metrics-integrations/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_gcp_metrics_integration_match(f) }, { res, mode => distilled.json_body<Configv1ReadGcpMetricsIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3454,6 +3550,7 @@ pub fn read_grafana_dashboard(req: ReadGrafanaDashboardRequest) -> Configv1ReadG
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadGrafanaDashboard", method: "Chronosphere/ReadGrafanaDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/grafana-dashboards/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_grafana_dashboard_match(f) }, { res, mode => distilled.json_body<Configv1ReadGrafanaDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3475,6 +3572,7 @@ pub fn read_log_allocation_config(req: ReadLogAllocationConfigRequest) -> Config
     let target: str = "/api/v1/config/log-allocation-config"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadLogAllocationConfig", method: "Chronosphere/ReadLogAllocationConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-allocation-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_log_allocation_config_match(f) }, { res, mode => distilled.json_body<Configv1ReadLogAllocationConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3496,6 +3594,7 @@ pub fn read_log_ingest_config(req: ReadLogIngestConfigRequest) -> Configv1ReadLo
     let target: str = "/api/v1/config/log-ingest-config"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadLogIngestConfig", method: "Chronosphere/ReadLogIngestConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-ingest-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_log_ingest_config_match(f) }, { res, mode => distilled.json_body<Configv1ReadLogIngestConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3518,6 +3617,7 @@ pub fn read_log_scale_action(req: ReadLogScaleActionRequest) -> Configv1ReadLogS
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadLogScaleAction", method: "Chronosphere/ReadLogScaleAction", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-actions/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], ["api_token", "ingest_token"], []) }
     match move distilled.execute(op, to, call, { f => read_log_scale_action_match(f) }, { res, mode => distilled.json_body<Configv1ReadLogScaleActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3540,6 +3640,7 @@ pub fn read_log_scale_alert(req: ReadLogScaleAlertRequest) -> Configv1ReadLogSca
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadLogScaleAlert", method: "Chronosphere/ReadLogScaleAlert", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-alerts/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_log_scale_alert_match(f) }, { res, mode => distilled.json_body<Configv1ReadLogScaleAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3562,6 +3663,7 @@ pub fn read_mapping_rule(req: ReadMappingRuleRequest) -> Configv1ReadMappingRule
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadMappingRule", method: "Chronosphere/ReadMappingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/mapping-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_mapping_rule_match(f) }, { res, mode => distilled.json_body<Configv1ReadMappingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3584,6 +3686,7 @@ pub fn read_monitor(req: ReadMonitorRequest) -> Configv1ReadMonitorResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadMonitor", method: "Chronosphere/ReadMonitor", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/monitors/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_monitor_match(f) }, { res, mode => distilled.json_body<Configv1ReadMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3606,6 +3709,7 @@ pub fn read_muting_rule(req: ReadMutingRuleRequest) -> Configv1ReadMutingRuleRes
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadMutingRule", method: "Chronosphere/ReadMutingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/muting-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_muting_rule_match(f) }, { res, mode => distilled.json_body<Configv1ReadMutingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3628,6 +3732,7 @@ pub fn read_notification_policy(req: ReadNotificationPolicyRequest) -> Configv1R
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadNotificationPolicy", method: "Chronosphere/ReadNotificationPolicy", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notification-policies/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_notification_policy_match(f) }, { res, mode => distilled.json_body<Configv1ReadNotificationPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3650,6 +3755,7 @@ pub fn read_notifier(req: ReadNotifierRequest) -> Configv1ReadNotifierResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadNotifier", method: "Chronosphere/ReadNotifier", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notifiers/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], ["api_key", "bearer_token", "password"], []) }
     match move distilled.execute(op, to, call, { f => read_notifier_match(f) }, { res, mode => distilled.json_body<Configv1ReadNotifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3671,6 +3777,7 @@ pub fn read_otel_metrics_ingestion(req: ReadOtelMetricsIngestionRequest) -> Conf
     let target: str = "/api/v1/config/otel-metrics-ingestion"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadOtelMetricsIngestion", method: "Chronosphere/ReadOtelMetricsIngestion", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/otel-metrics-ingestion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_otel_metrics_ingestion_match(f) }, { res, mode => distilled.json_body<Configv1ReadOtelMetricsIngestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3693,6 +3800,7 @@ pub fn read_recording_rule(req: ReadRecordingRuleRequest) -> Configv1ReadRecordi
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadRecordingRule", method: "Chronosphere/ReadRecordingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/recording-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_recording_rule_match(f) }, { res, mode => distilled.json_body<Configv1ReadRecordingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3714,6 +3822,7 @@ pub fn read_resource_pools(req: ReadResourcePoolsRequest) -> Configv1ReadResourc
     let target: str = "/api/v1/config/resource-pools"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadResourcePools", method: "Chronosphere/ReadResourcePools", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/resource-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_resource_pools_match(f) }, { res, mode => distilled.json_body<Configv1ReadResourcePoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3736,6 +3845,7 @@ pub fn read_rollup_rule(req: ReadRollupRuleRequest) -> Configv1ReadRollupRuleRes
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadRollupRule", method: "Chronosphere/ReadRollupRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/rollup-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_rollup_rule_match(f) }, { res, mode => distilled.json_body<Configv1ReadRollupRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3758,6 +3868,7 @@ pub fn read_service(req: ReadServiceRequest) -> Configv1ReadServiceResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadService", method: "Chronosphere/ReadService", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/services/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_service_match(f) }, { res, mode => distilled.json_body<Configv1ReadServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3780,6 +3891,7 @@ pub fn read_service_account(req: ReadServiceAccountRequest) -> Configv1ReadServi
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadServiceAccount", method: "Chronosphere/ReadServiceAccount", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/service-accounts/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => read_service_account_match(f) }, { res, mode => distilled.json_body<Configv1ReadServiceAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3802,6 +3914,7 @@ pub fn read_slo(req: ReadSLORequest) -> Configv1ReadSLOResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadSLO", method: "Chronosphere/ReadSLO", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/slos/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_slo_match(f) }, { res, mode => distilled.json_body<Configv1ReadSLOResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3824,6 +3937,7 @@ pub fn read_team(req: ReadTeamRequest) -> Configv1ReadTeamResponse
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadTeam", method: "Chronosphere/ReadTeam", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/teams/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_team_match(f) }, { res, mode => distilled.json_body<Configv1ReadTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3846,6 +3960,7 @@ pub fn read_trace_behavior(req: ReadTraceBehaviorRequest) -> Configv1ReadTraceBe
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadTraceBehavior", method: "Chronosphere/ReadTraceBehavior", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-behaviors/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_trace_behavior_match(f) }, { res, mode => distilled.json_body<Configv1ReadTraceBehaviorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3867,6 +3982,7 @@ pub fn read_trace_behavior_config(req: ReadTraceBehaviorConfigRequest) -> Config
     let target: str = "/api/v1/config/trace-behavior-config"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadTraceBehaviorConfig", method: "Chronosphere/ReadTraceBehaviorConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-behavior-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_trace_behavior_config_match(f) }, { res, mode => distilled.json_body<Configv1ReadTraceBehaviorConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3889,6 +4005,7 @@ pub fn read_trace_jaeger_remote_sampling_strategy(req: ReadTraceJaegerRemoteSamp
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadTraceJaegerRemoteSamplingStrategy", method: "Chronosphere/ReadTraceJaegerRemoteSamplingStrategy", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-jaeger-remote-sampling-strategies/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_trace_jaeger_remote_sampling_strategy_match(f) }, { res, mode => distilled.json_body<Configv1ReadTraceJaegerRemoteSamplingStrategyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3911,6 +4028,7 @@ pub fn read_trace_metrics_rule(req: ReadTraceMetricsRuleRequest) -> Configv1Read
     distilled.push_label(mut target, "slug", req.slug)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadTraceMetricsRule", method: "Chronosphere/ReadTraceMetricsRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-metrics-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_trace_metrics_rule_match(f) }, { res, mode => distilled.json_body<Configv1ReadTraceMetricsRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3932,6 +4050,7 @@ pub fn read_trace_tail_sampling_rules(req: ReadTraceTailSamplingRulesRequest) ->
     let target: str = "/api/v1/config/trace-tail-sampling-rules"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chronosphere.ReadTraceTailSamplingRules", method: "Chronosphere/ReadTraceTailSamplingRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-tail-sampling-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_trace_tail_sampling_rules_match(f) }, { res, mode => distilled.json_body<Configv1ReadTraceTailSamplingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3964,6 +4083,7 @@ pub fn update_bucket(req: UpdateBucketRequest) -> Configv1UpdateBucketResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateBucket", method: "Chronosphere/UpdateBucket", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/buckets/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_bucket_match(f) }, { res, mode => distilled.json_body<Configv1UpdateBucketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3998,6 +4118,7 @@ pub fn update_classic_dashboard(req: UpdateClassicDashboardRequest) -> Configv1U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateClassicDashboard", method: "Chronosphere/UpdateClassicDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/classic-dashboards/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_classic_dashboard_match(f) }, { res, mode => distilled.json_body<Configv1UpdateClassicDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4032,6 +4153,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> Configv1UpdateCollecti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateCollection", method: "Chronosphere/UpdateCollection", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/collections/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_collection_match(f) }, { res, mode => distilled.json_body<Configv1UpdateCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4066,6 +4188,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> Configv1UpdateDashboardR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateDashboard", method: "Chronosphere/UpdateDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/dashboards/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_match(f) }, { res, mode => distilled.json_body<Configv1UpdateDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4100,6 +4223,7 @@ pub fn update_dataset(req: UpdateDatasetRequest) -> Configv1UpdateDatasetRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateDataset", method: "Chronosphere/UpdateDataset", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/datasets/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_match(f) }, { res, mode => distilled.json_body<Configv1UpdateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4134,6 +4258,7 @@ pub fn update_derived_label(req: UpdateDerivedLabelRequest) -> Configv1UpdateDer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateDerivedLabel", method: "Chronosphere/UpdateDerivedLabel", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-labels/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_derived_label_match(f) }, { res, mode => distilled.json_body<Configv1UpdateDerivedLabelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4168,6 +4293,7 @@ pub fn update_derived_metric(req: UpdateDerivedMetricRequest) -> Configv1UpdateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateDerivedMetric", method: "Chronosphere/UpdateDerivedMetric", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/derived-metrics/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_derived_metric_match(f) }, { res, mode => distilled.json_body<Configv1UpdateDerivedMetricResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4202,6 +4328,7 @@ pub fn update_drop_rule(req: UpdateDropRuleRequest) -> Configv1UpdateDropRuleRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateDropRule", method: "Chronosphere/UpdateDropRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/drop-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_drop_rule_match(f) }, { res, mode => distilled.json_body<Configv1UpdateDropRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4236,6 +4363,7 @@ pub fn update_gcp_metrics_integration(req: UpdateGcpMetricsIntegrationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateGcpMetricsIntegration", method: "Chronosphere/UpdateGcpMetricsIntegration", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/gcp-metrics-integrations/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gcp_metrics_integration_match(f) }, { res, mode => distilled.json_body<Configv1UpdateGcpMetricsIntegrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4270,6 +4398,7 @@ pub fn update_grafana_dashboard(req: UpdateGrafanaDashboardRequest) -> Configv1U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateGrafanaDashboard", method: "Chronosphere/UpdateGrafanaDashboard", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/grafana-dashboards/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_grafana_dashboard_match(f) }, { res, mode => distilled.json_body<Configv1UpdateGrafanaDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4302,6 +4431,7 @@ pub fn update_log_allocation_config(req: UpdateLogAllocationConfigRequest) -> Co
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateLogAllocationConfig", method: "Chronosphere/UpdateLogAllocationConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-allocation-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_log_allocation_config_match(f) }, { res, mode => distilled.json_body<Configv1UpdateLogAllocationConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4333,6 +4463,7 @@ pub fn update_log_ingest_config(req: UpdateLogIngestConfigRequest) -> Configv1Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateLogIngestConfig", method: "Chronosphere/UpdateLogIngestConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-ingest-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_log_ingest_config_match(f) }, { res, mode => distilled.json_body<Configv1UpdateLogIngestConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4366,6 +4497,7 @@ pub fn update_log_scale_action(req: UpdateLogScaleActionRequest) -> Configv1Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateLogScaleAction", method: "Chronosphere/UpdateLogScaleAction", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-actions/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], ["api_token", "ingest_token"], ["api_token", "ingest_token"], []) }
     match move distilled.execute(op, to, call, { f => update_log_scale_action_match(f) }, { res, mode => distilled.json_body<Configv1UpdateLogScaleActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4400,6 +4532,7 @@ pub fn update_log_scale_alert(req: UpdateLogScaleAlertRequest) -> Configv1Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateLogScaleAlert", method: "Chronosphere/UpdateLogScaleAlert", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/log-scale-alerts/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_log_scale_alert_match(f) }, { res, mode => distilled.json_body<Configv1UpdateLogScaleAlertResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4434,6 +4567,7 @@ pub fn update_mapping_rule(req: UpdateMappingRuleRequest) -> Configv1UpdateMappi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateMappingRule", method: "Chronosphere/UpdateMappingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/mapping-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_mapping_rule_match(f) }, { res, mode => distilled.json_body<Configv1UpdateMappingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4468,6 +4602,7 @@ pub fn update_monitor(req: UpdateMonitorRequest) -> Configv1UpdateMonitorRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateMonitor", method: "Chronosphere/UpdateMonitor", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/monitors/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_monitor_match(f) }, { res, mode => distilled.json_body<Configv1UpdateMonitorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4502,6 +4637,7 @@ pub fn update_muting_rule(req: UpdateMutingRuleRequest) -> Configv1UpdateMutingR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateMutingRule", method: "Chronosphere/UpdateMutingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/muting-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_muting_rule_match(f) }, { res, mode => distilled.json_body<Configv1UpdateMutingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4536,6 +4672,7 @@ pub fn update_notification_policy(req: UpdateNotificationPolicyRequest) -> Confi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateNotificationPolicy", method: "Chronosphere/UpdateNotificationPolicy", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notification-policies/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_notification_policy_match(f) }, { res, mode => distilled.json_body<Configv1UpdateNotificationPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4570,6 +4707,7 @@ pub fn update_notifier(req: UpdateNotifierRequest) -> Configv1UpdateNotifierResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateNotifier", method: "Chronosphere/UpdateNotifier", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/notifiers/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], ["api_key", "bearer_token", "password"], ["api_key", "bearer_token", "password"], []) }
     match move distilled.execute(op, to, call, { f => update_notifier_match(f) }, { res, mode => distilled.json_body<Configv1UpdateNotifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4602,6 +4740,7 @@ pub fn update_otel_metrics_ingestion(req: UpdateOtelMetricsIngestionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateOtelMetricsIngestion", method: "Chronosphere/UpdateOtelMetricsIngestion", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/otel-metrics-ingestion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_otel_metrics_ingestion_match(f) }, { res, mode => distilled.json_body<Configv1UpdateOtelMetricsIngestionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4635,6 +4774,7 @@ pub fn update_recording_rule(req: UpdateRecordingRuleRequest) -> Configv1UpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateRecordingRule", method: "Chronosphere/UpdateRecordingRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/recording-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_recording_rule_match(f) }, { res, mode => distilled.json_body<Configv1UpdateRecordingRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4667,6 +4807,7 @@ pub fn update_resource_pools(req: UpdateResourcePoolsRequest) -> Configv1UpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateResourcePools", method: "Chronosphere/UpdateResourcePools", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/resource-pools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_pools_match(f) }, { res, mode => distilled.json_body<Configv1UpdateResourcePoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4700,6 +4841,7 @@ pub fn update_rollup_rule(req: UpdateRollupRuleRequest) -> Configv1UpdateRollupR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateRollupRule", method: "Chronosphere/UpdateRollupRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/rollup-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rollup_rule_match(f) }, { res, mode => distilled.json_body<Configv1UpdateRollupRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4734,6 +4876,7 @@ pub fn update_slo(req: UpdateSLORequest) -> Configv1UpdateSLOResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateSLO", method: "Chronosphere/UpdateSLO", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/slos/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_slo_match(f) }, { res, mode => distilled.json_body<Configv1UpdateSLOResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4768,6 +4911,7 @@ pub fn update_team(req: UpdateTeamRequest) -> Configv1UpdateTeamResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateTeam", method: "Chronosphere/UpdateTeam", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/teams/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_team_match(f) }, { res, mode => distilled.json_body<Configv1UpdateTeamResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4802,6 +4946,7 @@ pub fn update_trace_behavior(req: UpdateTraceBehaviorRequest) -> Configv1UpdateT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateTraceBehavior", method: "Chronosphere/UpdateTraceBehavior", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-behaviors/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trace_behavior_match(f) }, { res, mode => distilled.json_body<Configv1UpdateTraceBehaviorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4834,6 +4979,7 @@ pub fn update_trace_behavior_config(req: UpdateTraceBehaviorConfigRequest) -> Co
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateTraceBehaviorConfig", method: "Chronosphere/UpdateTraceBehaviorConfig", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-behavior-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trace_behavior_config_match(f) }, { res, mode => distilled.json_body<Configv1UpdateTraceBehaviorConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4867,6 +5013,7 @@ pub fn update_trace_jaeger_remote_sampling_strategy(req: UpdateTraceJaegerRemote
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateTraceJaegerRemoteSamplingStrategy", method: "Chronosphere/UpdateTraceJaegerRemoteSamplingStrategy", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-jaeger-remote-sampling-strategies/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trace_jaeger_remote_sampling_strategy_match(f) }, { res, mode => distilled.json_body<Configv1UpdateTraceJaegerRemoteSamplingStrategyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4901,6 +5048,7 @@ pub fn update_trace_metrics_rule(req: UpdateTraceMetricsRuleRequest) -> Configv1
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateTraceMetricsRule", method: "Chronosphere/UpdateTraceMetricsRule", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-metrics-rules/{slug}")), ("chronosphere.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trace_metrics_rule_match(f) }, { res, mode => distilled.json_body<Configv1UpdateTraceMetricsRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4933,6 +5081,7 @@ pub fn update_trace_tail_sampling_rules(req: UpdateTraceTailSamplingRulesRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Chronosphere.UpdateTraceTailSamplingRules", method: "Chronosphere/UpdateTraceTailSamplingRules", system: "chronosphere-api", attributes: [("url.template", .Str("/api/v1/config/trace-tail-sampling-rules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trace_tail_sampling_rules_match(f) }, { res, mode => distilled.json_body<Configv1UpdateTraceTailSamplingRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

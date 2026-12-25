@@ -34,6 +34,7 @@ pub fn analyze_entities_documents(req: AnalyzeEntitiesDocumentsRequest) -> Analy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Language.AnalyzeEntitiesDocuments", method: "language/AnalyzeEntitiesDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("language")), ("url.template", .Str("v2/documents:analyzeEntities"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => analyze_entities_documents_match(f) }, { res, mode => distilled.json_body<AnalyzeEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn analyze_sentiment_documents(req: AnalyzeSentimentDocumentsRequest) -> Ana
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Language.AnalyzeSentimentDocuments", method: "language/AnalyzeSentimentDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("language")), ("url.template", .Str("v2/documents:analyzeSentiment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => analyze_sentiment_documents_match(f) }, { res, mode => distilled.json_body<AnalyzeSentimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +113,7 @@ pub fn annotate_text_documents(req: AnnotateTextDocumentsRequest) -> AnnotateTex
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Language.AnnotateTextDocuments", method: "language/AnnotateTextDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("language")), ("url.template", .Str("v2/documents:annotateText"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => annotate_text_documents_match(f) }, { res, mode => distilled.json_body<AnnotateTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +151,7 @@ pub fn classify_text_documents(req: ClassifyTextDocumentsRequest) -> ClassifyTex
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Language.ClassifyTextDocuments", method: "language/ClassifyTextDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("language")), ("url.template", .Str("v2/documents:classifyText"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => classify_text_documents_match(f) }, { res, mode => distilled.json_body<ClassifyTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +190,7 @@ pub fn moderate_text_documents(req: ModerateTextDocumentsRequest) -> ModerateTex
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Language.ModerateTextDocuments", method: "language/ModerateTextDocuments", system: "gcp-api", attributes: [("gcp.client.service", .Str("language")), ("url.template", .Str("v2/documents:moderateText"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => moderate_text_documents_match(f) }, { res, mode => distilled.json_body<ModerateTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -32,6 +32,9 @@ pub fn Auth.from_env() -> Auth needs { std.sys.Env } fails { distilled.ConfigErr
     fail distilled.ConfigError { message: "CLOUDFLARE_API_TOKEN, or CLOUDFLARE_API_KEY and CLOUDFLARE_EMAIL is required", key: .Some("CLOUDFLARE_API_TOKEN") }
 }
 
+/// For a program without credentials: what the operations that take none are called with.
+pub fn Config.signed_out() -> Config { Config { auth: .ApiToken(distilled.Secret.new("")) } }
+
 /// Where every call reads its credentials and endpoint.
 pub shareable service Credentials {
     fn resolve() -> Config fails { distilled.CredentialsError }

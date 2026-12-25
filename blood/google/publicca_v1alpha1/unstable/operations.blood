@@ -36,6 +36,7 @@ pub fn create_projects_locations_external_account_keys(req: CreateProjectsLocati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Publicca.CreateProjectsLocationsExternalAccountKeys", method: "publicca/CreateProjectsLocationsExternalAccountKeys", system: "gcp-api", attributes: [("gcp.client.service", .Str("publicca")), ("url.template", .Str("v1alpha1/{+parent}/externalAccountKeys")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_external_account_keys_match(f) }, { res, mode => distilled.json_body<ExternalAccountKey>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

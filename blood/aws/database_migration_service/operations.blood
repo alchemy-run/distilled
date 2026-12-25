@@ -37,6 +37,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceMessage) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.AddTagsToResource", method: "DatabaseMigrationService/AddTagsToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn apply_pending_maintenance_action(req: ApplyPendingMaintenanceActionMessag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ApplyPendingMaintenanceAction", method: "DatabaseMigrationService/ApplyPendingMaintenanceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_pending_maintenance_action_match(f) }, { res, mode => distilled.json_body<ApplyPendingMaintenanceActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +119,7 @@ pub fn batch_start_recommendations(req: BatchStartRecommendationsRequest) -> Bat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.BatchStartRecommendations", method: "DatabaseMigrationService/BatchStartRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_start_recommendations_match(f) }, { res, mode => distilled.json_body<BatchStartRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -157,6 +160,7 @@ pub fn cancel_metadata_model_conversion(req: CancelMetadataModelConversionMessag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CancelMetadataModelConversion", method: "DatabaseMigrationService/CancelMetadataModelConversion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_metadata_model_conversion_match(f) }, { res, mode => distilled.json_body<CancelMetadataModelConversionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +201,7 @@ pub fn cancel_metadata_model_creation(req: CancelMetadataModelCreationMessage) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CancelMetadataModelCreation", method: "DatabaseMigrationService/CancelMetadataModelCreation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_metadata_model_creation_match(f) }, { res, mode => distilled.json_body<CancelMetadataModelCreationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +239,7 @@ pub fn cancel_replication_task_assessment_run(req: CancelReplicationTaskAssessme
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CancelReplicationTaskAssessmentRun", method: "DatabaseMigrationService/CancelReplicationTaskAssessmentRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_replication_task_assessment_run_match(f) }, { res, mode => distilled.json_body<CancelReplicationTaskAssessmentRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +286,7 @@ pub fn create_data_migration(req: CreateDataMigrationMessage) -> CreateDataMigra
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateDataMigration", method: "DatabaseMigrationService/CreateDataMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SelectionRules"], ["PublicIpAddresses", "SelectionRules"], []) }
     match move distilled.execute(op, to, call, { f => create_data_migration_match(f) }, { res, mode => distilled.json_body<CreateDataMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -327,6 +334,7 @@ pub fn create_data_provider(req: CreateDataProviderMessage) -> CreateDataProvide
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateDataProvider", method: "DatabaseMigrationService/CreateDataProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_provider_match(f) }, { res, mode => distilled.json_body<CreateDataProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +414,7 @@ pub fn create_endpoint(req: CreateEndpointMessage) -> CreateEndpointResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateEndpoint", method: "DatabaseMigrationService/CreateEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AsmPassword", "AuthPassword", "Password", "SaslPassword", "SecurityDbEncryption", "SslClientKeyPassword"], ["AsmPassword", "AuthPassword", "Password", "SaslPassword", "SecurityDbEncryption", "SslClientKeyPassword"], []) }
     match move distilled.execute(op, to, call, { f => create_endpoint_match(f) }, { res, mode => distilled.json_body<CreateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +480,7 @@ pub fn create_event_subscription(req: CreateEventSubscriptionMessage) -> CreateE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateEventSubscription", method: "DatabaseMigrationService/CreateEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_subscription_match(f) }, { res, mode => distilled.json_body<CreateEventSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +534,7 @@ pub fn create_fleet_advisor_collector(req: CreateFleetAdvisorCollectorRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateFleetAdvisorCollector", method: "DatabaseMigrationService/CreateFleetAdvisorCollector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_fleet_advisor_collector_match(f) }, { res, mode => distilled.json_body<CreateFleetAdvisorCollectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +589,7 @@ pub fn create_instance_profile(req: CreateInstanceProfileMessage) -> CreateInsta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateInstanceProfile", method: "DatabaseMigrationService/CreateInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_instance_profile_match(f) }, { res, mode => distilled.json_body<CreateInstanceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -638,6 +650,7 @@ pub fn create_migration_project(req: CreateMigrationProjectMessage) -> CreateMig
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateMigrationProject", method: "DatabaseMigrationService/CreateMigrationProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_migration_project_match(f) }, { res, mode => distilled.json_body<CreateMigrationProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +706,7 @@ pub fn create_replication_config(req: CreateReplicationConfigMessage) -> CreateR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateReplicationConfig", method: "DatabaseMigrationService/CreateReplicationConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_replication_config_match(f) }, { res, mode => distilled.json_body<CreateReplicationConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -769,6 +783,7 @@ pub fn create_replication_instance(req: CreateReplicationInstanceMessage) -> Cre
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateReplicationInstance", method: "DatabaseMigrationService/CreateReplicationInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_replication_instance_match(f) }, { res, mode => distilled.json_body<CreateReplicationInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -828,6 +843,7 @@ pub fn create_replication_subnet_group(req: CreateReplicationSubnetGroupMessage)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateReplicationSubnetGroup", method: "DatabaseMigrationService/CreateReplicationSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_replication_subnet_group_match(f) }, { res, mode => distilled.json_body<CreateReplicationSubnetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +897,7 @@ pub fn create_replication_task(req: CreateReplicationTaskMessage) -> CreateRepli
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.CreateReplicationTask", method: "DatabaseMigrationService/CreateReplicationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_replication_task_match(f) }, { res, mode => distilled.json_body<CreateReplicationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -918,6 +935,7 @@ pub fn delete_certificate(req: DeleteCertificateMessage) -> DeleteCertificateRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteCertificate", method: "DatabaseMigrationService/DeleteCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_match(f) }, { res, mode => distilled.json_body<DeleteCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -953,6 +971,7 @@ pub fn delete_connection(req: DeleteConnectionMessage) -> DeleteConnectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteConnection", method: "DatabaseMigrationService/DeleteConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { res, mode => distilled.json_body<DeleteConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -988,6 +1007,7 @@ pub fn delete_data_migration(req: DeleteDataMigrationMessage) -> DeleteDataMigra
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteDataMigration", method: "DatabaseMigrationService/DeleteDataMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PublicIpAddresses", "SelectionRules"], []) }
     match move distilled.execute(op, to, call, { f => delete_data_migration_match(f) }, { res, mode => distilled.json_body<DeleteDataMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1049,7 @@ pub fn delete_data_provider(req: DeleteDataProviderMessage) -> DeleteDataProvide
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteDataProvider", method: "DatabaseMigrationService/DeleteDataProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_provider_match(f) }, { res, mode => distilled.json_body<DeleteDataProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1065,6 +1086,7 @@ pub fn delete_endpoint(req: DeleteEndpointMessage) -> DeleteEndpointResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteEndpoint", method: "DatabaseMigrationService/DeleteEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AsmPassword", "AuthPassword", "Password", "SaslPassword", "SecurityDbEncryption", "SslClientKeyPassword"], []) }
     match move distilled.execute(op, to, call, { f => delete_endpoint_match(f) }, { res, mode => distilled.json_body<DeleteEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1099,6 +1121,7 @@ pub fn delete_event_subscription(req: DeleteEventSubscriptionMessage) -> DeleteE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteEventSubscription", method: "DatabaseMigrationService/DeleteEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_subscription_match(f) }, { res, mode => distilled.json_body<DeleteEventSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1140,6 +1163,7 @@ pub fn delete_fleet_advisor_collector(req: DeleteCollectorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteFleetAdvisorCollector", method: "DatabaseMigrationService/DeleteFleetAdvisorCollector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fleet_advisor_collector_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1181,6 +1205,7 @@ pub fn delete_fleet_advisor_databases(req: DeleteFleetAdvisorDatabasesRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteFleetAdvisorDatabases", method: "DatabaseMigrationService/DeleteFleetAdvisorDatabases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fleet_advisor_databases_match(f) }, { res, mode => distilled.json_body<DeleteFleetAdvisorDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1222,6 +1247,7 @@ pub fn delete_instance_profile(req: DeleteInstanceProfileMessage) -> DeleteInsta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteInstanceProfile", method: "DatabaseMigrationService/DeleteInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_profile_match(f) }, { res, mode => distilled.json_body<DeleteInstanceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1289,7 @@ pub fn delete_migration_project(req: DeleteMigrationProjectMessage) -> DeleteMig
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteMigrationProject", method: "DatabaseMigrationService/DeleteMigrationProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_migration_project_match(f) }, { res, mode => distilled.json_body<DeleteMigrationProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1302,6 +1329,7 @@ pub fn delete_replication_config(req: DeleteReplicationConfigMessage) -> DeleteR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteReplicationConfig", method: "DatabaseMigrationService/DeleteReplicationConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replication_config_match(f) }, { res, mode => distilled.json_body<DeleteReplicationConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1337,6 +1365,7 @@ pub fn delete_replication_instance(req: DeleteReplicationInstanceMessage) -> Del
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteReplicationInstance", method: "DatabaseMigrationService/DeleteReplicationInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replication_instance_match(f) }, { res, mode => distilled.json_body<DeleteReplicationInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1371,6 +1400,7 @@ pub fn delete_replication_subnet_group(req: DeleteReplicationSubnetGroupMessage)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteReplicationSubnetGroup", method: "DatabaseMigrationService/DeleteReplicationSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replication_subnet_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1405,6 +1435,7 @@ pub fn delete_replication_task(req: DeleteReplicationTaskMessage) -> DeleteRepli
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteReplicationTask", method: "DatabaseMigrationService/DeleteReplicationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replication_task_match(f) }, { res, mode => distilled.json_body<DeleteReplicationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1472,7 @@ pub fn delete_replication_task_assessment_run(req: DeleteReplicationTaskAssessme
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DeleteReplicationTaskAssessmentRun", method: "DatabaseMigrationService/DeleteReplicationTaskAssessmentRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replication_task_assessment_run_match(f) }, { res, mode => distilled.json_body<DeleteReplicationTaskAssessmentRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1469,6 +1501,7 @@ pub fn describe_account_attributes(req: DescribeAccountAttributesMessage) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeAccountAttributes", method: "DatabaseMigrationService/DescribeAccountAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeAccountAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1519,6 +1552,7 @@ pub fn describe_applicable_individual_assessments(req: DescribeApplicableIndivid
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeApplicableIndividualAssessments", method: "DatabaseMigrationService/DescribeApplicableIndividualAssessments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_applicable_individual_assessments_match(f) }, { res, mode => distilled.json_body<DescribeApplicableIndividualAssessmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1570,6 +1604,7 @@ pub fn describe_certificates(req: DescribeCertificatesMessage) -> DescribeCertif
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeCertificates", method: "DatabaseMigrationService/DescribeCertificates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_certificates_match(f) }, { res, mode => distilled.json_body<DescribeCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1620,6 +1655,7 @@ pub fn describe_connections(req: DescribeConnectionsMessage) -> DescribeConnecti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeConnections", method: "DatabaseMigrationService/DescribeConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connections_match(f) }, { res, mode => distilled.json_body<DescribeConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1670,6 +1706,7 @@ pub fn describe_conversion_configuration(req: DescribeConversionConfigurationMes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeConversionConfiguration", method: "DatabaseMigrationService/DescribeConversionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_conversion_configuration_match(f) }, { res, mode => distilled.json_body<DescribeConversionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1707,6 +1744,7 @@ pub fn describe_data_migrations(req: DescribeDataMigrationsMessage) -> DescribeD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeDataMigrations", method: "DatabaseMigrationService/DescribeDataMigrations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PublicIpAddresses", "SelectionRules"], []) }
     match move distilled.execute(op, to, call, { f => describe_data_migrations_match(f) }, { res, mode => distilled.json_body<DescribeDataMigrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1781,6 +1819,7 @@ pub fn describe_data_providers(req: DescribeDataProvidersMessage) -> DescribeDat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeDataProviders", method: "DatabaseMigrationService/DescribeDataProviders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_data_providers_match(f) }, { res, mode => distilled.json_body<DescribeDataProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1832,6 +1871,7 @@ pub fn describe_endpoints(req: DescribeEndpointsMessage) -> DescribeEndpointsRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeEndpoints", method: "DatabaseMigrationService/DescribeEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["AsmPassword", "AuthPassword", "Password", "SaslPassword", "SecurityDbEncryption", "SslClientKeyPassword"], []) }
     match move distilled.execute(op, to, call, { f => describe_endpoints_match(f) }, { res, mode => distilled.json_body<DescribeEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1877,6 +1917,7 @@ pub fn describe_endpoint_settings(req: DescribeEndpointSettingsMessage) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeEndpointSettings", method: "DatabaseMigrationService/DescribeEndpointSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeEndpointSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1918,6 +1959,7 @@ pub fn describe_endpoint_types(req: DescribeEndpointTypesMessage) -> DescribeEnd
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeEndpointTypes", method: "DatabaseMigrationService/DescribeEndpointTypes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeEndpointTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1958,6 +2000,7 @@ pub fn describe_engine_versions(req: DescribeEngineVersionsMessage) -> DescribeE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeEngineVersions", method: "DatabaseMigrationService/DescribeEngineVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeEngineVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2001,6 +2044,7 @@ pub fn describe_event_categories(req: DescribeEventCategoriesMessage) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeEventCategories", method: "DatabaseMigrationService/DescribeEventCategories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeEventCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2035,6 +2079,7 @@ pub fn describe_events(req: DescribeEventsMessage) -> DescribeEventsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeEvents", method: "DatabaseMigrationService/DescribeEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2086,6 +2131,7 @@ pub fn describe_event_subscriptions(req: DescribeEventSubscriptionsMessage) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeEventSubscriptions", method: "DatabaseMigrationService/DescribeEventSubscriptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_event_subscriptions_match(f) }, { res, mode => distilled.json_body<DescribeEventSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2137,6 +2183,7 @@ pub fn describe_extension_pack_associations(req: DescribeExtensionPackAssociatio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeExtensionPackAssociations", method: "DatabaseMigrationService/DescribeExtensionPackAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeExtensionPackAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2189,6 +2236,7 @@ pub fn describe_fleet_advisor_collectors(req: DescribeFleetAdvisorCollectorsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeFleetAdvisorCollectors", method: "DatabaseMigrationService/DescribeFleetAdvisorCollectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_advisor_collectors_match(f) }, { res, mode => distilled.json_body<DescribeFleetAdvisorCollectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2244,6 +2292,7 @@ pub fn describe_fleet_advisor_databases(req: DescribeFleetAdvisorDatabasesReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeFleetAdvisorDatabases", method: "DatabaseMigrationService/DescribeFleetAdvisorDatabases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_advisor_databases_match(f) }, { res, mode => distilled.json_body<DescribeFleetAdvisorDatabasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2298,6 +2347,7 @@ pub fn describe_fleet_advisor_lsa_analysis(req: DescribeFleetAdvisorLsaAnalysisR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeFleetAdvisorLsaAnalysis", method: "DatabaseMigrationService/DescribeFleetAdvisorLsaAnalysis", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_advisor_lsa_analysis_match(f) }, { res, mode => distilled.json_body<DescribeFleetAdvisorLsaAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2353,6 +2403,7 @@ pub fn describe_fleet_advisor_schema_object_summary(req: DescribeFleetAdvisorSch
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeFleetAdvisorSchemaObjectSummary", method: "DatabaseMigrationService/DescribeFleetAdvisorSchemaObjectSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_advisor_schema_object_summary_match(f) }, { res, mode => distilled.json_body<DescribeFleetAdvisorSchemaObjectSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2408,6 +2459,7 @@ pub fn describe_fleet_advisor_schemas(req: DescribeFleetAdvisorSchemasRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeFleetAdvisorSchemas", method: "DatabaseMigrationService/DescribeFleetAdvisorSchemas", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_fleet_advisor_schemas_match(f) }, { res, mode => distilled.json_body<DescribeFleetAdvisorSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2462,6 +2514,7 @@ pub fn describe_instance_profiles(req: DescribeInstanceProfilesMessage) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeInstanceProfiles", method: "DatabaseMigrationService/DescribeInstanceProfiles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_profiles_match(f) }, { res, mode => distilled.json_body<DescribeInstanceProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2518,6 +2571,7 @@ pub fn describe_metadata_model(req: DescribeMetadataModelMessage) -> DescribeMet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeMetadataModel", method: "DatabaseMigrationService/DescribeMetadataModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metadata_model_match(f) }, { res, mode => distilled.json_body<DescribeMetadataModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2559,6 +2613,7 @@ pub fn describe_metadata_model_assessments(req: DescribeMetadataModelAssessments
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeMetadataModelAssessments", method: "DatabaseMigrationService/DescribeMetadataModelAssessments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metadata_model_assessments_match(f) }, { res, mode => distilled.json_body<DescribeMetadataModelAssessmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2615,6 +2670,7 @@ pub fn describe_metadata_model_children(req: DescribeMetadataModelChildrenMessag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeMetadataModelChildren", method: "DatabaseMigrationService/DescribeMetadataModelChildren", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metadata_model_children_match(f) }, { res, mode => distilled.json_body<DescribeMetadataModelChildrenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2692,6 +2748,7 @@ pub fn describe_metadata_model_conversions(req: DescribeMetadataModelConversions
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeMetadataModelConversions", method: "DatabaseMigrationService/DescribeMetadataModelConversions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metadata_model_conversions_match(f) }, { res, mode => distilled.json_body<DescribeMetadataModelConversionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2751,6 +2808,7 @@ pub fn describe_metadata_model_creations(req: DescribeMetadataModelCreationsMess
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeMetadataModelCreations", method: "DatabaseMigrationService/DescribeMetadataModelCreations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metadata_model_creations_match(f) }, { res, mode => distilled.json_body<DescribeMetadataModelCreationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2826,6 +2884,7 @@ pub fn describe_metadata_model_exports_as_script(req: DescribeMetadataModelExpor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeMetadataModelExportsAsScript", method: "DatabaseMigrationService/DescribeMetadataModelExportsAsScript", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metadata_model_exports_as_script_match(f) }, { res, mode => distilled.json_body<DescribeMetadataModelExportsAsScriptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2882,6 +2941,7 @@ pub fn describe_metadata_model_exports_to_target(req: DescribeMetadataModelExpor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeMetadataModelExportsToTarget", method: "DatabaseMigrationService/DescribeMetadataModelExportsToTarget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metadata_model_exports_to_target_match(f) }, { res, mode => distilled.json_body<DescribeMetadataModelExportsToTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2938,6 +2998,7 @@ pub fn describe_metadata_model_imports(req: DescribeMetadataModelImportsMessage)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeMetadataModelImports", method: "DatabaseMigrationService/DescribeMetadataModelImports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_metadata_model_imports_match(f) }, { res, mode => distilled.json_body<DescribeMetadataModelImportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2993,6 +3054,7 @@ pub fn describe_migration_projects(req: DescribeMigrationProjectsMessage) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeMigrationProjects", method: "DatabaseMigrationService/DescribeMigrationProjects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_migration_projects_match(f) }, { res, mode => distilled.json_body<DescribeMigrationProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3039,6 +3101,7 @@ pub fn describe_orderable_replication_instances(req: DescribeOrderableReplicatio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeOrderableReplicationInstances", method: "DatabaseMigrationService/DescribeOrderableReplicationInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<DescribeOrderableReplicationInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3087,6 +3150,7 @@ pub fn describe_pending_maintenance_actions(req: DescribePendingMaintenanceActio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribePendingMaintenanceActions", method: "DatabaseMigrationService/DescribePendingMaintenanceActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pending_maintenance_actions_match(f) }, { res, mode => distilled.json_body<DescribePendingMaintenanceActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3143,6 +3207,7 @@ pub fn describe_recommendation_limitations(req: DescribeRecommendationLimitation
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeRecommendationLimitations", method: "DatabaseMigrationService/DescribeRecommendationLimitations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_recommendation_limitations_match(f) }, { res, mode => distilled.json_body<DescribeRecommendationLimitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3200,6 +3265,7 @@ pub fn describe_recommendations(req: DescribeRecommendationsRequest) -> Describe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeRecommendations", method: "DatabaseMigrationService/DescribeRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_recommendations_match(f) }, { res, mode => distilled.json_body<DescribeRecommendationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3249,6 +3315,7 @@ pub fn describe_refresh_schemas_status(req: DescribeRefreshSchemasStatusMessage)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeRefreshSchemasStatus", method: "DatabaseMigrationService/DescribeRefreshSchemasStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_refresh_schemas_status_match(f) }, { res, mode => distilled.json_body<DescribeRefreshSchemasStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3284,6 +3351,7 @@ pub fn describe_replication_configs(req: DescribeReplicationConfigsMessage) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplicationConfigs", method: "DatabaseMigrationService/DescribeReplicationConfigs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_configs_match(f) }, { res, mode => distilled.json_body<DescribeReplicationConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3333,6 +3401,7 @@ pub fn describe_replication_instances(req: DescribeReplicationInstancesMessage) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplicationInstances", method: "DatabaseMigrationService/DescribeReplicationInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_instances_match(f) }, { res, mode => distilled.json_body<DescribeReplicationInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3383,6 +3452,7 @@ pub fn describe_replication_instance_task_logs(req: DescribeReplicationInstanceT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplicationInstanceTaskLogs", method: "DatabaseMigrationService/DescribeReplicationInstanceTaskLogs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_instance_task_logs_match(f) }, { res, mode => distilled.json_body<DescribeReplicationInstanceTaskLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3434,6 +3504,7 @@ pub fn describe_replications(req: DescribeReplicationsMessage) -> DescribeReplic
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplications", method: "DatabaseMigrationService/DescribeReplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replications_match(f) }, { res, mode => distilled.json_body<DescribeReplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3483,6 +3554,7 @@ pub fn describe_replication_subnet_groups(req: DescribeReplicationSubnetGroupsMe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplicationSubnetGroups", method: "DatabaseMigrationService/DescribeReplicationSubnetGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_subnet_groups_match(f) }, { res, mode => distilled.json_body<DescribeReplicationSubnetGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3535,6 +3607,7 @@ pub fn describe_replication_table_statistics(req: DescribeReplicationTableStatis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplicationTableStatistics", method: "DatabaseMigrationService/DescribeReplicationTableStatistics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_table_statistics_match(f) }, { res, mode => distilled.json_body<DescribeReplicationTableStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3589,6 +3662,7 @@ pub fn describe_replication_task_assessment_results(req: DescribeReplicationTask
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplicationTaskAssessmentResults", method: "DatabaseMigrationService/DescribeReplicationTaskAssessmentResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["S3ObjectUrl"], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_task_assessment_results_match(f) }, { res, mode => distilled.json_body<DescribeReplicationTaskAssessmentResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3642,6 +3716,7 @@ pub fn describe_replication_task_assessment_runs(req: DescribeReplicationTaskAss
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplicationTaskAssessmentRuns", method: "DatabaseMigrationService/DescribeReplicationTaskAssessmentRuns", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_task_assessment_runs_match(f) }, { res, mode => distilled.json_body<DescribeReplicationTaskAssessmentRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3693,6 +3768,7 @@ pub fn describe_replication_task_individual_assessments(req: DescribeReplication
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplicationTaskIndividualAssessments", method: "DatabaseMigrationService/DescribeReplicationTaskIndividualAssessments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_task_individual_assessments_match(f) }, { res, mode => distilled.json_body<DescribeReplicationTaskIndividualAssessmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3743,6 +3819,7 @@ pub fn describe_replication_tasks(req: DescribeReplicationTasksMessage) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeReplicationTasks", method: "DatabaseMigrationService/DescribeReplicationTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_replication_tasks_match(f) }, { res, mode => distilled.json_body<DescribeReplicationTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3793,6 +3870,7 @@ pub fn describe_schemas(req: DescribeSchemasMessage) -> DescribeSchemasResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeSchemas", method: "DatabaseMigrationService/DescribeSchemas", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_schemas_match(f) }, { res, mode => distilled.json_body<DescribeSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3849,6 +3927,7 @@ pub fn describe_table_statistics(req: DescribeTableStatisticsMessage) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.DescribeTableStatistics", method: "DatabaseMigrationService/DescribeTableStatistics", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_table_statistics_match(f) }, { res, mode => distilled.json_body<DescribeTableStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3905,6 +3984,7 @@ pub fn export_metadata_model_assessment(req: ExportMetadataModelAssessmentMessag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ExportMetadataModelAssessment", method: "DatabaseMigrationService/ExportMetadataModelAssessment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_metadata_model_assessment_match(f) }, { res, mode => distilled.json_body<ExportMetadataModelAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3943,6 +4023,7 @@ pub fn get_target_selection_rules(req: GetTargetSelectionRulesMessage) -> GetTar
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.GetTargetSelectionRules", method: "DatabaseMigrationService/GetTargetSelectionRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_target_selection_rules_match(f) }, { res, mode => distilled.json_body<GetTargetSelectionRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3983,6 +4064,7 @@ pub fn import_certificate(req: ImportCertificateMessage) -> ImportCertificateRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ImportCertificate", method: "DatabaseMigrationService/ImportCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["CertificatePem"], [], []) }
     match move distilled.execute(op, to, call, { f => import_certificate_match(f) }, { res, mode => distilled.json_body<ImportCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4022,6 +4104,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceMessage) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ListTagsForResource", method: "DatabaseMigrationService/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4060,6 +4143,7 @@ pub fn modify_conversion_configuration(req: ModifyConversionConfigurationMessage
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyConversionConfiguration", method: "DatabaseMigrationService/ModifyConversionConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_conversion_configuration_match(f) }, { res, mode => distilled.json_body<ModifyConversionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4102,6 +4186,7 @@ pub fn modify_data_migration(req: ModifyDataMigrationMessage) -> ModifyDataMigra
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyDataMigration", method: "DatabaseMigrationService/ModifyDataMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["SelectionRules"], ["PublicIpAddresses", "SelectionRules"], []) }
     match move distilled.execute(op, to, call, { f => modify_data_migration_match(f) }, { res, mode => distilled.json_body<ModifyDataMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4148,6 +4233,7 @@ pub fn modify_data_provider(req: ModifyDataProviderMessage) -> ModifyDataProvide
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyDataProvider", method: "DatabaseMigrationService/ModifyDataProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_data_provider_match(f) }, { res, mode => distilled.json_body<ModifyDataProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4224,6 +4310,7 @@ pub fn modify_endpoint(req: ModifyEndpointMessage) -> ModifyEndpointResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyEndpoint", method: "DatabaseMigrationService/ModifyEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AsmPassword", "AuthPassword", "Password", "SaslPassword", "SecurityDbEncryption", "SslClientKeyPassword"], ["AsmPassword", "AuthPassword", "Password", "SaslPassword", "SecurityDbEncryption", "SslClientKeyPassword"], []) }
     match move distilled.execute(op, to, call, { f => modify_endpoint_match(f) }, { res, mode => distilled.json_body<ModifyEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4272,6 +4359,7 @@ pub fn modify_event_subscription(req: ModifyEventSubscriptionMessage) -> ModifyE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyEventSubscription", method: "DatabaseMigrationService/ModifyEventSubscription", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_event_subscription_match(f) }, { res, mode => distilled.json_body<ModifyEventSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4331,6 +4419,7 @@ pub fn modify_instance_profile(req: ModifyInstanceProfileMessage) -> ModifyInsta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyInstanceProfile", method: "DatabaseMigrationService/ModifyInstanceProfile", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_instance_profile_match(f) }, { res, mode => distilled.json_body<ModifyInstanceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4384,6 +4473,7 @@ pub fn modify_migration_project(req: ModifyMigrationProjectMessage) -> ModifyMig
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyMigrationProject", method: "DatabaseMigrationService/ModifyMigrationProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_migration_project_match(f) }, { res, mode => distilled.json_body<ModifyMigrationProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4439,6 +4529,7 @@ pub fn modify_replication_config(req: ModifyReplicationConfigMessage) -> ModifyR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyReplicationConfig", method: "DatabaseMigrationService/ModifyReplicationConfig", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_replication_config_match(f) }, { res, mode => distilled.json_body<ModifyReplicationConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4497,6 +4588,7 @@ pub fn modify_replication_instance(req: ModifyReplicationInstanceMessage) -> Mod
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyReplicationInstance", method: "DatabaseMigrationService/ModifyReplicationInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_replication_instance_match(f) }, { res, mode => distilled.json_body<ModifyReplicationInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4543,6 +4635,7 @@ pub fn modify_replication_subnet_group(req: ModifyReplicationSubnetGroupMessage)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyReplicationSubnetGroup", method: "DatabaseMigrationService/ModifyReplicationSubnetGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_replication_subnet_group_match(f) }, { res, mode => distilled.json_body<ModifyReplicationSubnetGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4593,6 +4686,7 @@ pub fn modify_replication_task(req: ModifyReplicationTaskMessage) -> ModifyRepli
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ModifyReplicationTask", method: "DatabaseMigrationService/ModifyReplicationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_replication_task_match(f) }, { res, mode => distilled.json_body<ModifyReplicationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4634,6 +4728,7 @@ pub fn move_replication_task(req: MoveReplicationTaskMessage) -> MoveReplication
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.MoveReplicationTask", method: "DatabaseMigrationService/MoveReplicationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_replication_task_match(f) }, { res, mode => distilled.json_body<MoveReplicationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4673,6 +4768,7 @@ pub fn reboot_replication_instance(req: RebootReplicationInstanceMessage) -> Reb
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.RebootReplicationInstance", method: "DatabaseMigrationService/RebootReplicationInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_replication_instance_match(f) }, { res, mode => distilled.json_body<RebootReplicationInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4711,6 +4807,7 @@ pub fn refresh_schemas(req: RefreshSchemasMessage) -> RefreshSchemasResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.RefreshSchemas", method: "DatabaseMigrationService/RefreshSchemas", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => refresh_schemas_match(f) }, { res, mode => distilled.json_body<RefreshSchemasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4750,6 +4847,7 @@ pub fn reload_replication_tables(req: ReloadReplicationTablesMessage) -> ReloadR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ReloadReplicationTables", method: "DatabaseMigrationService/ReloadReplicationTables", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_replication_tables_match(f) }, { res, mode => distilled.json_body<ReloadReplicationTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4787,6 +4885,7 @@ pub fn reload_tables(req: ReloadTablesMessage) -> ReloadTablesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.ReloadTables", method: "DatabaseMigrationService/ReloadTables", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_tables_match(f) }, { res, mode => distilled.json_body<ReloadTablesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4824,6 +4923,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceMessage) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.RemoveTagsFromResource", method: "DatabaseMigrationService/RemoveTagsFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4858,6 +4958,7 @@ pub fn run_fleet_advisor_lsa_analysis(req: RunFleetAdvisorLsaAnalysisRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.RunFleetAdvisorLsaAnalysis", method: "DatabaseMigrationService/RunFleetAdvisorLsaAnalysis", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_fleet_advisor_lsa_analysis_match(f) }, { res, mode => distilled.json_body<RunFleetAdvisorLsaAnalysisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4895,6 +4996,7 @@ pub fn start_data_migration(req: StartDataMigrationMessage) -> StartDataMigratio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartDataMigration", method: "DatabaseMigrationService/StartDataMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PublicIpAddresses", "SelectionRules"], []) }
     match move distilled.execute(op, to, call, { f => start_data_migration_match(f) }, { res, mode => distilled.json_body<StartDataMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4949,6 +5051,7 @@ pub fn start_extension_pack_association(req: StartExtensionPackAssociationMessag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartExtensionPackAssociation", method: "DatabaseMigrationService/StartExtensionPackAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_extension_pack_association_match(f) }, { res, mode => distilled.json_body<StartExtensionPackAssociationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5011,6 +5114,7 @@ pub fn start_metadata_model_assessment(req: StartMetadataModelAssessmentMessage)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartMetadataModelAssessment", method: "DatabaseMigrationService/StartMetadataModelAssessment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_metadata_model_assessment_match(f) }, { res, mode => distilled.json_body<StartMetadataModelAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5087,6 +5191,7 @@ pub fn start_metadata_model_conversion(req: StartMetadataModelConversionMessage)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartMetadataModelConversion", method: "DatabaseMigrationService/StartMetadataModelConversion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_metadata_model_conversion_match(f) }, { res, mode => distilled.json_body<StartMetadataModelConversionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5151,6 +5256,7 @@ pub fn start_metadata_model_creation(req: StartMetadataModelCreationMessage) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartMetadataModelCreation", method: "DatabaseMigrationService/StartMetadataModelCreation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_metadata_model_creation_match(f) }, { res, mode => distilled.json_body<StartMetadataModelCreationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5207,6 +5313,7 @@ pub fn start_metadata_model_export_as_script(req: StartMetadataModelExportAsScri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartMetadataModelExportAsScript", method: "DatabaseMigrationService/StartMetadataModelExportAsScript", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_metadata_model_export_as_script_match(f) }, { res, mode => distilled.json_body<StartMetadataModelExportAsScriptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5268,6 +5375,7 @@ pub fn start_metadata_model_export_to_target(req: StartMetadataModelExportToTarg
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartMetadataModelExportToTarget", method: "DatabaseMigrationService/StartMetadataModelExportToTarget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_metadata_model_export_to_target_match(f) }, { res, mode => distilled.json_body<StartMetadataModelExportToTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5324,6 +5432,7 @@ pub fn start_metadata_model_import(req: StartMetadataModelImportMessage) -> Star
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartMetadataModelImport", method: "DatabaseMigrationService/StartMetadataModelImport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_metadata_model_import_match(f) }, { res, mode => distilled.json_body<StartMetadataModelImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5373,6 +5482,7 @@ pub fn start_recommendations(req: StartRecommendationsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartRecommendations", method: "DatabaseMigrationService/StartRecommendations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_recommendations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5416,6 +5526,7 @@ pub fn start_replication(req: StartReplicationMessage) -> StartReplicationRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartReplication", method: "DatabaseMigrationService/StartReplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_replication_match(f) }, { res, mode => distilled.json_body<StartReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5457,6 +5568,7 @@ pub fn start_replication_task(req: StartReplicationTaskMessage) -> StartReplicat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartReplicationTask", method: "DatabaseMigrationService/StartReplicationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_replication_task_match(f) }, { res, mode => distilled.json_body<StartReplicationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5498,6 +5610,7 @@ pub fn start_replication_task_assessment(req: StartReplicationTaskAssessmentMess
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartReplicationTaskAssessment", method: "DatabaseMigrationService/StartReplicationTaskAssessment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_replication_task_assessment_match(f) }, { res, mode => distilled.json_body<StartReplicationTaskAssessmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5555,6 +5668,7 @@ pub fn start_replication_task_assessment_run(req: StartReplicationTaskAssessment
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StartReplicationTaskAssessmentRun", method: "DatabaseMigrationService/StartReplicationTaskAssessmentRun", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_replication_task_assessment_run_match(f) }, { res, mode => distilled.json_body<StartReplicationTaskAssessmentRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5599,6 +5713,7 @@ pub fn stop_data_migration(req: StopDataMigrationMessage) -> StopDataMigrationRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StopDataMigration", method: "DatabaseMigrationService/StopDataMigration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PublicIpAddresses", "SelectionRules"], []) }
     match move distilled.execute(op, to, call, { f => stop_data_migration_match(f) }, { res, mode => distilled.json_body<StopDataMigrationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5635,6 +5750,7 @@ pub fn stop_replication(req: StopReplicationMessage) -> StopReplicationResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StopReplication", method: "DatabaseMigrationService/StopReplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_replication_match(f) }, { res, mode => distilled.json_body<StopReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5669,6 +5785,7 @@ pub fn stop_replication_task(req: StopReplicationTaskMessage) -> StopReplication
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.StopReplicationTask", method: "DatabaseMigrationService/StopReplicationTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_replication_task_match(f) }, { res, mode => distilled.json_body<StopReplicationTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5706,6 +5823,7 @@ pub fn test_connection(req: TestConnectionMessage) -> TestConnectionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.TestConnection", method: "DatabaseMigrationService/TestConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_connection_match(f) }, { res, mode => distilled.json_body<TestConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5753,6 +5871,7 @@ pub fn update_subscriptions_to_event_bridge(req: UpdateSubscriptionsToEventBridg
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DatabaseMigrationService.UpdateSubscriptionsToEventBridge", method: "DatabaseMigrationService/UpdateSubscriptionsToEventBridge", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_subscriptions_to_event_bridge_match(f) }, { res, mode => distilled.json_body<UpdateSubscriptionsToEventBridgeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

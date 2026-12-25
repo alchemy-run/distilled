@@ -40,6 +40,7 @@ pub fn create_direct_setup_intent(req: CreateDirectSetupIntentRequest) -> SetupI
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateDirectSetupIntent", method: "SetupIntents/CreateDirectSetupIntent", system: "whop-api", attributes: [("url.template", .Str("/setup_intents/direct"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["client_secret", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_direct_setup_intent_match(f) }, { res, mode => distilled.json_body<SetupIntent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +88,7 @@ pub fn create_setup_intent(req: CreateSetupIntentRequest) -> SetupIntent
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateSetupIntent", method: "SetupIntents/CreateSetupIntent", system: "whop-api", attributes: [("url.template", .Str("/setup_intents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], ["confirmation_token"], ["client_secret", "token"], []) }
     match move distilled.execute(op, to, call, { f => create_setup_intent_match(f) }, { res, mode => distilled.json_body<SetupIntent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -116,6 +118,7 @@ pub fn get_setup_intent(req: GetSetupIntentRequest) -> SetupIntent
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetSetupIntent", method: "SetupIntents/GetSetupIntent", system: "whop-api", attributes: [("url.template", .Str("/setup_intents/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["client_secret", "token"], []) }
     match move distilled.execute(op, to, call, { f => get_setup_intent_match(f) }, { res, mode => distilled.json_body<SetupIntent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +151,7 @@ pub fn get_status_setup_intent(req: GetStatusSetupIntentRequest) -> SetupStatus
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetStatusSetupIntent", method: "SetupIntents/GetStatusSetupIntent", system: "whop-api", attributes: [("url.template", .Str("/setup_intents/{setup_intent_id}/status")), ("whop.setup_intent_id", .Str(req.setup_intent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("setup_intent_id", distilled.to_value(req.setup_intent_id)), ("client_secret", distilled.told_secret(req.client_secret is .Some(_)))], ["client_secret"], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => get_status_setup_intent_match(f) }, { res, mode => distilled.json_body<SetupStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn list_setup_intents(req: ListSetupIntentsRequest) -> ListSetupIntentsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListSetupIntents", method: "SetupIntents/ListSetupIntents", system: "whop-api", attributes: [("url.template", .Str("/setup_intents"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], ["client_secret", "token"], []) }
     match move distilled.execute(op, to, call, { f => list_setup_intents_match(f) }, { res, mode => distilled.json_body<ListSetupIntentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +277,7 @@ pub fn update_return_url_setup_intent(req: UpdateReturnUrlSetupIntentRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateReturnUrlSetupIntent", method: "SetupIntents/UpdateReturnUrlSetupIntent", system: "whop-api", attributes: [("url.template", .Str("/setup_intents/{setup_intent_id}/return_url")), ("whop.setup_intent_id", .Str(req.setup_intent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("setup_intent_id", distilled.to_value(req.setup_intent_id))], ["client_secret"], ["client_secret"], []) }
     match move distilled.execute(op, to, call, { f => update_return_url_setup_intent_match(f) }, { res, mode => distilled.json_body<SetupStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

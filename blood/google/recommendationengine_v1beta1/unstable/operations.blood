@@ -38,6 +38,7 @@ pub fn collect_projects_locations_catalogs_event_stores_user_events(req: Collect
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.CollectProjectsLocationsCatalogsEventStoresUserEvents", method: "recommendationengine/CollectProjectsLocationsCatalogsEventStoresUserEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/userEvents:collect")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("uri", distilled.told(req.uri)), ("ets", distilled.told(req.ets)), ("userEvent", distilled.told(req.user_event))], [], [], []) }
     match move distilled.execute(op, to, call, { f => collect_projects_locations_catalogs_event_stores_user_events_match(f) }, { res, mode => distilled.json_body<GoogleApiHttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn create_projects_locations_catalogs_catalog_items(req: CreateProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.CreateProjectsLocationsCatalogsCatalogItems", method: "recommendationengine/CreateProjectsLocationsCatalogsCatalogItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/catalogItems")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_catalogs_catalog_items_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1CatalogItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn create_projects_locations_catalogs_event_stores_prediction_api_key_regist
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.CreateProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrations", method: "recommendationengine/CreateProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/predictionApiKeyRegistrations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["apiKey"], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_catalogs_event_stores_prediction_api_key_registrations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1PredictionApiKeyRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn delete_projects_locations_catalogs_catalog_items(req: DeleteProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recommendationengine.DeleteProjectsLocationsCatalogsCatalogItems", method: "recommendationengine/DeleteProjectsLocationsCatalogsCatalogItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_catalogs_catalog_items_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +198,7 @@ pub fn delete_projects_locations_catalogs_event_stores_prediction_api_key_regist
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Recommendationengine.DeleteProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrations", method: "recommendationengine/DeleteProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_catalogs_event_stores_prediction_api_key_registrations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +231,7 @@ pub fn get_projects_locations_catalogs_catalog_items(req: GetProjectsLocationsCa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.GetProjectsLocationsCatalogsCatalogItems", method: "recommendationengine/GetProjectsLocationsCatalogsCatalogItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_catalogs_catalog_items_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1CatalogItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -257,6 +263,7 @@ pub fn get_projects_locations_catalogs_event_stores_operations(req: GetProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.GetProjectsLocationsCatalogsEventStoresOperations", method: "recommendationengine/GetProjectsLocationsCatalogsEventStoresOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_catalogs_event_stores_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +295,7 @@ pub fn get_projects_locations_catalogs_operations(req: GetProjectsLocationsCatal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.GetProjectsLocationsCatalogsOperations", method: "recommendationengine/GetProjectsLocationsCatalogsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_catalogs_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +340,7 @@ pub fn import_projects_locations_catalogs_catalog_items(req: ImportProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.ImportProjectsLocationsCatalogsCatalogItems", method: "recommendationengine/ImportProjectsLocationsCatalogsCatalogItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/catalogItems:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_catalogs_catalog_items_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +387,7 @@ pub fn import_projects_locations_catalogs_event_stores_user_events(req: ImportPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.ImportProjectsLocationsCatalogsEventStoresUserEvents", method: "recommendationengine/ImportProjectsLocationsCatalogsEventStoresUserEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/userEvents:import")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_projects_locations_catalogs_event_stores_user_events_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +427,7 @@ pub fn list_projects_locations_catalogs(req: ListProjectsLocationsCatalogsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.ListProjectsLocationsCatalogs", method: "recommendationengine/ListProjectsLocationsCatalogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/catalogs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_catalogs_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1ListCatalogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +484,7 @@ pub fn list_projects_locations_catalogs_catalog_items(req: ListProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.ListProjectsLocationsCatalogsCatalogItems", method: "recommendationengine/ListProjectsLocationsCatalogsCatalogItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/catalogItems")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_catalogs_catalog_items_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1ListCatalogItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +545,7 @@ pub fn list_projects_locations_catalogs_event_stores_operations(req: ListProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.ListProjectsLocationsCatalogsEventStoresOperations", method: "recommendationengine/ListProjectsLocationsCatalogsEventStoresOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_catalogs_event_stores_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +599,7 @@ pub fn list_projects_locations_catalogs_event_stores_prediction_api_key_registra
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.ListProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrations", method: "recommendationengine/ListProjectsLocationsCatalogsEventStoresPredictionApiKeyRegistrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/predictionApiKeyRegistrations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], ["apiKey"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_catalogs_event_stores_prediction_api_key_registrations_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1ListPredictionApiKeyRegistrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +660,7 @@ pub fn list_projects_locations_catalogs_event_stores_user_events(req: ListProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.ListProjectsLocationsCatalogsEventStoresUserEvents", method: "recommendationengine/ListProjectsLocationsCatalogsEventStoresUserEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/userEvents")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_catalogs_event_stores_user_events_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1ListUserEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +721,7 @@ pub fn list_projects_locations_catalogs_operations(req: ListProjectsLocationsCat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Recommendationengine.ListProjectsLocationsCatalogsOperations", method: "recommendationengine/ListProjectsLocationsCatalogsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_catalogs_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +781,7 @@ pub fn patch_projects_locations_catalogs(req: PatchProjectsLocationsCatalogsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.PatchProjectsLocationsCatalogs", method: "recommendationengine/PatchProjectsLocationsCatalogs", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_catalogs_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1Catalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +833,7 @@ pub fn patch_projects_locations_catalogs_catalog_items(req: PatchProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.PatchProjectsLocationsCatalogsCatalogItems", method: "recommendationengine/PatchProjectsLocationsCatalogsCatalogItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_catalogs_catalog_items_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1CatalogItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +883,7 @@ pub fn predict_projects_locations_catalogs_event_stores_placements(req: PredictP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.PredictProjectsLocationsCatalogsEventStoresPlacements", method: "recommendationengine/PredictProjectsLocationsCatalogsEventStoresPlacements", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+name}:predict")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => predict_projects_locations_catalogs_event_stores_placements_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1PredictResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +928,7 @@ pub fn purge_projects_locations_catalogs_event_stores_user_events(req: PurgeProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.PurgeProjectsLocationsCatalogsEventStoresUserEvents", method: "recommendationengine/PurgeProjectsLocationsCatalogsEventStoresUserEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/userEvents:purge")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => purge_projects_locations_catalogs_event_stores_user_events_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -954,6 +974,7 @@ pub fn rejoin_projects_locations_catalogs_event_stores_user_events(req: RejoinPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.RejoinProjectsLocationsCatalogsEventStoresUserEvents", method: "recommendationengine/RejoinProjectsLocationsCatalogsEventStoresUserEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/userEvents:rejoin")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rejoin_projects_locations_catalogs_event_stores_user_events_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1000,6 +1021,7 @@ pub fn write_projects_locations_catalogs_event_stores_user_events(req: WriteProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Recommendationengine.WriteProjectsLocationsCatalogsEventStoresUserEvents", method: "recommendationengine/WriteProjectsLocationsCatalogsEventStoresUserEvents", system: "gcp-api", attributes: [("gcp.client.service", .Str("recommendationengine")), ("url.template", .Str("v1beta1/{+parent}/userEvents:write")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_projects_locations_catalogs_event_stores_user_events_match(f) }, { res, mode => distilled.json_body<GoogleCloudRecommendationengineV1beta1UserEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

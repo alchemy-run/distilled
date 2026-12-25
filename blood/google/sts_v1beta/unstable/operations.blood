@@ -42,6 +42,7 @@ pub fn token_v1beta(req: TokenV1betaRequest) -> GoogleIdentityStsV1betaExchangeT
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sts.TokenV1beta", method: "sts/TokenV1beta", system: "gcp-api", attributes: [("gcp.client.service", .Str("sts")), ("url.template", .Str("v1beta/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["subjectToken"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => token_v1beta_match(f) }, { res, mode => distilled.json_body<GoogleIdentityStsV1betaExchangeTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

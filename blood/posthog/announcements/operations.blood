@@ -24,6 +24,7 @@ pub fn create_announcement(req: CreateAnnouncementRequest) -> AnnouncementOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAnnouncement", method: "Announcements/CreateAnnouncement", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/announcements/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AnnouncementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn get_announcement(req: GetAnnouncementRequest) -> AnnouncementOutput
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetAnnouncement", method: "Announcements/GetAnnouncement", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/announcements/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<AnnouncementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -62,6 +64,7 @@ pub fn list_announcements(req: ListAnnouncementsRequest) -> PaginatedAnnouncemen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAnnouncements", method: "Announcements/ListAnnouncements", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/announcements/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedAnnouncementListOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -78,6 +81,7 @@ pub fn list_announcements_channels(req: ListAnnouncementsChannelsRequest) -> Vec
     target.push("/announcements/channels/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListAnnouncementsChannels", method: "Announcements/ListAnnouncementsChannels", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/announcements/channels/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<AnnouncementChannel>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

@@ -30,6 +30,7 @@ pub fn delete_external_auth(req: DeleteExternalAuthRequest) -> DeleteExternalAut
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.DeleteExternalAuth", method: "Redhatopenshift/DeleteExternalAuth", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/externalAuths/{externalAuthName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone())), ("azure.external_auth_name", .Str(req.external_auth_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("externalAuthName", distilled.to_value(req.external_auth_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_external_auth_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn delete_hcp_open_shift_cluster(req: DeleteHcpOpenShiftClusterRequest) -> D
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.DeleteHcpOpenShiftCluster", method: "Redhatopenshift/DeleteHcpOpenShiftCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_hcp_open_shift_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn delete_node_pool(req: DeleteNodePoolRequest) -> DeleteNodePoolResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.DeleteNodePool", method: "Redhatopenshift/DeleteNodePool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/nodePools/{nodePoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone())), ("azure.node_pool_name", .Str(req.node_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("nodePoolName", distilled.to_value(req.node_pool_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_node_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -114,6 +117,7 @@ pub fn delete_open_shift_cluster(req: DeleteOpenShiftClusterRequest) -> DeleteOp
     distilled.push_query(mut target, "api-version", "2025-07-25")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.DeleteOpenShiftCluster", method: "Redhatopenshift/DeleteOpenShiftCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/openShiftClusters/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_open_shift_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -150,6 +154,7 @@ pub fn external_auths_create_or_update(req: ExternalAuthsCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Redhatopenshift.ExternalAuthsCreateOrUpdate", method: "Redhatopenshift/ExternalAuthsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/externalAuths/{externalAuthName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone())), ("azure.external_auth_name", .Str(req.external_auth_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("externalAuthName", distilled.to_value(req.external_auth_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => external_auths_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn get_external_auth(req: GetExternalAuthRequest) -> GetExternalAuthResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.GetExternalAuth", method: "Redhatopenshift/GetExternalAuth", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/externalAuths/{externalAuthName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone())), ("azure.external_auth_name", .Str(req.external_auth_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("externalAuthName", distilled.to_value(req.external_auth_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetExternalAuthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -192,6 +198,7 @@ pub fn get_hcp_open_shift_cluster(req: GetHcpOpenShiftClusterRequest) -> GetHcpO
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.GetHcpOpenShiftCluster", method: "Redhatopenshift/GetHcpOpenShiftCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHcpOpenShiftClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -212,6 +219,7 @@ pub fn get_hcp_open_shift_version(req: GetHcpOpenShiftVersionRequest) -> GetHcpO
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.GetHcpOpenShiftVersion", method: "Redhatopenshift/GetHcpOpenShiftVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/locations/{location}/hcpOpenShiftVersions/{hcpOpenShiftVersionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.hcp_open_shift_version_name", .Str(req.hcp_open_shift_version_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("hcpOpenShiftVersionName", distilled.to_value(req.hcp_open_shift_version_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHcpOpenShiftVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -232,6 +240,7 @@ pub fn get_hcp_operator_identity_role_set(req: GetHcpOperatorIdentityRoleSetRequ
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.GetHcpOperatorIdentityRoleSet", method: "Redhatopenshift/GetHcpOperatorIdentityRoleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/locations/{location}/hcpOperatorIdentityRoleSets/{hcpOperatorIdentityRoleSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.hcp_operator_identity_role_set_name", .Str(req.hcp_operator_identity_role_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("hcpOperatorIdentityRoleSetName", distilled.to_value(req.hcp_operator_identity_role_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHcpOperatorIdentityRoleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -254,6 +263,7 @@ pub fn get_node_pool(req: GetNodePoolRequest) -> GetNodePoolResponse
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.GetNodePool", method: "Redhatopenshift/GetNodePool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/nodePools/{nodePoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone())), ("azure.node_pool_name", .Str(req.node_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("nodePoolName", distilled.to_value(req.node_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetNodePoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -275,6 +285,7 @@ pub fn get_open_shift_cluster(req: GetOpenShiftClusterRequest) -> GetOpenShiftCl
     distilled.push_query(mut target, "api-version", "2025-07-25")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.GetOpenShiftCluster", method: "Redhatopenshift/GetOpenShiftCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/openShiftClusters/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["clientSecret", "pullSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOpenShiftClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -296,6 +307,7 @@ pub fn get_open_shift_version(req: GetOpenShiftVersionRequest) -> GetOpenShiftVe
     distilled.push_query(mut target, "api-version", "2025-07-25")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.GetOpenShiftVersion", method: "Redhatopenshift/GetOpenShiftVersion", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/locations/{location}/openShiftVersions/{openShiftVersion}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.open_shift_version", .Str(req.open_shift_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("openShiftVersion", distilled.to_value(req.open_shift_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOpenShiftVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -318,6 +330,7 @@ pub fn get_platform_workload_identity_role_set(req: GetPlatformWorkloadIdentityR
     distilled.push_query(mut target, "api-version", "2025-07-25")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.GetPlatformWorkloadIdentityRoleSet", method: "Redhatopenshift/GetPlatformWorkloadIdentityRoleSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/locations/{location}/platformWorkloadIdentityRoleSets/{openShiftMinorVersion}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.open_shift_minor_version", .Str(req.open_shift_minor_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("openShiftMinorVersion", distilled.to_value(req.open_shift_minor_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPlatformWorkloadIdentityRoleSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -355,6 +368,7 @@ pub fn hcp_open_shift_clusters_create_or_update(req: HcpOpenShiftClustersCreateO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Redhatopenshift.HcpOpenShiftClustersCreateOrUpdate", method: "Redhatopenshift/HcpOpenShiftClustersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => hcp_open_shift_clusters_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -390,6 +404,7 @@ pub fn hcp_open_shift_clusters_request_admin_credential(req: HcpOpenShiftCluster
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Redhatopenshift.HcpOpenShiftClustersRequestAdminCredential", method: "Redhatopenshift/HcpOpenShiftClustersRequestAdminCredential", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/requestAdminCredential")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name))], [], ["kubeconfig"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => hcp_open_shift_clusters_request_admin_credential_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -412,6 +427,7 @@ pub fn list_external_auth_by_parent(req: ListExternalAuthByParentRequest) -> Ext
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListExternalAuthByParent", method: "Redhatopenshift/ListExternalAuthByParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/externalAuths")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExternalAuthListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -466,6 +482,7 @@ pub fn list_hcp_open_shift_cluster_by_resource_group(req: ListHcpOpenShiftCluste
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListHcpOpenShiftClusterByResourceGroup", method: "Redhatopenshift/ListHcpOpenShiftClusterByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HcpOpenShiftClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -518,6 +535,7 @@ pub fn list_hcp_open_shift_cluster_by_subscription(req: ListHcpOpenShiftClusterB
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListHcpOpenShiftClusterBySubscription", method: "Redhatopenshift/ListHcpOpenShiftClusterBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HcpOpenShiftClusterListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -572,6 +590,7 @@ pub fn list_hcp_open_shift_versions(req: ListHcpOpenShiftVersionsRequest) -> Hcp
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListHcpOpenShiftVersions", method: "Redhatopenshift/ListHcpOpenShiftVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/locations/{location}/hcpOpenShiftVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HcpOpenShiftVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -626,6 +645,7 @@ pub fn list_hcp_operator_identity_role_sets(req: ListHcpOperatorIdentityRoleSets
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListHcpOperatorIdentityRoleSets", method: "Redhatopenshift/ListHcpOperatorIdentityRoleSets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/locations/{location}/hcpOperatorIdentityRoleSets")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HcpOperatorIdentityRoleSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -682,6 +702,7 @@ pub fn list_node_pool_by_parent(req: ListNodePoolByParentRequest) -> NodePoolLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-10-01")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListNodePoolByParent", method: "Redhatopenshift/ListNodePoolByParent", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/nodePools")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<NodePoolListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -738,6 +759,7 @@ pub fn list_open_shift_cluster_admin_credentials(req: ListOpenShiftClusterAdminC
     distilled.push_query(mut target, "api-version", "2025-07-25")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListOpenShiftClusterAdminCredentials", method: "Redhatopenshift/ListOpenShiftClusterAdminCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/openShiftClusters/{resourceName}/listAdminCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["kubeconfig"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OpenShiftClusterAdminKubeconfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -759,6 +781,7 @@ pub fn list_open_shift_cluster_by_resource_group(req: ListOpenShiftClusterByReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-07-25")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListOpenShiftClusterByResourceGroup", method: "Redhatopenshift/ListOpenShiftClusterByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/openShiftClusters")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["clientSecret", "pullSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OpenShiftClusterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -815,6 +838,7 @@ pub fn list_open_shift_cluster_credentials(req: ListOpenShiftClusterCredentialsR
     distilled.push_query(mut target, "api-version", "2025-07-25")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListOpenShiftClusterCredentials", method: "Redhatopenshift/ListOpenShiftClusterCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/openShiftClusters/{resourceName}/listCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["kubeadminPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OpenShiftClusterCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -834,6 +858,7 @@ pub fn list_open_shift_clusters(req: ListOpenShiftClustersRequest) -> OpenShiftC
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-07-25")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListOpenShiftClusters", method: "Redhatopenshift/ListOpenShiftClusters", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/openShiftClusters")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["clientSecret", "pullSecret"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OpenShiftClusterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -889,6 +914,7 @@ pub fn list_open_shift_versions(req: ListOpenShiftVersionsRequest) -> OpenShiftV
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-07-25")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListOpenShiftVersions", method: "Redhatopenshift/ListOpenShiftVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/locations/{location}/openShiftVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OpenShiftVersionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -939,6 +965,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-07-25")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListOperations", method: "Redhatopenshift/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.RedHatOpenShift/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -995,6 +1022,7 @@ pub fn list_platform_workload_identity_role_sets(req: ListPlatformWorkloadIdenti
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-07-25")? }
     let op = described(distilled.Operation { name: "Redhatopenshift.ListPlatformWorkloadIdentityRoleSets", method: "Redhatopenshift/ListPlatformWorkloadIdentityRoleSets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.RedHatOpenShift/locations/{location}/platformWorkloadIdentityRoleSets")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PlatformWorkloadIdentityRoleSetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1068,6 +1096,7 @@ pub fn node_pools_create_or_update(req: NodePoolsCreateOrUpdateRequest) -> NodeP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Redhatopenshift.NodePoolsCreateOrUpdate", method: "Redhatopenshift/NodePoolsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/nodePools/{nodePoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone())), ("azure.node_pool_name", .Str(req.node_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("nodePoolName", distilled.to_value(req.node_pool_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => node_pools_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1106,6 +1135,7 @@ pub fn open_shift_clusters_create_or_update(req: OpenShiftClustersCreateOrUpdate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Redhatopenshift.OpenShiftClustersCreateOrUpdate", method: "Redhatopenshift/OpenShiftClustersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/openShiftClusters/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["clientSecret", "pullSecret"], ["clientSecret", "pullSecret"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => open_shift_clusters_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1134,6 +1164,7 @@ pub fn revoke_hcp_open_shift_cluster_credentials(req: RevokeHcpOpenShiftClusterC
     distilled.push_query(mut target, "api-version", "2026-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Redhatopenshift.RevokeHcpOpenShiftClusterCredentials", method: "Redhatopenshift/RevokeHcpOpenShiftClusterCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/revokeCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => revoke_hcp_open_shift_cluster_credentials_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1170,6 +1201,7 @@ pub fn update_external_auth(req: UpdateExternalAuthRequest) -> UpdateExternalAut
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Redhatopenshift.UpdateExternalAuth", method: "Redhatopenshift/UpdateExternalAuth", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/externalAuths/{externalAuthName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone())), ("azure.external_auth_name", .Str(req.external_auth_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("externalAuthName", distilled.to_value(req.external_auth_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_external_auth_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1206,6 +1238,7 @@ pub fn update_hcp_open_shift_cluster(req: UpdateHcpOpenShiftClusterRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Redhatopenshift.UpdateHcpOpenShiftCluster", method: "Redhatopenshift/UpdateHcpOpenShiftCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_hcp_open_shift_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1244,6 +1277,7 @@ pub fn update_node_pool(req: UpdateNodePoolRequest) -> UpdateNodePoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Redhatopenshift.UpdateNodePool", method: "Redhatopenshift/UpdateNodePool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/hcpOpenShiftClusters/{hcpOpenShiftClusterName}/nodePools/{nodePoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.hcp_open_shift_cluster_name", .Str(req.hcp_open_shift_cluster_name.clone())), ("azure.node_pool_name", .Str(req.node_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("hcpOpenShiftClusterName", distilled.to_value(req.hcp_open_shift_cluster_name)), ("nodePoolName", distilled.to_value(req.node_pool_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_node_pool_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1281,6 +1315,7 @@ pub fn update_open_shift_cluster(req: UpdateOpenShiftClusterRequest) -> UpdateOp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Redhatopenshift.UpdateOpenShiftCluster", method: "Redhatopenshift/UpdateOpenShiftCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RedHatOpenShift/openShiftClusters/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.RedHatOpenShift")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], ["clientSecret", "pullSecret"], ["clientSecret", "pullSecret"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_open_shift_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

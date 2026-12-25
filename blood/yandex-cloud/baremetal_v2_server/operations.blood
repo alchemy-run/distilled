@@ -26,6 +26,7 @@ pub fn batch_create_servers(req: BatchCreateServersRequest) -> BatchCreateServer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.BatchCreateServers", method: "ServerService/BatchCreateServers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers:batchCreate")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id))], ["passwordLockboxSecret", "passwordPlainText"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<BatchCreateServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn create_server(req: CreateServerRequest) -> CreateServerResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateServer", method: "ServerService/CreateServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id))], ["passwordLockboxSecret", "passwordPlainText"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn delete_server(req: DeleteServerRequest) -> DeleteServerResponse
     distilled.push_label(mut target, "serverId", req.server_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteServer", method: "ServerService/DeleteServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers/{serverId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn get_server(req: GetServerRequest) -> GetServerResponse
     distilled.push_label(mut target, "serverId", req.server_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetServer", method: "ServerService/GetServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers/{serverId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("serverId", distilled.to_value(req.server_id))], [], ["passwordLockboxSecret", "passwordPlainText"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -111,6 +115,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "ServerService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/servers/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -172,6 +177,7 @@ pub fn list_server_operations(req: ListServerOperationsRequest) -> ListServerOpe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListServerOperations", method: "ServerService/ListServerOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers/{serverId}/operations")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("serverId", distilled.to_value(req.server_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListServerOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -237,6 +243,7 @@ pub fn list_servers(req: ListServersRequest) -> ListServersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListServers", method: "ServerService/ListServers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], ["passwordLockboxSecret", "passwordPlainText"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListServersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -292,6 +299,7 @@ pub fn power_off_server(req: PowerOffServerRequest) -> PowerOffServerResponse
     target.push(":powerOff")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.PowerOffServer", method: "ServerService/PowerOffServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers/{serverId}:powerOff")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<PowerOffServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -313,6 +321,7 @@ pub fn power_on_server(req: PowerOnServerRequest) -> PowerOnServerResponse
     target.push(":powerOn")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.PowerOnServer", method: "ServerService/PowerOnServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers/{serverId}:powerOn")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<PowerOnServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -340,6 +349,7 @@ pub fn reboot_server(req: RebootServerRequest) -> RebootServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RebootServer", method: "ServerService/RebootServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers/{serverId}:reboot")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RebootServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -367,6 +377,7 @@ pub fn reinstall_server(req: ReinstallServerRequest) -> ReinstallServerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.ReinstallServer", method: "ServerService/ReinstallServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers/{serverId}:reinstall")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("serverId", distilled.to_value(req.server_id))], ["passwordLockboxSecret", "passwordPlainText"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ReinstallServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -395,6 +406,7 @@ pub fn renew_server_rental(req: RenewServerRentalRequest) -> RenewServerRentalRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RenewServerRental", method: "ServerService/RenewServerRental", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/servers/{serverId}:renewRental")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RenewServerRentalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -417,6 +429,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "ServerService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/servers/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -435,6 +448,7 @@ pub fn skip_quarantine_server(req: SkipQuarantineServerRequest) -> SkipQuarantin
     target.push(":skipQuarantine")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.SkipQuarantineServer", method: "ServerService/SkipQuarantineServer", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/servers/{serverId}:skipQuarantine")), ("yandex_cloud.server_id", .Str(req.server_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.to_value(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SkipQuarantineServerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -458,6 +472,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "ServerService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/servers/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

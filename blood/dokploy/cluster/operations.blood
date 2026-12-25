@@ -24,6 +24,7 @@ pub fn add_cluster_manager(req: AddClusterManagerRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.AddClusterManager", method: "Cluster/AddClusterManager", system: "dokploy-api", attributes: [("url.template", .Str("/cluster.addManager"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_cluster_manager_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -52,6 +53,7 @@ pub fn add_cluster_worker(req: AddClusterWorkerRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.AddClusterWorker", method: "Cluster/AddClusterWorker", system: "dokploy-api", attributes: [("url.template", .Str("/cluster.addWorker"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_cluster_worker_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +82,7 @@ pub fn get_cluster_nodes(req: GetClusterNodesRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetClusterNodes", method: "Cluster/GetClusterNodes", system: "dokploy-api", attributes: [("url.template", .Str("/cluster.getNodes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serverId", distilled.told(req.server_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cluster_nodes_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +114,7 @@ pub fn remove_cluster_worker(req: RemoveClusterWorkerRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RemoveClusterWorker", method: "Cluster/RemoveClusterWorker", system: "dokploy-api", attributes: [("url.template", .Str("/cluster.removeWorker"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_cluster_worker_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

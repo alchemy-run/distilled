@@ -52,6 +52,7 @@ pub fn create_application(req: CreateApplicationRequest) -> CreateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.CreateApplication", method: "ServerlessApplicationRepository/CreateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_match(f) }, { res, mode => distilled.json_body<CreateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -100,6 +101,7 @@ pub fn create_application_version(req: CreateApplicationVersionRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.CreateApplicationVersion", method: "ServerlessApplicationRepository/CreateApplicationVersion", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/versions/{SemanticVersion}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("SemanticVersion", distilled.to_value(req.semantic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_application_version_match(f) }, { res, mode => distilled.json_body<CreateApplicationVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +155,7 @@ pub fn create_cloud_formation_change_set(req: CreateCloudFormationChangeSetReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.CreateCloudFormationChangeSet", method: "ServerlessApplicationRepository/CreateCloudFormationChangeSet", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/changesets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_formation_change_set_match(f) }, { res, mode => distilled.json_body<CreateCloudFormationChangeSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +199,7 @@ pub fn create_cloud_formation_template(req: CreateCloudFormationTemplateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.CreateCloudFormationTemplate", method: "ServerlessApplicationRepository/CreateCloudFormationTemplate", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/templates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_formation_template_match(f) }, { res, mode => distilled.json_body<CreateCloudFormationTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +239,7 @@ pub fn delete_application(req: DeleteApplicationRequest) -> ()
     distilled.push_label(mut target, "ApplicationId", req.application_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.DeleteApplication", method: "ServerlessApplicationRepository/DeleteApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +281,7 @@ pub fn get_application(req: GetApplicationRequest) -> GetApplicationResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.GetApplication", method: "ServerlessApplicationRepository/GetApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("semanticVersion", distilled.told(req.semantic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_match(f) }, { res, mode => distilled.json_body<GetApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +320,7 @@ pub fn get_application_policy(req: GetApplicationPolicyRequest) -> GetApplicatio
     target.push("/policy")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.GetApplicationPolicy", method: "ServerlessApplicationRepository/GetApplicationPolicy", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_application_policy_match(f) }, { res, mode => distilled.json_body<GetApplicationPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -353,6 +360,7 @@ pub fn get_cloud_formation_template(req: GetCloudFormationTemplateRequest) -> Ge
     distilled.push_label(mut target, "TemplateId", req.template_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.GetCloudFormationTemplate", method: "ServerlessApplicationRepository/GetCloudFormationTemplate", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/templates/{TemplateId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("TemplateId", distilled.to_value(req.template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_formation_template_match(f) }, { res, mode => distilled.json_body<GetCloudFormationTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -400,6 +408,7 @@ pub fn list_application_dependencies(req: ListApplicationDependenciesRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.ListApplicationDependencies", method: "ServerlessApplicationRepository/ListApplicationDependencies", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/dependencies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("maxItems", distilled.told(req.max_items)), ("nextToken", distilled.told(req.next_token)), ("semanticVersion", distilled.told(req.semantic_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_dependencies_match(f) }, { res, mode => distilled.json_body<ListApplicationDependenciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -456,6 +465,7 @@ pub fn list_applications(req: ListApplicationsRequest) -> ListApplicationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.ListApplications", method: "ServerlessApplicationRepository/ListApplications", system: "aws-api", attributes: [("url.template", .Str("/applications"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxItems", distilled.told(req.max_items)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applications_match(f) }, { res, mode => distilled.json_body<ListApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -515,6 +525,7 @@ pub fn list_application_versions(req: ListApplicationVersionsRequest) -> ListApp
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.ListApplicationVersions", method: "ServerlessApplicationRepository/ListApplicationVersions", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id)), ("maxItems", distilled.told(req.max_items)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_application_versions_match(f) }, { res, mode => distilled.json_body<ListApplicationVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +589,7 @@ pub fn put_application_policy(req: PutApplicationPolicyRequest) -> PutApplicatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.PutApplicationPolicy", method: "ServerlessApplicationRepository/PutApplicationPolicy", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_application_policy_match(f) }, { res, mode => distilled.json_body<PutApplicationPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +635,7 @@ pub fn unshare_application(req: UnshareApplicationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.UnshareApplication", method: "ServerlessApplicationRepository/UnshareApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}/unshare"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unshare_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +686,7 @@ pub fn update_application(req: UpdateApplicationRequest) -> UpdateApplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServerlessApplicationRepository.UpdateApplication", method: "ServerlessApplicationRepository/UpdateApplication", system: "aws-api", attributes: [("url.template", .Str("/applications/{ApplicationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ApplicationId", distilled.to_value(req.application_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_application_match(f) }, { res, mode => distilled.json_body<UpdateApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

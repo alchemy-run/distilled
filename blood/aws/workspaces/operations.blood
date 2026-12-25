@@ -36,6 +36,7 @@ pub fn accept_account_link_invitation(req: AcceptAccountLinkInvitationRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AcceptAccountLinkInvitation", method: "WorkSpaces/AcceptAccountLinkInvitation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_account_link_invitation_match(f) }, { res, mode => distilled.json_body<AcceptAccountLinkInvitationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -80,6 +81,7 @@ pub fn associate_account_models(req: AssociateAccountModelsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AssociateAccountModels", method: "WorkSpaces/AssociateAccountModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_account_models_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn associate_agent_enforced_policy(req: AssociateAgentEnforcedPolicyRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AssociateAgentEnforcedPolicy", method: "WorkSpaces/AssociateAgentEnforcedPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_agent_enforced_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -176,6 +179,7 @@ pub fn associate_connection_alias(req: AssociateConnectionAliasRequest) -> Assoc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AssociateConnectionAlias", method: "WorkSpaces/AssociateConnectionAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_connection_alias_match(f) }, { res, mode => distilled.json_body<AssociateConnectionAliasResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn associate_ip_groups(req: AssociateIpGroupsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AssociateIpGroups", method: "WorkSpaces/AssociateIpGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_ip_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +269,7 @@ pub fn associate_workspace_agentic_connectors(req: AssociateWorkspaceAgenticConn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AssociateWorkspaceAgenticConnectors", method: "WorkSpaces/AssociateWorkspaceAgenticConnectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_workspace_agentic_connectors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +315,7 @@ pub fn associate_workspace_agentic_contexts(req: AssociateWorkspaceAgenticContex
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AssociateWorkspaceAgenticContexts", method: "WorkSpaces/AssociateWorkspaceAgenticContexts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_workspace_agentic_contexts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +362,7 @@ pub fn associate_workspace_application(req: AssociateWorkspaceApplicationRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AssociateWorkspaceApplication", method: "WorkSpaces/AssociateWorkspaceApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_workspace_application_match(f) }, { res, mode => distilled.json_body<AssociateWorkspaceApplicationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -406,6 +414,7 @@ pub fn associate_workspace_enforced_policy(req: AssociateWorkspaceEnforcedPolicy
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AssociateWorkspaceEnforcedPolicy", method: "WorkSpaces/AssociateWorkspaceEnforcedPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_workspace_enforced_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -451,6 +460,7 @@ pub fn associate_workspace_models(req: AssociateWorkspaceModelsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AssociateWorkspaceModels", method: "WorkSpaces/AssociateWorkspaceModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_workspace_models_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +504,7 @@ pub fn authorize_ip_rules(req: AuthorizeIpRulesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.AuthorizeIpRules", method: "WorkSpaces/AuthorizeIpRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => authorize_ip_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +542,7 @@ pub fn batch_get_agent_enforced_policy(req: BatchGetAgentEnforcedPolicyRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.BatchGetAgentEnforcedPolicy", method: "WorkSpaces/BatchGetAgentEnforcedPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PolicyBody"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_agent_enforced_policy_match(f) }, { res, mode => distilled.json_body<BatchGetAgentEnforcedPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -566,6 +578,7 @@ pub fn batch_get_agentic_connector(req: BatchGetAgenticConnectorRequest) -> Batc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.BatchGetAgenticConnector", method: "WorkSpaces/BatchGetAgenticConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_agentic_connector_match(f) }, { res, mode => distilled.json_body<BatchGetAgenticConnectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +616,7 @@ pub fn batch_get_agentic_context_metadata(req: BatchGetAgenticContextMetadataReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.BatchGetAgenticContextMetadata", method: "WorkSpaces/BatchGetAgenticContextMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_agentic_context_metadata_match(f) }, { res, mode => distilled.json_body<BatchGetAgenticContextMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -640,6 +654,7 @@ pub fn batch_get_agentic_persona_configuration(req: BatchGetAgenticPersonaConfig
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.BatchGetAgenticPersonaConfiguration", method: "WorkSpaces/BatchGetAgenticPersonaConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_agentic_persona_configuration_match(f) }, { res, mode => distilled.json_body<BatchGetAgenticPersonaConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +690,7 @@ pub fn batch_get_agent_runtime(req: BatchGetAgentRuntimeRequest) -> BatchGetAgen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.BatchGetAgentRuntime", method: "WorkSpaces/BatchGetAgentRuntime", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_agent_runtime_match(f) }, { res, mode => distilled.json_body<BatchGetAgentRuntimeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +726,7 @@ pub fn batch_get_model(req: BatchGetModelRequest) -> BatchGetModelResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.BatchGetModel", method: "WorkSpaces/BatchGetModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_model_match(f) }, { res, mode => distilled.json_body<BatchGetModelResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +762,7 @@ pub fn batch_get_workspace_enforced_policy(req: BatchGetWorkspaceEnforcedPolicyR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.BatchGetWorkspaceEnforcedPolicy", method: "WorkSpaces/BatchGetWorkspaceEnforcedPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PolicyBody"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_workspace_enforced_policy_match(f) }, { res, mode => distilled.json_body<BatchGetWorkspaceEnforcedPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -800,6 +818,7 @@ pub fn copy_workspace_image(req: CopyWorkspaceImageRequest) -> CopyWorkspaceImag
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CopyWorkspaceImage", method: "WorkSpaces/CopyWorkspaceImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_workspace_image_match(f) }, { res, mode => distilled.json_body<CopyWorkspaceImageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -841,6 +860,7 @@ pub fn create_account_link_invitation(req: CreateAccountLinkInvitationRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateAccountLinkInvitation", method: "WorkSpaces/CreateAccountLinkInvitation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_account_link_invitation_match(f) }, { res, mode => distilled.json_body<CreateAccountLinkInvitationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +907,7 @@ pub fn create_agent_enforced_policy(req: CreateAgentEnforcedPolicyRequest) -> Cr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateAgentEnforcedPolicy", method: "WorkSpaces/CreateAgentEnforcedPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PolicyBody"], [], []) }
     match move distilled.execute(op, to, call, { f => create_agent_enforced_policy_match(f) }, { res, mode => distilled.json_body<CreateAgentEnforcedPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -938,6 +959,7 @@ pub fn create_agentic_context(req: CreateAgenticContextRequest) -> CreateAgentic
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateAgenticContext", method: "WorkSpaces/CreateAgenticContext", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ContextBody"], [], []) }
     match move distilled.execute(op, to, call, { f => create_agentic_context_match(f) }, { res, mode => distilled.json_body<CreateAgenticContextResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -994,6 +1016,7 @@ pub fn create_agentic_persona_configuration(req: CreateAgenticPersonaConfigurati
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateAgenticPersonaConfiguration", method: "WorkSpaces/CreateAgenticPersonaConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_agentic_persona_configuration_match(f) }, { res, mode => distilled.json_body<CreateAgenticPersonaConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1061,7 @@ pub fn create_connect_client_add_in(req: CreateConnectClientAddInRequest) -> Cre
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateConnectClientAddIn", method: "WorkSpaces/CreateConnectClientAddIn", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connect_client_add_in_match(f) }, { res, mode => distilled.json_body<CreateConnectClientAddInResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1082,6 +1106,7 @@ pub fn create_connection_alias(req: CreateConnectionAliasRequest) -> CreateConne
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateConnectionAlias", method: "WorkSpaces/CreateConnectionAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connection_alias_match(f) }, { res, mode => distilled.json_body<CreateConnectionAliasResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1133,6 +1158,7 @@ pub fn create_ip_group(req: CreateIpGroupRequest) -> CreateIpGroupResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateIpGroup", method: "WorkSpaces/CreateIpGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ip_group_match(f) }, { res, mode => distilled.json_body<CreateIpGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1199,7 @@ pub fn create_standby_workspaces(req: CreateStandbyWorkspacesRequest) -> CreateS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateStandbyWorkspaces", method: "WorkSpaces/CreateStandbyWorkspaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_standby_workspaces_match(f) }, { res, mode => distilled.json_body<CreateStandbyWorkspacesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1211,6 +1238,7 @@ pub fn create_tags(req: CreateTagsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateTags", method: "WorkSpaces/CreateTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1291,7 @@ pub fn create_updated_workspace_image(req: CreateUpdatedWorkspaceImageRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateUpdatedWorkspaceImage", method: "WorkSpaces/CreateUpdatedWorkspaceImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_updated_workspace_image_match(f) }, { res, mode => distilled.json_body<CreateUpdatedWorkspaceImageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1314,6 +1343,7 @@ pub fn create_workspace_bundle(req: CreateWorkspaceBundleRequest) -> CreateWorks
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateWorkspaceBundle", method: "WorkSpaces/CreateWorkspaceBundle", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_bundle_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceBundleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1362,6 +1392,7 @@ pub fn create_workspace_enforced_policy(req: CreateWorkspaceEnforcedPolicyReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateWorkspaceEnforcedPolicy", method: "WorkSpaces/CreateWorkspaceEnforcedPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PolicyBody"], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_enforced_policy_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceEnforcedPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1406,6 +1437,7 @@ pub fn create_workspace_image(req: CreateWorkspaceImageRequest) -> CreateWorkspa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateWorkspaceImage", method: "WorkSpaces/CreateWorkspaceImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspace_image_match(f) }, { res, mode => distilled.json_body<CreateWorkspaceImageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1454,6 +1486,7 @@ pub fn create_workspaces(req: CreateWorkspacesRequest) -> CreateWorkspacesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateWorkspaces", method: "WorkSpaces/CreateWorkspaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspaces_match(f) }, { res, mode => distilled.json_body<CreateWorkspacesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1504,6 +1537,7 @@ pub fn create_workspaces_pool(req: CreateWorkspacesPoolRequest) -> CreateWorkspa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.CreateWorkspacesPool", method: "WorkSpaces/CreateWorkspacesPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_workspaces_pool_match(f) }, { res, mode => distilled.json_body<CreateWorkspacesPoolResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1545,6 +1579,7 @@ pub fn delete_account_link_invitation(req: DeleteAccountLinkInvitationRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteAccountLinkInvitation", method: "WorkSpaces/DeleteAccountLinkInvitation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_link_invitation_match(f) }, { res, mode => distilled.json_body<DeleteAccountLinkInvitationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1589,6 +1624,7 @@ pub fn delete_agent_enforced_policy(req: DeleteAgentEnforcedPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteAgentEnforcedPolicy", method: "WorkSpaces/DeleteAgentEnforcedPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agent_enforced_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1631,6 +1667,7 @@ pub fn delete_agentic_context(req: DeleteAgenticContextRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteAgenticContext", method: "WorkSpaces/DeleteAgenticContext", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agentic_context_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1673,6 +1710,7 @@ pub fn delete_agentic_persona_configuration(req: DeleteAgenticPersonaConfigurati
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteAgenticPersonaConfiguration", method: "WorkSpaces/DeleteAgenticPersonaConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_agentic_persona_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1715,6 +1753,7 @@ pub fn delete_client_branding(req: DeleteClientBrandingRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteClientBranding", method: "WorkSpaces/DeleteClientBranding", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_client_branding_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1751,6 +1790,7 @@ pub fn delete_connect_client_add_in(req: DeleteConnectClientAddInRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteConnectClientAddIn", method: "WorkSpaces/DeleteConnectClientAddIn", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connect_client_add_in_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1801,6 +1841,7 @@ pub fn delete_connection_alias(req: DeleteConnectionAliasRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteConnectionAlias", method: "WorkSpaces/DeleteConnectionAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1841,6 +1882,7 @@ pub fn delete_ip_group(req: DeleteIpGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteIpGroup", method: "WorkSpaces/DeleteIpGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ip_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1877,6 +1919,7 @@ pub fn delete_tags(req: DeleteTagsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteTags", method: "WorkSpaces/DeleteTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1915,6 +1958,7 @@ pub fn delete_workspace_bundle(req: DeleteWorkspaceBundleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteWorkspaceBundle", method: "WorkSpaces/DeleteWorkspaceBundle", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_bundle_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1958,6 +2002,7 @@ pub fn delete_workspace_enforced_policy(req: DeleteWorkspaceEnforcedPolicyReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteWorkspaceEnforcedPolicy", method: "WorkSpaces/DeleteWorkspaceEnforcedPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_enforced_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1997,6 +2042,7 @@ pub fn delete_workspace_image(req: DeleteWorkspaceImageRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeleteWorkspaceImage", method: "WorkSpaces/DeleteWorkspaceImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_workspace_image_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2036,6 +2082,7 @@ pub fn deploy_workspace_applications(req: DeployWorkspaceApplicationsRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeployWorkspaceApplications", method: "WorkSpaces/DeployWorkspaceApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_workspace_applications_match(f) }, { res, mode => distilled.json_body<DeployWorkspaceApplicationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2088,6 +2135,7 @@ pub fn deregister_workspace_directory(req: DeregisterWorkspaceDirectoryRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DeregisterWorkspaceDirectory", method: "WorkSpaces/DeregisterWorkspaceDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_workspace_directory_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2119,6 +2167,7 @@ pub fn describe_account(req: DescribeAccountRequest) -> DescribeAccountResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeAccount", method: "WorkSpaces/DescribeAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_match(f) }, { res, mode => distilled.json_body<DescribeAccountResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2151,6 +2200,7 @@ pub fn describe_account_modifications(req: DescribeAccountModificationsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeAccountModifications", method: "WorkSpaces/DescribeAccountModifications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_account_modifications_match(f) }, { res, mode => distilled.json_body<DescribeAccountModificationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2189,6 +2239,7 @@ pub fn describe_application_associations(req: DescribeApplicationAssociationsReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeApplicationAssociations", method: "WorkSpaces/DescribeApplicationAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_application_associations_match(f) }, { res, mode => distilled.json_body<DescribeApplicationAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2249,6 +2300,7 @@ pub fn describe_applications(req: DescribeApplicationsRequest) -> DescribeApplic
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeApplications", method: "WorkSpaces/DescribeApplications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_applications_match(f) }, { res, mode => distilled.json_body<DescribeApplicationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2303,6 +2355,7 @@ pub fn describe_bundle_associations(req: DescribeBundleAssociationsRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeBundleAssociations", method: "WorkSpaces/DescribeBundleAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_bundle_associations_match(f) }, { res, mode => distilled.json_body<DescribeBundleAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2343,6 +2396,7 @@ pub fn describe_client_branding(req: DescribeClientBrandingRequest) -> DescribeC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeClientBranding", method: "WorkSpaces/DescribeClientBranding", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_client_branding_match(f) }, { res, mode => distilled.json_body<DescribeClientBrandingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2378,6 +2432,7 @@ pub fn describe_client_properties(req: DescribeClientPropertiesRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeClientProperties", method: "WorkSpaces/DescribeClientProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_client_properties_match(f) }, { res, mode => distilled.json_body<DescribeClientPropertiesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2415,6 +2470,7 @@ pub fn describe_connect_client_add_ins(req: DescribeConnectClientAddInsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeConnectClientAddIns", method: "WorkSpaces/DescribeConnectClientAddIns", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connect_client_add_ins_match(f) }, { res, mode => distilled.json_body<DescribeConnectClientAddInsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2456,6 +2512,7 @@ pub fn describe_connection_aliases(req: DescribeConnectionAliasesRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeConnectionAliases", method: "WorkSpaces/DescribeConnectionAliases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connection_aliases_match(f) }, { res, mode => distilled.json_body<DescribeConnectionAliasesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2497,6 +2554,7 @@ pub fn describe_connection_alias_permissions(req: DescribeConnectionAliasPermiss
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeConnectionAliasPermissions", method: "WorkSpaces/DescribeConnectionAliasPermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_connection_alias_permissions_match(f) }, { res, mode => distilled.json_body<DescribeConnectionAliasPermissionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2533,6 +2591,7 @@ pub fn describe_custom_workspace_image_import(req: DescribeCustomWorkspaceImageI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeCustomWorkspaceImageImport", method: "WorkSpaces/DescribeCustomWorkspaceImageImport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_custom_workspace_image_import_match(f) }, { res, mode => distilled.json_body<DescribeCustomWorkspaceImageImportResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2569,6 +2628,7 @@ pub fn describe_image_associations(req: DescribeImageAssociationsRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeImageAssociations", method: "WorkSpaces/DescribeImageAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_image_associations_match(f) }, { res, mode => distilled.json_body<DescribeImageAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2606,6 +2666,7 @@ pub fn describe_ip_groups(req: DescribeIpGroupsRequest) -> DescribeIpGroupsResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeIpGroups", method: "WorkSpaces/DescribeIpGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ip_groups_match(f) }, { res, mode => distilled.json_body<DescribeIpGroupsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2638,6 +2699,7 @@ pub fn describe_tags(req: DescribeTagsRequest) -> DescribeTagsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeTags", method: "WorkSpaces/DescribeTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tags_match(f) }, { res, mode => distilled.json_body<DescribeTagsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2673,6 +2735,7 @@ pub fn describe_workspace_associations(req: DescribeWorkspaceAssociationsRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspaceAssociations", method: "WorkSpaces/DescribeWorkspaceAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_associations_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2710,6 +2773,7 @@ pub fn describe_workspace_bundles(req: DescribeWorkspaceBundlesRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspaceBundles", method: "WorkSpaces/DescribeWorkspaceBundles", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_bundles_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceBundlesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2779,6 +2843,7 @@ pub fn describe_workspace_directories(req: DescribeWorkspaceDirectoriesRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspaceDirectories", method: "WorkSpaces/DescribeWorkspaceDirectories", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_directories_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceDirectoriesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2849,6 +2914,7 @@ pub fn describe_workspace_image_permissions(req: DescribeWorkspaceImagePermissio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspaceImagePermissions", method: "WorkSpaces/DescribeWorkspaceImagePermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_image_permissions_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceImagePermissionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2886,6 +2952,7 @@ pub fn describe_workspace_images(req: DescribeWorkspaceImagesRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspaceImages", method: "WorkSpaces/DescribeWorkspaceImages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_images_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceImagesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2925,6 +2992,7 @@ pub fn describe_workspaces(req: DescribeWorkspacesRequest) -> DescribeWorkspaces
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspaces", method: "WorkSpaces/DescribeWorkspaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspaces_match(f) }, { res, mode => distilled.json_body<DescribeWorkspacesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2992,6 +3060,7 @@ pub fn describe_workspaces_connection_status(req: DescribeWorkspacesConnectionSt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspacesConnectionStatus", method: "WorkSpaces/DescribeWorkspacesConnectionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspaces_connection_status_match(f) }, { res, mode => distilled.json_body<DescribeWorkspacesConnectionStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3025,6 +3094,7 @@ pub fn describe_workspace_snapshots(req: DescribeWorkspaceSnapshotsRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspaceSnapshots", method: "WorkSpaces/DescribeWorkspaceSnapshots", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspace_snapshots_match(f) }, { res, mode => distilled.json_body<DescribeWorkspaceSnapshotsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3069,6 +3139,7 @@ pub fn describe_workspaces_pools(req: DescribeWorkspacesPoolsRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspacesPools", method: "WorkSpaces/DescribeWorkspacesPools", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspaces_pools_match(f) }, { res, mode => distilled.json_body<DescribeWorkspacesPoolsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3113,6 +3184,7 @@ pub fn describe_workspaces_pool_sessions(req: DescribeWorkspacesPoolSessionsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DescribeWorkspacesPoolSessions", method: "WorkSpaces/DescribeWorkspacesPoolSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_workspaces_pool_sessions_match(f) }, { res, mode => distilled.json_body<DescribeWorkspacesPoolSessionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3153,6 +3225,7 @@ pub fn disassociate_account_models(req: DisassociateAccountModelsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DisassociateAccountModels", method: "WorkSpaces/DisassociateAccountModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_account_models_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3199,6 +3272,7 @@ pub fn disassociate_connection_alias(req: DisassociateConnectionAliasRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DisassociateConnectionAlias", method: "WorkSpaces/DisassociateConnectionAlias", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_connection_alias_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3239,6 +3313,7 @@ pub fn disassociate_ip_groups(req: DisassociateIpGroupsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DisassociateIpGroups", method: "WorkSpaces/DisassociateIpGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_ip_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3281,6 +3356,7 @@ pub fn disassociate_workspace_agentic_connectors(req: DisassociateWorkspaceAgent
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DisassociateWorkspaceAgenticConnectors", method: "WorkSpaces/DisassociateWorkspaceAgenticConnectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_workspace_agentic_connectors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3323,6 +3399,7 @@ pub fn disassociate_workspace_agentic_contexts(req: DisassociateWorkspaceAgentic
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DisassociateWorkspaceAgenticContexts", method: "WorkSpaces/DisassociateWorkspaceAgenticContexts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_workspace_agentic_contexts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3363,6 +3440,7 @@ pub fn disassociate_workspace_application(req: DisassociateWorkspaceApplicationR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DisassociateWorkspaceApplication", method: "WorkSpaces/DisassociateWorkspaceApplication", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_workspace_application_match(f) }, { res, mode => distilled.json_body<DisassociateWorkspaceApplicationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3407,6 +3485,7 @@ pub fn disassociate_workspace_models(req: DisassociateWorkspaceModelsRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.DisassociateWorkspaceModels", method: "WorkSpaces/DisassociateWorkspaceModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_workspace_models_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3446,6 +3525,7 @@ pub fn get_account_link(req: GetAccountLinkRequest) -> GetAccountLinkResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.GetAccountLink", method: "WorkSpaces/GetAccountLink", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_link_match(f) }, { res, mode => distilled.json_body<GetAccountLinkResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3477,6 +3557,7 @@ pub fn get_agentic_account_setup(req: GetAgenticAccountSetupRequest) -> GetAgent
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.GetAgenticAccountSetup", method: "WorkSpaces/GetAgenticAccountSetup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agentic_account_setup_match(f) }, { res, mode => distilled.json_body<GetAgenticAccountSetupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3512,6 +3593,7 @@ pub fn get_agentic_context(req: GetAgenticContextRequest) -> GetAgenticContextRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.GetAgenticContext", method: "WorkSpaces/GetAgenticContext", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ContextBody"], []) }
     match move distilled.execute(op, to, call, { f => get_agentic_context_match(f) }, { res, mode => distilled.json_body<GetAgenticContextResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3550,6 +3632,7 @@ pub fn get_agentic_workspace_configuration(req: GetAgenticWorkspaceConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.GetAgenticWorkspaceConfiguration", method: "WorkSpaces/GetAgenticWorkspaceConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_agentic_workspace_configuration_match(f) }, { res, mode => distilled.json_body<GetAgenticWorkspaceConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3603,6 +3686,7 @@ pub fn import_client_branding(req: ImportClientBrandingRequest) -> ImportClientB
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ImportClientBranding", method: "WorkSpaces/ImportClientBranding", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_client_branding_match(f) }, { res, mode => distilled.json_body<ImportClientBrandingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3656,6 +3740,7 @@ pub fn import_custom_workspace_image(req: ImportCustomWorkspaceImageRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ImportCustomWorkspaceImage", method: "WorkSpaces/ImportCustomWorkspaceImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_custom_workspace_image_match(f) }, { res, mode => distilled.json_body<ImportCustomWorkspaceImageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3706,6 +3791,7 @@ pub fn import_workspace_image(req: ImportWorkspaceImageRequest) -> ImportWorkspa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ImportWorkspaceImage", method: "WorkSpaces/ImportWorkspaceImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_workspace_image_match(f) }, { res, mode => distilled.json_body<ImportWorkspaceImageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3746,6 +3832,7 @@ pub fn list_account_links(req: ListAccountLinksRequest) -> ListAccountLinksResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ListAccountLinks", method: "WorkSpaces/ListAccountLinks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_links_match(f) }, { res, mode => distilled.json_body<ListAccountLinksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3817,6 +3904,7 @@ pub fn list_account_models(req: ListAccountModelsRequest) -> ListAccountModelsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ListAccountModels", method: "WorkSpaces/ListAccountModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_models_match(f) }, { res, mode => distilled.json_body<ListAccountModelsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3890,6 +3978,7 @@ pub fn list_agent_enforced_policies(req: ListAgentEnforcedPoliciesRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ListAgentEnforcedPolicies", method: "WorkSpaces/ListAgentEnforcedPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agent_enforced_policies_match(f) }, { res, mode => distilled.json_body<ListAgentEnforcedPoliciesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3963,6 +4052,7 @@ pub fn list_agentic_connectors(req: ListAgenticConnectorsRequest) -> ListAgentic
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ListAgenticConnectors", method: "WorkSpaces/ListAgenticConnectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agentic_connectors_match(f) }, { res, mode => distilled.json_body<ListAgenticConnectorsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4035,6 +4125,7 @@ pub fn list_agentic_contexts(req: ListAgenticContextsRequest) -> ListAgenticCont
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ListAgenticContexts", method: "WorkSpaces/ListAgenticContexts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agentic_contexts_match(f) }, { res, mode => distilled.json_body<ListAgenticContextsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4106,6 +4197,7 @@ pub fn list_agentic_persona_configurations(req: ListAgenticPersonaConfigurations
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ListAgenticPersonaConfigurations", method: "WorkSpaces/ListAgenticPersonaConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_agentic_persona_configurations_match(f) }, { res, mode => distilled.json_body<ListAgenticPersonaConfigurationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4182,6 +4274,7 @@ pub fn list_available_management_cidr_ranges(req: ListAvailableManagementCidrRan
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ListAvailableManagementCidrRanges", method: "WorkSpaces/ListAvailableManagementCidrRanges", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_available_management_cidr_ranges_match(f) }, { res, mode => distilled.json_body<ListAvailableManagementCidrRangesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4219,6 +4312,7 @@ pub fn list_supported_models(req: ListSupportedModelsRequest) -> ListSupportedMo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ListSupportedModels", method: "WorkSpaces/ListSupportedModels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_supported_models_match(f) }, { res, mode => distilled.json_body<ListSupportedModelsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4292,6 +4386,7 @@ pub fn list_workspace_enforced_policies(req: ListWorkspaceEnforcedPoliciesReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ListWorkspaceEnforcedPolicies", method: "WorkSpaces/ListWorkspaceEnforcedPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_workspace_enforced_policies_match(f) }, { res, mode => distilled.json_body<ListWorkspaceEnforcedPoliciesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4375,6 +4470,7 @@ pub fn migrate_workspace(req: MigrateWorkspaceRequest) -> MigrateWorkspaceResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.MigrateWorkspace", method: "WorkSpaces/MigrateWorkspace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => migrate_workspace_match(f) }, { res, mode => distilled.json_body<MigrateWorkspaceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4416,6 +4512,7 @@ pub fn modify_account(req: ModifyAccountRequest) -> ModifyAccountResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifyAccount", method: "WorkSpaces/ModifyAccount", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_account_match(f) }, { res, mode => distilled.json_body<ModifyAccountResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4457,6 +4554,7 @@ pub fn modify_certificate_based_auth_properties(req: ModifyCertificateBasedAuthP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifyCertificateBasedAuthProperties", method: "WorkSpaces/ModifyCertificateBasedAuthProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_certificate_based_auth_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4495,6 +4593,7 @@ pub fn modify_client_properties(req: ModifyClientPropertiesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifyClientProperties", method: "WorkSpaces/ModifyClientProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_client_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4533,6 +4632,7 @@ pub fn modify_endpoint_encryption_mode(req: ModifyEndpointEncryptionModeRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifyEndpointEncryptionMode", method: "WorkSpaces/ModifyEndpointEncryptionMode", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_endpoint_encryption_mode_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4573,6 +4673,7 @@ pub fn modify_saml_properties(req: ModifySamlPropertiesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifySamlProperties", method: "WorkSpaces/ModifySamlProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_saml_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4614,6 +4715,7 @@ pub fn modify_selfservice_permissions(req: ModifySelfservicePermissionsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifySelfservicePermissions", method: "WorkSpaces/ModifySelfservicePermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_selfservice_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4652,6 +4754,7 @@ pub fn modify_streaming_properties(req: ModifyStreamingPropertiesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifyStreamingProperties", method: "WorkSpaces/ModifyStreamingProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_streaming_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4694,6 +4797,7 @@ pub fn modify_workspace_access_properties(req: ModifyWorkspaceAccessPropertiesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifyWorkspaceAccessProperties", method: "WorkSpaces/ModifyWorkspaceAccessProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_workspace_access_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4733,6 +4837,7 @@ pub fn modify_workspace_creation_properties(req: ModifyWorkspaceCreationProperti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifyWorkspaceCreationProperties", method: "WorkSpaces/ModifyWorkspaceCreationProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_workspace_creation_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4781,6 +4886,7 @@ pub fn modify_workspace_properties(req: ModifyWorkspacePropertiesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifyWorkspaceProperties", method: "WorkSpaces/ModifyWorkspaceProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_workspace_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4826,6 +4932,7 @@ pub fn modify_workspace_state(req: ModifyWorkspaceStateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.ModifyWorkspaceState", method: "WorkSpaces/ModifyWorkspaceState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_workspace_state_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4864,6 +4971,7 @@ pub fn reboot_workspaces(req: RebootWorkspacesRequest) -> RebootWorkspacesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.RebootWorkspaces", method: "WorkSpaces/RebootWorkspaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_workspaces_match(f) }, { res, mode => distilled.json_body<RebootWorkspacesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4902,6 +5010,7 @@ pub fn rebuild_workspaces(req: RebuildWorkspacesRequest) -> RebuildWorkspacesRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.RebuildWorkspaces", method: "WorkSpaces/RebuildWorkspaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebuild_workspaces_match(f) }, { res, mode => distilled.json_body<RebuildWorkspacesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4959,6 +5068,7 @@ pub fn register_workspace_directory(req: RegisterWorkspaceDirectoryRequest) -> R
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.RegisterWorkspaceDirectory", method: "WorkSpaces/RegisterWorkspaceDirectory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_workspace_directory_match(f) }, { res, mode => distilled.json_body<RegisterWorkspaceDirectoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5003,6 +5113,7 @@ pub fn reject_account_link_invitation(req: RejectAccountLinkInvitationRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.RejectAccountLinkInvitation", method: "WorkSpaces/RejectAccountLinkInvitation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_account_link_invitation_match(f) }, { res, mode => distilled.json_body<RejectAccountLinkInvitationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5048,6 +5159,7 @@ pub fn restore_workspace(req: RestoreWorkspaceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.RestoreWorkspace", method: "WorkSpaces/RestoreWorkspace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_workspace_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5086,6 +5198,7 @@ pub fn revoke_ip_rules(req: RevokeIpRulesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.RevokeIpRules", method: "WorkSpaces/RevokeIpRules", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_ip_rules_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5126,6 +5239,7 @@ pub fn start_agentic_account_setup(req: StartAgenticAccountSetupRequest) -> Star
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.StartAgenticAccountSetup", method: "WorkSpaces/StartAgenticAccountSetup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_agentic_account_setup_match(f) }, { res, mode => distilled.json_body<StartAgenticAccountSetupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5155,6 +5269,7 @@ pub fn start_workspaces(req: StartWorkspacesRequest) -> StartWorkspacesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.StartWorkspaces", method: "WorkSpaces/StartWorkspaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<StartWorkspacesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -5196,6 +5311,7 @@ pub fn start_workspaces_pool(req: StartWorkspacesPoolRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.StartWorkspacesPool", method: "WorkSpaces/StartWorkspacesPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_workspaces_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5230,6 +5346,7 @@ pub fn stop_workspaces(req: StopWorkspacesRequest) -> StopWorkspacesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.StopWorkspaces", method: "WorkSpaces/StopWorkspaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<StopWorkspacesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -5270,6 +5387,7 @@ pub fn stop_workspaces_pool(req: StopWorkspacesPoolRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.StopWorkspacesPool", method: "WorkSpaces/StopWorkspacesPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_workspaces_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5320,6 +5438,7 @@ pub fn terminate_workspaces(req: TerminateWorkspacesRequest) -> TerminateWorkspa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.TerminateWorkspaces", method: "WorkSpaces/TerminateWorkspaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<TerminateWorkspacesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -5357,6 +5476,7 @@ pub fn terminate_workspaces_pool(req: TerminateWorkspacesPoolRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.TerminateWorkspacesPool", method: "WorkSpaces/TerminateWorkspacesPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_workspaces_pool_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5401,6 +5521,7 @@ pub fn terminate_workspaces_pool_session(req: TerminateWorkspacesPoolSessionRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.TerminateWorkspacesPoolSession", method: "WorkSpaces/TerminateWorkspacesPoolSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_workspaces_pool_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5446,6 +5567,7 @@ pub fn update_agentic_connector_activation_status(req: UpdateAgenticConnectorAct
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.UpdateAgenticConnectorActivationStatus", method: "WorkSpaces/UpdateAgenticConnectorActivationStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_agentic_connector_activation_status_match(f) }, { res, mode => distilled.json_body<UpdateAgenticConnectorActivationStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5488,6 +5610,7 @@ pub fn update_connect_client_add_in(req: UpdateConnectClientAddInRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.UpdateConnectClientAddIn", method: "WorkSpaces/UpdateConnectClientAddIn", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connect_client_add_in_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5541,6 +5664,7 @@ pub fn update_connection_alias_permission(req: UpdateConnectionAliasPermissionRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.UpdateConnectionAliasPermission", method: "WorkSpaces/UpdateConnectionAliasPermission", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_connection_alias_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5584,6 +5708,7 @@ pub fn update_rules_of_ip_group(req: UpdateRulesOfIpGroupRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.UpdateRulesOfIpGroup", method: "WorkSpaces/UpdateRulesOfIpGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rules_of_ip_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5630,6 +5755,7 @@ pub fn update_workspace_bundle(req: UpdateWorkspaceBundleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.UpdateWorkspaceBundle", method: "WorkSpaces/UpdateWorkspaceBundle", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_bundle_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5684,6 +5810,7 @@ pub fn update_workspace_image_permission(req: UpdateWorkspaceImagePermissionRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.UpdateWorkspaceImagePermission", method: "WorkSpaces/UpdateWorkspaceImagePermission", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workspace_image_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5737,6 +5864,7 @@ pub fn update_workspaces_pool(req: UpdateWorkspacesPoolRequest) -> UpdateWorkspa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "WorkSpaces.UpdateWorkspacesPool", method: "WorkSpaces/UpdateWorkspacesPool", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_workspaces_pool_match(f) }, { res, mode => distilled.json_body<UpdateWorkspacesPoolResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

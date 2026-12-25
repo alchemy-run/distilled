@@ -28,6 +28,7 @@ pub fn add_organization_cluster_replica(req: AddOrganizationClusterReplicaReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tinybird.AddOrganizationClusterReplica", method: "Organizations/AddOrganizationClusterReplica", system: "tinybird-api", attributes: [("url.template", .Str("/v0/organizations/{organization}/clusters/{cluster}/replicas")), ("tinybird.organization", .Str(req.organization.clone())), ("tinybird.cluster", .Str(req.cluster.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("cluster", distilled.to_value(req.cluster))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn add_organization_cluster_replica_by_name(req: AddOrganizationClusterRepli
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Tinybird.AddOrganizationClusterReplicaByName", method: "Organizations/AddOrganizationClusterReplicaByName", system: "tinybird-api", attributes: [("url.template", .Str("/v0/organizations/{organization}/clusters/{cluster}/replicas/{replica}")), ("tinybird.organization", .Str(req.organization.clone())), ("tinybird.cluster", .Str(req.cluster.clone())), ("tinybird.replica", .Str(req.replica.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("cluster", distilled.to_value(req.cluster)), ("replica", distilled.to_value(req.replica))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn get_organization_clusters_configuration(req: GetOrganizationClustersConfi
     target.push("/clusters-configuration")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.GetOrganizationClustersConfiguration", method: "Organizations/GetOrganizationClustersConfiguration", system: "tinybird-api", attributes: [("url.template", .Str("/v0/organizations/{organization}/clusters-configuration")), ("tinybird.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<GetOrganizationClustersConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn list_organization_clusters(req: ListOrganizationClustersRequest) -> ListO
     target.push("/clusters")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.ListOrganizationClusters", method: "Organizations/ListOrganizationClusters", system: "tinybird-api", attributes: [("url.template", .Str("/v0/organizations/{organization}/clusters")), ("tinybird.organization", .Str(req.organization.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn remove_organization_cluster_replica(req: RemoveOrganizationClusterReplica
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Tinybird.RemoveOrganizationClusterReplica", method: "Organizations/RemoveOrganizationClusterReplica", system: "tinybird-api", attributes: [("url.template", .Str("/v0/organizations/{organization}/clusters/{cluster}/replicas")), ("tinybird.organization", .Str(req.organization.clone())), ("tinybird.cluster", .Str(req.cluster.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("cluster", distilled.to_value(req.cluster))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -151,6 +156,7 @@ pub fn remove_organization_cluster_replica_by_name(req: RemoveOrganizationCluste
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Tinybird.RemoveOrganizationClusterReplicaByName", method: "Organizations/RemoveOrganizationClusterReplicaByName", system: "tinybird-api", attributes: [("url.template", .Str("/v0/organizations/{organization}/clusters/{cluster}/replicas/{replica}")), ("tinybird.organization", .Str(req.organization.clone())), ("tinybird.cluster", .Str(req.cluster.clone())), ("tinybird.replica", .Str(req.replica.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("cluster", distilled.to_value(req.cluster)), ("replica", distilled.to_value(req.replica))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -178,6 +184,7 @@ pub fn update_organization_cluster_weights(req: UpdateOrganizationClusterWeights
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Tinybird.UpdateOrganizationClusterWeights", method: "Organizations/UpdateOrganizationClusterWeights", system: "tinybird-api", attributes: [("url.template", .Str("/v0/organizations/{organization}/clusters/{cluster}/weights")), ("tinybird.organization", .Str(req.organization.clone())), ("tinybird.cluster", .Str(req.cluster.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organization", distilled.to_value(req.organization)), ("cluster", distilled.to_value(req.cluster))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)

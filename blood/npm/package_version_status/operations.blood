@@ -29,6 +29,7 @@ pub fn get_package_version_status(req: GetPackageVersionStatusRequest) -> Packag
     target.push("/status")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Npm.GetPackageVersionStatus", method: "PackageVersionStatus/GetPackageVersionStatus", system: "npm-api", attributes: [("url.template", .Str("/-/package/{package_name}/version/{version}/status")), ("npm.package_name", .Str(req.package_name.clone())), ("npm.version", .Str(req.version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("package_name", distilled.to_value(req.package_name)), ("version", distilled.to_value(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_version_status_match(f) }, { res, mode => distilled.json_body<PackageVersionStatus2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

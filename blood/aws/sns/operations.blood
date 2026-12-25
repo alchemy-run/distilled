@@ -44,6 +44,7 @@ pub fn add_permission(req: AddPermissionInput) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws.sns")), ("aws.sns.topic.arn", .Str(req.topic_arn.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.topic_arn, ":")))
     let op = described(distilled.Operation { name: "SNS.AddPermission", method: "SNS/AddPermission", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn check_if_phone_number_is_opted_out(req: CheckIfPhoneNumberIsOptedOutInput
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.CheckIfPhoneNumberIsOptedOut", method: "SNS/CheckIfPhoneNumberIsOptedOut", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["phoneNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => check_if_phone_number_is_opted_out_match(f) }, { res, mode => aws.xml_body<CheckIfPhoneNumberIsOptedOutResponse>(res, ["CheckIfPhoneNumberIsOptedOutResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn confirm_subscription(req: ConfirmSubscriptionInput) -> ConfirmSubscriptio
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws.sns")), ("aws.sns.topic.arn", .Str(req.topic_arn.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.topic_arn, ":")))
     let op = described(distilled.Operation { name: "SNS.ConfirmSubscription", method: "SNS/ConfirmSubscription", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => confirm_subscription_match(f) }, { res, mode => aws.xml_body<ConfirmSubscriptionResponse>(res, ["ConfirmSubscriptionResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -202,6 +205,7 @@ pub fn create_platform_application(req: CreatePlatformApplicationInput) -> Creat
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.CreatePlatformApplication", method: "SNS/CreatePlatformApplication", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platform_application_match(f) }, { res, mode => aws.xml_body<CreatePlatformApplicationResponse>(res, ["CreatePlatformApplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +260,7 @@ pub fn create_platform_endpoint(req: CreatePlatformEndpointInput) -> CreateEndpo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.CreatePlatformEndpoint", method: "SNS/CreatePlatformEndpoint", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_platform_endpoint_match(f) }, { res, mode => aws.xml_body<CreateEndpointResponse>(res, ["CreatePlatformEndpointResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +314,7 @@ pub fn create_sms_sandbox_phone_number(req: CreateSMSSandboxPhoneNumberInput) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.CreateSMSSandboxPhoneNumber", method: "SNS/CreateSMSSandboxPhoneNumber", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PhoneNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => create_sms_sandbox_phone_number_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -366,6 +372,7 @@ pub fn create_topic(req: CreateTopicInput) -> CreateTopicResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.CreateTopic", method: "SNS/CreateTopic", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_topic_match(f) }, { res, mode => aws.xml_body<CreateTopicResponse>(res, ["CreateTopicResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +419,7 @@ pub fn delete_endpoint(req: DeleteEndpointInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.DeleteEndpoint", method: "SNS/DeleteEndpoint", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -453,6 +461,7 @@ pub fn delete_platform_application(req: DeletePlatformApplicationInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.DeletePlatformApplication", method: "SNS/DeletePlatformApplication", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_platform_application_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -503,6 +512,7 @@ pub fn delete_sms_sandbox_phone_number(req: DeleteSMSSandboxPhoneNumberInput) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.DeleteSMSSandboxPhoneNumber", method: "SNS/DeleteSMSSandboxPhoneNumber", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PhoneNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sms_sandbox_phone_number_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -556,6 +566,7 @@ pub fn delete_topic(req: DeleteTopicInput) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws.sns")), ("aws.sns.topic.arn", .Str(req.topic_arn.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.topic_arn, ":")))
     let op = described(distilled.Operation { name: "SNS.DeleteTopic", method: "SNS/DeleteTopic", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_topic_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -610,6 +621,7 @@ pub fn get_data_protection_policy(req: GetDataProtectionPolicyInput) -> GetDataP
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.GetDataProtectionPolicy", method: "SNS/GetDataProtectionPolicy", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_protection_policy_match(f) }, { res, mode => aws.xml_body<GetDataProtectionPolicyResponse>(res, ["GetDataProtectionPolicyResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -657,6 +669,7 @@ pub fn get_endpoint_attributes(req: GetEndpointAttributesInput) -> GetEndpointAt
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.GetEndpointAttributes", method: "SNS/GetEndpointAttributes", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_endpoint_attributes_match(f) }, { res, mode => aws.xml_body<GetEndpointAttributesResponse>(res, ["GetEndpointAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +714,7 @@ pub fn get_platform_application_attributes(req: GetPlatformApplicationAttributes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.GetPlatformApplicationAttributes", method: "SNS/GetPlatformApplicationAttributes", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_platform_application_attributes_match(f) }, { res, mode => aws.xml_body<GetPlatformApplicationAttributesResponse>(res, ["GetPlatformApplicationAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -741,6 +755,7 @@ pub fn get_sms_attributes(req: GetSMSAttributesInput) -> GetSMSAttributesRespons
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.GetSMSAttributes", method: "SNS/GetSMSAttributes", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sms_attributes_match(f) }, { res, mode => aws.xml_body<GetSMSAttributesResponse>(res, ["GetSMSAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -783,6 +798,7 @@ pub fn get_sms_sandbox_account_status(req: GetSMSSandboxAccountStatusInput) -> G
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.GetSMSSandboxAccountStatus", method: "SNS/GetSMSSandboxAccountStatus", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sms_sandbox_account_status_match(f) }, { res, mode => aws.xml_body<GetSMSSandboxAccountStatusResult>(res, ["GetSMSSandboxAccountStatusResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +835,7 @@ pub fn get_subscription_attributes(req: GetSubscriptionAttributesInput) -> GetSu
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.GetSubscriptionAttributes", method: "SNS/GetSubscriptionAttributes", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_subscription_attributes_match(f) }, { res, mode => aws.xml_body<GetSubscriptionAttributesResponse>(res, ["GetSubscriptionAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -863,6 +880,7 @@ pub fn get_topic_attributes(req: GetTopicAttributesInput) -> GetTopicAttributesR
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws.sns")), ("aws.sns.topic.arn", .Str(req.topic_arn.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.topic_arn, ":")))
     let op = described(distilled.Operation { name: "SNS.GetTopicAttributes", method: "SNS/GetTopicAttributes", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_topic_attributes_match(f) }, { res, mode => aws.xml_body<GetTopicAttributesResponse>(res, ["GetTopicAttributesResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +933,7 @@ pub fn list_endpoints_by_platform_application(req: ListEndpointsByPlatformApplic
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.ListEndpointsByPlatformApplication", method: "SNS/ListEndpointsByPlatformApplication", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_endpoints_by_platform_application_match(f) }, { res, mode => aws.xml_body<ListEndpointsByPlatformApplicationResponse>(res, ["ListEndpointsByPlatformApplicationResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -997,6 +1016,7 @@ pub fn list_origination_numbers(req: ListOriginationNumbersRequest) -> ListOrigi
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.ListOriginationNumbers", method: "SNS/ListOriginationNumbers", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => list_origination_numbers_match(f) }, { res, mode => aws.xml_body<ListOriginationNumbersResult>(res, ["ListOriginationNumbersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1079,6 +1099,7 @@ pub fn list_phone_numbers_opted_out(req: ListPhoneNumbersOptedOutInput) -> ListP
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.ListPhoneNumbersOptedOut", method: "SNS/ListPhoneNumbersOptedOut", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["phoneNumbers"], []) }
     match move distilled.execute(op, to, call, { f => list_phone_numbers_opted_out_match(f) }, { res, mode => aws.xml_body<ListPhoneNumbersOptedOutResponse>(res, ["ListPhoneNumbersOptedOutResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1181,7 @@ pub fn list_platform_applications(req: ListPlatformApplicationsInput) -> ListPla
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.ListPlatformApplications", method: "SNS/ListPlatformApplications", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_platform_applications_match(f) }, { res, mode => aws.xml_body<ListPlatformApplicationsResponse>(res, ["ListPlatformApplicationsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1267,7 @@ pub fn list_sms_sandbox_phone_numbers(req: ListSMSSandboxPhoneNumbersInput) -> L
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.ListSMSSandboxPhoneNumbers", method: "SNS/ListSMSSandboxPhoneNumbers", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["PhoneNumber"], []) }
     match move distilled.execute(op, to, call, { f => list_sms_sandbox_phone_numbers_match(f) }, { res, mode => aws.xml_body<ListSMSSandboxPhoneNumbersResult>(res, ["ListSMSSandboxPhoneNumbersResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1343,7 @@ pub fn list_subscriptions(req: ListSubscriptionsInput) -> ListSubscriptionsRespo
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.ListSubscriptions", method: "SNS/ListSubscriptions", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => aws.xml_body<ListSubscriptionsResponse>(res, ["ListSubscriptionsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1403,6 +1427,7 @@ pub fn list_subscriptions_by_topic(req: ListSubscriptionsByTopicInput) -> ListSu
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws.sns")), ("aws.sns.topic.arn", .Str(req.topic_arn.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.topic_arn, ":")))
     let op = described(distilled.Operation { name: "SNS.ListSubscriptionsByTopic", method: "SNS/ListSubscriptionsByTopic", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_by_topic_match(f) }, { res, mode => aws.xml_body<ListSubscriptionsByTopicResponse>(res, ["ListSubscriptionsByTopicResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1486,6 +1511,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.ListTagsForResource", method: "SNS/ListTagsForResource", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => aws.xml_body<ListTagsForResourceResponse>(res, ["ListTagsForResourceResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1527,6 +1553,7 @@ pub fn list_topics(req: ListTopicsInput) -> ListTopicsResponse
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.ListTopics", method: "SNS/ListTopics", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_topics_match(f) }, { res, mode => aws.xml_body<ListTopicsResponse>(res, ["ListTopicsResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1603,6 +1630,7 @@ pub fn opt_in_phone_number(req: OptInPhoneNumberInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.OptInPhoneNumber", method: "SNS/OptInPhoneNumber", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["phoneNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => opt_in_phone_number_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1680,6 +1708,7 @@ pub fn publish(req: PublishInput) -> PublishResponse
         distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(v, ":")))
     }
     let op = described(distilled.Operation { name: distilled.span_name("send {messaging.destination.name}", facts) ?? "SNS.Publish", method: "SNS/Publish", system: "aws-api", kind: .Producer, attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("TopicArn", distilled.told(req.topic_arn)), ("TargetArn", distilled.told(req.target_arn)), ("PhoneNumber", distilled.told_secret(req.phone_number is .Some(_))), ("Message", distilled.to_value(req.message)), ("Subject", distilled.told(req.subject)), ("MessageStructure", distilled.told(req.message_structure)), ("MessageDeduplicationId", distilled.told(req.message_deduplication_id)), ("MessageGroupId", distilled.told(req.message_group_id))], ["PhoneNumber"], [], []) }
     let trace = distilled.Telemetry.start(op)
     op.begun = .Some(trace.clone())
     let req = req.clone()
@@ -1815,6 +1844,7 @@ pub fn publish_batch(req: PublishBatchInput) -> PublishBatchResponse
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.topic_arn, ":")))
     distilled.set_fact(mut facts, "messaging.batch.message_count", .Int(req.publish_batch_request_entries.len().to_i64()))
     let op = described(distilled.Operation { name: distilled.span_name("send {messaging.destination.name}", facts) ?? "SNS.PublishBatch", method: "SNS/PublishBatch", system: "aws-api", kind: .Producer, attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("TopicArn", distilled.to_value(req.topic_arn))], [], [], []) }
     let trace = distilled.Telemetry.start(op)
     op.begun = .Some(trace.clone())
     let req = req.clone()
@@ -1900,6 +1930,7 @@ pub fn put_data_protection_policy(req: PutDataProtectionPolicyInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.PutDataProtectionPolicy", method: "SNS/PutDataProtectionPolicy", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_data_protection_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1950,6 +1981,7 @@ pub fn remove_permission(req: RemovePermissionInput) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws.sns")), ("aws.sns.topic.arn", .Str(req.topic_arn.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.topic_arn, ":")))
     let op = described(distilled.Operation { name: "SNS.RemovePermission", method: "SNS/RemovePermission", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1995,6 +2027,7 @@ pub fn set_endpoint_attributes(req: SetEndpointAttributesInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.SetEndpointAttributes", method: "SNS/SetEndpointAttributes", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_endpoint_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2042,6 +2075,7 @@ pub fn set_platform_application_attributes(req: SetPlatformApplicationAttributes
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.SetPlatformApplicationAttributes", method: "SNS/SetPlatformApplicationAttributes", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_platform_application_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2088,6 +2122,7 @@ pub fn set_sms_attributes(req: SetSMSAttributesInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.SetSMSAttributes", method: "SNS/SetSMSAttributes", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_sms_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2131,6 +2166,7 @@ pub fn set_subscription_attributes(req: SetSubscriptionAttributesInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.SetSubscriptionAttributes", method: "SNS/SetSubscriptionAttributes", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_subscription_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2181,6 +2217,7 @@ pub fn set_topic_attributes(req: SetTopicAttributesInput) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws.sns")), ("aws.sns.topic.arn", .Str(req.topic_arn.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.topic_arn, ":")))
     let op = described(distilled.Operation { name: "SNS.SetTopicAttributes", method: "SNS/SetTopicAttributes", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_topic_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2242,6 +2279,7 @@ pub fn subscribe(req: SubscribeInput) -> SubscribeResponse
     let facts: Vec<(str, distilled.Attr)> = [("messaging.system", .Str("aws.sns")), ("aws.sns.topic.arn", .Str(req.topic_arn.clone()))]
     distilled.set_fact(mut facts, "messaging.destination.name", .Str(distilled.after_last(req.topic_arn, ":")))
     let op = described(distilled.Operation { name: "SNS.Subscribe", method: "SNS/Subscribe", system: "aws-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => subscribe_match(f) }, { res, mode => aws.xml_body<SubscribeResponse>(res, ["SubscribeResult"]) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2304,6 +2342,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.TagResource", method: "SNS/TagResource", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2354,6 +2393,7 @@ pub fn unsubscribe(req: UnsubscribeInput) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.Unsubscribe", method: "SNS/Unsubscribe", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unsubscribe_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2403,6 +2443,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.UntagResource", method: "SNS/UntagResource", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2457,6 +2498,7 @@ pub fn verify_sms_sandbox_phone_number(req: VerifySMSSandboxPhoneNumberInput) ->
     headers.push(("Content-Type", "application/x-www-form-urlencoded"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SNS.VerifySMSSandboxPhoneNumber", method: "SNS/VerifySMSSandboxPhoneNumber", system: "aws-api", attributes: [("messaging.system", .Str("aws.sns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["PhoneNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_sms_sandbox_phone_number_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

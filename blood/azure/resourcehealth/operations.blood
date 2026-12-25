@@ -21,6 +21,7 @@ pub fn event_fetch_billling_communication_details_by_subscription_id_and_trackin
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resourcehealth.EventFetchBilllingCommunicationDetailsBySubscriptionIdAndTrackingId", method: "Resourcehealth/EventFetchBilllingCommunicationDetailsBySubscriptionIdAndTrackingId", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/events/{eventTrackingId}/fetchBillingCommunicationDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("eventTrackingId", distilled.to_value(req.event_tracking_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventFetchBilllingCommunicationDetailsBySubscriptionIdAndTrackingIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn event_fetch_details_by_subscription_id_and_tracking_id(req: EventFetchDet
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resourcehealth.EventFetchDetailsBySubscriptionIdAndTrackingId", method: "Resourcehealth/EventFetchDetailsBySubscriptionIdAndTrackingId", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/events/{eventTrackingId}/fetchEventDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("eventTrackingId", distilled.to_value(req.event_tracking_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventFetchDetailsBySubscriptionIdAndTrackingIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn event_fetch_details_by_tenant_id_and_tracking_id(req: EventFetchDetailsBy
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resourcehealth.EventFetchDetailsByTenantIdAndTrackingId", method: "Resourcehealth/EventFetchDetailsByTenantIdAndTrackingId", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/events/{eventTrackingId}/fetchEventDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventTrackingId", distilled.to_value(req.event_tracking_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventFetchDetailsByTenantIdAndTrackingIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -85,6 +88,7 @@ pub fn event_get_by_subscription_id_and_tracking_id(req: EventGetBySubscriptionI
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcehealth.EventGetBySubscriptionIdAndTrackingId", method: "Resourcehealth/EventGetBySubscriptionIdAndTrackingId", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/events/{eventTrackingId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("eventTrackingId", distilled.to_value(req.event_tracking_id)), ("$$filter", distilled.told(req.filter)), ("queryStartTime", distilled.told(req.query_start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventGetBySubscriptionIdAndTrackingIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -107,6 +111,7 @@ pub fn event_get_by_tenant_id_and_tracking_id(req: EventGetByTenantIdAndTracking
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcehealth.EventGetByTenantIdAndTrackingId", method: "Resourcehealth/EventGetByTenantIdAndTrackingId", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/events/{eventTrackingId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventTrackingId", distilled.to_value(req.event_tracking_id)), ("$$filter", distilled.told(req.filter)), ("queryStartTime", distilled.told(req.query_start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventGetByTenantIdAndTrackingIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -130,6 +135,7 @@ pub fn get_availability_status_by_resource(req: GetAvailabilityStatusByResourceR
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcehealth.GetAvailabilityStatusByResource", method: "Resourcehealth/GetAvailabilityStatusByResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses/current")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("$$filter", distilled.told(req.filter)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAvailabilityStatusByResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -153,6 +159,7 @@ pub fn get_child_availability_status_by_resource(req: GetChildAvailabilityStatus
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcehealth.GetChildAvailabilityStatusByResource", method: "Resourcehealth/GetChildAvailabilityStatusByResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses/current")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("$$filter", distilled.told(req.filter)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetChildAvailabilityStatusByResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -171,6 +178,7 @@ pub fn get_emerging_issue(req: GetEmergingIssueRequest) -> GetEmergingIssueRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/providers/Microsoft.ResourceHealth/emergingIssues/{issueName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth"))]
     distilled.set_fact(mut facts, "azure.issue_name", .Str(req.issue_name.to_str()))
     let op = described(distilled.Operation { name: "Resourcehealth.GetEmergingIssue", method: "Resourcehealth/GetEmergingIssue", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("issueName", distilled.to_value(req.issue_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetEmergingIssueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -191,6 +199,7 @@ pub fn get_impacted_resource(req: GetImpactedResourceRequest) -> GetImpactedReso
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcehealth.GetImpactedResource", method: "Resourcehealth/GetImpactedResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/events/{eventTrackingId}/impactedResources/{impactedResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone())), ("azure.impacted_resource_name", .Str(req.impacted_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("eventTrackingId", distilled.to_value(req.event_tracking_id)), ("impactedResourceName", distilled.to_value(req.impacted_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetImpactedResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -209,6 +218,7 @@ pub fn get_impacted_resource_by_tenant_id(req: GetImpactedResourceByTenantIdRequ
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcehealth.GetImpactedResourceByTenantId", method: "Resourcehealth/GetImpactedResourceByTenantId", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/events/{eventTrackingId}/impactedResources/{impactedResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone())), ("azure.impacted_resource_name", .Str(req.impacted_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventTrackingId", distilled.to_value(req.event_tracking_id)), ("impactedResourceName", distilled.to_value(req.impacted_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetImpactedResourceByTenantIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -225,6 +235,7 @@ pub fn get_metadata_entity(req: GetMetadataEntityRequest) -> GetMetadataEntityRe
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcehealth.GetMetadataEntity", method: "Resourcehealth/GetMetadataEntity", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/metadata/{name}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMetadataEntityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -248,6 +259,7 @@ pub fn impacted_resources_list_by_subscription_id_and_event_id(req: ImpactedReso
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ImpactedResourcesListBySubscriptionIdAndEventId", method: "Resourcehealth/ImpactedResourcesListBySubscriptionIdAndEventId", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/events/{eventTrackingId}/impactedResources")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("eventTrackingId", distilled.to_value(req.event_tracking_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventImpactedResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -303,6 +315,7 @@ pub fn impacted_resources_list_by_tenant_id_and_event_id(req: ImpactedResourcesL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ImpactedResourcesListByTenantIdAndEventId", method: "Resourcehealth/ImpactedResourcesListByTenantIdAndEventId", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/events/{eventTrackingId}/impactedResources")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventTrackingId", distilled.to_value(req.event_tracking_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventImpactedResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -363,6 +376,7 @@ pub fn list_availability_status_by_resource_group(req: ListAvailabilityStatusByR
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListAvailabilityStatusByResourceGroup", method: "Resourcehealth/ListAvailabilityStatusByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceHealth/availabilityStatuses")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("$$filter", distilled.told(req.filter)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailabilityStatusListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -421,6 +435,7 @@ pub fn list_availability_status_by_subscription_id(req: ListAvailabilityStatusBy
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListAvailabilityStatusBySubscriptionId", method: "Resourcehealth/ListAvailabilityStatusBySubscriptionId", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/availabilityStatuses")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailabilityStatusListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -479,6 +494,7 @@ pub fn list_availability_statuses(req: ListAvailabilityStatusesRequest) -> Avail
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListAvailabilityStatuses", method: "Resourcehealth/ListAvailabilityStatuses", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ResourceHealth/availabilityStatuses")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("$$filter", distilled.told(req.filter)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailabilityStatusListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -538,6 +554,7 @@ pub fn list_child_availability_statuses(req: ListChildAvailabilityStatusesReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListChildAvailabilityStatuses", method: "Resourcehealth/ListChildAvailabilityStatuses", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ResourceHealth/childAvailabilityStatuses")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("$$filter", distilled.told(req.filter)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailabilityStatusListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -597,6 +614,7 @@ pub fn list_child_resources(req: ListChildResourcesRequest) -> AvailabilityStatu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListChildResources", method: "Resourcehealth/ListChildResources", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ResourceHealth/childResources")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("$$filter", distilled.told(req.filter)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailabilityStatusListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -647,6 +665,7 @@ pub fn list_emerging_issues(req: ListEmergingIssuesRequest) -> EmergingIssueList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListEmergingIssues", method: "Resourcehealth/ListEmergingIssues", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/emergingIssues")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EmergingIssueListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -702,6 +721,7 @@ pub fn list_event_by_single_resource(req: ListEventBySingleResourceRequest) -> E
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListEventBySingleResource", method: "Resourcehealth/ListEventBySingleResource", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.ResourceHealth/events")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Events>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -760,6 +780,7 @@ pub fn list_event_by_subscription_id(req: ListEventBySubscriptionIdRequest) -> E
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListEventBySubscriptionId", method: "Resourcehealth/ListEventBySubscriptionId", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/events")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("$$filter", distilled.told(req.filter)), ("queryStartTime", distilled.told(req.query_start_time)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Events>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -816,6 +837,7 @@ pub fn list_event_by_tenant_id(req: ListEventByTenantIdRequest) -> Events
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListEventByTenantId", method: "Resourcehealth/ListEventByTenantId", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/events")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$filter", distilled.told(req.filter)), ("queryStartTime", distilled.told(req.query_start_time)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Events>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -866,6 +888,7 @@ pub fn list_metadata(req: ListMetadataRequest) -> MetadataEntityListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.ListMetadata", method: "Resourcehealth/ListMetadata", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/metadata")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MetadataEntityListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -915,6 +938,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     distilled.push_query(mut target, "api-version", "2026-07-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourcehealth.ListOperations", method: "Resourcehealth/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -938,6 +962,7 @@ pub fn security_advisory_impacted_resources_list_by_subscription_id_and_event_id
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.SecurityAdvisoryImpactedResourcesListBySubscriptionIdAndEventId", method: "Resourcehealth/SecurityAdvisoryImpactedResourcesListBySubscriptionIdAndEventId", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceHealth/events/{eventTrackingId}/listSecurityAdvisoryImpactedResources")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("eventTrackingId", distilled.to_value(req.event_tracking_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventImpactedResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -993,6 +1018,7 @@ pub fn security_advisory_impacted_resources_list_by_tenant_id_and_event_id(req: 
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-07-01")? }
     let op = described(distilled.Operation { name: "Resourcehealth.SecurityAdvisoryImpactedResourcesListByTenantIdAndEventId", method: "Resourcehealth/SecurityAdvisoryImpactedResourcesListByTenantIdAndEventId", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceHealth/events/{eventTrackingId}/listSecurityAdvisoryImpactedResources")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceHealth")), ("azure.event_tracking_id", .Str(req.event_tracking_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventTrackingId", distilled.to_value(req.event_tracking_id)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventImpactedResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

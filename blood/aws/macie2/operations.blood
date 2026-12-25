@@ -43,6 +43,7 @@ pub fn accept_invitation(req: AcceptInvitationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.AcceptInvitation", method: "Macie2/AcceptInvitation", system: "aws-api", attributes: [("url.template", .Str("/invitations/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_invitation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn batch_get_custom_data_identifiers(req: BatchGetCustomDataIdentifiersReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.BatchGetCustomDataIdentifiers", method: "Macie2/BatchGetCustomDataIdentifiers", system: "aws-api", attributes: [("url.template", .Str("/custom-data-identifiers/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_custom_data_identifiers_match(f) }, { res, mode => distilled.json_body<BatchGetCustomDataIdentifiersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn batch_update_automated_discovery_accounts(req: BatchUpdateAutomatedDiscov
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.BatchUpdateAutomatedDiscoveryAccounts", method: "Macie2/BatchUpdateAutomatedDiscoveryAccounts", system: "aws-api", attributes: [("url.template", .Str("/automated-discovery/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_automated_discovery_accounts_match(f) }, { res, mode => distilled.json_body<BatchUpdateAutomatedDiscoveryAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +189,7 @@ pub fn create_allow_list(req: CreateAllowListRequest) -> CreateAllowListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.CreateAllowList", method: "Macie2/CreateAllowList", system: "aws-api", attributes: [("url.template", .Str("/allow-lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_allow_list_match(f) }, { res, mode => distilled.json_body<CreateAllowListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +252,7 @@ pub fn create_classification_job(req: CreateClassificationJobRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.CreateClassificationJob", method: "Macie2/CreateClassificationJob", system: "aws-api", attributes: [("url.template", .Str("/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_classification_job_match(f) }, { res, mode => distilled.json_body<CreateClassificationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +312,7 @@ pub fn create_custom_data_identifier(req: CreateCustomDataIdentifierRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.CreateCustomDataIdentifier", method: "Macie2/CreateCustomDataIdentifier", system: "aws-api", attributes: [("url.template", .Str("/custom-data-identifiers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_data_identifier_match(f) }, { res, mode => distilled.json_body<CreateCustomDataIdentifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +370,7 @@ pub fn create_findings_filter(req: CreateFindingsFilterRequest) -> CreateFinding
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.CreateFindingsFilter", method: "Macie2/CreateFindingsFilter", system: "aws-api", attributes: [("url.template", .Str("/findingsfilters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_findings_filter_match(f) }, { res, mode => distilled.json_body<CreateFindingsFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -415,6 +422,7 @@ pub fn create_invitations(req: CreateInvitationsRequest) -> CreateInvitationsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.CreateInvitations", method: "Macie2/CreateInvitations", system: "aws-api", attributes: [("url.template", .Str("/invitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_invitations_match(f) }, { res, mode => distilled.json_body<CreateInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +472,7 @@ pub fn create_member(req: CreateMemberRequest) -> CreateMemberResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.CreateMember", method: "Macie2/CreateMember", system: "aws-api", attributes: [("url.template", .Str("/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_member_match(f) }, { res, mode => distilled.json_body<CreateMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +521,7 @@ pub fn create_sample_findings(req: CreateSampleFindingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.CreateSampleFindings", method: "Macie2/CreateSampleFindings", system: "aws-api", attributes: [("url.template", .Str("/findings/sample"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sample_findings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +570,7 @@ pub fn decline_invitations(req: DeclineInvitationsRequest) -> DeclineInvitations
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DeclineInvitations", method: "Macie2/DeclineInvitations", system: "aws-api", attributes: [("url.template", .Str("/invitations/decline"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => decline_invitations_match(f) }, { res, mode => distilled.json_body<DeclineInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -602,6 +613,7 @@ pub fn delete_allow_list(req: DeleteAllowListRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DeleteAllowList", method: "Macie2/DeleteAllowList", system: "aws-api", attributes: [("url.template", .Str("/allow-lists/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("ignoreJobChecks", distilled.told(req.ignore_job_checks))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_allow_list_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -643,6 +655,7 @@ pub fn delete_custom_data_identifier(req: DeleteCustomDataIdentifierRequest) -> 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DeleteCustomDataIdentifier", method: "Macie2/DeleteCustomDataIdentifier", system: "aws-api", attributes: [("url.template", .Str("/custom-data-identifiers/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_data_identifier_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -686,6 +699,7 @@ pub fn delete_findings_filter(req: DeleteFindingsFilterRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DeleteFindingsFilter", method: "Macie2/DeleteFindingsFilter", system: "aws-api", attributes: [("url.template", .Str("/findingsfilters/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_findings_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -734,6 +748,7 @@ pub fn delete_invitations(req: DeleteInvitationsRequest) -> DeleteInvitationsRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DeleteInvitations", method: "Macie2/DeleteInvitations", system: "aws-api", attributes: [("url.template", .Str("/invitations/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_invitations_match(f) }, { res, mode => distilled.json_body<DeleteInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -777,6 +792,7 @@ pub fn delete_member(req: DeleteMemberRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DeleteMember", method: "Macie2/DeleteMember", system: "aws-api", attributes: [("url.template", .Str("/members/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +845,7 @@ pub fn describe_buckets(req: DescribeBucketsRequest) -> DescribeBucketsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DescribeBuckets", method: "Macie2/DescribeBuckets", system: "aws-api", attributes: [("url.template", .Str("/datasources/s3"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_buckets_match(f) }, { res, mode => distilled.json_body<DescribeBucketsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -906,6 +923,7 @@ pub fn describe_classification_job(req: DescribeClassificationJobRequest) -> Des
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DescribeClassificationJob", method: "Macie2/DescribeClassificationJob", system: "aws-api", attributes: [("url.template", .Str("/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_classification_job_match(f) }, { res, mode => distilled.json_body<DescribeClassificationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -948,6 +966,7 @@ pub fn describe_organization_configuration(req: DescribeOrganizationConfiguratio
     let target: str = "/admin/configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DescribeOrganizationConfiguration", method: "Macie2/DescribeOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/admin/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_organization_configuration_match(f) }, { res, mode => distilled.json_body<DescribeOrganizationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1009,7 @@ pub fn disable_macie(req: DisableMacieRequest) -> ()
     let target: str = "/macie"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DisableMacie", method: "Macie2/DisableMacie", system: "aws-api", attributes: [("url.template", .Str("/macie"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_macie_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1054,7 @@ pub fn disable_organization_admin_account(req: DisableOrganizationAdminAccountRe
     distilled.push_query(mut target, "adminAccountId", req.admin_account_id)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DisableOrganizationAdminAccount", method: "Macie2/DisableOrganizationAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("adminAccountId", distilled.to_value(req.admin_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_organization_admin_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1097,7 @@ pub fn disassociate_from_administrator_account(req: DisassociateFromAdministrato
     let target: str = "/administrator/disassociate"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DisassociateFromAdministratorAccount", method: "Macie2/DisassociateFromAdministratorAccount", system: "aws-api", attributes: [("url.template", .Str("/administrator/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_from_administrator_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1143,7 @@ pub fn disassociate_from_master_account(req: DisassociateFromMasterAccountReques
     let target: str = "/master/disassociate"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DisassociateFromMasterAccount", method: "Macie2/DisassociateFromMasterAccount", system: "aws-api", attributes: [("url.template", .Str("/master/disassociate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_from_master_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1164,6 +1187,7 @@ pub fn disassociate_member(req: DisassociateMemberRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.DisassociateMember", method: "Macie2/DisassociateMember", system: "aws-api", attributes: [("url.template", .Str("/members/disassociate/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_member_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1239,7 @@ pub fn enable_macie(req: EnableMacieRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.EnableMacie", method: "Macie2/EnableMacie", system: "aws-api", attributes: [("url.template", .Str("/macie"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_macie_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1291,7 @@ pub fn enable_organization_admin_account(req: EnableOrganizationAdminAccountRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.EnableOrganizationAdminAccount", method: "Macie2/EnableOrganizationAdminAccount", system: "aws-api", attributes: [("url.template", .Str("/admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_organization_admin_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1308,6 +1334,7 @@ pub fn get_administrator_account(req: GetAdministratorAccountRequest) -> GetAdmi
     let target: str = "/administrator"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetAdministratorAccount", method: "Macie2/GetAdministratorAccount", system: "aws-api", attributes: [("url.template", .Str("/administrator"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_administrator_account_match(f) }, { res, mode => distilled.json_body<GetAdministratorAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1374,7 @@ pub fn get_allow_list(req: GetAllowListRequest) -> GetAllowListResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetAllowList", method: "Macie2/GetAllowList", system: "aws-api", attributes: [("url.template", .Str("/allow-lists/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_allow_list_match(f) }, { res, mode => distilled.json_body<GetAllowListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1382,6 +1410,7 @@ pub fn get_automated_discovery_configuration(req: GetAutomatedDiscoveryConfigura
     let target: str = "/automated-discovery/configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetAutomatedDiscoveryConfiguration", method: "Macie2/GetAutomatedDiscoveryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/automated-discovery/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automated_discovery_configuration_match(f) }, { res, mode => distilled.json_body<GetAutomatedDiscoveryConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1428,6 +1457,7 @@ pub fn get_bucket_statistics(req: GetBucketStatisticsRequest) -> GetBucketStatis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetBucketStatistics", method: "Macie2/GetBucketStatistics", system: "aws-api", attributes: [("url.template", .Str("/datasources/s3/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bucket_statistics_match(f) }, { res, mode => distilled.json_body<GetBucketStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1470,6 +1500,7 @@ pub fn get_classification_export_configuration(req: GetClassificationExportConfi
     let target: str = "/classification-export-configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetClassificationExportConfiguration", method: "Macie2/GetClassificationExportConfiguration", system: "aws-api", attributes: [("url.template", .Str("/classification-export-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_classification_export_configuration_match(f) }, { res, mode => distilled.json_body<GetClassificationExportConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1509,6 +1540,7 @@ pub fn get_classification_scope(req: GetClassificationScopeRequest) -> GetClassi
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetClassificationScope", method: "Macie2/GetClassificationScope", system: "aws-api", attributes: [("url.template", .Str("/classification-scopes/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_classification_scope_match(f) }, { res, mode => distilled.json_body<GetClassificationScopeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1582,7 @@ pub fn get_custom_data_identifier(req: GetCustomDataIdentifierRequest) -> GetCus
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetCustomDataIdentifier", method: "Macie2/GetCustomDataIdentifier", system: "aws-api", attributes: [("url.template", .Str("/custom-data-identifiers/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_data_identifier_match(f) }, { res, mode => distilled.json_body<GetCustomDataIdentifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1599,6 +1632,7 @@ pub fn get_findings(req: GetFindingsRequest) -> GetFindingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetFindings", method: "Macie2/GetFindings", system: "aws-api", attributes: [("url.template", .Str("/findings/describe"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_findings_match(f) }, { res, mode => distilled.json_body<GetFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1676,7 @@ pub fn get_findings_filter(req: GetFindingsFilterRequest) -> GetFindingsFilterRe
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetFindingsFilter", method: "Macie2/GetFindingsFilter", system: "aws-api", attributes: [("url.template", .Str("/findingsfilters/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_findings_filter_match(f) }, { res, mode => distilled.json_body<GetFindingsFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1684,6 +1719,7 @@ pub fn get_findings_publication_configuration(req: GetFindingsPublicationConfigu
     let target: str = "/findings-publication-configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetFindingsPublicationConfiguration", method: "Macie2/GetFindingsPublicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/findings-publication-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_findings_publication_configuration_match(f) }, { res, mode => distilled.json_body<GetFindingsPublicationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1735,6 +1771,7 @@ pub fn get_finding_statistics(req: GetFindingStatisticsRequest) -> GetFindingSta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetFindingStatistics", method: "Macie2/GetFindingStatistics", system: "aws-api", attributes: [("url.template", .Str("/findings/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_finding_statistics_match(f) }, { res, mode => distilled.json_body<GetFindingStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1778,6 +1815,7 @@ pub fn get_invitations_count(req: GetInvitationsCountRequest) -> GetInvitationsC
     let target: str = "/invitations/count"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetInvitationsCount", method: "Macie2/GetInvitationsCount", system: "aws-api", attributes: [("url.template", .Str("/invitations/count"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invitations_count_match(f) }, { res, mode => distilled.json_body<GetInvitationsCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1858,7 @@ pub fn get_macie_session(req: GetMacieSessionRequest) -> GetMacieSessionResponse
     let target: str = "/macie"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetMacieSession", method: "Macie2/GetMacieSession", system: "aws-api", attributes: [("url.template", .Str("/macie"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_macie_session_match(f) }, { res, mode => distilled.json_body<GetMacieSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1864,6 +1903,7 @@ pub fn get_master_account(req: GetMasterAccountRequest) -> GetMasterAccountRespo
     let target: str = "/master"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetMasterAccount", method: "Macie2/GetMasterAccount", system: "aws-api", attributes: [("url.template", .Str("/master"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_master_account_match(f) }, { res, mode => distilled.json_body<GetMasterAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1908,6 +1948,7 @@ pub fn get_member(req: GetMemberRequest) -> GetMemberResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetMember", method: "Macie2/GetMember", system: "aws-api", attributes: [("url.template", .Str("/members/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_member_match(f) }, { res, mode => distilled.json_body<GetMemberResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1950,6 +1991,7 @@ pub fn get_resource_profile(req: GetResourceProfileRequest) -> GetResourceProfil
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetResourceProfile", method: "Macie2/GetResourceProfile", system: "aws-api", attributes: [("url.template", .Str("/resource-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_profile_match(f) }, { res, mode => distilled.json_body<GetResourceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1986,6 +2028,7 @@ pub fn get_reveal_configuration(req: GetRevealConfigurationRequest) -> GetReveal
     let target: str = "/reveal-configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetRevealConfiguration", method: "Macie2/GetRevealConfiguration", system: "aws-api", attributes: [("url.template", .Str("/reveal-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_reveal_configuration_match(f) }, { res, mode => distilled.json_body<GetRevealConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2025,6 +2068,7 @@ pub fn get_sensitive_data_occurrences(req: GetSensitiveDataOccurrencesRequest) -
     target.push("/reveal")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetSensitiveDataOccurrences", method: "Macie2/GetSensitiveDataOccurrences", system: "aws-api", attributes: [("url.template", .Str("/findings/{findingId}/reveal"))] })
+    if distilled.Telemetry.verbose() { op.tell([("findingId", distilled.to_value(req.finding_id))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => get_sensitive_data_occurrences_match(f) }, { res, mode => distilled.json_body<GetSensitiveDataOccurrencesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2062,6 +2106,7 @@ pub fn get_sensitive_data_occurrences_availability(req: GetSensitiveDataOccurren
     target.push("/reveal/availability")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetSensitiveDataOccurrencesAvailability", method: "Macie2/GetSensitiveDataOccurrencesAvailability", system: "aws-api", attributes: [("url.template", .Str("/findings/{findingId}/reveal/availability"))] })
+    if distilled.Telemetry.verbose() { op.tell([("findingId", distilled.to_value(req.finding_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sensitive_data_occurrences_availability_match(f) }, { res, mode => distilled.json_body<GetSensitiveDataOccurrencesAvailabilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2098,6 +2143,7 @@ pub fn get_sensitivity_inspection_template(req: GetSensitivityInspectionTemplate
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetSensitivityInspectionTemplate", method: "Macie2/GetSensitivityInspectionTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates/sensitivity-inspections/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sensitivity_inspection_template_match(f) }, { res, mode => distilled.json_body<GetSensitivityInspectionTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2148,6 +2194,7 @@ pub fn get_usage_statistics(req: GetUsageStatisticsRequest) -> GetUsageStatistic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetUsageStatistics", method: "Macie2/GetUsageStatistics", system: "aws-api", attributes: [("url.template", .Str("/usage/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_statistics_match(f) }, { res, mode => distilled.json_body<GetUsageStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2227,6 +2274,7 @@ pub fn get_usage_totals(req: GetUsageTotalsRequest) -> GetUsageTotalsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.GetUsageTotals", method: "Macie2/GetUsageTotals", system: "aws-api", attributes: [("url.template", .Str("/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("timeRange", distilled.told(req.time_range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_usage_totals_match(f) }, { res, mode => distilled.json_body<GetUsageTotalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2269,6 +2317,7 @@ pub fn list_allow_lists(req: ListAllowListsRequest) -> ListAllowListsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListAllowLists", method: "Macie2/ListAllowLists", system: "aws-api", attributes: [("url.template", .Str("/allow-lists"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_allow_lists_match(f) }, { res, mode => distilled.json_body<ListAllowListsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2347,6 +2396,7 @@ pub fn list_automated_discovery_accounts(req: ListAutomatedDiscoveryAccountsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListAutomatedDiscoveryAccounts", method: "Macie2/ListAutomatedDiscoveryAccounts", system: "aws-api", attributes: [("url.template", .Str("/automated-discovery/accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountIds", distilled.told(req.account_ids)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_automated_discovery_accounts_match(f) }, { res, mode => distilled.json_body<ListAutomatedDiscoveryAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2430,6 +2480,7 @@ pub fn list_classification_jobs(req: ListClassificationJobsRequest) -> ListClass
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListClassificationJobs", method: "Macie2/ListClassificationJobs", system: "aws-api", attributes: [("url.template", .Str("/jobs/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_classification_jobs_match(f) }, { res, mode => distilled.json_body<ListClassificationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2506,6 +2557,7 @@ pub fn list_classification_scopes(req: ListClassificationScopesRequest) -> ListC
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListClassificationScopes", method: "Macie2/ListClassificationScopes", system: "aws-api", attributes: [("url.template", .Str("/classification-scopes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_classification_scopes_match(f) }, { res, mode => distilled.json_body<ListClassificationScopesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2586,6 +2638,7 @@ pub fn list_custom_data_identifiers(req: ListCustomDataIdentifiersRequest) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListCustomDataIdentifiers", method: "Macie2/ListCustomDataIdentifiers", system: "aws-api", attributes: [("url.template", .Str("/custom-data-identifiers/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_data_identifiers_match(f) }, { res, mode => distilled.json_body<ListCustomDataIdentifiersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2671,6 +2724,7 @@ pub fn list_findings(req: ListFindingsRequest) -> ListFindingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListFindings", method: "Macie2/ListFindings", system: "aws-api", attributes: [("url.template", .Str("/findings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_findings_match(f) }, { res, mode => distilled.json_body<ListFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2753,6 +2807,7 @@ pub fn list_findings_filters(req: ListFindingsFiltersRequest) -> ListFindingsFil
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListFindingsFilters", method: "Macie2/ListFindingsFilters", system: "aws-api", attributes: [("url.template", .Str("/findingsfilters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_findings_filters_match(f) }, { res, mode => distilled.json_body<ListFindingsFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2836,6 +2891,7 @@ pub fn list_invitations(req: ListInvitationsRequest) -> ListInvitationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListInvitations", method: "Macie2/ListInvitations", system: "aws-api", attributes: [("url.template", .Str("/invitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_invitations_match(f) }, { res, mode => distilled.json_body<ListInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2900,6 +2956,7 @@ pub fn list_managed_data_identifiers(req: ListManagedDataIdentifiersRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListManagedDataIdentifiers", method: "Macie2/ListManagedDataIdentifiers", system: "aws-api", attributes: [("url.template", .Str("/managed-data-identifiers/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListManagedDataIdentifiersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -2977,6 +3034,7 @@ pub fn list_members(req: ListMembersRequest) -> ListMembersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListMembers", method: "Macie2/ListMembers", system: "aws-api", attributes: [("url.template", .Str("/members"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("onlyAssociated", distilled.told(req.only_associated))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_members_match(f) }, { res, mode => distilled.json_body<ListMembersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3060,6 +3118,7 @@ pub fn list_organization_admin_accounts(req: ListOrganizationAdminAccountsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListOrganizationAdminAccounts", method: "Macie2/ListOrganizationAdminAccounts", system: "aws-api", attributes: [("url.template", .Str("/admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_admin_accounts_match(f) }, { res, mode => distilled.json_body<ListOrganizationAdminAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3137,6 +3196,7 @@ pub fn list_resource_profile_artifacts(req: ListResourceProfileArtifactsRequest)
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListResourceProfileArtifacts", method: "Macie2/ListResourceProfileArtifacts", system: "aws-api", attributes: [("url.template", .Str("/resource-profiles/artifacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_profile_artifacts_match(f) }, { res, mode => distilled.json_body<ListResourceProfileArtifactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3217,6 +3277,7 @@ pub fn list_resource_profile_detections(req: ListResourceProfileDetectionsReques
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListResourceProfileDetections", method: "Macie2/ListResourceProfileDetections", system: "aws-api", attributes: [("url.template", .Str("/resource-profiles/detections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_profile_detections_match(f) }, { res, mode => distilled.json_body<ListResourceProfileDetectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3295,6 +3356,7 @@ pub fn list_sensitivity_inspection_templates(req: ListSensitivityInspectionTempl
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListSensitivityInspectionTemplates", method: "Macie2/ListSensitivityInspectionTemplates", system: "aws-api", attributes: [("url.template", .Str("/templates/sensitivity-inspections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sensitivity_inspection_templates_match(f) }, { res, mode => distilled.json_body<ListSensitivityInspectionTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3351,6 +3413,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.ListTagsForResource", method: "Macie2/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3390,6 +3453,7 @@ pub fn put_classification_export_configuration(req: PutClassificationExportConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.PutClassificationExportConfiguration", method: "Macie2/PutClassificationExportConfiguration", system: "aws-api", attributes: [("url.template", .Str("/classification-export-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_classification_export_configuration_match(f) }, { res, mode => distilled.json_body<PutClassificationExportConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3440,6 +3504,7 @@ pub fn put_findings_publication_configuration(req: PutFindingsPublicationConfigu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.PutFindingsPublicationConfiguration", method: "Macie2/PutFindingsPublicationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/findings-publication-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_findings_publication_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3492,6 +3557,7 @@ pub fn search_resources(req: SearchResourcesRequest) -> SearchResourcesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.SearchResources", method: "Macie2/SearchResources", system: "aws-api", attributes: [("url.template", .Str("/datasources/search-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_resources_match(f) }, { res, mode => distilled.json_body<SearchResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3557,6 +3623,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.TagResource", method: "Macie2/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3600,6 +3667,7 @@ pub fn test_custom_data_identifier(req: TestCustomDataIdentifierRequest) -> Test
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.TestCustomDataIdentifier", method: "Macie2/TestCustomDataIdentifier", system: "aws-api", attributes: [("url.template", .Str("/custom-data-identifiers/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_custom_data_identifier_match(f) }, { res, mode => distilled.json_body<TestCustomDataIdentifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3625,6 +3693,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UntagResource", method: "Macie2/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -3663,6 +3732,7 @@ pub fn update_allow_list(req: UpdateAllowListRequest) -> UpdateAllowListResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateAllowList", method: "Macie2/UpdateAllowList", system: "aws-api", attributes: [("url.template", .Str("/allow-lists/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_allow_list_match(f) }, { res, mode => distilled.json_body<UpdateAllowListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3705,6 +3775,7 @@ pub fn update_automated_discovery_configuration(req: UpdateAutomatedDiscoveryCon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateAutomatedDiscoveryConfiguration", method: "Macie2/UpdateAutomatedDiscoveryConfiguration", system: "aws-api", attributes: [("url.template", .Str("/automated-discovery/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_automated_discovery_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3751,6 +3822,7 @@ pub fn update_classification_job(req: UpdateClassificationJobRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateClassificationJob", method: "Macie2/UpdateClassificationJob", system: "aws-api", attributes: [("url.template", .Str("/jobs/{jobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_classification_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3796,6 +3868,7 @@ pub fn update_classification_scope(req: UpdateClassificationScopeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateClassificationScope", method: "Macie2/UpdateClassificationScope", system: "aws-api", attributes: [("url.template", .Str("/classification-scopes/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_classification_scope_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3849,6 +3922,7 @@ pub fn update_findings_filter(req: UpdateFindingsFilterRequest) -> UpdateFinding
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateFindingsFilter", method: "Macie2/UpdateFindingsFilter", system: "aws-api", attributes: [("url.template", .Str("/findingsfilters/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_findings_filter_match(f) }, { res, mode => distilled.json_body<UpdateFindingsFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3899,6 +3973,7 @@ pub fn update_macie_session(req: UpdateMacieSessionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateMacieSession", method: "Macie2/UpdateMacieSession", system: "aws-api", attributes: [("url.template", .Str("/macie"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_macie_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3948,6 +4023,7 @@ pub fn update_member_session(req: UpdateMemberSessionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateMemberSession", method: "Macie2/UpdateMemberSession", system: "aws-api", attributes: [("url.template", .Str("/macie/members/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_member_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3996,6 +4072,7 @@ pub fn update_organization_configuration(req: UpdateOrganizationConfigurationReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateOrganizationConfiguration", method: "Macie2/UpdateOrganizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/admin/configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4043,6 +4120,7 @@ pub fn update_resource_profile(req: UpdateResourceProfileRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateResourceProfile", method: "Macie2/UpdateResourceProfile", system: "aws-api", attributes: [("url.template", .Str("/resource-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4089,6 +4167,7 @@ pub fn update_resource_profile_detections(req: UpdateResourceProfileDetectionsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateResourceProfileDetections", method: "Macie2/UpdateResourceProfileDetections", system: "aws-api", attributes: [("url.template", .Str("/resource-profiles/detections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_profile_detections_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4132,6 +4211,7 @@ pub fn update_reveal_configuration(req: UpdateRevealConfigurationRequest) -> Upd
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateRevealConfiguration", method: "Macie2/UpdateRevealConfiguration", system: "aws-api", attributes: [("url.template", .Str("/reveal-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_reveal_configuration_match(f) }, { res, mode => distilled.json_body<UpdateRevealConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4176,6 +4256,7 @@ pub fn update_sensitivity_inspection_template(req: UpdateSensitivityInspectionTe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Macie2.UpdateSensitivityInspectionTemplate", method: "Macie2/UpdateSensitivityInspectionTemplate", system: "aws-api", attributes: [("url.template", .Str("/templates/sensitivity-inspections/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sensitivity_inspection_template_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

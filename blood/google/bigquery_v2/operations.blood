@@ -40,6 +40,7 @@ pub fn batch_delete_row_access_policies(req: BatchDeleteRowAccessPoliciesRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.BatchDeleteRowAccessPolicies", method: "bigquery/BatchDeleteRowAccessPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}/rowAccessPolicies:batchDelete")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("datasetId", distilled.to_value(req.dataset_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_delete_row_access_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn cancel_jobs(req: CancelJobsRequest) -> JobCancelResponse
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Bigquery.CancelJobs", method: "bigquery/CancelJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/jobs/{+jobId}/cancel")), ("gcp.job_id", .Str(req.job_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("jobId", distilled.to_value(req.job_id)), ("location", distilled.told(req.location)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_jobs_match(f) }, { res, mode => distilled.json_body<JobCancelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn delete_datasets(req: DeleteDatasetsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquery.DeleteDatasets", method: "bigquery/DeleteDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("deleteContents", distilled.told(req.delete_contents)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_datasets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn delete_jobs(req: DeleteJobsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquery.DeleteJobs", method: "bigquery/DeleteJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/jobs/{+jobId}/delete")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("jobId", distilled.to_value(req.job_id)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +202,7 @@ pub fn delete_models(req: DeleteModelsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquery.DeleteModels", method: "bigquery/DeleteModels", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/models/{+modelId}")), ("gcp.model_id", .Str(req.model_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("modelId", distilled.to_value(req.model_id)), ("projectId", distilled.to_value(req.project_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_models_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -235,6 +240,7 @@ pub fn delete_routines(req: DeleteRoutinesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquery.DeleteRoutines", method: "bigquery/DeleteRoutines", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/routines/{+routineId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.routine_id", .Str(req.routine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("datasetId", distilled.to_value(req.dataset_id)), ("routineId", distilled.to_value(req.routine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_routines_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +283,7 @@ pub fn delete_row_access_policies(req: DeleteRowAccessPoliciesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquery.DeleteRowAccessPolicies", method: "bigquery/DeleteRowAccessPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}/rowAccessPolicies/{+policyId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.policy_id", .Str(req.policy_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("policyId", distilled.to_value(req.policy_id)), ("datasetId", distilled.to_value(req.dataset_id)), ("force", distilled.told(req.force)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_row_access_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +322,7 @@ pub fn delete_tables(req: DeleteTablesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Bigquery.DeleteTables", method: "bigquery/DeleteTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.table_id", .Str(req.table_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("tableId", distilled.to_value(req.table_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tables_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -354,6 +362,7 @@ pub fn get_datasets(req: GetDatasetsRequest) -> Dataset
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.GetDatasets", method: "bigquery/GetDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetView", distilled.told(req.dataset_view)), ("datasetId", distilled.to_value(req.dataset_id)), ("accessPolicyVersion", distilled.told(req.access_policy_version)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_datasets_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -392,6 +401,7 @@ pub fn get_iam_policy_routines(req: GetIamPolicyRoutinesRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.GetIamPolicyRoutines", method: "bigquery/GetIamPolicyRoutines", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_routines_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +442,7 @@ pub fn get_iam_policy_row_access_policies(req: GetIamPolicyRowAccessPoliciesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.GetIamPolicyRowAccessPolicies", method: "bigquery/GetIamPolicyRowAccessPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_row_access_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +483,7 @@ pub fn get_iam_policy_tables(req: GetIamPolicyTablesRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.GetIamPolicyTables", method: "bigquery/GetIamPolicyTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_tables_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +523,7 @@ pub fn get_jobs(req: GetJobsRequest) -> Job
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.GetJobs", method: "bigquery/GetJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/jobs/{+jobId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("jobId", distilled.to_value(req.job_id)), ("location", distilled.told(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +557,7 @@ pub fn get_models(req: GetModelsRequest) -> Model
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.GetModels", method: "bigquery/GetModels", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/models/{+modelId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.model_id", .Str(req.model_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("modelId", distilled.to_value(req.model_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_models_match(f) }, { res, mode => distilled.json_body<Model>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +613,7 @@ pub fn get_query_results_jobs(req: GetQueryResultsJobsRequest) -> GetQueryResult
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.GetQueryResultsJobs", method: "bigquery/GetQueryResultsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/queries/{+jobId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("formatOptions.useInt64Timestamp", distilled.told(req.format_options_use_int64_timestamp)), ("location", distilled.told(req.location)), ("projectId", distilled.to_value(req.project_id)), ("formatOptions.timestampOutputFormat", distilled.told(req.format_options_timestamp_output_format)), ("timeoutMs", distilled.told(req.timeout_ms)), ("maxResults", distilled.told(req.max_results)), ("startIndex", distilled.told(req.start_index)), ("pageToken", distilled.told(req.page_token)), ("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_results_jobs_match(f) }, { res, mode => distilled.json_body<GetQueryResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +650,7 @@ pub fn get_routines(req: GetRoutinesRequest) -> Routine
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.GetRoutines", method: "bigquery/GetRoutines", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/routines/{+routineId}")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.routine_id", .Str(req.routine_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("routineId", distilled.to_value(req.routine_id)), ("readMask", distilled.told(req.read_mask)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_routines_match(f) }, { res, mode => distilled.json_body<Routine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +686,7 @@ pub fn get_row_access_policies(req: GetRowAccessPoliciesRequest) -> RowAccessPol
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.GetRowAccessPolicies", method: "bigquery/GetRowAccessPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}/rowAccessPolicies/{+policyId}")), ("gcp.policy_id", .Str(req.policy_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.table_id", .Str(req.table_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("policyId", distilled.to_value(req.policy_id)), ("projectId", distilled.to_value(req.project_id)), ("tableId", distilled.to_value(req.table_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_row_access_policies_match(f) }, { res, mode => distilled.json_body<RowAccessPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -702,6 +719,7 @@ pub fn get_service_account_projects(req: GetServiceAccountProjectsRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.GetServiceAccountProjects", method: "bigquery/GetServiceAccountProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/serviceAccount")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_account_projects_match(f) }, { res, mode => distilled.json_body<GetServiceAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -742,6 +760,7 @@ pub fn get_tables(req: GetTablesRequest) -> Table
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.GetTables", method: "bigquery/GetTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}")), ("gcp.table_id", .Str(req.table_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tableId", distilled.to_value(req.table_id)), ("datasetId", distilled.to_value(req.dataset_id)), ("projectId", distilled.to_value(req.project_id)), ("selectedFields", distilled.told(req.selected_fields)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -791,6 +810,7 @@ pub fn insert_all_tabledata(req: InsertAllTabledataRequest) -> TableDataInsertAl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.InsertAllTabledata", method: "bigquery/InsertAllTabledata", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}/insertAll")), ("gcp.table_id", .Str(req.table_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tableId", distilled.to_value(req.table_id)), ("projectId", distilled.to_value(req.project_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_all_tabledata_match(f) }, { res, mode => distilled.json_body<TableDataInsertAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +886,7 @@ pub fn insert_datasets(req: InsertDatasetsRequest) -> Dataset
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.InsertDatasets", method: "bigquery/InsertDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("accessPolicyVersion", distilled.told(req.access_policy_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_datasets_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +952,7 @@ pub fn insert_jobs(req: InsertJobsRequest) -> Job
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://bigquery.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Bigquery.InsertJobs", method: "bigquery/InsertJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/jobs")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +999,7 @@ pub fn insert_jobs_open(req: InsertJobsRequest, file: distilled.SessionFile) -> 
     media_target.push("/jobs")
     call = distilled.open_session_call(mut to, call, media_target, "https://bigquery.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Bigquery.InsertJobs", method: "bigquery/InsertJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/jobs")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_jobs_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1056,6 +1079,7 @@ pub fn insert_routines(req: InsertRoutinesRequest) -> Routine
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.InsertRoutines", method: "bigquery/InsertRoutines", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/routines")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_routines_match(f) }, { res, mode => distilled.json_body<Routine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1106,6 +1130,7 @@ pub fn insert_row_access_policies(req: InsertRowAccessPoliciesRequest) -> RowAcc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.InsertRowAccessPolicies", method: "bigquery/InsertRowAccessPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}/rowAccessPolicies")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("datasetId", distilled.to_value(req.dataset_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_row_access_policies_match(f) }, { res, mode => distilled.json_body<RowAccessPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1200,6 +1225,7 @@ pub fn insert_tables(req: InsertTablesRequest) -> Table
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.InsertTables", method: "bigquery/InsertTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1246,6 +1272,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> DatasetList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.ListDatasets", method: "bigquery/ListDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("all", distilled.told(req.r#all)), ("maxResults", distilled.told(req.max_results)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<DatasetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1349,7 @@ pub fn list_jobs(req: ListJobsRequest) -> JobList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.ListJobs", method: "bigquery/ListJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/jobs")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projection", distilled.told(req.projection)), ("allUsers", distilled.told(req.all_users)), ("parentJobId", distilled.told(req.parent_job_id)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("stateFilter", distilled.told(req.state_filter)), ("maxCreationTime", distilled.told(req.max_creation_time)), ("projectId", distilled.to_value(req.project_id)), ("minCreationTime", distilled.told(req.min_creation_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<JobList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1377,6 +1405,7 @@ pub fn list_models(req: ListModelsRequest) -> ListModelsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.ListModels", method: "bigquery/ListModels", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/models")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("pageToken", distilled.told(req.page_token)), ("projectId", distilled.to_value(req.project_id)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_models_match(f) }, { res, mode => distilled.json_body<ListModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1432,6 +1461,7 @@ pub fn list_projects(req: ListProjectsRequest) -> ProjectList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.ListProjects", method: "bigquery/ListProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_match(f) }, { res, mode => distilled.json_body<ProjectList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1492,6 +1522,7 @@ pub fn list_routines(req: ListRoutinesRequest) -> ListRoutinesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.ListRoutines", method: "bigquery/ListRoutines", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/routines")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("filter", distilled.told(req.filter)), ("readMask", distilled.told(req.read_mask)), ("pageToken", distilled.told(req.page_token)), ("projectId", distilled.to_value(req.project_id)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_routines_match(f) }, { res, mode => distilled.json_body<ListRoutinesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1548,6 +1579,7 @@ pub fn list_row_access_policies(req: ListRowAccessPoliciesRequest) -> ListRowAcc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.ListRowAccessPolicies", method: "bigquery/ListRowAccessPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}/rowAccessPolicies")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.table_id", .Str(req.table_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("projectId", distilled.to_value(req.project_id)), ("tableId", distilled.to_value(req.table_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_row_access_policies_match(f) }, { res, mode => distilled.json_body<ListRowAccessPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1648,7 @@ pub fn list_tabledata(req: ListTabledataRequest) -> TableDataList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.ListTabledata", method: "bigquery/ListTabledata", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}/data")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.table_id", .Str(req.table_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("selectedFields", distilled.told(req.selected_fields)), ("formatOptions.timestampOutputFormat", distilled.told(req.format_options_timestamp_output_format)), ("formatOptions.useInt64Timestamp", distilled.told(req.format_options_use_int64_timestamp)), ("projectId", distilled.to_value(req.project_id)), ("tableId", distilled.to_value(req.table_id)), ("datasetId", distilled.to_value(req.dataset_id)), ("maxResults", distilled.told(req.max_results)), ("startIndex", distilled.told(req.start_index))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tabledata_match(f) }, { res, mode => distilled.json_body<TableDataList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1654,6 +1687,7 @@ pub fn list_tables(req: ListTablesRequest) -> TableList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Bigquery.ListTables", method: "bigquery/ListTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("datasetId", distilled.to_value(req.dataset_id)), ("pageToken", distilled.told(req.page_token)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tables_match(f) }, { res, mode => distilled.json_body<TableList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1784,7 @@ pub fn patch_datasets(req: PatchDatasetsRequest) -> Dataset
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.PatchDatasets", method: "bigquery/PatchDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("accessPolicyVersion", distilled.told(req.access_policy_version)), ("projectId", distilled.to_value(req.project_id)), ("updateMode", distilled.told(req.update_mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_datasets_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1813,6 +1848,7 @@ pub fn patch_models(req: PatchModelsRequest) -> Model
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.PatchModels", method: "bigquery/PatchModels", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/models/{+modelId}")), ("gcp.model_id", .Str(req.model_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("modelId", distilled.to_value(req.model_id)), ("projectId", distilled.to_value(req.project_id)), ("datasetId", distilled.to_value(req.dataset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_models_match(f) }, { res, mode => distilled.json_body<Model>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1913,6 +1949,7 @@ pub fn patch_tables(req: PatchTablesRequest) -> Table
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.PatchTables", method: "bigquery/PatchTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}")), ("gcp.table_id", .Str(req.table_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("tableId", distilled.to_value(req.table_id)), ("datasetId", distilled.to_value(req.dataset_id)), ("projectId", distilled.to_value(req.project_id)), ("autodetect_schema", distilled.told(req.autodetect_schema))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1984,6 +2021,7 @@ pub fn query_jobs(req: QueryJobsRequest) -> QueryResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.QueryJobs", method: "bigquery/QueryJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/queries")), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_jobs_match(f) }, { res, mode => distilled.json_body<QueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2025,6 +2063,7 @@ pub fn set_iam_policy_routines(req: SetIamPolicyRoutinesRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.SetIamPolicyRoutines", method: "bigquery/SetIamPolicyRoutines", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_routines_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2066,6 +2105,7 @@ pub fn set_iam_policy_tables(req: SetIamPolicyTablesRequest) -> Policy
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.SetIamPolicyTables", method: "bigquery/SetIamPolicyTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_tables_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2148,7 @@ pub fn test_iam_permissions_routines(req: TestIamPermissionsRoutinesRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.TestIamPermissionsRoutines", method: "bigquery/TestIamPermissionsRoutines", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_routines_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2150,6 +2191,7 @@ pub fn test_iam_permissions_row_access_policies(req: TestIamPermissionsRowAccess
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.TestIamPermissionsRowAccessPolicies", method: "bigquery/TestIamPermissionsRowAccessPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_row_access_policies_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2192,6 +2234,7 @@ pub fn test_iam_permissions_tables(req: TestIamPermissionsTablesRequest) -> Test
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.TestIamPermissionsTables", method: "bigquery/TestIamPermissionsTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_tables_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2236,6 +2279,7 @@ pub fn undelete_datasets(req: UndeleteDatasetsRequest) -> Dataset
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.UndeleteDatasets", method: "bigquery/UndeleteDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}:undelete")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_datasets_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2317,6 +2361,7 @@ pub fn update_datasets(req: UpdateDatasetsRequest) -> Dataset
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.UpdateDatasets", method: "bigquery/UpdateDatasets", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accessPolicyVersion", distilled.told(req.access_policy_version)), ("datasetId", distilled.to_value(req.dataset_id)), ("updateMode", distilled.told(req.update_mode)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_datasets_match(f) }, { res, mode => distilled.json_body<Dataset>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2380,6 +2425,7 @@ pub fn update_routines(req: UpdateRoutinesRequest) -> Routine
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.UpdateRoutines", method: "bigquery/UpdateRoutines", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/routines/{+routineId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.routine_id", .Str(req.routine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("datasetId", distilled.to_value(req.dataset_id)), ("routineId", distilled.to_value(req.routine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_routines_match(f) }, { res, mode => distilled.json_body<Routine>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2431,6 +2477,7 @@ pub fn update_row_access_policies(req: UpdateRowAccessPoliciesRequest) -> RowAcc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.UpdateRowAccessPolicies", method: "bigquery/UpdateRowAccessPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}/rowAccessPolicies/{+policyId}")), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.policy_id", .Str(req.policy_id.clone())), ("gcp.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("datasetId", distilled.to_value(req.dataset_id)), ("projectId", distilled.to_value(req.project_id)), ("policyId", distilled.to_value(req.policy_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_row_access_policies_match(f) }, { res, mode => distilled.json_body<RowAccessPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2530,6 +2577,7 @@ pub fn update_tables(req: UpdateTablesRequest) -> Table
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Bigquery.UpdateTables", method: "bigquery/UpdateTables", system: "gcp-api", attributes: [("gcp.client.service", .Str("bigquery")), ("url.template", .Str("projects/{+projectId}/datasets/{+datasetId}/tables/{+tableId}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.dataset_id", .Str(req.dataset_id.clone())), ("gcp.table_id", .Str(req.table_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("autodetect_schema", distilled.told(req.autodetect_schema)), ("projectId", distilled.to_value(req.project_id)), ("datasetId", distilled.to_value(req.dataset_id)), ("tableId", distilled.to_value(req.table_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tables_match(f) }, { res, mode => distilled.json_body<Table>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

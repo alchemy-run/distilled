@@ -27,6 +27,7 @@ pub fn create_file(req: CreateFileRequest) -> CreateFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateFile", method: "FileService/CreateFile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/files/v1/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_file(req: DeleteFileRequest) -> ()
     distilled.push_label(mut target, "fileId", req.file_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteFile", method: "FileService/DeleteFile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/files/v1/files/{fileId}")), ("yandex_cloud.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_file(req: GetFileRequest) -> GetFileResponse
     distilled.push_label(mut target, "fileId", req.file_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetFile", method: "FileService/GetFile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/files/v1/files/{fileId}")), ("yandex_cloud.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -74,6 +77,7 @@ pub fn get_url(req: GetUrlRequest) -> GetUrlResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetUrl", method: "FileService/GetUrl", system: "yandex-cloud-api", attributes: [("url.template", .Str("/files/v1/files:getUrl"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileId", distilled.told(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetUrlResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -97,6 +101,7 @@ pub fn list_files(req: ListFilesRequest) -> ListFilesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListFiles", method: "FileService/ListFiles", system: "yandex-cloud-api", attributes: [("url.template", .Str("/files/v1/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -156,6 +161,7 @@ pub fn update_file(req: UpdateFileRequest) -> UpdateFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateFile", method: "FileService/UpdateFile", system: "yandex-cloud-api", attributes: [("url.template", .Str("/files/v1/files/{fileId}")), ("yandex_cloud.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

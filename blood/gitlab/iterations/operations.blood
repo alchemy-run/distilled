@@ -48,6 +48,7 @@ priv fn get_group_iterations_linked(req: GetGroupIterationsRequest) -> (Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupIterations", method: "GitLabIterations/GetGroupIterations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/iterations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("state", distilled.told(req.state)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("include_ancestors", distilled.told(req.include_ancestors)), ("include_descendants", distilled.told(req.include_descendants)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_iterations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -138,6 +139,7 @@ priv fn get_project_iterations_linked(req: GetProjectIterationsRequest) -> (Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIterations", method: "GitLabIterations/GetProjectIterations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/iterations")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("state", distilled.told(req.state)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("include_ancestors", distilled.told(req.include_ancestors)), ("include_descendants", distilled.told(req.include_descendants)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_iterations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

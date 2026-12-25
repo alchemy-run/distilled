@@ -32,6 +32,7 @@ pub fn cancel_organizations_operations(req: CancelOrganizationsOperationsRequest
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.CancelOrganizationsOperations", method: "securitycenter/CancelOrganizationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_organizations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -72,6 +73,7 @@ pub fn create_organizations_sources(req: CreateOrganizationsSourcesRequest) -> S
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.CreateOrganizationsSources", method: "securitycenter/CreateOrganizationsSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+parent}/sources")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_sources_match(f) }, { res, mode => distilled.json_body<Source>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn create_organizations_sources_findings(req: CreateOrganizationsSourcesFind
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.CreateOrganizationsSourcesFindings", method: "securitycenter/CreateOrganizationsSourcesFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+parent}/findings")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("findingId", distilled.told(req.finding_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_organizations_sources_findings_match(f) }, { res, mode => distilled.json_body<GoogleCloudSecuritycenterV1beta1Finding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +155,7 @@ pub fn delete_organizations_operations(req: DeleteOrganizationsOperationsRequest
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Securitycenter.DeleteOrganizationsOperations", method: "securitycenter/DeleteOrganizationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_organizations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +194,7 @@ pub fn get_iam_policy_organizations_sources(req: GetIamPolicyOrganizationsSource
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.GetIamPolicyOrganizationsSources", method: "securitycenter/GetIamPolicyOrganizationsSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_organizations_sources_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn get_organization_settings_organizations(req: GetOrganizationSettingsOrgan
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetOrganizationSettingsOrganizations", method: "securitycenter/GetOrganizationSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organization_settings_organizations_match(f) }, { res, mode => distilled.json_body<OrganizationSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +252,7 @@ pub fn get_organizations_operations(req: GetOrganizationsOperationsRequest) -> O
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetOrganizationsOperations", method: "securitycenter/GetOrganizationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +280,7 @@ pub fn get_organizations_sources(req: GetOrganizationsSourcesRequest) -> Source
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.GetOrganizationsSources", method: "securitycenter/GetOrganizationsSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_organizations_sources_match(f) }, { res, mode => distilled.json_body<Source>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -314,6 +322,7 @@ pub fn group_organizations_assets(req: GroupOrganizationsAssetsRequest) -> Group
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.GroupOrganizationsAssets", method: "securitycenter/GroupOrganizationsAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+parent}/assets:group")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => group_organizations_assets_match(f) }, { res, mode => distilled.json_body<GroupAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -356,6 +365,7 @@ pub fn group_organizations_sources_findings(req: GroupOrganizationsSourcesFindin
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.GroupOrganizationsSourcesFindings", method: "securitycenter/GroupOrganizationsSourcesFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+parent}/findings:group")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => group_organizations_sources_findings_match(f) }, { res, mode => distilled.json_body<GroupFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -407,6 +417,7 @@ pub fn list_organizations_assets(req: ListOrganizationsAssetsRequest) -> ListAss
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.ListOrganizationsAssets", method: "securitycenter/ListOrganizationsAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+parent}/assets")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by)), ("readTime", distilled.told(req.read_time)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("fieldMask", distilled.told(req.field_mask)), ("compareDuration", distilled.told(req.compare_duration))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_assets_match(f) }, { res, mode => distilled.json_body<ListAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +473,7 @@ pub fn list_organizations_operations(req: ListOrganizationsOperationsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.ListOrganizationsOperations", method: "securitycenter/ListOrganizationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +524,7 @@ pub fn list_organizations_sources(req: ListOrganizationsSourcesRequest) -> ListS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.ListOrganizationsSources", method: "securitycenter/ListOrganizationsSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+parent}/sources")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_sources_match(f) }, { res, mode => distilled.json_body<ListSourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +587,7 @@ pub fn list_organizations_sources_findings(req: ListOrganizationsSourcesFindings
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Securitycenter.ListOrganizationsSourcesFindings", method: "securitycenter/ListOrganizationsSourcesFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+parent}/findings")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("fieldMask", distilled.told(req.field_mask)), ("pageToken", distilled.told(req.page_token)), ("readTime", distilled.told(req.read_time)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organizations_sources_findings_match(f) }, { res, mode => distilled.json_body<ListFindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -629,6 +643,7 @@ pub fn patch_organizations_sources(req: PatchOrganizationsSourcesRequest) -> Sou
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.PatchOrganizationsSources", method: "securitycenter/PatchOrganizationsSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_sources_match(f) }, { res, mode => distilled.json_body<Source>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +692,7 @@ pub fn patch_organizations_sources_findings(req: PatchOrganizationsSourcesFindin
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.PatchOrganizationsSourcesFindings", method: "securitycenter/PatchOrganizationsSourcesFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_organizations_sources_findings_match(f) }, { res, mode => distilled.json_body<GoogleCloudSecuritycenterV1beta1Finding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +730,7 @@ pub fn run_discovery_organizations_assets(req: RunDiscoveryOrganizationsAssetsRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.RunDiscoveryOrganizationsAssets", method: "securitycenter/RunDiscoveryOrganizationsAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+parent}/assets:runDiscovery")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_discovery_organizations_assets_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -753,6 +770,7 @@ pub fn set_iam_policy_organizations_sources(req: SetIamPolicyOrganizationsSource
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.SetIamPolicyOrganizationsSources", method: "securitycenter/SetIamPolicyOrganizationsSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_organizations_sources_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +810,7 @@ pub fn set_state_organizations_sources_findings(req: SetStateOrganizationsSource
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.SetStateOrganizationsSourcesFindings", method: "securitycenter/SetStateOrganizationsSourcesFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}:setState")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_state_organizations_sources_findings_match(f) }, { res, mode => distilled.json_body<GoogleCloudSecuritycenterV1beta1Finding>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +849,7 @@ pub fn test_iam_permissions_organizations_sources(req: TestIamPermissionsOrganiz
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.TestIamPermissionsOrganizationsSources", method: "securitycenter/TestIamPermissionsOrganizationsSources", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_organizations_sources_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +891,7 @@ pub fn update_organization_settings_organizations(req: UpdateOrganizationSetting
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateOrganizationSettingsOrganizations", method: "securitycenter/UpdateOrganizationSettingsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_organization_settings_organizations_match(f) }, { res, mode => distilled.json_body<OrganizationSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +935,7 @@ pub fn update_security_marks_organizations_assets(req: UpdateSecurityMarksOrgani
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateSecurityMarksOrganizationsAssets", method: "securitycenter/UpdateSecurityMarksOrganizationsAssets", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("startTime", distilled.told(req.start_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_marks_organizations_assets_match(f) }, { res, mode => distilled.json_body<GoogleCloudSecuritycenterV1beta1SecurityMarks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -957,6 +979,7 @@ pub fn update_security_marks_organizations_sources_findings(req: UpdateSecurityM
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Securitycenter.UpdateSecurityMarksOrganizationsSourcesFindings", method: "securitycenter/UpdateSecurityMarksOrganizationsSourcesFindings", system: "gcp-api", attributes: [("gcp.client.service", .Str("securitycenter")), ("url.template", .Str("v1beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("startTime", distilled.told(req.start_time)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_security_marks_organizations_sources_findings_match(f) }, { res, mode => distilled.json_body<GoogleCloudSecuritycenterV1beta1SecurityMarks>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

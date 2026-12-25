@@ -39,6 +39,7 @@ pub fn add_held_accounts_matters_holds(req: AddHeldAccountsMattersHoldsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.AddHeldAccountsMattersHolds", method: "vault/AddHeldAccountsMattersHolds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds/{holdId}:addHeldAccounts")), ("gcp.hold_id", .Str(req.hold_id.clone())), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("holdId", distilled.to_value(req.hold_id)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_held_accounts_matters_holds_match(f) }, { res, mode => distilled.json_body<AddHeldAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn add_permissions_matters(req: AddPermissionsMattersRequest) -> MatterPermi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.AddPermissionsMatters", method: "vault/AddPermissionsMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}:addPermissions")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_permissions_matters_match(f) }, { res, mode => distilled.json_body<MatterPermission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +129,7 @@ pub fn cancel_operations(req: CancelOperationsRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.CancelOperations", method: "vault/CancelOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +169,7 @@ pub fn close_matters(req: CloseMattersRequest) -> CloseMatterResponse
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.CloseMatters", method: "vault/CloseMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}:close")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => close_matters_match(f) }, { res, mode => distilled.json_body<CloseMatterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +212,7 @@ pub fn count_matters(req: CountMattersRequest) -> Operation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.CountMatters", method: "vault/CountMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}:count")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => count_matters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn create_matters(req: CreateMattersRequest) -> Matter
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.CreateMatters", method: "vault/CreateMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_matters_match(f) }, { res, mode => distilled.json_body<Matter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +309,7 @@ pub fn create_matters_exports(req: CreateMattersExportsRequest) -> Export
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.CreateMattersExports", method: "vault/CreateMattersExports", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/exports")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_matters_exports_match(f) }, { res, mode => distilled.json_body<Export>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -350,6 +357,7 @@ pub fn create_matters_holds(req: CreateMattersHoldsRequest) -> Hold
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.CreateMattersHolds", method: "vault/CreateMattersHolds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_matters_holds_match(f) }, { res, mode => distilled.json_body<Hold>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -399,6 +407,7 @@ pub fn create_matters_holds_accounts(req: CreateMattersHoldsAccountsRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.CreateMattersHoldsAccounts", method: "vault/CreateMattersHoldsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds/{holdId}/accounts")), ("gcp.hold_id", .Str(req.hold_id.clone())), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("holdId", distilled.to_value(req.hold_id)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_matters_holds_accounts_match(f) }, { res, mode => distilled.json_body<HeldAccount>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -443,6 +452,7 @@ pub fn create_matters_saved_queries(req: CreateMattersSavedQueriesRequest) -> Sa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.CreateMattersSavedQueries", method: "vault/CreateMattersSavedQueries", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/savedQueries")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_matters_saved_queries_match(f) }, { res, mode => distilled.json_body<SavedQuery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -477,6 +487,7 @@ pub fn delete_matters(req: DeleteMattersRequest) -> Matter
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vault.DeleteMatters", method: "vault/DeleteMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_matters_match(f) }, { res, mode => distilled.json_body<Matter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +524,7 @@ pub fn delete_matters_exports(req: DeleteMattersExportsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vault.DeleteMattersExports", method: "vault/DeleteMattersExports", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/exports/{exportId}")), ("gcp.export_id", .Str(req.export_id.clone())), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("exportId", distilled.to_value(req.export_id)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_matters_exports_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +562,7 @@ pub fn delete_matters_holds(req: DeleteMattersHoldsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vault.DeleteMattersHolds", method: "vault/DeleteMattersHolds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds/{holdId}")), ("gcp.hold_id", .Str(req.hold_id.clone())), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("holdId", distilled.to_value(req.hold_id)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_matters_holds_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -588,6 +601,7 @@ pub fn delete_matters_holds_accounts(req: DeleteMattersHoldsAccountsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vault.DeleteMattersHoldsAccounts", method: "vault/DeleteMattersHoldsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds/{holdId}/accounts/{accountId}")), ("gcp.matter_id", .Str(req.matter_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.hold_id", .Str(req.hold_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id)), ("accountId", distilled.to_value(req.account_id)), ("holdId", distilled.to_value(req.hold_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_matters_holds_accounts_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +638,7 @@ pub fn delete_matters_saved_queries(req: DeleteMattersSavedQueriesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vault.DeleteMattersSavedQueries", method: "vault/DeleteMattersSavedQueries", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/savedQueries/{savedQueryId}")), ("gcp.matter_id", .Str(req.matter_id.clone())), ("gcp.saved_query_id", .Str(req.saved_query_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id)), ("savedQueryId", distilled.to_value(req.saved_query_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_matters_saved_queries_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +674,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vault.DeleteOperations", method: "vault/DeleteOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -693,6 +709,7 @@ pub fn get_matters(req: GetMattersRequest) -> Matter
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.GetMatters", method: "vault/GetMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_matters_match(f) }, { res, mode => distilled.json_body<Matter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +742,7 @@ pub fn get_matters_exports(req: GetMattersExportsRequest) -> Export
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.GetMattersExports", method: "vault/GetMattersExports", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/exports/{exportId}")), ("gcp.matter_id", .Str(req.matter_id.clone())), ("gcp.export_id", .Str(req.export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id)), ("exportId", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_matters_exports_match(f) }, { res, mode => distilled.json_body<Export>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +778,7 @@ pub fn get_matters_holds(req: GetMattersHoldsRequest) -> Hold
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.GetMattersHolds", method: "vault/GetMattersHolds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds/{holdId}")), ("gcp.hold_id", .Str(req.hold_id.clone())), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("holdId", distilled.to_value(req.hold_id)), ("matterId", distilled.to_value(req.matter_id)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_matters_holds_match(f) }, { res, mode => distilled.json_body<Hold>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -792,6 +811,7 @@ pub fn get_matters_saved_queries(req: GetMattersSavedQueriesRequest) -> SavedQue
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.GetMattersSavedQueries", method: "vault/GetMattersSavedQueries", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/savedQueries/{savedQueryId}")), ("gcp.saved_query_id", .Str(req.saved_query_id.clone())), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("savedQueryId", distilled.to_value(req.saved_query_id)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_matters_saved_queries_match(f) }, { res, mode => distilled.json_body<SavedQuery>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +842,7 @@ pub fn get_operations(req: GetOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.GetOperations", method: "vault/GetOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +883,7 @@ pub fn list_matters(req: ListMattersRequest) -> ListMattersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.ListMatters", method: "vault/ListMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("view", distilled.told(req.r#view)), ("state", distilled.told(req.state)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_matters_match(f) }, { res, mode => distilled.json_body<ListMattersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -915,6 +937,7 @@ pub fn list_matters_exports(req: ListMattersExportsRequest) -> ListExportsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.ListMattersExports", method: "vault/ListMattersExports", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/exports")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_matters_exports_match(f) }, { res, mode => distilled.json_body<ListExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +994,7 @@ pub fn list_matters_holds(req: ListMattersHoldsRequest) -> ListHoldsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.ListMattersHolds", method: "vault/ListMattersHolds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("matterId", distilled.to_value(req.matter_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_matters_holds_match(f) }, { res, mode => distilled.json_body<ListHoldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1023,6 +1047,7 @@ pub fn list_matters_holds_accounts(req: ListMattersHoldsAccountsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.ListMattersHoldsAccounts", method: "vault/ListMattersHoldsAccounts", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds/{holdId}/accounts")), ("gcp.matter_id", .Str(req.matter_id.clone())), ("gcp.hold_id", .Str(req.hold_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id)), ("holdId", distilled.to_value(req.hold_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_matters_holds_accounts_match(f) }, { res, mode => distilled.json_body<ListHeldAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1085,7 @@ pub fn list_matters_saved_queries(req: ListMattersSavedQueriesRequest) -> ListSa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.ListMattersSavedQueries", method: "vault/ListMattersSavedQueries", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/savedQueries")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_matters_saved_queries_match(f) }, { res, mode => distilled.json_body<ListSavedQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1118,6 +1144,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vault.ListOperations", method: "vault/ListOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1175,6 +1202,7 @@ pub fn remove_held_accounts_matters_holds(req: RemoveHeldAccountsMattersHoldsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.RemoveHeldAccountsMattersHolds", method: "vault/RemoveHeldAccountsMattersHolds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds/{holdId}:removeHeldAccounts")), ("gcp.matter_id", .Str(req.matter_id.clone())), ("gcp.hold_id", .Str(req.hold_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id)), ("holdId", distilled.to_value(req.hold_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_held_accounts_matters_holds_match(f) }, { res, mode => distilled.json_body<RemoveHeldAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1216,6 +1244,7 @@ pub fn remove_permissions_matters(req: RemovePermissionsMattersRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.RemovePermissionsMatters", method: "vault/RemovePermissionsMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}:removePermissions")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_permissions_matters_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1285,7 @@ pub fn reopen_matters(req: ReopenMattersRequest) -> ReopenMatterResponse
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.ReopenMatters", method: "vault/ReopenMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}:reopen")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reopen_matters_match(f) }, { res, mode => distilled.json_body<ReopenMatterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1296,6 +1326,7 @@ pub fn undelete_matters(req: UndeleteMattersRequest) -> Matter
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vault.UndeleteMatters", method: "vault/UndeleteMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}:undelete")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => undelete_matters_match(f) }, { res, mode => distilled.json_body<Matter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1342,6 +1373,7 @@ pub fn update_matters(req: UpdateMattersRequest) -> Matter
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vault.UpdateMatters", method: "vault/UpdateMatters", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}")), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_matters_match(f) }, { res, mode => distilled.json_body<Matter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1391,6 +1423,7 @@ pub fn update_matters_holds(req: UpdateMattersHoldsRequest) -> Hold
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vault.UpdateMattersHolds", method: "vault/UpdateMattersHolds", system: "gcp-api", attributes: [("gcp.client.service", .Str("vault")), ("url.template", .Str("v1/matters/{matterId}/holds/{holdId}")), ("gcp.hold_id", .Str(req.hold_id.clone())), ("gcp.matter_id", .Str(req.matter_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("holdId", distilled.to_value(req.hold_id)), ("matterId", distilled.to_value(req.matter_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_matters_holds_match(f) }, { res, mode => distilled.json_body<Hold>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -43,6 +43,7 @@ pub fn describe_stream(req: DescribeStreamInput) -> DescribeStreamOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDBStreams.DescribeStream", method: "DynamoDBStreams/DescribeStream", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stream_match(f) }, { res, mode => distilled.json_body<DescribeStreamOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn get_records(req: GetRecordsInput) -> GetRecordsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDBStreams.GetRecords", method: "DynamoDBStreams/GetRecords", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_records_match(f) }, { res, mode => distilled.json_body<GetRecordsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +136,7 @@ pub fn get_shard_iterator(req: GetShardIteratorInput) -> GetShardIteratorOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDBStreams.GetShardIterator", method: "DynamoDBStreams/GetShardIterator", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_shard_iterator_match(f) }, { res, mode => distilled.json_body<GetShardIteratorOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +176,7 @@ pub fn list_streams(req: ListStreamsInput) -> ListStreamsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DynamoDBStreams.ListStreams", method: "DynamoDBStreams/ListStreams", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_streams_match(f) }, { res, mode => distilled.json_body<ListStreamsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

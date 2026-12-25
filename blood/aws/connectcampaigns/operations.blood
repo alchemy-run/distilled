@@ -45,6 +45,7 @@ pub fn create_campaign(req: CreateCampaignRequest) -> CreateCampaignResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.CreateCampaign", method: "ConnectCampaigns/CreateCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_campaign_match(f) }, { res, mode => distilled.json_body<CreateCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn delete_campaign(req: DeleteCampaignRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.DeleteCampaign", method: "ConnectCampaigns/DeleteCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_campaign_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn delete_connect_instance_config(req: DeleteConnectInstanceConfigRequest) -
     target.push("/config")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.DeleteConnectInstanceConfig", method: "ConnectCampaigns/DeleteConnectInstanceConfig", system: "aws-api", attributes: [("url.template", .Str("/connect-instance/{connectInstanceId}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectInstanceId", distilled.to_value(req.connect_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connect_instance_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn delete_instance_onboarding_job(req: DeleteInstanceOnboardingJobRequest) -
     target.push("/onboarding")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.DeleteInstanceOnboardingJob", method: "ConnectCampaigns/DeleteInstanceOnboardingJob", system: "aws-api", attributes: [("url.template", .Str("/connect-instance/{connectInstanceId}/onboarding"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectInstanceId", distilled.to_value(req.connect_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_instance_onboarding_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn describe_campaign(req: DescribeCampaignRequest) -> DescribeCampaignRespon
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.DescribeCampaign", method: "ConnectCampaigns/DescribeCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_campaign_match(f) }, { res, mode => distilled.json_body<DescribeCampaignResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +237,7 @@ pub fn get_campaign_state(req: GetCampaignStateRequest) -> GetCampaignStateRespo
     target.push("/state")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.GetCampaignState", method: "ConnectCampaigns/GetCampaignState", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}/state"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_state_match(f) }, { res, mode => distilled.json_body<GetCampaignStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +278,7 @@ pub fn get_campaign_state_batch(req: GetCampaignStateBatchRequest) -> GetCampaig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.GetCampaignStateBatch", method: "ConnectCampaigns/GetCampaignStateBatch", system: "aws-api", attributes: [("url.template", .Str("/campaigns-state"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_campaign_state_batch_match(f) }, { res, mode => distilled.json_body<GetCampaignStateBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +314,7 @@ pub fn get_connect_instance_config(req: GetConnectInstanceConfigRequest) -> GetC
     target.push("/config")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.GetConnectInstanceConfig", method: "ConnectCampaigns/GetConnectInstanceConfig", system: "aws-api", attributes: [("url.template", .Str("/connect-instance/{connectInstanceId}/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectInstanceId", distilled.to_value(req.connect_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connect_instance_config_match(f) }, { res, mode => distilled.json_body<GetConnectInstanceConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -342,6 +350,7 @@ pub fn get_instance_onboarding_job_status(req: GetInstanceOnboardingJobStatusReq
     target.push("/onboarding")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.GetInstanceOnboardingJobStatus", method: "ConnectCampaigns/GetInstanceOnboardingJobStatus", system: "aws-api", attributes: [("url.template", .Str("/connect-instance/{connectInstanceId}/onboarding"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectInstanceId", distilled.to_value(req.connect_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_instance_onboarding_job_status_match(f) }, { res, mode => distilled.json_body<GetInstanceOnboardingJobStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +390,7 @@ pub fn list_campaigns(req: ListCampaignsRequest) -> ListCampaignsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.ListCampaigns", method: "ConnectCampaigns/ListCampaigns", system: "aws-api", attributes: [("url.template", .Str("/campaigns-summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_campaigns_match(f) }, { res, mode => distilled.json_body<ListCampaignsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +460,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "arn", req.arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.ListTagsForResource", method: "ConnectCampaigns/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -490,6 +501,7 @@ pub fn pause_campaign(req: PauseCampaignRequest) -> ()
     target.push("/pause")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.PauseCampaign", method: "ConnectCampaigns/PauseCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}/pause"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_campaign_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -539,6 +551,7 @@ pub fn put_dial_request_batch(req: PutDialRequestBatchRequest) -> PutDialRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.PutDialRequestBatch", method: "ConnectCampaigns/PutDialRequestBatch", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}/dial-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], ["attributes", "phoneNumber"], [], []) }
     match move distilled.execute(op, to, call, { f => put_dial_request_batch_match(f) }, { res, mode => distilled.json_body<PutDialRequestBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +594,7 @@ pub fn resume_campaign(req: ResumeCampaignRequest) -> ()
     target.push("/resume")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.ResumeCampaign", method: "ConnectCampaigns/ResumeCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}/resume"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_campaign_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +637,7 @@ pub fn start_campaign(req: StartCampaignRequest) -> ()
     target.push("/start")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.StartCampaign", method: "ConnectCampaigns/StartCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_campaign_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -671,6 +686,7 @@ pub fn start_instance_onboarding_job(req: StartInstanceOnboardingJobRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.StartInstanceOnboardingJob", method: "ConnectCampaigns/StartInstanceOnboardingJob", system: "aws-api", attributes: [("url.template", .Str("/connect-instance/{connectInstanceId}/onboarding"))] })
+    if distilled.Telemetry.verbose() { op.tell([("connectInstanceId", distilled.to_value(req.connect_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_instance_onboarding_job_match(f) }, { res, mode => distilled.json_body<StartInstanceOnboardingJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +728,7 @@ pub fn stop_campaign(req: StopCampaignRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.StopCampaign", method: "ConnectCampaigns/StopCampaign", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_campaign_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +774,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.TagResource", method: "ConnectCampaigns/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -795,6 +813,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.UntagResource", method: "ConnectCampaigns/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{arn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("arn", distilled.to_value(req.arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -839,6 +858,7 @@ pub fn update_campaign_dialer_config(req: UpdateCampaignDialerConfigRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.UpdateCampaignDialerConfig", method: "ConnectCampaigns/UpdateCampaignDialerConfig", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}/dialer-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_dialer_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +903,7 @@ pub fn update_campaign_name(req: UpdateCampaignNameRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.UpdateCampaignName", method: "ConnectCampaigns/UpdateCampaignName", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}/name"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_name_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +952,7 @@ pub fn update_campaign_outbound_call_config(req: UpdateCampaignOutboundCallConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ConnectCampaigns.UpdateCampaignOutboundCallConfig", method: "ConnectCampaigns/UpdateCampaignOutboundCallConfig", system: "aws-api", attributes: [("url.template", .Str("/campaigns/{id}/outbound-call-config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_campaign_outbound_call_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -29,6 +29,7 @@ pub fn batch_get_projects_apps_app_attest_config(req: BatchGetProjectsAppsAppAtt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.BatchGetProjectsAppsAppAttestConfig", method: "firebaseappcheck/BatchGetProjectsAppsAppAttestConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/apps/-/appAttestConfig:batchGet")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("names", distilled.told(req.names)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_apps_app_attest_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaBatchGetAppAttestConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -62,6 +63,7 @@ pub fn batch_get_projects_apps_device_check_config(req: BatchGetProjectsAppsDevi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.BatchGetProjectsAppsDeviceCheckConfig", method: "firebaseappcheck/BatchGetProjectsAppsDeviceCheckConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/apps/-/deviceCheckConfig:batchGet")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("names", distilled.told(req.names)), ("parent", distilled.to_value(req.parent))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_apps_device_check_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaBatchGetDeviceCheckConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn batch_get_projects_apps_play_integrity_config(req: BatchGetProjectsAppsPl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.BatchGetProjectsAppsPlayIntegrityConfig", method: "firebaseappcheck/BatchGetProjectsAppsPlayIntegrityConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/apps/-/playIntegrityConfig:batchGet")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("names", distilled.told(req.names)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_apps_play_integrity_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaBatchGetPlayIntegrityConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -127,6 +130,7 @@ pub fn batch_get_projects_apps_recaptcha_config(req: BatchGetProjectsAppsRecaptc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.BatchGetProjectsAppsRecaptchaConfig", method: "firebaseappcheck/BatchGetProjectsAppsRecaptchaConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/apps/-/recaptchaConfig:batchGet")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("names", distilled.told(req.names)), ("parent", distilled.to_value(req.parent))], [], ["siteSecret"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_apps_recaptcha_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaBatchGetRecaptchaConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +163,7 @@ pub fn batch_get_projects_apps_recaptcha_enterprise_config(req: BatchGetProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.BatchGetProjectsAppsRecaptchaEnterpriseConfig", method: "firebaseappcheck/BatchGetProjectsAppsRecaptchaEnterpriseConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/apps/-/recaptchaEnterpriseConfig:batchGet")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("names", distilled.told(req.names)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_apps_recaptcha_enterprise_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaBatchGetRecaptchaEnterpriseConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +197,7 @@ pub fn batch_get_projects_apps_recaptcha_v3_config(req: BatchGetProjectsAppsReca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.BatchGetProjectsAppsRecaptchaV3Config", method: "firebaseappcheck/BatchGetProjectsAppsRecaptchaV3Config", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/apps/-/recaptchaV3Config:batchGet")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("names", distilled.told(req.names)), ("parent", distilled.to_value(req.parent))], [], ["siteSecret"], []) }
     match move distilled.execute(op, to, call, { f => batch_get_projects_apps_recaptcha_v3_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaBatchGetRecaptchaV3ConfigsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +236,7 @@ pub fn batch_update_projects_services(req: BatchUpdateProjectsServicesRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.BatchUpdateProjectsServices", method: "firebaseappcheck/BatchUpdateProjectsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/services:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_projects_services_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaBatchUpdateServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -270,6 +277,7 @@ pub fn batch_update_projects_services_resource_policies(req: BatchUpdateProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.BatchUpdateProjectsServicesResourcePolicies", method: "firebaseappcheck/BatchUpdateProjectsServicesResourcePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/resourcePolicies:batchUpdate")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_projects_services_resource_policies_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaBatchUpdateResourcePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +323,7 @@ pub fn create_projects_apps_debug_tokens(req: CreateProjectsAppsDebugTokensReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.CreateProjectsAppsDebugTokens", method: "firebaseappcheck/CreateProjectsAppsDebugTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/debugTokens")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_apps_debug_tokens_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaDebugToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -358,6 +367,7 @@ pub fn create_projects_services_resource_policies(req: CreateProjectsServicesRes
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.CreateProjectsServicesResourcePolicies", method: "firebaseappcheck/CreateProjectsServicesResourcePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/resourcePolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_services_resource_policies_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaResourcePolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +405,7 @@ pub fn delete_projects_apps_debug_tokens(req: DeleteProjectsAppsDebugTokensReque
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.DeleteProjectsAppsDebugTokens", method: "firebaseappcheck/DeleteProjectsAppsDebugTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("etag", distilled.told(req.etag)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_apps_debug_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +441,7 @@ pub fn delete_projects_services_resource_policies(req: DeleteProjectsServicesRes
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.DeleteProjectsServicesResourcePolicies", method: "firebaseappcheck/DeleteProjectsServicesResourcePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("etag", distilled.told(req.etag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_services_resource_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +485,7 @@ pub fn exchange_app_attest_assertion_oauth_clients(req: ExchangeAppAttestAsserti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeAppAttestAssertionOauthClients", method: "firebaseappcheck/ExchangeAppAttestAssertionOauthClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeAppAttestAssertion")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], [], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_app_attest_assertion_oauth_clients_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +529,7 @@ pub fn exchange_app_attest_assertion_projects_apps(req: ExchangeAppAttestAsserti
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeAppAttestAssertionProjectsApps", method: "firebaseappcheck/ExchangeAppAttestAssertionProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeAppAttestAssertion")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], [], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_app_attest_assertion_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -561,6 +575,7 @@ pub fn exchange_app_attest_attestation_oauth_clients(req: ExchangeAppAttestAttes
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeAppAttestAttestationOauthClients", method: "firebaseappcheck/ExchangeAppAttestAttestationOauthClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeAppAttestAttestation")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], [], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_app_attest_attestation_oauth_clients_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaExchangeAppAttestAttestationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +621,7 @@ pub fn exchange_app_attest_attestation_projects_apps(req: ExchangeAppAttestAttes
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeAppAttestAttestationProjectsApps", method: "firebaseappcheck/ExchangeAppAttestAttestationProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeAppAttestAttestation")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], [], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_app_attest_attestation_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaExchangeAppAttestAttestationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -648,6 +664,7 @@ pub fn exchange_custom_token_projects_apps(req: ExchangeCustomTokenProjectsAppsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeCustomTokenProjectsApps", method: "firebaseappcheck/ExchangeCustomTokenProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeCustomToken")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], ["customToken"], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_custom_token_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -690,6 +707,7 @@ pub fn exchange_debug_token_oauth_clients(req: ExchangeDebugTokenOauthClientsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeDebugTokenOauthClients", method: "firebaseappcheck/ExchangeDebugTokenOauthClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeDebugToken")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], ["debugToken"], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_debug_token_oauth_clients_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -732,6 +750,7 @@ pub fn exchange_debug_token_projects_apps(req: ExchangeDebugTokenProjectsAppsReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeDebugTokenProjectsApps", method: "firebaseappcheck/ExchangeDebugTokenProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeDebugToken")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], ["debugToken"], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_debug_token_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +793,7 @@ pub fn exchange_device_check_token_projects_apps(req: ExchangeDeviceCheckTokenPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeDeviceCheckTokenProjectsApps", method: "firebaseappcheck/ExchangeDeviceCheckTokenProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeDeviceCheckToken")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], ["deviceToken"], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_device_check_token_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +836,7 @@ pub fn exchange_play_integrity_token_projects_apps(req: ExchangePlayIntegrityTok
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangePlayIntegrityTokenProjectsApps", method: "firebaseappcheck/ExchangePlayIntegrityTokenProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangePlayIntegrityToken")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], ["playIntegrityToken"], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_play_integrity_token_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -858,6 +879,7 @@ pub fn exchange_recaptcha_enterprise_token_projects_apps(req: ExchangeRecaptchaE
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeRecaptchaEnterpriseTokenProjectsApps", method: "firebaseappcheck/ExchangeRecaptchaEnterpriseTokenProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeRecaptchaEnterpriseToken")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], ["recaptchaEnterpriseToken"], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_recaptcha_enterprise_token_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -898,6 +920,7 @@ pub fn exchange_recaptcha_token_projects_apps(req: ExchangeRecaptchaTokenProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeRecaptchaTokenProjectsApps", method: "firebaseappcheck/ExchangeRecaptchaTokenProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeRecaptchaToken")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], ["recaptchaToken"], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_recaptcha_token_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -939,6 +962,7 @@ pub fn exchange_recaptcha_v3_token_projects_apps(req: ExchangeRecaptchaV3TokenPr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ExchangeRecaptchaV3TokenProjectsApps", method: "firebaseappcheck/ExchangeRecaptchaV3TokenProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:exchangeRecaptchaV3Token")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], ["recaptchaV3Token"], ["attestationToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => exchange_recaptcha_v3_token_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppCheckToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +1003,7 @@ pub fn generate_app_attest_challenge_oauth_clients(req: GenerateAppAttestChallen
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GenerateAppAttestChallengeOauthClients", method: "firebaseappcheck/GenerateAppAttestChallengeOauthClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:generateAppAttestChallenge")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_app_attest_challenge_oauth_clients_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaGenerateAppAttestChallengeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1019,6 +1044,7 @@ pub fn generate_app_attest_challenge_projects_apps(req: GenerateAppAttestChallen
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GenerateAppAttestChallengeProjectsApps", method: "firebaseappcheck/GenerateAppAttestChallengeProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:generateAppAttestChallenge")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_app_attest_challenge_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaGenerateAppAttestChallengeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1060,6 +1086,7 @@ pub fn generate_play_integrity_challenge_projects_apps(req: GeneratePlayIntegrit
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GeneratePlayIntegrityChallengeProjectsApps", method: "firebaseappcheck/GeneratePlayIntegrityChallengeProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:generatePlayIntegrityChallenge")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_play_integrity_challenge_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaGeneratePlayIntegrityChallengeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1119,7 @@ pub fn get_jwks(req: GetJwksRequest) -> GoogleFirebaseAppcheckV1betaPublicJwkSet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetJwks", method: "firebaseappcheck/GetJwks", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_jwks_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaPublicJwkSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1148,7 @@ pub fn get_projects_apps_app_attest_config(req: GetProjectsAppsAppAttestConfigRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsAppsAppAttestConfig", method: "firebaseappcheck/GetProjectsAppsAppAttestConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_app_attest_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppAttestConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1178,7 @@ pub fn get_projects_apps_debug_tokens(req: GetProjectsAppsDebugTokensRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsAppsDebugTokens", method: "firebaseappcheck/GetProjectsAppsDebugTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_debug_tokens_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaDebugToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1208,7 @@ pub fn get_projects_apps_device_check_config(req: GetProjectsAppsDeviceCheckConf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsAppsDeviceCheckConfig", method: "firebaseappcheck/GetProjectsAppsDeviceCheckConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_device_check_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaDeviceCheckConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1206,6 +1237,7 @@ pub fn get_projects_apps_play_integrity_config(req: GetProjectsAppsPlayIntegrity
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsAppsPlayIntegrityConfig", method: "firebaseappcheck/GetProjectsAppsPlayIntegrityConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_play_integrity_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaPlayIntegrityConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1235,6 +1267,7 @@ pub fn get_projects_apps_recaptcha_config(req: GetProjectsAppsRecaptchaConfigReq
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsAppsRecaptchaConfig", method: "firebaseappcheck/GetProjectsAppsRecaptchaConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["siteSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_recaptcha_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaRecaptchaConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1296,7 @@ pub fn get_projects_apps_recaptcha_enterprise_config(req: GetProjectsAppsRecaptc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsAppsRecaptchaEnterpriseConfig", method: "firebaseappcheck/GetProjectsAppsRecaptchaEnterpriseConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_recaptcha_enterprise_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaRecaptchaEnterpriseConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1292,6 +1326,7 @@ pub fn get_projects_apps_recaptcha_v3_config(req: GetProjectsAppsRecaptchaV3Conf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsAppsRecaptchaV3Config", method: "firebaseappcheck/GetProjectsAppsRecaptchaV3Config", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], ["siteSecret"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_apps_recaptcha_v3_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaRecaptchaV3Config>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1355,7 @@ pub fn get_projects_services(req: GetProjectsServicesRequest) -> GoogleFirebaseA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsServices", method: "firebaseappcheck/GetProjectsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_services_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1348,6 +1384,7 @@ pub fn get_projects_services_automations(req: GetProjectsServicesAutomationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsServicesAutomations", method: "firebaseappcheck/GetProjectsServicesAutomations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_services_automations_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAutomation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1376,6 +1413,7 @@ pub fn get_projects_services_resource_policies(req: GetProjectsServicesResourceP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsServicesResourcePolicies", method: "firebaseappcheck/GetProjectsServicesResourcePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_services_resource_policies_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaResourcePolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1404,6 +1442,7 @@ pub fn get_projects_services_resource_policies_automations(req: GetProjectsServi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.GetProjectsServicesResourcePoliciesAutomations", method: "firebaseappcheck/GetProjectsServicesResourcePoliciesAutomations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_services_resource_policies_automations_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAutomation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1479,7 @@ pub fn list_projects_apps_debug_tokens(req: ListProjectsAppsDebugTokensRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ListProjectsAppsDebugTokens", method: "firebaseappcheck/ListProjectsAppsDebugTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/debugTokens")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_apps_debug_tokens_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaListDebugTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1492,6 +1532,7 @@ pub fn list_projects_services(req: ListProjectsServicesRequest) -> GoogleFirebas
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ListProjectsServices", method: "firebaseappcheck/ListProjectsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/services")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_services_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1543,6 +1584,7 @@ pub fn list_projects_services_automations(req: ListProjectsServicesAutomationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ListProjectsServicesAutomations", method: "firebaseappcheck/ListProjectsServicesAutomations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/automations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_services_automations_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaListAutomationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1597,6 +1639,7 @@ pub fn list_projects_services_resource_policies(req: ListProjectsServicesResourc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ListProjectsServicesResourcePolicies", method: "firebaseappcheck/ListProjectsServicesResourcePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/resourcePolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_services_resource_policies_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaListResourcePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1648,6 +1691,7 @@ pub fn list_projects_services_resource_policies_automations(req: ListProjectsSer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Firebaseappcheck.ListProjectsServicesResourcePoliciesAutomations", method: "firebaseappcheck/ListProjectsServicesResourcePoliciesAutomations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+parent}/automations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_services_resource_policies_automations_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaListAutomationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1706,6 +1750,7 @@ pub fn mint_app_check_token_projects_apps(req: MintAppCheckTokenProjectsAppsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.MintAppCheckTokenProjectsApps", method: "firebaseappcheck/MintAppCheckTokenProjectsApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+app}:mintAppCheckToken")), ("gcp.app", .Str(req.app.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("app", distilled.to_value(req.app))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => mint_app_check_token_projects_apps_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaMintAppCheckTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1795,7 @@ pub fn patch_projects_apps_app_attest_config(req: PatchProjectsAppsAppAttestConf
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsAppsAppAttestConfig", method: "firebaseappcheck/PatchProjectsAppsAppAttestConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_apps_app_attest_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAppAttestConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1795,6 +1841,7 @@ pub fn patch_projects_apps_debug_tokens(req: PatchProjectsAppsDebugTokensRequest
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsAppsDebugTokens", method: "firebaseappcheck/PatchProjectsAppsDebugTokens", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_apps_debug_tokens_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaDebugToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1841,6 +1888,7 @@ pub fn patch_projects_apps_device_check_config(req: PatchProjectsAppsDeviceCheck
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsAppsDeviceCheckConfig", method: "firebaseappcheck/PatchProjectsAppsDeviceCheckConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["privateKey"], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_apps_device_check_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaDeviceCheckConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1886,6 +1934,7 @@ pub fn patch_projects_apps_play_integrity_config(req: PatchProjectsAppsPlayInteg
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsAppsPlayIntegrityConfig", method: "firebaseappcheck/PatchProjectsAppsPlayIntegrityConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_apps_play_integrity_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaPlayIntegrityConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1932,6 +1981,7 @@ pub fn patch_projects_apps_recaptcha_config(req: PatchProjectsAppsRecaptchaConfi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsAppsRecaptchaConfig", method: "firebaseappcheck/PatchProjectsAppsRecaptchaConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], ["siteSecret"], ["siteSecret"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_apps_recaptcha_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaRecaptchaConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1977,6 +2027,7 @@ pub fn patch_projects_apps_recaptcha_enterprise_config(req: PatchProjectsAppsRec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsAppsRecaptchaEnterpriseConfig", method: "firebaseappcheck/PatchProjectsAppsRecaptchaEnterpriseConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_apps_recaptcha_enterprise_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaRecaptchaEnterpriseConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2023,6 +2074,7 @@ pub fn patch_projects_apps_recaptcha_v3_config(req: PatchProjectsAppsRecaptchaV3
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsAppsRecaptchaV3Config", method: "firebaseappcheck/PatchProjectsAppsRecaptchaV3Config", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], ["siteSecret"], ["siteSecret"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_apps_recaptcha_v3_config_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaRecaptchaV3Config>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2067,6 +2119,7 @@ pub fn patch_projects_services(req: PatchProjectsServicesRequest) -> GoogleFireb
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsServices", method: "firebaseappcheck/PatchProjectsServices", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_services_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaService>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2113,6 +2166,7 @@ pub fn patch_projects_services_automations(req: PatchProjectsServicesAutomations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsServicesAutomations", method: "firebaseappcheck/PatchProjectsServicesAutomations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_services_automations_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAutomation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2211,7 @@ pub fn patch_projects_services_resource_policies(req: PatchProjectsServicesResou
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsServicesResourcePolicies", method: "firebaseappcheck/PatchProjectsServicesResourcePolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_services_resource_policies_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaResourcePolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2203,6 +2258,7 @@ pub fn patch_projects_services_resource_policies_automations(req: PatchProjectsS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.PatchProjectsServicesResourcePoliciesAutomations", method: "firebaseappcheck/PatchProjectsServicesResourcePoliciesAutomations", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_services_resource_policies_automations_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaAutomation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2259,6 +2315,7 @@ pub fn verify_app_check_token_projects(req: VerifyAppCheckTokenProjectsRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Firebaseappcheck.VerifyAppCheckTokenProjects", method: "firebaseappcheck/VerifyAppCheckTokenProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("firebaseappcheck")), ("url.template", .Str("v1beta/{+project}:verifyAppCheckToken")), ("gcp.project", .Str(req.project.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("project", distilled.to_value(req.project))], ["appCheckToken"], [], []) }
     match move distilled.execute(op, to, call, { f => verify_app_check_token_projects_match(f) }, { res, mode => distilled.json_body<GoogleFirebaseAppcheckV1betaVerifyAppCheckTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

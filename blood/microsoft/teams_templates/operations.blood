@@ -22,6 +22,7 @@ pub fn create_teams_template(req: CreateTeamsTemplateRequest) -> CreateTeamsTemp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateTeamsTemplate", method: "TeamsTemplates/CreateTeamsTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamsTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateTeamsTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn delete_teams_template(req: DeleteTeamsTemplateRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteTeamsTemplate", method: "TeamsTemplates/DeleteTeamsTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamsTemplates/{teamsTemplateId}")), ("microsoft_graph.teams_template_id", .Str(req.teams_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsTemplateId", distilled.to_value(req.teams_template_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "TeamsTemplates/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamsTemplates/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn get_teams_template(req: GetTeamsTemplateRequest) -> GetTeamsTemplateRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsTemplate", method: "TeamsTemplates/GetTeamsTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamsTemplates/{teamsTemplateId}")), ("microsoft_graph.teams_template_id", .Str(req.teams_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsTemplateId", distilled.to_value(req.teams_template_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetTeamsTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn list_teams_template(req: ListTeamsTemplateRequest) -> ListTeamsTemplateRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListTeamsTemplate", method: "TeamsTemplates/ListTeamsTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamsTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListTeamsTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -187,6 +192,7 @@ pub fn update_teams_template(req: UpdateTeamsTemplateRequest) -> UpdateTeamsTemp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateTeamsTemplate", method: "TeamsTemplates/UpdateTeamsTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/teamsTemplates/{teamsTemplateId}")), ("microsoft_graph.teams_template_id", .Str(req.teams_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamsTemplateId", distilled.to_value(req.teams_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateTeamsTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

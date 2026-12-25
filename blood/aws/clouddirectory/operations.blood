@@ -45,6 +45,7 @@ pub fn add_facet_to_object(req: AddFacetToObjectRequest) -> ()
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.AddFacetToObject", method: "CloudDirectory/AddFacetToObject", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/facets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_facet_to_object_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn apply_schema(req: ApplySchemaRequest) -> ApplySchemaResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ApplySchema", method: "CloudDirectory/ApplySchema", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/apply"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => apply_schema_match(f) }, { res, mode => distilled.json_body<ApplySchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -154,6 +156,7 @@ pub fn attach_object(req: AttachObjectRequest) -> AttachObjectResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.AttachObject", method: "CloudDirectory/AttachObject", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/attach"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_object_match(f) }, { res, mode => distilled.json_body<AttachObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +212,7 @@ pub fn attach_policy(req: AttachPolicyRequest) -> ()
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.AttachPolicy", method: "CloudDirectory/AttachPolicy", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/policy/attach"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -264,6 +268,7 @@ pub fn attach_to_index(req: AttachToIndexRequest) -> AttachToIndexResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.AttachToIndex", method: "CloudDirectory/AttachToIndex", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/index/attach"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_to_index_match(f) }, { res, mode => distilled.json_body<AttachToIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +329,7 @@ pub fn attach_typed_link(req: AttachTypedLinkRequest) -> AttachTypedLinkResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.AttachTypedLink", method: "CloudDirectory/AttachTypedLink", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/attach"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_typed_link_match(f) }, { res, mode => distilled.json_body<AttachTypedLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -376,6 +382,7 @@ pub fn batch_read(req: BatchReadRequest) -> BatchReadResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.BatchRead", method: "CloudDirectory/BatchRead", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/batchread"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_read_match(f) }, { res, mode => distilled.json_body<BatchReadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +430,7 @@ pub fn batch_write(req: BatchWriteRequest) -> BatchWriteResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.BatchWrite", method: "CloudDirectory/BatchWrite", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/batchwrite"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_write_match(f) }, { res, mode => distilled.json_body<BatchWriteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +484,7 @@ pub fn create_directory(req: CreateDirectoryRequest) -> CreateDirectoryResponse
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.CreateDirectory", method: "CloudDirectory/CreateDirectory", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/directory/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_directory_match(f) }, { res, mode => distilled.json_body<CreateDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +540,7 @@ pub fn create_facet(req: CreateFacetRequest) -> ()
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.CreateFacet", method: "CloudDirectory/CreateFacet", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/facet/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_facet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -590,6 +600,7 @@ pub fn create_index(req: CreateIndexRequest) -> CreateIndexResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.CreateIndex", method: "CloudDirectory/CreateIndex", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/index"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_index_match(f) }, { res, mode => distilled.json_body<CreateIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +662,7 @@ pub fn create_object(req: CreateObjectRequest) -> CreateObjectResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.CreateObject", method: "CloudDirectory/CreateObject", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_object_match(f) }, { res, mode => distilled.json_body<CreateObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -705,6 +717,7 @@ pub fn create_schema(req: CreateSchemaRequest) -> CreateSchemaResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.CreateSchema", method: "CloudDirectory/CreateSchema", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schema_match(f) }, { res, mode => distilled.json_body<CreateSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -757,6 +770,7 @@ pub fn create_typed_link_facet(req: CreateTypedLinkFacetRequest) -> ()
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.CreateTypedLinkFacet", method: "CloudDirectory/CreateTypedLinkFacet", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/facet/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_typed_link_facet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -804,6 +818,7 @@ pub fn delete_directory(req: DeleteDirectoryRequest) -> DeleteDirectoryResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DeleteDirectory", method: "CloudDirectory/DeleteDirectory", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/directory"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_directory_match(f) }, { res, mode => distilled.json_body<DeleteDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -856,6 +871,7 @@ pub fn delete_facet(req: DeleteFacetRequest) -> ()
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DeleteFacet", method: "CloudDirectory/DeleteFacet", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/facet/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_facet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -911,6 +927,7 @@ pub fn delete_object(req: DeleteObjectRequest) -> ()
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DeleteObject", method: "CloudDirectory/DeleteObject", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_object_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -956,6 +973,7 @@ pub fn delete_schema(req: DeleteSchemaRequest) -> DeleteSchemaResponse
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DeleteSchema", method: "CloudDirectory/DeleteSchema", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_match(f) }, { res, mode => distilled.json_body<DeleteSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1007,6 +1025,7 @@ pub fn delete_typed_link_facet(req: DeleteTypedLinkFacetRequest) -> ()
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DeleteTypedLinkFacet", method: "CloudDirectory/DeleteTypedLinkFacet", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/facet/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_typed_link_facet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1059,6 +1078,7 @@ pub fn detach_from_index(req: DetachFromIndexRequest) -> DetachFromIndexResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DetachFromIndex", method: "CloudDirectory/DetachFromIndex", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/index/detach"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_from_index_match(f) }, { res, mode => distilled.json_body<DetachFromIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1133,7 @@ pub fn detach_object(req: DetachObjectRequest) -> DetachObjectResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DetachObject", method: "CloudDirectory/DetachObject", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/detach"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_object_match(f) }, { res, mode => distilled.json_body<DetachObjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1165,6 +1186,7 @@ pub fn detach_policy(req: DetachPolicyRequest) -> ()
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DetachPolicy", method: "CloudDirectory/DetachPolicy", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/policy/detach"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1218,6 +1240,7 @@ pub fn detach_typed_link(req: DetachTypedLinkRequest) -> ()
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DetachTypedLink", method: "CloudDirectory/DetachTypedLink", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/detach"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_typed_link_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1263,6 +1286,7 @@ pub fn disable_directory(req: DisableDirectoryRequest) -> DisableDirectoryRespon
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.DisableDirectory", method: "CloudDirectory/DisableDirectory", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/directory/disable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_directory_match(f) }, { res, mode => distilled.json_body<DisableDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1307,6 +1331,7 @@ pub fn enable_directory(req: EnableDirectoryRequest) -> EnableDirectoryResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.EnableDirectory", method: "CloudDirectory/EnableDirectory", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/directory/enable"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_directory_match(f) }, { res, mode => distilled.json_body<EnableDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1353,6 +1378,7 @@ pub fn get_applied_schema_version(req: GetAppliedSchemaVersionRequest) -> GetApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.GetAppliedSchemaVersion", method: "CloudDirectory/GetAppliedSchemaVersion", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/getappliedschema"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_applied_schema_version_match(f) }, { res, mode => distilled.json_body<GetAppliedSchemaVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1392,6 +1418,7 @@ pub fn get_directory(req: GetDirectoryRequest) -> GetDirectoryResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.GetDirectory", method: "CloudDirectory/GetDirectory", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/directory/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_directory_match(f) }, { res, mode => distilled.json_body<GetDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1468,7 @@ pub fn get_facet(req: GetFacetRequest) -> GetFacetResponse
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.GetFacet", method: "CloudDirectory/GetFacet", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/facet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_facet_match(f) }, { res, mode => distilled.json_body<GetFacetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1493,6 +1521,7 @@ pub fn get_link_attributes(req: GetLinkAttributesRequest) -> GetLinkAttributesRe
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.GetLinkAttributes", method: "CloudDirectory/GetLinkAttributes", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/attributes/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_link_attributes_match(f) }, { res, mode => distilled.json_body<GetLinkAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1549,6 +1578,7 @@ pub fn get_object_attributes(req: GetObjectAttributesRequest) -> GetObjectAttrib
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.GetObjectAttributes", method: "CloudDirectory/GetObjectAttributes", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/attributes/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_attributes_match(f) }, { res, mode => distilled.json_body<GetObjectAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1602,6 +1632,7 @@ pub fn get_object_information(req: GetObjectInformationRequest) -> GetObjectInfo
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.GetObjectInformation", method: "CloudDirectory/GetObjectInformation", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/information"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_object_information_match(f) }, { res, mode => distilled.json_body<GetObjectInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1646,6 +1677,7 @@ pub fn get_schema_as_json(req: GetSchemaAsJsonRequest) -> GetSchemaAsJsonRespons
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.GetSchemaAsJson", method: "CloudDirectory/GetSchemaAsJson", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/json"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_as_json_match(f) }, { res, mode => distilled.json_body<GetSchemaAsJsonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1698,6 +1730,7 @@ pub fn get_typed_link_facet_information(req: GetTypedLinkFacetInformationRequest
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.GetTypedLinkFacetInformation", method: "CloudDirectory/GetTypedLinkFacetInformation", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/facet/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_typed_link_facet_information_match(f) }, { res, mode => distilled.json_body<GetTypedLinkFacetInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1750,6 +1783,7 @@ pub fn list_applied_schema_arns(req: ListAppliedSchemaArnsRequest) -> ListApplie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListAppliedSchemaArns", method: "CloudDirectory/ListAppliedSchemaArns", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/applied"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_applied_schema_arns_match(f) }, { res, mode => distilled.json_body<ListAppliedSchemaArnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1854,7 @@ pub fn list_attached_indices(req: ListAttachedIndicesRequest) -> ListAttachedInd
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListAttachedIndices", method: "CloudDirectory/ListAttachedIndices", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/indices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attached_indices_match(f) }, { res, mode => distilled.json_body<ListAttachedIndicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1884,6 +1919,7 @@ pub fn list_development_schema_arns(req: ListDevelopmentSchemaArnsRequest) -> Li
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListDevelopmentSchemaArns", method: "CloudDirectory/ListDevelopmentSchemaArns", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/development"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_development_schema_arns_match(f) }, { res, mode => distilled.json_body<ListDevelopmentSchemaArnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1947,6 +1983,7 @@ pub fn list_directories(req: ListDirectoriesRequest) -> ListDirectoriesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListDirectories", method: "CloudDirectory/ListDirectories", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/directory/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_directories_match(f) }, { res, mode => distilled.json_body<ListDirectoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2014,6 +2051,7 @@ pub fn list_facet_attributes(req: ListFacetAttributesRequest) -> ListFacetAttrib
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListFacetAttributes", method: "CloudDirectory/ListFacetAttributes", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/facet/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_facet_attributes_match(f) }, { res, mode => distilled.json_body<ListFacetAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2081,6 +2119,7 @@ pub fn list_facet_names(req: ListFacetNamesRequest) -> ListFacetNamesResponse
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListFacetNames", method: "CloudDirectory/ListFacetNames", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/facet/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_facet_names_match(f) }, { res, mode => distilled.json_body<ListFacetNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2196,7 @@ pub fn list_incoming_typed_links(req: ListIncomingTypedLinksRequest) -> ListInco
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListIncomingTypedLinks", method: "CloudDirectory/ListIncomingTypedLinks", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/incoming"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_incoming_typed_links_match(f) }, { res, mode => distilled.json_body<ListIncomingTypedLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2217,6 +2257,7 @@ pub fn list_index(req: ListIndexRequest) -> ListIndexResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListIndex", method: "CloudDirectory/ListIndex", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/index/targets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_index_match(f) }, { res, mode => distilled.json_body<ListIndexResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2283,6 +2324,7 @@ pub fn list_managed_schema_arns(req: ListManagedSchemaArnsRequest) -> ListManage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListManagedSchemaArns", method: "CloudDirectory/ListManagedSchemaArns", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/managed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_managed_schema_arns_match(f) }, { res, mode => distilled.json_body<ListManagedSchemaArnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2354,6 +2396,7 @@ pub fn list_object_attributes(req: ListObjectAttributesRequest) -> ListObjectAtt
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListObjectAttributes", method: "CloudDirectory/ListObjectAttributes", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_object_attributes_match(f) }, { res, mode => distilled.json_body<ListObjectAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2471,7 @@ pub fn list_object_children(req: ListObjectChildrenRequest) -> ListObjectChildre
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListObjectChildren", method: "CloudDirectory/ListObjectChildren", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/children"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_object_children_match(f) }, { res, mode => distilled.json_body<ListObjectChildrenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2506,6 +2550,7 @@ pub fn list_object_parent_paths(req: ListObjectParentPathsRequest) -> ListObject
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListObjectParentPaths", method: "CloudDirectory/ListObjectParentPaths", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/parentpaths"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_object_parent_paths_match(f) }, { res, mode => distilled.json_body<ListObjectParentPathsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2580,6 +2625,7 @@ pub fn list_object_parents(req: ListObjectParentsRequest) -> ListObjectParentsRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListObjectParents", method: "CloudDirectory/ListObjectParents", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/parent"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_object_parents_match(f) }, { res, mode => distilled.json_body<ListObjectParentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2653,6 +2699,7 @@ pub fn list_object_policies(req: ListObjectPoliciesRequest) -> ListObjectPolicie
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListObjectPolicies", method: "CloudDirectory/ListObjectPolicies", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_object_policies_match(f) }, { res, mode => distilled.json_body<ListObjectPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2730,6 +2777,7 @@ pub fn list_outgoing_typed_links(req: ListOutgoingTypedLinksRequest) -> ListOutg
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListOutgoingTypedLinks", method: "CloudDirectory/ListOutgoingTypedLinks", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/outgoing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_outgoing_typed_links_match(f) }, { res, mode => distilled.json_body<ListOutgoingTypedLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2788,6 +2836,7 @@ pub fn list_policy_attachments(req: ListPolicyAttachmentsRequest) -> ListPolicyA
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListPolicyAttachments", method: "CloudDirectory/ListPolicyAttachments", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/policy/attachment"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn)), ("x-amz-consistency-level", distilled.told(req.consistency_level))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_policy_attachments_match(f) }, { res, mode => distilled.json_body<ListPolicyAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2856,6 +2905,7 @@ pub fn list_published_schema_arns(req: ListPublishedSchemaArnsRequest) -> ListPu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListPublishedSchemaArns", method: "CloudDirectory/ListPublishedSchemaArns", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/published"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_published_schema_arns_match(f) }, { res, mode => distilled.json_body<ListPublishedSchemaArnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2922,6 +2972,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListTagsForResource", method: "CloudDirectory/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2993,6 +3044,7 @@ pub fn list_typed_link_facet_attributes(req: ListTypedLinkFacetAttributesRequest
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListTypedLinkFacetAttributes", method: "CloudDirectory/ListTypedLinkFacetAttributes", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/facet/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_typed_link_facet_attributes_match(f) }, { res, mode => distilled.json_body<ListTypedLinkFacetAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3063,6 +3115,7 @@ pub fn list_typed_link_facet_names(req: ListTypedLinkFacetNamesRequest) -> ListT
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.ListTypedLinkFacetNames", method: "CloudDirectory/ListTypedLinkFacetNames", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/facet/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_typed_link_facet_names_match(f) }, { res, mode => distilled.json_body<ListTypedLinkFacetNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3137,6 +3190,7 @@ pub fn lookup_policy(req: LookupPolicyRequest) -> LookupPolicyResponse
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.LookupPolicy", method: "CloudDirectory/LookupPolicy", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/policy/lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_policy_match(f) }, { res, mode => distilled.json_body<LookupPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3205,6 +3259,7 @@ pub fn publish_schema(req: PublishSchemaRequest) -> PublishSchemaResponse
     headers.push(("x-amz-data-partition", req.development_schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.PublishSchema", method: "CloudDirectory/PublishSchema", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.development_schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_schema_match(f) }, { res, mode => distilled.json_body<PublishSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3256,6 +3311,7 @@ pub fn put_schema_from_json(req: PutSchemaFromJsonRequest) -> PutSchemaFromJsonR
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.PutSchemaFromJson", method: "CloudDirectory/PutSchemaFromJson", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/json"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_schema_from_json_match(f) }, { res, mode => distilled.json_body<PutSchemaFromJsonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3307,6 +3363,7 @@ pub fn remove_facet_from_object(req: RemoveFacetFromObjectRequest) -> ()
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.RemoveFacetFromObject", method: "CloudDirectory/RemoveFacetFromObject", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/facets/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_facet_from_object_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3356,6 +3413,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.TagResource", method: "CloudDirectory/TagResource", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/tags/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3404,6 +3462,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.UntagResource", method: "CloudDirectory/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/tags/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3461,6 +3520,7 @@ pub fn update_facet(req: UpdateFacetRequest) -> ()
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.UpdateFacet", method: "CloudDirectory/UpdateFacet", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/facet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_facet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3516,6 +3576,7 @@ pub fn update_link_attributes(req: UpdateLinkAttributesRequest) -> ()
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.UpdateLinkAttributes", method: "CloudDirectory/UpdateLinkAttributes", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/attributes/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_link_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3569,6 +3630,7 @@ pub fn update_object_attributes(req: UpdateObjectAttributesRequest) -> UpdateObj
     headers.push(("x-amz-data-partition", req.directory_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.UpdateObjectAttributes", method: "CloudDirectory/UpdateObjectAttributes", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/object/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.directory_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_object_attributes_match(f) }, { res, mode => distilled.json_body<UpdateObjectAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3619,6 +3681,7 @@ pub fn update_schema(req: UpdateSchemaRequest) -> UpdateSchemaResponse
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.UpdateSchema", method: "CloudDirectory/UpdateSchema", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schema_match(f) }, { res, mode => distilled.json_body<UpdateSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3674,6 +3737,7 @@ pub fn update_typed_link_facet(req: UpdateTypedLinkFacetRequest) -> ()
     headers.push(("x-amz-data-partition", req.schema_arn.clone()))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.UpdateTypedLinkFacet", method: "CloudDirectory/UpdateTypedLinkFacet", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/typedlink/facet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-amz-data-partition", distilled.to_value(req.schema_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_typed_link_facet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3731,6 +3795,7 @@ pub fn upgrade_applied_schema(req: UpgradeAppliedSchemaRequest) -> UpgradeApplie
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.UpgradeAppliedSchema", method: "CloudDirectory/UpgradeAppliedSchema", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/upgradeapplied"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_applied_schema_match(f) }, { res, mode => distilled.json_body<UpgradeAppliedSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3784,6 +3849,7 @@ pub fn upgrade_published_schema(req: UpgradePublishedSchemaRequest) -> UpgradePu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudDirectory.UpgradePublishedSchema", method: "CloudDirectory/UpgradePublishedSchema", system: "aws-api", attributes: [("url.template", .Str("/amazonclouddirectory/2017-01-11/schema/upgradepublished"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_published_schema_match(f) }, { res, mode => distilled.json_body<UpgradePublishedSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

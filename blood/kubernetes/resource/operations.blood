@@ -42,6 +42,7 @@ pub fn create_resource_v1_device_class(req: CreateResourceV1DeviceClassRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateResourceV1DeviceClass", method: "Resource/CreateResourceV1DeviceClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/deviceclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_v1_device_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -82,6 +83,7 @@ pub fn create_resource_v1_device_taint_rule(req: CreateResourceV1DeviceTaintRule
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateResourceV1DeviceTaintRule", method: "Resource/CreateResourceV1DeviceTaintRule", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceTaintRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -126,6 +128,7 @@ pub fn create_resource_v1_namespaced_resource_claim(req: CreateResourceV1Namespa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateResourceV1NamespacedResourceClaim", method: "Resource/CreateResourceV1NamespacedResourceClaim", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_v1_namespaced_resource_claim_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -173,6 +176,7 @@ pub fn create_resource_v1_namespaced_resource_claim_template(req: CreateResource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateResourceV1NamespacedResourceClaimTemplate", method: "Resource/CreateResourceV1NamespacedResourceClaimTemplate", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaimtemplates")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_v1_namespaced_resource_claim_template_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaimTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +222,7 @@ pub fn create_resource_v1_resource_slice(req: CreateResourceV1ResourceSliceReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateResourceV1ResourceSlice", method: "Resource/CreateResourceV1ResourceSlice", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/resourceslices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_v1_resource_slice_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceSlice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +294,7 @@ pub fn delete_resource_v1_collection_device_class(req: DeleteResourceV1Collectio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1CollectionDeviceClass", method: "Resource/DeleteResourceV1CollectionDeviceClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/deviceclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -356,6 +362,7 @@ pub fn delete_resource_v1_collection_device_taint_rule(req: DeleteResourceV1Coll
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1CollectionDeviceTaintRule", method: "Resource/DeleteResourceV1CollectionDeviceTaintRule", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -425,6 +432,7 @@ pub fn delete_resource_v1_collection_namespaced_resource_claim(req: DeleteResour
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1CollectionNamespacedResourceClaim", method: "Resource/DeleteResourceV1CollectionNamespacedResourceClaim", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -494,6 +502,7 @@ pub fn delete_resource_v1_collection_namespaced_resource_claim_template(req: Del
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1CollectionNamespacedResourceClaimTemplate", method: "Resource/DeleteResourceV1CollectionNamespacedResourceClaimTemplate", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaimtemplates")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -561,6 +570,7 @@ pub fn delete_resource_v1_collection_resource_slice(req: DeleteResourceV1Collect
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1CollectionResourceSlice", method: "Resource/DeleteResourceV1CollectionResourceSlice", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/resourceslices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -608,6 +618,7 @@ pub fn delete_resource_v1_device_class(req: DeleteResourceV1DeviceClassRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1DeviceClass", method: "Resource/DeleteResourceV1DeviceClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/deviceclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_v1_device_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -653,6 +664,7 @@ pub fn delete_resource_v1_device_taint_rule(req: DeleteResourceV1DeviceTaintRule
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1DeviceTaintRule", method: "Resource/DeleteResourceV1DeviceTaintRule", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -702,6 +714,7 @@ pub fn delete_resource_v1_namespaced_resource_claim(req: DeleteResourceV1Namespa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1NamespacedResourceClaim", method: "Resource/DeleteResourceV1NamespacedResourceClaim", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_v1_namespaced_resource_claim_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -755,6 +768,7 @@ pub fn delete_resource_v1_namespaced_resource_claim_template(req: DeleteResource
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1NamespacedResourceClaimTemplate", method: "Resource/DeleteResourceV1NamespacedResourceClaimTemplate", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaimtemplates/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_v1_namespaced_resource_claim_template_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaimTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -806,6 +820,7 @@ pub fn delete_resource_v1_resource_slice(req: DeleteResourceV1ResourceSliceReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteResourceV1ResourceSlice", method: "Resource/DeleteResourceV1ResourceSlice", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/resourceslices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_v1_resource_slice_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceSlice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -824,6 +839,7 @@ pub fn get_resource_api_group(req: GetResourceAPIGroupRequest) -> IoK8sApimachin
     let target: str = "/apis/resource.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetResourceAPIGroup", method: "Resource/GetResourceAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -838,6 +854,7 @@ pub fn get_resource_v1_api_resources(req: GetResourceV1APIResourcesRequest) -> I
     let target: str = "/apis/resource.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetResourceV1APIResources", method: "Resource/GetResourceV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -888,6 +905,7 @@ pub fn list_resource_v1_device_class(req: ListResourceV1DeviceClassRequest) -> I
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListResourceV1DeviceClass", method: "Resource/ListResourceV1DeviceClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/deviceclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceClassList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -938,6 +956,7 @@ pub fn list_resource_v1_device_taint_rule(req: ListResourceV1DeviceTaintRuleRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListResourceV1DeviceTaintRule", method: "Resource/ListResourceV1DeviceTaintRule", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceTaintRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -990,6 +1009,7 @@ pub fn list_resource_v1_namespaced_resource_claim(req: ListResourceV1NamespacedR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListResourceV1NamespacedResourceClaim", method: "Resource/ListResourceV1NamespacedResourceClaim", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaimList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1042,6 +1062,7 @@ pub fn list_resource_v1_namespaced_resource_claim_template(req: ListResourceV1Na
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListResourceV1NamespacedResourceClaimTemplate", method: "Resource/ListResourceV1NamespacedResourceClaimTemplate", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaimtemplates")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaimTemplateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1092,6 +1113,7 @@ pub fn list_resource_v1_resource_claim_for_all_namespaces(req: ListResourceV1Res
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListResourceV1ResourceClaimForAllNamespaces", method: "Resource/ListResourceV1ResourceClaimForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/resourceclaims"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaimList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1142,6 +1164,7 @@ pub fn list_resource_v1_resource_claim_template_for_all_namespaces(req: ListReso
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListResourceV1ResourceClaimTemplateForAllNamespaces", method: "Resource/ListResourceV1ResourceClaimTemplateForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/resourceclaimtemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaimTemplateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1192,6 +1215,7 @@ pub fn list_resource_v1_resource_slice(req: ListResourceV1ResourceSliceRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListResourceV1ResourceSlice", method: "Resource/ListResourceV1ResourceSlice", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/resourceslices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceSliceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1243,6 +1267,7 @@ pub fn patch_resource_v1_device_class(req: PatchResourceV1DeviceClassRequest) ->
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchResourceV1DeviceClass", method: "Resource/PatchResourceV1DeviceClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/deviceclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_resource_v1_device_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1293,6 +1318,7 @@ pub fn patch_resource_v1_device_taint_rule(req: PatchResourceV1DeviceTaintRuleRe
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchResourceV1DeviceTaintRule", method: "Resource/PatchResourceV1DeviceTaintRule", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceTaintRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1339,6 +1365,7 @@ pub fn patch_resource_v1_device_taint_rule_status(req: PatchResourceV1DeviceTain
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchResourceV1DeviceTaintRuleStatus", method: "Resource/PatchResourceV1DeviceTaintRuleStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceTaintRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1393,6 +1420,7 @@ pub fn patch_resource_v1_namespaced_resource_claim(req: PatchResourceV1Namespace
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchResourceV1NamespacedResourceClaim", method: "Resource/PatchResourceV1NamespacedResourceClaim", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_resource_v1_namespaced_resource_claim_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1453,6 +1481,7 @@ pub fn patch_resource_v1_namespaced_resource_claim_status(req: PatchResourceV1Na
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchResourceV1NamespacedResourceClaimStatus", method: "Resource/PatchResourceV1NamespacedResourceClaimStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_resource_v1_namespaced_resource_claim_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1511,6 +1540,7 @@ pub fn patch_resource_v1_namespaced_resource_claim_template(req: PatchResourceV1
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchResourceV1NamespacedResourceClaimTemplate", method: "Resource/PatchResourceV1NamespacedResourceClaimTemplate", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaimtemplates/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_resource_v1_namespaced_resource_claim_template_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaimTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1567,6 +1597,7 @@ pub fn patch_resource_v1_resource_slice(req: PatchResourceV1ResourceSliceRequest
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchResourceV1ResourceSlice", method: "Resource/PatchResourceV1ResourceSlice", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/resourceslices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_resource_v1_resource_slice_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceSlice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1595,6 +1626,7 @@ pub fn read_resource_v1_device_class(req: ReadResourceV1DeviceClassRequest) -> I
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadResourceV1DeviceClass", method: "Resource/ReadResourceV1DeviceClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/deviceclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_resource_v1_device_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1616,6 +1648,7 @@ pub fn read_resource_v1_device_taint_rule(req: ReadResourceV1DeviceTaintRuleRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadResourceV1DeviceTaintRule", method: "Resource/ReadResourceV1DeviceTaintRule", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceTaintRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1635,6 +1668,7 @@ pub fn read_resource_v1_device_taint_rule_status(req: ReadResourceV1DeviceTaintR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadResourceV1DeviceTaintRuleStatus", method: "Resource/ReadResourceV1DeviceTaintRuleStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceTaintRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1660,6 +1694,7 @@ pub fn read_resource_v1_namespaced_resource_claim(req: ReadResourceV1NamespacedR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadResourceV1NamespacedResourceClaim", method: "Resource/ReadResourceV1NamespacedResourceClaim", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_resource_v1_namespaced_resource_claim_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1689,6 +1724,7 @@ pub fn read_resource_v1_namespaced_resource_claim_status(req: ReadResourceV1Name
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadResourceV1NamespacedResourceClaimStatus", method: "Resource/ReadResourceV1NamespacedResourceClaimStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_resource_v1_namespaced_resource_claim_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1717,6 +1753,7 @@ pub fn read_resource_v1_namespaced_resource_claim_template(req: ReadResourceV1Na
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadResourceV1NamespacedResourceClaimTemplate", method: "Resource/ReadResourceV1NamespacedResourceClaimTemplate", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaimtemplates/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_resource_v1_namespaced_resource_claim_template_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaimTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1743,6 +1780,7 @@ pub fn read_resource_v1_resource_slice(req: ReadResourceV1ResourceSliceRequest) 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadResourceV1ResourceSlice", method: "Resource/ReadResourceV1ResourceSlice", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/resourceslices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_resource_v1_resource_slice_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceSlice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1827,7 @@ pub fn replace_resource_v1_device_class(req: ReplaceResourceV1DeviceClassRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceResourceV1DeviceClass", method: "Resource/ReplaceResourceV1DeviceClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/deviceclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_resource_v1_device_class_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceClass>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1831,6 +1870,7 @@ pub fn replace_resource_v1_device_taint_rule(req: ReplaceResourceV1DeviceTaintRu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceResourceV1DeviceTaintRule", method: "Resource/ReplaceResourceV1DeviceTaintRule", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceTaintRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1869,6 +1909,7 @@ pub fn replace_resource_v1_device_taint_rule_status(req: ReplaceResourceV1Device
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceResourceV1DeviceTaintRuleStatus", method: "Resource/ReplaceResourceV1DeviceTaintRuleStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/devicetaintrules/{name}/status")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1DeviceTaintRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -1915,6 +1956,7 @@ pub fn replace_resource_v1_namespaced_resource_claim(req: ReplaceResourceV1Names
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceResourceV1NamespacedResourceClaim", method: "Resource/ReplaceResourceV1NamespacedResourceClaim", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_resource_v1_namespaced_resource_claim_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1967,6 +2009,7 @@ pub fn replace_resource_v1_namespaced_resource_claim_status(req: ReplaceResource
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceResourceV1NamespacedResourceClaimStatus", method: "Resource/ReplaceResourceV1NamespacedResourceClaimStatus", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaims/{name}/status")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_resource_v1_namespaced_resource_claim_status_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaim>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2017,6 +2060,7 @@ pub fn replace_resource_v1_namespaced_resource_claim_template(req: ReplaceResour
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceResourceV1NamespacedResourceClaimTemplate", method: "Resource/ReplaceResourceV1NamespacedResourceClaimTemplate", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/namespaces/{namespace}/resourceclaimtemplates/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_resource_v1_namespaced_resource_claim_template_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceClaimTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2065,6 +2109,7 @@ pub fn replace_resource_v1_resource_slice(req: ReplaceResourceV1ResourceSliceReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceResourceV1ResourceSlice", method: "Resource/ReplaceResourceV1ResourceSlice", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/resourceslices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_resource_v1_resource_slice_match(f) }, { res, mode => distilled.json_body<IoK8sApiResourceV1ResourceSlice>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2122,6 +2167,7 @@ pub fn watch_resource_v1_device_class(req: WatchResourceV1DeviceClassRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1DeviceClass", method: "Resource/WatchResourceV1DeviceClass", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/deviceclasses/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2173,6 +2219,7 @@ pub fn watch_resource_v1_device_class_list(req: WatchResourceV1DeviceClassListRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1DeviceClassList", method: "Resource/WatchResourceV1DeviceClassList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/deviceclasses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2225,6 +2272,7 @@ pub fn watch_resource_v1_device_taint_rule(req: WatchResourceV1DeviceTaintRuleRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1DeviceTaintRule", method: "Resource/WatchResourceV1DeviceTaintRule", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/devicetaintrules/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2276,6 +2324,7 @@ pub fn watch_resource_v1_device_taint_rule_list(req: WatchResourceV1DeviceTaintR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1DeviceTaintRuleList", method: "Resource/WatchResourceV1DeviceTaintRuleList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/devicetaintrules"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2330,6 +2379,7 @@ pub fn watch_resource_v1_namespaced_resource_claim(req: WatchResourceV1Namespace
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1NamespacedResourceClaim", method: "Resource/WatchResourceV1NamespacedResourceClaim", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/namespaces/{namespace}/resourceclaims/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2383,6 +2433,7 @@ pub fn watch_resource_v1_namespaced_resource_claim_list(req: WatchResourceV1Name
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1NamespacedResourceClaimList", method: "Resource/WatchResourceV1NamespacedResourceClaimList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/namespaces/{namespace}/resourceclaims")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2437,6 +2488,7 @@ pub fn watch_resource_v1_namespaced_resource_claim_template(req: WatchResourceV1
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1NamespacedResourceClaimTemplate", method: "Resource/WatchResourceV1NamespacedResourceClaimTemplate", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/namespaces/{namespace}/resourceclaimtemplates/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2490,6 +2542,7 @@ pub fn watch_resource_v1_namespaced_resource_claim_template_list(req: WatchResou
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1NamespacedResourceClaimTemplateList", method: "Resource/WatchResourceV1NamespacedResourceClaimTemplateList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/namespaces/{namespace}/resourceclaimtemplates")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2541,6 +2594,7 @@ pub fn watch_resource_v1_resource_claim_list_for_all_namespaces(req: WatchResour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1ResourceClaimListForAllNamespaces", method: "Resource/WatchResourceV1ResourceClaimListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/resourceclaims"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2592,6 +2646,7 @@ pub fn watch_resource_v1_resource_claim_template_list_for_all_namespaces(req: Wa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1ResourceClaimTemplateListForAllNamespaces", method: "Resource/WatchResourceV1ResourceClaimTemplateListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/resourceclaimtemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2644,6 +2699,7 @@ pub fn watch_resource_v1_resource_slice(req: WatchResourceV1ResourceSliceRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1ResourceSlice", method: "Resource/WatchResourceV1ResourceSlice", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/resourceslices/{name}")), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -2695,6 +2751,7 @@ pub fn watch_resource_v1_resource_slice_list(req: WatchResourceV1ResourceSliceLi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchResourceV1ResourceSliceList", method: "Resource/WatchResourceV1ResourceSliceList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/resource.k8s.io/v1/watch/resourceslices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

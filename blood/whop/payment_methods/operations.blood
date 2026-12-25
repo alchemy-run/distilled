@@ -26,6 +26,7 @@ pub fn delete_payment_method(req: DeletePaymentMethodRequest) -> DeletePaymentMe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeletePaymentMethod", method: "PaymentMethods/DeletePaymentMethod", system: "whop-api", attributes: [("url.template", .Str("/payment_methods/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("member_id", distilled.told(req.member_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_payment_method_match(f) }, { res, mode => distilled.json_body<DeletePaymentMethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -56,6 +57,7 @@ pub fn get_payment_method(req: GetPaymentMethodRequest) -> PaymentMethod
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetPaymentMethod", method: "PaymentMethods/GetPaymentMethod", system: "whop-api", attributes: [("url.template", .Str("/payment_methods/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("member_id", distilled.told(req.member_id)), ("account_id", distilled.told(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_payment_method_match(f) }, { res, mode => distilled.json_body<PaymentMethod>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -135,6 +137,7 @@ pub fn list_payment_method(req: ListPaymentMethodRequest) -> ListPaymentMethodRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListPaymentMethod", method: "PaymentMethods/ListPaymentMethod", system: "whop-api", attributes: [("url.template", .Str("/payment_methods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("member_id", distilled.told(req.member_id)), ("account_id", distilled.told(req.account_id)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("future_usage", distilled.told(req.future_usage)), ("payment_method_types", distilled.told(req.payment_method_types)), ("card_brands", distilled.told(req.card_brands)), ("card_funding_types", distilled.told(req.card_funding_types)), ("has_payer_document", distilled.told(req.has_payer_document)), ("billing_address_level", distilled.told(req.billing_address_level)), ("expired", distilled.told(req.expired)), ("broken", distilled.told(req.broken)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_payment_method_match(f) }, { res, mode => distilled.json_body<ListPaymentMethodResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

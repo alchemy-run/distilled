@@ -27,6 +27,7 @@ pub fn create_project_issue_add_spent_time(req: CreateProjectIssueAddSpentTimeRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/add_spent_time")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueAddSpentTime", method: "GitLabIssues/CreateProjectIssueAddSpentTime", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssuableTimeStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_project_issue_link(req: CreateProjectIssueLinkRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/links")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueLink", method: "GitLabIssues/CreateProjectIssueLink", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssueLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn create_project_issue_reset_spent_time(req: CreateProjectIssueResetSpentTi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/reset_spent_time")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueResetSpentTime", method: "GitLabIssues/CreateProjectIssueResetSpentTime", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssuableTimeStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn create_project_issue_reset_time_estimate(req: CreateProjectIssueResetTime
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/reset_time_estimate")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueResetTimeEstimate", method: "GitLabIssues/CreateProjectIssueResetTimeEstimate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssuableTimeStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn create_project_issue_time_estimate(req: CreateProjectIssueTimeEstimateReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/time_estimate")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectIssueTimeEstimate", method: "GitLabIssues/CreateProjectIssueTimeEstimate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssuableTimeStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -144,6 +149,7 @@ pub fn delete_project_issue_link(req: DeleteProjectIssueLinkRequest) -> APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/links/{issue_link_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.issue_link_id", .Str(req.issue_link_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectIssueLink", method: "GitLabIssues/DeleteProjectIssueLink", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("issue_link_id", distilled.to_value(req.issue_link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssueLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -160,6 +166,7 @@ pub fn get_issue(req: GetIssueRequest) -> APIEntitiesIssue
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetIssue", method: "GitLabIssues/GetIssue", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/issues/{id}")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssue>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -318,6 +325,7 @@ priv fn get_issues_linked(req: GetIssuesRequest) -> (Vec<APIEntitiesIssue>, Opti
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetIssues", method: "GitLabIssues/GetIssues", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/issues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("with_labels_details", distilled.told(req.with_labels_details)), ("state", distilled.told(req.state)), ("closed_by_id", distilled.told(req.closed_by_id)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("due_date", distilled.told(req.due_date)), ("issue_type", distilled.told(req.issue_type)), ("labels", distilled.told(req.labels)), ("milestone", distilled.told(req.milestone)), ("milestone_id", distilled.told(req.milestone_id)), ("iids", distilled.told(req.iids)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("author_id", distilled.told(req.author_id)), ("author_username", distilled.told(req.author_username)), ("assignee_id", distilled.told(req.assignee_id)), ("assignee_username", distilled.told(req.assignee_username)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("updated_before", distilled.told(req.updated_before)), ("not", distilled.told(req.not)), ("not[labels]", distilled.told(req.not_labels_)), ("not[milestone]", distilled.told(req.not_milestone_)), ("not[milestone_id]", distilled.told(req.not_milestone_id_)), ("not[iids]", distilled.told(req.not_iids_)), ("not[author_id]", distilled.told(req.not_author_id_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("not[assignee_id]", distilled.told(req.not_assignee_id_)), ("not[assignee_username]", distilled.told(req.not_assignee_username_)), ("not[weight]", distilled.told(req.not_weight_)), ("not[iteration_id]", distilled.told(req.not_iteration_id_)), ("not[iteration_title]", distilled.told(req.not_iteration_title_)), ("scope", distilled.told(req.r#scope)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("confidential", distilled.told(req.confidential)), ("weight", distilled.told(req.weight)), ("epic_id", distilled.told(req.epic_id)), ("health_status", distilled.told(req.health_status)), ("iteration_id", distilled.told(req.iteration_id)), ("iteration_title", distilled.told(req.iteration_title)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("non_archived", distilled.told(req.non_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_issues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -491,6 +499,7 @@ pub fn get_issues_statistics(req: GetIssuesStatisticsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetIssuesStatistics", method: "GitLabIssues/GetIssuesStatistics", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/issues_statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("labels", distilled.told(req.labels)), ("milestone", distilled.told(req.milestone)), ("milestone_id", distilled.told(req.milestone_id)), ("iids", distilled.told(req.iids)), ("search", distilled.told(req.search)), ("in", distilled.told(req.r#in)), ("author_id", distilled.told(req.author_id)), ("author_username", distilled.told(req.author_username)), ("assignee_id", distilled.told(req.assignee_id)), ("assignee_username", distilled.told(req.assignee_username)), ("created_after", distilled.told(req.created_after)), ("created_before", distilled.told(req.created_before)), ("updated_after", distilled.told(req.updated_after)), ("updated_before", distilled.told(req.updated_before)), ("not", distilled.told(req.not)), ("not[labels]", distilled.told(req.not_labels_)), ("not[milestone]", distilled.told(req.not_milestone_)), ("not[milestone_id]", distilled.told(req.not_milestone_id_)), ("not[iids]", distilled.told(req.not_iids_)), ("not[author_id]", distilled.told(req.not_author_id_)), ("not[author_username]", distilled.told(req.not_author_username_)), ("not[assignee_id]", distilled.told(req.not_assignee_id_)), ("not[assignee_username]", distilled.told(req.not_assignee_username_)), ("not[weight]", distilled.told(req.not_weight_)), ("not[iteration_id]", distilled.told(req.not_iteration_id_)), ("not[iteration_title]", distilled.told(req.not_iteration_title_)), ("scope", distilled.told(req.r#scope)), ("my_reaction_emoji", distilled.told(req.my_reaction_emoji)), ("confidential", distilled.told(req.confidential)), ("weight", distilled.told(req.weight)), ("epic_id", distilled.told(req.epic_id)), ("health_status", distilled.told(req.health_status)), ("iteration_id", distilled.told(req.iteration_id)), ("iteration_title", distilled.told(req.iteration_title))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -512,6 +521,7 @@ pub fn get_project_issue_link(req: GetProjectIssueLinkRequest) -> APIEntitiesIss
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/links/{issue_link_id}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.issue_link_id", .Str(req.issue_link_id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueLink", method: "GitLabIssues/GetProjectIssueLink", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid)), ("issue_link_id", distilled.to_value(req.issue_link_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssueLink>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -533,6 +543,7 @@ pub fn get_project_issue_links(req: GetProjectIssueLinksRequest) -> Vec<APIEntit
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/links")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueLinks", method: "GitLabIssues/GetProjectIssueLinks", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesRelatedIssue>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -555,6 +566,7 @@ pub fn get_project_issue_participants(req: GetProjectIssueParticipantsRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/participants")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueParticipants", method: "GitLabIssues/GetProjectIssueParticipants", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesUserBasic>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -577,6 +589,7 @@ pub fn get_project_issue_related_merge_requests(req: GetProjectIssueRelatedMerge
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/related_merge_requests")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueRelatedMergeRequests", method: "GitLabIssues/GetProjectIssueRelatedMergeRequests", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMergeRequest>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -600,6 +613,7 @@ pub fn get_project_issue_time_stats(req: GetProjectIssueTimeStatsRequest) -> API
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/time_stats")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueTimeStats", method: "GitLabIssues/GetProjectIssueTimeStats", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesIssuableTimeStats>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -621,6 +635,7 @@ pub fn get_project_issue_user_agent_detail(req: GetProjectIssueUserAgentDetailRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/issues/{issue_iid}/user_agent_detail")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.issue_iid", .Int(req.issue_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectIssueUserAgentDetail", method: "GitLabIssues/GetProjectIssueUserAgentDetail", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("issue_iid", distilled.to_value(req.issue_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesUserAgentDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

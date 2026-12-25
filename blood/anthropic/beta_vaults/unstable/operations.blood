@@ -31,6 +31,7 @@ pub fn archive_credential(req: ArchiveCredentialRequest) -> BetaManagedAgentsCre
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveCredential", method: "BetaVaults/ArchiveCredential", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}/credentials/{credential_id}/archive")), ("anthropic.vault_id", .Str(req.vault_id.clone())), ("anthropic.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("credential_id", distilled.to_value(req.credential_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn archive_vault(req: ArchiveVaultRequest) -> BetaManagedAgentsVault
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ArchiveVault", method: "BetaVaults/ArchiveVault", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}/archive")), ("anthropic.vault_id", .Str(req.vault_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsVault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -95,6 +97,7 @@ pub fn create_credential(req: CreateCredentialRequest) -> BetaManagedAgentsCrede
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateCredential", method: "BetaVaults/CreateCredential", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}/credentials")), ("anthropic.vault_id", .Str(req.vault_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], ["access_token", "client_secret", "refresh_token", "secret_value", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -128,6 +131,7 @@ pub fn create_vault(req: CreateVaultRequest) -> BetaManagedAgentsVault
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.CreateVault", method: "BetaVaults/CreateVault", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsVault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -157,6 +161,7 @@ pub fn delete_credential(req: DeleteCredentialRequest) -> BetaManagedAgentsDelet
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteCredential", method: "BetaVaults/DeleteCredential", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}/credentials/{credential_id}")), ("anthropic.vault_id", .Str(req.vault_id.clone())), ("anthropic.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("credential_id", distilled.to_value(req.credential_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsDeletedCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -184,6 +189,7 @@ pub fn delete_vault(req: DeleteVaultRequest) -> BetaManagedAgentsDeletedVault
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteVault", method: "BetaVaults/DeleteVault", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}")), ("anthropic.vault_id", .Str(req.vault_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsDeletedVault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -213,6 +219,7 @@ pub fn get_credential(req: GetCredentialRequest) -> BetaManagedAgentsCredential
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetCredential", method: "BetaVaults/GetCredential", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}/credentials/{credential_id}")), ("anthropic.vault_id", .Str(req.vault_id.clone())), ("anthropic.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("credential_id", distilled.to_value(req.credential_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -240,6 +247,7 @@ pub fn get_vault(req: GetVaultRequest) -> BetaManagedAgentsVault
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetVault", method: "BetaVaults/GetVault", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}")), ("anthropic.vault_id", .Str(req.vault_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsVault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -277,6 +285,7 @@ pub fn list_credentials(req: ListCredentialsRequest) -> BetaManagedAgentsListCre
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListCredentials", method: "BetaVaults/ListCredentials", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}/credentials")), ("anthropic.vault_id", .Str(req.vault_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("include_archived", distilled.told(req.include_archived)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsListCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -346,6 +355,7 @@ pub fn list_vaults(req: ListVaultsRequest) -> BetaManagedAgentsListVaultsRespons
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListVaults", method: "BetaVaults/ListVaults", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("include_archived", distilled.told(req.include_archived)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsListVaultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -417,6 +427,7 @@ pub fn update_credential(req: UpdateCredentialRequest) -> BetaManagedAgentsCrede
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateCredential", method: "BetaVaults/UpdateCredential", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}/credentials/{credential_id}")), ("anthropic.vault_id", .Str(req.vault_id.clone())), ("anthropic.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("credential_id", distilled.to_value(req.credential_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], ["access_token", "client_secret", "refresh_token", "secret_value", "token"], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsCredential>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -451,6 +462,7 @@ pub fn update_vault(req: UpdateVaultRequest) -> BetaManagedAgentsVault
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UpdateVault", method: "BetaVaults/UpdateVault", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}")), ("anthropic.vault_id", .Str(req.vault_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsVault>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -486,6 +498,7 @@ pub fn validate_credential(req: ValidateCredentialRequest) -> BetaManagedAgentsC
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ValidateCredential", method: "BetaVaults/ValidateCredential", system: "anthropic-api", attributes: [("url.template", .Str("/v1/vaults/{vault_id}/credentials/{credential_id}/mcp_oauth_validate")), ("anthropic.vault_id", .Str(req.vault_id.clone())), ("anthropic.credential_id", .Str(req.credential_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("vault_id", distilled.to_value(req.vault_id)), ("credential_id", distilled.to_value(req.credential_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_credential_match(f) }, { res, mode => distilled.json_body<BetaManagedAgentsCredentialValidation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

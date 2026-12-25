@@ -32,6 +32,7 @@ pub fn create_organization_budget(req: CreateOrganizationBudgetRequest) -> Creat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateOrganizationBudget", method: "Billing/CreateOrganizationBudget", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/settings/billing/budgets")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<CreateBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn delete_budget_org(req: DeleteBudgetOrgRequest) -> DeleteBudget
     distilled.push_label(mut target, "budget_id", req.budget_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteBudgetOrg", method: "Billing/DeleteBudgetOrg", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/settings/billing/budgets/{budget_id}")), ("github.org", .Str(req.org.clone())), ("github.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("budget_id", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<DeleteBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -82,6 +84,7 @@ priv fn get_all_budgets_org_linked(req: GetAllBudgetsOrgRequest) -> (GetAllBudge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetAllBudgetsOrg", method: "Billing/GetAllBudgetsOrg", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/settings/billing/budgets")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("scope", distilled.told(req.r#scope)), ("user", distilled.told(req.user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => get_all_budgets_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -142,6 +145,7 @@ pub fn get_budget_org(req: GetBudgetOrgRequest) -> GetBudget
     distilled.push_label(mut target, "budget_id", req.budget_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetBudgetOrg", method: "Billing/GetBudgetOrg", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/settings/billing/budgets/{budget_id}")), ("github.org", .Str(req.org.clone())), ("github.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("budget_id", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<GetBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -179,6 +183,7 @@ pub fn get_github_billing_ai_credit_usage_report_org(req: GetGithubBillingAiCred
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubBillingAiCreditUsageReportOrg", method: "Billing/GetGithubBillingAiCreditUsageReportOrg", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/settings/billing/ai_credit/usage")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month)), ("day", distilled.told(req.day)), ("user", distilled.told(req.user)), ("model", distilled.told(req.model)), ("product", distilled.told(req.product))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BillingAiCreditUsageReportOrg>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -211,6 +216,7 @@ pub fn get_github_billing_ai_credit_usage_report_user(req: GetGithubBillingAiCre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubBillingAiCreditUsageReportUser", method: "Billing/GetGithubBillingAiCreditUsageReportUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/settings/billing/ai_credit/usage")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month)), ("day", distilled.told(req.day)), ("model", distilled.told(req.model)), ("product", distilled.told(req.product))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BillingAiCreditUsageReportUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -248,6 +254,7 @@ pub fn get_github_billing_premium_request_usage_report_org(req: GetGithubBilling
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubBillingPremiumRequestUsageReportOrg", method: "Billing/GetGithubBillingPremiumRequestUsageReportOrg", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/settings/billing/premium_request/usage")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month)), ("day", distilled.told(req.day)), ("user", distilled.told(req.user)), ("model", distilled.told(req.model)), ("product", distilled.told(req.product))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BillingPremiumRequestUsageReportOrg>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -280,6 +287,7 @@ pub fn get_github_billing_premium_request_usage_report_user(req: GetGithubBillin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubBillingPremiumRequestUsageReportUser", method: "Billing/GetGithubBillingPremiumRequestUsageReportUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/settings/billing/premium_request/usage")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month)), ("day", distilled.told(req.day)), ("model", distilled.told(req.model)), ("product", distilled.told(req.product))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BillingPremiumRequestUsageReportUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -309,6 +317,7 @@ pub fn get_github_billing_usage_report_org(req: GetGithubBillingUsageReportOrgRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubBillingUsageReportOrg", method: "Billing/GetGithubBillingUsageReportOrg", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/settings/billing/usage")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month)), ("day", distilled.told(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BillingUsageReport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -335,6 +344,7 @@ pub fn get_github_billing_usage_report_user(req: GetGithubBillingUsageReportUser
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubBillingUsageReportUser", method: "Billing/GetGithubBillingUsageReportUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/settings/billing/usage")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month)), ("day", distilled.told(req.day))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BillingUsageReportUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -372,6 +382,7 @@ pub fn get_github_billing_usage_summary_report_org(req: GetGithubBillingUsageSum
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubBillingUsageSummaryReportOrg", method: "Billing/GetGithubBillingUsageSummaryReportOrg", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/settings/billing/usage/summary")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month)), ("day", distilled.told(req.day)), ("repository", distilled.told(req.repository)), ("product", distilled.told(req.product)), ("sku", distilled.told(req.sku))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BillingUsageSummaryReportOrg>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -408,6 +419,7 @@ pub fn get_github_billing_usage_summary_report_user(req: GetGithubBillingUsageSu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetGithubBillingUsageSummaryReportUser", method: "Billing/GetGithubBillingUsageSummaryReportUser", system: "github-api", attributes: [("url.template", .Str("/users/{username}/settings/billing/usage/summary")), ("github.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("year", distilled.told(req.year)), ("month", distilled.told(req.month)), ("day", distilled.told(req.day)), ("repository", distilled.told(req.repository)), ("product", distilled.told(req.product)), ("sku", distilled.told(req.sku))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<BillingUsageSummaryReportUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -435,6 +447,7 @@ pub fn update_budget_org(req: UpdateBudgetOrgRequest) -> UpdateBudget
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateBudgetOrg", method: "Billing/UpdateBudgetOrg", system: "github-api", attributes: [("url.template", .Str("/organizations/{org}/settings/billing/budgets/{budget_id}")), ("github.org", .Str(req.org.clone())), ("github.budget_id", .Str(req.budget_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("budget_id", distilled.to_value(req.budget_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<UpdateBudget>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

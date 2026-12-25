@@ -42,6 +42,7 @@ pub fn create_apps_authorized_certificates(req: CreateAppsAuthorizedCertificates
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Appengine.CreateAppsAuthorizedCertificates", method: "appengine/CreateAppsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/authorizedCertificates")), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appsId", distilled.to_value(req.apps_id))], ["privateKey"], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => create_apps_authorized_certificates_match(f) }, { res, mode => distilled.json_body<AuthorizedCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -92,6 +93,7 @@ pub fn create_apps_domain_mappings(req: CreateAppsDomainMappingsRequest) -> Oper
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Appengine.CreateAppsDomainMappings", method: "appengine/CreateAppsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/domainMappings")), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appsId", distilled.to_value(req.apps_id)), ("noManagedCertificate", distilled.told(req.no_managed_certificate)), ("overrideStrategy", distilled.told(req.override_strategy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_apps_domain_mappings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +145,7 @@ pub fn create_projects_locations_applications_authorized_certificates(req: Creat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Appengine.CreateProjectsLocationsApplicationsAuthorizedCertificates", method: "appengine/CreateProjectsLocationsApplicationsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedCertificates")), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone())), ("gcp.applications_id", .Str(req.applications_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationsId", distilled.to_value(req.locations_id)), ("projectsId", distilled.to_value(req.projects_id)), ("applicationsId", distilled.to_value(req.applications_id))], ["privateKey"], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_applications_authorized_certificates_match(f) }, { res, mode => distilled.json_body<AuthorizedCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +200,7 @@ pub fn create_projects_locations_applications_domain_mappings(req: CreateProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Appengine.CreateProjectsLocationsApplicationsDomainMappings", method: "appengine/CreateProjectsLocationsApplicationsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/domainMappings")), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone())), ("gcp.applications_id", .Str(req.applications_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationsId", distilled.to_value(req.locations_id)), ("projectsId", distilled.to_value(req.projects_id)), ("overrideStrategy", distilled.told(req.override_strategy)), ("noManagedCertificate", distilled.told(req.no_managed_certificate)), ("applicationsId", distilled.to_value(req.applications_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_applications_domain_mappings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +235,7 @@ pub fn delete_apps_authorized_certificates(req: DeleteAppsAuthorizedCertificates
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Appengine.DeleteAppsAuthorizedCertificates", method: "appengine/DeleteAppsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/authorizedCertificates/{authorizedCertificatesId}")), ("gcp.apps_id", .Str(req.apps_id.clone())), ("gcp.authorized_certificates_id", .Str(req.authorized_certificates_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appsId", distilled.to_value(req.apps_id)), ("authorizedCertificatesId", distilled.to_value(req.authorized_certificates_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apps_authorized_certificates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn delete_apps_domain_mappings(req: DeleteAppsDomainMappingsRequest) -> Oper
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Appengine.DeleteAppsDomainMappings", method: "appengine/DeleteAppsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/domainMappings/{domainMappingsId}")), ("gcp.apps_id", .Str(req.apps_id.clone())), ("gcp.domain_mappings_id", .Str(req.domain_mappings_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appsId", distilled.to_value(req.apps_id)), ("domainMappingsId", distilled.to_value(req.domain_mappings_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_apps_domain_mappings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +310,7 @@ pub fn delete_projects_locations_applications_authorized_certificates(req: Delet
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Appengine.DeleteProjectsLocationsApplicationsAuthorizedCertificates", method: "appengine/DeleteProjectsLocationsApplicationsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedCertificates/{authorizedCertificatesId}")), ("gcp.projects_id", .Str(req.projects_id.clone())), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.applications_id", .Str(req.applications_id.clone())), ("gcp.authorized_certificates_id", .Str(req.authorized_certificates_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectsId", distilled.to_value(req.projects_id)), ("locationsId", distilled.to_value(req.locations_id)), ("applicationsId", distilled.to_value(req.applications_id)), ("authorizedCertificatesId", distilled.to_value(req.authorized_certificates_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_applications_authorized_certificates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -343,6 +350,7 @@ pub fn delete_projects_locations_applications_domain_mappings(req: DeleteProject
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Appengine.DeleteProjectsLocationsApplicationsDomainMappings", method: "appengine/DeleteProjectsLocationsApplicationsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/domainMappings/{domainMappingsId}")), ("gcp.domain_mappings_id", .Str(req.domain_mappings_id.clone())), ("gcp.applications_id", .Str(req.applications_id.clone())), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domainMappingsId", distilled.to_value(req.domain_mappings_id)), ("applicationsId", distilled.to_value(req.applications_id)), ("locationsId", distilled.to_value(req.locations_id)), ("projectsId", distilled.to_value(req.projects_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_applications_domain_mappings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -378,6 +386,7 @@ pub fn get_apps_authorized_certificates(req: GetAppsAuthorizedCertificatesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.GetAppsAuthorizedCertificates", method: "appengine/GetAppsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/authorizedCertificates/{authorizedCertificatesId}")), ("gcp.authorized_certificates_id", .Str(req.authorized_certificates_id.clone())), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("authorizedCertificatesId", distilled.to_value(req.authorized_certificates_id)), ("appsId", distilled.to_value(req.apps_id)), ("view", distilled.told(req.r#view))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => get_apps_authorized_certificates_match(f) }, { res, mode => distilled.json_body<AuthorizedCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +417,7 @@ pub fn get_apps_domain_mappings(req: GetAppsDomainMappingsRequest) -> DomainMapp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.GetAppsDomainMappings", method: "appengine/GetAppsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/domainMappings/{domainMappingsId}")), ("gcp.domain_mappings_id", .Str(req.domain_mappings_id.clone())), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("domainMappingsId", distilled.to_value(req.domain_mappings_id)), ("appsId", distilled.to_value(req.apps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apps_domain_mappings_match(f) }, { res, mode => distilled.json_body<DomainMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +448,7 @@ pub fn get_apps_locations(req: GetAppsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.GetAppsLocations", method: "appengine/GetAppsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/locations/{locationsId}")), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationsId", distilled.to_value(req.locations_id)), ("appsId", distilled.to_value(req.apps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apps_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +480,7 @@ pub fn get_apps_operations(req: GetAppsOperationsRequest) -> Operation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.GetAppsOperations", method: "appengine/GetAppsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/operations/{operationsId}")), ("gcp.operations_id", .Str(req.operations_id.clone())), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("operationsId", distilled.to_value(req.operations_id)), ("appsId", distilled.to_value(req.apps_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apps_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -499,6 +511,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.GetProjectsLocations", method: "appengine/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}")), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationsId", distilled.to_value(req.locations_id)), ("projectsId", distilled.to_value(req.projects_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -536,6 +549,7 @@ pub fn get_projects_locations_applications_authorized_certificates(req: GetProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.GetProjectsLocationsApplicationsAuthorizedCertificates", method: "appengine/GetProjectsLocationsApplicationsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedCertificates/{authorizedCertificatesId}")), ("gcp.applications_id", .Str(req.applications_id.clone())), ("gcp.authorized_certificates_id", .Str(req.authorized_certificates_id.clone())), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationsId", distilled.to_value(req.applications_id)), ("view", distilled.told(req.r#view)), ("authorizedCertificatesId", distilled.to_value(req.authorized_certificates_id)), ("locationsId", distilled.to_value(req.locations_id)), ("projectsId", distilled.to_value(req.projects_id))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_applications_authorized_certificates_match(f) }, { res, mode => distilled.json_body<AuthorizedCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +584,7 @@ pub fn get_projects_locations_applications_domain_mappings(req: GetProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.GetProjectsLocationsApplicationsDomainMappings", method: "appengine/GetProjectsLocationsApplicationsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/domainMappings/{domainMappingsId}")), ("gcp.applications_id", .Str(req.applications_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone())), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.domain_mappings_id", .Str(req.domain_mappings_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationsId", distilled.to_value(req.applications_id)), ("projectsId", distilled.to_value(req.projects_id)), ("locationsId", distilled.to_value(req.locations_id)), ("domainMappingsId", distilled.to_value(req.domain_mappings_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_applications_domain_mappings_match(f) }, { res, mode => distilled.json_body<DomainMapping>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +618,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.GetProjectsLocationsOperations", method: "appengine/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}")), ("gcp.operations_id", .Str(req.operations_id.clone())), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("operationsId", distilled.to_value(req.operations_id)), ("locationsId", distilled.to_value(req.locations_id)), ("projectsId", distilled.to_value(req.projects_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +657,7 @@ pub fn list_apps_authorized_certificates(req: ListAppsAuthorizedCertificatesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListAppsAuthorizedCertificates", method: "appengine/ListAppsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/authorizedCertificates")), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appsId", distilled.to_value(req.apps_id)), ("pageToken", distilled.told(req.page_token)), ("view", distilled.told(req.r#view)), ("pageSize", distilled.told(req.page_size))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => list_apps_authorized_certificates_match(f) }, { res, mode => distilled.json_body<ListAuthorizedCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +709,7 @@ pub fn list_apps_authorized_domains(req: ListAppsAuthorizedDomainsRequest) -> Li
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListAppsAuthorizedDomains", method: "appengine/ListAppsAuthorizedDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/authorizedDomains")), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("appsId", distilled.to_value(req.apps_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_authorized_domains_match(f) }, { res, mode => distilled.json_body<ListAuthorizedDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +761,7 @@ pub fn list_apps_domain_mappings(req: ListAppsDomainMappingsRequest) -> ListDoma
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListAppsDomainMappings", method: "appengine/ListAppsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/domainMappings")), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appsId", distilled.to_value(req.apps_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_domain_mappings_match(f) }, { res, mode => distilled.json_body<ListDomainMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -807,6 +826,7 @@ pub fn list_apps_locations(req: ListAppsLocationsRequest) -> ListLocationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListAppsLocations", method: "appengine/ListAppsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/locations")), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("appsId", distilled.to_value(req.apps_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -865,6 +885,7 @@ pub fn list_apps_operations(req: ListAppsOperationsRequest) -> ListOperationsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListAppsOperations", method: "appengine/ListAppsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/operations")), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size)), ("appsId", distilled.to_value(req.apps_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -929,6 +950,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListProjectsLocations", method: "appengine/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations")), ("gcp.projects_id", .Str(req.projects_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("projectsId", distilled.to_value(req.projects_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1009,7 @@ pub fn list_projects_locations_applications_authorized_certificates(req: ListPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListProjectsLocationsApplicationsAuthorizedCertificates", method: "appengine/ListProjectsLocationsApplicationsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedCertificates")), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.applications_id", .Str(req.applications_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("view", distilled.told(req.r#view)), ("pageToken", distilled.told(req.page_token)), ("locationsId", distilled.to_value(req.locations_id)), ("applicationsId", distilled.to_value(req.applications_id)), ("projectsId", distilled.to_value(req.projects_id))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_applications_authorized_certificates_match(f) }, { res, mode => distilled.json_body<ListAuthorizedCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1042,6 +1065,7 @@ pub fn list_projects_locations_applications_authorized_domains(req: ListProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListProjectsLocationsApplicationsAuthorizedDomains", method: "appengine/ListProjectsLocationsApplicationsAuthorizedDomains", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedDomains")), ("gcp.applications_id", .Str(req.applications_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone())), ("gcp.locations_id", .Str(req.locations_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("applicationsId", distilled.to_value(req.applications_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("projectsId", distilled.to_value(req.projects_id)), ("locationsId", distilled.to_value(req.locations_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_applications_authorized_domains_match(f) }, { res, mode => distilled.json_body<ListAuthorizedDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1097,6 +1121,7 @@ pub fn list_projects_locations_applications_domain_mappings(req: ListProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListProjectsLocationsApplicationsDomainMappings", method: "appengine/ListProjectsLocationsApplicationsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/domainMappings")), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.applications_id", .Str(req.applications_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationsId", distilled.to_value(req.locations_id)), ("applicationsId", distilled.to_value(req.applications_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("projectsId", distilled.to_value(req.projects_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_applications_domain_mappings_match(f) }, { res, mode => distilled.json_body<ListDomainMappingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1157,6 +1182,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Appengine.ListProjectsLocationsOperations", method: "appengine/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/operations")), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("locationsId", distilled.to_value(req.locations_id)), ("projectsId", distilled.to_value(req.projects_id)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1225,6 +1251,7 @@ pub fn patch_apps_authorized_certificates(req: PatchAppsAuthorizedCertificatesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Appengine.PatchAppsAuthorizedCertificates", method: "appengine/PatchAppsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/authorizedCertificates/{authorizedCertificatesId}")), ("gcp.apps_id", .Str(req.apps_id.clone())), ("gcp.authorized_certificates_id", .Str(req.authorized_certificates_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appsId", distilled.to_value(req.apps_id)), ("authorizedCertificatesId", distilled.to_value(req.authorized_certificates_id)), ("updateMask", distilled.told(req.update_mask))], ["privateKey"], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_authorized_certificates_match(f) }, { res, mode => distilled.json_body<AuthorizedCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1276,6 +1303,7 @@ pub fn patch_apps_domain_mappings(req: PatchAppsDomainMappingsRequest) -> Operat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Appengine.PatchAppsDomainMappings", method: "appengine/PatchAppsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/apps/{appsId}/domainMappings/{domainMappingsId}")), ("gcp.domain_mappings_id", .Str(req.domain_mappings_id.clone())), ("gcp.apps_id", .Str(req.apps_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("noManagedCertificate", distilled.told(req.no_managed_certificate)), ("domainMappingsId", distilled.to_value(req.domain_mappings_id)), ("appsId", distilled.to_value(req.apps_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_apps_domain_mappings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1334,6 +1362,7 @@ pub fn patch_projects_locations_applications_authorized_certificates(req: PatchP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Appengine.PatchProjectsLocationsApplicationsAuthorizedCertificates", method: "appengine/PatchProjectsLocationsApplicationsAuthorizedCertificates", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/authorizedCertificates/{authorizedCertificatesId}")), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.authorized_certificates_id", .Str(req.authorized_certificates_id.clone())), ("gcp.applications_id", .Str(req.applications_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationsId", distilled.to_value(req.locations_id)), ("authorizedCertificatesId", distilled.to_value(req.authorized_certificates_id)), ("applicationsId", distilled.to_value(req.applications_id)), ("projectsId", distilled.to_value(req.projects_id)), ("updateMask", distilled.told(req.update_mask))], ["privateKey"], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_applications_authorized_certificates_match(f) }, { res, mode => distilled.json_body<AuthorizedCertificate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1389,6 +1418,7 @@ pub fn patch_projects_locations_applications_domain_mappings(req: PatchProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Appengine.PatchProjectsLocationsApplicationsDomainMappings", method: "appengine/PatchProjectsLocationsApplicationsDomainMappings", system: "gcp-api", attributes: [("gcp.client.service", .Str("appengine")), ("url.template", .Str("v1alpha/projects/{projectsId}/locations/{locationsId}/applications/{applicationsId}/domainMappings/{domainMappingsId}")), ("gcp.locations_id", .Str(req.locations_id.clone())), ("gcp.applications_id", .Str(req.applications_id.clone())), ("gcp.projects_id", .Str(req.projects_id.clone())), ("gcp.domain_mappings_id", .Str(req.domain_mappings_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("locationsId", distilled.to_value(req.locations_id)), ("applicationsId", distilled.to_value(req.applications_id)), ("noManagedCertificate", distilled.told(req.no_managed_certificate)), ("projectsId", distilled.to_value(req.projects_id)), ("updateMask", distilled.told(req.update_mask)), ("domainMappingsId", distilled.to_value(req.domain_mappings_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_applications_domain_mappings_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

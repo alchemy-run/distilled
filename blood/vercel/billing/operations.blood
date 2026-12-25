@@ -46,6 +46,7 @@ pub fn buy_credits(req: BuyCreditsRequest) -> BuyCreditsResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.BuyCredits", method: "Billing/BuyCredits", system: "vercel-api", attributes: [("url.template", .Str("/v1/billing/buy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("source", distilled.told(req.source)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => buy_credits_match(f) }, { res, mode => distilled.json_body<BuyCreditsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +110,7 @@ pub fn list_billing_charges(req: ListBillingChargesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListBillingCharges", method: "Billing/ListBillingCharges", system: "vercel-api", attributes: [("url.template", .Str("/v1/billing/charges"))] })
+    if distilled.Telemetry.verbose() { op.tell([("from", distilled.to_value(req.r#from)), ("to", distilled.to_value(req.to)), ("orgId", distilled.told(req.org_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_billing_charges_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

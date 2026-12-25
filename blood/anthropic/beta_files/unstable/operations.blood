@@ -28,6 +28,7 @@ pub fn delete_file(req: DeleteFileRequest) -> BetaFileDeleteResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.DeleteFile", method: "BetaFiles/DeleteFile", system: "anthropic-api", attributes: [("url.template", .Str("/v1/files/{file_id}")), ("anthropic.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("file_id", distilled.to_value(req.file_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaFileDeleteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -57,6 +58,7 @@ pub fn download_file(req: DownloadFileRequest, f: ([u8]) -> () fails E) -> http.
     }
     let call = distilled.Call { method: http.Method.Get, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Anthropic.DownloadFile", method: "BetaFiles/DownloadFile", system: "anthropic-api", attributes: [("url.template", .Str("/v1/files/{file_id}/content")), ("anthropic.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("file_id", distilled.to_value(req.file_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => anthropic.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn get_file_metadata(req: GetFileMetadataRequest) -> BetaFileMetadataSchema
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetFileMetadata", method: "BetaFiles/GetFileMetadata", system: "anthropic-api", attributes: [("url.template", .Str("/v1/files/{file_id}")), ("anthropic.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("file_id", distilled.to_value(req.file_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaFileMetadataSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -122,6 +125,7 @@ pub fn list_files(req: ListFilesRequest) -> BetaFileListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListFiles", method: "BetaFiles/ListFiles", system: "anthropic-api", attributes: [("url.template", .Str("/v1/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("ids[]", distilled.told(req.ids_)), ("limit", distilled.told(req.limit)), ("scope_id", distilled.told(req.scope_id)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaFileListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -190,6 +194,7 @@ pub fn upload_file(req: UploadFileRequest) -> BetaFileMetadataSchema
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Anthropic.UploadFile", method: "BetaFiles/UploadFile", system: "anthropic-api", attributes: [("url.template", .Str("/v1/files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaFileMetadataSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

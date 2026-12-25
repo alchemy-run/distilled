@@ -23,6 +23,7 @@ pub fn add_domain(req: AddDomainRequest) -> AddDomainResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddDomain", method: "UserpoolService/AddDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{userpoolId}/domains")), ("yandex_cloud.userpool_id", .Str(req.userpool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.to_value(req.userpool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn create_userpool(req: CreateUserpoolRequest) -> CreateUserpoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateUserpool", method: "UserpoolService/CreateUserpool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["allowEditSelfPassword", "passwordBlacklistPolicy", "passwordLifetimePolicy", "passwordQualityPolicy"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateUserpoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteDomain", method: "UserpoolService/DeleteDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{userpoolId}/domains/{domain}")), ("yandex_cloud.userpool_id", .Str(req.userpool_id.clone())), ("yandex_cloud.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.to_value(req.userpool_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -84,6 +87,7 @@ pub fn delete_userpool(req: DeleteUserpoolRequest) -> DeleteUserpoolResponse
     distilled.push_label(mut target, "userpoolId", req.userpool_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteUserpool", method: "UserpoolService/DeleteUserpool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{userpoolId}")), ("yandex_cloud.userpool_id", .Str(req.userpool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.to_value(req.userpool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteUserpoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -101,6 +105,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDomain", method: "UserpoolService/GetDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{userpoolId}/domains/{domain}")), ("yandex_cloud.userpool_id", .Str(req.userpool_id.clone())), ("yandex_cloud.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.to_value(req.userpool_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -116,6 +121,7 @@ pub fn get_userpool(req: GetUserpoolRequest) -> GetUserpoolResponse
     distilled.push_label(mut target, "userpoolId", req.userpool_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetUserpool", method: "UserpoolService/GetUserpool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{userpoolId}")), ("yandex_cloud.userpool_id", .Str(req.userpool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.to_value(req.userpool_id))], [], ["allowEditSelfPassword", "passwordBlacklistPolicy", "passwordLifetimePolicy", "passwordQualityPolicy"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetUserpoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -138,6 +144,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "UserpoolService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -197,6 +204,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDomains", method: "UserpoolService/ListDomains", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{userpoolId}/domains")), ("yandex_cloud.userpool_id", .Str(req.userpool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.to_value(req.userpool_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -253,6 +261,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "UserpoolService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{userpoolId}/operations")), ("yandex_cloud.userpool_id", .Str(req.userpool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.to_value(req.userpool_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -313,6 +322,7 @@ pub fn list_userpools(req: ListUserpoolsRequest) -> ListUserpoolsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListUserpools", method: "UserpoolService/ListUserpools", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools"))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.told(req.organization_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], ["allowEditSelfPassword", "passwordBlacklistPolicy", "passwordLifetimePolicy", "passwordQualityPolicy"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListUserpoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -369,6 +379,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "UserpoolService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -391,6 +402,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "UserpoolService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -420,6 +432,7 @@ pub fn update_userpool(req: UpdateUserpoolRequest) -> UpdateUserpoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateUserpool", method: "UserpoolService/UpdateUserpool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{userpoolId}")), ("yandex_cloud.userpool_id", .Str(req.userpool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.to_value(req.userpool_id))], ["allowEditSelfPassword", "passwordBlacklistPolicy", "passwordLifetimePolicy", "passwordQualityPolicy"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateUserpoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -438,6 +451,7 @@ pub fn validate_domain(req: ValidateDomainRequest) -> ValidateDomainResponse
     target.push(":validate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.ValidateDomain", method: "UserpoolService/ValidateDomain", system: "yandex-cloud-api", attributes: [("url.template", .Str("/organization-manager/v1/idp/userpools/{userpoolId}/domains/{domain}:validate")), ("yandex_cloud.userpool_id", .Str(req.userpool_id.clone())), ("yandex_cloud.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userpoolId", distilled.to_value(req.userpool_id)), ("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ValidateDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

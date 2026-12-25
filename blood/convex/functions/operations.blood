@@ -23,6 +23,7 @@ pub fn action(req: ActionRequest) -> UdfResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.Action", method: "ConvexFunctions/Action", system: "convex-api", attributes: [("url.template", .Str("/action"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<UdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn get_query_timestamp(req: GetQueryTimestampRequest) -> Ts
     let target: str = "/query_ts"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Convex.GetQueryTimestamp", method: "ConvexFunctions/GetQueryTimestamp", system: "convex-api", attributes: [("url.template", .Str("/query_ts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<Ts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -59,6 +61,7 @@ pub fn mutation(req: MutationRequest) -> UdfResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.Mutation", method: "ConvexFunctions/Mutation", system: "convex-api", attributes: [("url.template", .Str("/mutation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<UdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -81,6 +84,7 @@ pub fn query(req: QueryRequest) -> UdfResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.Query", method: "ConvexFunctions/Query", system: "convex-api", attributes: [("url.template", .Str("/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<UdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -104,6 +108,7 @@ pub fn query_at_timestamp(req: QueryAtTimestampRequest) -> UdfResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.QueryAtTimestamp", method: "ConvexFunctions/QueryAtTimestamp", system: "convex-api", attributes: [("url.template", .Str("/query_at_ts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<UdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -124,6 +129,7 @@ pub fn query_batch(req: QueryBatchRequest) -> QueryBatchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.QueryBatch", method: "ConvexFunctions/QueryBatch", system: "convex-api", attributes: [("url.template", .Str("/query_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<QueryBatchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -143,6 +149,7 @@ pub fn query_get(req: QueryGetRequest) -> UdfResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Convex.QueryGet", method: "ConvexFunctions/QueryGet", system: "convex-api", attributes: [("url.template", .Str("/query"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path)), ("args", distilled.to_value(req.args)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<UdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)
@@ -165,6 +172,7 @@ pub fn run_function_by_path(req: RunFunctionByPathRequest) -> UdfResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Convex.RunFunctionByPath", method: "ConvexFunctions/RunFunctionByPath", system: "convex-api", attributes: [("url.template", .Str("/run/{_functionIdentifier}")), ("convex._function_identifier", .Str(req.function_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("_functionIdentifier", distilled.to_value(req.function_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convex.api_match(f) }, { res, mode => distilled.json_body<UdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail convex.api_error(found.id, failure)

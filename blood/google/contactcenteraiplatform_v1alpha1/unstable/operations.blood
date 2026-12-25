@@ -40,6 +40,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.CancelProjectsLocationsOperations", method: "contactcenteraiplatform/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -111,6 +112,7 @@ pub fn create_projects_locations_contact_centers(req: CreateProjectsLocationsCon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.CreateProjectsLocationsContactCenters", method: "contactcenteraiplatform/CreateProjectsLocationsContactCenters", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+parent}/contactCenters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("contactCenterId", distilled.told(req.contact_center_id)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_contact_centers_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -148,6 +150,7 @@ pub fn delete_projects_locations_contact_centers(req: DeleteProjectsLocationsCon
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.DeleteProjectsLocationsContactCenters", method: "contactcenteraiplatform/DeleteProjectsLocationsContactCenters", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_contact_centers_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.DeleteProjectsLocationsOperations", method: "contactcenteraiplatform/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +233,7 @@ pub fn generate_shifts_projects_locations(req: GenerateShiftsProjectsLocationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.GenerateShiftsProjectsLocations", method: "contactcenteraiplatform/GenerateShiftsProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+parent}:generateShifts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_shifts_projects_locations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -261,6 +266,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.GetProjectsLocations", method: "contactcenteraiplatform/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -291,6 +297,7 @@ pub fn get_projects_locations_contact_centers(req: GetProjectsLocationsContactCe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.GetProjectsLocationsContactCenters", method: "contactcenteraiplatform/GetProjectsLocationsContactCenters", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_contact_centers_match(f) }, { res, mode => distilled.json_body<ContactCenter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +329,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.GetProjectsLocationsOperations", method: "contactcenteraiplatform/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -373,6 +381,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.ListProjectsLocations", method: "contactcenteraiplatform/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -432,6 +441,7 @@ pub fn list_projects_locations_contact_centers(req: ListProjectsLocationsContact
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.ListProjectsLocationsContactCenters", method: "contactcenteraiplatform/ListProjectsLocationsContactCenters", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+parent}/contactCenters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_contact_centers_match(f) }, { res, mode => distilled.json_body<ListContactCentersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +494,7 @@ pub fn list_projects_locations_contact_centers_phone_numbers(req: ListProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.ListProjectsLocationsContactCentersPhoneNumbers", method: "contactcenteraiplatform/ListProjectsLocationsContactCentersPhoneNumbers", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+parent}/phoneNumbers")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_contact_centers_phone_numbers_match(f) }, { res, mode => distilled.json_body<ListPhoneNumbersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -543,6 +554,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.ListProjectsLocationsOperations", method: "contactcenteraiplatform/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("returnPartialSuccess", distilled.told(req.return_partial_success))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +638,7 @@ pub fn patch_projects_locations_contact_centers(req: PatchProjectsLocationsConta
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.PatchProjectsLocationsContactCenters", method: "contactcenteraiplatform/PatchProjectsLocationsContactCenters", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_contact_centers_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +673,7 @@ pub fn query_contact_center_quota_projects_locations(req: QueryContactCenterQuot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Contactcenteraiplatform.QueryContactCenterQuotaProjectsLocations", method: "contactcenteraiplatform/QueryContactCenterQuotaProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("contactcenteraiplatform")), ("url.template", .Str("v1alpha1/{+parent}:queryContactCenterQuota")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_contact_center_quota_projects_locations_match(f) }, { res, mode => distilled.json_body<ContactCenterQuota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

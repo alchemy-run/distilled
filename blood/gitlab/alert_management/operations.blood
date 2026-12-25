@@ -35,6 +35,7 @@ pub fn create_project_alert_management_alert_metric_image(req: CreateProjectAler
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.alert_iid", .Int(req.alert_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAlertManagementAlertMetricImage", method: "GitLabAlertManagement/CreateProjectAlertManagementAlertMetricImage", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("alert_iid", distilled.to_value(req.alert_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMetricImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_project_alert_management_alert_metric_images_authorize(req: Create
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/authorize")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.alert_iid", .Int(req.alert_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectAlertManagementAlertMetricImagesAuthorize", method: "GitLabAlertManagement/CreateProjectAlertManagementAlertMetricImagesAuthorize", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("alert_iid", distilled.to_value(req.alert_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -78,6 +80,7 @@ pub fn delete_project_alert_management_alert_metric_image(req: DeleteProjectAler
     distilled.set_fact(mut facts, "gitlab.alert_iid", .Int(req.alert_iid))
     distilled.set_fact(mut facts, "gitlab.metric_image_id", .Int(req.metric_image_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectAlertManagementAlertMetricImage", method: "GitLabAlertManagement/DeleteProjectAlertManagementAlertMetricImage", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("alert_iid", distilled.to_value(req.alert_iid)), ("metric_image_id", distilled.to_value(req.metric_image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMetricImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -98,6 +101,7 @@ pub fn get_project_alert_management_alert_metric_images(req: GetProjectAlertMana
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.alert_iid", .Int(req.alert_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectAlertManagementAlertMetricImages", method: "GitLabAlertManagement/GetProjectAlertManagementAlertMetricImages", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("alert_iid", distilled.to_value(req.alert_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesMetricImage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn put_project_alert_management_alert_metric_image(req: PutProjectAlertManag
     distilled.set_fact(mut facts, "gitlab.alert_iid", .Int(req.alert_iid))
     distilled.set_fact(mut facts, "gitlab.metric_image_id", .Int(req.metric_image_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectAlertManagementAlertMetricImage", method: "GitLabAlertManagement/PutProjectAlertManagementAlertMetricImage", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("alert_iid", distilled.to_value(req.alert_iid)), ("metric_image_id", distilled.to_value(req.metric_image_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMetricImage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

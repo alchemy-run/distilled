@@ -17,6 +17,7 @@ pub fn archive_contact(req: ArchiveContactRequest) -> ArchiveContactResponse
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Intercom.ArchiveContact", method: "Intercom/ArchiveContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/archive")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ArchiveContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn ask_fin(req: AskFinRequest) -> AskFinResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.AskFin", method: "Intercom/AskFin", system: "intercom-api", attributes: [("url.template", .Str("/fin/ask"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ask_fin_match(f) }, { res, mode => distilled.json_body<AskFinResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn attach_contact_to_a_company(req: AttachContactToACompanyRequest) -> Compa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.AttachContactToACompany", method: "Intercom/AttachContactToACompany", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/companies")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_contact_to_a_company_match(f) }, { res, mode => distilled.json_body<Company>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +127,7 @@ pub fn attach_contact_to_conversation(req: AttachContactToConversationRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.AttachContactToConversation", method: "Intercom/AttachContactToConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{conversation_id}/customers")), ("intercom.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_contact_to_conversation_match(f) }, { res, mode => distilled.json_body<ConversationParticipantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +165,7 @@ pub fn attach_subscription_type_to_contact(req: AttachSubscriptionTypeToContactR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.AttachSubscriptionTypeToContact", method: "Intercom/AttachSubscriptionTypeToContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/subscriptions")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_subscription_type_to_contact_match(f) }, { res, mode => distilled.json_body<SubscriptionType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -198,6 +203,7 @@ pub fn attach_tag_to_article(req: AttachTagToArticleRequest) -> Tag
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{article_id}/tags"))]
     distilled.set_fact(mut facts, "intercom.article_id", .Int(req.article_id))
     let op = described(distilled.Operation { name: "Intercom.AttachTagToArticle", method: "Intercom/AttachTagToArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("article_id", distilled.to_value(req.article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_tag_to_article_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +236,7 @@ pub fn attach_tag_to_contact(req: AttachTagToContactRequest) -> Tag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.AttachTagToContact", method: "Intercom/AttachTagToContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/tags")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_tag_to_contact_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +272,7 @@ pub fn attach_tag_to_content_snippet(req: AttachTagToContentSnippetRequest) -> T
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.AttachTagToContentSnippet", method: "Intercom/AttachTagToContentSnippet", system: "intercom-api", attributes: [("url.template", .Str("/content_snippets/{content_snippet_id}/tags")), ("intercom.content_snippet_id", .Str(req.content_snippet_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("content_snippet_id", distilled.to_value(req.content_snippet_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_tag_to_content_snippet_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +306,7 @@ pub fn attach_tag_to_conversation(req: AttachTagToConversationRequest) -> Tag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.AttachTagToConversation", method: "Intercom/AttachTagToConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{conversation_id}/tags")), ("intercom.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_tag_to_conversation_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -335,6 +344,7 @@ pub fn attach_tag_to_internal_article(req: AttachTagToInternalArticleRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/internal_articles/{internal_article_id}/tags"))]
     distilled.set_fact(mut facts, "intercom.internal_article_id", .Int(req.internal_article_id))
     let op = described(distilled.Operation { name: "Intercom.AttachTagToInternalArticle", method: "Intercom/AttachTagToInternalArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("internal_article_id", distilled.to_value(req.internal_article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_tag_to_internal_article_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -368,6 +378,7 @@ pub fn attach_tag_to_ticket(req: AttachTagToTicketRequest) -> Tag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.AttachTagToTicket", method: "Intercom/AttachTagToTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets/{ticket_id}/tags")), ("intercom.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_tag_to_ticket_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +400,7 @@ pub fn block_contact(req: BlockContactRequest) -> BlockContactResponse
     target.push("/block")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Intercom.BlockContact", method: "Intercom/BlockContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/block")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<BlockContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -431,6 +443,7 @@ pub fn bulk_content_actions(req: BulkContentActionsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.BulkContentActions", method: "Intercom/BulkContentActions", system: "intercom-api", attributes: [("url.template", .Str("/content/bulk_actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_content_actions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -450,6 +463,7 @@ pub fn cancel_data_export(req: CancelDataExportRequest) -> DataExport
     distilled.push_label(mut target, "job_identifier", req.job_identifier)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Intercom.CancelDataExport", method: "Intercom/CancelDataExport", system: "intercom-api", attributes: [("url.template", .Str("/export/cancel/{job_identifier}")), ("intercom.job_identifier", .Str(req.job_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_identifier", distilled.to_value(req.job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<DataExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -482,6 +496,7 @@ pub fn change_ticket_type(req: ChangeTicketTypeRequest) -> Ticket
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.ChangeTicketType", method: "Intercom/ChangeTicketType", system: "intercom-api", attributes: [("url.template", .Str("/tickets/{ticket_id}/change_type")), ("intercom.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_ticket_type_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -507,6 +522,7 @@ pub fn collect_fin_voice_call_by_external_id(req: CollectFinVoiceCallByExternalI
     distilled.push_label(mut target, "external_id", req.external_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.CollectFinVoiceCallByExternalId", method: "Intercom/CollectFinVoiceCallByExternalId", system: "intercom-api", attributes: [("url.template", .Str("/fin_voice/external_id/{external_id}")), ("intercom.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => collect_fin_voice_call_by_external_id_match(f) }, { res, mode => distilled.json_body<AiCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +549,7 @@ pub fn collect_fin_voice_call_by_id(req: CollectFinVoiceCallByIdRequest) -> AiCa
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/fin_voice/collect/{id}"))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.CollectFinVoiceCallById", method: "Intercom/CollectFinVoiceCallById", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => collect_fin_voice_call_by_id_match(f) }, { res, mode => distilled.json_body<AiCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +575,7 @@ pub fn collect_fin_voice_call_by_phone_number(req: CollectFinVoiceCallByPhoneNum
     distilled.push_label(mut target, "phone_number", req.phone_number)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.CollectFinVoiceCallByPhoneNumber", method: "Intercom/CollectFinVoiceCallByPhoneNumber", system: "intercom-api", attributes: [("url.template", .Str("/fin_voice/phone_number/{phone_number}")), ("intercom.phone_number", .Str(req.phone_number.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("phone_number", distilled.to_value(req.phone_number))], [], [], []) }
     match move distilled.execute(op, to, call, { f => collect_fin_voice_call_by_phone_number_match(f) }, { res, mode => distilled.json_body<AiCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +596,7 @@ pub fn collect_fin_voice_calls_by_conversation_id(req: CollectFinVoiceCallsByCon
     distilled.push_label(mut target, "conversation_id", req.conversation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.CollectFinVoiceCallsByConversationId", method: "Intercom/CollectFinVoiceCallsByConversationId", system: "intercom-api", attributes: [("url.template", .Str("/fin_voice/conversation/{conversation_id}")), ("intercom.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<Vec<AiCallResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -609,6 +628,7 @@ pub fn convert_conversation_to_ticket(req: ConvertConversationToTicketRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/{conversation_id}/convert"))]
     distilled.set_fact(mut facts, "intercom.conversation_id", .Int(req.conversation_id))
     let op = described(distilled.Operation { name: "Intercom.ConvertConversationToTicket", method: "Intercom/ConvertConversationToTicket", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => convert_conversation_to_ticket_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +657,7 @@ pub fn convert_visitor(req: ConvertVisitorRequest) -> Contact
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.ConvertVisitor", method: "Intercom/ConvertVisitor", system: "intercom-api", attributes: [("url.template", .Str("/visitors/convert"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<Contact>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -679,6 +700,7 @@ pub fn create_article(req: CreateArticleRequest) -> CreateArticleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateArticle", method: "Intercom/CreateArticle", system: "intercom-api", attributes: [("url.template", .Str("/articles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_article_match(f) }, { res, mode => distilled.json_body<CreateArticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -710,6 +732,7 @@ pub fn create_audience(req: CreateAudienceRequest) -> Audience
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateAudience", method: "Intercom/CreateAudience", system: "intercom-api", attributes: [("url.template", .Str("/audiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_audience_match(f) }, { res, mode => distilled.json_body<Audience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -743,6 +766,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> Collection
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateCollection", method: "Intercom/CreateCollection", system: "intercom-api", attributes: [("url.template", .Str("/help_center/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_collection_match(f) }, { res, mode => distilled.json_body<Collection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +798,7 @@ pub fn create_company_note(req: CreateCompanyNoteRequest) -> Note
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateCompanyNote", method: "Intercom/CreateCompanyNote", system: "intercom-api", attributes: [("url.template", .Str("/companies/{company_id}/notes")), ("intercom.company_id", .Str(req.company_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("company_id", distilled.to_value(req.company_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_company_note_match(f) }, { res, mode => distilled.json_body<Note>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -808,6 +833,7 @@ pub fn create_contact(req: CreateContactRequest) -> CreateContactResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateContact", method: "Intercom/CreateContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<CreateContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -832,6 +858,7 @@ pub fn create_content_import_source(req: CreateContentImportSourceRequest) -> Co
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateContentImportSource", method: "Intercom/CreateContentImportSource", system: "intercom-api", attributes: [("url.template", .Str("/ai/content_import_sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ContentImportSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -865,6 +892,7 @@ pub fn create_content_snippet(req: CreateContentSnippetRequest) -> ContentSnippe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateContentSnippet", method: "Intercom/CreateContentSnippet", system: "intercom-api", attributes: [("url.template", .Str("/content_snippets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_content_snippet_match(f) }, { res, mode => distilled.json_body<ContentSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -908,6 +936,7 @@ pub fn create_conversation(req: CreateConversationRequest) -> CreateConversation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateConversation", method: "Intercom/CreateConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversation_match(f) }, { res, mode => distilled.json_body<CreateConversationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -934,6 +963,7 @@ pub fn create_conversation_attribute(req: CreateConversationAttributeRequest2) -
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateConversationAttribute", method: "Intercom/CreateConversationAttribute", system: "intercom-api", attributes: [("url.template", .Str("/conversations/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversation_attribute_match(f) }, { res, mode => distilled.json_body<ConversationAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -968,6 +998,7 @@ pub fn create_conversation_attribute_option(req: CreateConversationAttributeOpti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/attributes/{id}/options"))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.CreateConversationAttributeOption", method: "Intercom/CreateConversationAttributeOption", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_conversation_attribute_option_match(f) }, { res, mode => distilled.json_body<ConversationAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1035,7 @@ pub fn create_conversation_stream_token(req: CreateConversationStreamTokenReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateConversationStreamToken", method: "Intercom/CreateConversationStreamToken", system: "intercom-api", attributes: [("url.template", .Str("/conversations/stream/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_conversation_stream_token_match(f) }, { res, mode => distilled.json_body<ConversationStreamToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1070,7 @@ pub fn create_custom_object_instances(req: CreateCustomObjectInstancesRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateCustomObjectInstances", method: "Intercom/CreateCustomObjectInstances", system: "intercom-api", attributes: [("url.template", .Str("/custom_object_instances/{custom_object_type_identifier}")), ("intercom.custom_object_type_identifier", .Str(req.custom_object_type_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_object_type_identifier", distilled.to_value(req.custom_object_type_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_custom_object_instances_match(f) }, { res, mode => distilled.json_body<CustomObjectInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1071,6 +1104,7 @@ pub fn create_data_attribute(req: CreateDataAttributeRequest) -> DataAttribute
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateDataAttribute", method: "Intercom/CreateDataAttribute", system: "intercom-api", attributes: [("url.template", .Str("/data_attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_attribute_match(f) }, { res, mode => distilled.json_body<DataAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1155,7 @@ pub fn create_data_connector(req: CreateDataConnectorRequest) -> DataConnectorDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateDataConnector", method: "Intercom/CreateDataConnector", system: "intercom-api", attributes: [("url.template", .Str("/data_connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_connector_match(f) }, { res, mode => distilled.json_body<DataConnectorDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1178,6 +1213,7 @@ pub fn create_data_event(req: CreateDataEventRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateDataEvent", method: "Intercom/CreateDataEvent", system: "intercom-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1214,6 +1250,7 @@ pub fn create_data_export(req: CreateDataExportRequest) -> DataExport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateDataExport", method: "Intercom/CreateDataExport", system: "intercom-api", attributes: [("url.template", .Str("/export/content/data"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<DataExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1245,6 +1282,7 @@ pub fn create_export_reporting_data_enqueue(req: CreateExportReportingDataEnqueu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateExportReportingDataEnqueue", method: "Intercom/CreateExportReportingDataEnqueue", system: "intercom-api", attributes: [("url.template", .Str("/export/reporting_data/enqueue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_export_reporting_data_enqueue_match(f) }, { res, mode => distilled.json_body<CreateExportReportingDataEnqueueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1316,7 @@ pub fn create_external_page(req: CreateExternalPageRequest) -> ExternalPage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateExternalPage", method: "Intercom/CreateExternalPage", system: "intercom-api", attributes: [("url.template", .Str("/ai/external_pages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ExternalPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1313,6 +1352,7 @@ pub fn create_help_center_redirect(req: CreateHelpCenterRedirectRequest) -> Help
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateHelpCenterRedirect", method: "Intercom/CreateHelpCenterRedirect", system: "intercom-api", attributes: [("url.template", .Str("/help_center/help_centers/{help_center_id}/redirects")), ("intercom.help_center_id", .Str(req.help_center_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("help_center_id", distilled.to_value(req.help_center_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_help_center_redirect_match(f) }, { res, mode => distilled.json_body<HelpCenterRedirect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1353,6 +1393,7 @@ pub fn create_internal_article(req: CreateInternalArticleRequest) -> CreateInter
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateInternalArticle", method: "Intercom/CreateInternalArticle", system: "intercom-api", attributes: [("url.template", .Str("/internal_articles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_internal_article_match(f) }, { res, mode => distilled.json_body<CreateInternalArticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1404,6 +1445,7 @@ pub fn create_message(req: CreateMessageRequest) -> Message
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateMessage", method: "Intercom/CreateMessage", system: "intercom-api", attributes: [("url.template", .Str("/messages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_message_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1436,6 +1478,7 @@ pub fn create_news_item(req: CreateNewsItemRequest) -> NewsItem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateNewsItem", method: "Intercom/CreateNewsItem", system: "intercom-api", attributes: [("url.template", .Str("/news/news_items"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<NewsItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1466,6 +1509,7 @@ pub fn create_note(req: CreateNoteRequest) -> Note
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/contacts/{contact_id}/notes"))]
     distilled.set_fact(mut facts, "intercom.contact_id", .Int(req.contact_id))
     let op = described(distilled.Operation { name: "Intercom.CreateNote", method: "Intercom/CreateNote", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_note_match(f) }, { res, mode => distilled.json_body<Note>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1503,6 +1547,7 @@ pub fn create_office_hours_exception(req: CreateOfficeHoursExceptionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateOfficeHoursException", method: "Intercom/CreateOfficeHoursException", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules/{office_hours_schedule_id}/office_hours_exceptions")), ("intercom.office_hours_schedule_id", .Str(req.office_hours_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("office_hours_schedule_id", distilled.to_value(req.office_hours_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_office_hours_exception_match(f) }, { res, mode => distilled.json_body<OfficeHoursException>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1534,6 +1579,7 @@ pub fn create_office_hours_schedule(req: CreateOfficeHoursScheduleRequest) -> Of
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateOfficeHoursSchedule", method: "Intercom/CreateOfficeHoursSchedule", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_office_hours_schedule_match(f) }, { res, mode => distilled.json_body<OfficeHoursSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1622,7 @@ pub fn create_or_update_company(req: CreateOrUpdateCompanyRequest) -> Company
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateOrUpdateCompany", method: "Intercom/CreateOrUpdateCompany", system: "intercom-api", attributes: [("url.template", .Str("/companies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_or_update_company_match(f) }, { res, mode => distilled.json_body<Company>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1609,6 +1656,7 @@ pub fn create_phone_switch(req: CreatePhoneSwitchRequest) -> PhoneSwitch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreatePhoneSwitch", method: "Intercom/CreatePhoneSwitch", system: "intercom-api", attributes: [("url.template", .Str("/phone_call_redirects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_phone_switch_match(f) }, { res, mode => distilled.json_body<PhoneSwitch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1649,6 +1697,7 @@ pub fn create_tag(req: CreateTagRequest) -> CreateTagResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateTag", method: "Intercom/CreateTag", system: "intercom-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tag_match(f) }, { res, mode => distilled.json_body<CreateTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1680,6 +1729,7 @@ pub fn create_ticket(req: CreateTicketRequest) -> Ticket
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateTicket", method: "Intercom/CreateTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1707,6 +1757,7 @@ pub fn create_ticket_type(req: CreateTicketTypeRequest) -> TicketType2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateTicketType", method: "Intercom/CreateTicketType", system: "intercom-api", attributes: [("url.template", .Str("/ticket_types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TicketType2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1738,6 +1789,7 @@ pub fn create_ticket_type_attribute(req: CreateTicketTypeAttributeRequest) -> Ti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.CreateTicketTypeAttribute", method: "Intercom/CreateTicketTypeAttribute", system: "intercom-api", attributes: [("url.template", .Str("/ticket_types/{ticket_type_id}/attributes")), ("intercom.ticket_type_id", .Str(req.ticket_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_type_id", distilled.to_value(req.ticket_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TicketTypeAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1760,6 +1812,7 @@ pub fn data_event_summaries(req: DataEventSummariesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.DataEventSummaries", method: "Intercom/DataEventSummaries", system: "intercom-api", attributes: [("url.template", .Str("/events/summaries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1783,6 +1836,7 @@ pub fn delete_article(req: DeleteArticleRequest) -> DeletedArticleObject
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{article_id}"))]
     distilled.set_fact(mut facts, "intercom.article_id", .Int(req.article_id))
     let op = described(distilled.Operation { name: "Intercom.DeleteArticle", method: "Intercom/DeleteArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("article_id", distilled.to_value(req.article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_article_match(f) }, { res, mode => distilled.json_body<DeletedArticleObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1807,6 +1861,7 @@ pub fn delete_audience(req: DeleteAudienceRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteAudience", method: "Intercom/DeleteAudience", system: "intercom-api", attributes: [("url.template", .Str("/audiences/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_audience_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1833,6 +1888,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> DeletedCollectionObjec
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/help_center/collections/{collection_id}"))]
     distilled.set_fact(mut facts, "intercom.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "Intercom.DeleteCollection", method: "Intercom/DeleteCollection", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_match(f) }, { res, mode => distilled.json_body<DeletedCollectionObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1863,6 +1919,7 @@ pub fn delete_company(req: DeleteCompanyRequest) -> DeletedCompanyObject
     distilled.push_label(mut target, "company_id", req.company_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteCompany", method: "Intercom/DeleteCompany", system: "intercom-api", attributes: [("url.template", .Str("/companies/{company_id}")), ("intercom.company_id", .Str(req.company_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("company_id", distilled.to_value(req.company_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_company_match(f) }, { res, mode => distilled.json_body<DeletedCompanyObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1881,6 +1938,7 @@ pub fn delete_contact(req: DeleteContactRequest) -> DeleteContactResponse
     distilled.push_label(mut target, "contact_id", req.contact_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteContact", method: "Intercom/DeleteContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<DeleteContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1897,6 +1955,7 @@ pub fn delete_content_import_source(req: DeleteContentImportSourceRequest) -> ()
     distilled.push_label(mut target, "source_id", req.source_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteContentImportSource", method: "Intercom/DeleteContentImportSource", system: "intercom-api", attributes: [("url.template", .Str("/ai/content_import_sources/{source_id}")), ("intercom.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -1918,6 +1977,7 @@ pub fn delete_content_snippet(req: DeleteContentSnippetRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteContentSnippet", method: "Intercom/DeleteContentSnippet", system: "intercom-api", attributes: [("url.template", .Str("/content_snippets/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_content_snippet_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1959,6 +2019,7 @@ pub fn delete_conversation(req: DeleteConversationRequest) -> ConversationDelete
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/{conversation_id}"))]
     distilled.set_fact(mut facts, "intercom.conversation_id", .Int(req.conversation_id))
     let op = described(distilled.Operation { name: "Intercom.DeleteConversation", method: "Intercom/DeleteConversation", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id)), ("retain_metrics", distilled.told(req.retain_metrics))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_conversation_match(f) }, { res, mode => distilled.json_body<ConversationDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1985,6 +2046,7 @@ pub fn delete_conversation_attribute(req: DeleteConversationAttributeRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/attributes/{id}"))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.DeleteConversationAttribute", method: "Intercom/DeleteConversationAttribute", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_conversation_attribute_match(f) }, { res, mode => distilled.json_body<ConversationAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2015,6 +2077,7 @@ pub fn delete_conversation_attribute_option(req: DeleteConversationAttributeOpti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/attributes/{id}/options/{option_id}")), ("intercom.option_id", .Str(req.option_id.clone()))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.DeleteConversationAttributeOption", method: "Intercom/DeleteConversationAttributeOption", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("option_id", distilled.to_value(req.option_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_conversation_attribute_option_match(f) }, { res, mode => distilled.json_body<ConversationAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2042,6 +2105,7 @@ pub fn delete_custom_object_instances_by_external_id(req: DeleteCustomObjectInst
     distilled.push_label(mut target, "custom_object_instance_id", req.custom_object_instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteCustomObjectInstancesByExternalId", method: "Intercom/DeleteCustomObjectInstancesByExternalId", system: "intercom-api", attributes: [("url.template", .Str("/custom_object_instances/{custom_object_type_identifier}/{custom_object_instance_id}")), ("intercom.custom_object_type_identifier", .Str(req.custom_object_type_identifier.clone())), ("intercom.custom_object_instance_id", .Str(req.custom_object_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_object_type_identifier", distilled.to_value(req.custom_object_type_identifier)), ("custom_object_instance_id", distilled.to_value(req.custom_object_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_object_instances_by_external_id_match(f) }, { res, mode => distilled.json_body<CustomObjectInstanceDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2067,6 +2131,7 @@ pub fn delete_custom_object_instances_by_id(req: DeleteCustomObjectInstancesById
     distilled.push_query_value(mut target, "", distilled.to_value(req.external_id), .Dotted)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteCustomObjectInstancesById", method: "Intercom/DeleteCustomObjectInstancesById", system: "intercom-api", attributes: [("url.template", .Str("/custom_object_instances/{custom_object_type_identifier}")), ("intercom.custom_object_type_identifier", .Str(req.custom_object_type_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_object_type_identifier", distilled.to_value(req.custom_object_type_identifier)), ("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_custom_object_instances_by_id_match(f) }, { res, mode => distilled.json_body<CustomObjectInstanceDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2092,6 +2157,7 @@ pub fn delete_data_connector(req: DeleteDataConnectorRequest) -> DeletedDataConn
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteDataConnector", method: "Intercom/DeleteDataConnector", system: "intercom-api", attributes: [("url.template", .Str("/data_connectors/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_connector_match(f) }, { res, mode => distilled.json_body<DeletedDataConnectorObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2112,6 +2178,7 @@ pub fn delete_external_page(req: DeleteExternalPageRequest) -> ExternalPage
     distilled.push_label(mut target, "page_id", req.page_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteExternalPage", method: "Intercom/DeleteExternalPage", system: "intercom-api", attributes: [("url.template", .Str("/ai/external_pages/{page_id}")), ("intercom.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_id", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ExternalPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -2136,6 +2203,7 @@ pub fn delete_help_center_redirect(req: DeleteHelpCenterRedirectRequest) -> Dele
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteHelpCenterRedirect", method: "Intercom/DeleteHelpCenterRedirect", system: "intercom-api", attributes: [("url.template", .Str("/help_center/help_centers/{help_center_id}/redirects/{id}")), ("intercom.help_center_id", .Str(req.help_center_id.clone())), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("help_center_id", distilled.to_value(req.help_center_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_help_center_redirect_match(f) }, { res, mode => distilled.json_body<DeletedHelpCenterRedirectObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2162,6 +2230,7 @@ pub fn delete_internal_article(req: DeleteInternalArticleRequest) -> DeletedInte
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/internal_articles/{internal_article_id}"))]
     distilled.set_fact(mut facts, "intercom.internal_article_id", .Int(req.internal_article_id))
     let op = described(distilled.Operation { name: "Intercom.DeleteInternalArticle", method: "Intercom/DeleteInternalArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("internal_article_id", distilled.to_value(req.internal_article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_internal_article_match(f) }, { res, mode => distilled.json_body<DeletedInternalArticleObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2187,6 +2256,7 @@ pub fn delete_news_item(req: DeleteNewsItemRequest) -> DeletedObject
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/news/news_items/{news_item_id}"))]
     distilled.set_fact(mut facts, "intercom.news_item_id", .Int(req.news_item_id))
     let op = described(distilled.Operation { name: "Intercom.DeleteNewsItem", method: "Intercom/DeleteNewsItem", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("news_item_id", distilled.to_value(req.news_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_news_item_match(f) }, { res, mode => distilled.json_body<DeletedObject>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2212,6 +2282,7 @@ pub fn delete_office_hours_exception(req: DeleteOfficeHoursExceptionRequest) -> 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteOfficeHoursException", method: "Intercom/DeleteOfficeHoursException", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules/{office_hours_schedule_id}/office_hours_exceptions/{id}")), ("intercom.office_hours_schedule_id", .Str(req.office_hours_schedule_id.clone())), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("office_hours_schedule_id", distilled.to_value(req.office_hours_schedule_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_office_hours_exception_match(f) }, { res, mode => distilled.json_body<DeleteOfficeHoursExceptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2235,6 +2306,7 @@ pub fn delete_office_hours_schedule(req: DeleteOfficeHoursScheduleRequest) -> De
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteOfficeHoursSchedule", method: "Intercom/DeleteOfficeHoursSchedule", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_office_hours_schedule_match(f) }, { res, mode => distilled.json_body<DeleteOfficeHoursScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2259,6 +2331,7 @@ pub fn delete_tag(req: DeleteTagRequest) -> ()
     distilled.push_label(mut target, "tag_id", req.tag_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteTag", method: "Intercom/DeleteTag", system: "intercom-api", attributes: [("url.template", .Str("/tags/{tag_id}")), ("intercom.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag_id", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2288,6 +2361,7 @@ pub fn delete_ticket(req: DeleteTicketRequest) -> TicketDeleted
     distilled.push_label(mut target, "ticket_id", req.ticket_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DeleteTicket", method: "Intercom/DeleteTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets/{ticket_id}")), ("intercom.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ticket_match(f) }, { res, mode => distilled.json_body<TicketDeleted>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2314,6 +2388,7 @@ pub fn detach_contact_from_a_company(req: DetachContactFromACompanyRequest) -> C
     distilled.push_label(mut target, "company_id", req.company_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DetachContactFromACompany", method: "Intercom/DetachContactFromACompany", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/companies/{company_id}")), ("intercom.contact_id", .Str(req.contact_id.clone())), ("intercom.company_id", .Str(req.company_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id)), ("company_id", distilled.to_value(req.company_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_contact_from_a_company_match(f) }, { res, mode => distilled.json_body<Company>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2350,6 +2425,7 @@ pub fn detach_contact_from_conversation(req: DetachContactFromConversationReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.DetachContactFromConversation", method: "Intercom/DetachContactFromConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{conversation_id}/customers/{contact_id}")), ("intercom.conversation_id", .Str(req.conversation_id.clone())), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id)), ("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_contact_from_conversation_match(f) }, { res, mode => distilled.json_body<ConversationParticipantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2379,6 +2455,7 @@ pub fn detach_subscription_type_to_contact(req: DetachSubscriptionTypeToContactR
     distilled.push_label(mut target, "subscription_id", req.subscription_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DetachSubscriptionTypeToContact", method: "Intercom/DetachSubscriptionTypeToContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/subscriptions/{subscription_id}")), ("intercom.contact_id", .Str(req.contact_id.clone())), ("intercom.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id)), ("subscription_id", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_subscription_type_to_contact_match(f) }, { res, mode => distilled.json_body<SubscriptionType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2410,6 +2487,7 @@ pub fn detach_tag_from_article(req: DetachTagFromArticleRequest) -> Tag
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{article_id}/tags/{id}")), ("intercom.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "intercom.article_id", .Int(req.article_id))
     let op = described(distilled.Operation { name: "Intercom.DetachTagFromArticle", method: "Intercom/DetachTagFromArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("article_id", distilled.to_value(req.article_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_tag_from_article_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2437,6 +2515,7 @@ pub fn detach_tag_from_contact(req: DetachTagFromContactRequest) -> Tag
     distilled.push_label(mut target, "tag_id", req.tag_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DetachTagFromContact", method: "Intercom/DetachTagFromContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/tags/{tag_id}")), ("intercom.contact_id", .Str(req.contact_id.clone())), ("intercom.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id)), ("tag_id", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_tag_from_contact_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2466,6 +2545,7 @@ pub fn detach_tag_from_content_snippet(req: DetachTagFromContentSnippetRequest) 
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.DetachTagFromContentSnippet", method: "Intercom/DetachTagFromContentSnippet", system: "intercom-api", attributes: [("url.template", .Str("/content_snippets/{content_snippet_id}/tags/{id}")), ("intercom.content_snippet_id", .Str(req.content_snippet_id.clone())), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("content_snippet_id", distilled.to_value(req.content_snippet_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_tag_from_content_snippet_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2499,6 +2579,7 @@ pub fn detach_tag_from_conversation(req: DetachTagFromConversationRequest) -> Ta
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.DetachTagFromConversation", method: "Intercom/DetachTagFromConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{conversation_id}/tags/{tag_id}")), ("intercom.conversation_id", .Str(req.conversation_id.clone())), ("intercom.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id)), ("tag_id", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_tag_from_conversation_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2530,6 +2611,7 @@ pub fn detach_tag_from_internal_article(req: DetachTagFromInternalArticleRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/internal_articles/{internal_article_id}/tags/{id}")), ("intercom.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "intercom.internal_article_id", .Int(req.internal_article_id))
     let op = described(distilled.Operation { name: "Intercom.DetachTagFromInternalArticle", method: "Intercom/DetachTagFromInternalArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("internal_article_id", distilled.to_value(req.internal_article_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_tag_from_internal_article_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2563,6 +2645,7 @@ pub fn detach_tag_from_ticket(req: DetachTagFromTicketRequest) -> Tag
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.DetachTagFromTicket", method: "Intercom/DetachTagFromTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets/{ticket_id}/tags/{tag_id}")), ("intercom.ticket_id", .Str(req.ticket_id.clone())), ("intercom.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_id", distilled.to_value(req.ticket_id)), ("tag_id", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_tag_from_ticket_match(f) }, { res, mode => distilled.json_body<Tag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2592,6 +2675,7 @@ pub fn dismiss_contact_banner(req: DismissContactBannerRequest) -> BannerDismiss
     target.push("/dismiss")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Intercom.DismissContactBanner", method: "Intercom/DismissContactBanner", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{id}/banners/{view_id}/dismiss")), ("intercom.id", .Str(req.id.clone())), ("intercom.view_id", .Str(req.view_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("view_id", distilled.to_value(req.view_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dismiss_contact_banner_match(f) }, { res, mode => distilled.json_body<BannerDismiss>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2615,6 +2699,7 @@ pub fn download_data_export(req: DownloadDataExportRequest) -> ()
     distilled.push_label(mut target, "job_identifier", req.job_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.DownloadDataExport", method: "Intercom/DownloadDataExport", system: "intercom-api", attributes: [("url.template", .Str("/download/content/data/{job_identifier}")), ("intercom.job_identifier", .Str(req.job_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_identifier", distilled.to_value(req.job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -2651,6 +2736,7 @@ pub fn enqueue_create_ticket(req: EnqueueCreateTicketRequest) -> Jobs
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.EnqueueCreateTicket", method: "Intercom/EnqueueCreateTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets/enqueue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enqueue_create_ticket_match(f) }, { res, mode => distilled.json_body<Jobs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2706,6 +2792,7 @@ pub fn escalate_fin_conversation(req: EscalateFinConversationRequest) -> Escalat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.EscalateFinConversation", method: "Intercom/EscalateFinConversation", system: "intercom-api", attributes: [("url.template", .Str("/fin/escalate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => escalate_fin_conversation_match(f) }, { res, mode => distilled.json_body<EscalateFinConversationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2732,6 +2819,7 @@ pub fn export_workflow(req: ExportWorkflowRequest) -> WorkflowExport
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ExportWorkflow", method: "Intercom/ExportWorkflow", system: "intercom-api", attributes: [("url.template", .Str("/export/workflows/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_workflow_match(f) }, { res, mode => distilled.json_body<WorkflowExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2757,6 +2845,7 @@ pub fn find_tag(req: FindTagRequest) -> TagBasic
     distilled.push_label(mut target, "tag_id", req.tag_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.FindTag", method: "Intercom/FindTag", system: "intercom-api", attributes: [("url.template", .Str("/tags/{tag_id}")), ("intercom.tag_id", .Str(req.tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tag_id", distilled.to_value(req.tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => find_tag_match(f) }, { res, mode => distilled.json_body<TagBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2780,6 +2869,7 @@ pub fn get_a_company_by_id(req: GetACompanyByIdRequest) -> Company
     distilled.push_label(mut target, "company_id", req.company_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetACompanyById", method: "Intercom/GetACompanyById", system: "intercom-api", attributes: [("url.template", .Str("/companies/{company_id}")), ("intercom.company_id", .Str(req.company_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("company_id", distilled.to_value(req.company_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_a_company_by_id_match(f) }, { res, mode => distilled.json_body<Company>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2805,6 +2895,7 @@ pub fn get_admin(req: GetAdminRequest) -> Admin
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/admins/{admin_id}"))]
     distilled.set_fact(mut facts, "intercom.admin_id", .Int(req.admin_id))
     let op = described(distilled.Operation { name: "Intercom.GetAdmin", method: "Intercom/GetAdmin", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("admin_id", distilled.to_value(req.admin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_admin_match(f) }, { res, mode => distilled.json_body<Admin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2831,6 +2922,7 @@ pub fn get_article(req: GetArticleRequest) -> GetArticleResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{article_id}"))]
     distilled.set_fact(mut facts, "intercom.article_id", .Int(req.article_id))
     let op = described(distilled.Operation { name: "Intercom.GetArticle", method: "Intercom/GetArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("article_id", distilled.to_value(req.article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_article_match(f) }, { res, mode => distilled.json_body<GetArticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2861,6 +2953,7 @@ pub fn get_article_draft(req: GetArticleDraftRequest) -> GetArticleDraftResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{id}/draft"))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.GetArticleDraft", method: "Intercom/GetArticleDraft", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_article_draft_match(f) }, { res, mode => distilled.json_body<GetArticleDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2896,6 +2989,7 @@ pub fn get_article_version(req: GetArticleVersionRequest) -> ArticleVersion
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{article_id}/versions/{id}")), ("intercom.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "intercom.article_id", .Int(req.article_id))
     let op = described(distilled.Operation { name: "Intercom.GetArticleVersion", method: "Intercom/GetArticleVersion", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("article_id", distilled.to_value(req.article_id)), ("id", distilled.to_value(req.id)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_article_version_match(f) }, { res, mode => distilled.json_body<ArticleVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2921,6 +3015,7 @@ pub fn get_audience(req: GetAudienceRequest) -> Audience
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetAudience", method: "Intercom/GetAudience", system: "intercom-api", attributes: [("url.template", .Str("/audiences/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_audience_match(f) }, { res, mode => distilled.json_body<Audience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2944,6 +3039,7 @@ pub fn get_brand(req: GetBrandRequest) -> Brand
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetBrand", method: "Intercom/GetBrand", system: "intercom-api", attributes: [("url.template", .Str("/brands/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_brand_match(f) }, { res, mode => distilled.json_body<Brand>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2967,6 +3063,7 @@ pub fn get_call(req: GetCallRequest) -> Call
     distilled.push_label(mut target, "call_id", req.call_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetCall", method: "Intercom/GetCall", system: "intercom-api", attributes: [("url.template", .Str("/calls/{call_id}")), ("intercom.call_id", .Str(req.call_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("call_id", distilled.to_value(req.call_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_match(f) }, { res, mode => distilled.json_body<Call>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2991,6 +3088,7 @@ pub fn get_call_recording(req: GetCallRecordingRequest) -> ()
     target.push("/recording")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetCallRecording", method: "Intercom/GetCallRecording", system: "intercom-api", attributes: [("url.template", .Str("/calls/{call_id}/recording")), ("intercom.call_id", .Str(req.call_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("call_id", distilled.to_value(req.call_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_recording_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3016,6 +3114,7 @@ pub fn get_call_transcript(req: GetCallTranscriptRequest) -> ()
     target.push("/transcript")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetCallTranscript", method: "Intercom/GetCallTranscript", system: "intercom-api", attributes: [("url.template", .Str("/calls/{call_id}/transcript")), ("intercom.call_id", .Str(req.call_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("call_id", distilled.to_value(req.call_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_transcript_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3042,6 +3141,7 @@ pub fn get_collection(req: GetCollectionRequest) -> Collection
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/help_center/collections/{collection_id}"))]
     distilled.set_fact(mut facts, "intercom.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "Intercom.GetCollection", method: "Intercom/GetCollection", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_collection_match(f) }, { res, mode => distilled.json_body<Collection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3087,6 +3187,7 @@ pub fn get_company(req: GetCompanyRequest) -> CompanyList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetCompany", method: "Intercom/GetCompany", system: "intercom-api", attributes: [("url.template", .Str("/companies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("company_id", distilled.told(req.company_id)), ("tag_id", distilled.told(req.tag_id)), ("segment_id", distilled.told(req.segment_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_company_match(f) }, { res, mode => distilled.json_body<CompanyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3116,6 +3217,7 @@ pub fn get_contact(req: GetContactRequest) -> GetContactResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetContact", method: "Intercom/GetContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id)), ("include_merge_history", distilled.told(req.include_merge_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<GetContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3139,6 +3241,7 @@ pub fn get_contact_by_external_id(req: GetContactByExternalIdRequest) -> GetCont
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetContactByExternalId", method: "Intercom/GetContactByExternalId", system: "intercom-api", attributes: [("url.template", .Str("/contacts/find_by_external_id/{external_id}")), ("intercom.external_id", .Str(req.external_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id)), ("include_merge_history", distilled.told(req.include_merge_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<GetContactByExternalIdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3154,6 +3257,7 @@ pub fn get_content_import_source(req: GetContentImportSourceRequest) -> ContentI
     distilled.push_label(mut target, "source_id", req.source_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetContentImportSource", method: "Intercom/GetContentImportSource", system: "intercom-api", attributes: [("url.template", .Str("/ai/content_import_sources/{source_id}")), ("intercom.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ContentImportSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3174,6 +3278,7 @@ pub fn get_content_snippet(req: GetContentSnippetRequest) -> ContentSnippet
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetContentSnippet", method: "Intercom/GetContentSnippet", system: "intercom-api", attributes: [("url.template", .Str("/content_snippets/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_content_snippet_match(f) }, { res, mode => distilled.json_body<ContentSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3212,6 +3317,7 @@ pub fn get_conversation(req: GetConversationRequest) -> Conversation
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/{conversation_id}"))]
     distilled.set_fact(mut facts, "intercom.conversation_id", .Int(req.conversation_id))
     let op = described(distilled.Operation { name: "Intercom.GetConversation", method: "Intercom/GetConversation", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id)), ("display_as", distilled.told(req.display_as)), ("include_translations", distilled.told(req.include_translations))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_conversation_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3238,6 +3344,7 @@ pub fn get_conversation_attribute(req: GetConversationAttributeRequest) -> Conve
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/attributes/{id}"))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.GetConversationAttribute", method: "Intercom/GetConversationAttribute", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_conversation_attribute_match(f) }, { res, mode => distilled.json_body<ConversationAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3263,6 +3370,7 @@ pub fn get_custom_object_instance(req: GetCustomObjectInstanceRequest) -> Custom
     distilled.push_label(mut target, "custom_object_instance_id", req.custom_object_instance_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetCustomObjectInstance", method: "Intercom/GetCustomObjectInstance", system: "intercom-api", attributes: [("url.template", .Str("/custom_object_instances/{custom_object_type_identifier}/{custom_object_instance_id}")), ("intercom.custom_object_type_identifier", .Str(req.custom_object_type_identifier.clone())), ("intercom.custom_object_instance_id", .Str(req.custom_object_instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_object_type_identifier", distilled.to_value(req.custom_object_type_identifier)), ("custom_object_instance_id", distilled.to_value(req.custom_object_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_custom_object_instance_match(f) }, { res, mode => distilled.json_body<CustomObjectInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3291,6 +3399,7 @@ pub fn get_data_connector(req: GetDataConnectorRequest) -> DataConnectorDetail
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetDataConnector", method: "Intercom/GetDataConnector", system: "intercom-api", attributes: [("url.template", .Str("/data_connectors/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("state_version", distilled.told(req.state_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_connector_match(f) }, { res, mode => distilled.json_body<DataConnectorDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3319,6 +3428,7 @@ pub fn get_data_connector_execution_result(req: GetDataConnectorExecutionResultR
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetDataConnectorExecutionResult", method: "Intercom/GetDataConnectorExecutionResult", system: "intercom-api", attributes: [("url.template", .Str("/data_connectors/{data_connector_id}/execution_results/{id}")), ("intercom.data_connector_id", .Str(req.data_connector_id.clone())), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("data_connector_id", distilled.to_value(req.data_connector_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_connector_execution_result_match(f) }, { res, mode => distilled.json_body<DataConnectorExecutionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3342,6 +3452,7 @@ pub fn get_data_export(req: GetDataExportRequest) -> DataExport
     distilled.push_label(mut target, "job_identifier", req.job_identifier)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetDataExport", method: "Intercom/GetDataExport", system: "intercom-api", attributes: [("url.template", .Str("/export/content/data/{job_identifier}")), ("intercom.job_identifier", .Str(req.job_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_identifier", distilled.to_value(req.job_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<DataExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3365,6 +3476,7 @@ pub fn get_download_reporting_data(req: GetDownloadReportingDataRequest) -> ()
     distilled.push_query(mut target, "app_id", req.app_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetDownloadReportingData", method: "Intercom/GetDownloadReportingData", system: "intercom-api", attributes: [("url.template", .Str("/download/reporting_data/{job_identifier}")), ("intercom.job_identifier", .Str(req.job_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_identifier", distilled.to_value(req.job_identifier)), ("app_id", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_download_reporting_data_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3388,6 +3500,7 @@ pub fn get_email(req: GetEmailRequest) -> EmailSetting
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetEmail", method: "Intercom/GetEmail", system: "intercom-api", attributes: [("url.template", .Str("/emails/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_match(f) }, { res, mode => distilled.json_body<EmailSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3413,6 +3526,7 @@ pub fn get_export_reporting_data(req: GetExportReportingDataRequest) -> GetExpor
     distilled.push_query(mut target, "client_id", req.client_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetExportReportingData", method: "Intercom/GetExportReportingData", system: "intercom-api", attributes: [("url.template", .Str("/export/reporting_data/{job_identifier}")), ("intercom.job_identifier", .Str(req.job_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_identifier", distilled.to_value(req.job_identifier)), ("app_id", distilled.to_value(req.app_id)), ("client_id", distilled.to_value(req.client_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_export_reporting_data_match(f) }, { res, mode => distilled.json_body<GetExportReportingDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3431,6 +3545,7 @@ pub fn get_external_page(req: GetExternalPageRequest) -> ExternalPage
     distilled.push_label(mut target, "page_id", req.page_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetExternalPage", method: "Intercom/GetExternalPage", system: "intercom-api", attributes: [("url.template", .Str("/ai/external_pages/{page_id}")), ("intercom.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_id", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ExternalPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3454,6 +3569,7 @@ pub fn get_help_center(req: GetHelpCenterRequest) -> HelpCenter
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/help_center/help_centers/{help_center_id}"))]
     distilled.set_fact(mut facts, "intercom.help_center_id", .Int(req.help_center_id))
     let op = described(distilled.Operation { name: "Intercom.GetHelpCenter", method: "Intercom/GetHelpCenter", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("help_center_id", distilled.to_value(req.help_center_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_help_center_match(f) }, { res, mode => distilled.json_body<HelpCenter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3481,6 +3597,7 @@ pub fn get_help_center_redirect(req: GetHelpCenterRedirectRequest) -> HelpCenter
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetHelpCenterRedirect", method: "Intercom/GetHelpCenterRedirect", system: "intercom-api", attributes: [("url.template", .Str("/help_center/help_centers/{help_center_id}/redirects/{id}")), ("intercom.help_center_id", .Str(req.help_center_id.clone())), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("help_center_id", distilled.to_value(req.help_center_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_help_center_redirect_match(f) }, { res, mode => distilled.json_body<HelpCenterRedirect>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3507,6 +3624,7 @@ pub fn get_internal_article(req: GetInternalArticleRequest) -> GetInternalArticl
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/internal_articles/{internal_article_id}"))]
     distilled.set_fact(mut facts, "intercom.internal_article_id", .Int(req.internal_article_id))
     let op = described(distilled.Operation { name: "Intercom.GetInternalArticle", method: "Intercom/GetInternalArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("internal_article_id", distilled.to_value(req.internal_article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_internal_article_match(f) }, { res, mode => distilled.json_body<GetInternalArticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3524,6 +3642,7 @@ pub fn get_ip_allowlist(req: GetIpAllowlistRequest) -> IpAllowlist
     let target: str = "/ip_allowlist"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetIpAllowlist", method: "Intercom/GetIpAllowlist", system: "intercom-api", attributes: [("url.template", .Str("/ip_allowlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<IpAllowlist>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3553,6 +3672,7 @@ pub fn get_macro(req: GetMacroRequest) -> Macro
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetMacro", method: "Intercom/GetMacro", system: "intercom-api", attributes: [("url.template", .Str("/macros/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_macro_match(f) }, { res, mode => distilled.json_body<Macro>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3572,6 +3692,7 @@ pub fn get_newsfeed(req: GetNewsfeedRequest) -> Newsfeed
     distilled.push_label(mut target, "newsfeed_id", req.newsfeed_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetNewsfeed", method: "Intercom/GetNewsfeed", system: "intercom-api", attributes: [("url.template", .Str("/news/newsfeeds/{newsfeed_id}")), ("intercom.newsfeed_id", .Str(req.newsfeed_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("newsfeed_id", distilled.to_value(req.newsfeed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<Newsfeed>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3594,6 +3715,7 @@ pub fn get_news_item(req: GetNewsItemRequest) -> NewsItem
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/news/news_items/{news_item_id}"))]
     distilled.set_fact(mut facts, "intercom.news_item_id", .Int(req.news_item_id))
     let op = described(distilled.Operation { name: "Intercom.GetNewsItem", method: "Intercom/GetNewsItem", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("news_item_id", distilled.to_value(req.news_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_news_item_match(f) }, { res, mode => distilled.json_body<NewsItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3619,6 +3741,7 @@ pub fn get_note(req: GetNoteRequest) -> Note
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/notes/{note_id}"))]
     distilled.set_fact(mut facts, "intercom.note_id", .Int(req.note_id))
     let op = described(distilled.Operation { name: "Intercom.GetNote", method: "Intercom/GetNote", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("note_id", distilled.to_value(req.note_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_note_match(f) }, { res, mode => distilled.json_body<Note>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3644,6 +3767,7 @@ pub fn get_office_hours_exception(req: GetOfficeHoursExceptionRequest) -> Office
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetOfficeHoursException", method: "Intercom/GetOfficeHoursException", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules/{office_hours_schedule_id}/office_hours_exceptions/{id}")), ("intercom.office_hours_schedule_id", .Str(req.office_hours_schedule_id.clone())), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("office_hours_schedule_id", distilled.to_value(req.office_hours_schedule_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_office_hours_exception_match(f) }, { res, mode => distilled.json_body<OfficeHoursException>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3667,6 +3791,7 @@ pub fn get_office_hours_schedule(req: GetOfficeHoursScheduleRequest) -> OfficeHo
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetOfficeHoursSchedule", method: "Intercom/GetOfficeHoursSchedule", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_office_hours_schedule_match(f) }, { res, mode => distilled.json_body<OfficeHoursSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3690,6 +3815,7 @@ pub fn get_segment(req: GetSegmentRequest) -> Segment
     distilled.push_label(mut target, "segment_id", req.segment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetSegment", method: "Intercom/GetSegment", system: "intercom-api", attributes: [("url.template", .Str("/segments/{segment_id}")), ("intercom.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("segment_id", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_match(f) }, { res, mode => distilled.json_body<Segment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3714,6 +3840,7 @@ pub fn get_team(req: GetTeamRequest) -> Team
     distilled.push_label(mut target, "team_id", req.team_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetTeam", method: "Intercom/GetTeam", system: "intercom-api", attributes: [("url.template", .Str("/teams/{team_id}")), ("intercom.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_team_match(f) }, { res, mode => distilled.json_body<Team>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3744,6 +3871,7 @@ pub fn get_team_metrics(req: GetTeamMetricsRequest) -> TeamMetricList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetTeamMetrics", method: "Intercom/GetTeamMetrics", system: "intercom-api", attributes: [("url.template", .Str("/teams/{team_id}/metrics")), ("intercom.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("team_id", distilled.to_value(req.team_id)), ("idle_threshold", distilled.told(req.idle_threshold))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_team_metrics_match(f) }, { res, mode => distilled.json_body<TeamMetricList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3763,6 +3891,7 @@ pub fn get_ticket(req: GetTicketRequest) -> Ticket
     distilled.push_label(mut target, "ticket_id", req.ticket_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetTicket", method: "Intercom/GetTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets/{ticket_id}")), ("intercom.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3778,6 +3907,7 @@ pub fn get_ticket_type(req: GetTicketTypeRequest) -> TicketType2
     distilled.push_label(mut target, "ticket_type_id", req.ticket_type_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetTicketType", method: "Intercom/GetTicketType", system: "intercom-api", attributes: [("url.template", .Str("/ticket_types/{ticket_type_id}")), ("intercom.ticket_type_id", .Str(req.ticket_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_type_id", distilled.to_value(req.ticket_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TicketType2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3798,6 +3928,7 @@ pub fn get_visitor_with_user_id(req: GetVisitorWithUserIdRequest) -> Visitor
     distilled.push_query(mut target, "user_id", req.user_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetVisitorWithUserId", method: "Intercom/GetVisitorWithUserId", system: "intercom-api", attributes: [("url.template", .Str("/visitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("user_id", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_visitor_with_user_id_match(f) }, { res, mode => distilled.json_body<Visitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3824,6 +3955,7 @@ pub fn get_whats_app_message_status(req: GetWhatsAppMessageStatusRequest) -> Wha
     distilled.push_query(mut target, "message_id", req.message_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetWhatsAppMessageStatus", method: "Intercom/GetWhatsAppMessageStatus", system: "intercom-api", attributes: [("url.template", .Str("/messages/whatsapp/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_whats_app_message_status_match(f) }, { res, mode => distilled.json_body<WhatsappMessageStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3858,6 +3990,7 @@ pub fn get_whats_app_message_status2(req: GetWhatsAppMessageStatusRequest2) -> W
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.GetWhatsAppMessageStatus2", method: "Intercom/GetWhatsAppMessageStatus2", system: "intercom-api", attributes: [("url.template", .Str("/messages/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ruleset_id", distilled.to_value(req.ruleset_id)), ("per_page", distilled.told(req.per_page)), ("starting_after", distilled.told(req.starting_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_whats_app_message_status2_match(f) }, { res, mode => distilled.json_body<WhatsappMessageStatusList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3880,6 +4013,7 @@ pub fn identify_admin(req: IdentifyAdminRequest) -> AdminWithApp
     let target: str = "/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.IdentifyAdmin", method: "Intercom/IdentifyAdmin", system: "intercom-api", attributes: [("url.template", .Str("/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<AdminWithApp>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -3900,6 +4034,7 @@ pub fn jobs_status2(req: JobsStatusRequest) -> Jobs
     distilled.push_label(mut target, "job_id", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.JobsStatus2", method: "Intercom/JobsStatus2", system: "intercom-api", attributes: [("url.template", .Str("/jobs/status/{job_id}")), ("intercom.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("job_id", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => jobs_status2_match(f) }, { res, mode => distilled.json_body<Jobs>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3937,6 +4072,7 @@ pub fn link_conversation_to_ticket(req: LinkConversationToTicketRequest) -> Conv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.LinkConversationToTicket", method: "Intercom/LinkConversationToTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets/{ticket_id}/linked_conversations")), ("intercom.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_conversation_to_ticket_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3970,6 +4106,7 @@ pub fn lis_data_attributes(req: LisDataAttributesRequest) -> DataAttributeList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.LisDataAttributes", method: "Intercom/LisDataAttributes", system: "intercom-api", attributes: [("url.template", .Str("/data_attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("model", distilled.told(req.model)), ("include_archived", distilled.told(req.include_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lis_data_attributes_match(f) }, { res, mode => distilled.json_body<DataAttributeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4003,6 +4140,7 @@ pub fn lis_data_events(req: LisDataEventsRequest) -> DataEventSummary
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.LisDataEvents", method: "Intercom/LisDataEvents", system: "intercom-api", attributes: [("url.template", .Str("/events"))] })
+    if distilled.Telemetry.verbose() { op.tell([("filter", distilled.to_value(req.filter)), ("type", distilled.to_value(req.r#type)), ("summary", distilled.told(req.summary))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<DataEventSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4019,6 +4157,7 @@ pub fn list_activity_log_event_types(req: ListActivityLogEventTypesRequest) -> A
     let target: str = "/admins/activity_log_event_types"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListActivityLogEventTypes", method: "Intercom/ListActivityLogEventTypes", system: "intercom-api", attributes: [("url.template", .Str("/admins/activity_log_event_types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ActivityLogEventTypeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4042,6 +4181,7 @@ pub fn list_activity_logs(req: ListActivityLogsRequest) -> ActivityLogList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListActivityLogs", method: "Intercom/ListActivityLogs", system: "intercom-api", attributes: [("url.template", .Str("/admins/activity_logs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("created_at_after", distilled.to_value(req.created_at_after)), ("created_at_before", distilled.told(req.created_at_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_activity_logs_match(f) }, { res, mode => distilled.json_body<ActivityLogList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4062,6 +4202,7 @@ pub fn list_admins(req: ListAdminsRequest) -> AdminList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListAdmins", method: "Intercom/ListAdmins", system: "intercom-api", attributes: [("url.template", .Str("/admins"))] })
+    if distilled.Telemetry.verbose() { op.tell([("display_avatar", distilled.told(req.display_avatar))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<AdminList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4079,6 +4220,7 @@ pub fn list_all_collections(req: ListAllCollectionsRequest) -> CollectionList
     let target: str = "/help_center/collections"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListAllCollections", method: "Intercom/ListAllCollections", system: "intercom-api", attributes: [("url.template", .Str("/help_center/collections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<CollectionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4112,6 +4254,7 @@ pub fn list_all_companies(req: ListAllCompaniesRequest) -> CompanyList
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Intercom.ListAllCompanies", method: "Intercom/ListAllCompanies", system: "intercom-api", attributes: [("url.template", .Str("/companies/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<CompanyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4129,6 +4272,7 @@ pub fn list_articles(req: ListArticlesRequest) -> ArticleList
     let target: str = "/articles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListArticles", method: "Intercom/ListArticles", system: "intercom-api", attributes: [("url.template", .Str("/articles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ArticleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4166,6 +4310,7 @@ pub fn list_article_versions(req: ListArticleVersionsRequest) -> ArticleVersionL
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{article_id}/versions"))]
     distilled.set_fact(mut facts, "intercom.article_id", .Int(req.article_id))
     let op = described(distilled.Operation { name: "Intercom.ListArticleVersions", method: "Intercom/ListArticleVersions", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("article_id", distilled.to_value(req.article_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_article_versions_match(f) }, { res, mode => distilled.json_body<ArticleVersionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4191,6 +4336,7 @@ pub fn list_attached_contacts(req: ListAttachedContactsRequest) -> CompanyAttach
     target.push("/contacts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListAttachedContacts", method: "Intercom/ListAttachedContacts", system: "intercom-api", attributes: [("url.template", .Str("/companies/{company_id}/contacts")), ("intercom.company_id", .Str(req.company_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("company_id", distilled.to_value(req.company_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attached_contacts_match(f) }, { res, mode => distilled.json_body<CompanyAttachedContacts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4216,6 +4362,7 @@ pub fn list_attached_segments_for_companies(req: ListAttachedSegmentsForCompanie
     target.push("/segments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListAttachedSegmentsForCompanies", method: "Intercom/ListAttachedSegmentsForCompanies", system: "intercom-api", attributes: [("url.template", .Str("/companies/{company_id}/segments")), ("intercom.company_id", .Str(req.company_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("company_id", distilled.to_value(req.company_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attached_segments_for_companies_match(f) }, { res, mode => distilled.json_body<CompanyAttachedSegments>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4239,6 +4386,7 @@ pub fn list_audiences(req: ListAudiencesRequest) -> AudienceList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListAudiences", method: "Intercom/ListAudiences", system: "intercom-api", attributes: [("url.template", .Str("/audiences"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<AudienceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4254,6 +4402,7 @@ pub fn list_away_status_reasons(req: ListAwayStatusReasonsRequest) -> AwayStatus
     let target: str = "/away_status_reasons"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListAwayStatusReasons", method: "Intercom/ListAwayStatusReasons", system: "intercom-api", attributes: [("url.template", .Str("/away_status_reasons"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<AwayStatusReasonList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4269,6 +4418,7 @@ pub fn list_brands(req: ListBrandsRequest) -> BrandList
     let target: str = "/brands"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListBrands", method: "Intercom/ListBrands", system: "intercom-api", attributes: [("url.template", .Str("/brands"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<BrandList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4289,6 +4439,7 @@ pub fn list_calls(req: ListCallsRequest) -> CallList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListCalls", method: "Intercom/ListCalls", system: "intercom-api", attributes: [("url.template", .Str("/calls"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<CallList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4316,6 +4467,7 @@ pub fn list_calls_with_transcripts(req: ListCallsWithTranscriptsRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.ListCallsWithTranscripts", method: "Intercom/ListCallsWithTranscripts", system: "intercom-api", attributes: [("url.template", .Str("/calls/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_calls_with_transcripts_match(f) }, { res, mode => distilled.json_body<ListCallsWithTranscriptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4341,6 +4493,7 @@ pub fn list_companies_for_a_contact(req: ListCompaniesForAContactRequest) -> Con
     target.push("/companies")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListCompaniesForAContact", method: "Intercom/ListCompaniesForAContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/companies")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_companies_for_a_contact_match(f) }, { res, mode => distilled.json_body<ContactAttachedCompanies>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4365,6 +4518,7 @@ pub fn list_company_notes(req: ListCompanyNotesRequest) -> NoteList
     target.push("/notes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListCompanyNotes", method: "Intercom/ListCompanyNotes", system: "intercom-api", attributes: [("url.template", .Str("/companies/{company_id}/notes")), ("intercom.company_id", .Str(req.company_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("company_id", distilled.to_value(req.company_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_company_notes_match(f) }, { res, mode => distilled.json_body<NoteList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4394,6 +4548,7 @@ pub fn list_contact_banners(req: ListContactBannersRequest) -> BannerList
     target.push("/banners")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListContactBanners", method: "Intercom/ListContactBanners", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{id}/banners")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contact_banners_match(f) }, { res, mode => distilled.json_body<BannerList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4429,6 +4584,7 @@ pub fn list_contact_merge_history(req: ListContactMergeHistoryRequest) -> MergeH
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListContactMergeHistory", method: "Intercom/ListContactMergeHistory", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{id}/merge_history")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_contact_merge_history_match(f) }, { res, mode => distilled.json_body<MergeHistoryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4456,6 +4612,7 @@ pub fn list_contacts(req: ListContactsRequest) -> ContactList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListContacts", method: "Intercom/ListContacts", system: "intercom-api", attributes: [("url.template", .Str("/contacts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_merge_history", distilled.told(req.include_merge_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ContactList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4471,6 +4628,7 @@ pub fn list_content_import_sources(req: ListContentImportSourcesRequest) -> Cont
     let target: str = "/ai/content_import_sources"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListContentImportSources", method: "Intercom/ListContentImportSources", system: "intercom-api", attributes: [("url.template", .Str("/ai/content_import_sources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ContentImportSourcesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4491,6 +4649,7 @@ pub fn list_content_snippets(req: ListContentSnippetsRequest) -> ContentSnippetL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListContentSnippets", method: "Intercom/ListContentSnippets", system: "intercom-api", attributes: [("url.template", .Str("/content_snippets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ContentSnippetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4509,6 +4668,7 @@ pub fn list_conversation_attributes(req: ListConversationAttributesRequest) -> C
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListConversationAttributes", method: "Intercom/ListConversationAttributes", system: "intercom-api", attributes: [("url.template", .Str("/conversations/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_archived", distilled.told(req.include_archived))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ConversationAttributeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4539,6 +4699,7 @@ pub fn list_conversations(req: ListConversationsRequest) -> ConversationList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListConversations", method: "Intercom/ListConversations", system: "intercom-api", attributes: [("url.template", .Str("/conversations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("starting_after", distilled.told(req.starting_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_conversations_match(f) }, { res, mode => distilled.json_body<ConversationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4581,6 +4742,7 @@ pub fn list_custom_object_instances(req: ListCustomObjectInstancesRequest) -> Cu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListCustomObjectInstances", method: "Intercom/ListCustomObjectInstances", system: "intercom-api", attributes: [("url.template", .Str("/custom_object_instances/{custom_object_type_identifier}")), ("intercom.custom_object_type_identifier", .Str(req.custom_object_type_identifier.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("custom_object_type_identifier", distilled.to_value(req.custom_object_type_identifier)), ("references_contact_id", distilled.told(req.references_contact_id)), ("references_conversation_id", distilled.told(req.references_conversation_id)), ("external_id", distilled.told(req.external_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_custom_object_instances_match(f) }, { res, mode => distilled.json_body<CustomObjectInstancesPaginatedList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4630,6 +4792,7 @@ pub fn list_data_connector_execution_results(req: ListDataConnectorExecutionResu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListDataConnectorExecutionResults", method: "Intercom/ListDataConnectorExecutionResults", system: "intercom-api", attributes: [("url.template", .Str("/data_connectors/{data_connector_id}/execution_results")), ("intercom.data_connector_id", .Str(req.data_connector_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("data_connector_id", distilled.to_value(req.data_connector_id)), ("per_page", distilled.told(req.per_page)), ("starting_after", distilled.told(req.starting_after)), ("success", distilled.told(req.success)), ("error_type", distilled.told(req.error_type)), ("start_ts", distilled.told(req.start_ts)), ("end_ts", distilled.told(req.end_ts)), ("include_bodies", distilled.told(req.include_bodies))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_connector_execution_results_match(f) }, { res, mode => distilled.json_body<DataConnectorExecutionResultList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4661,6 +4824,7 @@ pub fn list_data_connectors(req: ListDataConnectorsRequest) -> DataConnectorList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListDataConnectors", method: "Intercom/ListDataConnectors", system: "intercom-api", attributes: [("url.template", .Str("/data_connectors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("starting_after", distilled.told(req.starting_after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_connectors_match(f) }, { res, mode => distilled.json_body<DataConnectorList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4695,6 +4859,7 @@ pub fn list_deleted_conversation_ids(req: ListDeletedConversationIdsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListDeletedConversationIds", method: "Intercom/ListDeletedConversationIds", system: "intercom-api", attributes: [("url.template", .Str("/conversations/deleted"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order", distilled.told(req.order))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_deleted_conversation_ids_match(f) }, { res, mode => distilled.json_body<DeletedConversationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4712,6 +4877,7 @@ pub fn list_emails(req: ListEmailsRequest) -> EmailList
     let target: str = "/emails"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListEmails", method: "Intercom/ListEmails", system: "intercom-api", attributes: [("url.template", .Str("/emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<EmailList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4726,6 +4892,7 @@ pub fn list_export_reporting_data_get_datasets(req: ListExportReportingDataGetDa
     let target: str = "/export/reporting_data/get_datasets"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListExportReportingDataGetDatasets", method: "Intercom/ListExportReportingDataGetDatasets", system: "intercom-api", attributes: [("url.template", .Str("/export/reporting_data/get_datasets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ListExportReportingDataGetDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4740,6 +4907,7 @@ pub fn list_external_pages(req: ListExternalPagesRequest) -> ExternalPagesList
     let target: str = "/ai/external_pages"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListExternalPages", method: "Intercom/ListExternalPages", system: "intercom-api", attributes: [("url.template", .Str("/ai/external_pages"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ExternalPagesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4771,6 +4939,7 @@ pub fn list_fin_capabilities(req: ListFinCapabilitiesRequest) -> ListFinCapabili
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.ListFinCapabilities", method: "Intercom/ListFinCapabilities", system: "intercom-api", attributes: [("url.template", .Str("/fin/capabilities"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fin_capabilities_match(f) }, { res, mode => distilled.json_body<ListFinCapabilitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4797,6 +4966,7 @@ pub fn list_handling_events(req: ListHandlingEventsRequest) -> HandlingEventList
     target.push("/handling_events")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListHandlingEvents", method: "Intercom/ListHandlingEvents", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{id}/handling_events")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_handling_events_match(f) }, { res, mode => distilled.json_body<HandlingEventList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4831,6 +5001,7 @@ pub fn list_help_center_redirects(req: ListHelpCenterRedirectsRequest) -> HelpCe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListHelpCenterRedirects", method: "Intercom/ListHelpCenterRedirects", system: "intercom-api", attributes: [("url.template", .Str("/help_center/help_centers/{help_center_id}/redirects")), ("intercom.help_center_id", .Str(req.help_center_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("help_center_id", distilled.to_value(req.help_center_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_help_center_redirects_match(f) }, { res, mode => distilled.json_body<HelpCenterRedirectList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4849,6 +5020,7 @@ pub fn list_help_centers(req: ListHelpCentersRequest) -> HelpCenterList
     let target: str = "/help_center/help_centers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListHelpCenters", method: "Intercom/ListHelpCenters", system: "intercom-api", attributes: [("url.template", .Str("/help_center/help_centers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<HelpCenterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4864,6 +5036,7 @@ pub fn list_internal_articles(req: ListInternalArticlesRequest) -> InternalArtic
     let target: str = "/internal_articles"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListInternalArticles", method: "Intercom/ListInternalArticles", system: "intercom-api", attributes: [("url.template", .Str("/internal_articles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<InternalArticleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4881,6 +5054,7 @@ pub fn list_live_newsfeed_items(req: ListLiveNewsfeedItemsRequest) -> PaginatedR
     target.push("/items")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListLiveNewsfeedItems", method: "Intercom/ListLiveNewsfeedItems", system: "intercom-api", attributes: [("url.template", .Str("/news/newsfeeds/{newsfeed_id}/items")), ("intercom.newsfeed_id", .Str(req.newsfeed_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("newsfeed_id", distilled.to_value(req.newsfeed_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4916,6 +5090,7 @@ pub fn list_macros(req: ListMacrosRequest) -> MacroList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListMacros", method: "Intercom/ListMacros", system: "intercom-api", attributes: [("url.template", .Str("/macros"))] })
+    if distilled.Telemetry.verbose() { op.tell([("per_page", distilled.told(req.per_page)), ("starting_after", distilled.told(req.starting_after)), ("updated_since", distilled.told(req.updated_since))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_macros_match(f) }, { res, mode => distilled.json_body<MacroList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4934,6 +5109,7 @@ pub fn list_newsfeeds(req: ListNewsfeedsRequest) -> PaginatedResponse
     let target: str = "/news/newsfeeds"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListNewsfeeds", method: "Intercom/ListNewsfeeds", system: "intercom-api", attributes: [("url.template", .Str("/news/newsfeeds"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4948,6 +5124,7 @@ pub fn list_news_items(req: ListNewsItemsRequest) -> PaginatedResponse
     let target: str = "/news/news_items"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListNewsItems", method: "Intercom/ListNewsItems", system: "intercom-api", attributes: [("url.template", .Str("/news/news_items"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<PaginatedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -4969,6 +5146,7 @@ pub fn list_notes(req: ListNotesRequest) -> NoteList
     target.push("/notes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListNotes", method: "Intercom/ListNotes", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/notes")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_notes_match(f) }, { res, mode => distilled.json_body<NoteList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4994,6 +5172,7 @@ pub fn list_office_hours_exceptions(req: ListOfficeHoursExceptionsRequest) -> Of
     target.push("/office_hours_exceptions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListOfficeHoursExceptions", method: "Intercom/ListOfficeHoursExceptions", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules/{office_hours_schedule_id}/office_hours_exceptions")), ("intercom.office_hours_schedule_id", .Str(req.office_hours_schedule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("office_hours_schedule_id", distilled.to_value(req.office_hours_schedule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_office_hours_exceptions_match(f) }, { res, mode => distilled.json_body<OfficeHoursExceptionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5012,6 +5191,7 @@ pub fn list_office_hours_schedules(req: ListOfficeHoursSchedulesRequest) -> Offi
     let target: str = "/office_hours_schedules"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListOfficeHoursSchedules", method: "Intercom/ListOfficeHoursSchedules", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<OfficeHoursScheduleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -5029,6 +5209,7 @@ pub fn list_segments(req: ListSegmentsRequest) -> SegmentList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListSegments", method: "Intercom/ListSegments", system: "intercom-api", attributes: [("url.template", .Str("/segments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_count", distilled.told(req.include_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<SegmentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -5051,6 +5232,7 @@ pub fn list_segments_for_a_contact(req: ListSegmentsForAContactRequest) -> Conta
     target.push("/segments")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListSegmentsForAContact", method: "Intercom/ListSegmentsForAContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/segments")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_segments_for_a_contact_match(f) }, { res, mode => distilled.json_body<ContactSegments>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5084,6 +5266,7 @@ pub fn list_side_conversations(req: ListSideConversationsRequest) -> SideConvers
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListSideConversations", method: "Intercom/ListSideConversations", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{id}/side_conversations")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_side_conversations_match(f) }, { res, mode => distilled.json_body<SideConversationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5116,6 +5299,7 @@ pub fn list_subscriptions_for_a_contact(req: ListSubscriptionsForAContactRequest
     target.push("/subscriptions")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListSubscriptionsForAContact", method: "Intercom/ListSubscriptionsForAContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/subscriptions")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_for_a_contact_match(f) }, { res, mode => distilled.json_body<SubscriptionTypeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5134,6 +5318,7 @@ pub fn list_subscription_types(req: ListSubscriptionTypesRequest) -> Subscriptio
     let target: str = "/subscription_types"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListSubscriptionTypes", method: "Intercom/ListSubscriptionTypes", system: "intercom-api", attributes: [("url.template", .Str("/subscription_types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<SubscriptionTypeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -5148,6 +5333,7 @@ pub fn list_tags(req: ListTagsRequest) -> TagList
     let target: str = "/tags"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListTags", method: "Intercom/ListTags", system: "intercom-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TagList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -5170,6 +5356,7 @@ pub fn list_tags_for_a_contact(req: ListTagsForAContactRequest) -> TagList
     target.push("/tags")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListTagsForAContact", method: "Intercom/ListTagsForAContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/tags")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_a_contact_match(f) }, { res, mode => distilled.json_body<TagList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5187,6 +5374,7 @@ pub fn list_teams(req: ListTeamsRequest) -> TeamList
     let target: str = "/teams"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListTeams", method: "Intercom/ListTeams", system: "intercom-api", attributes: [("url.template", .Str("/teams"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TeamList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -5201,6 +5389,7 @@ pub fn list_ticket_states(req: ListTicketStatesRequest) -> TicketStateList
     let target: str = "/ticket_states"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListTicketStates", method: "Intercom/ListTicketStates", system: "intercom-api", attributes: [("url.template", .Str("/ticket_states"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TicketStateList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -5215,6 +5404,7 @@ pub fn list_ticket_types(req: ListTicketTypesRequest) -> TicketTypeList
     let target: str = "/ticket_types"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ListTicketTypes", method: "Intercom/ListTicketTypes", system: "intercom-api", attributes: [("url.template", .Str("/ticket_types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TicketTypeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -5249,6 +5439,7 @@ pub fn manage_conversation(req: ManageConversationRequest) -> Conversation
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.ManageConversation", method: "Intercom/ManageConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{conversation_id}/parts")), ("intercom.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => manage_conversation_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5291,6 +5482,7 @@ pub fn merge_contact(req: MergeContactRequest) -> MergeContactResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.MergeContact", method: "Intercom/MergeContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/merge"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_merge_history", distilled.told(req.include_merge_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_contact_match(f) }, { res, mode => distilled.json_body<MergeContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5326,6 +5518,7 @@ pub fn merge_conversation(req: MergeConversationRequest) -> Conversation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.MergeConversation", method: "Intercom/MergeConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{id}/merge")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => merge_conversation_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5366,6 +5559,7 @@ pub fn publish_article_draft(req: PublishArticleDraftRequest) -> PublishArticleD
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{id}/draft/publish"))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.PublishArticleDraft", method: "Intercom/PublishArticleDraft", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_article_draft_match(f) }, { res, mode => distilled.json_body<PublishArticleDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5409,6 +5603,7 @@ pub fn rate_conversation(req: RateConversationRequest) -> RatedConversation
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.RateConversation", method: "Intercom/RateConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{conversation_id}/rating")), ("intercom.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rate_conversation_match(f) }, { res, mode => distilled.json_body<RatedConversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5443,6 +5638,7 @@ pub fn redact_conversation(req: RedactConversationRequest2) -> Conversation
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.RedactConversation", method: "Intercom/RedactConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations/redact"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => redact_conversation_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5478,6 +5674,7 @@ pub fn register_fin_voice_call(req: RegisterFinVoiceCallRequest) -> AiCallRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.RegisterFinVoiceCall", method: "Intercom/RegisterFinVoiceCall", system: "intercom-api", attributes: [("url.template", .Str("/fin_voice/register"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_fin_voice_call_match(f) }, { res, mode => distilled.json_body<AiCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5519,6 +5716,7 @@ pub fn reply_conversation(req: ReplyConversationRequest2) -> Conversation
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.ReplyConversation", method: "Intercom/ReplyConversation", system: "intercom-api", attributes: [("url.template", .Str("/conversations/{conversation_id}/reply")), ("intercom.conversation_id", .Str(req.conversation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reply_conversation_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5561,6 +5759,7 @@ pub fn reply_ticket(req: ReplyTicketRequest) -> TicketReply
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.ReplyTicket", method: "Intercom/ReplyTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets/{ticket_id}/reply")), ("intercom.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reply_ticket_match(f) }, { res, mode => distilled.json_body<TicketReply>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5597,6 +5796,7 @@ pub fn reply_to_fin(req: ReplyToFinRequest) -> ReplyToFinResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.ReplyToFin", method: "Intercom/ReplyToFin", system: "intercom-api", attributes: [("url.template", .Str("/fin/reply"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reply_to_fin_match(f) }, { res, mode => distilled.json_body<ReplyToFinResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5625,6 +5825,7 @@ pub fn revoke_conversation_stream_tokens(req: RevokeConversationStreamTokensRequ
     distilled.push_query(mut target, "external_id", req.external_id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.RevokeConversationStreamTokens", method: "Intercom/RevokeConversationStreamTokens", system: "intercom-api", attributes: [("url.template", .Str("/conversations/stream/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("external_id", distilled.to_value(req.external_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_conversation_stream_tokens_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5668,6 +5869,7 @@ pub fn run_fin_procedure(req: RunFinProcedureRequest) -> RunFinProcedureResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.RunFinProcedure", method: "Intercom/RunFinProcedure", system: "intercom-api", attributes: [("url.template", .Str("/fin/procedures/{procedure_id}/run")), ("intercom.procedure_id", .Str(req.procedure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("procedure_id", distilled.to_value(req.procedure_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_fin_procedure_match(f) }, { res, mode => distilled.json_body<RunFinProcedureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5701,6 +5903,7 @@ pub fn scroll_over_all_companies(req: ScrollOverAllCompaniesRequest) -> CompanyS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.ScrollOverAllCompanies", method: "Intercom/ScrollOverAllCompanies", system: "intercom-api", attributes: [("url.template", .Str("/companies/scroll"))] })
+    if distilled.Telemetry.verbose() { op.tell([("scroll_param", distilled.told(req.scroll_param))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<CompanyScroll>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -5732,6 +5935,7 @@ pub fn search_activity_logs(req: SearchActivityLogsRequest) -> ActivityLogList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.SearchActivityLogs", method: "Intercom/SearchActivityLogs", system: "intercom-api", attributes: [("url.template", .Str("/admins/activity_logs/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_activity_logs_match(f) }, { res, mode => distilled.json_body<ActivityLogList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5762,6 +5966,7 @@ pub fn search_articles(req: SearchArticlesRequest) -> ArticleSearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.SearchArticles", method: "Intercom/SearchArticles", system: "intercom-api", attributes: [("url.template", .Str("/articles/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("phrase", distilled.told(req.phrase)), ("state", distilled.told(req.state)), ("help_center_id", distilled.told(req.help_center_id)), ("highlight", distilled.told(req.highlight))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ArticleSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -5834,6 +6039,7 @@ pub fn search_contacts(req: SearchContactsRequest) -> ContactList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.SearchContacts", method: "Intercom/SearchContacts", system: "intercom-api", attributes: [("url.template", .Str("/contacts/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_merge_history", distilled.told(req.include_merge_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_contacts_match(f) }, { res, mode => distilled.json_body<ContactList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5937,6 +6143,7 @@ pub fn search_content(req: SearchContentRequest) -> ContentSearchResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.SearchContent", method: "Intercom/SearchContent", system: "intercom-api", attributes: [("url.template", .Str("/content/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("states", distilled.told(req.states)), ("locales", distilled.told(req.locales)), ("tag_ids", distilled.told(req.tag_ids)), ("tag_operator", distilled.told(req.tag_operator)), ("any_tag_ids", distilled.told(req.any_tag_ids)), ("folder_ids", distilled.told(req.folder_ids)), ("folder_entity_type", distilled.told(req.folder_entity_type)), ("content_types", distilled.told(req.content_types)), ("copilot_state", distilled.told(req.copilot_state)), ("fin_service_state", distilled.told(req.fin_service_state)), ("fin_sales_state", distilled.told(req.fin_sales_state)), ("created_by_ids", distilled.told(req.created_by_ids)), ("last_updated_by_ids", distilled.told(req.last_updated_by_ids)), ("created_at_after", distilled.told(req.created_at_after)), ("created_at_before", distilled.told(req.created_at_before)), ("updated_at_after", distilled.told(req.updated_at_after)), ("updated_at_before", distilled.told(req.updated_at_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_content_match(f) }, { res, mode => distilled.json_body<ContentSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5992,6 +6199,7 @@ pub fn search_conversations(req: SearchConversationsRequest) -> ConversationList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.SearchConversations", method: "Intercom/SearchConversations", system: "intercom-api", attributes: [("url.template", .Str("/conversations/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include_monitors", distilled.told(req.include_monitors)), ("include_scorecards", distilled.told(req.include_scorecards))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ConversationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -6010,6 +6218,7 @@ pub fn search_internal_articles(req: SearchInternalArticlesRequest) -> InternalA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Intercom.SearchInternalArticles", method: "Intercom/SearchInternalArticles", system: "intercom-api", attributes: [("url.template", .Str("/internal_articles/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folder_id", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<InternalArticleSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -6061,6 +6270,7 @@ pub fn search_tickets(req: SearchTicketsRequest) -> TicketList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.SearchTickets", method: "Intercom/SearchTickets", system: "intercom-api", attributes: [("url.template", .Str("/tickets/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TicketList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -6093,6 +6303,7 @@ pub fn set_away_admin(req: SetAwayAdminRequest) -> Admin
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/admins/{admin_id}/away"))]
     distilled.set_fact(mut facts, "intercom.admin_id", .Int(req.admin_id))
     let op = described(distilled.Operation { name: "Intercom.SetAwayAdmin", method: "Intercom/SetAwayAdmin", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("admin_id", distilled.to_value(req.admin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_away_admin_match(f) }, { res, mode => distilled.json_body<Admin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6146,6 +6357,7 @@ pub fn stage_article_draft(req: StageArticleDraftRequest) -> StageArticleDraftRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{id}/draft"))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.StageArticleDraft", method: "Intercom/StageArticleDraft", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stage_article_draft_match(f) }, { res, mode => distilled.json_body<StageArticleDraftResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6189,6 +6401,7 @@ pub fn start_fin_conversation(req: StartFinConversationRequest) -> StartFinConve
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.StartFinConversation", method: "Intercom/StartFinConversation", system: "intercom-api", attributes: [("url.template", .Str("/fin/start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_fin_conversation_match(f) }, { res, mode => distilled.json_body<StartFinConversationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6230,6 +6443,7 @@ pub fn submit_fin_csat(req: SubmitFinCsatRequest) -> SubmitFinCsatResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.SubmitFinCsat", method: "Intercom/SubmitFinCsat", system: "intercom-api", attributes: [("url.template", .Str("/fin/csat"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_fin_csat_match(f) }, { res, mode => distilled.json_body<SubmitFinCsatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6249,6 +6463,7 @@ pub fn unarchive_contact(req: UnarchiveContactRequest) -> UnarchiveContactRespon
     target.push("/unarchive")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Intercom.UnarchiveContact", method: "Intercom/UnarchiveContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}/unarchive")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<UnarchiveContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -6274,6 +6489,7 @@ pub fn unlink_conversation_from_ticket(req: UnlinkConversationFromTicketRequest)
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Intercom.UnlinkConversationFromTicket", method: "Intercom/UnlinkConversationFromTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets/{ticket_id}/linked_conversations/{id}")), ("intercom.ticket_id", .Str(req.ticket_id.clone())), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_id", distilled.to_value(req.ticket_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlink_conversation_from_ticket_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6323,6 +6539,7 @@ pub fn update_article(req: UpdateArticleRequest) -> UpdateArticleResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/articles/{article_id}"))]
     distilled.set_fact(mut facts, "intercom.article_id", .Int(req.article_id))
     let op = described(distilled.Operation { name: "Intercom.UpdateArticle", method: "Intercom/UpdateArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("article_id", distilled.to_value(req.article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_article_match(f) }, { res, mode => distilled.json_body<UpdateArticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6356,6 +6573,7 @@ pub fn update_audience(req: UpdateAudienceRequest) -> Audience
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateAudience", method: "Intercom/UpdateAudience", system: "intercom-api", attributes: [("url.template", .Str("/audiences/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_audience_match(f) }, { res, mode => distilled.json_body<Audience>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6392,6 +6610,7 @@ pub fn update_collection(req: UpdateCollectionRequest) -> Collection
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/help_center/collections/{collection_id}"))]
     distilled.set_fact(mut facts, "intercom.collection_id", .Int(req.collection_id))
     let op = described(distilled.Operation { name: "Intercom.UpdateCollection", method: "Intercom/UpdateCollection", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("collection_id", distilled.to_value(req.collection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_collection_match(f) }, { res, mode => distilled.json_body<Collection>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6430,6 +6649,7 @@ pub fn update_company(req: UpdateCompanyRequest) -> Company
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateCompany", method: "Intercom/UpdateCompany", system: "intercom-api", attributes: [("url.template", .Str("/companies/{company_id}")), ("intercom.company_id", .Str(req.company_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("company_id", distilled.to_value(req.company_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_company_match(f) }, { res, mode => distilled.json_body<Company>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6459,6 +6679,7 @@ pub fn update_contact(req: UpdateContactRequest2) -> UpdateContactResponse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateContact", method: "Intercom/UpdateContact", system: "intercom-api", attributes: [("url.template", .Str("/contacts/{contact_id}")), ("intercom.contact_id", .Str(req.contact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("contact_id", distilled.to_value(req.contact_id)), ("include_merge_history", distilled.told(req.include_merge_history))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<UpdateContactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -6484,6 +6705,7 @@ pub fn update_content_import_source(req: UpdateContentImportSourceRequest) -> Co
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateContentImportSource", method: "Intercom/UpdateContentImportSource", system: "intercom-api", attributes: [("url.template", .Str("/ai/content_import_sources/{source_id}")), ("intercom.source_id", .Str(req.source_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("source_id", distilled.to_value(req.source_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ContentImportSource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -6518,6 +6740,7 @@ pub fn update_content_snippet(req: UpdateContentSnippetRequest) -> ContentSnippe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateContentSnippet", method: "Intercom/UpdateContentSnippet", system: "intercom-api", attributes: [("url.template", .Str("/content_snippets/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_content_snippet_match(f) }, { res, mode => distilled.json_body<ContentSnippet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6568,6 +6791,7 @@ pub fn update_conversation(req: UpdateConversationRequest) -> Conversation
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/{conversation_id}"))]
     distilled.set_fact(mut facts, "intercom.conversation_id", .Int(req.conversation_id))
     let op = described(distilled.Operation { name: "Intercom.UpdateConversation", method: "Intercom/UpdateConversation", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("conversation_id", distilled.to_value(req.conversation_id)), ("display_as", distilled.told(req.display_as))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_conversation_match(f) }, { res, mode => distilled.json_body<Conversation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6605,6 +6829,7 @@ pub fn update_conversation_attribute(req: UpdateConversationAttributeRequest) ->
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/attributes/{id}"))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.UpdateConversationAttribute", method: "Intercom/UpdateConversationAttribute", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_conversation_attribute_match(f) }, { res, mode => distilled.json_body<ConversationAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6640,6 +6865,7 @@ pub fn update_conversation_attribute_option(req: UpdateConversationAttributeOpti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/conversations/attributes/{id}/options/{option_id}")), ("intercom.option_id", .Str(req.option_id.clone()))]
     distilled.set_fact(mut facts, "intercom.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Intercom.UpdateConversationAttributeOption", method: "Intercom/UpdateConversationAttributeOption", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("option_id", distilled.to_value(req.option_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_conversation_attribute_option_match(f) }, { res, mode => distilled.json_body<ConversationAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6679,6 +6905,7 @@ pub fn update_data_attribute(req: UpdateDataAttributeRequest) -> DataAttribute
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/data_attributes/{data_attribute_id}"))]
     distilled.set_fact(mut facts, "intercom.data_attribute_id", .Int(req.data_attribute_id))
     let op = described(distilled.Operation { name: "Intercom.UpdateDataAttribute", method: "Intercom/UpdateDataAttribute", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("data_attribute_id", distilled.to_value(req.data_attribute_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_attribute_match(f) }, { res, mode => distilled.json_body<DataAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6736,6 +6963,7 @@ pub fn update_data_connector(req: UpdateDataConnectorRequest) -> DataConnectorDe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateDataConnector", method: "Intercom/UpdateDataConnector", system: "intercom-api", attributes: [("url.template", .Str("/data_connectors/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_connector_match(f) }, { res, mode => distilled.json_body<DataConnectorDetail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6770,6 +6998,7 @@ pub fn update_external_page(req: UpdateExternalPageRequest) -> ExternalPage
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateExternalPage", method: "Intercom/UpdateExternalPage", system: "intercom-api", attributes: [("url.template", .Str("/ai/external_pages/{page_id}")), ("intercom.page_id", .Str(req.page_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("page_id", distilled.to_value(req.page_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<ExternalPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -6807,6 +7036,7 @@ pub fn update_internal_article(req: UpdateInternalArticleRequest) -> UpdateInter
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/internal_articles/{internal_article_id}"))]
     distilled.set_fact(mut facts, "intercom.internal_article_id", .Int(req.internal_article_id))
     let op = described(distilled.Operation { name: "Intercom.UpdateInternalArticle", method: "Intercom/UpdateInternalArticle", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("internal_article_id", distilled.to_value(req.internal_article_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_internal_article_match(f) }, { res, mode => distilled.json_body<UpdateInternalArticleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6840,6 +7070,7 @@ pub fn update_ip_allowlist(req: UpdateIpAllowlistRequest) -> IpAllowlist
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateIpAllowlist", method: "Intercom/UpdateIpAllowlist", system: "intercom-api", attributes: [("url.template", .Str("/ip_allowlist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ip_allowlist_match(f) }, { res, mode => distilled.json_body<IpAllowlist>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6878,6 +7109,7 @@ pub fn update_news_item(req: UpdateNewsItemRequest) -> NewsItem
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/news/news_items/{news_item_id}"))]
     distilled.set_fact(mut facts, "intercom.news_item_id", .Int(req.news_item_id))
     let op = described(distilled.Operation { name: "Intercom.UpdateNewsItem", method: "Intercom/UpdateNewsItem", system: "intercom-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("news_item_id", distilled.to_value(req.news_item_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_news_item_match(f) }, { res, mode => distilled.json_body<NewsItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6914,6 +7146,7 @@ pub fn update_office_hours_exception(req: UpdateOfficeHoursExceptionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateOfficeHoursException", method: "Intercom/UpdateOfficeHoursException", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules/{office_hours_schedule_id}/office_hours_exceptions/{id}")), ("intercom.office_hours_schedule_id", .Str(req.office_hours_schedule_id.clone())), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("office_hours_schedule_id", distilled.to_value(req.office_hours_schedule_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_office_hours_exception_match(f) }, { res, mode => distilled.json_body<OfficeHoursException>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6947,6 +7180,7 @@ pub fn update_office_hours_schedule(req: UpdateOfficeHoursScheduleRequest) -> Of
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateOfficeHoursSchedule", method: "Intercom/UpdateOfficeHoursSchedule", system: "intercom-api", attributes: [("url.template", .Str("/office_hours_schedules/{id}")), ("intercom.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_office_hours_schedule_match(f) }, { res, mode => distilled.json_body<OfficeHoursSchedule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6986,6 +7220,7 @@ pub fn update_ticket(req: UpdateTicketRequest) -> Ticket
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateTicket", method: "Intercom/UpdateTicket", system: "intercom-api", attributes: [("url.template", .Str("/tickets/{ticket_id}")), ("intercom.ticket_id", .Str(req.ticket_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_id", distilled.to_value(req.ticket_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ticket_match(f) }, { res, mode => distilled.json_body<Ticket>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7017,6 +7252,7 @@ pub fn update_ticket_type(req: UpdateTicketTypeRequest) -> TicketType2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateTicketType", method: "Intercom/UpdateTicketType", system: "intercom-api", attributes: [("url.template", .Str("/ticket_types/{ticket_type_id}")), ("intercom.ticket_type_id", .Str(req.ticket_type_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_type_id", distilled.to_value(req.ticket_type_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TicketType2>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -7050,6 +7286,7 @@ pub fn update_ticket_type_attribute(req: UpdateTicketTypeAttributeRequest) -> Ti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateTicketTypeAttribute", method: "Intercom/UpdateTicketTypeAttribute", system: "intercom-api", attributes: [("url.template", .Str("/ticket_types/{ticket_type_id}/attributes/{attribute_id}")), ("intercom.ticket_type_id", .Str(req.ticket_type_id.clone())), ("intercom.attribute_id", .Str(req.attribute_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("ticket_type_id", distilled.to_value(req.ticket_type_id)), ("attribute_id", distilled.to_value(req.attribute_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => intercom.api_match(f) }, { res, mode => distilled.json_body<TicketTypeAttribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail intercom.api_error(found.id, failure)
@@ -7081,6 +7318,7 @@ pub fn update_visitor(req: UpdateVisitorRequest) -> Visitor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Intercom.UpdateVisitor", method: "Intercom/UpdateVisitor", system: "intercom-api", attributes: [("url.template", .Str("/visitors"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_visitor_match(f) }, { res, mode => distilled.json_body<Visitor>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

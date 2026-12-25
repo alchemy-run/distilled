@@ -22,6 +22,7 @@ pub fn get_content_classification_labels(req: GetContentClassificationLabelsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetContentClassificationLabels", method: "Ccls/GetContentClassificationLabels", system: "twitch-api", attributes: [("url.template", .Str("/content_classification_labels"))] })
+    if distilled.Telemetry.verbose() { op.tell([("locale", distilled.told(req.locale))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetContentClassificationLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

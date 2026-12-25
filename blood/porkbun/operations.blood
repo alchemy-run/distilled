@@ -27,6 +27,7 @@ pub fn account_verify_email_confirm(req: AccountVerifyEmailConfirmRequest) -> Ac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.AccountVerifyEmailConfirm", method: "Porkbun/AccountVerifyEmailConfirm", system: "porkbun-api", attributes: [("url.template", .Str("/account/verifyEmail/confirm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<AccountVerifyEmailConfirmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -50,6 +51,7 @@ pub fn account_verify_email_send(req: AccountVerifyEmailSendRequest) -> AccountV
     let target: str = "/account/verifyEmail/send"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.AccountVerifyEmailSend", method: "Porkbun/AccountVerifyEmailSend", system: "porkbun-api", attributes: [("url.template", .Str("/account/verifyEmail/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<AccountVerifyEmailSendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn account_verify_phone_confirm(req: AccountVerifyPhoneConfirmRequest) -> Ac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.AccountVerifyPhoneConfirm", method: "Porkbun/AccountVerifyPhoneConfirm", system: "porkbun-api", attributes: [("url.template", .Str("/account/verifyPhone/confirm"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<AccountVerifyPhoneConfirmResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn account_verify_phone_send(req: AccountVerifyPhoneSendRequest) -> AccountV
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.AccountVerifyPhoneSend", method: "Porkbun/AccountVerifyPhoneSend", system: "porkbun-api", attributes: [("url.template", .Str("/account/verifyPhone/send"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<AccountVerifyPhoneSendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn ans_advance(req: AnsAdvanceRequest) -> AnsAdvanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.AnsAdvance", method: "Porkbun/AnsAdvance", system: "porkbun-api", attributes: [("url.template", .Str("/ans/advance/{agentId}")), ("porkbun.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_advance_match(f) }, { res, mode => distilled.json_body<AnsAdvanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +188,7 @@ pub fn ans_certificates(req: AnsCertificatesRequest) -> AnsCertificatesResponse
     distilled.push_label(mut target, "agentId", req.agent_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.AnsCertificates", method: "Porkbun/AnsCertificates", system: "porkbun-api", attributes: [("url.template", .Str("/ans/certificates/{agentId}")), ("porkbun.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_certificates_match(f) }, { res, mode => distilled.json_body<AnsCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +225,7 @@ pub fn ans_enable_dnssec(req: AnsEnableDnssecRequest) -> AnsDnssecResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.AnsEnableDnssec", method: "Porkbun/AnsEnableDnssec", system: "porkbun-api", attributes: [("url.template", .Str("/ans/enableDnssec/{agentId}")), ("porkbun.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_enable_dnssec_match(f) }, { res, mode => distilled.json_body<AnsDnssecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +250,7 @@ pub fn ans_get_get(req: AnsGetGetRequest) -> AnsGetResponse
     distilled.push_label(mut target, "agentId", req.agent_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.AnsGetGet", method: "Porkbun/AnsGetGet", system: "porkbun-api", attributes: [("url.template", .Str("/ans/get/{agentId}")), ("porkbun.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_get_get_match(f) }, { res, mode => distilled.json_body<AnsGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +276,7 @@ pub fn ans_list_all(req: AnsListAllRequest) -> AnsListResponse
     let target: str = "/ans/listAll"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.AnsListAll", method: "Porkbun/AnsListAll", system: "porkbun-api", attributes: [("url.template", .Str("/ans/listAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_list_all_match(f) }, { res, mode => distilled.json_body<AnsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +302,7 @@ pub fn ans_list_all_get(req: AnsListAllGetRequest) -> AnsListResponse
     let target: str = "/ans/listAll"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.AnsListAllGet", method: "Porkbun/AnsListAllGet", system: "porkbun-api", attributes: [("url.template", .Str("/ans/listAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_list_all_get_match(f) }, { res, mode => distilled.json_body<AnsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +350,7 @@ pub fn ans_rotate_identity(req: AnsRotateIdentityRequest) -> AnsRotateIdentityRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.AnsRotateIdentity", method: "Porkbun/AnsRotateIdentity", system: "porkbun-api", attributes: [("url.template", .Str("/ans/rotateIdentity/{agentId}")), ("porkbun.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_rotate_identity_match(f) }, { res, mode => distilled.json_body<AnsRotateIdentityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +407,7 @@ pub fn ans_verify_artifact(req: AnsVerifyArtifactRequest) -> AnsVerifyArtifactRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.AnsVerifyArtifact", method: "Porkbun/AnsVerifyArtifact", system: "porkbun-api", attributes: [("url.template", .Str("/ans/verifyArtifact"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("fresh", distilled.told(req.fresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_verify_artifact_match(f) }, { res, mode => distilled.json_body<AnsVerifyArtifactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -461,6 +473,7 @@ pub fn ans_verify_host(req: AnsVerifyHostRequest) -> AnsVerifyHostResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.AnsVerifyHost", method: "Porkbun/AnsVerifyHost", system: "porkbun-api", attributes: [("url.template", .Str("/ans/verifyHost/{host}")), ("porkbun.host", .Str(req.host.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("host", distilled.to_value(req.host)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_verify_host_match(f) }, { res, mode => distilled.json_body<AnsVerifyHostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +537,7 @@ pub fn ans_verify_manifest(req: AnsVerifyManifestRequest) -> AnsVerifyManifestRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.AnsVerifyManifest", method: "Porkbun/AnsVerifyManifest", system: "porkbun-api", attributes: [("url.template", .Str("/ans/verifyManifest"))] })
+    if distilled.Telemetry.verbose() { op.tell([("url", distilled.to_value(req.url)), ("checkArtifacts", distilled.told(req.check_artifacts)), ("fresh", distilled.told(req.fresh))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ans_verify_manifest_match(f) }, { res, mode => distilled.json_body<AnsVerifyManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -569,6 +583,7 @@ pub fn apikey_request(req: ApikeyRequestRequest) -> ApikeyRequestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.ApikeyRequest", method: "Porkbun/ApikeyRequest", system: "porkbun-api", attributes: [("url.template", .Str("/apikey/request"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apikey_request_match(f) }, { res, mode => distilled.json_body<ApikeyRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -606,6 +621,7 @@ pub fn apikey_revoke_share(req: ApikeyRevokeShareRequest) -> ApikeyRevokeShareRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.ApikeyRevokeShare", method: "Porkbun/ApikeyRevokeShare", system: "porkbun-api", attributes: [("url.template", .Str("/apikey/revokeShare"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apikey_revoke_share_match(f) }, { res, mode => distilled.json_body<ApikeyRevokeShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -635,6 +651,7 @@ pub fn apikey_shares(req: ApikeySharesRequest) -> ApikeySharesResponse
     let target: str = "/apikey/shares"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.ApikeyShares", method: "Porkbun/ApikeyShares", system: "porkbun-api", attributes: [("url.template", .Str("/apikey/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => apikey_shares_match(f) }, { res, mode => distilled.json_body<ApikeySharesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -689,6 +706,7 @@ pub fn bulk_domain_check_domain(req: BulkDomainCheckDomainRequest) -> BulkDomain
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.BulkDomainCheckDomain", method: "Porkbun/BulkDomainCheckDomain", system: "porkbun-api", attributes: [("url.template", .Str("/domain/checkDomain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_domain_check_domain_match(f) }, { res, mode => distilled.json_body<BulkDomainCheckDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -731,6 +749,7 @@ pub fn check_ans(req: CheckAnsRequest) -> AnsCheckResponse
     distilled.push_label(mut target, "agentId", req.agent_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.CheckAns", method: "Porkbun/CheckAns", system: "porkbun-api", attributes: [("url.template", .Str("/ans/check/{agentId}")), ("porkbun.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_ans_match(f) }, { res, mode => distilled.json_body<AnsCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -773,6 +792,7 @@ pub fn claim_apikey(req: ClaimApikeyRequest) -> ClaimApikeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.ClaimApikey", method: "Porkbun/ClaimApikey", system: "porkbun-api", attributes: [("url.template", .Str("/apikey/claim"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["shareToken"], ["apikey"], []) }
     match move distilled.execute(op, to, call, { f => claim_apikey_match(f) }, { res, mode => distilled.json_body<ClaimApikeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +849,7 @@ pub fn closeout_buy(req: CloseoutBuyRequest) -> CloseoutBuyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CloseoutBuy", method: "Porkbun/CloseoutBuy", system: "porkbun-api", attributes: [("url.template", .Str("/closeout/buy/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => closeout_buy_match(f) }, { res, mode => distilled.json_body<CloseoutBuyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -867,6 +888,7 @@ pub fn cloudflare_create_record(req: CloudflareCreateRecordRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareCreateRecord", method: "Porkbun/CloudflareCreateRecord", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/createRecord/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -894,6 +916,7 @@ pub fn cloudflare_delete_record(req: CloudflareDeleteRecordRequest) -> std.json.
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareDeleteRecord", method: "Porkbun/CloudflareDeleteRecord", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/deleteRecord/{domain}/{recordId}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("recordId", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -929,6 +952,7 @@ pub fn cloudflare_edit_record(req: CloudflareEditRecordRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareEditRecord", method: "Porkbun/CloudflareEditRecord", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/editRecord/{domain}/{recordId}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.record_id", .Str(req.record_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("recordId", distilled.to_value(req.record_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -949,6 +973,7 @@ pub fn cloudflare_get_connection(req: CloudflareGetConnectionRequest) -> std.jso
     let target: str = "/cloudflare/getConnection"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareGetConnection", method: "Porkbun/CloudflareGetConnection", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/getConnection"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -968,6 +993,7 @@ pub fn cloudflare_get_queue(req: CloudflareGetQueueRequest) -> std.json.Value
     let target: str = "/cloudflare/getQueue"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareGetQueue", method: "Porkbun/CloudflareGetQueue", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/getQueue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -987,6 +1013,7 @@ pub fn cloudflare_get_records(req: CloudflareGetRecordsRequest) -> std.json.Valu
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareGetRecords", method: "Porkbun/CloudflareGetRecords", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/getRecords/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1007,6 +1034,7 @@ pub fn cloudflare_get_zone(req: CloudflareGetZoneRequest) -> std.json.Value
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareGetZone", method: "Porkbun/CloudflareGetZone", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/getZone/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1029,6 +1057,7 @@ pub fn cloudflare_get_zone_settings(req: CloudflareGetZoneSettingsRequest) -> st
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareGetZoneSettings", method: "Porkbun/CloudflareGetZoneSettings", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/getZoneSettings/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1047,6 +1076,7 @@ pub fn cloudflare_inventory(req: CloudflareInventoryRequest) -> std.json.Value
     let target: str = "/cloudflare/inventory"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareInventory", method: "Porkbun/CloudflareInventory", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/inventory"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1066,6 +1096,7 @@ pub fn cloudflare_rollback(req: CloudflareRollbackRequest) -> std.json.Value
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareRollback", method: "Porkbun/CloudflareRollback", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/rollback/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1099,6 +1130,7 @@ pub fn cloudflare_set_proxy(req: CloudflareSetProxyRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareSetProxy", method: "Porkbun/CloudflareSetProxy", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/setProxy/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1133,6 +1165,7 @@ pub fn cloudflare_set_zone_settings(req: CloudflareSetZoneSettingsRequest) -> st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CloudflareSetZoneSettings", method: "Porkbun/CloudflareSetZoneSettings", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/setZoneSettings/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1171,6 +1204,7 @@ pub fn connect_cloudflare(req: ConnectCloudflareRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.ConnectCloudflare", method: "Porkbun/ConnectCloudflare", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/connect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1203,6 +1237,7 @@ pub fn create_account_invite(req: CreateAccountInviteRequest) -> CreateAccountIn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CreateAccountInvite", method: "Porkbun/CreateAccountInvite", system: "porkbun-api", attributes: [("url.template", .Str("/account/invite"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["inviteToken"], []) }
     match move distilled.execute(op, to, call, { f => create_account_invite_match(f) }, { res, mode => distilled.json_body<CreateAccountInviteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1239,6 +1274,7 @@ pub fn create_dns(req: CreateDnsRequest) -> CreateDnsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CreateDns", method: "Porkbun/CreateDns", system: "porkbun-api", attributes: [("url.template", .Str("/dns/create/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dns_match(f) }, { res, mode => distilled.json_body<CreateDnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1328,6 +1364,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CreateDomain", method: "Porkbun/CreateDomain", system: "porkbun-api", attributes: [("url.template", .Str("/domain/create/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1437,7 @@ pub fn create_hosting(req: CreateHostingRequest) -> CreateHostingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CreateHosting", method: "Porkbun/CreateHosting", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/create/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_hosting_match(f) }, { res, mode => distilled.json_body<CreateHostingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1440,6 +1478,7 @@ pub fn create_link_in_bio(req: CreateLinkInBioRequest) -> LinkInBioResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CreateLinkInBio", method: "Porkbun/CreateLinkInBio", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/create/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_link_in_bio_match(f) }, { res, mode => distilled.json_body<LinkInBioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1518,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> WebhookEndpointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.CreateWebhook", method: "Porkbun/CreateWebhook", system: "porkbun-api", attributes: [("url.template", .Str("/webhook/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => create_webhook_match(f) }, { res, mode => distilled.json_body<WebhookEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1505,6 +1545,7 @@ pub fn delete_dns(req: DeleteDnsRequest) -> BasicResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DeleteDns", method: "Porkbun/DeleteDns", system: "porkbun-api", attributes: [("url.template", .Str("/dns/delete/{domain}/{id}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dns_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1547,6 +1588,7 @@ pub fn delete_hosting(req: DeleteHostingRequest) -> BasicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DeleteHosting", method: "Porkbun/DeleteHosting", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/delete/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_hosting_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1618,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DeleteWebhook", method: "Porkbun/DeleteWebhook", system: "porkbun-api", attributes: [("url.template", .Str("/webhook/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_webhook_match(f) }, { res, mode => distilled.json_body<DeleteWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1620,6 +1663,7 @@ pub fn deploy_hosting(req: DeployHostingRequest) -> DeployHostingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DeployHosting", method: "Porkbun/DeployHosting", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/deploy/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_hosting_match(f) }, { res, mode => distilled.json_body<DeployHostingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1642,6 +1686,7 @@ pub fn disconnect_cloudflare(req: DisconnectCloudflareRequest) -> std.json.Value
     let target: str = "/cloudflare/disconnect"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DisconnectCloudflare", method: "Porkbun/DisconnectCloudflare", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/disconnect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1686,6 +1731,7 @@ pub fn dns_create_dnssec_record(req: DnsCreateDnssecRecordRequest) -> DnsCreateD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DnsCreateDnssecRecord", method: "Porkbun/DnsCreateDnssecRecord", system: "porkbun-api", attributes: [("url.template", .Str("/dns/createDnssecRecord/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dns_create_dnssec_record_match(f) }, { res, mode => distilled.json_body<DnsCreateDnssecRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1714,6 +1760,7 @@ pub fn dns_delete_by_name_type(req: DnsDeleteByNameTypeRequest) -> BasicResponse
     distilled.push_label(mut target, "subdomain", req.subdomain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DnsDeleteByNameType", method: "Porkbun/DnsDeleteByNameType", system: "porkbun-api", attributes: [("url.template", .Str("/dns/deleteByNameType/{domain}/{type}/{subdomain}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.type", .Str(req.r#type.clone())), ("porkbun.subdomain", .Str(req.subdomain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("type", distilled.to_value(req.r#type)), ("subdomain", distilled.to_value(req.subdomain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dns_delete_by_name_type_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1740,6 +1787,7 @@ pub fn dns_delete_dnssec_record(req: DnsDeleteDnssecRecordRequest) -> BasicRespo
     distilled.push_label(mut target, "keytag", req.keytag)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DnsDeleteDnssecRecord", method: "Porkbun/DnsDeleteDnssecRecord", system: "porkbun-api", attributes: [("url.template", .Str("/dns/deleteDnssecRecord/{domain}/{keytag}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.keytag", .Str(req.keytag.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("keytag", distilled.to_value(req.keytag))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dns_delete_dnssec_record_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1774,6 +1822,7 @@ pub fn dns_diff(req: DnsDiffRequest) -> DnsDiffResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/dns/diff/{domain}/{snapshotId}")), ("porkbun.domain", .Str(req.domain.clone()))]
     distilled.set_fact(mut facts, "porkbun.snapshot_id", .Int(req.snapshot_id))
     let op = described(distilled.Operation { name: "Porkbun.DnsDiff", method: "Porkbun/DnsDiff", system: "porkbun-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("snapshotId", distilled.to_value(req.snapshot_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dns_diff_match(f) }, { res, mode => distilled.json_body<DnsDiffResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1812,6 +1861,7 @@ pub fn dns_edit_by_name_type(req: DnsEditByNameTypeRequest) -> BasicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DnsEditByNameType", method: "Porkbun/DnsEditByNameType", system: "porkbun-api", attributes: [("url.template", .Str("/dns/editByNameType/{domain}/{type}/{subdomain}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.type", .Str(req.r#type.clone())), ("porkbun.subdomain", .Str(req.subdomain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("type", distilled.to_value(req.r#type)), ("subdomain", distilled.to_value(req.subdomain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dns_edit_by_name_type_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1836,6 +1886,7 @@ pub fn dns_get_dnssec_records(req: DnsGetDnssecRecordsRequest) -> DnsGetDnssecRe
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DnsGetDnssecRecords", method: "Porkbun/DnsGetDnssecRecords", system: "porkbun-api", attributes: [("url.template", .Str("/dns/getDnssecRecords/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dns_get_dnssec_records_match(f) }, { res, mode => distilled.json_body<DnsGetDnssecRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1861,6 +1912,7 @@ pub fn dns_history(req: DnsHistoryRequest) -> DnsHistoryResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.DnsHistory", method: "Porkbun/DnsHistory", system: "porkbun-api", attributes: [("url.template", .Str("/dns/history/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<DnsHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1889,6 +1941,7 @@ pub fn dns_preflight(req: DnsPreflightRequest) -> DnsPreflightResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.DnsPreflight", method: "Porkbun/DnsPreflight", system: "porkbun-api", attributes: [("url.template", .Str("/dns/preflight/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("intent", distilled.told(req.intent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<DnsPreflightResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -1912,6 +1965,7 @@ pub fn dns_retrieve_by_id(req: DnsRetrieveByIdRequest) -> DnsRecordsResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DnsRetrieveById", method: "Porkbun/DnsRetrieveById", system: "porkbun-api", attributes: [("url.template", .Str("/dns/retrieve/{domain}/{id}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dns_retrieve_by_id_match(f) }, { res, mode => distilled.json_body<DnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1941,6 +1995,7 @@ pub fn dns_retrieve_by_name_type(req: DnsRetrieveByNameTypeRequest) -> DnsRecord
     distilled.push_label(mut target, "subdomain", req.subdomain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DnsRetrieveByNameType", method: "Porkbun/DnsRetrieveByNameType", system: "porkbun-api", attributes: [("url.template", .Str("/dns/retrieveByNameType/{domain}/{type}/{subdomain}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.type", .Str(req.r#type.clone())), ("porkbun.subdomain", .Str(req.subdomain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("type", distilled.to_value(req.r#type)), ("subdomain", distilled.to_value(req.subdomain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dns_retrieve_by_name_type_match(f) }, { res, mode => distilled.json_body<DnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1975,6 +2030,7 @@ pub fn dns_scan(req: DnsScanRequest) -> DnsScanResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.DnsScan", method: "Porkbun/DnsScan", system: "porkbun-api", attributes: [("url.template", .Str("/dns/scan/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dns_scan_match(f) }, { res, mode => distilled.json_body<DnsScanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2009,6 +2065,7 @@ pub fn domain_add_url_forward(req: DomainAddUrlForwardRequest) -> BasicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DomainAddUrlForward", method: "Porkbun/DomainAddUrlForward", system: "porkbun-api", attributes: [("url.template", .Str("/domain/addUrlForward/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_add_url_forward_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2038,6 +2095,7 @@ pub fn domain_cancel_transfer(req: DomainCancelTransferRequest) -> DomainCancelT
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainCancelTransfer", method: "Porkbun/DomainCancelTransfer", system: "porkbun-api", attributes: [("url.template", .Str("/domain/cancelTransfer/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_cancel_transfer_match(f) }, { res, mode => distilled.json_body<DomainCancelTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2074,6 +2132,7 @@ pub fn domain_check_domain(req: DomainCheckDomainRequest) -> CheckDomainResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainCheckDomain", method: "Porkbun/DomainCheckDomain", system: "porkbun-api", attributes: [("url.template", .Str("/domain/checkDomain/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_check_domain_match(f) }, { res, mode => distilled.json_body<CheckDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2107,6 +2166,7 @@ pub fn domain_create_glue(req: DomainCreateGlueRequest) -> BasicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DomainCreateGlue", method: "Porkbun/DomainCreateGlue", system: "porkbun-api", attributes: [("url.template", .Str("/domain/createGlue/{domain}/{subdomain}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.subdomain", .Str(req.subdomain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("subdomain", distilled.to_value(req.subdomain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_create_glue_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2132,6 +2192,7 @@ pub fn domain_delete_glue(req: DomainDeleteGlueRequest) -> BasicResponse
     distilled.push_label(mut target, "subdomain", req.subdomain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainDeleteGlue", method: "Porkbun/DomainDeleteGlue", system: "porkbun-api", attributes: [("url.template", .Str("/domain/deleteGlue/{domain}/{subdomain}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.subdomain", .Str(req.subdomain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("subdomain", distilled.to_value(req.subdomain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_delete_glue_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2157,6 +2218,7 @@ pub fn domain_delete_url_forward(req: DomainDeleteUrlForwardRequest) -> BasicRes
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainDeleteUrlForward", method: "Porkbun/DomainDeleteUrlForward", system: "porkbun-api", attributes: [("url.template", .Str("/domain/deleteUrlForward/{domain}/{id}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_delete_url_forward_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2181,6 +2243,7 @@ pub fn domain_get_contacts(req: DomainGetContactsRequest) -> DomainGetContactsRe
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainGetContacts", method: "Porkbun/DomainGetContacts", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getContacts/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_get_contacts_match(f) }, { res, mode => distilled.json_body<DomainGetContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2271,7 @@ pub fn domain_get_glue(req: DomainGetGlueRequest) -> DomainGetGlueResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainGetGlue", method: "Porkbun/DomainGetGlue", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getGlue/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_get_glue_match(f) }, { res, mode => distilled.json_body<DomainGetGlueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2237,6 +2301,7 @@ pub fn domain_get_ns(req: DomainGetNsRequest) -> DomainGetNsResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainGetNs", method: "Porkbun/DomainGetNs", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getNs/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_get_ns_match(f) }, { res, mode => distilled.json_body<DomainGetNsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2267,6 +2332,7 @@ pub fn domain_get_registration_requirements(req: DomainGetRegistrationRequiremen
     distilled.push_label(mut target, "tld", req.tld)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainGetRegistrationRequirements", method: "Porkbun/DomainGetRegistrationRequirements", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getRegistrationRequirements/{tld}")), ("porkbun.tld", .Str(req.tld.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tld", distilled.to_value(req.tld))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_get_registration_requirements_match(f) }, { res, mode => distilled.json_body<DomainGetRegistrationRequirementsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2293,6 +2359,7 @@ pub fn domain_get_transfer_setup(req: DomainGetTransferSetupRequest) -> DomainGe
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainGetTransferSetup", method: "Porkbun/DomainGetTransferSetup", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getTransferSetup/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_get_transfer_setup_match(f) }, { res, mode => distilled.json_body<DomainGetTransferSetupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2317,6 +2384,7 @@ pub fn domain_get_url_forwarding(req: DomainGetUrlForwardingRequest) -> GetUrlFo
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.DomainGetUrlForwarding", method: "Porkbun/DomainGetUrlForwarding", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getUrlForwarding/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_get_url_forwarding_match(f) }, { res, mode => distilled.json_body<GetUrlForwardingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2350,6 +2418,7 @@ pub fn domain_start_transfer(req: DomainStartTransferRequest) -> DomainStartTran
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DomainStartTransfer", method: "Porkbun/DomainStartTransfer", system: "porkbun-api", attributes: [("url.template", .Str("/domain/startTransfer/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_start_transfer_match(f) }, { res, mode => distilled.json_body<DomainStartTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2384,6 +2453,7 @@ pub fn domain_update_auto_renew(req: DomainUpdateAutoRenewRequest) -> DomainUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DomainUpdateAutoRenew", method: "Porkbun/DomainUpdateAutoRenew", system: "porkbun-api", attributes: [("url.template", .Str("/domain/updateAutoRenew/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_update_auto_renew_match(f) }, { res, mode => distilled.json_body<DomainUpdateAutoRenewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2444,6 +2514,7 @@ pub fn domain_update_contacts(req: DomainUpdateContactsRequest) -> DomainUpdateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DomainUpdateContacts", method: "Porkbun/DomainUpdateContacts", system: "porkbun-api", attributes: [("url.template", .Str("/domain/updateContacts/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_update_contacts_match(f) }, { res, mode => distilled.json_body<DomainUpdateContactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2476,6 +2547,7 @@ pub fn domain_update_glue(req: DomainUpdateGlueRequest) -> BasicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DomainUpdateGlue", method: "Porkbun/DomainUpdateGlue", system: "porkbun-api", attributes: [("url.template", .Str("/domain/updateGlue/{domain}/{subdomain}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.subdomain", .Str(req.subdomain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("subdomain", distilled.to_value(req.subdomain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_update_glue_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2507,6 +2579,7 @@ pub fn domain_update_ns(req: DomainUpdateNsRequest) -> BasicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DomainUpdateNs", method: "Porkbun/DomainUpdateNs", system: "porkbun-api", attributes: [("url.template", .Str("/domain/updateNs/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_update_ns_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2540,6 +2613,7 @@ pub fn domain_update_transfer_auth_code(req: DomainUpdateTransferAuthCodeRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.DomainUpdateTransferAuthCode", method: "Porkbun/DomainUpdateTransferAuthCode", system: "porkbun-api", attributes: [("url.template", .Str("/domain/updateTransferAuthCode/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => domain_update_transfer_auth_code_match(f) }, { res, mode => distilled.json_body<DomainUpdateTransferAuthCodeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2578,6 +2652,7 @@ pub fn edit_dns(req: EditDnsRequest) -> BasicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.EditDns", method: "Porkbun/EditDns", system: "porkbun-api", attributes: [("url.template", .Str("/dns/edit/{domain}/{id}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_dns_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2617,6 +2692,7 @@ pub fn email_add_forward(req: EmailAddForwardRequest) -> EmailAddForwardResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.EmailAddForward", method: "Porkbun/EmailAddForward", system: "porkbun-api", attributes: [("url.template", .Str("/email/addForward/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => email_add_forward_match(f) }, { res, mode => distilled.json_body<EmailAddForwardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2662,6 +2738,7 @@ pub fn email_create_mailbox(req: EmailCreateMailboxRequest) -> EmailCreateMailbo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.EmailCreateMailbox", method: "Porkbun/EmailCreateMailbox", system: "porkbun-api", attributes: [("url.template", .Str("/email/createMailbox/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => email_create_mailbox_match(f) }, { res, mode => distilled.json_body<EmailCreateMailboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2694,6 +2771,7 @@ pub fn email_delete_forward(req: EmailDeleteForwardRequest) -> EmailDeleteForwar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.EmailDeleteForward", method: "Porkbun/EmailDeleteForward", system: "porkbun-api", attributes: [("url.template", .Str("/email/deleteForward/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => email_delete_forward_match(f) }, { res, mode => distilled.json_body<EmailDeleteForwardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2721,6 +2799,7 @@ pub fn email_get_forwards(req: EmailGetForwardsRequest) -> EmailGetForwardsRespo
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.EmailGetForwards", method: "Porkbun/EmailGetForwards", system: "porkbun-api", attributes: [("url.template", .Str("/email/getForwards/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => email_get_forwards_match(f) }, { res, mode => distilled.json_body<EmailGetForwardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2747,6 +2826,7 @@ pub fn email_get_mailboxes(req: EmailGetMailboxesRequest) -> EmailGetMailboxesRe
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.EmailGetMailboxes", method: "Porkbun/EmailGetMailboxes", system: "porkbun-api", attributes: [("url.template", .Str("/email/getMailboxes/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => email_get_mailboxes_match(f) }, { res, mode => distilled.json_body<EmailGetMailboxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2791,6 +2871,7 @@ pub fn email_renew_mailbox(req: EmailRenewMailboxRequest) -> EmailRenewMailboxRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.EmailRenewMailbox", method: "Porkbun/EmailRenewMailbox", system: "porkbun-api", attributes: [("url.template", .Str("/email/renewMailbox/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => email_renew_mailbox_match(f) }, { res, mode => distilled.json_body<EmailRenewMailboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2822,6 +2903,7 @@ pub fn email_set_password(req: EmailSetPasswordRequest) -> BasicResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.EmailSetPassword", method: "Porkbun/EmailSetPassword", system: "porkbun-api", attributes: [("url.template", .Str("/email/setPassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => email_set_password_match(f) }, { res, mode => distilled.json_body<BasicResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2862,6 +2944,7 @@ pub fn email_setup_mailbox(req: EmailSetupMailboxRequest) -> EmailSetupMailboxRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.EmailSetupMailbox", method: "Porkbun/EmailSetupMailbox", system: "porkbun-api", attributes: [("url.template", .Str("/email/setupMailbox/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => email_setup_mailbox_match(f) }, { res, mode => distilled.json_body<EmailSetupMailboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2889,6 +2972,7 @@ pub fn get_account_invite_status(req: GetAccountInviteStatusRequest) -> GetAccou
     distilled.push_query(mut target, "token", "${req.token.expose()}")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetAccountInviteStatus", method: "Porkbun/GetAccountInviteStatus", system: "porkbun-api", attributes: [("url.template", .Str("/account/inviteStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("token", distilled.told_secret(true))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_invite_status_match(f) }, { res, mode => distilled.json_body<GetAccountInviteStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2913,6 +2997,7 @@ pub fn get_ans(req: GetAnsRequest) -> AnsGetResponse
     distilled.push_label(mut target, "agentId", req.agent_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.GetAns", method: "Porkbun/GetAns", system: "porkbun-api", attributes: [("url.template", .Str("/ans/get/{agentId}")), ("porkbun.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ans_match(f) }, { res, mode => distilled.json_body<AnsGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2955,6 +3040,7 @@ pub fn get_ans_check(req: GetAnsCheckRequest) -> AnsCheckResponse
     distilled.push_label(mut target, "agentId", req.agent_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetAnsCheck", method: "Porkbun/GetAnsCheck", system: "porkbun-api", attributes: [("url.template", .Str("/ans/check/{agentId}")), ("porkbun.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ans_check_match(f) }, { res, mode => distilled.json_body<AnsCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2992,6 +3078,7 @@ pub fn get_apikey(req: GetApikeyRequest) -> GetApikeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.GetApikey", method: "Porkbun/GetApikey", system: "porkbun-api", attributes: [("url.template", .Str("/apikey/retrieve"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["apikey"], []) }
     match move distilled.execute(op, to, call, { f => get_apikey_match(f) }, { res, mode => distilled.json_body<GetApikeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3026,6 +3113,7 @@ pub fn get_apikey_share(req: GetApikeyShareRequest) -> GetApikeyShareResponse
     let target: str = "/apikey/shares"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetApikeyShare", method: "Porkbun/GetApikeyShare", system: "porkbun-api", attributes: [("url.template", .Str("/apikey/shares"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apikey_share_match(f) }, { res, mode => distilled.json_body<GetApikeyShareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3047,6 +3135,7 @@ pub fn get_api_settings(req: GetApiSettingsRequest) -> ApiSettingsResponse
     let target: str = "/account/apiSettings"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetApiSettings", method: "Porkbun/GetApiSettings", system: "porkbun-api", attributes: [("url.template", .Str("/account/apiSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<ApiSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -3071,6 +3160,7 @@ pub fn get_auto_topup(req: GetAutoTopupRequest) -> AutoTopupResponse
     let target: str = "/account/autoTopup"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetAutoTopup", method: "Porkbun/GetAutoTopup", system: "porkbun-api", attributes: [("url.template", .Str("/account/autoTopup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<AutoTopupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -3086,6 +3176,7 @@ pub fn get_balance(req: GetBalanceRequest) -> BalanceResponse
     let target: str = "/account/balance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetBalance", method: "Porkbun/GetBalance", system: "porkbun-api", attributes: [("url.template", .Str("/account/balance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<BalanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -3110,6 +3201,7 @@ pub fn get_closeout(req: GetCloseoutRequest) -> GetCloseoutResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetCloseout", method: "Porkbun/GetCloseout", system: "porkbun-api", attributes: [("url.template", .Str("/closeout/get/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_closeout_match(f) }, { res, mode => distilled.json_body<GetCloseoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3133,6 +3225,7 @@ pub fn get_cloudflare(req: GetCloudflareRequest) -> std.json.Value
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetCloudflare", method: "Porkbun/GetCloudflare", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/get/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -3155,6 +3248,7 @@ pub fn get_dns(req: GetDnsRequest) -> DnsRecordsResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDns", method: "Porkbun/GetDns", system: "porkbun-api", attributes: [("url.template", .Str("/dns/retrieve/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_match(f) }, { res, mode => distilled.json_body<DnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3181,6 +3275,7 @@ pub fn get_dns_record_by_id(req: GetDnsRecordByIdRequest) -> DnsRecordsResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDnsRecordById", method: "Porkbun/GetDnsRecordById", system: "porkbun-api", attributes: [("url.template", .Str("/dns/retrieve/{domain}/{id}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_record_by_id_match(f) }, { res, mode => distilled.json_body<DnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3206,6 +3301,7 @@ pub fn get_dns_records(req: GetDnsRecordsRequest) -> DnsRecordsResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDnsRecords", method: "Porkbun/GetDnsRecords", system: "porkbun-api", attributes: [("url.template", .Str("/dns/retrieve/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_records_match(f) }, { res, mode => distilled.json_body<DnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3235,6 +3331,7 @@ pub fn get_dns_records_by_name_type(req: GetDnsRecordsByNameTypeRequest) -> DnsR
     distilled.push_label(mut target, "subdomain", req.subdomain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDnsRecordsByNameType", method: "Porkbun/GetDnsRecordsByNameType", system: "porkbun-api", attributes: [("url.template", .Str("/dns/retrieveByNameType/{domain}/{type}/{subdomain}")), ("porkbun.domain", .Str(req.domain.clone())), ("porkbun.type", .Str(req.r#type.clone())), ("porkbun.subdomain", .Str(req.subdomain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("type", distilled.to_value(req.r#type)), ("subdomain", distilled.to_value(req.subdomain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dns_records_by_name_type_match(f) }, { res, mode => distilled.json_body<DnsRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3259,6 +3356,7 @@ pub fn get_dnssec_records(req: GetDnssecRecordsRequest) -> GetDnssecRecordsRespo
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDnssecRecords", method: "Porkbun/GetDnssecRecords", system: "porkbun-api", attributes: [("url.template", .Str("/dns/getDnssecRecords/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dnssec_records_match(f) }, { res, mode => distilled.json_body<GetDnssecRecordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3287,6 +3385,7 @@ pub fn get_domain(req: GetDomainRequest) -> GetDomainResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDomain", method: "Porkbun/GetDomain", system: "porkbun-api", attributes: [("url.template", .Str("/domain/get/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("includeLabels", distilled.told(req.include_labels))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_match(f) }, { res, mode => distilled.json_body<GetDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3314,6 +3413,7 @@ pub fn get_domain_glue(req: GetDomainGlueRequest) -> GetDomainGlueResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDomainGlue", method: "Porkbun/GetDomainGlue", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getGlue/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_glue_match(f) }, { res, mode => distilled.json_body<GetDomainGlueResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3343,6 +3443,7 @@ pub fn get_domain_ns(req: GetDomainNsRequest) -> GetDomainNsResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDomainNs", method: "Porkbun/GetDomainNs", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getNs/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_ns_match(f) }, { res, mode => distilled.json_body<GetDomainNsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3426,6 +3527,7 @@ pub fn get_domains(req: GetDomainsRequest) -> DomainListAllResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDomains", method: "Porkbun/GetDomains", system: "porkbun-api", attributes: [("url.template", .Str("/domain/listAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([("start", distilled.told(req.start)), ("includeLabels", distilled.told(req.include_labels)), ("domain", distilled.told(req.domain)), ("nameContains", distilled.told(req.name_contains)), ("expiringWithinDays", distilled.told(req.expiring_within_days)), ("addedAfter", distilled.told(req.added_after)), ("addedBefore", distilled.told(req.added_before)), ("createdAfter", distilled.told(req.created_after)), ("createdBefore", distilled.told(req.created_before)), ("expiresAfter", distilled.told(req.expires_after)), ("expiresBefore", distilled.told(req.expires_before)), ("tlds", distilled.told(req.tlds)), ("autoRenew", distilled.told(req.auto_renew)), ("apiAccess", distilled.told(req.api_access)), ("sortName", distilled.told(req.sort_name)), ("sortDirection", distilled.told(req.sort_direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domains_match(f) }, { res, mode => distilled.json_body<DomainListAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3450,6 +3552,7 @@ pub fn get_domain_url_forwarding(req: GetDomainUrlForwardingRequest) -> GetUrlFo
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetDomainUrlForwarding", method: "Porkbun/GetDomainUrlForwarding", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getUrlForwarding/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_url_forwarding_match(f) }, { res, mode => distilled.json_body<GetUrlForwardingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3477,6 +3580,7 @@ pub fn get_email_forwards(req: GetEmailForwardsRequest) -> GetEmailForwardsRespo
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetEmailForwards", method: "Porkbun/GetEmailForwards", system: "porkbun-api", attributes: [("url.template", .Str("/email/getForwards/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_forwards_match(f) }, { res, mode => distilled.json_body<GetEmailForwardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3503,6 +3607,7 @@ pub fn get_email_mailboxes(req: GetEmailMailboxesRequest) -> GetEmailMailboxesRe
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetEmailMailboxes", method: "Porkbun/GetEmailMailboxes", system: "porkbun-api", attributes: [("url.template", .Str("/email/getMailboxes/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_email_mailboxes_match(f) }, { res, mode => distilled.json_body<GetEmailMailboxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3532,6 +3637,7 @@ pub fn get_hosting(req: GetHostingRequest) -> GetHostingResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetHosting", method: "Porkbun/GetHosting", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/get/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hosting_match(f) }, { res, mode => distilled.json_body<GetHostingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3568,6 +3674,7 @@ pub fn get_hosting_backup(req: GetHostingBackupRequest) -> GetHostingBackupRespo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetHostingBackup", method: "Porkbun/GetHostingBackup", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/backups/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("staging", distilled.told(req.staging)), ("limit", distilled.told(req.limit)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_hosting_backup_match(f) }, { res, mode => distilled.json_body<GetHostingBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3595,6 +3702,7 @@ pub fn get_invoice(req: GetInvoiceRequest) -> GetInvoiceResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/account/invoice/{orderId}"))]
     distilled.set_fact(mut facts, "porkbun.order_id", .Int(req.order_id))
     let op = described(distilled.Operation { name: "Porkbun.GetInvoice", method: "Porkbun/GetInvoice", system: "porkbun-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("orderId", distilled.to_value(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_match(f) }, { res, mode => distilled.json_body<GetInvoiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3621,6 +3729,7 @@ pub fn get_invoice_pdf(req: GetInvoicePdfRequest) -> GetInvoicePdfResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/account/invoicePdf/{orderId}"))]
     distilled.set_fact(mut facts, "porkbun.order_id", .Int(req.order_id))
     let op = described(distilled.Operation { name: "Porkbun.GetInvoicePdf", method: "Porkbun/GetInvoicePdf", system: "porkbun-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("orderId", distilled.to_value(req.order_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_invoice_pdf_match(f) }, { res, mode => distilled.json_body<GetInvoicePdfResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3639,6 +3748,7 @@ pub fn get_ip(req: GetIpRequest) -> IpResponse
     let target: str = "/ip"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetIp", method: "Porkbun/GetIp", system: "porkbun-api", attributes: [("url.template", .Str("/ip"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<IpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -3662,6 +3772,7 @@ pub fn get_link_in_bio(req: GetLinkInBioRequest) -> LinkInBioResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetLinkInBio", method: "Porkbun/GetLinkInBio", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/get/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_link_in_bio_match(f) }, { res, mode => distilled.json_body<LinkInBioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3688,6 +3799,7 @@ pub fn get_ping(req: GetPingRequest) -> GetPingResponse
     let target: str = "/ping"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetPing", method: "Porkbun/GetPing", system: "porkbun-api", attributes: [("url.template", .Str("/ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ping_match(f) }, { res, mode => distilled.json_body<GetPingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3722,6 +3834,7 @@ pub fn get_pricing(req: GetPricingRequest) -> GetPricingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.GetPricing", method: "Porkbun/GetPricing", system: "porkbun-api", attributes: [("url.template", .Str("/pricing/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pricing_match(f) }, { res, mode => distilled.json_body<GetPricingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3756,6 +3869,7 @@ pub fn get_pricing_get(req: GetPricingGetRequest) -> GetPricingGetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetPricingGet", method: "Porkbun/GetPricingGet", system: "porkbun-api", attributes: [("url.template", .Str("/pricing/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([("tld", distilled.told(req.tld)), ("tlds", distilled.told(req.tlds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_pricing_get_match(f) }, { res, mode => distilled.json_body<GetPricingGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3783,6 +3897,7 @@ pub fn get_ssl(req: GetSslRequest) -> GetSslResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.GetSsl", method: "Porkbun/GetSsl", system: "porkbun-api", attributes: [("url.template", .Str("/ssl/retrieve/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["privatekey"], []) }
     match move distilled.execute(op, to, call, { f => get_ssl_match(f) }, { res, mode => distilled.json_body<GetSslResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3810,6 +3925,7 @@ pub fn get_ssl_retrieve(req: GetSslRetrieveRequest) -> GetSslRetrieveResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetSslRetrieve", method: "Porkbun/GetSslRetrieve", system: "porkbun-api", attributes: [("url.template", .Str("/ssl/retrieve/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["privatekey"], []) }
     match move distilled.execute(op, to, call, { f => get_ssl_retrieve_match(f) }, { res, mode => distilled.json_body<GetSslRetrieveResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3830,6 +3946,7 @@ pub fn get_transfer_get(req: GetTransferGetRequest) -> GetTransferResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.GetTransferGet", method: "Porkbun/GetTransferGet", system: "porkbun-api", attributes: [("url.template", .Str("/domain/getTransfer/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<GetTransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -3855,6 +3972,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> WebhookEndpointResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/webhook/get/{id}"))]
     distilled.set_fact(mut facts, "porkbun.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Porkbun.GetWebhook", method: "Porkbun/GetWebhook", system: "porkbun-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_match(f) }, { res, mode => distilled.json_body<WebhookEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3890,6 +4008,7 @@ pub fn hosting_backups(req: HostingBackupsRequest) -> HostingBackupsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingBackups", method: "Porkbun/HostingBackups", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/backups/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_backups_match(f) }, { res, mode => distilled.json_body<HostingBackupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3923,6 +4042,7 @@ pub fn hosting_create_backup(req: HostingCreateBackupRequest) -> HostingCreateBa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingCreateBackup", method: "Porkbun/HostingCreateBackup", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/createBackup/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_create_backup_match(f) }, { res, mode => distilled.json_body<HostingCreateBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3959,6 +4079,7 @@ pub fn hosting_create_staging(req: HostingCreateStagingRequest) -> HostingCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingCreateStaging", method: "Porkbun/HostingCreateStaging", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/createStaging/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => hosting_create_staging_match(f) }, { res, mode => distilled.json_body<HostingCreateStagingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4016,6 +4137,7 @@ pub fn hosting_create_wp_credentials(req: HostingCreateWpCredentialsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingCreateWpCredentials", method: "Porkbun/HostingCreateWpCredentials", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/createWpCredentials/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["applicationPassword"], []) }
     match move distilled.execute(op, to, call, { f => hosting_create_wp_credentials_match(f) }, { res, mode => distilled.json_body<HostingCreateWpCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4050,6 +4172,7 @@ pub fn hosting_delete_backup(req: HostingDeleteBackupRequest) -> HostingDeleteBa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingDeleteBackup", method: "Porkbun/HostingDeleteBackup", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/deleteBackup/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_delete_backup_match(f) }, { res, mode => distilled.json_body<HostingDeleteBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4085,6 +4208,7 @@ pub fn hosting_delete_file(req: HostingDeleteFileRequest) -> HostingDeleteFileRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingDeleteFile", method: "Porkbun/HostingDeleteFile", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/deleteFile/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_delete_file_match(f) }, { res, mode => distilled.json_body<HostingDeleteFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4111,6 +4235,7 @@ pub fn hosting_delete_staging(req: HostingDeleteStagingRequest) -> HostingDelete
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.HostingDeleteStaging", method: "Porkbun/HostingDeleteStaging", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/deleteStaging/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_delete_staging_match(f) }, { res, mode => distilled.json_body<HostingDeleteStagingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4150,6 +4275,7 @@ pub fn hosting_delete_wp_credentials(req: HostingDeleteWpCredentialsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingDeleteWpCredentials", method: "Porkbun/HostingDeleteWpCredentials", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/deleteWpCredentials/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_delete_wp_credentials_match(f) }, { res, mode => distilled.json_body<HostingDeleteWpCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4176,6 +4302,7 @@ pub fn hosting_files(req: HostingFilesRequest) -> HostingFilesResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.HostingFiles", method: "Porkbun/HostingFiles", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/files/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_files_match(f) }, { res, mode => distilled.json_body<HostingFilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4214,6 +4341,7 @@ pub fn hosting_get_file(req: HostingGetFileRequest) -> HostingGetFileResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingGetFile", method: "Porkbun/HostingGetFile", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/getFile/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_get_file_match(f) }, { res, mode => distilled.json_body<HostingGetFileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4241,6 +4369,7 @@ pub fn hosting_get_staging(req: HostingGetStagingRequest) -> HostingGetStagingRe
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.HostingGetStaging", method: "Porkbun/HostingGetStaging", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/getStaging/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => hosting_get_staging_match(f) }, { res, mode => distilled.json_body<HostingGetStagingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4268,6 +4397,7 @@ pub fn hosting_get_staging_get(req: HostingGetStagingGetRequest) -> HostingGetSt
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.HostingGetStagingGet", method: "Porkbun/HostingGetStagingGet", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/getStaging/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => hosting_get_staging_get_match(f) }, { res, mode => distilled.json_body<HostingGetStagingGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4301,6 +4431,7 @@ pub fn hosting_get_wp_credentials(req: HostingGetWpCredentialsRequest) -> Hostin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.HostingGetWpCredentials", method: "Porkbun/HostingGetWpCredentials", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/getWpCredentials/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("wpUser", distilled.told(req.wp_user))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_get_wp_credentials_match(f) }, { res, mode => distilled.json_body<HostingGetWpCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4334,6 +4465,7 @@ pub fn hosting_make_dir(req: HostingMakeDirRequest) -> HostingMakeDirResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingMakeDir", method: "Porkbun/HostingMakeDir", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/makeDir/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_make_dir_match(f) }, { res, mode => distilled.json_body<HostingMakeDirResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4393,6 +4525,7 @@ pub fn hosting_manifest(req: HostingManifestRequest) -> HostingManifestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingManifest", method: "Porkbun/HostingManifest", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/manifest/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_manifest_match(f) }, { res, mode => distilled.json_body<HostingManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4424,6 +4557,7 @@ pub fn hosting_plans(req: HostingPlansRequest) -> HostingPlansResponse
     let target: str = "/hosting/plans"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.HostingPlans", method: "Porkbun/HostingPlans", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/plans"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_plans_match(f) }, { res, mode => distilled.json_body<HostingPlansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4488,6 +4622,7 @@ pub fn hosting_publish_manifest(req: HostingPublishManifestRequest) -> HostingPu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingPublishManifest", method: "Porkbun/HostingPublishManifest", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/publishManifest/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_publish_manifest_match(f) }, { res, mode => distilled.json_body<HostingPublishManifestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4518,6 +4653,7 @@ pub fn hosting_publish_staging(req: HostingPublishStagingRequest) -> HostingPubl
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.HostingPublishStaging", method: "Porkbun/HostingPublishStaging", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/publishStaging/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_publish_staging_match(f) }, { res, mode => distilled.json_body<HostingPublishStagingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4545,6 +4681,7 @@ pub fn hosting_reissue_ssl(req: HostingReissueSslRequest) -> HostingReissueSslRe
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.HostingReissueSsl", method: "Porkbun/HostingReissueSsl", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/reissueSsl/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_reissue_ssl_match(f) }, { res, mode => distilled.json_body<HostingReissueSslResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4579,6 +4716,7 @@ pub fn hosting_reset_staging(req: HostingResetStagingRequest) -> HostingResetSta
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingResetStaging", method: "Porkbun/HostingResetStaging", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/resetStaging/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_reset_staging_match(f) }, { res, mode => distilled.json_body<HostingResetStagingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4617,6 +4755,7 @@ pub fn hosting_restore_backup(req: HostingRestoreBackupRequest) -> HostingRestor
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingRestoreBackup", method: "Porkbun/HostingRestoreBackup", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/restoreBackup/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_restore_backup_match(f) }, { res, mode => distilled.json_body<HostingRestoreBackupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4650,6 +4789,7 @@ pub fn hosting_set_php_version(req: HostingSetPhpVersionRequest) -> HostingSetPh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingSetPhpVersion", method: "Porkbun/HostingSetPhpVersion", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/setPhpVersion/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_set_php_version_match(f) }, { res, mode => distilled.json_body<HostingSetPhpVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4683,6 +4823,7 @@ pub fn hosting_set_search_visibility(req: HostingSetSearchVisibilityRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingSetSearchVisibility", method: "Porkbun/HostingSetSearchVisibility", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/setSearchVisibility/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_set_search_visibility_match(f) }, { res, mode => distilled.json_body<HostingSetSearchVisibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4716,6 +4857,7 @@ pub fn hosting_set_staging_environment(req: HostingSetStagingEnvironmentRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingSetStagingEnvironment", method: "Porkbun/HostingSetStagingEnvironment", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/setStagingEnvironment/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_set_staging_environment_match(f) }, { res, mode => distilled.json_body<HostingSetStagingEnvironmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4751,6 +4893,7 @@ pub fn hosting_set_staging_gate(req: HostingSetStagingGateRequest) -> HostingSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingSetStagingGate", method: "Porkbun/HostingSetStagingGate", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/setStagingGate/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], ["password"], ["password"], []) }
     match move distilled.execute(op, to, call, { f => hosting_set_staging_gate_match(f) }, { res, mode => distilled.json_body<HostingSetStagingGateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4786,6 +4929,7 @@ pub fn hosting_set_staging_guard(req: HostingSetStagingGuardRequest) -> HostingS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingSetStagingGuard", method: "Porkbun/HostingSetStagingGuard", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/setStagingGuard/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_set_staging_guard_match(f) }, { res, mode => distilled.json_body<HostingSetStagingGuardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4819,6 +4963,7 @@ pub fn hosting_set_word_press_version(req: HostingSetWordPressVersionRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingSetWordPressVersion", method: "Porkbun/HostingSetWordPressVersion", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/setWordPressVersion/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_set_word_press_version_match(f) }, { res, mode => distilled.json_body<HostingSetWordPressVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4857,6 +5002,7 @@ pub fn hosting_update_auto_renew(req: HostingUpdateAutoRenewRequest) -> HostingU
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingUpdateAutoRenew", method: "Porkbun/HostingUpdateAutoRenew", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/updateAutoRenew/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_update_auto_renew_match(f) }, { res, mode => distilled.json_body<HostingUpdateAutoRenewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4914,6 +5060,7 @@ pub fn hosting_wp_request(req: HostingWpRequestRequest) -> HostingWpRequestRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingWpRequest", method: "Porkbun/HostingWpRequest", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/wpRequest/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_wp_request_match(f) }, { res, mode => distilled.json_body<HostingWpRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4964,6 +5111,7 @@ pub fn hosting_wp_upload_media(req: HostingWpUploadMediaRequest) -> HostingWpUpl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.HostingWpUploadMedia", method: "Porkbun/HostingWpUploadMedia", system: "porkbun-api", attributes: [("url.template", .Str("/hosting/wpUploadMedia/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hosting_wp_upload_media_match(f) }, { res, mode => distilled.json_body<HostingWpUploadMediaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5002,6 +5150,7 @@ pub fn import_dns(req: ImportDnsRequest) -> ImportDnsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.ImportDns", method: "Porkbun/ImportDns", system: "porkbun-api", attributes: [("url.template", .Str("/dns/import/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_dns_match(f) }, { res, mode => distilled.json_body<ImportDnsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5043,6 +5192,7 @@ pub fn link_in_bio_add_link(req: LinkInBioAddLinkRequest) -> LinkInBioLinkRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.LinkInBioAddLink", method: "Porkbun/LinkInBioAddLink", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/addLink/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_in_bio_add_link_match(f) }, { res, mode => distilled.json_body<LinkInBioLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5074,6 +5224,7 @@ pub fn link_in_bio_delete_link(req: LinkInBioDeleteLinkRequest) -> LinkInBioResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.LinkInBioDeleteLink", method: "Porkbun/LinkInBioDeleteLink", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/deleteLink/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_in_bio_delete_link_match(f) }, { res, mode => distilled.json_body<LinkInBioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5114,6 +5265,7 @@ pub fn link_in_bio_edit_link(req: LinkInBioEditLinkRequest) -> LinkInBioLinkResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.LinkInBioEditLink", method: "Porkbun/LinkInBioEditLink", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/editLink/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_in_bio_edit_link_match(f) }, { res, mode => distilled.json_body<LinkInBioLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5140,6 +5292,7 @@ pub fn link_in_bio_get_post(req: LinkInBioGetPostRequest) -> LinkInBioResponse
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.LinkInBioGetPost", method: "Porkbun/LinkInBioGetPost", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/get/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_in_bio_get_post_match(f) }, { res, mode => distilled.json_body<LinkInBioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5171,6 +5324,7 @@ pub fn link_in_bio_reorder_links(req: LinkInBioReorderLinksRequest) -> LinkInBio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.LinkInBioReorderLinks", method: "Porkbun/LinkInBioReorderLinks", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/reorderLinks/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_in_bio_reorder_links_match(f) }, { res, mode => distilled.json_body<LinkInBioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5212,6 +5366,7 @@ pub fn link_in_bio_update_appearance(req: LinkInBioUpdateAppearanceRequest) -> L
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.LinkInBioUpdateAppearance", method: "Porkbun/LinkInBioUpdateAppearance", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/updateAppearance/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_in_bio_update_appearance_match(f) }, { res, mode => distilled.json_body<LinkInBioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5246,6 +5401,7 @@ pub fn link_in_bio_update_profile(req: LinkInBioUpdateProfileRequest) -> LinkInB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.LinkInBioUpdateProfile", method: "Porkbun/LinkInBioUpdateProfile", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/updateProfile/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_in_bio_update_profile_match(f) }, { res, mode => distilled.json_body<LinkInBioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5281,6 +5437,7 @@ pub fn link_in_bio_update_settings(req: LinkInBioUpdateSettingsRequest) -> LinkI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.LinkInBioUpdateSettings", method: "Porkbun/LinkInBioUpdateSettings", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/updateSettings/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_in_bio_update_settings_match(f) }, { res, mode => distilled.json_body<LinkInBioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5314,6 +5471,7 @@ pub fn link_in_bio_update_socials(req: LinkInBioUpdateSocialsRequest) -> LinkInB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.LinkInBioUpdateSocials", method: "Porkbun/LinkInBioUpdateSocials", system: "porkbun-api", attributes: [("url.template", .Str("/linkinbio/updateSocials/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => link_in_bio_update_socials_match(f) }, { res, mode => distilled.json_body<LinkInBioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5372,6 +5530,7 @@ pub fn list_domains(req: ListDomainsRequest) -> DomainListAllResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.ListDomains", method: "Porkbun/ListDomains", system: "porkbun-api", attributes: [("url.template", .Str("/domain/listAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<DomainListAllResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5401,6 +5560,7 @@ pub fn list_invoices(req: ListInvoicesRequest) -> ListInvoicesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.ListInvoices", method: "Porkbun/ListInvoices", system: "porkbun-api", attributes: [("url.template", .Str("/account/invoices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("year", distilled.told(req.year)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<ListInvoicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5439,6 +5599,7 @@ pub fn list_marketplace_listings(req: ListMarketplaceListingsRequest) -> ListMar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.ListMarketplaceListings", method: "Porkbun/ListMarketplaceListings", system: "porkbun-api", attributes: [("url.template", .Str("/marketplace/getAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_marketplace_listings_match(f) }, { res, mode => distilled.json_body<ListMarketplaceListingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5488,6 +5649,7 @@ pub fn list_marketplace_listings_get(req: ListMarketplaceListingsGetRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.ListMarketplaceListingsGet", method: "Porkbun/ListMarketplaceListingsGet", system: "porkbun-api", attributes: [("url.template", .Str("/marketplace/getAll"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("tlds", distilled.told(req.tlds)), ("sldLengthMin", distilled.told(req.sld_length_min)), ("sldLengthMax", distilled.told(req.sld_length_max)), ("sortName", distilled.told(req.sort_name)), ("sortDirection", distilled.told(req.sort_direction)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<ListMarketplaceListingsGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5504,6 +5666,7 @@ pub fn list_transfers_get(req: ListTransfersGetRequest) -> ListTransfersResponse
     let target: str = "/domain/listTransfers"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.ListTransfersGet", method: "Porkbun/ListTransfersGet", system: "porkbun-api", attributes: [("url.template", .Str("/domain/listTransfers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<ListTransfersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5526,6 +5689,7 @@ pub fn list_webhook(req: ListWebhookRequest) -> WebhookListResponse
     let target: str = "/webhook/list"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.ListWebhook", method: "Porkbun/ListWebhook", system: "porkbun-api", attributes: [("url.template", .Str("/webhook/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => list_webhook_match(f) }, { res, mode => distilled.json_body<WebhookListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5544,6 +5708,7 @@ pub fn mock_directory(req: MockDirectoryRequest) -> MockDirectoryResponse
     let target: str = "/mock"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.MockDirectory", method: "Porkbun/MockDirectory", system: "porkbun-api", attributes: [("url.template", .Str("/mock"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<MockDirectoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5565,6 +5730,7 @@ pub fn mock_endpoint(req: MockEndpointRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.MockEndpoint", method: "Porkbun/MockEndpoint", system: "porkbun-api", attributes: [("url.template", .Str("/mock/{path}")), ("porkbun.path", .Str(req.path.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5588,6 +5754,7 @@ pub fn ping(req: PingRequest) -> PingResponse
     let target: str = "/ping"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.Ping", method: "Porkbun/Ping", system: "porkbun-api", attributes: [("url.template", .Str("/ping"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ping_match(f) }, { res, mode => distilled.json_body<PingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5606,6 +5773,7 @@ pub fn post_ip(req: PostIpRequest) -> IpResponse
     let target: str = "/ip"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.PostIp", method: "Porkbun/PostIp", system: "porkbun-api", attributes: [("url.template", .Str("/ip"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<IpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5624,6 +5792,7 @@ pub fn preview_cloudflare(req: PreviewCloudflareRequest) -> std.json.Value
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.PreviewCloudflare", method: "Porkbun/PreviewCloudflare", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/preview/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5688,6 +5857,7 @@ pub fn register_ans(req: RegisterAnsRequest) -> AnsRegisterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.RegisterAns", method: "Porkbun/RegisterAns", system: "porkbun-api", attributes: [("url.template", .Str("/ans/register"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_ans_match(f) }, { res, mode => distilled.json_body<AnsRegisterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5755,6 +5925,7 @@ pub fn renew_domain(req: RenewDomainRequest) -> RenewDomainResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.RenewDomain", method: "Porkbun/RenewDomain", system: "porkbun-api", attributes: [("url.template", .Str("/domain/renew/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => renew_domain_match(f) }, { res, mode => distilled.json_body<RenewDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5789,6 +5960,7 @@ pub fn resend_webhook(req: ResendWebhookRequest) -> WebhookResendResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.ResendWebhook", method: "Porkbun/ResendWebhook", system: "porkbun-api", attributes: [("url.template", .Str("/webhook/resend"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_webhook_match(f) }, { res, mode => distilled.json_body<WebhookResendResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5808,6 +5980,7 @@ pub fn reset_sandbox(req: ResetSandboxRequest) -> ResetSandboxResponse
     let target: str = "/sandbox/reset"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.ResetSandbox", method: "Porkbun/ResetSandbox", system: "porkbun-api", attributes: [("url.template", .Str("/sandbox/reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<ResetSandboxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5846,6 +6019,7 @@ pub fn restore_dns(req: RestoreDnsRequest) -> DnsRestoreResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.RestoreDns", method: "Porkbun/RestoreDns", system: "porkbun-api", attributes: [("url.template", .Str("/dns/restore/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_dns_match(f) }, { res, mode => distilled.json_body<DnsRestoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5866,6 +6040,7 @@ pub fn retry_cloudflare(req: RetryCloudflareRequest) -> std.json.Value
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.RetryCloudflare", method: "Porkbun/RetryCloudflare", system: "porkbun-api", attributes: [("url.template", .Str("/cloudflare/retry/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5902,6 +6077,7 @@ pub fn revoke_ans(req: RevokeAnsRequest) -> AnsRevokeResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.RevokeAns", method: "Porkbun/RevokeAns", system: "porkbun-api", attributes: [("url.template", .Str("/ans/revoke/{agentId}")), ("porkbun.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("agentId", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_ans_match(f) }, { res, mode => distilled.json_body<AnsRevokeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5939,6 +6115,7 @@ pub fn revoke_apikey(req: RevokeApikeyRequest) -> RevokeApikeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.RevokeApikey", method: "Porkbun/RevokeApikey", system: "porkbun-api", attributes: [("url.template", .Str("/apikey/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["apikey"], []) }
     match move distilled.execute(op, to, call, { f => revoke_apikey_match(f) }, { res, mode => distilled.json_body<RevokeApikeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5964,6 +6141,7 @@ pub fn sandbox_topup(req: SandboxTopupRequest) -> SandboxTopupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.SandboxTopup", method: "Porkbun/SandboxTopup", system: "porkbun-api", attributes: [("url.template", .Str("/sandbox/topup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<SandboxTopupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -5989,6 +6167,7 @@ pub fn sandbox_trigger_webhook(req: SandboxTriggerWebhookRequest) -> SandboxTrig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.SandboxTriggerWebhook", method: "Porkbun/SandboxTriggerWebhook", system: "porkbun-api", attributes: [("url.template", .Str("/sandbox/triggerWebhook"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<SandboxTriggerWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -6040,6 +6219,7 @@ pub fn search_aftermarket(req: SearchAftermarketRequest) -> SearchAftermarketRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.SearchAftermarket", method: "Porkbun/SearchAftermarket", system: "porkbun-api", attributes: [("url.template", .Str("/aftermarket/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.to_value(req.query)), ("tld", distilled.told(req.tld)), ("saleType", distilled.told(req.sale_type)), ("priceMin", distilled.told(req.price_min)), ("priceMax", distilled.told(req.price_max)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_aftermarket_match(f) }, { res, mode => distilled.json_body<SearchAftermarketResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6076,6 +6256,7 @@ pub fn search_ans(req: SearchAnsRequest) -> AnsSearchResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.SearchAns", method: "Porkbun/SearchAns", system: "porkbun-api", attributes: [("url.template", .Str("/ans/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_ans_match(f) }, { res, mode => distilled.json_body<AnsSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6142,6 +6323,7 @@ pub fn search_closeout(req: SearchCloseoutRequest) -> SearchCloseoutResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.SearchCloseout", method: "Porkbun/SearchCloseout", system: "porkbun-api", attributes: [("url.template", .Str("/closeout/search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("query", distilled.told(req.query)), ("tld", distilled.told(req.tld)), ("nameLength", distilled.told(req.name_length)), ("ageMin", distilled.told(req.age_min)), ("ageMax", distilled.told(req.age_max)), ("priceMin", distilled.told(req.price_min)), ("priceMax", distilled.told(req.price_max)), ("sortName", distilled.told(req.sort_name)), ("sortDirection", distilled.told(req.sort_direction)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_closeout_match(f) }, { res, mode => distilled.json_body<SearchCloseoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6184,6 +6366,7 @@ pub fn set_auto_topup(req: SetAutoTopupRequest) -> AutoTopupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.SetAutoTopup", method: "Porkbun/SetAutoTopup", system: "porkbun-api", attributes: [("url.template", .Str("/account/autoTopup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_auto_topup_match(f) }, { res, mode => distilled.json_body<AutoTopupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6237,6 +6420,7 @@ pub fn share_apikey(req: ShareApikeyRequest) -> ShareApikeyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.ShareApikey", method: "Porkbun/ShareApikey", system: "porkbun-api", attributes: [("url.template", .Str("/apikey/share"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => share_apikey_match(f) }, { res, mode => distilled.json_body<ShareApikeyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6270,6 +6454,7 @@ pub fn test_webhook(req: TestWebhookRequest) -> WebhookTestResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.TestWebhook", method: "Porkbun/TestWebhook", system: "porkbun-api", attributes: [("url.template", .Str("/webhook/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_webhook_match(f) }, { res, mode => distilled.json_body<WebhookTestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6330,6 +6515,7 @@ pub fn topup_account_credit(req: TopupAccountCreditRequest) -> TopupAccountCredi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.TopupAccountCredit", method: "Porkbun/TopupAccountCredit", system: "porkbun-api", attributes: [("url.template", .Str("/account/topup"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => topup_account_credit_match(f) }, { res, mode => distilled.json_body<TopupAccountCreditResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6368,6 +6554,7 @@ pub fn topup_crypto(req: TopupCryptoRequest) -> TopupCryptoResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.TopupCrypto", method: "Porkbun/TopupCrypto", system: "porkbun-api", attributes: [("url.template", .Str("/account/topupCrypto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<TopupCryptoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -6390,6 +6577,7 @@ pub fn topup_crypto_status(req: TopupCryptoStatusRequest) -> TopupCryptoStatusRe
     distilled.push_label(mut target, "checkoutId", req.checkout_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.TopupCryptoStatus", method: "Porkbun/TopupCryptoStatus", system: "porkbun-api", attributes: [("url.template", .Str("/account/topupCryptoStatus/{checkoutId}")), ("porkbun.checkout_id", .Str(req.checkout_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("checkoutId", distilled.to_value(req.checkout_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => topup_crypto_status_match(f) }, { res, mode => distilled.json_body<TopupCryptoStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6429,6 +6617,7 @@ pub fn topup_mpp(req: TopupMppRequest) -> TopupMppResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.TopupMpp", method: "Porkbun/TopupMpp", system: "porkbun-api", attributes: [("url.template", .Str("/account/topupMpp"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<TopupMppResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -6491,6 +6680,7 @@ pub fn transfer_domain(req: TransferDomainRequest) -> TransferDomainResponseBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.TransferDomain", method: "Porkbun/TransferDomain", system: "porkbun-api", attributes: [("url.template", .Str("/domain/transfer/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => porkbun.api_match(f) }, { res, mode => distilled.json_body<TransferDomainResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail porkbun.api_error(found.id, failure)
@@ -6515,6 +6705,7 @@ pub fn transfer_domain_prepare(req: TransferDomainPrepareRequest) -> TransferDom
     distilled.push_label(mut target, "domain", req.domain)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Porkbun.TransferDomainPrepare", method: "Porkbun/TransferDomainPrepare", system: "porkbun-api", attributes: [("url.template", .Str("/domain/prepareTransfer/{domain}")), ("porkbun.domain", .Str(req.domain.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_domain_prepare_match(f) }, { res, mode => distilled.json_body<TransferDomainPrepareResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6556,6 +6747,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> WebhookEndpointResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.UpdateWebhook", method: "Porkbun/UpdateWebhook", system: "porkbun-api", attributes: [("url.template", .Str("/webhook/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => update_webhook_match(f) }, { res, mode => distilled.json_body<WebhookEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6596,6 +6788,7 @@ pub fn webhook_deliveries(req: WebhookDeliveriesRequest) -> WebhookDeliveryListR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.WebhookDeliveries", method: "Porkbun/WebhookDeliveries", system: "porkbun-api", attributes: [("url.template", .Str("/webhook/deliveries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpointId", distilled.told(req.endpoint_id)), ("status", distilled.told(req.status)), ("start", distilled.told(req.start)), ("limit", distilled.told(req.limit))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhook_deliveries_match(f) }, { res, mode => distilled.json_body<WebhookDeliveryListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6625,6 +6818,7 @@ pub fn webhook_delivery2(req: WebhookDeliveryRequest) -> WebhookDeliveryResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/webhook/delivery/{id}"))]
     distilled.set_fact(mut facts, "porkbun.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Porkbun.WebhookDelivery2", method: "Porkbun/WebhookDelivery2", system: "porkbun-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhook_delivery2_match(f) }, { res, mode => distilled.json_body<WebhookDeliveryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6648,6 +6842,7 @@ pub fn webhook_event_types(req: WebhookEventTypesRequest) -> WebhookEventTypesRe
     let target: str = "/webhook/eventTypes"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Porkbun.WebhookEventTypes", method: "Porkbun/WebhookEventTypes", system: "porkbun-api", attributes: [("url.template", .Str("/webhook/eventTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => webhook_event_types_match(f) }, { res, mode => distilled.json_body<WebhookEventTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6678,6 +6873,7 @@ pub fn webhook_rotate_secret(req: WebhookRotateSecretRequest) -> WebhookEndpoint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Porkbun.WebhookRotateSecret", method: "Porkbun/WebhookRotateSecret", system: "porkbun-api", attributes: [("url.template", .Str("/webhook/rotateSecret"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => webhook_rotate_secret_match(f) }, { res, mode => distilled.json_body<WebhookEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

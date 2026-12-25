@@ -24,6 +24,7 @@ pub fn cancel_run(req: CancelRunRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerregistry.CancelRun", method: "Containerregistry/CancelRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/runs/{runId}/cancel")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -49,6 +50,7 @@ pub fn check_registry_name_availability(req: CheckRegistryNameAvailabilityReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CheckRegistryNameAvailability", method: "Containerregistry/CheckRegistryNameAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ContainerRegistry/checkNameAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistryNameStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -85,6 +87,7 @@ pub fn create_cache_rule(req: CreateCacheRuleRequest) -> CreateCacheRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CreateCacheRule", method: "Containerregistry/CreateCacheRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/cacheRules/{cacheRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.cache_rule_name", .Str(req.cache_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("cacheRuleName", distilled.to_value(req.cache_rule_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_cache_rule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn create_connected_registry(req: CreateConnectedRegistryRequest) -> CreateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CreateConnectedRegistry", method: "Containerregistry/CreateConnectedRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/connectedRegistries/{connectedRegistryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.connected_registry_name", .Str(req.connected_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("connectedRegistryName", distilled.to_value(req.connected_registry_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_connected_registry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +162,7 @@ pub fn create_credential_set(req: CreateCredentialSetRequest) -> CreateCredentia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CreateCredentialSet", method: "Containerregistry/CreateCredentialSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/credentialSets/{credentialSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.credential_set_name", .Str(req.credential_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("credentialSetName", distilled.to_value(req.credential_set_name))], ["passwordSecretIdentifier"], ["passwordSecretIdentifier"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_credential_set_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -196,6 +201,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CreateRegistry", method: "Containerregistry/CreateRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_registry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -234,6 +240,7 @@ pub fn create_replication(req: CreateReplicationRequest) -> CreateReplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CreateReplication", method: "Containerregistry/CreateReplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications/{replicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.replication_name", .Str(req.replication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("replicationName", distilled.to_value(req.replication_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_replication_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -270,6 +277,7 @@ pub fn create_scope_map(req: CreateScopeMapRequest) -> CreateScopeMapResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CreateScopeMap", method: "Containerregistry/CreateScopeMap", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/scopeMaps/{scopeMapName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.scope_map_name", .Str(req.scope_map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("scopeMapName", distilled.to_value(req.scope_map_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_scope_map_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -301,6 +309,7 @@ pub fn create_task(req: CreateTaskRequest) -> CreateTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CreateTask", method: "Containerregistry/CreateTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("taskName", distilled.to_value(req.task_name))], ["contextAccessToken", "refreshToken", "token", "value"], ["contextAccessToken", "refreshToken", "token", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CreateTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -337,6 +346,7 @@ pub fn create_token(req: CreateTokenRequest) -> CreateTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CreateToken", method: "Containerregistry/CreateToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tokens/{tokenName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.token_name", .Str(req.token_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("tokenName", distilled.to_value(req.token_name))], [], ["value"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_token_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -375,6 +385,7 @@ pub fn create_webhook(req: CreateWebhookRequest) -> CreateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.CreateWebhook", method: "Containerregistry/CreateWebhook", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("webhookName", distilled.to_value(req.webhook_name))], ["customHeaders", "serviceUri"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_webhook_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -405,6 +416,7 @@ pub fn deactivate_connected_registry(req: DeactivateConnectedRegistryRequest) ->
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeactivateConnectedRegistry", method: "Containerregistry/DeactivateConnectedRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/connectedRegistries/{connectedRegistryName}/deactivate")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.connected_registry_name", .Str(req.connected_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("connectedRegistryName", distilled.to_value(req.connected_registry_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => deactivate_connected_registry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -434,6 +446,7 @@ pub fn delete_cache_rule(req: DeleteCacheRuleRequest) -> DeleteCacheRuleResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeleteCacheRule", method: "Containerregistry/DeleteCacheRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/cacheRules/{cacheRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.cache_rule_name", .Str(req.cache_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("cacheRuleName", distilled.to_value(req.cache_rule_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cache_rule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -463,6 +476,7 @@ pub fn delete_connected_registry(req: DeleteConnectedRegistryRequest) -> DeleteC
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeleteConnectedRegistry", method: "Containerregistry/DeleteConnectedRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/connectedRegistries/{connectedRegistryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.connected_registry_name", .Str(req.connected_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("connectedRegistryName", distilled.to_value(req.connected_registry_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_connected_registry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -492,6 +506,7 @@ pub fn delete_credential_set(req: DeleteCredentialSetRequest) -> DeleteCredentia
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeleteCredentialSet", method: "Containerregistry/DeleteCredentialSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/credentialSets/{credentialSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.credential_set_name", .Str(req.credential_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("credentialSetName", distilled.to_value(req.credential_set_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_credential_set_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -521,6 +536,7 @@ pub fn delete_private_endpoint_connection(req: DeletePrivateEndpointConnectionRe
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeletePrivateEndpointConnection", method: "Containerregistry/DeletePrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_endpoint_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -548,6 +564,7 @@ pub fn delete_registry(req: DeleteRegistryRequest) -> DeleteRegistryResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeleteRegistry", method: "Containerregistry/DeleteRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_registry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -577,6 +594,7 @@ pub fn delete_replication(req: DeleteReplicationRequest) -> DeleteReplicationRes
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeleteReplication", method: "Containerregistry/DeleteReplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications/{replicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.replication_name", .Str(req.replication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("replicationName", distilled.to_value(req.replication_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_replication_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -606,6 +624,7 @@ pub fn delete_scope_map(req: DeleteScopeMapRequest) -> DeleteScopeMapResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeleteScopeMap", method: "Containerregistry/DeleteScopeMap", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/scopeMaps/{scopeMapName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.scope_map_name", .Str(req.scope_map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("scopeMapName", distilled.to_value(req.scope_map_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_scope_map_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -628,6 +647,7 @@ pub fn delete_task(req: DeleteTaskRequest) -> ()
     distilled.push_query(mut target, "api-version", "2019-04-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeleteTask", method: "Containerregistry/DeleteTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("taskName", distilled.to_value(req.task_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -657,6 +677,7 @@ pub fn delete_token(req: DeleteTokenRequest) -> DeleteTokenResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeleteToken", method: "Containerregistry/DeleteToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tokens/{tokenName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.token_name", .Str(req.token_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("tokenName", distilled.to_value(req.token_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_token_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -686,6 +707,7 @@ pub fn delete_webhook(req: DeleteWebhookRequest) -> DeleteWebhookResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Containerregistry.DeleteWebhook", method: "Containerregistry/DeleteWebhook", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("webhookName", distilled.to_value(req.webhook_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_webhook_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -723,6 +745,7 @@ pub fn generate_registry_credentials(req: GenerateRegistryCredentialsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.GenerateRegistryCredentials", method: "Containerregistry/GenerateRegistryCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/generateCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], [], ["value"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_registry_credentials_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -745,6 +768,7 @@ pub fn get_cache_rule(req: GetCacheRuleRequest) -> GetCacheRuleResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetCacheRule", method: "Containerregistry/GetCacheRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/cacheRules/{cacheRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.cache_rule_name", .Str(req.cache_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("cacheRuleName", distilled.to_value(req.cache_rule_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCacheRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -767,6 +791,7 @@ pub fn get_connected_registry(req: GetConnectedRegistryRequest) -> GetConnectedR
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetConnectedRegistry", method: "Containerregistry/GetConnectedRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/connectedRegistries/{connectedRegistryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.connected_registry_name", .Str(req.connected_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("connectedRegistryName", distilled.to_value(req.connected_registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConnectedRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -789,6 +814,7 @@ pub fn get_credential_set(req: GetCredentialSetRequest) -> GetCredentialSetRespo
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetCredentialSet", method: "Containerregistry/GetCredentialSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/credentialSets/{credentialSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.credential_set_name", .Str(req.credential_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("credentialSetName", distilled.to_value(req.credential_set_name))], [], ["passwordSecretIdentifier"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCredentialSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -811,6 +837,7 @@ pub fn get_private_endpoint_connection(req: GetPrivateEndpointConnectionRequest)
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetPrivateEndpointConnection", method: "Containerregistry/GetPrivateEndpointConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateEndpointConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -831,6 +858,7 @@ pub fn get_registry(req: GetRegistryRequest) -> GetRegistryResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetRegistry", method: "Containerregistry/GetRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -853,6 +881,7 @@ pub fn get_registry_private_link_resource(req: GetRegistryPrivateLinkResourceReq
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetRegistryPrivateLinkResource", method: "Containerregistry/GetRegistryPrivateLinkResource", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateLinkResources/{groupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.group_name", .Str(req.group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("groupName", distilled.to_value(req.group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRegistryPrivateLinkResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -875,6 +904,7 @@ pub fn get_replication(req: GetReplicationRequest) -> GetReplicationResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetReplication", method: "Containerregistry/GetReplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications/{replicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.replication_name", .Str(req.replication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("replicationName", distilled.to_value(req.replication_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetReplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -897,6 +927,7 @@ pub fn get_run(req: GetRunRequest) -> GetRunResponse
     distilled.push_query(mut target, "api-version", "2019-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetRun", method: "Containerregistry/GetRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/runs/{runId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -920,6 +951,7 @@ pub fn get_run_log_sas_url(req: GetRunLogSasUrlRequest) -> RunGetLogResult
     distilled.push_query(mut target, "api-version", "2019-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetRunLogSasUrl", method: "Containerregistry/GetRunLogSasUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/runs/{runId}/listLogSasUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RunGetLogResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -942,6 +974,7 @@ pub fn get_scope_map(req: GetScopeMapRequest) -> GetScopeMapResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetScopeMap", method: "Containerregistry/GetScopeMap", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/scopeMaps/{scopeMapName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.scope_map_name", .Str(req.scope_map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("scopeMapName", distilled.to_value(req.scope_map_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScopeMapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -964,6 +997,7 @@ pub fn get_task(req: GetTaskRequest) -> GetTaskResponse
     distilled.push_query(mut target, "api-version", "2019-04-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetTask", method: "Containerregistry/GetTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("taskName", distilled.to_value(req.task_name))], [], ["contextAccessToken", "refreshToken", "token", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -987,6 +1021,7 @@ pub fn get_task_details(req: GetTaskDetailsRequest) -> GetTaskDetailsResponse
     distilled.push_query(mut target, "api-version", "2019-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetTaskDetails", method: "Containerregistry/GetTaskDetails", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tasks/{taskName}/listDetails")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("taskName", distilled.to_value(req.task_name))], [], ["contextAccessToken", "refreshToken", "token", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTaskDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1009,6 +1044,7 @@ pub fn get_token(req: GetTokenRequest) -> GetTokenResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetToken", method: "Containerregistry/GetToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tokens/{tokenName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.token_name", .Str(req.token_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("tokenName", distilled.to_value(req.token_name))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1031,6 +1067,7 @@ pub fn get_webhook(req: GetWebhookRequest) -> GetWebhookResponse
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetWebhook", method: "Containerregistry/GetWebhook", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("webhookName", distilled.to_value(req.webhook_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWebhookResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1054,6 +1091,7 @@ pub fn get_webhook_callback_config(req: GetWebhookCallbackConfigRequest) -> Call
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerregistry.GetWebhookCallbackConfig", method: "Containerregistry/GetWebhookCallbackConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}/getCallbackConfig")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("webhookName", distilled.to_value(req.webhook_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CallbackConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1091,6 +1129,7 @@ pub fn import_registry_image(req: ImportRegistryImageRequest) -> ImportRegistryI
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.ImportRegistryImage", method: "Containerregistry/ImportRegistryImage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/importImage")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], ["password"], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => import_registry_image_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1113,6 +1152,7 @@ pub fn list_cache_rules(req: ListCacheRulesRequest) -> CacheRulesListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListCacheRules", method: "Containerregistry/ListCacheRules", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/cacheRules")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CacheRulesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1172,6 +1212,7 @@ pub fn list_connected_registries(req: ListConnectedRegistriesRequest) -> Connect
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListConnectedRegistries", method: "Containerregistry/ListConnectedRegistries", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/connectedRegistries")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("$$filter", distilled.told(req.filter)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ConnectedRegistryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1228,6 +1269,7 @@ pub fn list_credential_sets(req: ListCredentialSetsRequest) -> CredentialSetList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListCredentialSets", method: "Containerregistry/ListCredentialSets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/credentialSets")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("nextLink", distilled.told(req.next_link))], [], ["passwordSecretIdentifier"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CredentialSetListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1278,6 +1320,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListOperations", method: "Containerregistry/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ContainerRegistry/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1334,6 +1377,7 @@ pub fn list_private_endpoint_connections(req: ListPrivateEndpointConnectionsRequ
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListPrivateEndpointConnections", method: "Containerregistry/ListPrivateEndpointConnections", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateEndpointConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateEndpointConnectionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1386,6 +1430,7 @@ pub fn list_registries(req: ListRegistriesRequest) -> RegistryListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListRegistries", method: "Containerregistry/ListRegistries", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ContainerRegistry/registries")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1440,6 +1485,7 @@ pub fn list_registry_by_resource_group(req: ListRegistryByResourceGroupRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListRegistryByResourceGroup", method: "Containerregistry/ListRegistryByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistryListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1495,6 +1541,7 @@ pub fn list_registry_credentials(req: ListRegistryCredentialsRequest) -> Registr
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerregistry.ListRegistryCredentials", method: "Containerregistry/ListRegistryCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/listCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistryListCredentialsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1517,6 +1564,7 @@ pub fn list_registry_private_link_resources(req: ListRegistryPrivateLinkResource
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListRegistryPrivateLinkResources", method: "Containerregistry/ListRegistryPrivateLinkResources", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateLinkResources")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateLinkResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1572,6 +1620,7 @@ pub fn list_registry_usages(req: ListRegistryUsagesRequest) -> RegistryUsageList
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Containerregistry.ListRegistryUsages", method: "Containerregistry/ListRegistryUsages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/listUsages")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistryUsageListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1594,6 +1643,7 @@ pub fn list_replications(req: ListReplicationsRequest) -> ReplicationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListReplications", method: "Containerregistry/ListReplications", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ReplicationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1656,6 +1706,7 @@ pub fn list_runs(req: ListRunsRequest) -> RunListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-04-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListRuns", method: "Containerregistry/ListRuns", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/runs")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("$$filter", distilled.told(req.filter)), ("$$top", distilled.told(req.top)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RunListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1712,6 +1763,7 @@ pub fn list_scope_maps(req: ListScopeMapsRequest) -> ScopeMapListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListScopeMaps", method: "Containerregistry/ListScopeMaps", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/scopeMaps")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScopeMapListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1768,6 +1820,7 @@ pub fn list_tasks(req: ListTasksRequest) -> TaskListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2019-04-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListTasks", method: "Containerregistry/ListTasks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tasks")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("nextLink", distilled.told(req.next_link))], [], ["contextAccessToken", "refreshToken", "token", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TaskListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1824,6 +1877,7 @@ pub fn list_tokens(req: ListTokensRequest) -> TokenListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListTokens", method: "Containerregistry/ListTokens", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tokens")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("nextLink", distilled.told(req.next_link))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TokenListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1882,6 +1936,7 @@ pub fn list_webhook_events(req: ListWebhookEventsRequest) -> EventListResult
     let call = distilled.Call { method: http.Method.Post, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListWebhookEvents", method: "Containerregistry/ListWebhookEvents", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}/listEvents")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("webhookName", distilled.to_value(req.webhook_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1938,6 +1993,7 @@ pub fn list_webhooks(req: ListWebhooksRequest) -> WebhookListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-11-01")? }
     let op = described(distilled.Operation { name: "Containerregistry.ListWebhooks", method: "Containerregistry/ListWebhooks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WebhookListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1995,6 +2051,7 @@ pub fn ping_webhook(req: PingWebhookRequest) -> EventInfo
     distilled.push_query(mut target, "api-version", "2026-11-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerregistry.PingWebhook", method: "Containerregistry/PingWebhook", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}/ping")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("webhookName", distilled.to_value(req.webhook_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<EventInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2032,6 +2089,7 @@ pub fn private_endpoint_connections_create_or_update(req: PrivateEndpointConnect
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.PrivateEndpointConnectionsCreateOrUpdate", method: "Containerregistry/PrivateEndpointConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/privateEndpointConnections/{privateEndpointConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.private_endpoint_connection_name", .Str(req.private_endpoint_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("privateEndpointConnectionName", distilled.to_value(req.private_endpoint_connection_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => private_endpoint_connections_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2059,6 +2117,7 @@ pub fn regenerate_registry_credential(req: RegenerateRegistryCredentialRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.RegenerateRegistryCredential", method: "Containerregistry/RegenerateRegistryCredential", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/regenerateCredential")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], [], ["value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RegistryListCredentialsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2080,6 +2139,7 @@ pub fn registries_get_build_source_upload_url(req: RegistriesGetBuildSourceUploa
     distilled.push_query(mut target, "api-version", "2019-04-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Containerregistry.RegistriesGetBuildSourceUploadUrl", method: "Containerregistry/RegistriesGetBuildSourceUploadUrl", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/listBuildSourceUploadUrl")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SourceUploadDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2104,6 +2164,7 @@ pub fn run_registries_schedule(req: RunRegistriesScheduleRequest) -> RunRegistri
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.RunRegistriesSchedule", method: "Containerregistry/RunRegistriesSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/scheduleRun")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], ["value"], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<RunRegistriesScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2140,6 +2201,7 @@ pub fn update_cache_rule(req: UpdateCacheRuleRequest) -> UpdateCacheRuleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateCacheRule", method: "Containerregistry/UpdateCacheRule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/cacheRules/{cacheRuleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.cache_rule_name", .Str(req.cache_rule_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("cacheRuleName", distilled.to_value(req.cache_rule_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_cache_rule_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2176,6 +2238,7 @@ pub fn update_connected_registry(req: UpdateConnectedRegistryRequest) -> UpdateC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateConnectedRegistry", method: "Containerregistry/UpdateConnectedRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/connectedRegistries/{connectedRegistryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.connected_registry_name", .Str(req.connected_registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("connectedRegistryName", distilled.to_value(req.connected_registry_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_connected_registry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2213,6 +2276,7 @@ pub fn update_credential_set(req: UpdateCredentialSetRequest) -> UpdateCredentia
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateCredentialSet", method: "Containerregistry/UpdateCredentialSet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/credentialSets/{credentialSetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.credential_set_name", .Str(req.credential_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("credentialSetName", distilled.to_value(req.credential_set_name))], ["passwordSecretIdentifier"], ["passwordSecretIdentifier"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_credential_set_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2250,6 +2314,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> UpdateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateRegistry", method: "Containerregistry/UpdateRegistry", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_registry_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2287,6 +2352,7 @@ pub fn update_replication(req: UpdateReplicationRequest) -> UpdateReplicationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateReplication", method: "Containerregistry/UpdateReplication", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/replications/{replicationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.replication_name", .Str(req.replication_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("replicationName", distilled.to_value(req.replication_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_replication_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2315,6 +2381,7 @@ pub fn update_run(req: UpdateRunRequest) -> UpdateRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateRun", method: "Containerregistry/UpdateRun", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/runs/{runId}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("runId", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2351,6 +2418,7 @@ pub fn update_scope_map(req: UpdateScopeMapRequest) -> UpdateScopeMapResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateScopeMap", method: "Containerregistry/UpdateScopeMap", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/scopeMaps/{scopeMapName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.scope_map_name", .Str(req.scope_map_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("scopeMapName", distilled.to_value(req.scope_map_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_scope_map_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2381,6 +2449,7 @@ pub fn update_task(req: UpdateTaskRequest) -> UpdateTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateTask", method: "Containerregistry/UpdateTask", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tasks/{taskName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.task_name", .Str(req.task_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("taskName", distilled.to_value(req.task_name))], ["contextAccessToken", "refreshToken", "token", "value"], ["contextAccessToken", "refreshToken", "token", "value"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2417,6 +2486,7 @@ pub fn update_token(req: UpdateTokenRequest) -> UpdateTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateToken", method: "Containerregistry/UpdateToken", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/tokens/{tokenName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.token_name", .Str(req.token_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("tokenName", distilled.to_value(req.token_name))], [], ["value"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_token_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2454,6 +2524,7 @@ pub fn update_webhook(req: UpdateWebhookRequest) -> UpdateWebhookResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Containerregistry.UpdateWebhook", method: "Containerregistry/UpdateWebhook", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/webhooks/{webhookName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ContainerRegistry")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.registry_name", .Str(req.registry_name.clone())), ("azure.webhook_name", .Str(req.webhook_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("registryName", distilled.to_value(req.registry_name)), ("webhookName", distilled.to_value(req.webhook_name))], ["customHeaders", "serviceUri"], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_webhook_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

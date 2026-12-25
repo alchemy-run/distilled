@@ -18,6 +18,7 @@ pub fn delete_asset(req: DeleteAssetRequest) -> ()
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Shotstack.DeleteAsset", method: "ShotstackServe/DeleteAsset", system: "shotstack-api", attributes: [("url.template", .Str("/assets/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -36,6 +37,7 @@ pub fn get_asset(req: GetAssetRequest) -> AssetResponse
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetAsset", method: "ShotstackServe/GetAsset", system: "shotstack-api", attributes: [("url.template", .Str("/assets/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<AssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -55,6 +57,7 @@ pub fn get_asset_by_render_id(req: GetAssetByRenderIdRequest) -> AssetRenderResp
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Shotstack.GetAssetByRenderId", method: "ShotstackServe/GetAssetByRenderId", system: "shotstack-api", attributes: [("url.template", .Str("/assets/render/{id}")), ("shotstack.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<AssetRenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn post_serve_asset(req: PostServeAssetRequest) -> TransferResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Shotstack.PostServeAsset", method: "ShotstackServe/PostServeAsset", system: "shotstack-api", attributes: [("url.template", .Str("/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => shotstack.api_match(f) }, { res, mode => distilled.json_body<TransferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail shotstack.api_error(found.id, failure)

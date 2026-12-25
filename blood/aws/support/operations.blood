@@ -50,6 +50,7 @@ pub fn add_attachments_to_set(req: AddAttachmentsToSetRequest) -> AddAttachments
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.AddAttachmentsToSet", method: "Support/AddAttachmentsToSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_attachments_to_set_match(f) }, { res, mode => distilled.json_body<AddAttachmentsToSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +120,7 @@ pub fn add_communication_to_case(req: AddCommunicationToCaseRequest) -> AddCommu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.AddCommunicationToCase", method: "Support/AddCommunicationToCase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_communication_to_case_match(f) }, { res, mode => distilled.json_body<AddCommunicationToCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -166,6 +168,7 @@ pub fn complete_attachment_upload(req: CompleteAttachmentUploadRequest) -> Compl
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.CompleteAttachmentUpload", method: "Support/CompleteAttachmentUpload", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_attachment_upload_match(f) }, { res, mode => distilled.json_body<CompleteAttachmentUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +251,7 @@ pub fn create_case(req: CreateCaseRequest) -> CreateCaseResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.CreateCase", method: "Support/CreateCase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_case_match(f) }, { res, mode => distilled.json_body<CreateCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -307,6 +311,7 @@ pub fn describe_attachment(req: DescribeAttachmentRequest) -> DescribeAttachment
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeAttachment", method: "Support/DescribeAttachment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_attachment_match(f) }, { res, mode => distilled.json_body<DescribeAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -363,6 +368,7 @@ pub fn describe_attachment_upload_status(req: DescribeAttachmentUploadStatusRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeAttachmentUploadStatus", method: "Support/DescribeAttachmentUploadStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_attachment_upload_status_match(f) }, { res, mode => distilled.json_body<DescribeAttachmentUploadStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -435,6 +441,7 @@ pub fn describe_cases(req: DescribeCasesRequest) -> DescribeCasesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeCases", method: "Support/DescribeCases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_cases_match(f) }, { res, mode => distilled.json_body<DescribeCasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +542,7 @@ pub fn describe_communications(req: DescribeCommunicationsRequest) -> DescribeCo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeCommunications", method: "Support/DescribeCommunications", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_communications_match(f) }, { res, mode => distilled.json_body<DescribeCommunicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -622,6 +630,7 @@ pub fn describe_create_case_options(req: DescribeCreateCaseOptionsRequest) -> De
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeCreateCaseOptions", method: "Support/DescribeCreateCaseOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_create_case_options_match(f) }, { res, mode => distilled.json_body<DescribeCreateCaseOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -677,6 +686,7 @@ pub fn describe_services(req: DescribeServicesRequest) -> DescribeServicesRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeServices", method: "Support/DescribeServices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_services_match(f) }, { res, mode => distilled.json_body<DescribeServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +733,7 @@ pub fn describe_severity_levels(req: DescribeSeverityLevelsRequest) -> DescribeS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeSeverityLevels", method: "Support/DescribeSeverityLevels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_severity_levels_match(f) }, { res, mode => distilled.json_body<DescribeSeverityLevelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +785,7 @@ pub fn describe_supported_languages(req: DescribeSupportedLanguagesRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeSupportedLanguages", method: "Support/DescribeSupportedLanguages", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_supported_languages_match(f) }, { res, mode => distilled.json_body<DescribeSupportedLanguagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -830,6 +842,7 @@ pub fn describe_trusted_advisor_check_refresh_statuses(req: DescribeTrustedAdvis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeTrustedAdvisorCheckRefreshStatuses", method: "Support/DescribeTrustedAdvisorCheckRefreshStatuses", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trusted_advisor_check_refresh_statuses_match(f) }, { res, mode => distilled.json_body<DescribeTrustedAdvisorCheckRefreshStatusesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -890,6 +903,7 @@ pub fn describe_trusted_advisor_check_result(req: DescribeTrustedAdvisorCheckRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeTrustedAdvisorCheckResult", method: "Support/DescribeTrustedAdvisorCheckResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trusted_advisor_check_result_match(f) }, { res, mode => distilled.json_body<DescribeTrustedAdvisorCheckResultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -942,6 +956,7 @@ pub fn describe_trusted_advisor_checks(req: DescribeTrustedAdvisorChecksRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeTrustedAdvisorChecks", method: "Support/DescribeTrustedAdvisorChecks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trusted_advisor_checks_match(f) }, { res, mode => distilled.json_body<DescribeTrustedAdvisorChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1021,7 @@ pub fn describe_trusted_advisor_check_summaries(req: DescribeTrustedAdvisorCheck
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.DescribeTrustedAdvisorCheckSummaries", method: "Support/DescribeTrustedAdvisorCheckSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trusted_advisor_check_summaries_match(f) }, { res, mode => distilled.json_body<DescribeTrustedAdvisorCheckSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1056,6 +1072,7 @@ pub fn get_attachment_download_link(req: GetAttachmentDownloadLinkRequest) -> Ge
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.GetAttachmentDownloadLink", method: "Support/GetAttachmentDownloadLink", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attachment_download_link_match(f) }, { res, mode => distilled.json_body<GetAttachmentDownloadLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1137,7 @@ pub fn get_attachment_upload_links(req: GetAttachmentUploadLinksRequest) -> GetA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.GetAttachmentUploadLinks", method: "Support/GetAttachmentUploadLinks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_attachment_upload_links_match(f) }, { res, mode => distilled.json_body<GetAttachmentUploadLinksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1173,6 +1191,7 @@ pub fn refresh_trusted_advisor_check(req: RefreshTrustedAdvisorCheckRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.RefreshTrustedAdvisorCheck", method: "Support/RefreshTrustedAdvisorCheck", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => refresh_trusted_advisor_check_match(f) }, { res, mode => distilled.json_body<RefreshTrustedAdvisorCheckResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1219,6 +1238,7 @@ pub fn resolve_case(req: ResolveCaseRequest) -> ResolveCaseResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Support.ResolveCase", method: "Support/ResolveCase", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resolve_case_match(f) }, { res, mode => distilled.json_body<ResolveCaseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

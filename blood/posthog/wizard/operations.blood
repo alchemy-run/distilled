@@ -30,6 +30,7 @@ pub fn create_wizard_discovery(req: CreateWizardDiscoveryRequest) -> WizardScanR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWizardDiscovery", method: "Wizard/CreateWizardDiscovery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/discovery/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WizardScanResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -64,6 +65,7 @@ pub fn create_wizard_install(req: CreateWizardInstallRequest) -> WizardInstallSt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWizardInstall", method: "Wizard/CreateWizardInstall", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/installs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_wizard_install_match(f) }, { res, mode => distilled.json_body<WizardInstallStart>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -103,6 +105,7 @@ pub fn create_wizard_run(req: CreateWizardRunRequest) -> WizardRun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWizardRun", method: "Wizard/CreateWizardRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_wizard_run_match(f) }, { res, mode => distilled.json_body<WizardRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn create_wizard_runs_app_selection(req: CreateWizardRunsAppSelectionRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWizardRunsAppSelection", method: "Wizard/CreateWizardRunsAppSelection", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/{run_id}/app_selection/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_wizard_runs_app_selection_match(f) }, { res, mode => distilled.json_body<WizardRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +187,7 @@ pub fn create_wizard_session(req: CreateWizardSessionRequest) -> WizardSessionDT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWizardSession", method: "Wizard/CreateWizardSession", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/sessions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_wizard_session_match(f) }, { res, mode => distilled.json_body<WizardSessionDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +210,7 @@ pub fn get_wizard_discovery_detected_source(req: GetWizardDiscoveryDetectedSourc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWizardDiscoveryDetectedSource", method: "Wizard/GetWizardDiscoveryDetectedSource", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/discovery/detected_sources/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("seen_since", distilled.told(req.seen_since))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<WizardDetectedWarehouseSource>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -229,6 +235,7 @@ pub fn get_wizard_install(req: GetWizardInstallRequest) -> WizardInstallStatus
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWizardInstall", method: "Wizard/GetWizardInstall", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/installs/{run_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wizard_install_match(f) }, { res, mode => distilled.json_body<WizardInstallStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +262,7 @@ pub fn get_wizard_run(req: GetWizardRunRequest) -> WizardRun
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWizardRun", method: "Wizard/GetWizardRun", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/{run_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wizard_run_match(f) }, { res, mode => distilled.json_body<WizardRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -283,6 +291,7 @@ pub fn get_wizard_runs_artifacts_content(req: GetWizardRunsArtifactsContentReque
     target.push("/content/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWizardRunsArtifactsContent", method: "Wizard/GetWizardRunsArtifactsContent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/{run_id}/artifacts/{id}/content/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.run_id", .Str(req.run_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("run_id", distilled.to_value(req.run_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wizard_runs_artifacts_content_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -304,6 +313,7 @@ pub fn get_wizard_runs_stream(req: GetWizardRunsStreamRequest) -> ()
     target.push("/stream/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWizardRunsStream", method: "Wizard/GetWizardRunsStream", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/{run_id}/stream/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -323,6 +333,7 @@ pub fn get_wizard_runs_task(req: GetWizardRunsTaskRequest) -> WizardRunTaskList
     target.push("/tasks/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWizardRunsTask", method: "Wizard/GetWizardRunsTask", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/{run_id}/tasks/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WizardRunTaskList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -346,6 +357,7 @@ pub fn get_wizard_session(req: GetWizardSessionRequest) -> WizardSessionDTO
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWizardSession", method: "Wizard/GetWizardSession", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/sessions/{session_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wizard_session_match(f) }, { res, mode => distilled.json_body<WizardSessionDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +384,7 @@ pub fn get_wizard_sessions_latest(req: GetWizardSessionsLatestRequest) -> Wizard
     distilled.push_query(mut target, "workflow_id", req.workflow_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWizardSessionsLatest", method: "Wizard/GetWizardSessionsLatest", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/sessions/latest/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_id", distilled.told(req.skill_id)), ("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WizardSessionDTO>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -397,6 +410,7 @@ pub fn get_wizard_sessions_stream(req: GetWizardSessionsStreamRequest) -> ()
     distilled.push_query(mut target, "workflow_id", req.workflow_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWizardSessionsStream", method: "Wizard/GetWizardSessionsStream", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/sessions/stream/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("skill_id", distilled.told(req.skill_id)), ("workflow_id", distilled.to_value(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -419,6 +433,7 @@ pub fn list_wizard_registry(req: ListWizardRegistryRequest) -> PaginatedWizardPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWizardRegistry", method: "Wizard/ListWizardRegistry", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/registry/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedWizardProgramList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -452,6 +467,7 @@ pub fn list_wizard_runs(req: ListWizardRunsRequest) -> PaginatedWizardRunList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWizardRuns", method: "Wizard/ListWizardRuns", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_after", distilled.told(req.created_after)), ("created_by_id", distilled.told(req.created_by_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedWizardRunList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -481,6 +497,7 @@ pub fn list_wizard_runs_artifacts(req: ListWizardRunsArtifactsRequest) -> Pagina
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWizardRunsArtifacts", method: "Wizard/ListWizardRunsArtifacts", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/{run_id}/artifacts/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("run_id", distilled.to_value(req.run_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_wizard_runs_artifacts_match(f) }, { res, mode => distilled.json_body<PaginatedWizardRunArtifactList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +530,7 @@ pub fn list_wizard_sessions(req: ListWizardSessionsRequest) -> PaginatedWizardSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWizardSessions", method: "Wizard/ListWizardSessions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/sessions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("skill_id", distilled.told(req.skill_id)), ("workflow_id", distilled.told(req.workflow_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedWizardSessionDTOList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -528,6 +546,7 @@ pub fn list_wizard_tool_catalog(req: ListWizardToolCatalogRequest) -> WizardTool
     let target: str = "/api/wizard/tool_catalog/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWizardToolCatalog", method: "Wizard/ListWizardToolCatalog", system: "posthog-api", attributes: [("url.template", .Str("/api/wizard/tool_catalog/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WizardToolCatalog>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -561,6 +580,7 @@ pub fn update_wizard_runs_partial(req: UpdateWizardRunsPartialRequest) -> Wizard
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWizardRunsPartial", method: "Wizard/UpdateWizardRunsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/{run_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_wizard_runs_partial_match(f) }, { res, mode => distilled.json_body<WizardRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -592,6 +612,7 @@ pub fn update_wizard_runs_task(req: UpdateWizardRunsTaskRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateWizardRunsTask", method: "Wizard/UpdateWizardRunsTask", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/wizard/runs/{run_id}/tasks/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

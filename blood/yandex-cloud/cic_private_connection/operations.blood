@@ -29,6 +29,7 @@ pub fn create_private_connection(req: CreatePrivateConnectionRequest) -> CreateP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreatePrivateConnection", method: "PrivateConnectionService/CreatePrivateConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/privateConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreatePrivateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn delete_private_connection(req: DeletePrivateConnectionRequest) -> DeleteP
     distilled.push_label(mut target, "privateConnectionId", req.private_connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeletePrivateConnection", method: "PrivateConnectionService/DeletePrivateConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/privateConnections/{privateConnectionId}")), ("yandex_cloud.private_connection_id", .Str(req.private_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateConnectionId", distilled.to_value(req.private_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePrivateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -61,6 +63,7 @@ pub fn get_private_connection(req: GetPrivateConnectionRequest) -> GetPrivateCon
     distilled.push_label(mut target, "privateConnectionId", req.private_connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPrivateConnection", method: "PrivateConnectionService/GetPrivateConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/privateConnections/{privateConnectionId}")), ("yandex_cloud.private_connection_id", .Str(req.private_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateConnectionId", distilled.to_value(req.private_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPrivateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -83,6 +86,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "PrivateConnectionService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/privateConnections/{privateConnectionId}/operations")), ("yandex_cloud.private_connection_id", .Str(req.private_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateConnectionId", distilled.to_value(req.private_connection_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -143,6 +147,7 @@ pub fn list_private_connections(req: ListPrivateConnectionsRequest) -> ListPriva
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPrivateConnections", method: "PrivateConnectionService/ListPrivateConnections", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/privateConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPrivateConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -199,6 +204,7 @@ pub fn move_private_connection(req: MovePrivateConnectionRequest) -> MovePrivate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MovePrivateConnection", method: "PrivateConnectionService/MovePrivateConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/privateConnections/{privateConnectionId}:move")), ("yandex_cloud.private_connection_id", .Str(req.private_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateConnectionId", distilled.to_value(req.private_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MovePrivateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -222,6 +228,7 @@ pub fn remove_static_route(req: RemoveStaticRouteRequest) -> RemoveStaticRouteRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveStaticRoute", method: "PrivateConnectionService/RemoveStaticRoute", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/privateConnections/{privateConnectionId}:removeStaticRoutes")), ("yandex_cloud.private_connection_id", .Str(req.private_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateConnectionId", distilled.to_value(req.private_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveStaticRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -251,6 +258,7 @@ pub fn update_private_connection(req: UpdatePrivateConnectionRequest) -> UpdateP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdatePrivateConnection", method: "PrivateConnectionService/UpdatePrivateConnection", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/privateConnections/{privateConnectionId}")), ("yandex_cloud.private_connection_id", .Str(req.private_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateConnectionId", distilled.to_value(req.private_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdatePrivateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -274,6 +282,7 @@ pub fn upsert_static_route(req: UpsertStaticRouteRequest) -> UpsertStaticRouteRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpsertStaticRoute", method: "PrivateConnectionService/UpsertStaticRoute", system: "yandex-cloud-api", attributes: [("url.template", .Str("/cic/v1/privateConnections/{privateConnectionId}:upsertStaticRoutes")), ("yandex_cloud.private_connection_id", .Str(req.private_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("privateConnectionId", distilled.to_value(req.private_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpsertStaticRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

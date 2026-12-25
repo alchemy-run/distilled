@@ -49,6 +49,7 @@ pub fn batch_create_certificate_authority_replica(req: BatchCreateCertificateAut
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.BatchCreateCertificateAuthorityReplica", method: "ACMPCA/BatchCreateCertificateAuthorityReplica", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_create_certificate_authority_replica_match(f) }, { res, mode => distilled.json_body<BatchCreateCertificateAuthorityReplicaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -110,6 +111,7 @@ pub fn create_certificate_authority(req: CreateCertificateAuthorityRequest) -> C
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.CreateCertificateAuthority", method: "ACMPCA/CreateCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_authority_match(f) }, { res, mode => distilled.json_body<CreateCertificateAuthorityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +155,7 @@ pub fn create_certificate_authority_association(req: CreateCertificateAuthorityA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.CreateCertificateAuthorityAssociation", method: "ACMPCA/CreateCertificateAuthorityAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_authority_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +212,7 @@ pub fn create_certificate_authority_audit_report(req: CreateCertificateAuthority
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.CreateCertificateAuthorityAuditReport", method: "ACMPCA/CreateCertificateAuthorityAuditReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_authority_audit_report_match(f) }, { res, mode => distilled.json_body<CreateCertificateAuthorityAuditReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +270,7 @@ pub fn create_certificate_authority_replica(req: CreateCertificateAuthorityRepli
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.CreateCertificateAuthorityReplica", method: "ACMPCA/CreateCertificateAuthorityReplica", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_certificate_authority_replica_match(f) }, { res, mode => distilled.json_body<CreateCertificateAuthorityReplicaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +334,7 @@ pub fn create_permission(req: CreatePermissionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.CreatePermission", method: "ACMPCA/CreatePermission", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +407,7 @@ pub fn delete_certificate_authority(req: DeleteCertificateAuthorityRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.DeleteCertificateAuthority", method: "ACMPCA/DeleteCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_authority_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +449,7 @@ pub fn delete_certificate_authority_association(req: DeleteCertificateAuthorityA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.DeleteCertificateAuthorityAssociation", method: "ACMPCA/DeleteCertificateAuthorityAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_certificate_authority_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +505,7 @@ pub fn delete_permission(req: DeletePermissionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.DeletePermission", method: "ACMPCA/DeletePermission", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -560,6 +569,7 @@ pub fn delete_policy(req: DeletePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.DeletePolicy", method: "ACMPCA/DeletePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +622,7 @@ pub fn describe_certificate_authority(req: DescribeCertificateAuthorityRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.DescribeCertificateAuthority", method: "ACMPCA/DescribeCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_certificate_authority_match(f) }, { res, mode => distilled.json_body<DescribeCertificateAuthorityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -654,6 +665,7 @@ pub fn describe_certificate_authority_audit_report(req: DescribeCertificateAutho
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.DescribeCertificateAuthorityAuditReport", method: "ACMPCA/DescribeCertificateAuthorityAuditReport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_certificate_authority_audit_report_match(f) }, { res, mode => distilled.json_body<DescribeCertificateAuthorityAuditReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +712,7 @@ pub fn get_certificate(req: GetCertificateRequest) -> GetCertificateResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.GetCertificate", method: "ACMPCA/GetCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_match(f) }, { res, mode => distilled.json_body<GetCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -740,6 +753,7 @@ pub fn get_certificate_authority_certificate(req: GetCertificateAuthorityCertifi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.GetCertificateAuthorityCertificate", method: "ACMPCA/GetCertificateAuthorityCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_authority_certificate_match(f) }, { res, mode => distilled.json_body<GetCertificateAuthorityCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +798,7 @@ pub fn get_certificate_authority_csr(req: GetCertificateAuthorityCsrRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.GetCertificateAuthorityCsr", method: "ACMPCA/GetCertificateAuthorityCsr", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_certificate_authority_csr_match(f) }, { res, mode => distilled.json_body<GetCertificateAuthorityCsrResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -842,6 +857,7 @@ pub fn get_policy(req: GetPolicyRequest) -> GetPolicyResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.GetPolicy", method: "ACMPCA/GetPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_policy_match(f) }, { res, mode => distilled.json_body<GetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -924,6 +940,7 @@ pub fn import_certificate_authority_certificate(req: ImportCertificateAuthorityC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.ImportCertificateAuthorityCertificate", method: "ACMPCA/ImportCertificateAuthorityCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_certificate_authority_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -985,6 +1002,7 @@ pub fn issue_certificate(req: IssueCertificateRequest) -> IssueCertificateRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.IssueCertificate", method: "ACMPCA/IssueCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => issue_certificate_match(f) }, { res, mode => distilled.json_body<IssueCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1028,6 +1046,7 @@ pub fn list_certificate_authorities(req: ListCertificateAuthoritiesRequest) -> L
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.ListCertificateAuthorities", method: "ACMPCA/ListCertificateAuthorities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificate_authorities_match(f) }, { res, mode => distilled.json_body<ListCertificateAuthoritiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1099,6 +1118,7 @@ pub fn list_certificate_authority_associations(req: ListCertificateAuthorityAsso
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.ListCertificateAuthorityAssociations", method: "ACMPCA/ListCertificateAuthorityAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificate_authority_associations_match(f) }, { res, mode => distilled.json_body<ListCertificateAuthorityAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1175,6 +1195,7 @@ pub fn list_certificate_authority_replicas(req: ListCertificateAuthorityReplicas
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.ListCertificateAuthorityReplicas", method: "ACMPCA/ListCertificateAuthorityReplicas", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_certificate_authority_replicas_match(f) }, { res, mode => distilled.json_body<ListCertificateAuthorityReplicasResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1265,6 +1286,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.ListPermissions", method: "ACMPCA/ListPermissions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<ListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1345,6 +1367,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.ListTags", method: "ACMPCA/ListTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1466,7 @@ pub fn put_policy(req: PutPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.PutPolicy", method: "ACMPCA/PutPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1502,6 +1526,7 @@ pub fn restore_certificate_authority(req: RestoreCertificateAuthorityRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.RestoreCertificateAuthority", method: "ACMPCA/RestoreCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_certificate_authority_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1562,6 +1587,7 @@ pub fn revoke_certificate(req: RevokeCertificateRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.RevokeCertificate", method: "ACMPCA/RevokeCertificate", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1620,6 +1646,7 @@ pub fn tag_certificate_authority(req: TagCertificateAuthorityRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.TagCertificateAuthority", method: "ACMPCA/TagCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_certificate_authority_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1693,7 @@ pub fn untag_certificate_authority(req: UntagCertificateAuthorityRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.UntagCertificateAuthority", method: "ACMPCA/UntagCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_certificate_authority_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1715,6 +1743,7 @@ pub fn update_certificate_authority(req: UpdateCertificateAuthorityRequest) -> (
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ACMPCA.UpdateCertificateAuthority", method: "ACMPCA/UpdateCertificateAuthority", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_certificate_authority_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

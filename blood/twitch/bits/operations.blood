@@ -44,6 +44,7 @@ pub fn create_custom_power_up(req: CreateCustomPowerUpRequest) -> CreateCustomPo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.CreateCustomPowerUp", method: "Bits/CreateCustomPowerUp", system: "twitch-api", attributes: [("url.template", .Str("/bits/custom_power_ups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateCustomPowerUpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -69,6 +70,7 @@ pub fn delete_custom_power_up(req: DeleteCustomPowerUpRequest) -> ()
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.DeleteCustomPowerUp", method: "Bits/DeleteCustomPowerUp", system: "twitch-api", attributes: [("url.template", .Str("/bits/custom_power_ups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -99,6 +101,7 @@ pub fn get_bits_leaderboard(req: GetBitsLeaderboardRequest) -> GetBitsLeaderboar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetBitsLeaderboard", method: "Bits/GetBitsLeaderboard", system: "twitch-api", attributes: [("url.template", .Str("/bits/leaderboard"))] })
+    if distilled.Telemetry.verbose() { op.tell([("count", distilled.told(req.count)), ("period", distilled.told(req.period)), ("started_at", distilled.told(req.started_at)), ("user_id", distilled.told(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetBitsLeaderboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -121,6 +124,7 @@ pub fn get_cheermotes(req: GetCheermotesRequest) -> GetCheermotesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetCheermotes", method: "Bits/GetCheermotes", system: "twitch-api", attributes: [("url.template", .Str("/bits/cheermotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.told(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetCheermotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -151,6 +155,7 @@ pub fn get_custom_power_up(req: GetCustomPowerUpRequest) -> GetCustomPowerUpResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetCustomPowerUp", method: "Bits/GetCustomPowerUp", system: "twitch-api", attributes: [("url.template", .Str("/bits/custom_power_ups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("id", distilled.told(req.id)), ("only_manageable_rewards", distilled.told(req.only_manageable_rewards))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetCustomPowerUpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -179,6 +184,7 @@ pub fn get_extension_transactions(req: GetExtensionTransactionsRequest) -> GetEx
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetExtensionTransactions", method: "Bits/GetExtensionTransactions", system: "twitch-api", attributes: [("url.template", .Str("/extensions/transactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("extension_id", distilled.to_value(req.extension_id)), ("id", distilled.told(req.id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetExtensionTransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -256,6 +262,7 @@ pub fn update_custom_power_up(req: UpdateCustomPowerUpRequest) -> UpdateCustomPo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.UpdateCustomPowerUp", method: "Bits/UpdateCustomPowerUp", system: "twitch-api", attributes: [("url.template", .Str("/bits/custom_power_ups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<UpdateCustomPowerUpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

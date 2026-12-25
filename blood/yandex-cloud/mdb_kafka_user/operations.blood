@@ -23,6 +23,7 @@ pub fn create_user(req: CreateUserRequest) -> CreateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateUser", method: "UserService/CreateUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/users")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn delete_user(req: DeleteUserRequest) -> DeleteUserResponse
     distilled.push_label(mut target, "userName", req.user_name)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteUser", method: "UserService/DeleteUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/users/{userName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("userName", distilled.to_value(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -58,6 +60,7 @@ pub fn get_user(req: GetUserRequest) -> GetUserResponse
     distilled.push_label(mut target, "userName", req.user_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetUser", method: "UserService/GetUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/users/{userName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("userName", distilled.to_value(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -82,6 +85,7 @@ pub fn grant_permission(req: GrantPermissionRequest) -> GrantPermissionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.GrantPermission", method: "UserService/GrantPermission", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/users/{userName}:grantPermission")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("userName", distilled.to_value(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GrantPermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -104,6 +108,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListUsers", method: "UserService/ListUsers", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/users")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -162,6 +167,7 @@ pub fn revoke_permission(req: RevokePermissionRequest) -> RevokePermissionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RevokePermission", method: "UserService/RevokePermission", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/users/{userName}:revokePermission")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("userName", distilled.to_value(req.user_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RevokePermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -187,6 +193,7 @@ pub fn update_user(req: UpdateUserRequest) -> UpdateUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateUser", method: "UserService/UpdateUser", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-kafka/v1/clusters/{clusterId}/users/{userName}")), ("yandex_cloud.cluster_id", .Str(req.cluster_id.clone())), ("yandex_cloud.user_name", .Str(req.user_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("clusterId", distilled.to_value(req.cluster_id)), ("userName", distilled.to_value(req.user_name))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

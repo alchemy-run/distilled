@@ -27,6 +27,7 @@ pub fn get_ad_schedule(req: GetAdScheduleRequest) -> GetAdScheduleResponse
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetAdSchedule", method: "Ads/GetAdSchedule", system: "twitch-api", attributes: [("url.template", .Str("/channels/ads"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetAdScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn snooze_next_ad(req: SnoozeNextAdRequest) -> SnoozeNextAdResponse
     distilled.push_query(mut target, "broadcaster_id", req.broadcaster_id)
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Twitch.SnoozeNextAd", method: "Ads/SnoozeNextAd", system: "twitch-api", attributes: [("url.template", .Str("/channels/ads/schedule/snooze"))] })
+    if distilled.Telemetry.verbose() { op.tell([("broadcaster_id", distilled.to_value(req.broadcaster_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<SnoozeNextAdResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn start_commercial(req: StartCommercialRequest) -> StartCommercialResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.StartCommercial", method: "Ads/StartCommercial", system: "twitch-api", attributes: [("url.template", .Str("/channels/commercial"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<StartCommercialResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

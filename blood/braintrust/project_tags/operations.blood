@@ -33,6 +33,7 @@ pub fn create_project_tag(req: CreateProjectTagRequest) -> ProjectTag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.CreateProjectTag", method: "ProjectTags/CreateProjectTag", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_tag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_tag_match(f) }, { res, mode => distilled.json_body<ProjectTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -59,6 +60,7 @@ pub fn delete_project_tag(req: DeleteProjectTagRequest) -> ProjectTag
     distilled.push_label(mut target, "project_tag_id", req.project_tag_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Braintrust.DeleteProjectTag", method: "ProjectTags/DeleteProjectTag", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_tag/{project_tag_id}")), ("braintrust.project_tag_id", .Str(req.project_tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_tag_id", distilled.to_value(req.project_tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_tag_match(f) }, { res, mode => distilled.json_body<ProjectTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -109,6 +111,7 @@ pub fn get_project_tag(req: GetProjectTagRequest) -> GetProjectTagResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetProjectTag", method: "ProjectTags/GetProjectTag", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_tag"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("starting_after", distilled.told(req.starting_after)), ("ending_before", distilled.told(req.ending_before)), ("ids", distilled.told(req.ids)), ("project_tag_name", distilled.told(req.project_tag_name)), ("project_name", distilled.told(req.project_name)), ("project_id", distilled.told(req.project_id)), ("org_name", distilled.told(req.org_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_tag_match(f) }, { res, mode => distilled.json_body<GetProjectTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn get_project_tag_by_project_tag_id(req: GetProjectTagByProjectTagIdRequest
     distilled.push_label(mut target, "project_tag_id", req.project_tag_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Braintrust.GetProjectTagByProjectTagId", method: "ProjectTags/GetProjectTagByProjectTagId", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_tag/{project_tag_id}")), ("braintrust.project_tag_id", .Str(req.project_tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_tag_id", distilled.to_value(req.project_tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_tag_by_project_tag_id_match(f) }, { res, mode => distilled.json_body<ProjectTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -205,6 +209,7 @@ pub fn put_project_tag(req: PutProjectTagRequest) -> ProjectTag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.PutProjectTag", method: "ProjectTags/PutProjectTag", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_tag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_tag_match(f) }, { res, mode => distilled.json_body<ProjectTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -241,6 +246,7 @@ pub fn update_project_tag(req: UpdateProjectTagRequest) -> ProjectTag
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Braintrust.UpdateProjectTag", method: "ProjectTags/UpdateProjectTag", system: "braintrust-api", attributes: [("url.template", .Str("/v1/project_tag/{project_tag_id}")), ("braintrust.project_tag_id", .Str(req.project_tag_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_tag_id", distilled.to_value(req.project_tag_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_project_tag_match(f) }, { res, mode => distilled.json_body<ProjectTag>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

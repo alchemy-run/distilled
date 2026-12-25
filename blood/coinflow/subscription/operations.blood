@@ -20,6 +20,7 @@ pub fn cancel_customer_subscription(req: CancelCustomerSubscriptionRequest) -> (
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Patch, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.CancelCustomerSubscription", method: "Subscription/CancelCustomerSubscription", system: "coinflow-api", attributes: [("url.template", .Str("/subscription/{merchantId}/subscribers/{subscriptionId}")), ("coinflow.merchant_id", .Str(req.merchant_id.clone())), ("coinflow.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("merchantId", distilled.to_value(req.merchant_id)), ("subscriptionId", distilled.to_value(req.subscription_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn create_subscription_ach(req: CreateSubscriptionAchRequest) -> str
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Coinflow.CreateSubscriptionAch", method: "Subscription/CreateSubscriptionAch", system: "coinflow-api", attributes: [("url.template", .Str("/subscription/{merchantId}/subscribers/ach")), ("coinflow.merchant_id", .Str(req.merchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("merchantId", distilled.to_value(req.merchant_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["jwtToken", "paymentToken", "token", "x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_ach_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn create_subscription_card(req: CreateSubscriptionCardRequest) -> str
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Coinflow.CreateSubscriptionCard", method: "Subscription/CreateSubscriptionCard", system: "coinflow-api", attributes: [("url.template", .Str("/subscription/{merchantId}/subscribers/card")), ("coinflow.merchant_id", .Str(req.merchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("merchantId", distilled.to_value(req.merchant_id)), ("x-device-id", distilled.told(req.x_device_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["cardToken", "jwtToken", "paymentToken", "x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -139,6 +142,7 @@ pub fn create_subscription_token(req: CreateSubscriptionTokenRequest) -> str
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "*/*" }
     let op = described(distilled.Operation { name: "Coinflow.CreateSubscriptionToken", method: "Subscription/CreateSubscriptionToken", system: "coinflow-api", attributes: [("url.template", .Str("/subscription/{merchantId}/subscribers/token")), ("coinflow.merchant_id", .Str(req.merchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("merchantId", distilled.to_value(req.merchant_id)), ("x-device-id", distilled.told(req.x_device_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["jwtToken", "paymentToken", "token", "x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => create_subscription_token_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +164,7 @@ pub fn get_available_plans(req: GetAvailablePlansRequest) -> Vec<SubscriptionPla
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetAvailablePlans", method: "Subscription/GetAvailablePlans", system: "coinflow-api", attributes: [("url.template", .Str("/subscription/{merchantId}/plans")), ("coinflow.merchant_id", .Str(req.merchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("merchantId", distilled.to_value(req.merchant_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<SubscriptionPlan>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -178,6 +183,7 @@ pub fn get_customer_subscriptions(req: GetCustomerSubscriptionsRequest) -> Vec<S
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetCustomerSubscriptions", method: "Subscription/GetCustomerSubscriptions", system: "coinflow-api", attributes: [("url.template", .Str("/subscription/{merchantId}/subscribers")), ("coinflow.merchant_id", .Str(req.merchant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("merchantId", distilled.to_value(req.merchant_id)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<SubscriptionDisplay>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -197,6 +203,7 @@ pub fn get_plan(req: GetPlanRequest) -> SubscriptionPlan
     headers.push(("x-coinflow-auth-session-key", "${req.auth_session_key.expose()}".clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.GetPlan", method: "Subscription/GetPlan", system: "coinflow-api", attributes: [("url.template", .Str("/subscription/{merchantId}/plans/{code}")), ("coinflow.merchant_id", .Str(req.merchant_id.clone())), ("coinflow.code", .Str(req.code.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("merchantId", distilled.to_value(req.merchant_id)), ("code", distilled.to_value(req.code)), ("x-coinflow-auth-session-key", distilled.told_secret(true))], ["x-coinflow-auth-session-key"], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<SubscriptionPlan>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

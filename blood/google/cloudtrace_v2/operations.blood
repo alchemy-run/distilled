@@ -35,6 +35,7 @@ pub fn batch_write_projects_traces(req: BatchWriteProjectsTracesRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudtrace.BatchWriteProjectsTraces", method: "cloudtrace/BatchWriteProjectsTraces", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudtrace")), ("url.template", .Str("v2/{+name}/traces:batchWrite")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(100), cap_ms: .Some(30000), factor: .Some(2.00) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_write_projects_traces_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -85,6 +86,7 @@ pub fn create_span_projects_traces_spans(req: CreateSpanProjectsTracesSpansReque
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudtrace.CreateSpanProjectsTracesSpans", method: "cloudtrace/CreateSpanProjectsTracesSpans", system: "gcp-api", attributes: [("gcp.client.service", .Str("cloudtrace")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { base_ms: .Some(100), cap_ms: .Some(1000), factor: .Some(1.20) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_span_projects_traces_spans_match(f) }, { res, mode => distilled.json_body<Span>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -21,6 +21,7 @@ pub fn get_webhook_controller_app_portal_access(req: GetWebhookControllerAppPort
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetWebhookControllerAppPortalAccess", method: "Webhooks/GetWebhookControllerAppPortalAccess", system: "daytona-api", attributes: [("url.template", .Str("/webhooks/organizations/{organizationId}/app-portal-access")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<WebhookAppPortalAccess>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn get_webhook_controller_initialization_status(req: GetWebhookControllerIni
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Daytona.GetWebhookControllerInitializationStatus", method: "Webhooks/GetWebhookControllerInitializationStatus", system: "daytona-api", attributes: [("url.template", .Str("/webhooks/organizations/{organizationId}/initialization-status")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_webhook_controller_initialization_status_match(f) }, { res, mode => distilled.json_body<WebhookInitializationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +71,7 @@ pub fn refresh_webhook_controller_endpoints(req: RefreshWebhookControllerEndpoin
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.RefreshWebhookControllerEndpoints", method: "Webhooks/RefreshWebhookControllerEndpoints", system: "daytona-api", attributes: [("url.template", .Str("/webhooks/organizations/{organizationId}/refresh-endpoints")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn webhook_controller_initialize_webhooks(req: WebhookControllerInitializeWe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Daytona.WebhookControllerInitializeWebhooks", method: "Webhooks/WebhookControllerInitializeWebhooks", system: "daytona-api", attributes: [("url.template", .Str("/webhooks/organizations/{organizationId}/initialize")), ("daytona.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("X-Daytona-Organization-ID", distilled.told(req.x_daytona_organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona.api_match(f) }, { res, mode => distilled.json_body<WebhookInitializationStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona.api_error(found.id, failure)

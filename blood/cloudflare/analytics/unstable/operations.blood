@@ -27,6 +27,7 @@ pub fn create_query_data_security_content_finding_top_n(req: CreateQueryDataSecu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQueryDataSecurityContentFindingTopN", method: "Analytics/CreateQueryDataSecurityContentFindingTopN", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics/query/data-security/content-findings/top-n")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Map<str, std.json.Value>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn create_query_data_security_finding_summary(req: CreateQueryDataSecurityFi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQueryDataSecurityFindingSummary", method: "Analytics/CreateQueryDataSecurityFindingSummary", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics/query/data-security/findings/summary")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQueryDataSecurityFindingSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn create_query_data_security_finding_timeseries(req: CreateQueryDataSecurit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQueryDataSecurityFindingTimeseries", method: "Analytics/CreateQueryDataSecurityFindingTimeseries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics/query/data-security/findings/timeseries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQueryDataSecurityFindingTimeseriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -105,6 +108,7 @@ pub fn create_query_summary(req: CreateQuerySummaryRequest) -> CreateQuerySummar
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQuerySummary", method: "Analytics/CreateQuerySummary", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics/query/{dataset}/summary")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dataset", .Str(req.dataset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dataset", distilled.to_value(req.dataset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQuerySummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn create_query_timeseries(req: CreateQueryTimeseriesRequest) -> CreateQuery
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQueryTimeseries", method: "Analytics/CreateQueryTimeseries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics/query/{dataset}/timeseries")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dataset", .Str(req.dataset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dataset", distilled.to_value(req.dataset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateQueryTimeseriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -167,6 +172,7 @@ pub fn create_query_top_n(req: CreateQueryTopNRequest) -> Option<Vec<Map<str, st
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateQueryTopN", method: "Analytics/CreateQueryTopN", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics/query/{dataset}/top-n")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.dataset", .Str(req.dataset.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("dataset", distilled.to_value(req.dataset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<Map<str, std.json.Value>>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -187,6 +193,7 @@ pub fn get_sql_account(req: GetSqlAccountRequest) -> Option<GetSqlAccountRespons
     distilled.push_query(mut target, "query", req.query)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSqlAccount", method: "Analytics/GetSqlAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics/sql")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("query", distilled.to_value(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<GetSqlAccountResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -222,6 +229,7 @@ pub fn get_sql_account_introspection(req: GetSqlAccountIntrospectionRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSqlAccountIntrospection", method: "Analytics/GetSqlAccountIntrospection", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics/sql/introspection")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("include_columns", distilled.told(req.include_columns)), ("include_custom_attributes", distilled.told(req.include_custom_attributes)), ("include_attributes", distilled.told(req.include_attributes)), ("include_wae", distilled.told(req.include_wae)), ("include_lex", distilled.told(req.include_lex)), ("dataset_name", distilled.told(req.dataset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSqlAccountIntrospectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -251,6 +259,7 @@ pub fn post_sql_account(req: PostSqlAccountRequest) -> Option<PostSqlAccountResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PostSqlAccount", method: "Analytics/PostSqlAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/analytics/sql")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<PostSqlAccountResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

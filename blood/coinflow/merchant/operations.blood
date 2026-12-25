@@ -17,6 +17,7 @@ pub fn accept_chargeback(req: AcceptChargebackRequest) -> MerchantAcceptChargeba
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinflow.AcceptChargeback", method: "Merchant/AcceptChargeback", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/chargebacks/{paymentId}/accept")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<MerchantAcceptChargebackResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn activate_passive_deposit_address(req: ActivatePassiveDepositAddressReques
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.ActivatePassiveDepositAddress", method: "Merchant/ActivatePassiveDepositAddress", system: "coinflow-api", attributes: [("url.template", .Str("/withdraw/crypto-deposit-address/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-user-id", distilled.to_value(req.auth_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<PassiveDepositAddressStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -72,6 +74,7 @@ pub fn batch_refund_payments(req: BatchRefundPaymentsRequest) -> BatchRefundResp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.BatchRefundPayments", method: "Merchant/BatchRefundPayments", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/payments/refunds/batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<BatchRefundResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn block_marketplace_seller(req: BlockMarketplaceSellerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.BlockMarketplaceSeller", method: "Merchant/BlockMarketplaceSeller", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/block-seller"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -118,6 +122,7 @@ pub fn block_or_unblock_withdrawer(req: BlockOrUnblockWithdrawerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.BlockOrUnblockWithdrawer", method: "Merchant/BlockOrUnblockWithdrawer", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/block-withdrawer/{withdrawerId}")), ("coinflow.withdrawer_id", .Str(req.withdrawer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("withdrawerId", distilled.to_value(req.withdrawer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -147,6 +152,7 @@ pub fn create_crypto_withdraw_deposit(req: CreateCryptoWithdrawDepositRequest) -
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateCryptoWithdrawDeposit", method: "Merchant/CreateCryptoWithdrawDeposit", system: "coinflow-api", attributes: [("url.template", .Str("/withdraw/crypto-deposit-address"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-user-id", distilled.to_value(req.auth_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<CryptoWithdrawDepositResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -169,6 +175,7 @@ pub fn create_export(req: CreateExportRequest) -> IExport
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.CreateExport", method: "Merchant/CreateExport", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["apiKey", "nmiApiKey", "password", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<IExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn deactivate_passive_deposit_address(req: DeactivatePassiveDepositAddressRe
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Coinflow.DeactivatePassiveDepositAddress", method: "Merchant/DeactivatePassiveDepositAddress", system: "coinflow-api", attributes: [("url.template", .Str("/withdraw/crypto-deposit-address/deactivate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-user-id", distilled.to_value(req.auth_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<PassiveDepositAddressStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -207,6 +215,7 @@ pub fn delete_export(req: DeleteExportRequest) -> ()
     distilled.push_label(mut target, "exportId", req.export_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Coinflow.DeleteExport", method: "Merchant/DeleteExport", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/exports/{exportId}")), ("coinflow.export_id", .Str(req.export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("exportId", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -233,6 +242,7 @@ pub fn do_payout(req: DoPayoutRequest) -> GetWithdrawTransactionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.DoPayout", method: "Merchant/DoPayout", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdraws/payout"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<GetWithdrawTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -267,6 +277,7 @@ pub fn edit_merchant(req: EditMerchantRequest) -> ExternalMerchantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.EditMerchant", method: "Merchant/EditMerchant", system: "coinflow-api", attributes: [("url.template", .Str("/merchant"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<ExternalMerchantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -284,6 +295,7 @@ pub fn fail_payment(req: FailPaymentRequest) -> ()
     target.push("/fail")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Coinflow.FailPayment", method: "Merchant/FailPayment", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/payments/{paymentId}/fail")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -307,6 +319,7 @@ pub fn get_ach_return_rate(req: GetAchReturnRateRequest) -> AchReturnRate
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetAchReturnRate", method: "Merchant/GetAchReturnRate", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/chargebacks/ach-return-rate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("timezone", distilled.told(req.timezone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<AchReturnRate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -348,6 +361,7 @@ pub fn get_ach_returns(req: GetAchReturnsRequest) -> Vec<PaymentListResponse>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetAchReturns", method: "Merchant/GetAchReturns", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/payments/ach-returns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("pageSize", distilled.told(req.page_size)), ("page", distilled.told(req.page)), ("search", distilled.told(req.search)), ("sortBy", distilled.told(req.sort_by)), ("sortDirection", distilled.told(req.sort_direction)), ("protection", distilled.told(req.protection)), ("merchantId", distilled.told(req.merchant_id))], [], ["credentialValue", "paymentToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<PaymentListResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -413,6 +427,7 @@ pub fn get_all_chargebacks(req: GetAllChargebacksRequest) -> Vec<AllChargebackRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetAllChargebacks", method: "Merchant/GetAllChargebacks", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/chargebacks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("status", distilled.told(req.status)), ("search", distilled.told(req.search)), ("sortBy", distilled.told(req.sort_by)), ("sortDirection", distilled.told(req.sort_direction)), ("responded", distilled.told(req.responded)), ("discrepancy", distilled.told(req.discrepancy)), ("processor", distilled.told(req.processor)), ("protection", distilled.told(req.protection)), ("threeDSecure", distilled.told(req.three_d_secure)), ("merchantId", distilled.told(req.merchant_id)), ("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("reasonCode", distilled.told(req.reason_code)), ("method", distilled.told(req.method)), ("excludeMethod", distilled.told(req.exclude_method))], [], ["apiKey", "credentialValue", "destinationSettlementToken", "nmiApiKey", "password", "paymentToken", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<AllChargebackResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -481,6 +496,7 @@ pub fn get_all_payments(req: GetAllPaymentsRequest) -> Vec<PaymentListResponse>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetAllPayments", method: "Merchant/GetAllPayments", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/payments"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("status", distilled.told(req.status)), ("search", distilled.told(req.search)), ("sortBy", distilled.told(req.sort_by)), ("sortDirection", distilled.told(req.sort_direction)), ("method", distilled.told(req.method)), ("processor", distilled.told(req.processor)), ("protection", distilled.told(req.protection)), ("merchantId", distilled.told(req.merchant_id)), ("amount", distilled.told(req.amount)), ("authCode", distilled.told(req.auth_code)), ("cardType", distilled.told(req.card_type)), ("last4", distilled.told(req.last4)), ("paymentId", distilled.told(req.payment_id)), ("customer", distilled.told(req.customer))], [], ["credentialValue", "paymentToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<PaymentListResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -525,6 +541,7 @@ pub fn get_all_webhooks(req: GetAllWebhooksRequest) -> Vec<WebhookDisplay>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetAllWebhooks", method: "Merchant/GetAllWebhooks", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/webhooks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("responseCode", distilled.told(req.response_code)), ("search", distilled.told(req.search)), ("eventType", distilled.told(req.event_type)), ("merchantId", distilled.told(req.merchant_id)), ("startDate", distilled.told(req.start_date)), ("endDate", distilled.told(req.end_date)), ("transactionId", distilled.told(req.transaction_id)), ("status", distilled.told(req.status))], [], ["apiKey", "bankAccountToken", "cardToken", "nmiApiKey", "password", "paymentMethodToken", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<WebhookDisplay>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -575,6 +592,7 @@ pub fn get_all_withdraws(req: GetAllWithdrawsRequest) -> Vec<WithdrawalResponse>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetAllWithdraws", method: "Merchant/GetAllWithdraws", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdraws"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("page", distilled.told(req.page)), ("status", distilled.told(req.status)), ("search", distilled.told(req.search)), ("sortBy", distilled.told(req.sort_by)), ("sortDirection", distilled.told(req.sort_direction)), ("speed", distilled.told(req.speed)), ("merchantId", distilled.told(req.merchant_id)), ("limit", distilled.told(req.limit)), ("bankSettlementsOnly", distilled.told(req.bank_settlements_only)), ("type", distilled.told(req.r#type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<WithdrawalResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -590,6 +608,7 @@ pub fn get_chargeback(req: GetChargebackRequest) -> MerchantGetChargebackRespons
     distilled.push_label(mut target, "paymentId", req.payment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetChargeback", method: "Merchant/GetChargeback", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/chargebacks/{paymentId}")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], ["credentialValue", "paymentToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<MerchantGetChargebackResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -613,6 +632,7 @@ pub fn get_chargeback_analytics_summary(req: GetChargebackAnalyticsSummaryReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetChargebackAnalyticsSummary", method: "Merchant/GetChargebackAnalyticsSummary", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/chargebacks/analytics/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("since", distilled.told(req.since)), ("until", distilled.told(req.until)), ("timezone", distilled.told(req.timezone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<ChargebackAnalyticsSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -629,6 +649,7 @@ pub fn get_chargeback_response_draft(req: GetChargebackResponseDraftRequest) -> 
     target.push("/draft")
     let call = distilled.Call { method: http.Method.Get, target, accept: "*/*" }
     let op = described(distilled.Operation { name: "Coinflow.GetChargebackResponseDraft", method: "Merchant/GetChargebackResponseDraft", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/chargebacks/{paymentId}/draft")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -646,6 +667,7 @@ pub fn get_crypto_payout_tokens(req: GetCryptoPayoutTokensRequest) -> CryptoPayo
     let target: str = "/merchant/withdraws/payout/crypto/tokens"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetCryptoPayoutTokens", method: "Merchant/GetCryptoPayoutTokens", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdraws/payout/crypto/tokens"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<CryptoPayoutTokensResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -684,6 +706,7 @@ pub fn get_customer_accounts(req: GetCustomerAccountsRequest) -> Vec<CustomerRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetCustomerAccounts", method: "Merchant/GetCustomerAccounts", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/customers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("page", distilled.told(req.page)), ("blocked", distilled.told(req.blocked)), ("search", distilled.told(req.search)), ("sortBy", distilled.told(req.sort_by)), ("sortDirection", distilled.told(req.sort_direction)), ("protection", distilled.told(req.protection)), ("merchantId", distilled.told(req.merchant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<CustomerResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -710,6 +733,7 @@ pub fn get_delegated_crypto_payout_quote(req: GetDelegatedCryptoPayoutQuoteReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.GetDelegatedCryptoPayoutQuote", method: "Merchant/GetDelegatedCryptoPayoutQuote", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdraws/payout/delegated/quote/crypto"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<DelegatedCryptoPayoutQuote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -735,6 +759,7 @@ pub fn get_delegated_payout_quote(req: GetDelegatedPayoutQuoteRequest) -> Delega
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.GetDelegatedPayoutQuote", method: "Merchant/GetDelegatedPayoutQuote", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdraws/payout/delegated/quote"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<DelegatedPayoutQuote>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -750,6 +775,7 @@ pub fn get_enhanced_tx_information(req: GetEnhancedTxInformationRequest) -> Merc
     distilled.push_label(mut target, "paymentId", req.payment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetEnhancedTxInformation", method: "Merchant/GetEnhancedTxInformation", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/payments/enhanced/{paymentId}")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<MerchantGetEnhancedTxInformationResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -765,6 +791,7 @@ pub fn get_export(req: GetExportRequest) -> IExport
     distilled.push_label(mut target, "exportId", req.export_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetExport", method: "Merchant/GetExport", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/exports/{exportId}")), ("coinflow.export_id", .Str(req.export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("exportId", distilled.to_value(req.export_id))], [], ["apiKey", "nmiApiKey", "password", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<IExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -781,6 +808,7 @@ pub fn get_export_download_url(req: GetExportDownloadUrlRequest) -> ExportDownlo
     target.push("/download")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetExportDownloadUrl", method: "Merchant/GetExportDownloadUrl", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/exports/{exportId}/download")), ("coinflow.export_id", .Str(req.export_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("exportId", distilled.to_value(req.export_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<ExportDownloadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -796,6 +824,7 @@ pub fn get_job_status(req: GetJobStatusRequest) -> JobStatusResponse
     distilled.push_label(mut target, "jobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetJobStatus", method: "Merchant/GetJobStatus", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/credits/status/{jobId}")), ("coinflow.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<JobStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -810,6 +839,7 @@ pub fn get_merchant_v2(req: GetMerchantV2Request) -> MerchantGetMerchantV2Respon
     let target: str = "/merchant/v2"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetMerchantV2", method: "Merchant/GetMerchantV2", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<MerchantGetMerchantV2Response200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -828,6 +858,7 @@ pub fn get_payment_by_id(req: GetPaymentByIdRequest) -> PaymentWithEnhancedRespo
     distilled.push_label(mut target, "paymentId", req.payment_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetPaymentById", method: "Merchant/GetPaymentById", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/payments/{paymentId}")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], ["credentialValue", "paymentToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<PaymentWithEnhancedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -842,6 +873,7 @@ pub fn get_payout_balance(req: GetPayoutBalanceRequest) -> MerchantGetPayoutBala
     let target: str = "/merchant/withdraws/payout/balance"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetPayoutBalance", method: "Merchant/GetPayoutBalance", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdraws/payout/balance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<MerchantGetPayoutBalanceResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -856,6 +888,7 @@ pub fn get_submerchants_for_merchant(req: GetSubmerchantsForMerchantRequest) -> 
     let target: str = "/merchant/submerchants"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetSubmerchantsForMerchant", method: "Merchant/GetSubmerchantsForMerchant", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/submerchants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<str>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -870,6 +903,7 @@ pub fn get_supported_chains(req: GetSupportedChainsRequest) -> GetSupportedChain
     let target: str = "/withdraw/crypto-deposit-address"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetSupportedChains", method: "Merchant/GetSupportedChains", system: "coinflow-api", attributes: [("url.template", .Str("/withdraw/crypto-deposit-address"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<GetSupportedChainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -884,6 +918,7 @@ pub fn get_url_whitelist_requests(req: GetUrlWhitelistRequestsRequest) -> Mercha
     let target: str = "/merchant/url-whitelist-requests"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetUrlWhitelistRequests", method: "Merchant/GetUrlWhitelistRequests", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/url-whitelist-requests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<MerchantGetUrlWhitelistRequestsResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -905,6 +940,7 @@ pub fn get_withdrawal(req: GetWithdrawalRequest) -> MerchantGetWithdrawalRespons
     distilled.push_label(mut target, "withdrawalId", req.withdrawal_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetWithdrawal", method: "Merchant/GetWithdrawal", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdraws/{withdrawalId}")), ("coinflow.withdrawal_id", .Str(req.withdrawal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("withdrawalId", distilled.to_value(req.withdrawal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_withdrawal_match(f) }, { res, mode => distilled.json_body<MerchantGetWithdrawalResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -931,6 +967,7 @@ pub fn get_withdrawers(req: GetWithdrawersRequest) -> Vec<WithdrawerResponse>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.GetWithdrawers", method: "Merchant/GetWithdrawers", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdrawers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("blocked", distilled.told(req.blocked)), ("search", distilled.told(req.search)), ("merchantId", distilled.told(req.merchant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<WithdrawerResponse>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -960,6 +997,7 @@ pub fn list_exports(req: ListExportsRequest) -> Vec<IExport>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.ListExports", method: "Merchant/ListExports", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/exports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("page", distilled.told(req.page)), ("limit", distilled.told(req.limit)), ("search", distilled.told(req.search)), ("sortBy", distilled.told(req.sort_by)), ("sortDirection", distilled.told(req.sort_direction))], [], ["apiKey", "nmiApiKey", "password", "plaidAccessToken", "secret", "sessionToken", "shareToken", "token"], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<Vec<IExport>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -978,6 +1016,7 @@ pub fn list_passive_deposit_addresses(req: ListPassiveDepositAddressesRequest) -
     headers.push(("x-coinflow-auth-user-id", req.auth_user_id.clone()))
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Coinflow.ListPassiveDepositAddresses", method: "Merchant/ListPassiveDepositAddresses", system: "coinflow-api", attributes: [("url.template", .Str("/withdraw/crypto-deposit-address/passive"))] })
+    if distilled.Telemetry.verbose() { op.tell([("x-coinflow-auth-user-id", distilled.to_value(req.auth_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<PassiveDepositAddressListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1001,6 +1040,7 @@ pub fn mint_credits(req: MintCreditsRequest) -> MerchantMintCreditsResponse200
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.MintCredits", method: "Merchant/MintCredits", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/credits/mint"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<MerchantMintCreditsResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1024,6 +1064,7 @@ pub fn override_chargeback_protection(req: OverrideChargebackProtectionRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.OverrideChargebackProtection", method: "Merchant/OverrideChargebackProtection", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/{customerId}/protection")), ("coinflow.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1054,6 +1095,7 @@ pub fn payout_from_delegated_settlement_wallet(req: PayoutFromDelegatedSettlemen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.PayoutFromDelegatedSettlementWallet", method: "Merchant/PayoutFromDelegatedSettlementWallet", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdraws/payout/delegated"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => payout_from_delegated_settlement_wallet_match(f) }, { res, mode => distilled.json_body<DelegatedPayoutResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1128,7 @@ pub fn refund_payment(req: RefundPaymentRequest) -> MerchantRefundPaymentRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.RefundPayment", method: "Merchant/RefundPayment", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/payments/{paymentId}/refund")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<MerchantRefundPaymentResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1106,6 +1149,7 @@ pub fn refund_quote(req: RefundQuoteRequest) -> RefundTotals
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Coinflow.RefundQuote", method: "Merchant/RefundQuote", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/payments/{paymentId}/refund-quote")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id)), ("partialAmount", distilled.told(req.partial_amount))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<RefundTotals>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1127,6 +1171,7 @@ pub fn request_program_approval(req: RequestProgramApprovalRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.RequestProgramApproval", method: "Merchant/RequestProgramApproval", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/program"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1149,6 +1194,7 @@ pub fn request_url_whitelist(req: RequestUrlWhitelistRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.RequestUrlWhitelist", method: "Merchant/RequestUrlWhitelist", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/url-whitelist-request"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1170,6 +1216,7 @@ pub fn resend_webhook(req: ResendWebhookRequest) -> MerchantResendWebhookRespons
     distilled.push_label(mut target, "webhookLogId", req.webhook_log_id)?
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Coinflow.ResendWebhook", method: "Merchant/ResendWebhook", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/webhooks/{webhookLogId}")), ("coinflow.webhook_log_id", .Str(req.webhook_log_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("webhookLogId", distilled.to_value(req.webhook_log_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resend_webhook_match(f) }, { res, mode => distilled.json_body<MerchantResendWebhookResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1196,6 +1243,7 @@ pub fn respond(req: RespondRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.Respond", method: "Merchant/Respond", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/chargebacks/{paymentId}/respond")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1216,6 +1264,7 @@ pub fn revoke_url_whitelist(req: RevokeUrlWhitelistRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.RevokeUrlWhitelist", method: "Merchant/RevokeUrlWhitelist", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/url-whitelist"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1239,6 +1288,7 @@ pub fn save_draft_and_notes(req: SaveDraftAndNotesRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.SaveDraftAndNotes", method: "Merchant/SaveDraftAndNotes", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/chargebacks/{paymentId}/draft")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1262,6 +1312,7 @@ pub fn set_customer_override_limit(req: SetCustomerOverrideLimitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.SetCustomerOverrideLimit", method: "Merchant/SetCustomerOverrideLimit", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/{customerId}/override-limit")), ("coinflow.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1279,6 +1330,7 @@ pub fn settle_payment(req: SettlePaymentRequest) -> MerchantSettlePaymentRespons
     target.push("/settle")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Coinflow.SettlePayment", method: "Merchant/SettlePayment", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/payments/{paymentId}/settle")), ("coinflow.payment_id", .Str(req.payment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paymentId", distilled.to_value(req.payment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<MerchantSettlePaymentResponse200>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1303,6 +1355,7 @@ pub fn unblock_account(req: UnblockAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.UnblockAccount", method: "Merchant/UnblockAccount", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/blocked/{customerId}")), ("coinflow.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1324,6 +1377,7 @@ pub fn unverify_seller(req: UnverifySellerRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.UnverifySeller", method: "Merchant/UnverifySeller", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/unverify-seller"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1347,6 +1401,7 @@ pub fn update3_ds_exemption(req: Update3DSExemptionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.Update3DSExemption", method: "Merchant/Update3DSExemption", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/{customerId}/exempt3DS")), ("coinflow.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1370,6 +1425,7 @@ pub fn update_attempt_limit_setting(req: UpdateAttemptLimitSettingRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.UpdateAttemptLimitSetting", method: "Merchant/UpdateAttemptLimitSetting", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/{customerId}/attemptLimit")), ("coinflow.customer_id", .Str(req.customer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("customerId", distilled.to_value(req.customer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)
@@ -1406,6 +1462,7 @@ pub fn update_custom_withdrawal_fees(req: UpdateCustomWithdrawalFeesRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Coinflow.UpdateCustomWithdrawalFees", method: "Merchant/UpdateCustomWithdrawalFees", system: "coinflow-api", attributes: [("url.template", .Str("/merchant/withdraws/custom-fees"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => coinflow.api_match(f) }, { res, mode => distilled.json_body<CustomWithdrawFeesConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail coinflow.api_error(found.id, failure)

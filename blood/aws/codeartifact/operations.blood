@@ -43,6 +43,7 @@ pub fn associate_external_connection(req: AssociateExternalConnectionRequest) ->
     distilled.push_query(mut target, "external-connection", req.external_connection)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.AssociateExternalConnection", method: "codeartifact/AssociateExternalConnection", system: "aws-api", attributes: [("url.template", .Str("/v1/repository/external-connection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("external-connection", distilled.to_value(req.external_connection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_external_connection_match(f) }, { res, mode => distilled.json_body<AssociateExternalConnectionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +108,7 @@ pub fn copy_package_versions(req: CopyPackageVersionsRequest) -> CopyPackageVers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.CopyPackageVersions", method: "codeartifact/CopyPackageVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/package/versions/copy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("source-repository", distilled.to_value(req.source_repository)), ("destination-repository", distilled.to_value(req.destination_repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_package_versions_match(f) }, { res, mode => distilled.json_body<CopyPackageVersionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +165,7 @@ pub fn create_domain(req: CreateDomainRequest) -> CreateDomainResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.CreateDomain", method: "codeartifact/CreateDomain", system: "aws-api", attributes: [("url.template", .Str("/v1/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_domain_match(f) }, { res, mode => distilled.json_body<CreateDomainResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +224,7 @@ pub fn create_package_group(req: CreatePackageGroupRequest) -> CreatePackageGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.CreatePackageGroup", method: "codeartifact/CreatePackageGroup", system: "aws-api", attributes: [("url.template", .Str("/v1/package-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_package_group_match(f) }, { res, mode => distilled.json_body<CreatePackageGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -276,6 +280,7 @@ pub fn create_repository(req: CreateRepositoryRequest) -> CreateRepositoryResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.CreateRepository", method: "codeartifact/CreateRepository", system: "aws-api", attributes: [("url.template", .Str("/v1/repository"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_repository_match(f) }, { res, mode => distilled.json_body<CreateRepositoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +324,7 @@ pub fn delete_domain(req: DeleteDomainRequest) -> DeleteDomainResult
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DeleteDomain", method: "codeartifact/DeleteDomain", system: "aws-api", attributes: [("url.template", .Str("/v1/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_match(f) }, { res, mode => distilled.json_body<DeleteDomainResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -364,6 +370,7 @@ pub fn delete_domain_permissions_policy(req: DeleteDomainPermissionsPolicyReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DeleteDomainPermissionsPolicy", method: "codeartifact/DeleteDomainPermissionsPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/domain/permissions/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("policy-revision", distilled.told(req.policy_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_domain_permissions_policy_match(f) }, { res, mode => distilled.json_body<DeleteDomainPermissionsPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -416,6 +423,7 @@ pub fn delete_package(req: DeletePackageRequest) -> DeletePackageResult
     distilled.push_query(mut target, "package", req.package)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DeletePackage", method: "codeartifact/DeletePackage", system: "aws-api", attributes: [("url.template", .Str("/v1/package"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_package_match(f) }, { res, mode => distilled.json_body<DeletePackageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +474,7 @@ pub fn delete_package_group(req: DeletePackageGroupRequest) -> DeletePackageGrou
     distilled.push_query(mut target, "package-group", req.package_group)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DeletePackageGroup", method: "codeartifact/DeletePackageGroup", system: "aws-api", attributes: [("url.template", .Str("/v1/package-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("package-group", distilled.to_value(req.package_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_package_group_match(f) }, { res, mode => distilled.json_body<DeletePackageGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +539,7 @@ pub fn delete_package_versions(req: DeletePackageVersionsRequest) -> DeletePacka
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DeletePackageVersions", method: "codeartifact/DeletePackageVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/package/versions/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_package_versions_match(f) }, { res, mode => distilled.json_body<DeletePackageVersionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -574,6 +584,7 @@ pub fn delete_repository(req: DeleteRepositoryRequest) -> DeleteRepositoryResult
     distilled.push_query(mut target, "repository", req.repository)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DeleteRepository", method: "codeartifact/DeleteRepository", system: "aws-api", attributes: [("url.template", .Str("/v1/repository"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_match(f) }, { res, mode => distilled.json_body<DeleteRepositoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -626,6 +637,7 @@ pub fn delete_repository_permissions_policy(req: DeleteRepositoryPermissionsPoli
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DeleteRepositoryPermissionsPolicy", method: "codeartifact/DeleteRepositoryPermissionsPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/repository/permissions/policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("policy-revision", distilled.told(req.policy_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_repository_permissions_policy_match(f) }, { res, mode => distilled.json_body<DeleteRepositoryPermissionsPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -669,6 +681,7 @@ pub fn describe_domain(req: DescribeDomainRequest) -> DescribeDomainResult
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DescribeDomain", method: "codeartifact/DescribeDomain", system: "aws-api", attributes: [("url.template", .Str("/v1/domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_domain_match(f) }, { res, mode => distilled.json_body<DescribeDomainResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +730,7 @@ pub fn describe_package(req: DescribePackageRequest) -> DescribePackageResult
     distilled.push_query(mut target, "package", req.package)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DescribePackage", method: "codeartifact/DescribePackage", system: "aws-api", attributes: [("url.template", .Str("/v1/package"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_package_match(f) }, { res, mode => distilled.json_body<DescribePackageResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +774,7 @@ pub fn describe_package_group(req: DescribePackageGroupRequest) -> DescribePacka
     distilled.push_query(mut target, "package-group", req.package_group)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DescribePackageGroup", method: "codeartifact/DescribePackageGroup", system: "aws-api", attributes: [("url.template", .Str("/v1/package-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("package-group", distilled.to_value(req.package_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_package_group_match(f) }, { res, mode => distilled.json_body<DescribePackageGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -811,6 +826,7 @@ pub fn describe_package_version(req: DescribePackageVersionRequest) -> DescribeP
     distilled.push_query(mut target, "version", req.package_version)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DescribePackageVersion", method: "codeartifact/DescribePackageVersion", system: "aws-api", attributes: [("url.template", .Str("/v1/package/version"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package)), ("version", distilled.to_value(req.package_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_package_version_match(f) }, { res, mode => distilled.json_body<DescribePackageVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +870,7 @@ pub fn describe_repository(req: DescribeRepositoryRequest) -> DescribeRepository
     distilled.push_query(mut target, "repository", req.repository)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DescribeRepository", method: "codeartifact/DescribeRepository", system: "aws-api", attributes: [("url.template", .Str("/v1/repository"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_repository_match(f) }, { res, mode => distilled.json_body<DescribeRepositoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -900,6 +917,7 @@ pub fn disassociate_external_connection(req: DisassociateExternalConnectionReque
     distilled.push_query(mut target, "external-connection", req.external_connection)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DisassociateExternalConnection", method: "codeartifact/DisassociateExternalConnection", system: "aws-api", attributes: [("url.template", .Str("/v1/repository/external-connection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("external-connection", distilled.to_value(req.external_connection))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_external_connection_match(f) }, { res, mode => distilled.json_body<DisassociateExternalConnectionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -967,6 +985,7 @@ pub fn dispose_package_versions(req: DisposePackageVersionsRequest) -> DisposePa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.DisposePackageVersions", method: "codeartifact/DisposePackageVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/package/versions/dispose"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => dispose_package_versions_match(f) }, { res, mode => distilled.json_body<DisposePackageVersionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1018,6 +1037,7 @@ pub fn get_associated_package_group(req: GetAssociatedPackageGroupRequest) -> Ge
     distilled.push_query(mut target, "package", req.package)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.GetAssociatedPackageGroup", method: "codeartifact/GetAssociatedPackageGroup", system: "aws-api", attributes: [("url.template", .Str("/v1/get-associated-package-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_associated_package_group_match(f) }, { res, mode => distilled.json_body<GetAssociatedPackageGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1077,6 +1097,7 @@ pub fn get_authorization_token(req: GetAuthorizationTokenRequest) -> GetAuthoriz
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.GetAuthorizationToken", method: "codeartifact/GetAuthorizationToken", system: "aws-api", attributes: [("url.template", .Str("/v1/authorization-token"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("duration", distilled.told(req.duration_seconds))], [], ["authorizationToken"], []) }
     match move distilled.execute(op, to, call, { f => get_authorization_token_match(f) }, { res, mode => distilled.json_body<GetAuthorizationTokenResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1120,6 +1141,7 @@ pub fn get_domain_permissions_policy(req: GetDomainPermissionsPolicyRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.GetDomainPermissionsPolicy", method: "codeartifact/GetDomainPermissionsPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/domain/permissions/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_domain_permissions_policy_match(f) }, { res, mode => distilled.json_body<GetDomainPermissionsPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1176,6 +1198,7 @@ pub fn get_package_version_asset(req: GetPackageVersionAssetRequest, f: ([u8]) -
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.GetPackageVersionAsset", method: "codeartifact/GetPackageVersionAsset", system: "aws-api", attributes: [("url.template", .Str("/v1/package/version/asset"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package)), ("version", distilled.to_value(req.package_version)), ("asset", distilled.to_value(req.asset)), ("revision", distilled.told(req.package_version_revision))], [], [], [("X-AssetName", "x-assetname"), ("X-PackageVersion", "x-packageversion"), ("X-PackageVersionRevision", "x-packageversionrevision")]) }
     match move distilled.download(op, to, call, { f => get_package_version_asset_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -1226,6 +1249,7 @@ pub fn get_package_version_readme(req: GetPackageVersionReadmeRequest) -> GetPac
     distilled.push_query(mut target, "version", req.package_version)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.GetPackageVersionReadme", method: "codeartifact/GetPackageVersionReadme", system: "aws-api", attributes: [("url.template", .Str("/v1/package/version/readme"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package)), ("version", distilled.to_value(req.package_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_package_version_readme_match(f) }, { res, mode => distilled.json_body<GetPackageVersionReadmeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1275,6 +1299,7 @@ pub fn get_repository_endpoint(req: GetRepositoryEndpointRequest) -> GetReposito
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.GetRepositoryEndpoint", method: "codeartifact/GetRepositoryEndpoint", system: "aws-api", attributes: [("url.template", .Str("/v1/repository/endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("endpointType", distilled.told(req.endpoint_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_endpoint_match(f) }, { res, mode => distilled.json_body<GetRepositoryEndpointResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1316,6 +1341,7 @@ pub fn get_repository_permissions_policy(req: GetRepositoryPermissionsPolicyRequ
     distilled.push_query(mut target, "repository", req.repository)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.GetRepositoryPermissionsPolicy", method: "codeartifact/GetRepositoryPermissionsPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/repository/permissions/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_repository_permissions_policy_match(f) }, { res, mode => distilled.json_body<GetRepositoryPermissionsPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1369,6 +1395,7 @@ pub fn list_allowed_repositories_for_group(req: ListAllowedRepositoriesForGroupR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListAllowedRepositoriesForGroup", method: "codeartifact/ListAllowedRepositoriesForGroup", system: "aws-api", attributes: [("url.template", .Str("/v1/package-group-allowed-repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("package-group", distilled.to_value(req.package_group)), ("originRestrictionType", distilled.to_value(req.origin_restriction_type)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_allowed_repositories_for_group_match(f) }, { res, mode => distilled.json_body<ListAllowedRepositoriesForGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1455,6 +1482,7 @@ pub fn list_associated_packages(req: ListAssociatedPackagesRequest) -> ListAssoc
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListAssociatedPackages", method: "codeartifact/ListAssociatedPackages", system: "aws-api", attributes: [("url.template", .Str("/v1/list-associated-packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("package-group", distilled.to_value(req.package_group)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token)), ("preview", distilled.told(req.preview))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associated_packages_match(f) }, { res, mode => distilled.json_body<ListAssociatedPackagesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1532,6 +1560,7 @@ pub fn list_domains(req: ListDomainsRequest) -> ListDomainsResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListDomains", method: "codeartifact/ListDomains", system: "aws-api", attributes: [("url.template", .Str("/v1/domains"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_domains_match(f) }, { res, mode => distilled.json_body<ListDomainsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1614,6 +1643,7 @@ pub fn list_package_groups(req: ListPackageGroupsRequest) -> ListPackageGroupsRe
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListPackageGroups", method: "codeartifact/ListPackageGroups", system: "aws-api", attributes: [("url.template", .Str("/v1/package-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token)), ("prefix", distilled.told(req.prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_package_groups_match(f) }, { res, mode => distilled.json_body<ListPackageGroupsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1712,6 +1742,7 @@ pub fn list_packages(req: ListPackagesRequest) -> ListPackagesResult
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListPackages", method: "codeartifact/ListPackages", system: "aws-api", attributes: [("url.template", .Str("/v1/packages"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.told(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package-prefix", distilled.told(req.package_prefix)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token)), ("publish", distilled.told(req.publish)), ("upstream", distilled.told(req.upstream))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_packages_match(f) }, { res, mode => distilled.json_body<ListPackagesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1801,6 +1832,7 @@ pub fn list_package_version_assets(req: ListPackageVersionAssetsRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListPackageVersionAssets", method: "codeartifact/ListPackageVersionAssets", system: "aws-api", attributes: [("url.template", .Str("/v1/package/version/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package)), ("version", distilled.to_value(req.package_version)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_package_version_assets_match(f) }, { res, mode => distilled.json_body<ListPackageVersionAssetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1890,6 +1922,7 @@ pub fn list_package_version_dependencies(req: ListPackageVersionDependenciesRequ
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListPackageVersionDependencies", method: "codeartifact/ListPackageVersionDependencies", system: "aws-api", attributes: [("url.template", .Str("/v1/package/version/dependencies"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package)), ("version", distilled.to_value(req.package_version)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_package_version_dependencies_match(f) }, { res, mode => distilled.json_body<ListPackageVersionDependenciesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1955,6 +1988,7 @@ pub fn list_package_versions(req: ListPackageVersionsRequest) -> ListPackageVers
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListPackageVersions", method: "codeartifact/ListPackageVersions", system: "aws-api", attributes: [("url.template", .Str("/v1/package/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package)), ("status", distilled.told(req.status)), ("sortBy", distilled.told(req.sort_by)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token)), ("originType", distilled.told(req.origin_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_package_versions_match(f) }, { res, mode => distilled.json_body<ListPackageVersionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2035,6 +2069,7 @@ pub fn list_repositories(req: ListRepositoriesRequest) -> ListRepositoriesResult
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListRepositories", method: "codeartifact/ListRepositories", system: "aws-api", attributes: [("url.template", .Str("/v1/repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("repository-prefix", distilled.told(req.repository_prefix)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repositories_match(f) }, { res, mode => distilled.json_body<ListRepositoriesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2123,6 +2158,7 @@ pub fn list_repositories_in_domain(req: ListRepositoriesInDomainRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListRepositoriesInDomain", method: "codeartifact/ListRepositoriesInDomain", system: "aws-api", attributes: [("url.template", .Str("/v1/domain/repositories"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("administrator-account", distilled.told(req.administrator_account)), ("repository-prefix", distilled.told(req.repository_prefix)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_repositories_in_domain_match(f) }, { res, mode => distilled.json_body<ListRepositoriesInDomainResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2207,6 +2243,7 @@ pub fn list_sub_package_groups(req: ListSubPackageGroupsRequest) -> ListSubPacka
     }
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListSubPackageGroups", method: "codeartifact/ListSubPackageGroups", system: "aws-api", attributes: [("url.template", .Str("/v1/package-groups/sub-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("package-group", distilled.to_value(req.package_group)), ("max-results", distilled.told(req.max_results)), ("next-token", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sub_package_groups_match(f) }, { res, mode => distilled.json_body<ListSubPackageGroupsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2277,6 +2314,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.ListTagsForResource", method: "codeartifact/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2349,6 +2387,7 @@ pub fn publish_package_version(req: PublishPackageVersionRequest) -> PublishPack
     headers.push(("x-amz-content-sha256", req.asset_sha256.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.PublishPackageVersion", method: "codeartifact/PublishPackageVersion", system: "aws-api", attributes: [("url.template", .Str("/v1/package/version/publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package)), ("version", distilled.to_value(req.package_version)), ("asset", distilled.to_value(req.asset_name)), ("x-amz-content-sha256", distilled.to_value(req.asset_sha256)), ("unfinished", distilled.told(req.unfinished))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_package_version_match(f) }, { res, mode => distilled.json_body<PublishPackageVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2403,6 +2442,7 @@ pub fn put_domain_permissions_policy(req: PutDomainPermissionsPolicyRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.PutDomainPermissionsPolicy", method: "codeartifact/PutDomainPermissionsPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/domain/permissions/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_domain_permissions_policy_match(f) }, { res, mode => distilled.json_body<PutDomainPermissionsPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2469,6 +2509,7 @@ pub fn put_package_origin_configuration(req: PutPackageOriginConfigurationReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.PutPackageOriginConfiguration", method: "codeartifact/PutPackageOriginConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/package"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_package_origin_configuration_match(f) }, { res, mode => distilled.json_body<PutPackageOriginConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2525,6 +2566,7 @@ pub fn put_repository_permissions_policy(req: PutRepositoryPermissionsPolicyRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.PutRepositoryPermissionsPolicy", method: "codeartifact/PutRepositoryPermissionsPolicy", system: "aws-api", attributes: [("url.template", .Str("/v1/repository/permissions/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_repository_permissions_policy_match(f) }, { res, mode => distilled.json_body<PutRepositoryPermissionsPolicyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2570,6 +2612,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.TagResource", method: "codeartifact/TagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/tag"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2611,6 +2654,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.UntagResource", method: "codeartifact/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/v1/untag"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2662,6 +2706,7 @@ pub fn update_package_group(req: UpdatePackageGroupRequest) -> UpdatePackageGrou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.UpdatePackageGroup", method: "codeartifact/UpdatePackageGroup", system: "aws-api", attributes: [("url.template", .Str("/v1/package-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_package_group_match(f) }, { res, mode => distilled.json_body<UpdatePackageGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2720,6 +2765,7 @@ pub fn update_package_group_origin_configuration(req: UpdatePackageGroupOriginCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.UpdatePackageGroupOriginConfiguration", method: "codeartifact/UpdatePackageGroupOriginConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/package-group-origin-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("package-group", distilled.to_value(req.package_group))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_package_group_origin_configuration_match(f) }, { res, mode => distilled.json_body<UpdatePackageGroupOriginConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2783,6 +2829,7 @@ pub fn update_package_versions_status(req: UpdatePackageVersionsStatusRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.UpdatePackageVersionsStatus", method: "codeartifact/UpdatePackageVersionsStatus", system: "aws-api", attributes: [("url.template", .Str("/v1/package/versions/update_status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository)), ("format", distilled.to_value(req.format)), ("namespace", distilled.told(req.r#namespace)), ("package", distilled.to_value(req.package))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_package_versions_status_match(f) }, { res, mode => distilled.json_body<UpdatePackageVersionsStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2836,6 +2883,7 @@ pub fn update_repository(req: UpdateRepositoryRequest) -> UpdateRepositoryResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "codeartifact.UpdateRepository", method: "codeartifact/UpdateRepository", system: "aws-api", attributes: [("url.template", .Str("/v1/repository"))] })
+    if distilled.Telemetry.verbose() { op.tell([("domain", distilled.to_value(req.domain)), ("domain-owner", distilled.told(req.domain_owner)), ("repository", distilled.to_value(req.repository))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_repository_match(f) }, { res, mode => distilled.json_body<UpdateRepositoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

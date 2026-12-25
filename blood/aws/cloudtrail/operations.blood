@@ -67,6 +67,7 @@ pub fn add_tags(req: AddTagsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.AddTags", method: "CloudTrail/AddTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +143,7 @@ pub fn cancel_query(req: CancelQueryRequest) -> CancelQueryResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.CancelQuery", method: "CloudTrail/CancelQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_query_match(f) }, { res, mode => distilled.json_body<CancelQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +216,7 @@ pub fn create_channel(req: CreateChannelRequest) -> CreateChannelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.CreateChannel", method: "CloudTrail/CreateChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_channel_match(f) }, { res, mode => distilled.json_body<CreateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -300,6 +303,7 @@ pub fn create_dashboard(req: CreateDashboardRequest) -> CreateDashboardResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.CreateDashboard", method: "CloudTrail/CreateDashboard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dashboard_match(f) }, { res, mode => distilled.json_body<CreateDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +390,7 @@ pub fn create_event_data_store(req: CreateEventDataStoreRequest) -> CreateEventD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.CreateEventDataStore", method: "CloudTrail/CreateEventDataStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_data_store_match(f) }, { res, mode => distilled.json_body<CreateEventDataStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -511,6 +516,7 @@ pub fn create_trail(req: CreateTrailRequest) -> CreateTrailResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.CreateTrail", method: "CloudTrail/CreateTrail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_trail_match(f) }, { res, mode => distilled.json_body<CreateTrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +591,7 @@ pub fn delete_channel(req: DeleteChannelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.DeleteChannel", method: "CloudTrail/DeleteChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_channel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +635,7 @@ pub fn delete_dashboard(req: DeleteDashboardRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.DeleteDashboard", method: "CloudTrail/DeleteDashboard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dashboard_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -701,6 +709,7 @@ pub fn delete_event_data_store(req: DeleteEventDataStoreRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.DeleteEventDataStore", method: "CloudTrail/DeleteEventDataStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_data_store_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -758,6 +767,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.DeleteResourcePolicy", method: "CloudTrail/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -825,6 +835,7 @@ pub fn delete_trail(req: DeleteTrailRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.DeleteTrail", method: "CloudTrail/DeleteTrail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_trail_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -887,6 +898,7 @@ pub fn deregister_organization_delegated_admin(req: DeregisterOrganizationDelega
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.DeregisterOrganizationDelegatedAdmin", method: "CloudTrail/DeregisterOrganizationDelegatedAdmin", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_organization_delegated_admin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -957,6 +969,7 @@ pub fn describe_query(req: DescribeQueryRequest) -> DescribeQueryResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.DescribeQuery", method: "CloudTrail/DescribeQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_query_match(f) }, { res, mode => distilled.json_body<DescribeQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1006,6 +1019,7 @@ pub fn describe_trails(req: DescribeTrailsRequest) -> DescribeTrailsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.DescribeTrails", method: "CloudTrail/DescribeTrails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_trails_match(f) }, { res, mode => distilled.json_body<DescribeTrailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1090,7 @@ pub fn disable_federation(req: DisableFederationRequest) -> DisableFederationRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.DisableFederation", method: "CloudTrail/DisableFederation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_federation_match(f) }, { res, mode => distilled.json_body<DisableFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1169,6 +1184,7 @@ pub fn enable_federation(req: EnableFederationRequest) -> EnableFederationRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.EnableFederation", method: "CloudTrail/EnableFederation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_federation_match(f) }, { res, mode => distilled.json_body<EnableFederationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1245,6 +1261,7 @@ pub fn generate_query(req: GenerateQueryRequest) -> GenerateQueryResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GenerateQuery", method: "CloudTrail/GenerateQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_query_match(f) }, { res, mode => distilled.json_body<GenerateQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1295,6 +1312,7 @@ pub fn get_channel(req: GetChannelRequest) -> GetChannelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetChannel", method: "CloudTrail/GetChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_channel_match(f) }, { res, mode => distilled.json_body<GetChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1336,6 +1354,7 @@ pub fn get_dashboard(req: GetDashboardRequest) -> GetDashboardResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetDashboard", method: "CloudTrail/GetDashboard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dashboard_match(f) }, { res, mode => distilled.json_body<GetDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1394,6 +1413,7 @@ pub fn get_event_configuration(req: GetEventConfigurationRequest) -> GetEventCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetEventConfiguration", method: "CloudTrail/GetEventConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_configuration_match(f) }, { res, mode => distilled.json_body<GetEventConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1452,6 +1472,7 @@ pub fn get_event_data_store(req: GetEventDataStoreRequest) -> GetEventDataStoreR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetEventDataStore", method: "CloudTrail/GetEventDataStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_data_store_match(f) }, { res, mode => distilled.json_body<GetEventDataStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1514,6 +1535,7 @@ pub fn get_event_selectors(req: GetEventSelectorsRequest) -> GetEventSelectorsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetEventSelectors", method: "CloudTrail/GetEventSelectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_selectors_match(f) }, { res, mode => distilled.json_body<GetEventSelectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1562,6 +1584,7 @@ pub fn get_import(req: GetImportRequest) -> GetImportResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetImport", method: "CloudTrail/GetImport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_import_match(f) }, { res, mode => distilled.json_body<GetImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1624,6 +1647,7 @@ pub fn get_insight_selectors(req: GetInsightSelectorsRequest) -> GetInsightSelec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetInsightSelectors", method: "CloudTrail/GetInsightSelectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_insight_selectors_match(f) }, { res, mode => distilled.json_body<GetInsightSelectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1718,7 @@ pub fn get_query_results(req: GetQueryResultsRequest) -> GetQueryResultsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetQueryResults", method: "CloudTrail/GetQueryResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_results_match(f) }, { res, mode => distilled.json_body<GetQueryResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1763,6 +1788,7 @@ pub fn get_resource_policy(req: GetResourcePolicyRequest) -> GetResourcePolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetResourcePolicy", method: "CloudTrail/GetResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1808,6 +1834,7 @@ pub fn get_trail(req: GetTrailRequest) -> GetTrailResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetTrail", method: "CloudTrail/GetTrail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trail_match(f) }, { res, mode => distilled.json_body<GetTrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1855,6 +1882,7 @@ pub fn get_trail_status(req: GetTrailStatusRequest) -> GetTrailStatusResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.GetTrailStatus", method: "CloudTrail/GetTrailStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_trail_status_match(f) }, { res, mode => distilled.json_body<GetTrailStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1901,6 +1929,7 @@ pub fn list_channels(req: ListChannelsRequest) -> ListChannelsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListChannels", method: "CloudTrail/ListChannels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_channels_match(f) }, { res, mode => distilled.json_body<ListChannelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1959,6 +1988,7 @@ pub fn list_dashboards(req: ListDashboardsRequest) -> ListDashboardsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListDashboards", method: "CloudTrail/ListDashboards", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dashboards_match(f) }, { res, mode => distilled.json_body<ListDashboardsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2005,6 +2035,7 @@ pub fn list_event_data_stores(req: ListEventDataStoresRequest) -> ListEventDataS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListEventDataStores", method: "CloudTrail/ListEventDataStores", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_data_stores_match(f) }, { res, mode => distilled.json_body<ListEventDataStoresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2070,6 +2101,7 @@ pub fn list_import_failures(req: ListImportFailuresRequest) -> ListImportFailure
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListImportFailures", method: "CloudTrail/ListImportFailures", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_import_failures_match(f) }, { res, mode => distilled.json_body<ListImportFailuresResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2155,6 +2187,7 @@ pub fn list_imports(req: ListImportsRequest) -> ListImportsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListImports", method: "CloudTrail/ListImports", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_imports_match(f) }, { res, mode => distilled.json_body<ListImportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2245,6 +2278,7 @@ pub fn list_insights_data(req: ListInsightsDataRequest) -> ListInsightsDataRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListInsightsData", method: "CloudTrail/ListInsightsData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_insights_data_match(f) }, { res, mode => distilled.json_body<ListInsightsDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2351,6 +2385,7 @@ pub fn list_insights_metric_data(req: ListInsightsMetricDataRequest) -> ListInsi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListInsightsMetricData", method: "CloudTrail/ListInsightsMetricData", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_insights_metric_data_match(f) }, { res, mode => distilled.json_body<ListInsightsMetricDataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2415,6 +2450,7 @@ pub fn list_public_keys(req: ListPublicKeysRequest) -> ListPublicKeysResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListPublicKeys", method: "CloudTrail/ListPublicKeys", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_public_keys_match(f) }, { res, mode => distilled.json_body<ListPublicKeysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2519,6 +2555,7 @@ pub fn list_queries(req: ListQueriesRequest) -> ListQueriesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListQueries", method: "CloudTrail/ListQueries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queries_match(f) }, { res, mode => distilled.json_body<ListQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2601,6 +2638,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListTags", method: "CloudTrail/ListTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2680,6 +2718,7 @@ pub fn list_trails(req: ListTrailsRequest) -> ListTrailsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.ListTrails", method: "CloudTrail/ListTrails", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_trails_match(f) }, { res, mode => distilled.json_body<ListTrailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2781,6 +2820,7 @@ pub fn lookup_events(req: LookupEventsRequest) -> LookupEventsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.LookupEvents", method: "CloudTrail/LookupEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_events_match(f) }, { res, mode => distilled.json_body<LookupEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2893,6 +2933,7 @@ pub fn put_event_configuration(req: PutEventConfigurationRequest) -> PutEventCon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.PutEventConfiguration", method: "CloudTrail/PutEventConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_event_configuration_match(f) }, { res, mode => distilled.json_body<PutEventConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3004,6 +3045,7 @@ pub fn put_event_selectors(req: PutEventSelectorsRequest) -> PutEventSelectorsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.PutEventSelectors", method: "CloudTrail/PutEventSelectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_event_selectors_match(f) }, { res, mode => distilled.json_body<PutEventSelectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3107,6 +3149,7 @@ pub fn put_insight_selectors(req: PutInsightSelectorsRequest) -> PutInsightSelec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.PutInsightSelectors", method: "CloudTrail/PutInsightSelectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_insight_selectors_match(f) }, { res, mode => distilled.json_body<PutInsightSelectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3170,6 +3213,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.PutResourcePolicy", method: "CloudTrail/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3235,6 +3279,7 @@ pub fn register_organization_delegated_admin(req: RegisterOrganizationDelegatedA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.RegisterOrganizationDelegatedAdmin", method: "CloudTrail/RegisterOrganizationDelegatedAdmin", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_organization_delegated_admin_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3308,6 +3353,7 @@ pub fn remove_tags(req: RemoveTagsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.RemoveTags", method: "CloudTrail/RemoveTags", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3385,6 +3431,7 @@ pub fn restore_event_data_store(req: RestoreEventDataStoreRequest) -> RestoreEve
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.RestoreEventDataStore", method: "CloudTrail/RestoreEventDataStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_event_data_store_match(f) }, { res, mode => distilled.json_body<RestoreEventDataStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3441,6 +3488,7 @@ pub fn search_sample_queries(req: SearchSampleQueriesRequest) -> SearchSampleQue
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.SearchSampleQueries", method: "CloudTrail/SearchSampleQueries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_sample_queries_match(f) }, { res, mode => distilled.json_body<SearchSampleQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3495,6 +3543,7 @@ pub fn start_dashboard_refresh(req: StartDashboardRefreshRequest) -> StartDashbo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.StartDashboardRefresh", method: "CloudTrail/StartDashboardRefresh", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_dashboard_refresh_match(f) }, { res, mode => distilled.json_body<StartDashboardRefreshResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3558,6 +3607,7 @@ pub fn start_event_data_store_ingestion(req: StartEventDataStoreIngestionRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.StartEventDataStoreIngestion", method: "CloudTrail/StartEventDataStoreIngestion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_event_data_store_ingestion_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3646,6 +3696,7 @@ pub fn start_import(req: StartImportRequest) -> StartImportResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.StartImport", method: "CloudTrail/StartImport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_import_match(f) }, { res, mode => distilled.json_body<StartImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3710,6 +3761,7 @@ pub fn start_logging(req: StartLoggingRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.StartLogging", method: "CloudTrail/StartLogging", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_logging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3793,6 +3845,7 @@ pub fn start_query(req: StartQueryRequest) -> StartQueryResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.StartQuery", method: "CloudTrail/StartQuery", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_query_match(f) }, { res, mode => distilled.json_body<StartQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3865,6 +3918,7 @@ pub fn stop_event_data_store_ingestion(req: StopEventDataStoreIngestionRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.StopEventDataStoreIngestion", method: "CloudTrail/StopEventDataStoreIngestion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_event_data_store_ingestion_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3917,6 +3971,7 @@ pub fn stop_import(req: StopImportRequest) -> StopImportResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.StopImport", method: "CloudTrail/StopImport", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_import_match(f) }, { res, mode => distilled.json_body<StopImportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3976,6 +4031,7 @@ pub fn stop_logging(req: StopLoggingRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.StopLogging", method: "CloudTrail/StopLogging", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_logging_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4043,6 +4099,7 @@ pub fn update_channel(req: UpdateChannelRequest) -> UpdateChannelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.UpdateChannel", method: "CloudTrail/UpdateChannel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_channel_match(f) }, { res, mode => distilled.json_body<UpdateChannelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4117,6 +4174,7 @@ pub fn update_dashboard(req: UpdateDashboardRequest) -> UpdateDashboardResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.UpdateDashboard", method: "CloudTrail/UpdateDashboard", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dashboard_match(f) }, { res, mode => distilled.json_body<UpdateDashboardResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4220,6 +4278,7 @@ pub fn update_event_data_store(req: UpdateEventDataStoreRequest) -> UpdateEventD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.UpdateEventDataStore", method: "CloudTrail/UpdateEventDataStore", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_data_store_match(f) }, { res, mode => distilled.json_body<UpdateEventDataStoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4350,6 +4409,7 @@ pub fn update_trail(req: UpdateTrailRequest) -> UpdateTrailResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudTrail.UpdateTrail", method: "CloudTrail/UpdateTrail", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_trail_match(f) }, { res, mode => distilled.json_body<UpdateTrailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

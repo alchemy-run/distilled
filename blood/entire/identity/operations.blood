@@ -17,6 +17,7 @@ pub fn accept_me_invitation(req: AcceptMeInvitationRequest) -> AcceptMeInvitatio
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.AcceptMeInvitation", method: "Identity/AcceptMeInvitation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/invitations/{id}/accept")), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<AcceptMeInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn cancel_deletion(req: CancelDeletionRequest) -> ()
     let target: str = "/api/v1/me/cancel-deletion"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.CancelDeletion", method: "Identity/CancelDeletion", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/cancel-deletion"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -45,6 +47,7 @@ pub fn complete_onboarding(req: CompleteOnboardingRequest) -> CompleteOnboarding
     let target: str = "/api/v1/me/onboarding/complete"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.CompleteOnboarding", method: "Identity/CompleteOnboarding", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/onboarding/complete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CompleteOnboardingOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -61,6 +64,7 @@ pub fn decline_me_invitation(req: DeclineMeInvitationRequest) -> ()
     target.push("/decline")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.DeclineMeInvitation", method: "Identity/DeclineMeInvitation", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/invitations/{id}/decline")), ("entire.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -75,6 +79,7 @@ pub fn delete_me(req: DeleteMeRequest) -> ()
     let target: str = "/api/v1/me"
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteMe", method: "Identity/DeleteMe", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -94,6 +99,7 @@ pub fn detach_my_handle(req: DetachMyHandleRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v1/me/handles/{provider}/{providerUserId}")), ("entire.provider_user_id", .Str(req.provider_user_id.clone()))]
     distilled.set_fact(mut facts, "entire.provider", .Str(req.provider.to_str()))
     let op = described(distilled.Operation { name: "Entire.DetachMyHandle", method: "Identity/DetachMyHandle", system: "entire-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("providerUserId", distilled.to_value(req.provider_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -109,6 +115,7 @@ pub fn get_account_by_username(req: GetAccountByUsernameRequest) -> AccountByUse
     distilled.push_label(mut target, "username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetAccountByUsername", method: "Identity/GetAccountByUsername", system: "entire-api", attributes: [("url.template", .Str("/api/v1/accounts/by-username/{username}")), ("entire.username", .Str(req.username.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<AccountByUsername>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -124,6 +131,7 @@ pub fn get_account_profile(req: GetAccountProfileRequest) -> AccountProfile
     distilled.push_label(mut target, "accountId", req.account_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetAccountProfile", method: "Identity/GetAccountProfile", system: "entire-api", attributes: [("url.template", .Str("/api/v1/accounts/{accountId}")), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<AccountProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -138,6 +146,7 @@ pub fn get_deletion_preview(req: GetDeletionPreviewRequest) -> GetDeletionPrevie
     let target: str = "/api/v1/me/deletion-preview"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDeletionPreview", method: "Identity/GetDeletionPreview", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/deletion-preview"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetDeletionPreviewOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -152,6 +161,7 @@ pub fn get_me(req: GetMeRequest) -> GetMeOutputBody
     let target: str = "/api/v1/me"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetMe", method: "Identity/GetMe", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetMeOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -166,6 +176,7 @@ pub fn get_onboarding_status(req: GetOnboardingStatusRequest) -> GetOnboardingSt
     let target: str = "/api/v1/me/onboarding"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetOnboardingStatus", method: "Identity/GetOnboardingStatus", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/onboarding"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetOnboardingStatusOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -186,6 +197,7 @@ pub fn list_audit_events(req: ListAuditEventsRequest) -> ListAuditEventsOutputBo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListAuditEvents", method: "Identity/ListAuditEvents", system: "entire-api", attributes: [("url.template", .Str("/api/v1/audit"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListAuditEventsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -234,6 +246,7 @@ pub fn list_me_invitations(req: ListMeInvitationsRequest) -> ListMeInvitationsOu
     let target: str = "/api/v1/me/invitations"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMeInvitations", method: "Identity/ListMeInvitations", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/invitations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListMeInvitationsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -254,6 +267,7 @@ pub fn list_my_plugin_authorizations(req: ListMyPluginAuthorizationsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMyPluginAuthorizations", method: "Identity/ListMyPluginAuthorizations", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/plugin-authorizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListMyPluginAuthorizationsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -310,6 +324,7 @@ pub fn list_oidc_providers(req: ListOIDCProvidersRequest) -> ListOIDCProvidersOu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListOIDCProviders", method: "Identity/ListOIDCProviders", system: "entire-api", attributes: [("url.template", .Str("/api/v1/oidc-providers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListOIDCProvidersOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -361,6 +376,7 @@ pub fn resolve_handle(req: ResolveHandleRequest) -> ResolvedIdentity
     distilled.push_label(mut target, "handle", req.handle)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ResolveHandle", method: "Identity/ResolveHandle", system: "entire-api", attributes: [("url.template", .Str("/api/v1/identity/handles/{provider}/{handle}")), ("entire.provider", .Str(req.provider.clone())), ("entire.handle", .Str(req.handle.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("provider", distilled.to_value(req.provider)), ("handle", distilled.to_value(req.handle))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ResolvedIdentity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -376,6 +392,7 @@ pub fn revoke_my_plugin_authorization(req: RevokeMyPluginAuthorizationRequest) -
     distilled.push_label(mut target, "plugin_id", req.plugin_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RevokeMyPluginAuthorization", method: "Identity/RevokeMyPluginAuthorization", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/plugin-authorizations/{plugin_id}")), ("entire.plugin_id", .Str(req.plugin_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("plugin_id", distilled.to_value(req.plugin_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -396,6 +413,7 @@ pub fn set_my_username(req: SetMyUsernameRequest) -> SetMyUsernameOutputBody
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetMyUsername", method: "Identity/SetMyUsername", system: "entire-api", attributes: [("url.template", .Str("/api/v1/me/username"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<SetMyUsernameOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

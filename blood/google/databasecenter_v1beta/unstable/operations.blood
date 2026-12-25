@@ -51,6 +51,7 @@ pub fn aggregate_fleet_v1beta(req: AggregateFleetV1betaRequest) -> AggregateFlee
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databasecenter.AggregateFleetV1beta", method: "databasecenter/AggregateFleetV1beta", system: "gcp-api", attributes: [("gcp.client.service", .Str("databasecenter")), ("url.template", .Str("v1beta:aggregateFleet"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("baselineDate.month", distilled.told(req.baseline_date_month)), ("parent", distilled.told(req.parent)), ("filter", distilled.told(req.filter)), ("groupBy", distilled.told(req.group_by)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("baselineDate.day", distilled.told(req.baseline_date_day)), ("baselineDate.year", distilled.told(req.baseline_date_year))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aggregate_fleet_v1beta_match(f) }, { res, mode => distilled.json_body<AggregateFleetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +106,7 @@ pub fn aggregate_issue_stats_v1beta(req: AggregateIssueStatsV1betaRequest) -> Ag
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databasecenter.AggregateIssueStatsV1beta", method: "databasecenter/AggregateIssueStatsV1beta", system: "gcp-api", attributes: [("gcp.client.service", .Str("databasecenter")), ("url.template", .Str("v1beta:aggregateIssueStats"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aggregate_issue_stats_v1beta_match(f) }, { res, mode => distilled.json_body<AggregateIssueStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn aggregate_query_stats_folders(req: AggregateQueryStatsFoldersRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databasecenter.AggregateQueryStatsFolders", method: "databasecenter/AggregateQueryStatsFolders", system: "gcp-api", attributes: [("gcp.client.service", .Str("databasecenter")), ("url.template", .Str("v1beta/{+parent}:aggregateQueryStats")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aggregate_query_stats_folders_match(f) }, { res, mode => distilled.json_body<AggregateQueryStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -189,6 +192,7 @@ pub fn aggregate_query_stats_organizations(req: AggregateQueryStatsOrganizations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databasecenter.AggregateQueryStatsOrganizations", method: "databasecenter/AggregateQueryStatsOrganizations", system: "gcp-api", attributes: [("gcp.client.service", .Str("databasecenter")), ("url.template", .Str("v1beta/{+parent}:aggregateQueryStats")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aggregate_query_stats_organizations_match(f) }, { res, mode => distilled.json_body<AggregateQueryStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +235,7 @@ pub fn aggregate_query_stats_projects(req: AggregateQueryStatsProjectsRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databasecenter.AggregateQueryStatsProjects", method: "databasecenter/AggregateQueryStatsProjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("databasecenter")), ("url.template", .Str("v1beta/{+parent}:aggregateQueryStats")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aggregate_query_stats_projects_match(f) }, { res, mode => distilled.json_body<AggregateQueryStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -275,6 +280,7 @@ pub fn query_database_resource_groups_v1beta(req: QueryDatabaseResourceGroupsV1b
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databasecenter.QueryDatabaseResourceGroupsV1beta", method: "databasecenter/QueryDatabaseResourceGroupsV1beta", system: "gcp-api", attributes: [("gcp.client.service", .Str("databasecenter")), ("url.template", .Str("v1beta:queryDatabaseResourceGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_database_resource_groups_v1beta_match(f) }, { res, mode => distilled.json_body<QueryDatabaseResourceGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -318,6 +324,7 @@ pub fn query_issues_v1beta(req: QueryIssuesV1betaRequest) -> QueryIssuesResponse
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Databasecenter.QueryIssuesV1beta", method: "databasecenter/QueryIssuesV1beta", system: "gcp-api", attributes: [("gcp.client.service", .Str("databasecenter")), ("url.template", .Str("v1beta:queryIssues"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_issues_v1beta_match(f) }, { res, mode => distilled.json_body<QueryIssuesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +364,7 @@ pub fn query_products_v1beta(req: QueryProductsV1betaRequest) -> QueryProductsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Databasecenter.QueryProductsV1beta", method: "databasecenter/QueryProductsV1beta", system: "gcp-api", attributes: [("gcp.client.service", .Str("databasecenter")), ("url.template", .Str("v1beta:queryProducts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_products_v1beta_match(f) }, { res, mode => distilled.json_body<QueryProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

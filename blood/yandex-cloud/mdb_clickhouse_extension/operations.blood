@@ -19,6 +19,7 @@ pub fn get_extension(req: GetExtensionRequest) -> GetExtensionResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetExtension", method: "ExtensionService/GetExtension", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/extensions/{extensionName}")), ("yandex_cloud.extension_name", .Str(req.extension_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("extensionName", distilled.to_value(req.extension_name)), ("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetExtensionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn list_extensions(req: ListExtensionsRequest) -> ListExtensionsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListExtensions", method: "ExtensionService/ListExtensions", system: "yandex-cloud-api", attributes: [("url.template", .Str("/managed-clickhouse/v1/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("folderId", distilled.told(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListExtensionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

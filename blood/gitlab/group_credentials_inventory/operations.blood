@@ -33,6 +33,7 @@ pub fn create_group_manage_personal_access_token_rotate(req: CreateGroupManagePe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/manage/personal_access_tokens/{pat_id}/rotate")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.pat_id", .Int(req.pat_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupManagePersonalAccessTokenRotate", method: "GitLabGroupCredentialsInventory/CreateGroupManagePersonalAccessTokenRotate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pat_id", distilled.to_value(req.pat_id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPersonalAccessTokenWithToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn create_group_manage_resource_access_token_rotate(req: CreateGroupManageRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/manage/resource_access_tokens/{prat_id}/rotate")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.prat_id", .Int(req.prat_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupManageResourceAccessTokenRotate", method: "GitLabGroupCredentialsInventory/CreateGroupManageResourceAccessTokenRotate", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("prat_id", distilled.to_value(req.prat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn delete_group_manage_personal_access_token(req: DeleteGroupManagePersonalA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/manage/personal_access_tokens/{pat_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.pat_id", .Int(req.pat_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupManagePersonalAccessToken", method: "GitLabGroupCredentialsInventory/DeleteGroupManagePersonalAccessToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("pat_id", distilled.to_value(req.pat_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn delete_group_manage_resource_access_token(req: DeleteGroupManageResourceA
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/manage/resource_access_tokens/{prat_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.prat_id", .Int(req.prat_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupManageResourceAccessToken", method: "GitLabGroupCredentialsInventory/DeleteGroupManageResourceAccessToken", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("prat_id", distilled.to_value(req.prat_id)), ("expires_at", distilled.told(req.expires_at))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -124,6 +128,7 @@ pub fn delete_group_manage_ssh_key(req: DeleteGroupManageSshKeyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/manage/ssh_keys/{key_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.key_id", .Int(req.key_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupManageSshKey", method: "GitLabGroupCredentialsInventory/DeleteGroupManageSshKey", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key_id", distilled.to_value(req.key_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -180,6 +185,7 @@ priv fn get_group_manage_personal_access_tokens_linked(req: GetGroupManagePerson
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupManagePersonalAccessTokens", method: "GitLabGroupCredentialsInventory/GetGroupManagePersonalAccessTokens", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/manage/personal_access_tokens")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("revoked", distilled.told(req.revoked)), ("state", distilled.told(req.state)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("expires_before", distilled.told(req.expires_before)), ("expires_after", distilled.told(req.expires_after)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_manage_personal_access_tokens_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -283,6 +289,7 @@ priv fn get_group_manage_resource_access_tokens_linked(req: GetGroupManageResour
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupManageResourceAccessTokens", method: "GitLabGroupCredentialsInventory/GetGroupManageResourceAccessTokens", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/manage/resource_access_tokens")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("revoked", distilled.told(req.revoked)), ("state", distilled.told(req.state)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("last_used_before", distilled.told(req.last_used_before)), ("last_used_after", distilled.told(req.last_used_after)), ("expires_before", distilled.told(req.expires_before)), ("expires_after", distilled.told(req.expires_after)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_manage_resource_access_tokens_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -363,6 +370,7 @@ priv fn get_group_manage_ssh_keys_linked(req: GetGroupManageSshKeysRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupManageSshKeys", method: "GitLabGroupCredentialsInventory/GetGroupManageSshKeys", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/manage/ssh_keys")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("expires_before", distilled.told(req.expires_before)), ("expires_after", distilled.told(req.expires_after)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_manage_ssh_keys_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

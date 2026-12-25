@@ -44,6 +44,7 @@ pub fn create_byoc_infrastructure(req: CreateByocInfrastructureRequest) -> ByocC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.CreateByocInfrastructure", method: "Organizations/CreateByocInfrastructure", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/byocInfrastructure")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_byoc_infrastructure_match(f) }, { res, mode => distilled.json_body<ByocConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -64,6 +65,7 @@ pub fn delete_byoc_infrastructure(req: DeleteByocInfrastructureRequest) -> Delet
     distilled.push_label(mut target, "byocInfrastructureId", req.byoc_infrastructure_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.DeleteByocInfrastructure", method: "Organizations/DeleteByocInfrastructure", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/byocInfrastructure/{byocInfrastructureId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.byoc_infrastructure_id", .Str(req.byoc_infrastructure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("byocInfrastructureId", distilled.to_value(req.byoc_infrastructure_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteByocInfrastructureResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn get_activity(req: GetActivityRequest) -> Activity
     distilled.push_label(mut target, "activityId", req.activity_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetActivity", method: "Organizations/GetActivity", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/activities/{activityId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.activity_id", .Str(req.activity_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("activityId", distilled.to_value(req.activity_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Activity>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -97,6 +100,7 @@ pub fn get_organization(req: GetOrganizationRequest) -> Organization
     distilled.push_label(mut target, "organizationId", req.organization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.GetOrganization", method: "Organizations/GetOrganization", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -119,6 +123,7 @@ pub fn list_activities(req: ListActivitiesRequest) -> Vec<Activity>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListActivities", method: "Organizations/ListActivities", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/activities")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("from_date", distilled.told(req.from_date)), ("to_date", distilled.told(req.to_date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Vec<Activity>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -145,6 +150,7 @@ pub fn list_organizations(req: ListOrganizationsRequest) -> ListOrganizationsRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "ClickhouseCloud.ListOrganizations", method: "Organizations/ListOrganizations", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOrganizationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -212,6 +218,7 @@ pub fn update_byoc_infrastructure(req: UpdateByocInfrastructureRequest) -> ByocC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateByocInfrastructure", method: "Organizations/UpdateByocInfrastructure", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}/byocInfrastructure/{byocInfrastructureId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone())), ("clickhouse_cloud.byoc_infrastructure_id", .Str(req.byoc_infrastructure_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("byocInfrastructureId", distilled.to_value(req.byoc_infrastructure_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<ByocConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)
@@ -236,6 +243,7 @@ pub fn update_organization(req: UpdateOrganizationRequest) -> Organization
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "ClickhouseCloud.UpdateOrganization", method: "Organizations/UpdateOrganization", system: "clickhouse-cloud-api", attributes: [("url.template", .Str("/v1/organizations/{organizationId}")), ("clickhouse_cloud.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => clickhouse_cloud.api_match(f) }, { res, mode => distilled.json_body<Organization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail clickhouse_cloud.api_error(found.id, failure)

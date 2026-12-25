@@ -21,6 +21,7 @@ pub fn bulk_create_token_validation_rules(req: BulkCreateTokenValidationRulesReq
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkCreateTokenValidationRules", method: "ApiSecurity/BulkCreateTokenValidationRules", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/rules/bulk")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ApiShieldRule>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn bulk_edit_schema_validation_legacy_settings_operations(req: BulkEditSchem
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkEditSchemaValidationLegacySettingsOperations", method: "ApiSecurity/BulkEditSchemaValidationLegacySettingsOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/schema_validation")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bulk_edit_schema_validation_legacy_settings_operations_match(f) }, { res, mode => distilled.json_body<Option<Map<str, OldOperationSchemaValidationSettingsMultipleRequestEntry>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +73,7 @@ pub fn bulk_edit_schema_validation_settings_operations(req: BulkEditSchemaValida
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkEditSchemaValidationSettingsOperations", method: "ApiSecurity/BulkEditSchemaValidationSettingsOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/settings/operations")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Map<str, PerOperationSettingChangeBase>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -91,6 +94,7 @@ pub fn bulk_edit_token_validation_rules(req: BulkEditTokenValidationRulesRequest
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.BulkEditTokenValidationRules", method: "ApiSecurity/BulkEditTokenValidationRules", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/rules/bulk")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ApiShieldRule>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn create_expression_template_fallthrough(req: CreateExpressionTemplateFallt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateExpressionTemplateFallthrough", method: "ApiSecurity/CreateExpressionTemplateFallthrough", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/expression-template/fallthrough")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_expression_template_fallthrough_match(f) }, { res, mode => distilled.json_body<CreateExpressionTemplateFallthroughResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +164,7 @@ pub fn create_schema_validation_legacy_schema(req: CreateSchemaValidationLegacyS
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSchemaValidationLegacySchema", method: "ApiSecurity/CreateSchemaValidationLegacySchema", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/user_schemas")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schema_validation_legacy_schema_match(f) }, { res, mode => distilled.json_body<CreateSchemaValidationLegacySchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +201,7 @@ pub fn create_schema_validation_schema(req: CreateSchemaValidationSchemaRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateSchemaValidationSchema", method: "ApiSecurity/CreateSchemaValidationSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/schemas")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_schema_validation_schema_match(f) }, { res, mode => distilled.json_body<CreateSchemaValidationSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +238,7 @@ pub fn create_token_validation_configuration(req: CreateTokenValidationConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTokenValidationConfiguration", method: "ApiSecurity/CreateTokenValidationConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/config")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_token_validation_configuration_match(f) }, { res, mode => distilled.json_body<CreateTokenValidationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -268,6 +276,7 @@ pub fn create_token_validation_rule(req: CreateTokenValidationRuleRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateTokenValidationRule", method: "ApiSecurity/CreateTokenValidationRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_token_validation_rule_match(f) }, { res, mode => distilled.json_body<CreateTokenValidationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +307,7 @@ pub fn delete_schema_validation_legacy_schema(req: DeleteSchemaValidationLegacyS
     distilled.push_label(mut target, "schema_id", req.schema_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSchemaValidationLegacySchema", method: "ApiSecurity/DeleteSchemaValidationLegacySchema", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/user_schemas/{schema_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("schema_id", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_validation_legacy_schema_match(f) }, { res, mode => distilled.json_body<DeleteSchemaValidationLegacySchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +336,7 @@ pub fn delete_schema_validation_schema(req: DeleteSchemaValidationSchemaRequest)
     distilled.push_label(mut target, "schema_id", req.schema_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSchemaValidationSchema", method: "ApiSecurity/DeleteSchemaValidationSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/schemas/{schema_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("schema_id", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_validation_schema_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +363,7 @@ pub fn delete_schema_validation_settings_operation(req: DeleteSchemaValidationSe
     distilled.push_label(mut target, "operation_id", req.operation_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSchemaValidationSettingsOperation", method: "ApiSecurity/DeleteSchemaValidationSettingsOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/settings/operations/{operation_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_schema_validation_settings_operation_match(f) }, { res, mode => distilled.json_body<DeleteSchemaValidationSettingsOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -377,6 +389,7 @@ pub fn delete_session_identifier(req: DeleteSessionIdentifierRequest) -> DeleteS
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteSessionIdentifier", method: "ApiSecurity/DeleteSessionIdentifier", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/session_identifier")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<DeleteSessionIdentifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -401,6 +414,7 @@ pub fn delete_token_validation_configuration(req: DeleteTokenValidationConfigura
     distilled.push_label(mut target, "config_id", req.config_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteTokenValidationConfiguration", method: "ApiSecurity/DeleteTokenValidationConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/config/{config_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.config_id", .Str(req.config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("config_id", distilled.to_value(req.config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_token_validation_configuration_match(f) }, { res, mode => distilled.json_body<DeleteTokenValidationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -430,6 +444,7 @@ pub fn delete_token_validation_rule(req: DeleteTokenValidationRuleRequest) -> Op
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeleteTokenValidationRule", method: "ApiSecurity/DeleteTokenValidationRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/rules/{rule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_token_validation_rule_match(f) }, { res, mode => distilled.json_body<Option<std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -464,6 +479,7 @@ pub fn edit_schema_validation_legacy_settings(req: EditSchemaValidationLegacySet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSchemaValidationLegacySettings", method: "ApiSecurity/EditSchemaValidationLegacySettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/settings/schema_validation")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_schema_validation_legacy_settings_match(f) }, { res, mode => distilled.json_body<GetSchemaValidationLegacySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -491,6 +507,7 @@ pub fn edit_schema_validation_settings(req: EditSchemaValidationSettingsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSchemaValidationSettings", method: "ApiSecurity/EditSchemaValidationSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditSchemaValidationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -524,6 +541,7 @@ pub fn edit_token_validation_configuration(req: EditTokenValidationConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditTokenValidationConfiguration", method: "ApiSecurity/EditTokenValidationConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/config/{config_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.config_id", .Str(req.config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("config_id", distilled.to_value(req.config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_token_validation_configuration_match(f) }, { res, mode => distilled.json_body<EditTokenValidationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +572,7 @@ pub fn edit_token_validation_configuration_credentials(req: EditTokenValidationC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditTokenValidationConfigurationCredentials", method: "ApiSecurity/EditTokenValidationConfigurationCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/config/{config_id}/credentials")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.config_id", .Str(req.config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("config_id", distilled.to_value(req.config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<EditTokenValidationConfigurationCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -590,6 +609,7 @@ pub fn edit_token_validation_rule(req: EditTokenValidationRuleRequest) -> EditTo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditTokenValidationRule", method: "ApiSecurity/EditTokenValidationRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/rules/{rule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_token_validation_rule_match(f) }, { res, mode => distilled.json_body<EditTokenValidationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -624,6 +644,7 @@ pub fn get_schema_validation_legacy_schema(req: GetSchemaValidationLegacySchemaR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSchemaValidationLegacySchema", method: "ApiSecurity/GetSchemaValidationLegacySchema", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/user_schemas/{schema_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("schema_id", distilled.to_value(req.schema_id)), ("omit_source", distilled.told(req.omit_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_validation_legacy_schema_match(f) }, { res, mode => distilled.json_body<GetSchemaValidationLegacySchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -652,6 +673,7 @@ pub fn get_schema_validation_legacy_settings(req: GetSchemaValidationLegacySetti
     target.push("/api_gateway/settings/schema_validation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSchemaValidationLegacySettings", method: "ApiSecurity/GetSchemaValidationLegacySettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/settings/schema_validation")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_validation_legacy_settings_match(f) }, { res, mode => distilled.json_body<GetSchemaValidationLegacySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +703,7 @@ pub fn get_schema_validation_legacy_settings_operation(req: GetSchemaValidationL
     target.push("/schema_validation")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSchemaValidationLegacySettingsOperation", method: "ApiSecurity/GetSchemaValidationLegacySettingsOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/{operation_id}/schema_validation")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_validation_legacy_settings_operation_match(f) }, { res, mode => distilled.json_body<GetSchemaValidationLegacySettingsOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +735,7 @@ pub fn get_schema_validation_schema(req: GetSchemaValidationSchemaRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSchemaValidationSchema", method: "ApiSecurity/GetSchemaValidationSchema", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/schemas/{schema_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("schema_id", distilled.to_value(req.schema_id)), ("omit_source", distilled.told(req.omit_source))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_validation_schema_match(f) }, { res, mode => distilled.json_body<GetSchemaValidationSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -738,6 +762,7 @@ pub fn get_schema_validation_settings(req: GetSchemaValidationSettingsRequest) -
     target.push("/schema_validation/settings")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSchemaValidationSettings", method: "ApiSecurity/GetSchemaValidationSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_validation_settings_match(f) }, { res, mode => distilled.json_body<GetSchemaValidationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -765,6 +790,7 @@ pub fn get_schema_validation_settings_operation(req: GetSchemaValidationSettings
     distilled.push_label(mut target, "operation_id", req.operation_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSchemaValidationSettingsOperation", method: "ApiSecurity/GetSchemaValidationSettingsOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/settings/operations/{operation_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_validation_settings_operation_match(f) }, { res, mode => distilled.json_body<GetSchemaValidationSettingsOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -797,6 +823,7 @@ pub fn get_session_identifier(req: GetSessionIdentifierRequest) -> GetSessionIde
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSessionIdentifier", method: "ApiSecurity/GetSessionIdentifier", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/configuration")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("normalize", distilled.told(req.normalize))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_identifier_match(f) }, { res, mode => distilled.json_body<GetSessionIdentifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -819,6 +846,7 @@ pub fn get_session_identifier_fields(req: GetSessionIdentifierFieldsRequest) -> 
     target.push("/session_identifier")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSessionIdentifierFields", method: "ApiSecurity/GetSessionIdentifierFields", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/session_identifier")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSessionIdentifierFieldsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -843,6 +871,7 @@ pub fn get_token_validation_configuration(req: GetTokenValidationConfigurationRe
     distilled.push_label(mut target, "config_id", req.config_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTokenValidationConfiguration", method: "ApiSecurity/GetTokenValidationConfiguration", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/config/{config_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.config_id", .Str(req.config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("config_id", distilled.to_value(req.config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_token_validation_configuration_match(f) }, { res, mode => distilled.json_body<GetTokenValidationConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +901,7 @@ pub fn get_token_validation_rule(req: GetTokenValidationRuleRequest) -> GetToken
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTokenValidationRule", method: "ApiSecurity/GetTokenValidationRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/rules/{rule_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_token_validation_rule_match(f) }, { res, mode => distilled.json_body<GetTokenValidationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -903,6 +933,7 @@ priv fn list_schema_validation_legacy_schema_hosts_linked(req: ListSchemaValidat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSchemaValidationLegacySchemaHosts", method: "ApiSecurity/ListSchemaValidationLegacySchemaHosts", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/user_schemas/hosts")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_schema_validation_legacy_schema_hosts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -989,6 +1020,7 @@ priv fn list_schema_validation_legacy_schema_operations_linked(req: ListSchemaVa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSchemaValidationLegacySchemaOperations", method: "ApiSecurity/ListSchemaValidationLegacySchemaOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/user_schemas/{schema_id}/operations")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("schema_id", distilled.to_value(req.schema_id)), ("feature", distilled.told(req.feature)), ("host", distilled.told(req.host)), ("method", distilled.told(req.method)), ("endpoint", distilled.told(req.endpoint)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("operation_status", distilled.told(req.operation_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_schema_validation_legacy_schema_operations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1071,6 +1103,7 @@ priv fn list_schema_validation_legacy_schemas_linked(req: ListSchemaValidationLe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSchemaValidationLegacySchemas", method: "ApiSecurity/ListSchemaValidationLegacySchemas", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/user_schemas")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("omit_source", distilled.told(req.omit_source)), ("validation_enabled", distilled.told(req.validation_enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_validation_legacy_schemas_match(f) }, { res, mode => list_schema_validation_legacy_schemas_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1144,6 +1177,7 @@ priv fn list_schema_validation_schema_hosts_linked(req: ListSchemaValidationSche
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSchemaValidationSchemaHosts", method: "ApiSecurity/ListSchemaValidationSchemaHosts", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/schemas/hosts")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_schema_validation_schema_hosts_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1229,6 +1263,7 @@ priv fn list_schema_validation_schema_operations_linked(req: ListSchemaValidatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSchemaValidationSchemaOperations", method: "ApiSecurity/ListSchemaValidationSchemaOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/schemas/{schema_id}/operations")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("schema_id", distilled.to_value(req.schema_id)), ("feature", distilled.told(req.feature)), ("host", distilled.told(req.host)), ("method", distilled.told(req.method)), ("endpoint", distilled.told(req.endpoint)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("operation_status", distilled.told(req.operation_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_schema_validation_schema_operations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1310,6 +1345,7 @@ priv fn list_schema_validation_schemas_linked(req: ListSchemaValidationSchemasRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSchemaValidationSchemas", method: "ApiSecurity/ListSchemaValidationSchemas", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/schemas")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("omit_source", distilled.told(req.omit_source)), ("validation_enabled", distilled.told(req.validation_enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_schema_validation_schemas_match(f) }, { res, mode => list_schema_validation_schemas_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1381,6 +1417,7 @@ priv fn list_schema_validation_settings_operations_linked(req: ListSchemaValidat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListSchemaValidationSettingsOperations", method: "ApiSecurity/ListSchemaValidationSettingsOperations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/settings/operations")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_schema_validation_settings_operations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1455,6 +1492,7 @@ priv fn list_token_validation_configurations_linked(req: ListTokenValidationConf
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListTokenValidationConfigurations", method: "ApiSecurity/ListTokenValidationConfigurations", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/config")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_token_validation_configurations_match(f) }, { res, mode => list_token_validation_configurations_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1554,6 +1592,7 @@ priv fn list_token_validation_rules_linked(req: ListTokenValidationRulesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListTokenValidationRules", method: "ApiSecurity/ListTokenValidationRules", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/rules")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("token_configuration", distilled.told(req.token_configuration)), ("action", distilled.told(req.action)), ("enabled", distilled.told(req.enabled)), ("id", distilled.told(req.id)), ("rule_id", distilled.told(req.rule_id)), ("host", distilled.told(req.host)), ("hostname", distilled.told(req.hostname))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_token_validation_rules_match(f) }, { res, mode => list_token_validation_rules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1645,6 +1684,7 @@ pub fn preview_token_validation_rule(req: PreviewTokenValidationRuleRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.PreviewTokenValidationRule", method: "ApiSecurity/PreviewTokenValidationRule", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/rules/preview")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page)), ("state", distilled.told(req.state)), ("host", distilled.told(req.host)), ("hostname", distilled.told(req.hostname)), ("method", distilled.told(req.method)), ("endpoint", distilled.told(req.endpoint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<PreviewTokenValidationRuleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1678,6 +1718,7 @@ pub fn replace_session_identifier(req: ReplaceSessionIdentifierRequest) -> Repla
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.ReplaceSessionIdentifier", method: "ApiSecurity/ReplaceSessionIdentifier", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/session_identifier")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("If-Match", distilled.told(req.if_match)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<ReplaceSessionIdentifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -1710,6 +1751,7 @@ pub fn set_schema_validation_legacy_schema_validation(req: SetSchemaValidationLe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.SetSchemaValidationLegacySchemaValidation", method: "ApiSecurity/SetSchemaValidationLegacySchemaValidation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/user_schemas/{schema_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("schema_id", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_schema_validation_legacy_schema_validation_match(f) }, { res, mode => distilled.json_body<SetSchemaValidationLegacySchemaValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1744,6 +1786,7 @@ pub fn set_schema_validation_schema_validation(req: SetSchemaValidationSchemaVal
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.SetSchemaValidationSchemaValidation", method: "ApiSecurity/SetSchemaValidationSchemaValidation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/schemas/{schema_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("schema_id", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_schema_validation_schema_validation_match(f) }, { res, mode => distilled.json_body<SetSchemaValidationSchemaValidationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1776,6 +1819,7 @@ pub fn update_schema_validation_legacy_settings(req: UpdateSchemaValidationLegac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSchemaValidationLegacySettings", method: "ApiSecurity/UpdateSchemaValidationLegacySettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/settings/schema_validation")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schema_validation_legacy_settings_match(f) }, { res, mode => distilled.json_body<GetSchemaValidationLegacySettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1811,6 +1855,7 @@ pub fn update_schema_validation_legacy_settings_operation(req: UpdateSchemaValid
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSchemaValidationLegacySettingsOperation", method: "ApiSecurity/UpdateSchemaValidationLegacySettingsOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/operations/{operation_id}/schema_validation")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schema_validation_legacy_settings_operation_match(f) }, { res, mode => distilled.json_body<GetSchemaValidationLegacySettingsOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1845,6 +1890,7 @@ pub fn update_schema_validation_settings(req: UpdateSchemaValidationSettingsRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSchemaValidationSettings", method: "ApiSecurity/UpdateSchemaValidationSettings", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/settings")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schema_validation_settings_match(f) }, { res, mode => distilled.json_body<UpdateSchemaValidationSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1879,6 +1925,7 @@ pub fn update_schema_validation_settings_operation(req: UpdateSchemaValidationSe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSchemaValidationSettingsOperation", method: "ApiSecurity/UpdateSchemaValidationSettingsOperation", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/schema_validation/settings/operations/{operation_id}")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("operation_id", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_schema_validation_settings_operation_match(f) }, { res, mode => distilled.json_body<UpdateSchemaValidationSettingsOperationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1917,6 +1964,7 @@ pub fn update_session_identifier(req: UpdateSessionIdentifierRequest) -> UpdateS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateSessionIdentifier", method: "ApiSecurity/UpdateSessionIdentifier", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/api_gateway/configuration")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("normalize", distilled.told(req.normalize))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_session_identifier_match(f) }, { res, mode => distilled.json_body<UpdateSessionIdentifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1954,6 +2002,7 @@ pub fn update_token_validation_configuration_credentials(req: UpdateTokenValidat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateTokenValidationConfigurationCredentials", method: "ApiSecurity/UpdateTokenValidationConfigurationCredentials", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/token_validation/config/{config_id}/credentials")), ("cloudflare.zone_id", .Str(req.zone_id.clone())), ("cloudflare.config_id", .Str(req.config_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id)), ("config_id", distilled.to_value(req.config_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_token_validation_configuration_credentials_match(f) }, { res, mode => distilled.json_body<UpdateTokenValidationConfigurationCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

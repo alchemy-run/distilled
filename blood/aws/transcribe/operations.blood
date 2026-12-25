@@ -51,6 +51,7 @@ pub fn create_call_analytics_category(req: CreateCallAnalyticsCategoryRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.CreateCallAnalyticsCategory", method: "Transcribe/CreateCallAnalyticsCategory", system: "aws-api", attributes: [("url.template", .Str("/callanalyticscategories/{CategoryName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_call_analytics_category_match(f) }, { res, mode => distilled.json_body<CreateCallAnalyticsCategoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_language_model(req: CreateLanguageModelRequest) -> CreateLanguageM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.CreateLanguageModel", method: "Transcribe/CreateLanguageModel", system: "aws-api", attributes: [("url.template", .Str("/languagemodels/{ModelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_language_model_match(f) }, { res, mode => distilled.json_body<CreateLanguageModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -147,6 +149,7 @@ pub fn create_medical_vocabulary(req: CreateMedicalVocabularyRequest) -> CreateM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.CreateMedicalVocabulary", method: "Transcribe/CreateMedicalVocabulary", system: "aws-api", attributes: [("url.template", .Str("/medicalvocabularies/{VocabularyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_medical_vocabulary_match(f) }, { res, mode => distilled.json_body<CreateMedicalVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -199,6 +202,7 @@ pub fn create_vocabulary(req: CreateVocabularyRequest) -> CreateVocabularyRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.CreateVocabulary", method: "Transcribe/CreateVocabulary", system: "aws-api", attributes: [("url.template", .Str("/vocabularies/{VocabularyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vocabulary_match(f) }, { res, mode => distilled.json_body<CreateVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +254,7 @@ pub fn create_vocabulary_filter(req: CreateVocabularyFilterRequest) -> CreateVoc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.CreateVocabularyFilter", method: "Transcribe/CreateVocabularyFilter", system: "aws-api", attributes: [("url.template", .Str("/vocabularyFilters/{VocabularyFilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vocabulary_filter_match(f) }, { res, mode => distilled.json_body<CreateVocabularyFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +293,7 @@ pub fn delete_call_analytics_category(req: DeleteCallAnalyticsCategoryRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DeleteCallAnalyticsCategory", method: "Transcribe/DeleteCallAnalyticsCategory", system: "aws-api", attributes: [("url.template", .Str("/callanalyticscategories/{CategoryName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_call_analytics_category_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +331,7 @@ pub fn delete_call_analytics_job(req: DeleteCallAnalyticsJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DeleteCallAnalyticsJob", method: "Transcribe/DeleteCallAnalyticsJob", system: "aws-api", attributes: [("url.template", .Str("/callanalyticsjobs/{CallAnalyticsJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_call_analytics_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +369,7 @@ pub fn delete_language_model(req: DeleteLanguageModelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DeleteLanguageModel", method: "Transcribe/DeleteLanguageModel", system: "aws-api", attributes: [("url.template", .Str("/languagemodels/{ModelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_language_model_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -398,6 +406,7 @@ pub fn delete_medical_scribe_job(req: DeleteMedicalScribeJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DeleteMedicalScribeJob", method: "Transcribe/DeleteMedicalScribeJob", system: "aws-api", attributes: [("url.template", .Str("/medicalscribejobs/{MedicalScribeJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_medical_scribe_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +443,7 @@ pub fn delete_medical_transcription_job(req: DeleteMedicalTranscriptionJobReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DeleteMedicalTranscriptionJob", method: "Transcribe/DeleteMedicalTranscriptionJob", system: "aws-api", attributes: [("url.template", .Str("/medicaltranscriptionjobs/{MedicalTranscriptionJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_medical_transcription_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -472,6 +482,7 @@ pub fn delete_medical_vocabulary(req: DeleteMedicalVocabularyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DeleteMedicalVocabulary", method: "Transcribe/DeleteMedicalVocabulary", system: "aws-api", attributes: [("url.template", .Str("/medicalvocabularies/{VocabularyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_medical_vocabulary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +520,7 @@ pub fn delete_transcription_job(req: DeleteTranscriptionJobRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DeleteTranscriptionJob", method: "Transcribe/DeleteTranscriptionJob", system: "aws-api", attributes: [("url.template", .Str("/transcriptionjobs/{TranscriptionJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_transcription_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -547,6 +559,7 @@ pub fn delete_vocabulary(req: DeleteVocabularyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DeleteVocabulary", method: "Transcribe/DeleteVocabulary", system: "aws-api", attributes: [("url.template", .Str("/vocabularies/{VocabularyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vocabulary_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +599,7 @@ pub fn delete_vocabulary_filter(req: DeleteVocabularyFilterRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DeleteVocabularyFilter", method: "Transcribe/DeleteVocabularyFilter", system: "aws-api", attributes: [("url.template", .Str("/vocabularyFilters/{VocabularyFilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vocabulary_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +642,7 @@ pub fn describe_language_model(req: DescribeLanguageModelRequest) -> DescribeLan
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.DescribeLanguageModel", method: "Transcribe/DescribeLanguageModel", system: "aws-api", attributes: [("url.template", .Str("/languagemodels/{ModelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_language_model_match(f) }, { res, mode => distilled.json_body<DescribeLanguageModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -666,6 +681,7 @@ pub fn get_call_analytics_category(req: GetCallAnalyticsCategoryRequest) -> GetC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.GetCallAnalyticsCategory", method: "Transcribe/GetCallAnalyticsCategory", system: "aws-api", attributes: [("url.template", .Str("/callanalyticscategories/{CategoryName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_analytics_category_match(f) }, { res, mode => distilled.json_body<GetCallAnalyticsCategoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -712,6 +728,7 @@ pub fn get_call_analytics_job(req: GetCallAnalyticsJobRequest) -> GetCallAnalyti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.GetCallAnalyticsJob", method: "Transcribe/GetCallAnalyticsJob", system: "aws-api", attributes: [("url.template", .Str("/callanalyticsjobs/{CallAnalyticsJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_analytics_job_match(f) }, { res, mode => distilled.json_body<GetCallAnalyticsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +771,7 @@ pub fn get_medical_scribe_job(req: GetMedicalScribeJobRequest) -> GetMedicalScri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.GetMedicalScribeJob", method: "Transcribe/GetMedicalScribeJob", system: "aws-api", attributes: [("url.template", .Str("/medicalscribejobs/{MedicalScribeJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_medical_scribe_job_match(f) }, { res, mode => distilled.json_body<GetMedicalScribeJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -796,6 +814,7 @@ pub fn get_medical_transcription_job(req: GetMedicalTranscriptionJobRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.GetMedicalTranscriptionJob", method: "Transcribe/GetMedicalTranscriptionJob", system: "aws-api", attributes: [("url.template", .Str("/medicaltranscriptionjobs/{MedicalTranscriptionJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_medical_transcription_job_match(f) }, { res, mode => distilled.json_body<GetMedicalTranscriptionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -837,6 +856,7 @@ pub fn get_medical_vocabulary(req: GetMedicalVocabularyRequest) -> GetMedicalVoc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.GetMedicalVocabulary", method: "Transcribe/GetMedicalVocabulary", system: "aws-api", attributes: [("url.template", .Str("/medicalvocabularies/{VocabularyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_medical_vocabulary_match(f) }, { res, mode => distilled.json_body<GetMedicalVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -881,6 +901,7 @@ pub fn get_transcription_job(req: GetTranscriptionJobRequest) -> GetTranscriptio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.GetTranscriptionJob", method: "Transcribe/GetTranscriptionJob", system: "aws-api", attributes: [("url.template", .Str("/transcriptionjobs/{TranscriptionJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_transcription_job_match(f) }, { res, mode => distilled.json_body<GetTranscriptionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -922,6 +943,7 @@ pub fn get_vocabulary(req: GetVocabularyRequest) -> GetVocabularyResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.GetVocabulary", method: "Transcribe/GetVocabulary", system: "aws-api", attributes: [("url.template", .Str("/vocabularies/{VocabularyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vocabulary_match(f) }, { res, mode => distilled.json_body<GetVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -960,6 +982,7 @@ pub fn get_vocabulary_filter(req: GetVocabularyFilterRequest) -> GetVocabularyFi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.GetVocabularyFilter", method: "Transcribe/GetVocabularyFilter", system: "aws-api", attributes: [("url.template", .Str("/vocabularyFilters/{VocabularyFilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_vocabulary_filter_match(f) }, { res, mode => distilled.json_body<GetVocabularyFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1022,7 @@ pub fn list_call_analytics_categories(req: ListCallAnalyticsCategoriesRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListCallAnalyticsCategories", method: "Transcribe/ListCallAnalyticsCategories", system: "aws-api", attributes: [("url.template", .Str("/callanalyticscategories"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_call_analytics_categories_match(f) }, { res, mode => distilled.json_body<ListCallAnalyticsCategoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1055,6 +1079,7 @@ pub fn list_call_analytics_jobs(req: ListCallAnalyticsJobsRequest) -> ListCallAn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListCallAnalyticsJobs", method: "Transcribe/ListCallAnalyticsJobs", system: "aws-api", attributes: [("url.template", .Str("/callanalyticsjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_call_analytics_jobs_match(f) }, { res, mode => distilled.json_body<ListCallAnalyticsJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1111,6 +1136,7 @@ pub fn list_language_models(req: ListLanguageModelsRequest) -> ListLanguageModel
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListLanguageModels", method: "Transcribe/ListLanguageModels", system: "aws-api", attributes: [("url.template", .Str("/languagemodels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_language_models_match(f) }, { res, mode => distilled.json_body<ListLanguageModelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1167,6 +1193,7 @@ pub fn list_medical_scribe_jobs(req: ListMedicalScribeJobsRequest) -> ListMedica
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListMedicalScribeJobs", method: "Transcribe/ListMedicalScribeJobs", system: "aws-api", attributes: [("url.template", .Str("/medicalscribejobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_medical_scribe_jobs_match(f) }, { res, mode => distilled.json_body<ListMedicalScribeJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1223,6 +1250,7 @@ pub fn list_medical_transcription_jobs(req: ListMedicalTranscriptionJobsRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListMedicalTranscriptionJobs", method: "Transcribe/ListMedicalTranscriptionJobs", system: "aws-api", attributes: [("url.template", .Str("/medicaltranscriptionjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_medical_transcription_jobs_match(f) }, { res, mode => distilled.json_body<ListMedicalTranscriptionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1279,6 +1307,7 @@ pub fn list_medical_vocabularies(req: ListMedicalVocabulariesRequest) -> ListMed
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListMedicalVocabularies", method: "Transcribe/ListMedicalVocabularies", system: "aws-api", attributes: [("url.template", .Str("/medicalvocabularies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_medical_vocabularies_match(f) }, { res, mode => distilled.json_body<ListMedicalVocabulariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1333,6 +1362,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListTagsForResource", method: "Transcribe/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1374,6 +1404,7 @@ pub fn list_transcription_jobs(req: ListTranscriptionJobsRequest) -> ListTranscr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListTranscriptionJobs", method: "Transcribe/ListTranscriptionJobs", system: "aws-api", attributes: [("url.template", .Str("/transcriptionjobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transcription_jobs_match(f) }, { res, mode => distilled.json_body<ListTranscriptionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1461,7 @@ pub fn list_vocabularies(req: ListVocabulariesRequest) -> ListVocabulariesRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListVocabularies", method: "Transcribe/ListVocabularies", system: "aws-api", attributes: [("url.template", .Str("/vocabularies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vocabularies_match(f) }, { res, mode => distilled.json_body<ListVocabulariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1485,6 +1517,7 @@ pub fn list_vocabulary_filters(req: ListVocabularyFiltersRequest) -> ListVocabul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.ListVocabularyFilters", method: "Transcribe/ListVocabularyFilters", system: "aws-api", attributes: [("url.template", .Str("/vocabularyFilters"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vocabulary_filters_match(f) }, { res, mode => distilled.json_body<ListVocabularyFiltersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1576,6 +1609,7 @@ pub fn start_call_analytics_job(req: StartCallAnalyticsJobRequest) -> StartCallA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.StartCallAnalyticsJob", method: "Transcribe/StartCallAnalyticsJob", system: "aws-api", attributes: [("url.template", .Str("/callanalyticsjobs/{CallAnalyticsJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_call_analytics_job_match(f) }, { res, mode => distilled.json_body<StartCallAnalyticsJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1645,6 +1679,7 @@ pub fn start_medical_scribe_job(req: StartMedicalScribeJobRequest) -> StartMedic
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.StartMedicalScribeJob", method: "Transcribe/StartMedicalScribeJob", system: "aws-api", attributes: [("url.template", .Str("/medicalscribejobs/{MedicalScribeJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Pronouns"], [], []) }
     match move distilled.execute(op, to, call, { f => start_medical_scribe_job_match(f) }, { res, mode => distilled.json_body<StartMedicalScribeJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1751,7 @@ pub fn start_medical_transcription_job(req: StartMedicalTranscriptionJobRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.StartMedicalTranscriptionJob", method: "Transcribe/StartMedicalTranscriptionJob", system: "aws-api", attributes: [("url.template", .Str("/medicaltranscriptionjobs/{MedicalTranscriptionJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_medical_transcription_job_match(f) }, { res, mode => distilled.json_body<StartMedicalTranscriptionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1825,7 @@ pub fn start_transcription_job(req: StartTranscriptionJobRequest) -> StartTransc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.StartTranscriptionJob", method: "Transcribe/StartTranscriptionJob", system: "aws-api", attributes: [("url.template", .Str("/transcriptionjobs/{TranscriptionJobName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_transcription_job_match(f) }, { res, mode => distilled.json_body<StartTranscriptionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1830,6 +1867,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.TagResource", method: "Transcribe/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1894,6 +1932,7 @@ pub fn transcribe_audio(req: TranscribeAudioRequest) -> TranscribeAudioResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.TranscribeAudio", method: "Transcribe/TranscribeAudio", system: "aws-api", attributes: [("url.template", .Str("/synctranscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => transcribe_audio_match(f) }, { res, mode => distilled.json_body<TranscribeAudioResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1934,6 +1973,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.UntagResource", method: "Transcribe/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2018,7 @@ pub fn update_call_analytics_category(req: UpdateCallAnalyticsCategoryRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.UpdateCallAnalyticsCategory", method: "Transcribe/UpdateCallAnalyticsCategory", system: "aws-api", attributes: [("url.template", .Str("/callanalyticscategories/{CategoryName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_call_analytics_category_match(f) }, { res, mode => distilled.json_body<UpdateCallAnalyticsCategoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2025,6 +2066,7 @@ pub fn update_language_model(req: UpdateLanguageModelRequest) -> UpdateLanguageM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.UpdateLanguageModel", method: "Transcribe/UpdateLanguageModel", system: "aws-api", attributes: [("url.template", .Str("/languagemodels/{ModelName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_language_model_match(f) }, { res, mode => distilled.json_body<UpdateLanguageModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2068,6 +2110,7 @@ pub fn update_medical_vocabulary(req: UpdateMedicalVocabularyRequest) -> UpdateM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.UpdateMedicalVocabulary", method: "Transcribe/UpdateMedicalVocabulary", system: "aws-api", attributes: [("url.template", .Str("/medicalvocabularies/{VocabularyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_medical_vocabulary_match(f) }, { res, mode => distilled.json_body<UpdateMedicalVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2116,6 +2159,7 @@ pub fn update_vocabulary(req: UpdateVocabularyRequest) -> UpdateVocabularyRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.UpdateVocabulary", method: "Transcribe/UpdateVocabulary", system: "aws-api", attributes: [("url.template", .Str("/vocabularies/{VocabularyName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vocabulary_match(f) }, { res, mode => distilled.json_body<UpdateVocabularyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2162,6 +2206,7 @@ pub fn update_vocabulary_filter(req: UpdateVocabularyFilterRequest) -> UpdateVoc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Transcribe.UpdateVocabularyFilter", method: "Transcribe/UpdateVocabularyFilter", system: "aws-api", attributes: [("url.template", .Str("/vocabularyFilters/{VocabularyFilterName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vocabulary_filter_match(f) }, { res, mode => distilled.json_body<UpdateVocabularyFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

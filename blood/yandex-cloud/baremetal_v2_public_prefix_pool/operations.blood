@@ -21,6 +21,7 @@ pub fn get_public_prefix_pool(req: GetPublicPrefixPoolRequest) -> GetPublicPrefi
     distilled.push_label(mut target, "publicPrefixPoolId", req.public_prefix_pool_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetPublicPrefixPool", method: "PublicPrefixPoolService/GetPublicPrefixPool", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/publicPrefixPools/{publicPrefixPoolId}")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone())), ("yandex_cloud.public_prefix_pool_id", .Str(req.public_prefix_pool_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("publicPrefixPoolId", distilled.to_value(req.public_prefix_pool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetPublicPrefixPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn list_public_prefix_pools(req: ListPublicPrefixPoolsRequest) -> ListPublic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPublicPrefixPools", method: "PublicPrefixPoolService/ListPublicPrefixPools", system: "yandex-cloud-api", attributes: [("url.template", .Str("/baremetal/v2/clouds/{cloudId}/folders/{folderId}/publicPrefixPools")), ("yandex_cloud.cloud_id", .Str(req.cloud_id.clone())), ("yandex_cloud.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("cloudId", distilled.to_value(req.cloud_id)), ("folderId", distilled.to_value(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPublicPrefixPoolsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

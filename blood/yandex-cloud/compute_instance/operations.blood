@@ -25,6 +25,7 @@ pub fn add_one_to_one_nat(req: AddOneToOneNatRequest) -> AddOneToOneNatResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddOneToOneNat", method: "InstanceService/AddOneToOneNat", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}/addOneToOneNat")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddOneToOneNatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -47,6 +48,7 @@ pub fn attach_disk(req: AttachDiskRequest) -> AttachDiskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AttachDisk", method: "InstanceService/AttachDisk", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:attachDisk")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AttachDiskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn attach_filesystem(req: AttachFilesystemRequest) -> AttachFilesystemRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AttachFilesystem", method: "InstanceService/AttachFilesystem", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:attachFilesystem")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AttachFilesystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn attach_network_interface(req: AttachNetworkInterfaceRequest) -> AttachNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AttachNetworkInterface", method: "InstanceService/AttachNetworkInterface", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:attachNetworkInterface")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AttachNetworkInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -144,6 +148,7 @@ pub fn create_instance(req: CreateInstanceRequest) -> CreateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateInstance", method: "InstanceService/CreateInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn delete_instance(req: DeleteInstanceRequest) -> DeleteInstanceResponse
     distilled.push_label(mut target, "instanceId", req.instance_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteInstance", method: "InstanceService/DeleteInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -182,6 +188,7 @@ pub fn detach_disk(req: DetachDiskRequest) -> DetachDiskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DetachDisk", method: "InstanceService/DetachDisk", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:detachDisk")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DetachDiskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -205,6 +212,7 @@ pub fn detach_filesystem(req: DetachFilesystemRequest) -> DetachFilesystemRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DetachFilesystem", method: "InstanceService/DetachFilesystem", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:detachFilesystem")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DetachFilesystemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -230,6 +238,7 @@ pub fn detach_network_interface(req: DetachNetworkInterfaceRequest) -> DetachNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.DetachNetworkInterface", method: "InstanceService/DetachNetworkInterface", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:detachNetworkInterface")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DetachNetworkInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -249,6 +258,7 @@ pub fn get_instance(req: GetInstanceRequest) -> GetInstanceResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetInstance", method: "InstanceService/GetInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -268,6 +278,7 @@ pub fn get_serial_port_output(req: GetSerialPortOutputRequest) -> GetSerialPortO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetSerialPortOutput", method: "InstanceService/GetSerialPortOutput", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:serialPortOutput")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("port", distilled.told(req.port))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetSerialPortOutputResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -290,6 +301,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "InstanceService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -353,6 +365,7 @@ pub fn list_instances(req: ListInstancesRequest) -> ListInstancesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListInstances", method: "InstanceService/ListInstances", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -409,6 +422,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "InstanceService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}/operations")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -468,6 +482,7 @@ pub fn move_instance(req: MoveInstanceRequest) -> MoveInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.MoveInstance", method: "InstanceService/MoveInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:move")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<MoveInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -494,6 +509,7 @@ pub fn relocate_instance(req: RelocateInstanceRequest) -> RelocateInstanceRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RelocateInstance", method: "InstanceService/RelocateInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:relocate")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RelocateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -517,6 +533,7 @@ pub fn remove_one_to_one_nat(req: RemoveOneToOneNatRequest) -> RemoveOneToOneNat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.RemoveOneToOneNat", method: "InstanceService/RemoveOneToOneNat", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}/removeOneToOneNat")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RemoveOneToOneNatResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -533,6 +550,7 @@ pub fn restart_instance(req: RestartInstanceRequest) -> RestartInstanceResponse
     target.push(":restart")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.RestartInstance", method: "InstanceService/RestartInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:restart")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<RestartInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -555,6 +573,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "InstanceService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -570,6 +589,7 @@ pub fn simulate_maintenance_event(req: SimulateMaintenanceEventRequest) -> Simul
     target.push(":simulateMaintenanceEvent")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.SimulateMaintenanceEvent", method: "InstanceService/SimulateMaintenanceEvent", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:simulateMaintenanceEvent")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SimulateMaintenanceEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -586,6 +606,7 @@ pub fn start_instance(req: StartInstanceRequest) -> StartInstanceResponse
     target.push(":start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StartInstance", method: "InstanceService/StartInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:start")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StartInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -603,6 +624,7 @@ pub fn stop_instance(req: StopInstanceRequest) -> StopInstanceResponse
     target.push(":stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.StopInstance", method: "InstanceService/StopInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}:stop")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<StopInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -625,6 +647,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "InstanceService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -662,6 +685,7 @@ pub fn update_instance(req: UpdateInstanceRequest) -> UpdateInstanceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateInstance", method: "InstanceService/UpdateInstance", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -686,6 +710,7 @@ pub fn update_metadata(req: UpdateMetadataRequest) -> UpdateMetadataResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateMetadata", method: "InstanceService/UpdateMetadata", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}/updateMetadata")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -713,6 +738,7 @@ pub fn update_network_interface(req: UpdateNetworkInterfaceRequest) -> UpdateNet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateNetworkInterface", method: "InstanceService/UpdateNetworkInterface", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/instances/{instanceId}/updateNetworkInterface")), ("yandex_cloud.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("instanceId", distilled.to_value(req.instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateNetworkInterfaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

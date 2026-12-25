@@ -35,6 +35,7 @@ pub fn batch_run_pivot_reports_properties(req: BatchRunPivotReportsPropertiesReq
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsdata.BatchRunPivotReportsProperties", method: "analyticsdata/BatchRunPivotReportsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+property}:batchRunPivotReports")), ("gcp.property", .Str(req.property.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("property", distilled.to_value(req.property))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_run_pivot_reports_properties_match(f) }, { res, mode => distilled.json_body<BatchRunPivotReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn batch_run_reports_properties(req: BatchRunReportsPropertiesRequest) -> Ba
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsdata.BatchRunReportsProperties", method: "analyticsdata/BatchRunReportsProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+property}:batchRunReports")), ("gcp.property", .Str(req.property.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("property", distilled.to_value(req.property))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_run_reports_properties_match(f) }, { res, mode => distilled.json_body<BatchRunReportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn check_compatibility_properties(req: CheckCompatibilityPropertiesRequest) 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsdata.CheckCompatibilityProperties", method: "analyticsdata/CheckCompatibilityProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+property}:checkCompatibility")), ("gcp.property", .Str(req.property.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("property", distilled.to_value(req.property))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_compatibility_properties_match(f) }, { res, mode => distilled.json_body<CheckCompatibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -185,6 +188,7 @@ pub fn create_properties_audience_exports(req: CreatePropertiesAudienceExportsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsdata.CreatePropertiesAudienceExports", method: "analyticsdata/CreatePropertiesAudienceExports", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+parent}/audienceExports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_properties_audience_exports_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -221,6 +225,7 @@ pub fn get_metadata_properties(req: GetMetadataPropertiesRequest) -> Metadata
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsdata.GetMetadataProperties", method: "analyticsdata/GetMetadataProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metadata_properties_match(f) }, { res, mode => distilled.json_body<Metadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -255,6 +260,7 @@ pub fn get_properties_audience_exports(req: GetPropertiesAudienceExportsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsdata.GetPropertiesAudienceExports", method: "analyticsdata/GetPropertiesAudienceExports", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_audience_exports_match(f) }, { res, mode => distilled.json_body<AudienceExport>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +304,7 @@ pub fn list_properties_audience_exports(req: ListPropertiesAudienceExportsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Analyticsdata.ListPropertiesAudienceExports", method: "analyticsdata/ListPropertiesAudienceExports", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+parent}/audienceExports")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_audience_exports_match(f) }, { res, mode => distilled.json_body<ListAudienceExportsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +369,7 @@ pub fn query_properties_audience_exports(req: QueryPropertiesAudienceExportsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsdata.QueryPropertiesAudienceExports", method: "analyticsdata/QueryPropertiesAudienceExports", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+name}:query")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_properties_audience_exports_match(f) }, { res, mode => distilled.json_body<QueryAudienceExportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -414,6 +422,7 @@ pub fn run_pivot_report_properties(req: RunPivotReportPropertiesRequest) -> RunP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsdata.RunPivotReportProperties", method: "analyticsdata/RunPivotReportProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+property}:runPivotReport")), ("gcp.property", .Str(req.property.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("property", distilled.to_value(req.property))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_pivot_report_properties_match(f) }, { res, mode => distilled.json_body<RunPivotReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +475,7 @@ pub fn run_realtime_report_properties(req: RunRealtimeReportPropertiesRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsdata.RunRealtimeReportProperties", method: "analyticsdata/RunRealtimeReportProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+property}:runRealtimeReport")), ("gcp.property", .Str(req.property.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("property", distilled.to_value(req.property))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_realtime_report_properties_match(f) }, { res, mode => distilled.json_body<RunRealtimeReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +534,7 @@ pub fn run_report_properties(req: RunReportPropertiesRequest) -> RunReportRespon
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Analyticsdata.RunReportProperties", method: "analyticsdata/RunReportProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("analyticsdata")), ("url.template", .Str("v1beta/{+property}:runReport")), ("gcp.property", .Str(req.property.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("property", distilled.to_value(req.property))], [], [], []) }
     match move distilled.execute(op, to, call, { f => run_report_properties_match(f) }, { res, mode => distilled.json_body<RunReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

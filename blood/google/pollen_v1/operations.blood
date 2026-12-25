@@ -46,6 +46,7 @@ pub fn lookup_forecast(req: LookupForecastRequest) -> LookupForecastResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Pollen.LookupForecast", method: "pollen/LookupForecast", system: "gcp-api", attributes: [("gcp.client.service", .Str("pollen")), ("url.template", .Str("v1/forecast:lookup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("plantsDescription", distilled.told(req.plants_description)), ("pageToken", distilled.told(req.page_token)), ("location.latitude", distilled.told(req.location_latitude)), ("location.longitude", distilled.told(req.location_longitude)), ("days", distilled.told(req.days)), ("languageCode", distilled.told(req.language_code)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_forecast_match(f) }, { res, mode => distilled.json_body<LookupForecastResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +102,7 @@ pub fn lookup_heatmap_tile_map_types_heatmap_tiles(req: LookupHeatmapTileMapType
     distilled.set_fact(mut facts, "gcp.x", .Int(req.x))
     distilled.set_fact(mut facts, "gcp.map_type", .Str(req.map_type.to_str()))
     let op = described(distilled.Operation { name: "Pollen.LookupHeatmapTileMapTypesHeatmapTiles", method: "pollen/LookupHeatmapTileMapTypesHeatmapTiles", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("y", distilled.to_value(req.y)), ("zoom", distilled.to_value(req.zoom)), ("x", distilled.to_value(req.x)), ("mapType", distilled.to_value(req.map_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_heatmap_tile_map_types_heatmap_tiles_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

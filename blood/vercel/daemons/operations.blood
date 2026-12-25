@@ -42,6 +42,7 @@ pub fn get_project_boxes(req: GetProjectBoxesRequest) -> GetProjectBoxesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetProjectBoxes", method: "Daemons/GetProjectBoxes", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/daemons")), ("vercel.id_or_name", .Str(req.id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("scopeType", distilled.told(req.scope_type)), ("scopeValue", distilled.told(req.scope_value)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_project_boxes_match(f) }, { res, mode => distilled.json_body<GetProjectBoxesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +126,7 @@ pub fn put_project_daemon_instances(req: PutProjectDaemonInstancesRequest) -> Pu
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.PutProjectDaemonInstances", method: "Daemons/PutProjectDaemonInstances", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/daemons/{daemonName}/instances")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.daemon_name", .Str(req.daemon_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("daemonName", distilled.to_value(req.daemon_name)), ("target", distilled.told(req.target)), ("customEnvironmentId", distilled.told(req.custom_environment_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_daemon_instances_match(f) }, { res, mode => distilled.json_body<PutProjectDaemonInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +172,7 @@ pub fn restart_project_daemon_instance(req: RestartProjectDaemonInstanceRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vercel.RestartProjectDaemonInstance", method: "Daemons/RestartProjectDaemonInstance", system: "vercel-api", attributes: [("url.template", .Str("/v1/projects/{idOrName}/daemons/{daemonName}/instances/{instanceId}/restart")), ("vercel.id_or_name", .Str(req.id_or_name.clone())), ("vercel.daemon_name", .Str(req.daemon_name.clone())), ("vercel.instance_id", .Str(req.instance_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("idOrName", distilled.to_value(req.id_or_name)), ("daemonName", distilled.to_value(req.daemon_name)), ("instanceId", distilled.to_value(req.instance_id)), ("customEnvironmentId", distilled.told(req.custom_environment_id)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_project_daemon_instance_match(f) }, { res, mode => distilled.json_body<RestartProjectDaemonInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

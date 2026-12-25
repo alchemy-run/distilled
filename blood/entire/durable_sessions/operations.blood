@@ -31,6 +31,7 @@ pub fn add_durable_session_person(req: AddDurableSessionPersonRequest) -> Durabl
     distilled.push_label(mut target, "account_id", req.account_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Entire.AddDurableSessionPerson", method: "DurableSessions/AddDurableSessionPerson", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/people/{account_id}")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -61,6 +62,7 @@ pub fn add_durable_session_team(req: AddDurableSessionTeamRequest) -> DurableSes
     distilled.push_label(mut target, "team_id", req.team_id)?
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Entire.AddDurableSessionTeam", method: "DurableSessions/AddDurableSessionTeam", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/teams/{team_id}")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -123,6 +125,7 @@ pub fn add_durable_session_waiting_message(req: AddDurableSessionWaitingMessageR
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.AddDurableSessionWaitingMessage", method: "DurableSessions/AddDurableSessionWaitingMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/waiting-messages")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWaitingMessageWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -160,6 +163,7 @@ pub fn append_durable_session_log(req: AppendDurableSessionLogRequest) -> LocalS
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.AppendDurableSessionLog", method: "DurableSessions/AppendDurableSessionLog", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/log")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("X-Entire-Machine-Secret", distilled.told_secret(req.x_entire_machine_secret is .Some(_)))], ["X-Entire-Machine-Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<LocalSessionLogAppendOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -179,6 +183,7 @@ pub fn archive_durable_session(req: ArchiveDurableSessionRequest) -> ()
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Entire.ArchiveDurableSession", method: "DurableSessions/ArchiveDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/archive")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -208,6 +213,7 @@ pub fn authorize_durable_connection(req: AuthorizeDurableConnectionRequest) -> D
     target.push("/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.AuthorizeDurableConnection", method: "DurableSessions/AuthorizeDurableConnection", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/connections/{connection_id}/authorize")), ("entire.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableConnectionAuthorizeOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -243,6 +249,7 @@ pub fn cancel_durable_session_local_turn(req: CancelDurableSessionLocalTurnReque
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CancelDurableSessionLocalTurn", method: "DurableSessions/CancelDurableSessionLocalTurn", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/local-turns/{turn_id}/cancel")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.turn_id", .Str(req.turn_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("turn_id", distilled.to_value(req.turn_id)), ("X-Entire-Machine-Secret", distilled.told_secret(req.x_entire_machine_secret is .Some(_)))], ["X-Entire-Machine-Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -269,6 +276,7 @@ pub fn cancel_durable_session_turn(req: CancelDurableSessionTurnRequest) -> User
     target.push("/cancel")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.CancelDurableSessionTurn", method: "DurableSessions/CancelDurableSessionTurn", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/turns/{turn_id}/cancel")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.turn_id", .Str(req.turn_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("turn_id", distilled.to_value(req.turn_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<UserChatTurnWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -289,6 +297,7 @@ pub fn check_durable_connection(req: CheckDurableConnectionRequest) -> DurableCo
     target.push("/check")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.CheckDurableConnection", method: "DurableSessions/CheckDurableConnection", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/connections/{connection_id}/check")), ("entire.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableConnectionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -326,6 +335,7 @@ pub fn claim_durable_session(req: ClaimDurableSessionRequest) -> LocalSessionCla
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.ClaimDurableSession", method: "DurableSessions/ClaimDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/claim")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("X-Entire-Machine-Secret", distilled.told_secret(req.x_entire_machine_secret is .Some(_)))], ["X-Entire-Machine-Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<LocalSessionClaimOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -359,6 +369,7 @@ pub fn compact_durable_session(req: CompactDurableSessionRequest) -> UserChatTur
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Entire.CompactDurableSession", method: "DurableSessions/CompactDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/compact")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<UserChatTurnWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -388,6 +399,7 @@ pub fn complete_connection_sign_in(req: CompleteConnectionSignInRequest) -> Dura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CompleteConnectionSignIn", method: "DurableSessions/CompleteConnectionSignIn", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/connections/oauth/complete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableConnectionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -421,6 +433,7 @@ pub fn create_durable_connection(req: CreateDurableConnectionRequest) -> Durable
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateDurableConnection", method: "DurableSessions/CreateDurableConnection", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.to_value(req.idempotency_key))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableConnectionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -446,6 +459,7 @@ pub fn create_durable_machine(req: CreateDurableMachineRequest) -> DurableMachin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateDurableMachine", method: "DurableSessions/CreateDurableMachine", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/machines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["secret"], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableMachineCreateOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -500,6 +514,7 @@ pub fn create_durable_session(req: CreateDurableSessionRequest) -> DurableSessio
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateDurableSession", method: "DurableSessions/CreateDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Entire-Machine-Secret", distilled.told_secret(req.x_entire_machine_secret is .Some(_))), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], ["X-Entire-Machine-Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -541,6 +556,7 @@ pub fn create_durable_session_local_turn(req: CreateDurableSessionLocalTurnReque
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateDurableSessionLocalTurn", method: "DurableSessions/CreateDurableSessionLocalTurn", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/local-turns")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("X-Entire-Machine-Secret", distilled.told_secret(req.x_entire_machine_secret is .Some(_)))], ["X-Entire-Machine-Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<LocalTurnCreateOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -556,6 +572,7 @@ pub fn delete_durable_connection(req: DeleteDurableConnectionRequest) -> ()
     distilled.push_label(mut target, "connection_id", req.connection_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.DeleteDurableConnection", method: "DurableSessions/DeleteDurableConnection", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/connections/{connection_id}")), ("entire.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -578,6 +595,7 @@ pub fn dismiss_durable_session_sandbox(req: DismissDurableSessionSandboxRequest)
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "Entire.DismissDurableSessionSandbox", method: "DurableSessions/DismissDurableSessionSandbox", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/sandbox")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("If-Match", distilled.to_value(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -597,6 +615,7 @@ pub fn durable_session_typing(req: DurableSessionTypingRequest) -> DurableSessio
     target.push("/typing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.DurableSessionTyping", method: "DurableSessions/DurableSessionTyping", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/typing")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionTypingOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -634,6 +653,7 @@ pub fn edit_commit_durable_session_waiting(req: EditCommitDurableSessionWaitingR
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.EditCommitDurableSessionWaiting", method: "DurableSessions/EditCommitDurableSessionWaiting", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/waiting-messages/commit-edit")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWaitingMessageWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -673,6 +693,7 @@ pub fn edit_durable_session_waiting_message(req: EditDurableSessionWaitingMessag
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.EditDurableSessionWaitingMessage", method: "DurableSessions/EditDurableSessionWaitingMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/waiting-messages/{message_id}/edit")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("message_id", distilled.to_value(req.message_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWaitingMessageWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -714,6 +735,7 @@ pub fn finish_durable_session_local_turn(req: FinishDurableSessionLocalTurnReque
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.FinishDurableSessionLocalTurn", method: "DurableSessions/FinishDurableSessionLocalTurn", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/local-turns/{turn_id}/finish")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.turn_id", .Str(req.turn_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("turn_id", distilled.to_value(req.turn_id)), ("X-Entire-Machine-Secret", distilled.told_secret(req.x_entire_machine_secret is .Some(_)))], ["X-Entire-Machine-Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -753,6 +775,7 @@ pub fn fork_durable_session(req: ForkDurableSessionRequest) -> DurableSessionFor
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.ForkDurableSession", method: "DurableSessions/ForkDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/fork")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionForkWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -774,6 +797,7 @@ pub fn get_connection_o_auth_client(req: GetConnectionOAuthClientRequest) -> Cli
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Entire.GetConnectionOAuthClient", method: "DurableSessions/GetConnectionOAuthClient", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/connections/oauth/client"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ClientMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -789,6 +813,7 @@ pub fn get_durable_connection(req: GetDurableConnectionRequest) -> DurableConnec
     distilled.push_label(mut target, "connection_id", req.connection_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDurableConnection", method: "DurableSessions/GetDurableConnection", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/connections/{connection_id}")), ("entire.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableConnectionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -821,6 +846,7 @@ pub fn get_durable_session(req: GetDurableSessionRequest) -> DurableSessionWire
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDurableSession", method: "DurableSessions/GetDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -860,6 +886,7 @@ pub fn get_durable_session_agent_transcript(req: GetDurableSessionAgentTranscrip
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDurableSessionAgentTranscript", method: "DurableSessions/GetDurableSessionAgentTranscript", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/agent-chats/{agent}/transcript")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.agent", .Str(req.agent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("agent", distilled.to_value(req.agent)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionAgentTranscriptWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -918,6 +945,7 @@ pub fn get_durable_session_connections(req: GetDurableSessionConnectionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Entire.GetDurableSessionConnections", method: "DurableSessions/GetDurableSessionConnections", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/connections/me")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionConnectionChoiceWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -951,6 +979,7 @@ pub fn get_durable_session_inherited_transcript(req: GetDurableSessionInheritedT
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Entire.GetDurableSessionInheritedTranscript", method: "DurableSessions/GetDurableSessionInheritedTranscript", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/inherited-transcript")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionInheritedTranscriptWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1002,6 +1031,7 @@ pub fn get_durable_session_sandbox(req: GetDurableSessionSandboxRequest) -> Dura
     target.push("/sandbox")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDurableSessionSandbox", method: "DurableSessions/GetDurableSessionSandbox", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/sandbox")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSandboxWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1042,6 +1072,7 @@ pub fn get_durable_session_transcript(req: GetDurableSessionTranscriptRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Entire.GetDurableSessionTranscript", method: "DurableSessions/GetDurableSessionTranscript", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/transcript")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page)), ("If-None-Match", distilled.told(req.if_none_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionTranscriptWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1064,6 +1095,7 @@ pub fn get_durable_session_turn(req: GetDurableSessionTurnRequest) -> UserChatTu
     distilled.push_label(mut target, "turn_id", req.turn_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetDurableSessionTurn", method: "DurableSessions/GetDurableSessionTurn", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/turns/{turn_id}")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.turn_id", .Str(req.turn_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("turn_id", distilled.to_value(req.turn_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<UserChatTurnWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1102,6 +1134,7 @@ pub fn heartbeat_durable_session_local_turn(req: HeartbeatDurableSessionLocalTur
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.HeartbeatDurableSessionLocalTurn", method: "DurableSessions/HeartbeatDurableSessionLocalTurn", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/local-turns/{turn_id}/heartbeat")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.turn_id", .Str(req.turn_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("turn_id", distilled.to_value(req.turn_id)), ("X-Entire-Machine-Secret", distilled.told_secret(req.x_entire_machine_secret is .Some(_)))], ["X-Entire-Machine-Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1119,6 +1152,7 @@ pub fn list_durable_connections(req: ListDurableConnectionsRequest) -> DurableCo
     let target: str = "/api/v1/durable/connections"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDurableConnections", method: "DurableSessions/ListDurableConnections", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/connections"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableConnectionListOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1134,6 +1168,7 @@ pub fn list_durable_machines(req: ListDurableMachinesRequest) -> DurableMachineL
     let target: str = "/api/v1/durable/machines"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDurableMachines", method: "DurableSessions/ListDurableMachines", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/machines"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableMachineListOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1152,6 +1187,7 @@ pub fn list_durable_session_models(req: ListDurableSessionModelsRequest) -> Dura
     let target: str = "/api/v1/durable/models"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDurableSessionModels", method: "DurableSessions/ListDurableSessionModels", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionModelsOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1182,6 +1218,7 @@ pub fn list_durable_session_owners(req: ListDurableSessionOwnersRequest) -> Dura
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDurableSessionOwners", method: "DurableSessions/ListDurableSessionOwners", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/owners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionOwnersWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1258,6 +1295,7 @@ pub fn list_durable_sessions(req: ListDurableSessionsRequest) -> DurableSessionL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDurableSessions", method: "DurableSessions/ListDurableSessions", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("include", distilled.told(req.include)), ("pinned", distilled.told(req.pinned)), ("archived", distilled.told(req.archived)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionListOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1320,6 +1358,7 @@ pub fn list_durable_session_sandbox_branches(req: ListDurableSessionSandboxBranc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDurableSessionSandboxBranches", method: "DurableSessions/ListDurableSessionSandboxBranches", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/sandbox/repos/{repo_id}/branches")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("repo_id", distilled.to_value(req.repo_id)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<SessionBranchesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1379,6 +1418,7 @@ pub fn list_durable_session_turns(req: ListDurableSessionTurnsRequest) -> UserCh
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDurableSessionTurns", method: "DurableSessions/ListDurableSessionTurns", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/turns")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<UserChatListOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1441,6 +1481,7 @@ pub fn list_durable_session_waiting_messages(req: ListDurableSessionWaitingMessa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListDurableSessionWaitingMessages", method: "DurableSessions/ListDurableSessionWaitingMessages", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/waiting-messages")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWaitingMessagesOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1511,6 +1552,7 @@ pub fn notify_durable_session(req: NotifyDurableSessionRequest) -> UserChatTurnW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.NotifyDurableSession", method: "DurableSessions/NotifyDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/notify")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<UserChatTurnWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1529,6 +1571,7 @@ pub fn pause_durable_session_sandbox(req: PauseDurableSessionSandboxRequest) -> 
     target.push("/sandbox/pause")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.PauseDurableSessionSandbox", method: "DurableSessions/PauseDurableSessionSandbox", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/sandbox/pause")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSandboxWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1556,6 +1599,7 @@ pub fn pin_durable_session(req: PinDurableSessionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.PinDurableSession", method: "DurableSessions/PinDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/pin")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1585,6 +1629,7 @@ pub fn read_durable_session_log(req: ReadDurableSessionLogRequest) -> LocalSessi
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Entire.ReadDurableSessionLog", method: "DurableSessions/ReadDurableSessionLog", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/log")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("after_seq", distilled.told(req.after_seq)), ("max_batches", distilled.told(req.max_batches)), ("X-Entire-Machine-Secret", distilled.told_secret(req.x_entire_machine_secret is .Some(_)))], ["X-Entire-Machine-Secret"], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<LocalSessionLogPage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1613,6 +1658,7 @@ pub fn read_mark_durable_session(req: ReadMarkDurableSessionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ReadMarkDurableSession", method: "DurableSessions/ReadMarkDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/mark-read")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1638,6 +1684,7 @@ pub fn remove_durable_session_person(req: RemoveDurableSessionPersonRequest) -> 
     distilled.push_label(mut target, "account_id", req.account_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RemoveDurableSessionPerson", method: "DurableSessions/RemoveDurableSessionPerson", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/people/{account_id}")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1661,6 +1708,7 @@ pub fn remove_durable_session_team(req: RemoveDurableSessionTeamRequest) -> ()
     distilled.push_label(mut target, "team_id", req.team_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RemoveDurableSessionTeam", method: "DurableSessions/RemoveDurableSessionTeam", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/teams/{team_id}")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.team_id", .Str(req.team_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("team_id", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1689,6 +1737,7 @@ pub fn remove_durable_session_waiting_message(req: RemoveDurableSessionWaitingMe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RemoveDurableSessionWaitingMessage", method: "DurableSessions/RemoveDurableSessionWaitingMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/waiting-messages/{message_id}")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("message_id", distilled.to_value(req.message_id)), ("expected_version", distilled.told(req.expected_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1731,6 +1780,7 @@ pub fn replace_durable_session_scope(req: ReplaceDurableSessionScopeRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ReplaceDurableSessionScope", method: "DurableSessions/ReplaceDurableSessionScope", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/scope")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1756,6 +1806,7 @@ pub fn restore_durable_session_waiting_message(req: RestoreDurableSessionWaiting
     target.push("/restore")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.RestoreDurableSessionWaitingMessage", method: "DurableSessions/RestoreDurableSessionWaitingMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/waiting-messages/{message_id}/restore")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWaitingMessageWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1782,6 +1833,7 @@ pub fn resume_durable_session(req: ResumeDurableSessionRequest) -> DurableSessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.ResumeDurableSession", method: "DurableSessions/ResumeDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/resume")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1802,6 +1854,7 @@ pub fn resume_durable_session_sandbox(req: ResumeDurableSessionSandboxRequest) -
     target.push("/sandbox/resume")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.ResumeDurableSessionSandbox", method: "DurableSessions/ResumeDurableSessionSandbox", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/sandbox/resume")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSandboxWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1821,6 +1874,7 @@ pub fn revoke_durable_machine(req: RevokeDurableMachineRequest) -> ()
     distilled.push_label(mut target, "machine_id", req.machine_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RevokeDurableMachine", method: "DurableSessions/RevokeDurableMachine", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/machines/{machine_id}")), ("entire.machine_id", .Str(req.machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("machine_id", distilled.to_value(req.machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1857,6 +1911,7 @@ pub fn send_durable_session_agent_message(req: SendDurableSessionAgentMessageReq
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.SendDurableSessionAgentMessage", method: "DurableSessions/SendDurableSessionAgentMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/agent-chats/{agent}/messages")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.agent", .Str(req.agent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("agent", distilled.to_value(req.agent)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DirectMessageOutputBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1927,6 +1982,7 @@ pub fn send_durable_session_turn(req: SendDurableSessionTurnRequest) -> UserChat
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.SendDurableSessionTurn", method: "DurableSessions/SendDurableSessionTurn", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/turns")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<UserChatTurnWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1953,6 +2009,7 @@ pub fn set_durable_session_compaction(req: SetDurableSessionCompactionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetDurableSessionCompaction", method: "DurableSessions/SetDurableSessionCompaction", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/compaction")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionCompactionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -1985,6 +2042,7 @@ pub fn set_durable_session_connections(req: SetDurableSessionConnectionsRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetDurableSessionConnections", method: "DurableSessions/SetDurableSessionConnections", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/connections/me")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionConnectionChoiceWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2021,6 +2079,7 @@ pub fn set_durable_session_subagents(req: SetDurableSessionSubagentsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetDurableSessionSubagents", method: "DurableSessions/SetDurableSessionSubagents", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/subagents")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionSubagentsWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2047,6 +2106,7 @@ pub fn set_durable_session_title(req: SetDurableSessionTitleRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SetDurableSessionTitle", method: "DurableSessions/SetDurableSessionTitle", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/title")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2077,6 +2137,7 @@ pub fn spawn_durable_session(req: SpawnDurableSessionRequest) -> DurableSessionW
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SpawnDurableSession", method: "DurableSessions/SpawnDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/spawn"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2096,6 +2157,7 @@ pub fn start_durable_session_sandbox(req: StartDurableSessionSandboxRequest) -> 
     target.push("/sandbox/start")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.StartDurableSessionSandbox", method: "DurableSessions/StartDurableSessionSandbox", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/sandbox/start")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSandboxWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2113,6 +2175,7 @@ pub fn start_durable_session_typing(req: StartDurableSessionTypingRequest) -> ()
     target.push("/typing/me")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Entire.StartDurableSessionTyping", method: "DurableSessions/StartDurableSessionTyping", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/typing/me")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2162,6 +2225,7 @@ pub fn steer_durable_session_turn(req: SteerDurableSessionTurnRequest) -> UserCh
     headers.push(("Idempotency-Key", req.idempotency_key.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Entire.SteerDurableSessionTurn", method: "DurableSessions/SteerDurableSessionTurn", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/turns/{turn_id}/steer")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.turn_id", .Str(req.turn_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("turn_id", distilled.to_value(req.turn_id)), ("Idempotency-Key", distilled.to_value(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<UserChatTurnWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2189,6 +2253,7 @@ pub fn stop_durable_session(req: StopDurableSessionRequest) -> DurableSessionWir
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.StopDurableSession", method: "DurableSessions/StopDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/stop")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2214,6 +2279,7 @@ pub fn stop_durable_session_agent(req: StopDurableSessionAgentRequest) -> Durabl
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.StopDurableSessionAgent", method: "DurableSessions/StopDurableSessionAgent", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/agents/{agent_id}/stop")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.agent_id", .Str(req.agent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("agent_id", distilled.to_value(req.agent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionAgentWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2231,6 +2297,7 @@ pub fn stop_durable_session_typing(req: StopDurableSessionTypingRequest) -> ()
     target.push("/typing/me")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.StopDurableSessionTyping", method: "DurableSessions/StopDurableSessionTyping", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/typing/me")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2255,6 +2322,7 @@ pub fn take_durable_session_waiting_message(req: TakeDurableSessionWaitingMessag
     target.push("/take")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.TakeDurableSessionWaitingMessage", method: "DurableSessions/TakeDurableSessionWaitingMessage", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/waiting-messages/{message_id}/take")), ("entire.session_id", .Str(req.session_id.clone())), ("entire.message_id", .Str(req.message_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id)), ("message_id", distilled.to_value(req.message_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableSessionWaitingMessageWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2272,6 +2340,7 @@ pub fn unarchive_durable_session(req: UnarchiveDurableSessionRequest) -> ()
     target.push("/archive")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.UnarchiveDurableSession", method: "DurableSessions/UnarchiveDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/archive")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2289,6 +2358,7 @@ pub fn unpin_durable_session(req: UnpinDurableSessionRequest) -> ()
     target.push("/pin")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.UnpinDurableSession", method: "DurableSessions/UnpinDurableSession", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/sessions/{session_id}/pin")), ("entire.session_id", .Str(req.session_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("session_id", distilled.to_value(req.session_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -2309,6 +2379,7 @@ pub fn update_durable_connection(req: UpdateDurableConnectionRequest) -> Durable
     distilled.push_label(mut target, "connection_id", req.connection_id)?
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Entire.UpdateDurableConnection", method: "DurableSessions/UpdateDurableConnection", system: "entire-api", attributes: [("url.template", .Str("/api/v1/durable/connections/{connection_id}")), ("entire.connection_id", .Str(req.connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("connection_id", distilled.to_value(req.connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<DurableConnectionWire>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

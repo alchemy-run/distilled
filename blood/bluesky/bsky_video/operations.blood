@@ -33,6 +33,7 @@ pub fn abort_upload(req: AbortUploadRequest) -> AbortUploadResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.AbortUpload", method: "BskyVideo/AbortUpload", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.video.abortUpload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => abort_upload_match(f) }, { res, mode => distilled.json_body<AbortUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -75,6 +76,7 @@ pub fn finish_upload(req: FinishUploadRequest) -> FinishUploadResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.FinishUpload", method: "BskyVideo/FinishUpload", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.video.finishUpload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => finish_upload_match(f) }, { res, mode => distilled.json_body<FinishUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +106,7 @@ pub fn get_job_status(req: GetJobStatusRequest) -> GetJobStatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetJobStatus", method: "BskyVideo/GetJobStatus", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.video.getJobStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetJobStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -122,6 +125,7 @@ pub fn get_upload_limits(req: GetUploadLimitsRequest) -> GetUploadLimitsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetUploadLimits", method: "BskyVideo/GetUploadLimits", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.video.getUploadLimits"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => bluesky.api_match(f) }, { res, mode => distilled.json_body<GetUploadLimitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail bluesky.api_error(found.id, failure)
@@ -148,6 +152,7 @@ pub fn get_upload_status(req: GetUploadStatusRequest) -> GetUploadStatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Bluesky.GetUploadStatus", method: "BskyVideo/GetUploadStatus", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.video.getUploadStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id)), ("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_upload_status_match(f) }, { res, mode => distilled.json_body<GetUploadStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -194,6 +199,7 @@ pub fn start_upload(req: StartUploadRequest) -> StartUploadResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.StartUpload", method: "BskyVideo/StartUpload", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.video.startUpload"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_upload_match(f) }, { res, mode => distilled.json_body<StartUploadResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +249,7 @@ pub fn upload_part(req: UploadPartRequest) -> UploadPartResponse
     headers.push(("content-type", req.content_type.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UploadPart", method: "BskyVideo/UploadPart", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.video.uploadPart"))] })
+    if distilled.Telemetry.verbose() { op.tell([("jobId", distilled.to_value(req.job_id)), ("partNumber", distilled.to_value(req.part_number)), ("atproto-proxy", distilled.told(req.atproto_proxy)), ("content-type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_part_match(f) }, { res, mode => distilled.json_body<UploadPartResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +293,7 @@ pub fn upload_video(req: UploadVideoRequest) -> UploadVideoResponse
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Bluesky.UploadVideo", method: "BskyVideo/UploadVideo", system: "bluesky-api", attributes: [("url.template", .Str("/xrpc/app.bsky.video.uploadVideo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("atproto-proxy", distilled.told(req.atproto_proxy)), ("content-type", distilled.to_value(req.content_type)), ("did", distilled.to_value(req.did)), ("name", distilled.to_value(req.name)), ("content-length", distilled.told(req.content_length))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_video_match(f) }, { res, mode => distilled.json_body<UploadVideoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

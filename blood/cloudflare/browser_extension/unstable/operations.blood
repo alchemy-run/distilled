@@ -24,6 +24,7 @@ pub fn create_config(req: CreateConfigRequest) -> CreateConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateConfig", method: "BrowserExtension/CreateConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-extension/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -54,6 +55,7 @@ pub fn create_config_log_extension_event_timeseries(req: CreateConfigLogExtensio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.CreateConfigLogExtensionEventTimeseries", method: "BrowserExtension/CreateConfigLogExtensionEventTimeseries", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-extension/config/logs/extension-events/timeseries")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<CreateConfigLogExtensionEventTimeseriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -70,6 +72,7 @@ pub fn get_config(req: GetConfigRequest) -> GetConfigResponse
     target.push("/browser-extension/config")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetConfig", method: "BrowserExtension/GetConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-extension/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -96,6 +99,7 @@ priv fn list_inventories_linked(req: ListInventoriesRequest) -> (Option<Vec<Devi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListInventories", method: "BrowserExtension/ListInventories", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-extension/config/inventories")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("cursor", distilled.told(req.cursor)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => list_inventories_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -170,6 +174,7 @@ pub fn search_config_log_extension_event(req: SearchConfigLogExtensionEventReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.SearchConfigLogExtensionEvent", method: "BrowserExtension/SearchConfigLogExtensionEvent", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-extension/config/logs/extension-events/search")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<ExtensionEventLogRow>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -193,6 +198,7 @@ pub fn update_config(req: UpdateConfigRequest) -> UpdateConfigResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.UpdateConfig", method: "BrowserExtension/UpdateConfig", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/browser-extension/config")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<UpdateConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

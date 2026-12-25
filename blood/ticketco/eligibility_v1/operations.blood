@@ -33,6 +33,7 @@ pub fn create_event_rule(req: CreateEventRuleRequest) -> EligibilityRuleDocument
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateEventRule", method: "EligibilityV1/CreateEventRule", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/rules")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_rule_match(f) }, { res, mode => distilled.json_body<EligibilityRuleDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn create_product_rule(req: CreateProductRuleRequest) -> EligibilityRuleDocu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateProductRule", method: "EligibilityV1/CreateProductRule", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/products/{product_id}/rules")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("product_id", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_rule_match(f) }, { res, mode => distilled.json_body<EligibilityRuleDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -108,6 +110,7 @@ pub fn create_sales_window(req: CreateSalesWindowRequest) -> EligibilitySalesWin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.CreateSalesWindow", method: "EligibilityV1/CreateSalesWindow", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/sales_windows")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sales_window_match(f) }, { res, mode => distilled.json_body<EligibilitySalesWindowDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -137,6 +140,7 @@ pub fn delete_event_rule(req: DeleteEventRuleRequest) -> ()
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ticketco.DeleteEventRule", method: "EligibilityV1/DeleteEventRule", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/rules/{rule_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +172,7 @@ pub fn delete_product_rule(req: DeleteProductRuleRequest) -> ()
     distilled.push_label(mut target, "rule_id", req.rule_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ticketco.DeleteProductRule", method: "EligibilityV1/DeleteProductRule", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/products/{product_id}/rules/{rule_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.product_id", .Str(req.product_id.clone())), ("ticketco.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("product_id", distilled.to_value(req.product_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_rule_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +202,7 @@ pub fn delete_sales_window(req: DeleteSalesWindowRequest) -> ()
     distilled.push_label(mut target, "window_id", req.window_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Ticketco.DeleteSalesWindow", method: "EligibilityV1/DeleteSalesWindow", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/sales_windows/{window_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.window_id", .Str(req.window_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("window_id", distilled.to_value(req.window_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sales_window_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +232,7 @@ pub fn get_allowances(req: GetAllowancesRequest) -> EligibilityAllowance
     distilled.push_query(mut target, "profile_id", req.profile_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetAllowances", method: "EligibilityV1/GetAllowances", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/allowances")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("profile_id", distilled.to_value(req.profile_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_allowances_match(f) }, { res, mode => distilled.json_body<EligibilityAllowance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +261,7 @@ pub fn get_sales_window(req: GetSalesWindowRequest) -> EligibilitySalesWindowDoc
     distilled.push_label(mut target, "window_id", req.window_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetSalesWindow", method: "EligibilityV1/GetSalesWindow", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/sales_windows/{window_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.window_id", .Str(req.window_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("window_id", distilled.to_value(req.window_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sales_window_match(f) }, { res, mode => distilled.json_body<EligibilitySalesWindowDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -292,6 +300,7 @@ pub fn get_verdicts(req: GetVerdictsRequest) -> EligibilityVerdicts
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.GetVerdicts", method: "EligibilityV1/GetVerdicts", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/verdicts")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("product_ids[]", distilled.to_value(req.product_ids_)), ("product_ids", distilled.told(req.product_ids)), ("profile_id", distilled.told(req.profile_id)), ("context", distilled.told(req.context))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_verdicts_match(f) }, { res, mode => distilled.json_body<EligibilityVerdicts>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +333,7 @@ pub fn list_event_rules(req: ListEventRulesRequest) -> EligibilityRules
     target.push("/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListEventRules", method: "EligibilityV1/ListEventRules", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/rules")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_rules_match(f) }, { res, mode => distilled.json_body<EligibilityRules>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +365,7 @@ pub fn list_product_rules(req: ListProductRulesRequest) -> EligibilityRules
     target.push("/rules")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListProductRules", method: "EligibilityV1/ListProductRules", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/products/{product_id}/rules")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("product_id", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_product_rules_match(f) }, { res, mode => distilled.json_body<EligibilityRules>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +406,7 @@ pub fn list_sales_windows(req: ListSalesWindowsRequest) -> EligibilitySalesWindo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Ticketco.ListSalesWindows", method: "EligibilityV1/ListSalesWindows", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/sales_windows")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sales_windows_match(f) }, { res, mode => distilled.json_body<EligibilitySalesWindows>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -433,6 +445,7 @@ pub fn update_event_rule(req: UpdateEventRuleRequest) -> EligibilityRuleDocument
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateEventRule", method: "EligibilityV1/UpdateEventRule", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/rules/{rule_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_rule_match(f) }, { res, mode => distilled.json_body<EligibilityRuleDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +484,7 @@ pub fn update_product_rule(req: UpdateProductRuleRequest) -> EligibilityRuleDocu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateProductRule", method: "EligibilityV1/UpdateProductRule", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/products/{product_id}/rules/{rule_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.product_id", .Str(req.product_id.clone())), ("ticketco.rule_id", .Str(req.rule_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("product_id", distilled.to_value(req.product_id)), ("rule_id", distilled.to_value(req.rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_rule_match(f) }, { res, mode => distilled.json_body<EligibilityRuleDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -510,6 +524,7 @@ pub fn update_sales_window(req: UpdateSalesWindowRequest) -> EligibilitySalesWin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Ticketco.UpdateSalesWindow", method: "EligibilityV1/UpdateSalesWindow", system: "ticketco-api", attributes: [("url.template", .Str("/eligibility/v1/{account_id}/{inventory_id}/sales_windows/{window_id}")), ("ticketco.account_id", .Str(req.account_id.clone())), ("ticketco.inventory_id", .Str(req.inventory_id.clone())), ("ticketco.window_id", .Str(req.window_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("inventory_id", distilled.to_value(req.inventory_id)), ("window_id", distilled.to_value(req.window_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_sales_window_match(f) }, { res, mode => distilled.json_body<EligibilitySalesWindowDocument>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

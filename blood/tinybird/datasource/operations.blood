@@ -61,6 +61,7 @@ pub fn alter_datasource(req: AlterDatasourceRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tinybird.AlterDatasource", method: "Datasource/AlterDatasource", system: "tinybird-api", attributes: [("url.template", .Str("/v0/datasources/{datasource}/alter")), ("tinybird.datasource", .Str(req.datasource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasource", distilled.to_value(req.datasource)), ("schema", distilled.told(req.schema)), ("description", distilled.told(req.description)), ("kafka_store_raw_value", distilled.told(req.kafka_store_raw_value)), ("kafka_store_headers", distilled.told(req.kafka_store_headers)), ("ttl", distilled.told(req.ttl)), ("dry", distilled.told(req.dry))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -167,6 +168,7 @@ pub fn create_datasource(req: CreateDatasourceRequest) -> Map<str, std.json.Valu
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Tinybird.CreateDatasource", method: "Datasource/CreateDatasource", system: "tinybird-api", attributes: [("url.template", .Str("/v0/datasources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mode", distilled.told(req.mode)), ("name", distilled.told(req.name)), ("url", distilled.told(req.url)), ("dialect_delimiter", distilled.told(req.dialect_delimiter)), ("dialect_new_line", distilled.told(req.dialect_new_line)), ("dialect_escapechar", distilled.told(req.dialect_escapechar)), ("schema", distilled.told(req.schema)), ("indexes", distilled.told(req.indexes)), ("engine", distilled.told(req.engine)), ("progress", distilled.told(req.progress)), ("token", distilled.told_secret(req.token is .Some(_))), ("type_guessing", distilled.told(req.type_guessing)), ("debug", distilled.told(req.debug)), ("replace_condition", distilled.told(req.replace_condition)), ("skip_incompatible_partition_key", distilled.told(req.skip_incompatible_partition_key)), ("format", distilled.told(req.format)), ("service", distilled.told(req.r#service)), ("connector", distilled.told(req.connector)), ("bucket_uri", distilled.told(req.bucket_uri)), ("from_time", distilled.told(req.from_time)), ("to_time", distilled.told(req.to_time)), ("dynamodb_table_arn", distilled.told(req.dynamodb_table_arn)), ("engine_sorting_key", distilled.told(req.engine_sorting_key)), ("engine_ver", distilled.told(req.engine_ver)), ("engine_settings", distilled.told(req.engine_settings))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -192,6 +194,7 @@ pub fn delete_datasource(req: DeleteDatasourceRequest) -> Map<str, std.json.Valu
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Tinybird.DeleteDatasource", method: "Datasource/DeleteDatasource", system: "tinybird-api", attributes: [("url.template", .Str("/v0/datasources/{datasource}")), ("tinybird.datasource", .Str(req.datasource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasource", distilled.to_value(req.datasource)), ("force", distilled.told(req.force)), ("dry_run", distilled.told(req.dry_run)), ("token", distilled.told_secret(req.token is .Some(_)))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -229,6 +232,7 @@ pub fn delete_datasource_rows(req: DeleteDatasourceRowsRequest) -> Map<str, std.
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tinybird.DeleteDatasourceRows", method: "Datasource/DeleteDatasourceRows", system: "tinybird-api", attributes: [("url.template", .Str("/v0/datasources/{datasource}/delete")), ("tinybird.datasource", .Str(req.datasource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasource", distilled.to_value(req.datasource)), ("delete_condition", distilled.to_value(req.delete_condition)), ("dry_run", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -261,6 +265,7 @@ pub fn get_datasource(req: GetDatasourceRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.GetDatasource", method: "Datasource/GetDatasource", system: "tinybird-api", attributes: [("url.template", .Str("/v0/datasources/{datasource}")), ("tinybird.datasource", .Str(req.datasource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasource", distilled.to_value(req.datasource)), ("attrs", distilled.told(req.attrs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -282,6 +287,7 @@ pub fn list_datasources(req: ListDatasourcesRequest) -> Map<str, std.json.Value>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Tinybird.ListDatasources", method: "Datasource/ListDatasources", system: "tinybird-api", attributes: [("url.template", .Str("/v0/datasources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("attrs", distilled.told(req.attrs))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -303,6 +309,7 @@ pub fn truncate_datasource(req: TruncateDatasourceRequest) -> Map<str, std.json.
     target.push("/truncate")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Tinybird.TruncateDatasource", method: "Datasource/TruncateDatasource", system: "tinybird-api", attributes: [("url.template", .Str("/v0/datasources/{datasource}/truncate")), ("tinybird.datasource", .Str(req.datasource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasource", distilled.to_value(req.datasource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)
@@ -331,6 +338,7 @@ pub fn update_datasource(req: UpdateDatasourceRequest) -> Map<str, std.json.Valu
     }
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Tinybird.UpdateDatasource", method: "Datasource/UpdateDatasource", system: "tinybird-api", attributes: [("url.template", .Str("/v0/datasources/{datasource}")), ("tinybird.datasource", .Str(req.datasource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("datasource", distilled.to_value(req.datasource)), ("name", distilled.told(req.name)), ("token", distilled.told_secret(req.token is .Some(_))), ("connector", distilled.told(req.connector)), ("query", distilled.told(req.query))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => tinybird.api_match(f) }, { res, mode => distilled.json_body<Map<str, std.json.Value>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail tinybird.api_error(found.id, failure)

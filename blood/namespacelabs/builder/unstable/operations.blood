@@ -35,6 +35,7 @@ pub fn ensure_build_instance(req: EnsureBuildInstanceRequest) -> EnsureBuildInst
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.EnsureBuildInstance", method: "BuilderService/EnsureBuildInstance", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.builder.v1beta.BuilderService/EnsureBuildInstance"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => ensure_build_instance_match(f) }, { res, mode => distilled.json_body<EnsureBuildInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn get_builder_configuration(req: GetBuilderConfigurationRequest) -> GetBuil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetBuilderConfiguration", method: "BuilderService/GetBuilderConfiguration", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.builder.v1beta.BuilderService/GetBuilderConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["privateKeyPem"], []) }
     match move distilled.execute(op, to, call, { f => get_builder_configuration_match(f) }, { res, mode => distilled.json_body<GetBuilderConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn get_builder_usage(req: GetBuilderUsageRequest) -> GetBuilderUsageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetBuilderUsage", method: "BuilderService/GetBuilderUsage", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.builder.v1beta.BuilderService/GetBuilderUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_builder_usage_match(f) }, { res, mode => distilled.json_body<GetBuilderUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn get_build_record(req: GetBuildRecordRequest) -> GetBuildRecordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Namespacelabs.GetBuildRecord", method: "BuilderService/GetBuildRecord", system: "namespacelabs-api", attributes: [("url.template", .Str("/namespace.cloud.builder.v1beta.BuilderService/GetBuildRecord"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_build_record_match(f) }, { res, mode => distilled.json_body<GetBuildRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

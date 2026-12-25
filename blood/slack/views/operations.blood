@@ -32,6 +32,7 @@ pub fn publish_view(req: PublishViewRequest) -> PublishViewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.PublishView", method: "Views/PublishView", system: "slack-api", attributes: [("url.template", .Str("/views.publish"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<PublishViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -60,6 +61,7 @@ pub fn update_view(req: UpdateViewRequest) -> UpdateViewResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.UpdateView", method: "Views/UpdateView", system: "slack-api", attributes: [("url.template", .Str("/views.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<UpdateViewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -88,6 +90,7 @@ pub fn views_open(req: ViewsOpenRequest) -> ViewsOpenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ViewsOpen", method: "Views/ViewsOpen", system: "slack-api", attributes: [("url.template", .Str("/views.open"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ViewsOpenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)
@@ -118,6 +121,7 @@ pub fn views_push(req: ViewsPushRequest) -> ViewsPushResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slack.ViewsPush", method: "Views/ViewsPush", system: "slack-api", attributes: [("url.template", .Str("/views.push"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => slack.api_match(f) }, { res, mode => distilled.json_body<ViewsPushResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail slack.api_error(found.id, failure)

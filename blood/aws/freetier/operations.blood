@@ -34,6 +34,7 @@ pub fn get_account_activity(req: GetAccountActivityRequest) -> GetAccountActivit
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FreeTier.GetAccountActivity", method: "FreeTier/GetAccountActivity", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_activity_match(f) }, { res, mode => distilled.json_body<GetAccountActivityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -68,6 +69,7 @@ pub fn get_account_plan_state(req: GetAccountPlanStateRequest) -> GetAccountPlan
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FreeTier.GetAccountPlanState", method: "FreeTier/GetAccountPlanState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_account_plan_state_match(f) }, { res, mode => distilled.json_body<GetAccountPlanStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +109,7 @@ pub fn get_free_tier_usage(req: GetFreeTierUsageRequest) -> GetFreeTierUsageResp
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FreeTier.GetFreeTierUsage", method: "FreeTier/GetFreeTierUsage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_free_tier_usage_match(f) }, { res, mode => distilled.json_body<GetFreeTierUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +183,7 @@ pub fn list_account_activities(req: ListAccountActivitiesRequest) -> ListAccount
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FreeTier.ListAccountActivities", method: "FreeTier/ListAccountActivities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_activities_match(f) }, { res, mode => distilled.json_body<ListAccountActivitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -251,6 +255,7 @@ pub fn upgrade_account_plan(req: UpgradeAccountPlanRequest) -> UpgradeAccountPla
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "FreeTier.UpgradeAccountPlan", method: "FreeTier/UpgradeAccountPlan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => upgrade_account_plan_match(f) }, { res, mode => distilled.json_body<UpgradeAccountPlanResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

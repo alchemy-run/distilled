@@ -45,6 +45,7 @@ pub fn batch_update_presentations(req: BatchUpdatePresentationsRequest) -> Batch
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slides.BatchUpdatePresentations", method: "slides/BatchUpdatePresentations", system: "gcp-api", attributes: [("gcp.client.service", .Str("slides")), ("url.template", .Str("v1/presentations/{presentationId}:batchUpdate")), ("gcp.presentation_id", .Str(req.presentation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("presentationId", distilled.to_value(req.presentation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_update_presentations_match(f) }, { res, mode => distilled.json_body<BatchUpdatePresentationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -95,6 +96,7 @@ pub fn create_presentations(req: CreatePresentationsRequest) -> Presentation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Slides.CreatePresentations", method: "slides/CreatePresentations", system: "gcp-api", attributes: [("gcp.client.service", .Str("slides")), ("url.template", .Str("v1/presentations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_presentations_match(f) }, { res, mode => distilled.json_body<Presentation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn get_presentations(req: GetPresentationsRequest) -> Presentation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slides.GetPresentations", method: "slides/GetPresentations", system: "gcp-api", attributes: [("gcp.client.service", .Str("slides")), ("url.template", .Str("v1/presentations/{+presentationId}")), ("gcp.presentation_id", .Str(req.presentation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("commentsViewMode", distilled.told(req.comments_view_mode)), ("presentationId", distilled.to_value(req.presentation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_presentations_match(f) }, { res, mode => distilled.json_body<Presentation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn get_presentations_pages(req: GetPresentationsPagesRequest) -> Page
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slides.GetPresentationsPages", method: "slides/GetPresentationsPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("slides")), ("url.template", .Str("v1/presentations/{presentationId}/pages/{pageObjectId}")), ("gcp.presentation_id", .Str(req.presentation_id.clone())), ("gcp.page_object_id", .Str(req.page_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("commentsViewMode", distilled.told(req.comments_view_mode)), ("presentationId", distilled.to_value(req.presentation_id)), ("pageObjectId", distilled.to_value(req.page_object_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_presentations_pages_match(f) }, { res, mode => distilled.json_body<Page>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -200,6 +204,7 @@ pub fn get_thumbnail_presentations_pages(req: GetThumbnailPresentationsPagesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Slides.GetThumbnailPresentationsPages", method: "slides/GetThumbnailPresentationsPages", system: "gcp-api", attributes: [("gcp.client.service", .Str("slides")), ("url.template", .Str("v1/presentations/{presentationId}/pages/{pageObjectId}/thumbnail")), ("gcp.presentation_id", .Str(req.presentation_id.clone())), ("gcp.page_object_id", .Str(req.page_object_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("presentationId", distilled.to_value(req.presentation_id)), ("thumbnailProperties.thumbnailSize", distilled.told(req.thumbnail_properties_thumbnail_size)), ("thumbnailProperties.mimeType", distilled.told(req.thumbnail_properties_mime_type)), ("pageObjectId", distilled.to_value(req.page_object_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_thumbnail_presentations_pages_match(f) }, { res, mode => distilled.json_body<Thumbnail>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

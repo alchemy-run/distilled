@@ -30,6 +30,7 @@ pub fn create_project_environment(req: CreateProjectEnvironmentRequest) -> APIEn
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectEnvironment", method: "GitLabEnvironments/CreateProjectEnvironment", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/environments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -53,6 +54,7 @@ pub fn create_project_environments_stop_stale(req: CreateProjectEnvironmentsStop
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectEnvironmentsStopStale", method: "GitLabEnvironments/CreateProjectEnvironmentsStopStale", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/environments/stop_stale")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -79,6 +81,7 @@ pub fn create_project_environment_stop(req: CreateProjectEnvironmentStopRequest)
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/environments/{environment_id}/stop")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.environment_id", .Int(req.environment_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectEnvironmentStop", method: "GitLabEnvironments/CreateProjectEnvironmentStop", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn delete_project_environment(req: DeleteProjectEnvironmentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/environments/{environment_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.environment_id", .Int(req.environment_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectEnvironment", method: "GitLabEnvironments/DeleteProjectEnvironment", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -131,6 +135,7 @@ pub fn delete_project_environments_review_apps(req: DeleteProjectEnvironmentsRev
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectEnvironmentsReviewApps", method: "GitLabEnvironments/DeleteProjectEnvironmentsReviewApps", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/environments/review_apps")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("before", distilled.told(req.before)), ("limit", distilled.told(req.limit)), ("dry_run", distilled.told(req.dry_run))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEnvironmentBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -150,6 +155,7 @@ pub fn get_project_environment(req: GetProjectEnvironmentRequest) -> APIEntities
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/environments/{environment_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.environment_id", .Int(req.environment_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectEnvironment", method: "GitLabEnvironments/GetProjectEnvironment", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -185,6 +191,7 @@ priv fn get_project_environments_linked(req: GetProjectEnvironmentsRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectEnvironments", method: "GitLabEnvironments/GetProjectEnvironments", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/environments")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("name", distilled.told(req.name)), ("search", distilled.told(req.search)), ("states", distilled.told(req.states))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_environments_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -257,6 +264,7 @@ pub fn put_project_environment(req: PutProjectEnvironmentRequest) -> APIEntities
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/environments/{environment_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.environment_id", .Int(req.environment_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectEnvironment", method: "GitLabEnvironments/PutProjectEnvironment", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("environment_id", distilled.to_value(req.environment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesEnvironment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

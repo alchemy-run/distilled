@@ -33,6 +33,7 @@ pub fn delete_profile_photo(req: DeleteProfilePhotoRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Dropbox.DeleteProfilePhoto", method: "Account/DeleteProfilePhoto", system: "dropbox-api", attributes: [("url.template", .Str("/2/account/delete_profile_photo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_photo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn get_photo(req: GetPhotoRequest, f: ([u8]) -> () fails E) -> http.ClientHe
     headers.push(("Dropbox-API-Arg", distilled.encode(req.dropbox_api_arg)))
     let call = distilled.Call { method: http.Method.Post, target, headers, accept: "*/*" }
     let op = described(distilled.Operation { name: "Dropbox.GetPhoto", method: "Account/GetPhoto", system: "dropbox-api", attributes: [("url.template", .Str("/2/account/get_photo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Select-Admin", distilled.told(req.dropbox_api_select_admin)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root)), ("Dropbox-API-Arg", distilled.to_value(req.dropbox_api_arg))], [], [], [("Dropbox-API-Result", "dropbox-api-result"), ("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_photo_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -120,6 +122,7 @@ pub fn set_profile_photo(req: SetProfilePhotoRequest) -> AccountSetProfilePhotoR
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SetProfilePhoto", method: "Account/SetProfilePhoto", system: "dropbox-api", attributes: [("url.template", .Str("/2/account/set_profile_photo"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Dropbox-API-Select-User", distilled.told(req.dropbox_api_select_user)), ("Dropbox-API-Path-Root", distilled.told(req.dropbox_api_path_root))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_profile_photo_match(f) }, { res, mode => distilled.json_body<AccountSetProfilePhotoResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -28,6 +28,7 @@ pub fn delete_manufacturing_data_service(req: DeleteManufacturingDataServiceRequ
     distilled.push_query(mut target, "api-version", "2025-03-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Manufacturingplatform.DeleteManufacturingDataService", method: "Manufacturingplatform/DeleteManufacturingDataService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManufacturingPlatform/manufacturingDataServices/{mdsResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManufacturingPlatform")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.mds_resource_name", .Str(req.mds_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("mdsResourceName", distilled.to_value(req.mds_resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_manufacturing_data_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn get_manufacturing_data_service(req: GetManufacturingDataServiceRequest) -
     distilled.push_query(mut target, "api-version", "2025-03-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Manufacturingplatform.GetManufacturingDataService", method: "Manufacturingplatform/GetManufacturingDataService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManufacturingPlatform/manufacturingDataServices/{mdsResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManufacturingPlatform")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.mds_resource_name", .Str(req.mds_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("mdsResourceName", distilled.to_value(req.mds_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetManufacturingDataServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn list_manufacturing_data_service_available_versions(req: ListManufacturing
     distilled.push_query(mut target, "api-version", "2025-03-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Manufacturingplatform.ListManufacturingDataServiceAvailableVersions", method: "Manufacturingplatform/ListManufacturingDataServiceAvailableVersions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManufacturingPlatform/manufacturingDataServices/{mdsResourceName}/listAvailableVersions")), ("azure.resource_provider.namespace", .Str("Microsoft.ManufacturingPlatform")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.mds_resource_name", .Str(req.mds_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("mdsResourceName", distilled.to_value(req.mds_resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailableVersionListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn list_manufacturing_data_service_by_resource_group(req: ListManufacturingD
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-01")? }
     let op = described(distilled.Operation { name: "Manufacturingplatform.ListManufacturingDataServiceByResourceGroup", method: "Manufacturingplatform/ListManufacturingDataServiceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManufacturingPlatform/manufacturingDataServices")), ("azure.resource_provider.namespace", .Str("Microsoft.ManufacturingPlatform")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MdsResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +145,7 @@ pub fn list_manufacturing_data_service_by_subscription(req: ListManufacturingDat
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-01")? }
     let op = described(distilled.Operation { name: "Manufacturingplatform.ListManufacturingDataServiceBySubscription", method: "Manufacturingplatform/ListManufacturingDataServiceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ManufacturingPlatform/manufacturingDataServices")), ("azure.resource_provider.namespace", .Str("Microsoft.ManufacturingPlatform")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MdsResourceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -191,6 +196,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-03-01")? }
     let op = described(distilled.Operation { name: "Manufacturingplatform.ListOperations", method: "Manufacturingplatform/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ManufacturingPlatform/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ManufacturingPlatform"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -263,6 +269,7 @@ pub fn manufacturing_data_services_create_or_update(req: ManufacturingDataServic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Manufacturingplatform.ManufacturingDataServicesCreateOrUpdate", method: "Manufacturingplatform/ManufacturingDataServicesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManufacturingPlatform/manufacturingDataServices/{mdsResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManufacturingPlatform")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.mds_resource_name", .Str(req.mds_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("mdsResourceName", distilled.to_value(req.mds_resource_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => manufacturing_data_services_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -300,6 +307,7 @@ pub fn update_manufacturing_data_service(req: UpdateManufacturingDataServiceRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Manufacturingplatform.UpdateManufacturingDataService", method: "Manufacturingplatform/UpdateManufacturingDataService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ManufacturingPlatform/manufacturingDataServices/{mdsResourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ManufacturingPlatform")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.mds_resource_name", .Str(req.mds_resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("mdsResourceName", distilled.to_value(req.mds_resource_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_manufacturing_data_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

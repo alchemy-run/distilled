@@ -38,6 +38,7 @@ pub fn add_lf_tags_to_resource(req: AddLFTagsToResourceRequest) -> AddLFTagsToRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.AddLFTagsToResource", method: "LakeFormation/AddLFTagsToResource", system: "aws-api", attributes: [("url.template", .Str("/AddLFTagsToResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_lf_tags_to_resource_match(f) }, { res, mode => distilled.json_body<AddLFTagsToResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +87,7 @@ pub fn analyze_access(req: AnalyzeAccessRequest) -> AnalyzeAccessResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.AnalyzeAccess", method: "LakeFormation/AnalyzeAccess", system: "aws-api", attributes: [("url.template", .Str("/AnalyzeAccess"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => analyze_access_match(f) }, { res, mode => distilled.json_body<AnalyzeAccessResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn assume_decorated_role_with_saml(req: AssumeDecoratedRoleWithSAMLRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.AssumeDecoratedRoleWithSAML", method: "LakeFormation/AssumeDecoratedRoleWithSAML", system: "aws-api", attributes: [("url.template", .Str("/AssumeDecoratedRoleWithSAML"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => assume_decorated_role_with_saml_match(f) }, { res, mode => distilled.json_body<AssumeDecoratedRoleWithSAMLResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn attach_rls_policy(req: AttachRLSPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.AttachRLSPolicy", method: "LakeFormation/AttachRLSPolicy", system: "aws-api", attributes: [("url.template", .Str("/AttachRLSPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => attach_rls_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -232,6 +236,7 @@ pub fn batch_grant_permissions(req: BatchGrantPermissionsRequest) -> BatchGrantP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.BatchGrantPermissions", method: "LakeFormation/BatchGrantPermissions", system: "aws-api", attributes: [("url.template", .Str("/BatchGrantPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_grant_permissions_match(f) }, { res, mode => distilled.json_body<BatchGrantPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +270,7 @@ pub fn batch_revoke_permissions(req: BatchRevokePermissionsRequest) -> BatchRevo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.BatchRevokePermissions", method: "LakeFormation/BatchRevokePermissions", system: "aws-api", attributes: [("url.template", .Str("/BatchRevokePermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_revoke_permissions_match(f) }, { res, mode => distilled.json_body<BatchRevokePermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +309,7 @@ pub fn cancel_transaction(req: CancelTransactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.CancelTransaction", method: "LakeFormation/CancelTransaction", system: "aws-api", attributes: [("url.template", .Str("/CancelTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_transaction_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -346,6 +353,7 @@ pub fn commit_transaction(req: CommitTransactionRequest) -> CommitTransactionRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.CommitTransaction", method: "LakeFormation/CommitTransaction", system: "aws-api", attributes: [("url.template", .Str("/CommitTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_transaction_match(f) }, { res, mode => distilled.json_body<CommitTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -390,6 +398,7 @@ pub fn create_data_cells_filter(req: CreateDataCellsFilterRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.CreateDataCellsFilter", method: "LakeFormation/CreateDataCellsFilter", system: "aws-api", attributes: [("url.template", .Str("/CreateDataCellsFilter"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_cells_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -438,6 +447,7 @@ pub fn create_lake_formation_identity_center_configuration(req: CreateLakeFormat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.CreateLakeFormationIdentityCenterConfiguration", method: "LakeFormation/CreateLakeFormationIdentityCenterConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateLakeFormationIdentityCenterConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lake_formation_identity_center_configuration_match(f) }, { res, mode => distilled.json_body<CreateLakeFormationIdentityCenterConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -484,6 +494,7 @@ pub fn create_lake_formation_opt_in(req: CreateLakeFormationOptInRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.CreateLakeFormationOptIn", method: "LakeFormation/CreateLakeFormationOptIn", system: "aws-api", attributes: [("url.template", .Str("/CreateLakeFormationOptIn"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lake_formation_opt_in_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -530,6 +541,7 @@ pub fn create_lf_tag(req: CreateLFTagRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.CreateLFTag", method: "LakeFormation/CreateLFTag", system: "aws-api", attributes: [("url.template", .Str("/CreateLFTag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lf_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -580,6 +592,7 @@ pub fn create_lf_tag_expression(req: CreateLFTagExpressionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.CreateLFTagExpression", method: "LakeFormation/CreateLFTagExpression", system: "aws-api", attributes: [("url.template", .Str("/CreateLFTagExpression"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_lf_tag_expression_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +641,7 @@ pub fn create_rls_policy(req: CreateRLSPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.CreateRLSPolicy", method: "LakeFormation/CreateRLSPolicy", system: "aws-api", attributes: [("url.template", .Str("/CreateRLSPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_rls_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -673,6 +687,7 @@ pub fn delete_data_cells_filter(req: DeleteDataCellsFilterRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DeleteDataCellsFilter", method: "LakeFormation/DeleteDataCellsFilter", system: "aws-api", attributes: [("url.template", .Str("/DeleteDataCellsFilter"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_cells_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +729,7 @@ pub fn delete_lake_formation_identity_center_configuration(req: DeleteLakeFormat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DeleteLakeFormationIdentityCenterConfiguration", method: "LakeFormation/DeleteLakeFormationIdentityCenterConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteLakeFormationIdentityCenterConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lake_formation_identity_center_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +776,7 @@ pub fn delete_lake_formation_opt_in(req: DeleteLakeFormationOptInRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DeleteLakeFormationOptIn", method: "LakeFormation/DeleteLakeFormationOptIn", system: "aws-api", attributes: [("url.template", .Str("/DeleteLakeFormationOptIn"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lake_formation_opt_in_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -806,6 +823,7 @@ pub fn delete_lf_tag(req: DeleteLFTagRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DeleteLFTag", method: "LakeFormation/DeleteLFTag", system: "aws-api", attributes: [("url.template", .Str("/DeleteLFTag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lf_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -849,6 +867,7 @@ pub fn delete_lf_tag_expression(req: DeleteLFTagExpressionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DeleteLFTagExpression", method: "LakeFormation/DeleteLFTagExpression", system: "aws-api", attributes: [("url.template", .Str("/DeleteLFTagExpression"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_lf_tag_expression_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -901,6 +920,7 @@ pub fn delete_objects_on_cancel(req: DeleteObjectsOnCancelRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DeleteObjectsOnCancel", method: "LakeFormation/DeleteObjectsOnCancel", system: "aws-api", attributes: [("url.template", .Str("/DeleteObjectsOnCancel"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_objects_on_cancel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -946,6 +966,7 @@ pub fn delete_rls_policy(req: DeleteRLSPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DeleteRLSPolicy", method: "LakeFormation/DeleteRLSPolicy", system: "aws-api", attributes: [("url.template", .Str("/DeleteRLSPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_rls_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -987,6 +1008,7 @@ pub fn deregister_resource(req: DeregisterResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DeregisterResource", method: "LakeFormation/DeregisterResource", system: "aws-api", attributes: [("url.template", .Str("/DeregisterResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1027,6 +1049,7 @@ pub fn describe_lake_formation_identity_center_configuration(req: DescribeLakeFo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DescribeLakeFormationIdentityCenterConfiguration", method: "LakeFormation/DescribeLakeFormationIdentityCenterConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DescribeLakeFormationIdentityCenterConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_lake_formation_identity_center_configuration_match(f) }, { res, mode => distilled.json_body<DescribeLakeFormationIdentityCenterConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1066,6 +1089,7 @@ pub fn describe_resource(req: DescribeResourceRequest) -> DescribeResourceRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DescribeResource", method: "LakeFormation/DescribeResource", system: "aws-api", attributes: [("url.template", .Str("/DescribeResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_match(f) }, { res, mode => distilled.json_body<DescribeResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1103,6 +1127,7 @@ pub fn describe_transaction(req: DescribeTransactionRequest) -> DescribeTransact
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DescribeTransaction", method: "LakeFormation/DescribeTransaction", system: "aws-api", attributes: [("url.template", .Str("/DescribeTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_transaction_match(f) }, { res, mode => distilled.json_body<DescribeTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1174,7 @@ pub fn detach_rls_policy(req: DetachRLSPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.DetachRLSPolicy", method: "LakeFormation/DetachRLSPolicy", system: "aws-api", attributes: [("url.template", .Str("/DetachRLSPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detach_rls_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1192,6 +1218,7 @@ pub fn extend_transaction(req: ExtendTransactionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ExtendTransaction", method: "LakeFormation/ExtendTransaction", system: "aws-api", attributes: [("url.template", .Str("/ExtendTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => extend_transaction_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1237,6 +1264,7 @@ pub fn get_data_cells_filter(req: GetDataCellsFilterRequest) -> GetDataCellsFilt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetDataCellsFilter", method: "LakeFormation/GetDataCellsFilter", system: "aws-api", attributes: [("url.template", .Str("/GetDataCellsFilter"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_cells_filter_match(f) }, { res, mode => distilled.json_body<GetDataCellsFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1296,7 @@ pub fn get_data_lake_principal(req: GetDataLakePrincipalRequest) -> GetDataLakeP
     let target: str = "/GetDataLakePrincipal"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetDataLakePrincipal", method: "LakeFormation/GetDataLakePrincipal", system: "aws-api", attributes: [("url.template", .Str("/GetDataLakePrincipal"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_lake_principal_match(f) }, { res, mode => distilled.json_body<GetDataLakePrincipalResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1304,6 +1333,7 @@ pub fn get_data_lake_settings(req: GetDataLakeSettingsRequest) -> GetDataLakeSet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetDataLakeSettings", method: "LakeFormation/GetDataLakeSettings", system: "aws-api", attributes: [("url.template", .Str("/GetDataLakeSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_lake_settings_match(f) }, { res, mode => distilled.json_body<GetDataLakeSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1345,6 +1375,7 @@ pub fn get_effective_permissions_for_path(req: GetEffectivePermissionsForPathReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetEffectivePermissionsForPath", method: "LakeFormation/GetEffectivePermissionsForPath", system: "aws-api", attributes: [("url.template", .Str("/GetEffectivePermissionsForPath"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_effective_permissions_for_path_match(f) }, { res, mode => distilled.json_body<GetEffectivePermissionsForPathResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1407,6 +1438,7 @@ pub fn get_glue_function_session_context(req: GetGlueFunctionSessionContextReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetGlueFunctionSessionContext", method: "LakeFormation/GetGlueFunctionSessionContext", system: "aws-api", attributes: [("url.template", .Str("/GetGlueFunctionSessionContext"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_glue_function_session_context_match(f) }, { res, mode => distilled.json_body<GetGlueFunctionSessionContextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1448,6 +1480,7 @@ pub fn get_lf_tag(req: GetLFTagRequest) -> GetLFTagResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetLFTag", method: "LakeFormation/GetLFTag", system: "aws-api", attributes: [("url.template", .Str("/GetLFTag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lf_tag_match(f) }, { res, mode => distilled.json_body<GetLFTagResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1490,6 +1523,7 @@ pub fn get_lf_tag_expression(req: GetLFTagExpressionRequest) -> GetLFTagExpressi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetLFTagExpression", method: "LakeFormation/GetLFTagExpression", system: "aws-api", attributes: [("url.template", .Str("/GetLFTagExpression"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_lf_tag_expression_match(f) }, { res, mode => distilled.json_body<GetLFTagExpressionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1533,6 +1567,7 @@ pub fn get_query_state(req: GetQueryStateRequest) -> GetQueryStateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetQueryState", method: "LakeFormation/GetQueryState", system: "aws-api", attributes: [("url.template", .Str("/GetQueryState"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_state_match(f) }, { res, mode => distilled.json_body<GetQueryStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1577,6 +1612,7 @@ pub fn get_query_statistics(req: GetQueryStatisticsRequest) -> GetQueryStatistic
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetQueryStatistics", method: "LakeFormation/GetQueryStatistics", system: "aws-api", attributes: [("url.template", .Str("/GetQueryStatistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_query_statistics_match(f) }, { res, mode => distilled.json_body<GetQueryStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1657,7 @@ pub fn get_resource_lf_tags(req: GetResourceLFTagsRequest) -> GetResourceLFTagsR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetResourceLFTags", method: "LakeFormation/GetResourceLFTags", system: "aws-api", attributes: [("url.template", .Str("/GetResourceLFTags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_lf_tags_match(f) }, { res, mode => distilled.json_body<GetResourceLFTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1663,6 +1700,7 @@ pub fn get_rls_policy(req: GetRLSPolicyRequest) -> GetRLSPolicyResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetRLSPolicy", method: "LakeFormation/GetRLSPolicy", system: "aws-api", attributes: [("url.template", .Str("/GetRLSPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rls_policy_match(f) }, { res, mode => distilled.json_body<GetRLSPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1711,6 +1749,7 @@ pub fn get_table_objects(req: GetTableObjectsRequest) -> GetTableObjectsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetTableObjects", method: "LakeFormation/GetTableObjects", system: "aws-api", attributes: [("url.template", .Str("/GetTableObjects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_table_objects_match(f) }, { res, mode => distilled.json_body<GetTableObjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1789,6 +1828,7 @@ pub fn get_temporary_data_location_credentials(req: GetTemporaryDataLocationCred
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetTemporaryDataLocationCredentials", method: "LakeFormation/GetTemporaryDataLocationCredentials", system: "aws-api", attributes: [("url.template", .Str("/GetTemporaryDataLocationCredentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_temporary_data_location_credentials_match(f) }, { res, mode => distilled.json_body<GetTemporaryDataLocationCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1877,7 @@ pub fn get_temporary_glue_function_credentials(req: GetTemporaryGlueFunctionCred
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetTemporaryGlueFunctionCredentials", method: "LakeFormation/GetTemporaryGlueFunctionCredentials", system: "aws-api", attributes: [("url.template", .Str("/GetTemporaryGlueFunctionCredentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_temporary_glue_function_credentials_match(f) }, { res, mode => distilled.json_body<GetTemporaryGlueFunctionCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1887,6 +1928,7 @@ pub fn get_temporary_glue_partition_credentials(req: GetTemporaryGluePartitionCr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetTemporaryGluePartitionCredentials", method: "LakeFormation/GetTemporaryGluePartitionCredentials", system: "aws-api", attributes: [("url.template", .Str("/GetTemporaryGluePartitionCredentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_temporary_glue_partition_credentials_match(f) }, { res, mode => distilled.json_body<GetTemporaryGluePartitionCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1939,6 +1981,7 @@ pub fn get_temporary_glue_table_credentials(req: GetTemporaryGlueTableCredential
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetTemporaryGlueTableCredentials", method: "LakeFormation/GetTemporaryGlueTableCredentials", system: "aws-api", attributes: [("url.template", .Str("/GetTemporaryGlueTableCredentials"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_temporary_glue_table_credentials_match(f) }, { res, mode => distilled.json_body<GetTemporaryGlueTableCredentialsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1988,6 +2031,7 @@ pub fn get_work_unit_results(req: GetWorkUnitResultsRequest, f: ([u8]) -> () fai
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetWorkUnitResults", method: "LakeFormation/GetWorkUnitResults", system: "aws-api", attributes: [("url.template", .Str("/GetWorkUnitResults"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["WorkUnitToken"], [], []) }
     match move distilled.download(op, to, call, { f => get_work_unit_results_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2034,6 +2078,7 @@ pub fn get_work_units(req: GetWorkUnitsRequest) -> GetWorkUnitsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GetWorkUnits", method: "LakeFormation/GetWorkUnits", system: "aws-api", attributes: [("url.template", .Str("/GetWorkUnits"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_work_units_match(f) }, { res, mode => distilled.json_body<GetWorkUnitsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2113,6 +2158,7 @@ pub fn grant_permissions(req: GrantPermissionsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.GrantPermissions", method: "LakeFormation/GrantPermissions", system: "aws-api", attributes: [("url.template", .Str("/GrantPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grant_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2153,6 +2199,7 @@ pub fn list_data_cells_filter(req: ListDataCellsFilterRequest) -> ListDataCellsF
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListDataCellsFilter", method: "LakeFormation/ListDataCellsFilter", system: "aws-api", attributes: [("url.template", .Str("/ListDataCellsFilter"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_cells_filter_match(f) }, { res, mode => distilled.json_body<ListDataCellsFilterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2231,6 +2278,7 @@ pub fn list_lake_formation_opt_ins(req: ListLakeFormationOptInsRequest) -> ListL
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListLakeFormationOptIns", method: "LakeFormation/ListLakeFormationOptIns", system: "aws-api", attributes: [("url.template", .Str("/ListLakeFormationOptIns"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lake_formation_opt_ins_match(f) }, { res, mode => distilled.json_body<ListLakeFormationOptInsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2292,6 +2340,7 @@ pub fn list_lf_tag_expressions(req: ListLFTagExpressionsRequest) -> ListLFTagExp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListLFTagExpressions", method: "LakeFormation/ListLFTagExpressions", system: "aws-api", attributes: [("url.template", .Str("/ListLFTagExpressions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lf_tag_expressions_match(f) }, { res, mode => distilled.json_body<ListLFTagExpressionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2369,6 +2418,7 @@ pub fn list_lf_tags(req: ListLFTagsRequest) -> ListLFTagsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListLFTags", method: "LakeFormation/ListLFTags", system: "aws-api", attributes: [("url.template", .Str("/ListLFTags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_lf_tags_match(f) }, { res, mode => distilled.json_body<ListLFTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2454,6 +2504,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> ListPermissionsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListPermissions", method: "LakeFormation/ListPermissions", system: "aws-api", attributes: [("url.template", .Str("/ListPermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<ListPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2508,6 +2559,7 @@ pub fn list_resources(req: ListResourcesRequest) -> ListResourcesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListResources", method: "LakeFormation/ListResources", system: "aws-api", attributes: [("url.template", .Str("/ListResources"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_match(f) }, { res, mode => distilled.json_body<ListResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2563,6 +2615,7 @@ pub fn list_rls_policies(req: ListRLSPoliciesRequest) -> ListRLSPoliciesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListRLSPolicies", method: "LakeFormation/ListRLSPolicies", system: "aws-api", attributes: [("url.template", .Str("/ListRLSPolicies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rls_policies_match(f) }, { res, mode => distilled.json_body<ListRLSPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2642,6 +2695,7 @@ pub fn list_rls_policy_attachments(req: ListRLSPolicyAttachmentsRequest) -> List
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListRLSPolicyAttachments", method: "LakeFormation/ListRLSPolicyAttachments", system: "aws-api", attributes: [("url.template", .Str("/ListRLSPolicyAttachments"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rls_policy_attachments_match(f) }, { res, mode => distilled.json_body<ListRLSPolicyAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2720,6 +2774,7 @@ pub fn list_table_storage_optimizers(req: ListTableStorageOptimizersRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListTableStorageOptimizers", method: "LakeFormation/ListTableStorageOptimizers", system: "aws-api", attributes: [("url.template", .Str("/ListTableStorageOptimizers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_table_storage_optimizers_match(f) }, { res, mode => distilled.json_body<ListTableStorageOptimizersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2778,6 +2833,7 @@ pub fn list_transactions(req: ListTransactionsRequest) -> ListTransactionsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.ListTransactions", method: "LakeFormation/ListTransactions", system: "aws-api", attributes: [("url.template", .Str("/ListTransactions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_transactions_match(f) }, { res, mode => distilled.json_body<ListTransactionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2835,6 +2891,7 @@ pub fn put_data_lake_settings(req: PutDataLakeSettingsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.PutDataLakeSettings", method: "LakeFormation/PutDataLakeSettings", system: "aws-api", attributes: [("url.template", .Str("/PutDataLakeSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_data_lake_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2891,6 +2948,7 @@ pub fn register_resource(req: RegisterResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.RegisterResource", method: "LakeFormation/RegisterResource", system: "aws-api", attributes: [("url.template", .Str("/RegisterResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2939,6 +2997,7 @@ pub fn remove_lf_tags_from_resource(req: RemoveLFTagsFromResourceRequest) -> Rem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.RemoveLFTagsFromResource", method: "LakeFormation/RemoveLFTagsFromResource", system: "aws-api", attributes: [("url.template", .Str("/RemoveLFTagsFromResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_lf_tags_from_resource_match(f) }, { res, mode => distilled.json_body<RemoveLFTagsFromResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2984,6 +3043,7 @@ pub fn revoke_permissions(req: RevokePermissionsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.RevokePermissions", method: "LakeFormation/RevokePermissions", system: "aws-api", attributes: [("url.template", .Str("/RevokePermissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3031,6 +3091,7 @@ pub fn search_databases_by_lf_tags(req: SearchDatabasesByLFTagsRequest) -> Searc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.SearchDatabasesByLFTags", method: "LakeFormation/SearchDatabasesByLFTags", system: "aws-api", attributes: [("url.template", .Str("/SearchDatabasesByLFTags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_databases_by_lf_tags_match(f) }, { res, mode => distilled.json_body<SearchDatabasesByLFTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3113,6 +3174,7 @@ pub fn search_tables_by_lf_tags(req: SearchTablesByLFTagsRequest) -> SearchTable
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.SearchTablesByLFTags", method: "LakeFormation/SearchTablesByLFTags", system: "aws-api", attributes: [("url.template", .Str("/SearchTablesByLFTags"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_tables_by_lf_tags_match(f) }, { res, mode => distilled.json_body<SearchTablesByLFTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3193,6 +3255,7 @@ pub fn start_query_planning(req: StartQueryPlanningRequest) -> StartQueryPlannin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.StartQueryPlanning", method: "LakeFormation/StartQueryPlanning", system: "aws-api", attributes: [("url.template", .Str("/StartQueryPlanning"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["QueryString"], [], []) }
     match move distilled.execute(op, to, call, { f => start_query_planning_match(f) }, { res, mode => distilled.json_body<StartQueryPlanningResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3228,6 +3291,7 @@ pub fn start_transaction(req: StartTransactionRequest) -> StartTransactionRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.StartTransaction", method: "LakeFormation/StartTransaction", system: "aws-api", attributes: [("url.template", .Str("/StartTransaction"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_transaction_match(f) }, { res, mode => distilled.json_body<StartTransactionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3266,6 +3330,7 @@ pub fn update_data_cells_filter(req: UpdateDataCellsFilterRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.UpdateDataCellsFilter", method: "LakeFormation/UpdateDataCellsFilter", system: "aws-api", attributes: [("url.template", .Str("/UpdateDataCellsFilter"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_cells_filter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3312,6 +3377,7 @@ pub fn update_lake_formation_identity_center_configuration(req: UpdateLakeFormat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.UpdateLakeFormationIdentityCenterConfiguration", method: "LakeFormation/UpdateLakeFormationIdentityCenterConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateLakeFormationIdentityCenterConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lake_formation_identity_center_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3361,6 +3427,7 @@ pub fn update_lf_tag(req: UpdateLFTagRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.UpdateLFTag", method: "LakeFormation/UpdateLFTag", system: "aws-api", attributes: [("url.template", .Str("/UpdateLFTag"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lf_tag_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3409,6 +3476,7 @@ pub fn update_lf_tag_expression(req: UpdateLFTagExpressionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.UpdateLFTagExpression", method: "LakeFormation/UpdateLFTagExpression", system: "aws-api", attributes: [("url.template", .Str("/UpdateLFTagExpression"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_lf_tag_expression_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3453,6 +3521,7 @@ pub fn update_resource(req: UpdateResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.UpdateResource", method: "LakeFormation/UpdateResource", system: "aws-api", attributes: [("url.template", .Str("/UpdateResource"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3496,6 +3565,7 @@ pub fn update_rls_policy(req: UpdateRLSPolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.UpdateRLSPolicy", method: "LakeFormation/UpdateRLSPolicy", system: "aws-api", attributes: [("url.template", .Str("/UpdateRLSPolicy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_rls_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3544,6 +3614,7 @@ pub fn update_table_objects(req: UpdateTableObjectsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.UpdateTableObjects", method: "LakeFormation/UpdateTableObjects", system: "aws-api", attributes: [("url.template", .Str("/UpdateTableObjects"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_table_objects_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3590,6 +3661,7 @@ pub fn update_table_storage_optimizer(req: UpdateTableStorageOptimizerRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "LakeFormation.UpdateTableStorageOptimizer", method: "LakeFormation/UpdateTableStorageOptimizer", system: "aws-api", attributes: [("url.template", .Str("/UpdateTableStorageOptimizer"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_table_storage_optimizer_match(f) }, { res, mode => distilled.json_body<UpdateTableStorageOptimizerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

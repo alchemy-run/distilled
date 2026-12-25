@@ -17,6 +17,7 @@ pub fn create_project_packages_rpm(req: CreateProjectPackagesRpmRequest) -> ()
     target.push("/packages/rpm")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesRpm", method: "GitLabPackagesRpm/CreateProjectPackagesRpm", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/rpm")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn create_project_packages_rpm_authorize(req: CreateProjectPackagesRpmAuthor
     target.push("/packages/rpm/authorize")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectPackagesRpmAuthorize", method: "GitLabPackagesRpm/CreateProjectPackagesRpmAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/rpm/authorize")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -54,6 +56,7 @@ pub fn get_project_packages_rpm_package_file(req: GetProjectPackagesRpmPackageFi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/rpm/{package_file_id}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))]
     distilled.set_fact(mut facts, "gitlab.package_file_id", .Int(req.package_file_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesRpmPackageFile", method: "GitLabPackagesRpm/GetProjectPackagesRpmPackageFile", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_file_id", distilled.to_value(req.package_file_id)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -71,6 +74,7 @@ pub fn get_project_packages_rpm_repodata(req: GetProjectPackagesRpmRepodataReque
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesRpmRepodata", method: "GitLabPackagesRpm/GetProjectPackagesRpmRepodata", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/rpm/repodata/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -36,6 +36,7 @@ pub fn batch_detect_dominant_language(req: BatchDetectDominantLanguageRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.BatchDetectDominantLanguage", method: "Comprehend/BatchDetectDominantLanguage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TextList"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_detect_dominant_language_match(f) }, { res, mode => distilled.json_body<BatchDetectDominantLanguageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -78,6 +79,7 @@ pub fn batch_detect_entities(req: BatchDetectEntitiesRequest) -> BatchDetectEnti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.BatchDetectEntities", method: "Comprehend/BatchDetectEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TextList"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_detect_entities_match(f) }, { res, mode => distilled.json_body<BatchDetectEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -118,6 +120,7 @@ pub fn batch_detect_key_phrases(req: BatchDetectKeyPhrasesRequest) -> BatchDetec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.BatchDetectKeyPhrases", method: "Comprehend/BatchDetectKeyPhrases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TextList"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_detect_key_phrases_match(f) }, { res, mode => distilled.json_body<BatchDetectKeyPhrasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -160,6 +163,7 @@ pub fn batch_detect_sentiment(req: BatchDetectSentimentRequest) -> BatchDetectSe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.BatchDetectSentiment", method: "Comprehend/BatchDetectSentiment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TextList"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_detect_sentiment_match(f) }, { res, mode => distilled.json_body<BatchDetectSentimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn batch_detect_syntax(req: BatchDetectSyntaxRequest) -> BatchDetectSyntaxRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.BatchDetectSyntax", method: "Comprehend/BatchDetectSyntax", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TextList"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_detect_syntax_match(f) }, { res, mode => distilled.json_body<BatchDetectSyntaxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -246,6 +251,7 @@ pub fn batch_detect_targeted_sentiment(req: BatchDetectTargetedSentimentRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.BatchDetectTargetedSentiment", method: "Comprehend/BatchDetectTargetedSentiment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TextList"], [], []) }
     match move distilled.execute(op, to, call, { f => batch_detect_targeted_sentiment_match(f) }, { res, mode => distilled.json_body<BatchDetectTargetedSentimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +312,7 @@ pub fn classify_document(req: ClassifyDocumentRequest) -> ClassifyDocumentRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ClassifyDocument", method: "Comprehend/ClassifyDocument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Text"], [], []) }
     match move distilled.execute(op, to, call, { f => classify_document_match(f) }, { res, mode => distilled.json_body<ClassifyDocumentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -347,6 +354,7 @@ pub fn contains_pii_entities(req: ContainsPiiEntitiesRequest) -> ContainsPiiEnti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ContainsPiiEntities", method: "Comprehend/ContainsPiiEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => contains_pii_entities_match(f) }, { res, mode => distilled.json_body<ContainsPiiEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +405,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.CreateDataset", method: "Comprehend/CreateDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<CreateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -458,6 +467,7 @@ pub fn create_document_classifier(req: CreateDocumentClassifierRequest) -> Creat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.CreateDocumentClassifier", method: "Comprehend/CreateDocumentClassifier", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_document_classifier_match(f) }, { res, mode => distilled.json_body<CreateDocumentClassifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +523,7 @@ pub fn create_endpoint(req: CreateEndpointRequest) -> CreateEndpointResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.CreateEndpoint", method: "Comprehend/CreateEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_endpoint_match(f) }, { res, mode => distilled.json_body<CreateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -571,6 +582,7 @@ pub fn create_entity_recognizer(req: CreateEntityRecognizerRequest) -> CreateEnt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.CreateEntityRecognizer", method: "Comprehend/CreateEntityRecognizer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_entity_recognizer_match(f) }, { res, mode => distilled.json_body<CreateEntityRecognizerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +649,7 @@ pub fn create_flywheel(req: CreateFlywheelRequest) -> CreateFlywheelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.CreateFlywheel", method: "Comprehend/CreateFlywheel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_flywheel_match(f) }, { res, mode => distilled.json_body<CreateFlywheelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -687,6 +700,7 @@ pub fn delete_document_classifier(req: DeleteDocumentClassifierRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DeleteDocumentClassifier", method: "Comprehend/DeleteDocumentClassifier", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_document_classifier_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -730,6 +744,7 @@ pub fn delete_endpoint(req: DeleteEndpointRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DeleteEndpoint", method: "Comprehend/DeleteEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_endpoint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -774,6 +789,7 @@ pub fn delete_entity_recognizer(req: DeleteEntityRecognizerRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DeleteEntityRecognizer", method: "Comprehend/DeleteEntityRecognizer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_entity_recognizer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -818,6 +834,7 @@ pub fn delete_flywheel(req: DeleteFlywheelRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DeleteFlywheel", method: "Comprehend/DeleteFlywheel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_flywheel_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -857,6 +874,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DeleteResourcePolicy", method: "Comprehend/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -895,6 +913,7 @@ pub fn describe_dataset(req: DescribeDatasetRequest) -> DescribeDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeDataset", method: "Comprehend/DescribeDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_match(f) }, { res, mode => distilled.json_body<DescribeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -933,6 +952,7 @@ pub fn describe_document_classification_job(req: DescribeDocumentClassificationJ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeDocumentClassificationJob", method: "Comprehend/DescribeDocumentClassificationJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_document_classification_job_match(f) }, { res, mode => distilled.json_body<DescribeDocumentClassificationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -970,6 +990,7 @@ pub fn describe_document_classifier(req: DescribeDocumentClassifierRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeDocumentClassifier", method: "Comprehend/DescribeDocumentClassifier", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ClassifierMetadata"], []) }
     match move distilled.execute(op, to, call, { f => describe_document_classifier_match(f) }, { res, mode => distilled.json_body<DescribeDocumentClassifierResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1008,6 +1029,7 @@ pub fn describe_dominant_language_detection_job(req: DescribeDominantLanguageDet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeDominantLanguageDetectionJob", method: "Comprehend/DescribeDominantLanguageDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dominant_language_detection_job_match(f) }, { res, mode => distilled.json_body<DescribeDominantLanguageDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1048,6 +1070,7 @@ pub fn describe_endpoint(req: DescribeEndpointRequest) -> DescribeEndpointRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeEndpoint", method: "Comprehend/DescribeEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_endpoint_match(f) }, { res, mode => distilled.json_body<DescribeEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1109,7 @@ pub fn describe_entities_detection_job(req: DescribeEntitiesDetectionJobRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeEntitiesDetectionJob", method: "Comprehend/DescribeEntitiesDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_entities_detection_job_match(f) }, { res, mode => distilled.json_body<DescribeEntitiesDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1124,6 +1148,7 @@ pub fn describe_entity_recognizer(req: DescribeEntityRecognizerRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeEntityRecognizer", method: "Comprehend/DescribeEntityRecognizer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["RecognizerMetadata"], []) }
     match move distilled.execute(op, to, call, { f => describe_entity_recognizer_match(f) }, { res, mode => distilled.json_body<DescribeEntityRecognizerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1162,6 +1187,7 @@ pub fn describe_events_detection_job(req: DescribeEventsDetectionJobRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeEventsDetectionJob", method: "Comprehend/DescribeEventsDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_events_detection_job_match(f) }, { res, mode => distilled.json_body<DescribeEventsDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1202,6 +1228,7 @@ pub fn describe_flywheel(req: DescribeFlywheelRequest) -> DescribeFlywheelRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeFlywheel", method: "Comprehend/DescribeFlywheel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_flywheel_match(f) }, { res, mode => distilled.json_body<DescribeFlywheelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1242,6 +1269,7 @@ pub fn describe_flywheel_iteration(req: DescribeFlywheelIterationRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeFlywheelIteration", method: "Comprehend/DescribeFlywheelIteration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_flywheel_iteration_match(f) }, { res, mode => distilled.json_body<DescribeFlywheelIterationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1280,6 +1308,7 @@ pub fn describe_key_phrases_detection_job(req: DescribeKeyPhrasesDetectionJobReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeKeyPhrasesDetectionJob", method: "Comprehend/DescribeKeyPhrasesDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_key_phrases_detection_job_match(f) }, { res, mode => distilled.json_body<DescribeKeyPhrasesDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1347,7 @@ pub fn describe_pii_entities_detection_job(req: DescribePiiEntitiesDetectionJobR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribePiiEntitiesDetectionJob", method: "Comprehend/DescribePiiEntitiesDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_pii_entities_detection_job_match(f) }, { res, mode => distilled.json_body<DescribePiiEntitiesDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1355,6 +1385,7 @@ pub fn describe_resource_policy(req: DescribeResourcePolicyRequest) -> DescribeR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeResourcePolicy", method: "Comprehend/DescribeResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_resource_policy_match(f) }, { res, mode => distilled.json_body<DescribeResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1392,6 +1423,7 @@ pub fn describe_sentiment_detection_job(req: DescribeSentimentDetectionJobReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeSentimentDetectionJob", method: "Comprehend/DescribeSentimentDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_sentiment_detection_job_match(f) }, { res, mode => distilled.json_body<DescribeSentimentDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1430,6 +1462,7 @@ pub fn describe_targeted_sentiment_detection_job(req: DescribeTargetedSentimentD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeTargetedSentimentDetectionJob", method: "Comprehend/DescribeTargetedSentimentDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_targeted_sentiment_detection_job_match(f) }, { res, mode => distilled.json_body<DescribeTargetedSentimentDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1468,6 +1501,7 @@ pub fn describe_topics_detection_job(req: DescribeTopicsDetectionJobRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DescribeTopicsDetectionJob", method: "Comprehend/DescribeTopicsDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_topics_detection_job_match(f) }, { res, mode => distilled.json_body<DescribeTopicsDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1507,6 +1541,7 @@ pub fn detect_dominant_language(req: DetectDominantLanguageRequest) -> DetectDom
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DetectDominantLanguage", method: "Comprehend/DetectDominantLanguage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Text"], [], []) }
     match move distilled.execute(op, to, call, { f => detect_dominant_language_match(f) }, { res, mode => distilled.json_body<DetectDominantLanguageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1560,6 +1595,7 @@ pub fn detect_entities(req: DetectEntitiesRequest) -> DetectEntitiesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DetectEntities", method: "Comprehend/DetectEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Text"], [], []) }
     match move distilled.execute(op, to, call, { f => detect_entities_match(f) }, { res, mode => distilled.json_body<DetectEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1599,6 +1635,7 @@ pub fn detect_key_phrases(req: DetectKeyPhrasesRequest) -> DetectKeyPhrasesRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DetectKeyPhrases", method: "Comprehend/DetectKeyPhrases", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Text"], [], []) }
     match move distilled.execute(op, to, call, { f => detect_key_phrases_match(f) }, { res, mode => distilled.json_body<DetectKeyPhrasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1638,6 +1675,7 @@ pub fn detect_pii_entities(req: DetectPiiEntitiesRequest) -> DetectPiiEntitiesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DetectPiiEntities", method: "Comprehend/DetectPiiEntities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_pii_entities_match(f) }, { res, mode => distilled.json_body<DetectPiiEntitiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1677,6 +1715,7 @@ pub fn detect_sentiment(req: DetectSentimentRequest) -> DetectSentimentResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DetectSentiment", method: "Comprehend/DetectSentiment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Text"], [], []) }
     match move distilled.execute(op, to, call, { f => detect_sentiment_match(f) }, { res, mode => distilled.json_body<DetectSentimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1718,6 +1757,7 @@ pub fn detect_syntax(req: DetectSyntaxRequest) -> DetectSyntaxResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DetectSyntax", method: "Comprehend/DetectSyntax", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Text"], [], []) }
     match move distilled.execute(op, to, call, { f => detect_syntax_match(f) }, { res, mode => distilled.json_body<DetectSyntaxResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1759,6 +1799,7 @@ pub fn detect_targeted_sentiment(req: DetectTargetedSentimentRequest) -> DetectT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DetectTargetedSentiment", method: "Comprehend/DetectTargetedSentiment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Text"], [], []) }
     match move distilled.execute(op, to, call, { f => detect_targeted_sentiment_match(f) }, { res, mode => distilled.json_body<DetectTargetedSentimentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1801,6 +1842,7 @@ pub fn detect_toxic_content(req: DetectToxicContentRequest) -> DetectToxicConten
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.DetectToxicContent", method: "Comprehend/DetectToxicContent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["TextSegments"], [], []) }
     match move distilled.execute(op, to, call, { f => detect_toxic_content_match(f) }, { res, mode => distilled.json_body<DetectToxicContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1853,6 +1895,7 @@ pub fn import_model(req: ImportModelRequest) -> ImportModelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ImportModel", method: "Comprehend/ImportModel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_model_match(f) }, { res, mode => distilled.json_body<ImportModelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1901,6 +1944,7 @@ pub fn list_datasets(req: ListDatasetsRequest) -> ListDatasetsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListDatasets", method: "Comprehend/ListDatasets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_datasets_match(f) }, { res, mode => distilled.json_body<ListDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1957,6 +2001,7 @@ pub fn list_document_classification_jobs(req: ListDocumentClassificationJobsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListDocumentClassificationJobs", method: "Comprehend/ListDocumentClassificationJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_document_classification_jobs_match(f) }, { res, mode => distilled.json_body<ListDocumentClassificationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2012,6 +2057,7 @@ pub fn list_document_classifiers(req: ListDocumentClassifiersRequest) -> ListDoc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListDocumentClassifiers", method: "Comprehend/ListDocumentClassifiers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["ClassifierMetadata"], []) }
     match move distilled.execute(op, to, call, { f => list_document_classifiers_match(f) }, { res, mode => distilled.json_body<ListDocumentClassifiersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2065,6 +2111,7 @@ pub fn list_document_classifier_summaries(req: ListDocumentClassifierSummariesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListDocumentClassifierSummaries", method: "Comprehend/ListDocumentClassifierSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_document_classifier_summaries_match(f) }, { res, mode => distilled.json_body<ListDocumentClassifierSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2119,6 +2166,7 @@ pub fn list_dominant_language_detection_jobs(req: ListDominantLanguageDetectionJ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListDominantLanguageDetectionJobs", method: "Comprehend/ListDominantLanguageDetectionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dominant_language_detection_jobs_match(f) }, { res, mode => distilled.json_body<ListDominantLanguageDetectionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2175,6 +2223,7 @@ pub fn list_endpoints(req: ListEndpointsRequest) -> ListEndpointsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListEndpoints", method: "Comprehend/ListEndpoints", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_endpoints_match(f) }, { res, mode => distilled.json_body<ListEndpointsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2247,6 +2296,7 @@ pub fn list_entities_detection_jobs(req: ListEntitiesDetectionJobsRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListEntitiesDetectionJobs", method: "Comprehend/ListEntitiesDetectionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entities_detection_jobs_match(f) }, { res, mode => distilled.json_body<ListEntitiesDetectionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2306,6 +2356,7 @@ pub fn list_entity_recognizers(req: ListEntityRecognizersRequest) -> ListEntityR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListEntityRecognizers", method: "Comprehend/ListEntityRecognizers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["RecognizerMetadata"], []) }
     match move distilled.execute(op, to, call, { f => list_entity_recognizers_match(f) }, { res, mode => distilled.json_body<ListEntityRecognizersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2359,6 +2410,7 @@ pub fn list_entity_recognizer_summaries(req: ListEntityRecognizerSummariesReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListEntityRecognizerSummaries", method: "Comprehend/ListEntityRecognizerSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_entity_recognizer_summaries_match(f) }, { res, mode => distilled.json_body<ListEntityRecognizerSummariesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2414,6 +2466,7 @@ pub fn list_events_detection_jobs(req: ListEventsDetectionJobsRequest) -> ListEv
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListEventsDetectionJobs", method: "Comprehend/ListEventsDetectionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_events_detection_jobs_match(f) }, { res, mode => distilled.json_body<ListEventsDetectionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2474,6 +2527,7 @@ pub fn list_flywheel_iteration_history(req: ListFlywheelIterationHistoryRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListFlywheelIterationHistory", method: "Comprehend/ListFlywheelIterationHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flywheel_iteration_history_match(f) }, { res, mode => distilled.json_body<ListFlywheelIterationHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2530,6 +2584,7 @@ pub fn list_flywheels(req: ListFlywheelsRequest) -> ListFlywheelsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListFlywheels", method: "Comprehend/ListFlywheels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_flywheels_match(f) }, { res, mode => distilled.json_body<ListFlywheelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2640,7 @@ pub fn list_key_phrases_detection_jobs(req: ListKeyPhrasesDetectionJobsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListKeyPhrasesDetectionJobs", method: "Comprehend/ListKeyPhrasesDetectionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_key_phrases_detection_jobs_match(f) }, { res, mode => distilled.json_body<ListKeyPhrasesDetectionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2640,6 +2696,7 @@ pub fn list_pii_entities_detection_jobs(req: ListPiiEntitiesDetectionJobsRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListPiiEntitiesDetectionJobs", method: "Comprehend/ListPiiEntitiesDetectionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_pii_entities_detection_jobs_match(f) }, { res, mode => distilled.json_body<ListPiiEntitiesDetectionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2713,6 +2770,7 @@ pub fn list_sentiment_detection_jobs(req: ListSentimentDetectionJobsRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListSentimentDetectionJobs", method: "Comprehend/ListSentimentDetectionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sentiment_detection_jobs_match(f) }, { res, mode => distilled.json_body<ListSentimentDetectionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2765,6 +2823,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListTagsForResource", method: "Comprehend/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2803,6 +2862,7 @@ pub fn list_targeted_sentiment_detection_jobs(req: ListTargetedSentimentDetectio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListTargetedSentimentDetectionJobs", method: "Comprehend/ListTargetedSentimentDetectionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_targeted_sentiment_detection_jobs_match(f) }, { res, mode => distilled.json_body<ListTargetedSentimentDetectionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2858,6 +2918,7 @@ pub fn list_topics_detection_jobs(req: ListTopicsDetectionJobsRequest) -> ListTo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.ListTopicsDetectionJobs", method: "Comprehend/ListTopicsDetectionJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_topics_detection_jobs_match(f) }, { res, mode => distilled.json_body<ListTopicsDetectionJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2914,6 +2975,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.PutResourcePolicy", method: "Comprehend/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2966,6 +3028,7 @@ pub fn start_document_classification_job(req: StartDocumentClassificationJobRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartDocumentClassificationJob", method: "Comprehend/StartDocumentClassificationJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_document_classification_job_match(f) }, { res, mode => distilled.json_body<StartDocumentClassificationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3018,6 +3081,7 @@ pub fn start_dominant_language_detection_job(req: StartDominantLanguageDetection
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartDominantLanguageDetectionJob", method: "Comprehend/StartDominantLanguageDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_dominant_language_detection_job_match(f) }, { res, mode => distilled.json_body<StartDominantLanguageDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3076,6 +3140,7 @@ pub fn start_entities_detection_job(req: StartEntitiesDetectionJobRequest) -> St
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartEntitiesDetectionJob", method: "Comprehend/StartEntitiesDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_entities_detection_job_match(f) }, { res, mode => distilled.json_body<StartEntitiesDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3128,6 +3193,7 @@ pub fn start_events_detection_job(req: StartEventsDetectionJobRequest) -> StartE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartEventsDetectionJob", method: "Comprehend/StartEventsDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_events_detection_job_match(f) }, { res, mode => distilled.json_body<StartEventsDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3173,6 +3239,7 @@ pub fn start_flywheel_iteration(req: StartFlywheelIterationRequest) -> StartFlyw
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartFlywheelIteration", method: "Comprehend/StartFlywheelIteration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_flywheel_iteration_match(f) }, { res, mode => distilled.json_body<StartFlywheelIterationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3223,6 +3290,7 @@ pub fn start_key_phrases_detection_job(req: StartKeyPhrasesDetectionJobRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartKeyPhrasesDetectionJob", method: "Comprehend/StartKeyPhrasesDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_key_phrases_detection_job_match(f) }, { res, mode => distilled.json_body<StartKeyPhrasesDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3273,6 +3341,7 @@ pub fn start_pii_entities_detection_job(req: StartPiiEntitiesDetectionJobRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartPiiEntitiesDetectionJob", method: "Comprehend/StartPiiEntitiesDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_pii_entities_detection_job_match(f) }, { res, mode => distilled.json_body<StartPiiEntitiesDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3324,6 +3393,7 @@ pub fn start_sentiment_detection_job(req: StartSentimentDetectionJobRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartSentimentDetectionJob", method: "Comprehend/StartSentimentDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_sentiment_detection_job_match(f) }, { res, mode => distilled.json_body<StartSentimentDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3376,6 +3446,7 @@ pub fn start_targeted_sentiment_detection_job(req: StartTargetedSentimentDetecti
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartTargetedSentimentDetectionJob", method: "Comprehend/StartTargetedSentimentDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_targeted_sentiment_detection_job_match(f) }, { res, mode => distilled.json_body<StartTargetedSentimentDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3427,6 +3498,7 @@ pub fn start_topics_detection_job(req: StartTopicsDetectionJobRequest) -> StartT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StartTopicsDetectionJob", method: "Comprehend/StartTopicsDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_topics_detection_job_match(f) }, { res, mode => distilled.json_body<StartTopicsDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3472,6 +3544,7 @@ pub fn stop_dominant_language_detection_job(req: StopDominantLanguageDetectionJo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StopDominantLanguageDetectionJob", method: "Comprehend/StopDominantLanguageDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_dominant_language_detection_job_match(f) }, { res, mode => distilled.json_body<StopDominantLanguageDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3514,6 +3587,7 @@ pub fn stop_entities_detection_job(req: StopEntitiesDetectionJobRequest) -> Stop
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StopEntitiesDetectionJob", method: "Comprehend/StopEntitiesDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_entities_detection_job_match(f) }, { res, mode => distilled.json_body<StopEntitiesDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3550,6 +3624,7 @@ pub fn stop_events_detection_job(req: StopEventsDetectionJobRequest) -> StopEven
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StopEventsDetectionJob", method: "Comprehend/StopEventsDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_events_detection_job_match(f) }, { res, mode => distilled.json_body<StopEventsDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3593,6 +3668,7 @@ pub fn stop_key_phrases_detection_job(req: StopKeyPhrasesDetectionJobRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StopKeyPhrasesDetectionJob", method: "Comprehend/StopKeyPhrasesDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_key_phrases_detection_job_match(f) }, { res, mode => distilled.json_body<StopKeyPhrasesDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3628,6 +3704,7 @@ pub fn stop_pii_entities_detection_job(req: StopPiiEntitiesDetectionJobRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StopPiiEntitiesDetectionJob", method: "Comprehend/StopPiiEntitiesDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_pii_entities_detection_job_match(f) }, { res, mode => distilled.json_body<StopPiiEntitiesDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3670,6 +3747,7 @@ pub fn stop_sentiment_detection_job(req: StopSentimentDetectionJobRequest) -> St
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StopSentimentDetectionJob", method: "Comprehend/StopSentimentDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_sentiment_detection_job_match(f) }, { res, mode => distilled.json_body<StopSentimentDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3712,6 +3790,7 @@ pub fn stop_targeted_sentiment_detection_job(req: StopTargetedSentimentDetection
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StopTargetedSentimentDetectionJob", method: "Comprehend/StopTargetedSentimentDetectionJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_targeted_sentiment_detection_job_match(f) }, { res, mode => distilled.json_body<StopTargetedSentimentDetectionJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3753,6 +3832,7 @@ pub fn stop_training_document_classifier(req: StopTrainingDocumentClassifierRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StopTrainingDocumentClassifier", method: "Comprehend/StopTrainingDocumentClassifier", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_training_document_classifier_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3795,6 +3875,7 @@ pub fn stop_training_entity_recognizer(req: StopTrainingEntityRecognizerRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.StopTrainingEntityRecognizer", method: "Comprehend/StopTrainingEntityRecognizer", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_training_entity_recognizer_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3836,6 +3917,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.TagResource", method: "Comprehend/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3876,6 +3958,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.UntagResource", method: "Comprehend/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3923,6 +4006,7 @@ pub fn update_endpoint(req: UpdateEndpointRequest) -> UpdateEndpointResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.UpdateEndpoint", method: "Comprehend/UpdateEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_endpoint_match(f) }, { res, mode => distilled.json_body<UpdateEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3967,6 +4051,7 @@ pub fn update_flywheel(req: UpdateFlywheelRequest) -> UpdateFlywheelResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Comprehend.UpdateFlywheel", method: "Comprehend/UpdateFlywheel", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_flywheel_match(f) }, { res, mode => distilled.json_body<UpdateFlywheelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

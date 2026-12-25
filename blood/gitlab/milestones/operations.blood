@@ -26,6 +26,7 @@ pub fn create_group_milestone(req: CreateGroupMilestoneRequest) -> APIEntitiesMi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateGroupMilestone", method: "GitLabMilestones/CreateGroupMilestone", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/milestones")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMilestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn create_project_milestone(req: CreateProjectMilestoneRequest) -> APIEntiti
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMilestone", method: "GitLabMilestones/CreateProjectMilestone", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/milestones")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMilestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -73,6 +75,7 @@ pub fn create_project_milestone_promote(req: CreateProjectMilestonePromoteReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/milestones/{milestone_id}/promote")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMilestonePromote", method: "GitLabMilestones/CreateProjectMilestonePromote", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -93,6 +96,7 @@ pub fn delete_group_milestone(req: DeleteGroupMilestoneRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/milestones/{milestone_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteGroupMilestone", method: "GitLabMilestones/DeleteGroupMilestone", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn delete_project_milestone(req: DeleteProjectMilestoneRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/milestones/{milestone_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectMilestone", method: "GitLabMilestones/DeleteProjectMilestone", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -132,6 +137,7 @@ pub fn get_group_milestone(req: GetGroupMilestoneRequest) -> APIEntitiesMileston
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/milestones/{milestone_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupMilestone", method: "GitLabMilestones/GetGroupMilestone", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMilestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -153,6 +159,7 @@ pub fn get_group_milestone_burndown_events(req: GetGroupMilestoneBurndownEventsR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/milestones/{milestone_id}/burndown_events")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupMilestoneBurndownEvents", method: "GitLabMilestones/GetGroupMilestoneBurndownEvents", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesBurndownEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -183,6 +190,7 @@ priv fn get_group_milestone_issues_linked(req: GetGroupMilestoneIssuesRequest) -
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/milestones/{milestone_id}/issues")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupMilestoneIssues", method: "GitLabMilestones/GetGroupMilestoneIssues", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_milestone_issues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -255,6 +263,7 @@ priv fn get_group_milestone_merge_requests_linked(req: GetGroupMilestoneMergeReq
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/milestones/{milestone_id}/merge_requests")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.GetGroupMilestoneMergeRequests", method: "GitLabMilestones/GetGroupMilestoneMergeRequests", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_milestone_merge_requests_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -367,6 +376,7 @@ priv fn get_group_milestones_linked(req: GetGroupMilestonesRequest) -> (Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupMilestones", method: "GitLabMilestones/GetGroupMilestones", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/milestones")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("state", distilled.told(req.state)), ("iids", distilled.told(req.iids)), ("title", distilled.told(req.title)), ("search", distilled.told(req.search)), ("search_title", distilled.told(req.search_title)), ("include_parent_milestones", distilled.told(req.include_parent_milestones)), ("include_ancestors", distilled.told(req.include_ancestors)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("containing_date", distilled.told(req.containing_date)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("include_descendants", distilled.told(req.include_descendants))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_milestones_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -427,6 +437,7 @@ pub fn get_project_milestone(req: GetProjectMilestoneRequest) -> APIEntitiesMile
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/milestones/{milestone_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMilestone", method: "GitLabMilestones/GetProjectMilestone", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMilestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -448,6 +459,7 @@ pub fn get_project_milestone_burndown_events(req: GetProjectMilestoneBurndownEve
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/milestones/{milestone_id}/burndown_events")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMilestoneBurndownEvents", method: "GitLabMilestones/GetProjectMilestoneBurndownEvents", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesBurndownEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -478,6 +490,7 @@ priv fn get_project_milestone_issues_linked(req: GetProjectMilestoneIssuesReques
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/milestones/{milestone_id}/issues")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMilestoneIssues", method: "GitLabMilestones/GetProjectMilestoneIssues", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_milestone_issues_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -550,6 +563,7 @@ priv fn get_project_milestone_merge_requests_linked(req: GetProjectMilestoneMerg
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/milestones/{milestone_id}/merge_requests")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMilestoneMergeRequests", method: "GitLabMilestones/GetProjectMilestoneMergeRequests", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_milestone_merge_requests_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -659,6 +673,7 @@ priv fn get_project_milestones_linked(req: GetProjectMilestonesRequest) -> (Vec<
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMilestones", method: "GitLabMilestones/GetProjectMilestones", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/milestones")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("state", distilled.told(req.state)), ("iids", distilled.told(req.iids)), ("title", distilled.told(req.title)), ("search", distilled.told(req.search)), ("search_title", distilled.told(req.search_title)), ("include_parent_milestones", distilled.told(req.include_parent_milestones)), ("include_ancestors", distilled.told(req.include_ancestors)), ("updated_before", distilled.told(req.updated_before)), ("updated_after", distilled.told(req.updated_after)), ("containing_date", distilled.told(req.containing_date)), ("start_date", distilled.told(req.start_date)), ("end_date", distilled.told(req.end_date)), ("sort", distilled.told(req.sort)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_milestones_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -729,6 +744,7 @@ pub fn put_group_milestone(req: PutGroupMilestoneRequest) -> APIEntitiesMileston
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/groups/{id}/milestones/{milestone_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.PutGroupMilestone", method: "GitLabMilestones/PutGroupMilestone", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMilestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -758,6 +774,7 @@ pub fn put_project_milestone(req: PutProjectMilestoneRequest) -> APIEntitiesMile
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/milestones/{milestone_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.milestone_id", .Int(req.milestone_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectMilestone", method: "GitLabMilestones/PutProjectMilestone", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("milestone_id", distilled.to_value(req.milestone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMilestone>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -18,6 +18,7 @@ pub fn count_smart_routing_zones_enabled_for_account(req: CountSmartRoutingZones
     target.push("/argo/count_zones_enabled")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.CountSmartRoutingZonesEnabledForAccount", method: "Argo/CountSmartRoutingZonesEnabledForAccount", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/argo/count_zones_enabled")), ("cloudflare.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -33,6 +34,7 @@ pub fn count_smart_routing_zones_enabled_for_user(req: CountSmartRoutingZonesEna
     let target: str = "/user/argo/count_zones_enabled"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.CountSmartRoutingZonesEnabledForUser", method: "Argo/CountSmartRoutingZonesEnabledForUser", system: "cloudflare-api", attributes: [("url.template", .Str("/user/argo/count_zones_enabled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<i64>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -63,6 +65,7 @@ pub fn edit_smart_routing(req: EditSmartRoutingRequest) -> EditSmartRoutingRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditSmartRouting", method: "Argo/EditSmartRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/argo/smart_routing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_smart_routing_match(f) }, { res, mode => distilled.json_body<EditSmartRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +101,7 @@ pub fn edit_tiered_caching(req: EditTieredCachingRequest) -> EditTieredCachingRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.EditTieredCaching", method: "Argo/EditTieredCaching", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/argo/tiered_caching")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => edit_tiered_caching_match(f) }, { res, mode => distilled.json_body<EditTieredCachingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +129,7 @@ pub fn get_smart_routing(req: GetSmartRoutingRequest) -> GetSmartRoutingResponse
     target.push("/argo/smart_routing")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSmartRouting", method: "Argo/GetSmartRouting", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/argo/smart_routing")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_smart_routing_match(f) }, { res, mode => distilled.json_body<GetSmartRoutingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -155,6 +160,7 @@ pub fn get_tiered_caching(req: GetTieredCachingRequest) -> GetTieredCachingRespo
     target.push("/argo/tiered_caching")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetTieredCaching", method: "Argo/GetTieredCaching", system: "cloudflare-api", attributes: [("url.template", .Str("/zones/{zone_id}/argo/tiered_caching")), ("cloudflare.zone_id", .Str(req.zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("zone_id", distilled.to_value(req.zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_tiered_caching_match(f) }, { res, mode => distilled.json_body<GetTieredCachingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

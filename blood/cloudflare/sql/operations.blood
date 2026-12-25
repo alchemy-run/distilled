@@ -60,6 +60,7 @@ pub fn get_sql_datasets(req: GetSqlDatasetsRequest) -> GetSqlDatasetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.GetSqlDatasets", method: "Sql/GetSqlDatasets", system: "cloudflare-api", attributes: [("url.template", .Str("/analytics/sql/introspection"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_tag", distilled.to_value(req.account_tag)), ("include_columns", distilled.told(req.include_columns)), ("include_custom_attributes", distilled.told(req.include_custom_attributes)), ("include_attributes", distilled.told(req.include_attributes)), ("include_wae", distilled.told(req.include_wae)), ("include_lex", distilled.told(req.include_lex)), ("dataset_name", distilled.told(req.dataset_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<GetSqlDatasetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)
@@ -88,6 +89,7 @@ pub fn query_sql(req: QuerySqlRequest) -> Option<QuerySqlResponseResult>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Cloudflare.QuerySql", method: "Sql/QuerySql", system: "cloudflare-api", attributes: [("url.template", .Str("/analytics/sql"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<QuerySqlResponseResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

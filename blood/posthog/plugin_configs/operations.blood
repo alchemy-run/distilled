@@ -45,6 +45,7 @@ pub fn list_plugin_configs_logs(req: ListPluginConfigsLogsRequest) -> PaginatedP
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/plugin_configs/{plugin_config_id}/logs/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.plugin_config_id", .Int(req.plugin_config_id))
     let op = described(distilled.Operation { name: "PostHog.ListPluginConfigsLogs", method: "PluginConfigs/ListPluginConfigsLogs", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("plugin_config_id", distilled.to_value(req.plugin_config_id)), ("after", distilled.told(req.after)), ("before", distilled.told(req.before)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("type_filter", distilled.told(req.type_filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_plugin_configs_logs_match(f) }, { res, mode => distilled.json_body<PaginatedPluginLogEntryList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

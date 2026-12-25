@@ -37,6 +37,7 @@ pub fn availability_group_listeners_create_or_update(req: AvailabilityGroupListe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.AvailabilityGroupListenersCreateOrUpdate", method: "Sqlvirtualmachine/AvailabilityGroupListenersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}/availabilityGroupListeners/{availabilityGroupListenerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_group_name", .Str(req.sql_virtual_machine_group_name.clone())), ("azure.availability_group_listener_name", .Str(req.availability_group_listener_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineGroupName", distilled.to_value(req.sql_virtual_machine_group_name)), ("availabilityGroupListenerName", distilled.to_value(req.availability_group_listener_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => availability_group_listeners_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -66,6 +67,7 @@ pub fn delete_availability_group_listener(req: DeleteAvailabilityGroupListenerRe
     distilled.push_query(mut target, "api-version", "2023-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.DeleteAvailabilityGroupListener", method: "Sqlvirtualmachine/DeleteAvailabilityGroupListener", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}/availabilityGroupListeners/{availabilityGroupListenerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_group_name", .Str(req.sql_virtual_machine_group_name.clone())), ("azure.availability_group_listener_name", .Str(req.availability_group_listener_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineGroupName", distilled.to_value(req.sql_virtual_machine_group_name)), ("availabilityGroupListenerName", distilled.to_value(req.availability_group_listener_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_availability_group_listener_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn delete_sql_virtual_machine(req: DeleteSqlVirtualMachineRequest) -> Delete
     distilled.push_query(mut target, "api-version", "2023-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.DeleteSqlVirtualMachine", method: "Sqlvirtualmachine/DeleteSqlVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sql_virtual_machine_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -120,6 +123,7 @@ pub fn delete_sql_virtual_machine_group(req: DeleteSqlVirtualMachineGroupRequest
     distilled.push_query(mut target, "api-version", "2023-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.DeleteSqlVirtualMachineGroup", method: "Sqlvirtualmachine/DeleteSqlVirtualMachineGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_group_name", .Str(req.sql_virtual_machine_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineGroupName", distilled.to_value(req.sql_virtual_machine_group_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_sql_virtual_machine_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -154,6 +158,7 @@ pub fn fetch_sql_virtual_machine_dc_assessment(req: FetchSqlVirtualMachineDCAsse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.FetchSqlVirtualMachineDCAssessment", method: "Sqlvirtualmachine/FetchSqlVirtualMachineDCAssessment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/fetchDCAssessment")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => fetch_sql_virtual_machine_dc_assessment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -179,6 +184,7 @@ pub fn get_availability_group_listener(req: GetAvailabilityGroupListenerRequest)
     distilled.push_query(mut target, "api-version", "2023-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.GetAvailabilityGroupListener", method: "Sqlvirtualmachine/GetAvailabilityGroupListener", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}/availabilityGroupListeners/{availabilityGroupListenerName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_group_name", .Str(req.sql_virtual_machine_group_name.clone())), ("azure.availability_group_listener_name", .Str(req.availability_group_listener_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineGroupName", distilled.to_value(req.sql_virtual_machine_group_name)), ("availabilityGroupListenerName", distilled.to_value(req.availability_group_listener_name)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAvailabilityGroupListenerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -202,6 +208,7 @@ pub fn get_sql_virtual_machine(req: GetSqlVirtualMachineRequest) -> GetSqlVirtua
     distilled.push_query(mut target, "api-version", "2023-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.GetSqlVirtualMachine", method: "Sqlvirtualmachine/GetSqlVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name)), ("$$expand", distilled.told(req.expand))], [], ["clusterBootstrapAccountPassword", "clusterOperatorAccountPassword", "password", "servicePrincipalSecret", "sqlAuthUpdatePassword", "sqlServiceAccountPassword", "storageAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlVirtualMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -222,6 +229,7 @@ pub fn get_sql_virtual_machine_group(req: GetSqlVirtualMachineGroupRequest) -> G
     distilled.push_query(mut target, "api-version", "2023-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.GetSqlVirtualMachineGroup", method: "Sqlvirtualmachine/GetSqlVirtualMachineGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_group_name", .Str(req.sql_virtual_machine_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineGroupName", distilled.to_value(req.sql_virtual_machine_group_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetSqlVirtualMachineGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -244,6 +252,7 @@ pub fn list_availability_group_listener_by_group(req: ListAvailabilityGroupListe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-01")? }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.ListAvailabilityGroupListenerByGroup", method: "Sqlvirtualmachine/ListAvailabilityGroupListenerByGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}/availabilityGroupListeners")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_group_name", .Str(req.sql_virtual_machine_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineGroupName", distilled.to_value(req.sql_virtual_machine_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AvailabilityGroupListenerListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -294,6 +303,7 @@ pub fn list_operations(req: ListOperationsRequest) -> OperationListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-01")? }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.ListOperations", method: "Sqlvirtualmachine/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.SqlVirtualMachine/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -348,6 +358,7 @@ pub fn list_sql_virtual_machine_by_resource_group(req: ListSqlVirtualMachineByRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-01")? }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.ListSqlVirtualMachineByResourceGroup", method: "Sqlvirtualmachine/ListSqlVirtualMachineByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["clusterBootstrapAccountPassword", "clusterOperatorAccountPassword", "password", "servicePrincipalSecret", "sqlAuthUpdatePassword", "sqlServiceAccountPassword", "storageAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlVirtualMachineListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -404,6 +415,7 @@ pub fn list_sql_virtual_machine_by_sql_vm_group(req: ListSqlVirtualMachineBySqlV
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-01")? }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.ListSqlVirtualMachineBySqlVmGroup", method: "Sqlvirtualmachine/ListSqlVirtualMachineBySqlVmGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}/sqlVirtualMachines")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_group_name", .Str(req.sql_virtual_machine_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineGroupName", distilled.to_value(req.sql_virtual_machine_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["clusterBootstrapAccountPassword", "clusterOperatorAccountPassword", "password", "servicePrincipalSecret", "sqlAuthUpdatePassword", "sqlServiceAccountPassword", "storageAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlVirtualMachineListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -458,6 +470,7 @@ pub fn list_sql_virtual_machine_group_by_resource_group(req: ListSqlVirtualMachi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-01")? }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.ListSqlVirtualMachineGroupByResourceGroup", method: "Sqlvirtualmachine/ListSqlVirtualMachineGroupByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlVirtualMachineGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -510,6 +523,7 @@ pub fn list_sql_virtual_machine_groups(req: ListSqlVirtualMachineGroupsRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-01")? }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.ListSqlVirtualMachineGroups", method: "Sqlvirtualmachine/ListSqlVirtualMachineGroups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlVirtualMachineGroupListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -562,6 +576,7 @@ pub fn list_sql_virtual_machines(req: ListSqlVirtualMachinesRequest) -> SqlVirtu
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2023-10-01")? }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.ListSqlVirtualMachines", method: "Sqlvirtualmachine/ListSqlVirtualMachines", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["clusterBootstrapAccountPassword", "clusterOperatorAccountPassword", "password", "servicePrincipalSecret", "sqlAuthUpdatePassword", "sqlServiceAccountPassword", "storageAccessKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<SqlVirtualMachineListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -624,6 +639,7 @@ pub fn redeploy_sql_virtual_machine(req: RedeploySqlVirtualMachineRequest) -> Re
     distilled.push_query(mut target, "api-version", "2023-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.RedeploySqlVirtualMachine", method: "Sqlvirtualmachine/RedeploySqlVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/redeploy")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => redeploy_sql_virtual_machine_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -660,6 +676,7 @@ pub fn sql_virtual_machine_groups_create_or_update(req: SqlVirtualMachineGroupsC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.SqlVirtualMachineGroupsCreateOrUpdate", method: "Sqlvirtualmachine/SqlVirtualMachineGroupsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_group_name", .Str(req.sql_virtual_machine_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineGroupName", distilled.to_value(req.sql_virtual_machine_group_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => sql_virtual_machine_groups_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -697,6 +714,7 @@ pub fn sql_virtual_machines_create_or_update(req: SqlVirtualMachinesCreateOrUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.SqlVirtualMachinesCreateOrUpdate", method: "Sqlvirtualmachine/SqlVirtualMachinesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name))], ["clusterBootstrapAccountPassword", "clusterOperatorAccountPassword", "password", "servicePrincipalSecret", "sqlAuthUpdatePassword", "sqlServiceAccountPassword", "storageAccessKey"], ["clusterBootstrapAccountPassword", "clusterOperatorAccountPassword", "password", "servicePrincipalSecret", "sqlAuthUpdatePassword", "sqlServiceAccountPassword", "storageAccessKey"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => sql_virtual_machines_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -735,6 +753,7 @@ pub fn sql_virtual_machine_troubleshoot_troubleshoot(req: SqlVirtualMachineTroub
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.SqlVirtualMachineTroubleshootTroubleshoot", method: "Sqlvirtualmachine/SqlVirtualMachineTroubleshootTroubleshoot", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/troubleshoot")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => sql_virtual_machine_troubleshoot_troubleshoot_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -763,6 +782,7 @@ pub fn start_sql_virtual_machine_assessment(req: StartSqlVirtualMachineAssessmen
     distilled.push_query(mut target, "api-version", "2023-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.StartSqlVirtualMachineAssessment", method: "Sqlvirtualmachine/StartSqlVirtualMachineAssessment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}/startAssessment")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => start_sql_virtual_machine_assessment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -796,6 +816,7 @@ pub fn update_sql_virtual_machine(req: UpdateSqlVirtualMachineRequest) -> Update
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.UpdateSqlVirtualMachine", method: "Sqlvirtualmachine/UpdateSqlVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachines/{sqlVirtualMachineName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_name", .Str(req.sql_virtual_machine_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineName", distilled.to_value(req.sql_virtual_machine_name))], [], ["clusterBootstrapAccountPassword", "clusterOperatorAccountPassword", "password", "servicePrincipalSecret", "sqlAuthUpdatePassword", "sqlServiceAccountPassword", "storageAccessKey"], [("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_sql_virtual_machine_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -829,6 +850,7 @@ pub fn update_sql_virtual_machine_group(req: UpdateSqlVirtualMachineGroupRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Sqlvirtualmachine.UpdateSqlVirtualMachineGroup", method: "Sqlvirtualmachine/UpdateSqlVirtualMachineGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.SqlVirtualMachine/sqlVirtualMachineGroups/{sqlVirtualMachineGroupName}")), ("azure.resource_provider.namespace", .Str("Microsoft.SqlVirtualMachine")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.sql_virtual_machine_group_name", .Str(req.sql_virtual_machine_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("sqlVirtualMachineGroupName", distilled.to_value(req.sql_virtual_machine_group_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_sql_virtual_machine_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

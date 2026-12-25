@@ -27,6 +27,7 @@ pub fn create_disk_placement_group(req: CreateDiskPlacementGroupRequest) -> Crea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateDiskPlacementGroup", method: "DiskPlacementGroupService/CreateDiskPlacementGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateDiskPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -42,6 +43,7 @@ pub fn delete_disk_placement_group(req: DeleteDiskPlacementGroupRequest) -> Dele
     distilled.push_label(mut target, "diskPlacementGroupId", req.disk_placement_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteDiskPlacementGroup", method: "DiskPlacementGroupService/DeleteDiskPlacementGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups/{diskPlacementGroupId}")), ("yandex_cloud.disk_placement_group_id", .Str(req.disk_placement_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("diskPlacementGroupId", distilled.to_value(req.disk_placement_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteDiskPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -57,6 +59,7 @@ pub fn get_disk_placement_group(req: GetDiskPlacementGroupRequest) -> GetDiskPla
     distilled.push_label(mut target, "diskPlacementGroupId", req.disk_placement_group_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetDiskPlacementGroup", method: "DiskPlacementGroupService/GetDiskPlacementGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups/{diskPlacementGroupId}")), ("yandex_cloud.disk_placement_group_id", .Str(req.disk_placement_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("diskPlacementGroupId", distilled.to_value(req.disk_placement_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetDiskPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -79,6 +82,7 @@ pub fn list_access_bindings(req: ListAccessBindingsRequest) -> ListAccessBinding
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListAccessBindings", method: "DiskPlacementGroupService/ListAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups/{resourceId}:listAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -142,6 +146,7 @@ pub fn list_disk_placement_groups(req: ListDiskPlacementGroupsRequest) -> ListDi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDiskPlacementGroups", method: "DiskPlacementGroupService/ListDiskPlacementGroups", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDiskPlacementGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -198,6 +203,7 @@ pub fn list_disks(req: ListDisksRequest) -> ListDisksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDisks", method: "DiskPlacementGroupService/ListDisks", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups/{diskPlacementGroupId}/disks")), ("yandex_cloud.disk_placement_group_id", .Str(req.disk_placement_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("diskPlacementGroupId", distilled.to_value(req.disk_placement_group_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDisksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -254,6 +260,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "DiskPlacementGroupService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups/{diskPlacementGroupId}/operations")), ("yandex_cloud.disk_placement_group_id", .Str(req.disk_placement_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("diskPlacementGroupId", distilled.to_value(req.disk_placement_group_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -310,6 +317,7 @@ pub fn set_access_bindings(req: SetAccessBindingsRequest) -> SetAccessBindingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.SetAccessBindings", method: "DiskPlacementGroupService/SetAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups/{resourceId}:setAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<SetAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -332,6 +340,7 @@ pub fn update_access_bindings(req: UpdateAccessBindingsRequest) -> UpdateAccessB
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateAccessBindings", method: "DiskPlacementGroupService/UpdateAccessBindings", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups/{resourceId}:updateAccessBindings")), ("yandex_cloud.resource_id", .Str(req.resource_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceId", distilled.to_value(req.resource_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateAccessBindingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -356,6 +365,7 @@ pub fn update_disk_placement_group(req: UpdateDiskPlacementGroupRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateDiskPlacementGroup", method: "DiskPlacementGroupService/UpdateDiskPlacementGroup", system: "yandex-cloud-api", attributes: [("url.template", .Str("/compute/v1/diskPlacementGroups/{diskPlacementGroupId}")), ("yandex_cloud.disk_placement_group_id", .Str(req.disk_placement_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("diskPlacementGroupId", distilled.to_value(req.disk_placement_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateDiskPlacementGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

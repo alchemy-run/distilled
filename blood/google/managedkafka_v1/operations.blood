@@ -38,6 +38,7 @@ pub fn add_acl_entry_projects_locations_clusters_acls(req: AddAclEntryProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.AddAclEntryProjectsLocationsClustersAcls", method: "managedkafka/AddAclEntryProjectsLocationsClustersAcls", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+acl}:addAclEntry")), ("gcp.acl", .Str(req.acl.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("acl", distilled.to_value(req.acl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_acl_entry_projects_locations_clusters_acls_match(f) }, { res, mode => distilled.json_body<AddAclEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -83,6 +84,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CancelProjectsLocationsOperations", method: "managedkafka/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -125,6 +127,7 @@ pub fn check_compatibility_projects_locations_schema_registries_compatibility(re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CheckCompatibilityProjectsLocationsSchemaRegistriesCompatibility", method: "managedkafka/CheckCompatibilityProjectsLocationsSchemaRegistriesCompatibility", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_compatibility_projects_locations_schema_registries_compatibility_match(f) }, { res, mode => distilled.json_body<CheckCompatibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +171,7 @@ pub fn check_compatibility_projects_locations_schema_registries_contexts_compati
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CheckCompatibilityProjectsLocationsSchemaRegistriesContextsCompatibility", method: "managedkafka/CheckCompatibilityProjectsLocationsSchemaRegistriesContextsCompatibility", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => check_compatibility_projects_locations_schema_registries_contexts_compatibility_match(f) }, { res, mode => distilled.json_body<CheckCompatibilityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -231,6 +235,7 @@ pub fn create_projects_locations_clusters(req: CreateProjectsLocationsClustersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CreateProjectsLocationsClusters", method: "managedkafka/CreateProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clusterId", distilled.told(req.cluster_id)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +284,7 @@ pub fn create_projects_locations_clusters_acls(req: CreateProjectsLocationsClust
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CreateProjectsLocationsClustersAcls", method: "managedkafka/CreateProjectsLocationsClustersAcls", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/acls")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("aclId", distilled.told(req.acl_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_clusters_acls_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -325,6 +331,7 @@ pub fn create_projects_locations_clusters_topics(req: CreateProjectsLocationsClu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CreateProjectsLocationsClustersTopics", method: "managedkafka/CreateProjectsLocationsClustersTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/topics")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("topicId", distilled.told(req.topic_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_clusters_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +387,7 @@ pub fn create_projects_locations_connect_clusters(req: CreateProjectsLocationsCo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CreateProjectsLocationsConnectClusters", method: "managedkafka/CreateProjectsLocationsConnectClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/connectClusters")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("connectClusterId", distilled.told(req.connect_cluster_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_connect_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -425,6 +433,7 @@ pub fn create_projects_locations_connect_clusters_connectors(req: CreateProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CreateProjectsLocationsConnectClustersConnectors", method: "managedkafka/CreateProjectsLocationsConnectClustersConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/connectors")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("connectorId", distilled.told(req.connector_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_connect_clusters_connectors_match(f) }, { res, mode => distilled.json_body<Connector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -466,6 +475,7 @@ pub fn create_projects_locations_schema_registries(req: CreateProjectsLocationsS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CreateProjectsLocationsSchemaRegistries", method: "managedkafka/CreateProjectsLocationsSchemaRegistries", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/schemaRegistries")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_schema_registries_match(f) }, { res, mode => distilled.json_body<SchemaRegistry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -512,6 +522,7 @@ pub fn create_projects_locations_schema_registries_contexts_subjects_versions(re
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CreateProjectsLocationsSchemaRegistriesContextsSubjectsVersions", method: "managedkafka/CreateProjectsLocationsSchemaRegistriesContextsSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_schema_registries_contexts_subjects_versions_match(f) }, { res, mode => distilled.json_body<CreateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -558,6 +569,7 @@ pub fn create_projects_locations_schema_registries_subjects_versions(req: Create
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.CreateProjectsLocationsSchemaRegistriesSubjectsVersions", method: "managedkafka/CreateProjectsLocationsSchemaRegistriesSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_schema_registries_subjects_versions_match(f) }, { res, mode => distilled.json_body<CreateVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -594,6 +606,7 @@ pub fn delete_projects_locations_clusters(req: DeleteProjectsLocationsClustersRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsClusters", method: "managedkafka/DeleteProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +640,7 @@ pub fn delete_projects_locations_clusters_acls(req: DeleteProjectsLocationsClust
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsClustersAcls", method: "managedkafka/DeleteProjectsLocationsClustersAcls", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_acls_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +674,7 @@ pub fn delete_projects_locations_clusters_consumer_groups(req: DeleteProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsClustersConsumerGroups", method: "managedkafka/DeleteProjectsLocationsClustersConsumerGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_consumer_groups_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -692,6 +707,7 @@ pub fn delete_projects_locations_clusters_topics(req: DeleteProjectsLocationsClu
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsClustersTopics", method: "managedkafka/DeleteProjectsLocationsClustersTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_clusters_topics_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -727,6 +743,7 @@ pub fn delete_projects_locations_connect_clusters(req: DeleteProjectsLocationsCo
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsConnectClusters", method: "managedkafka/DeleteProjectsLocationsConnectClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_connect_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -759,6 +776,7 @@ pub fn delete_projects_locations_connect_clusters_connectors(req: DeleteProjects
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsConnectClustersConnectors", method: "managedkafka/DeleteProjectsLocationsConnectClustersConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_connect_clusters_connectors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -793,6 +811,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsOperations", method: "managedkafka/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -826,6 +845,7 @@ pub fn delete_projects_locations_schema_registries(req: DeleteProjectsLocationsS
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsSchemaRegistries", method: "managedkafka/DeleteProjectsLocationsSchemaRegistries", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schema_registries_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -860,6 +880,7 @@ pub fn delete_projects_locations_schema_registries_config(req: DeleteProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsSchemaRegistriesConfig", method: "managedkafka/DeleteProjectsLocationsSchemaRegistriesConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schema_registries_config_match(f) }, { res, mode => distilled.json_body<SchemaConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +915,7 @@ pub fn delete_projects_locations_schema_registries_contexts_config(req: DeletePr
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsSchemaRegistriesContextsConfig", method: "managedkafka/DeleteProjectsLocationsSchemaRegistriesContextsConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schema_registries_contexts_config_match(f) }, { res, mode => distilled.json_body<SchemaConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +950,7 @@ pub fn delete_projects_locations_schema_registries_contexts_mode(req: DeleteProj
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsSchemaRegistriesContextsMode", method: "managedkafka/DeleteProjectsLocationsSchemaRegistriesContextsMode", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schema_registries_contexts_mode_match(f) }, { res, mode => distilled.json_body<SchemaMode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -966,6 +989,7 @@ pub fn delete_projects_locations_schema_registries_contexts_subjects(req: Delete
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsSchemaRegistriesContextsSubjects", method: "managedkafka/DeleteProjectsLocationsSchemaRegistriesContextsSubjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("permanent", distilled.told(req.permanent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schema_registries_contexts_subjects_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1029,7 @@ pub fn delete_projects_locations_schema_registries_contexts_subjects_versions(re
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsSchemaRegistriesContextsSubjectsVersions", method: "managedkafka/DeleteProjectsLocationsSchemaRegistriesContextsSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("permanent", distilled.told(req.permanent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schema_registries_contexts_subjects_versions_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1040,6 +1065,7 @@ pub fn delete_projects_locations_schema_registries_mode(req: DeleteProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsSchemaRegistriesMode", method: "managedkafka/DeleteProjectsLocationsSchemaRegistriesMode", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schema_registries_mode_match(f) }, { res, mode => distilled.json_body<SchemaMode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1078,6 +1104,7 @@ pub fn delete_projects_locations_schema_registries_subjects(req: DeleteProjectsL
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsSchemaRegistriesSubjects", method: "managedkafka/DeleteProjectsLocationsSchemaRegistriesSubjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("permanent", distilled.told(req.permanent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schema_registries_subjects_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1117,6 +1144,7 @@ pub fn delete_projects_locations_schema_registries_subjects_versions(req: Delete
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Managedkafka.DeleteProjectsLocationsSchemaRegistriesSubjectsVersions", method: "managedkafka/DeleteProjectsLocationsSchemaRegistriesSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("permanent", distilled.told(req.permanent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_schema_registries_subjects_versions_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1177,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> Location
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocations", method: "managedkafka/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<Location>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1180,6 +1209,7 @@ pub fn get_projects_locations_clusters(req: GetProjectsLocationsClustersRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsClusters", method: "managedkafka/GetProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1209,6 +1239,7 @@ pub fn get_projects_locations_clusters_acls(req: GetProjectsLocationsClustersAcl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsClustersAcls", method: "managedkafka/GetProjectsLocationsClustersAcls", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_acls_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1238,6 +1269,7 @@ pub fn get_projects_locations_clusters_consumer_groups(req: GetProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsClustersConsumerGroups", method: "managedkafka/GetProjectsLocationsClustersConsumerGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_consumer_groups_match(f) }, { res, mode => distilled.json_body<ConsumerGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1298,7 @@ pub fn get_projects_locations_clusters_topics(req: GetProjectsLocationsClustersT
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsClustersTopics", method: "managedkafka/GetProjectsLocationsClustersTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_clusters_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1294,6 +1327,7 @@ pub fn get_projects_locations_connect_clusters(req: GetProjectsLocationsConnectC
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsConnectClusters", method: "managedkafka/GetProjectsLocationsConnectClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_connect_clusters_match(f) }, { res, mode => distilled.json_body<ConnectCluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1322,6 +1356,7 @@ pub fn get_projects_locations_connect_clusters_connectors(req: GetProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsConnectClustersConnectors", method: "managedkafka/GetProjectsLocationsConnectClustersConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_connect_clusters_connectors_match(f) }, { res, mode => distilled.json_body<Connector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1351,6 +1386,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsOperations", method: "managedkafka/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1380,6 +1416,7 @@ pub fn get_projects_locations_schema_registries(req: GetProjectsLocationsSchemaR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistries", method: "managedkafka/GetProjectsLocationsSchemaRegistries", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_match(f) }, { res, mode => distilled.json_body<SchemaRegistry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1413,6 +1450,7 @@ pub fn get_projects_locations_schema_registries_config(req: GetProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistriesConfig", method: "managedkafka/GetProjectsLocationsSchemaRegistriesConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("defaultToGlobal", distilled.told(req.default_to_global))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_config_match(f) }, { res, mode => distilled.json_body<SchemaConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1443,6 +1481,7 @@ pub fn get_projects_locations_schema_registries_contexts(req: GetProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistriesContexts", method: "managedkafka/GetProjectsLocationsSchemaRegistriesContexts", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_contexts_match(f) }, { res, mode => distilled.json_body<Context>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1476,6 +1515,7 @@ pub fn get_projects_locations_schema_registries_contexts_config(req: GetProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistriesContextsConfig", method: "managedkafka/GetProjectsLocationsSchemaRegistriesContextsConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("defaultToGlobal", distilled.told(req.default_to_global))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_contexts_config_match(f) }, { res, mode => distilled.json_body<SchemaConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1506,6 +1546,7 @@ pub fn get_projects_locations_schema_registries_contexts_mode(req: GetProjectsLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistriesContextsMode", method: "managedkafka/GetProjectsLocationsSchemaRegistriesContextsMode", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_contexts_mode_match(f) }, { res, mode => distilled.json_body<SchemaMode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1539,6 +1580,7 @@ pub fn get_projects_locations_schema_registries_contexts_schemas(req: GetProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistriesContextsSchemas", method: "managedkafka/GetProjectsLocationsSchemaRegistriesContextsSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("subject", distilled.told(req.subject))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_contexts_schemas_match(f) }, { res, mode => distilled.json_body<ManagedkafkaSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1573,6 +1615,7 @@ pub fn get_projects_locations_schema_registries_contexts_subjects_versions(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistriesContextsSubjectsVersions", method: "managedkafka/GetProjectsLocationsSchemaRegistriesContextsSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("deleted", distilled.told(req.deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_contexts_subjects_versions_match(f) }, { res, mode => distilled.json_body<SchemaVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1604,6 +1647,7 @@ pub fn get_projects_locations_schema_registries_mode(req: GetProjectsLocationsSc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistriesMode", method: "managedkafka/GetProjectsLocationsSchemaRegistriesMode", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_mode_match(f) }, { res, mode => distilled.json_body<SchemaMode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1637,6 +1681,7 @@ pub fn get_projects_locations_schema_registries_schemas(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistriesSchemas", method: "managedkafka/GetProjectsLocationsSchemaRegistriesSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subject", distilled.told(req.subject)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_schemas_match(f) }, { res, mode => distilled.json_body<ManagedkafkaSchema>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1671,6 +1716,7 @@ pub fn get_projects_locations_schema_registries_subjects_versions(req: GetProjec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetProjectsLocationsSchemaRegistriesSubjectsVersions", method: "managedkafka/GetProjectsLocationsSchemaRegistriesSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deleted", distilled.told(req.deleted)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_schema_registries_subjects_versions_match(f) }, { res, mode => distilled.json_body<SchemaVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1706,6 +1752,7 @@ pub fn get_schema_projects_locations_schema_registries_contexts_schemas(req: Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetSchemaProjectsLocationsSchemaRegistriesContextsSchemas", method: "managedkafka/GetSchemaProjectsLocationsSchemaRegistriesContextsSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}/schema")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("subject", distilled.told(req.subject))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_projects_locations_schema_registries_contexts_schemas_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1740,6 +1787,7 @@ pub fn get_schema_projects_locations_schema_registries_contexts_subjects_version
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetSchemaProjectsLocationsSchemaRegistriesContextsSubjectsVersions", method: "managedkafka/GetSchemaProjectsLocationsSchemaRegistriesContextsSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}/schema")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("deleted", distilled.told(req.deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_projects_locations_schema_registries_contexts_subjects_versions_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1774,6 +1822,7 @@ pub fn get_schema_projects_locations_schema_registries_schemas(req: GetSchemaPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetSchemaProjectsLocationsSchemaRegistriesSchemas", method: "managedkafka/GetSchemaProjectsLocationsSchemaRegistriesSchemas", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}/schema")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("subject", distilled.told(req.subject))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_projects_locations_schema_registries_schemas_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1808,6 +1857,7 @@ pub fn get_schema_projects_locations_schema_registries_subjects_versions(req: Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.GetSchemaProjectsLocationsSchemaRegistriesSubjectsVersions", method: "managedkafka/GetSchemaProjectsLocationsSchemaRegistriesSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}/schema")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("deleted", distilled.told(req.deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_schema_projects_locations_schema_registries_subjects_versions_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1858,6 +1908,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> ListLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocations", method: "managedkafka/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("extraLocationTypes", distilled.told(req.extra_location_types)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<ListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1915,6 +1966,7 @@ pub fn list_projects_locations_clusters(req: ListProjectsLocationsClustersReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsClusters", method: "managedkafka/ListProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/clusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1967,6 +2019,7 @@ pub fn list_projects_locations_clusters_acls(req: ListProjectsLocationsClustersA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsClustersAcls", method: "managedkafka/ListProjectsLocationsClustersAcls", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/acls")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_acls_match(f) }, { res, mode => distilled.json_body<ListAclsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2025,6 +2078,7 @@ pub fn list_projects_locations_clusters_consumer_groups(req: ListProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsClustersConsumerGroups", method: "managedkafka/ListProjectsLocationsClustersConsumerGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/consumerGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("view", distilled.told(req.r#view)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_consumer_groups_match(f) }, { res, mode => distilled.json_body<ListConsumerGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2076,6 +2130,7 @@ pub fn list_projects_locations_clusters_topics(req: ListProjectsLocationsCluster
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsClustersTopics", method: "managedkafka/ListProjectsLocationsClustersTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/topics")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_clusters_topics_match(f) }, { res, mode => distilled.json_body<ListTopicsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2133,6 +2188,7 @@ pub fn list_projects_locations_connect_clusters(req: ListProjectsLocationsConnec
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsConnectClusters", method: "managedkafka/ListProjectsLocationsConnectClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/connectClusters")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("orderBy", distilled.told(req.order_by))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_connect_clusters_match(f) }, { res, mode => distilled.json_body<ListConnectClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2184,6 +2240,7 @@ pub fn list_projects_locations_connect_clusters_connectors(req: ListProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsConnectClustersConnectors", method: "managedkafka/ListProjectsLocationsConnectClustersConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/connectors")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_connect_clusters_connectors_match(f) }, { res, mode => distilled.json_body<ListConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2242,6 +2299,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsOperations", method: "managedkafka/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2291,6 +2349,7 @@ pub fn list_projects_locations_schema_registries(req: ListProjectsLocationsSchem
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistries", method: "managedkafka/ListProjectsLocationsSchemaRegistries", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/schemaRegistries")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("view", distilled.told(req.r#view))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_match(f) }, { res, mode => distilled.json_body<ListSchemaRegistriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2322,6 +2381,7 @@ pub fn list_projects_locations_schema_registries_contexts(req: ListProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesContexts", method: "managedkafka/ListProjectsLocationsSchemaRegistriesContexts", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/contexts")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_contexts_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2360,6 +2420,7 @@ pub fn list_projects_locations_schema_registries_contexts_schemas_subjects(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesContextsSchemasSubjects", method: "managedkafka/ListProjectsLocationsSchemaRegistriesContextsSchemasSubjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/subjects")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subject", distilled.told(req.subject)), ("deleted", distilled.told(req.deleted)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_contexts_schemas_subjects_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2391,6 +2452,7 @@ pub fn list_projects_locations_schema_registries_contexts_schemas_types(req: Lis
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesContextsSchemasTypes", method: "managedkafka/ListProjectsLocationsSchemaRegistriesContextsSchemasTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/schemas/types")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_contexts_schemas_types_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2430,6 +2492,7 @@ pub fn list_projects_locations_schema_registries_contexts_schemas_versions(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesContextsSchemasVersions", method: "managedkafka/ListProjectsLocationsSchemaRegistriesContextsSchemasVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("subject", distilled.told(req.subject)), ("deleted", distilled.told(req.deleted)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_contexts_schemas_versions_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2467,6 +2530,7 @@ pub fn list_projects_locations_schema_registries_contexts_subjects(req: ListProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesContextsSubjects", method: "managedkafka/ListProjectsLocationsSchemaRegistriesContextsSubjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/subjects")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deleted", distilled.told(req.deleted)), ("parent", distilled.to_value(req.parent)), ("subjectPrefix", distilled.told(req.subject_prefix))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_contexts_subjects_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2501,6 +2565,7 @@ pub fn list_projects_locations_schema_registries_contexts_subjects_versions(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesContextsSubjectsVersions", method: "managedkafka/ListProjectsLocationsSchemaRegistriesContextsSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("deleted", distilled.told(req.deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_contexts_subjects_versions_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2532,6 +2597,7 @@ pub fn list_projects_locations_schema_registries_contexts_subjects_versions_refe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesContextsSubjectsVersionsReferencedby", method: "managedkafka/ListProjectsLocationsSchemaRegistriesContextsSubjectsVersionsReferencedby", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/referencedby")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_contexts_subjects_versions_referencedby_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2570,6 +2636,7 @@ pub fn list_projects_locations_schema_registries_schemas_subjects(req: ListProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesSchemasSubjects", method: "managedkafka/ListProjectsLocationsSchemaRegistriesSchemasSubjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/subjects")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("subject", distilled.told(req.subject)), ("deleted", distilled.told(req.deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_schemas_subjects_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2601,6 +2668,7 @@ pub fn list_projects_locations_schema_registries_schemas_types(req: ListProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesSchemasTypes", method: "managedkafka/ListProjectsLocationsSchemaRegistriesSchemasTypes", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/schemas/types")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_schemas_types_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2640,6 +2708,7 @@ pub fn list_projects_locations_schema_registries_schemas_versions(req: ListProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesSchemasVersions", method: "managedkafka/ListProjectsLocationsSchemaRegistriesSchemasVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("subject", distilled.told(req.subject)), ("deleted", distilled.told(req.deleted))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_schemas_versions_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2677,6 +2746,7 @@ pub fn list_projects_locations_schema_registries_subjects(req: ListProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesSubjects", method: "managedkafka/ListProjectsLocationsSchemaRegistriesSubjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/subjects")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deleted", distilled.told(req.deleted)), ("subjectPrefix", distilled.told(req.subject_prefix)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_subjects_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2711,6 +2781,7 @@ pub fn list_projects_locations_schema_registries_subjects_versions(req: ListProj
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesSubjectsVersions", method: "managedkafka/ListProjectsLocationsSchemaRegistriesSubjectsVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("deleted", distilled.told(req.deleted)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_subjects_versions_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2742,6 +2813,7 @@ pub fn list_projects_locations_schema_registries_subjects_versions_referencedby(
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Managedkafka.ListProjectsLocationsSchemaRegistriesSubjectsVersionsReferencedby", method: "managedkafka/ListProjectsLocationsSchemaRegistriesSubjectsVersionsReferencedby", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}/referencedby")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_schema_registries_subjects_versions_referencedby_match(f) }, { res, mode => distilled.json_body<HttpBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2784,6 +2856,7 @@ pub fn lookup_version_projects_locations_schema_registries_contexts_subjects(req
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.LookupVersionProjectsLocationsSchemaRegistriesContextsSubjects", method: "managedkafka/LookupVersionProjectsLocationsSchemaRegistriesContextsSubjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_version_projects_locations_schema_registries_contexts_subjects_match(f) }, { res, mode => distilled.json_body<SchemaVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2828,6 +2901,7 @@ pub fn lookup_version_projects_locations_schema_registries_subjects(req: LookupV
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.LookupVersionProjectsLocationsSchemaRegistriesSubjects", method: "managedkafka/LookupVersionProjectsLocationsSchemaRegistriesSubjects", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+parent}")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_version_projects_locations_schema_registries_subjects_match(f) }, { res, mode => distilled.json_body<SchemaVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2889,6 +2963,7 @@ pub fn patch_projects_locations_clusters(req: PatchProjectsLocationsClustersRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.PatchProjectsLocationsClusters", method: "managedkafka/PatchProjectsLocationsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2935,6 +3010,7 @@ pub fn patch_projects_locations_clusters_acls(req: PatchProjectsLocationsCluster
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.PatchProjectsLocationsClustersAcls", method: "managedkafka/PatchProjectsLocationsClustersAcls", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_clusters_acls_match(f) }, { res, mode => distilled.json_body<Acl>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2977,6 +3053,7 @@ pub fn patch_projects_locations_clusters_consumer_groups(req: PatchProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.PatchProjectsLocationsClustersConsumerGroups", method: "managedkafka/PatchProjectsLocationsClustersConsumerGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_clusters_consumer_groups_match(f) }, { res, mode => distilled.json_body<ConsumerGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3020,6 +3097,7 @@ pub fn patch_projects_locations_clusters_topics(req: PatchProjectsLocationsClust
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.PatchProjectsLocationsClustersTopics", method: "managedkafka/PatchProjectsLocationsClustersTopics", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_clusters_topics_match(f) }, { res, mode => distilled.json_body<Topic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3073,6 +3151,7 @@ pub fn patch_projects_locations_connect_clusters(req: PatchProjectsLocationsConn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.PatchProjectsLocationsConnectClusters", method: "managedkafka/PatchProjectsLocationsConnectClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_connect_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3116,6 +3195,7 @@ pub fn patch_projects_locations_connect_clusters_connectors(req: PatchProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.PatchProjectsLocationsConnectClustersConnectors", method: "managedkafka/PatchProjectsLocationsConnectClustersConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_connect_clusters_connectors_match(f) }, { res, mode => distilled.json_body<Connector>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3154,6 +3234,7 @@ pub fn pause_projects_locations_connect_clusters_connectors(req: PauseProjectsLo
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.PauseProjectsLocationsConnectClustersConnectors", method: "managedkafka/PauseProjectsLocationsConnectClustersConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}:pause")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_projects_locations_connect_clusters_connectors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3198,6 +3279,7 @@ pub fn remove_acl_entry_projects_locations_clusters_acls(req: RemoveAclEntryProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.RemoveAclEntryProjectsLocationsClustersAcls", method: "managedkafka/RemoveAclEntryProjectsLocationsClustersAcls", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+acl}:removeAclEntry")), ("gcp.acl", .Str(req.acl.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("acl", distilled.to_value(req.acl))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_acl_entry_projects_locations_clusters_acls_match(f) }, { res, mode => distilled.json_body<RemoveAclEntryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3237,6 +3319,7 @@ pub fn restart_projects_locations_connect_clusters_connectors(req: RestartProjec
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.RestartProjectsLocationsConnectClustersConnectors", method: "managedkafka/RestartProjectsLocationsConnectClustersConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}:restart")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => restart_projects_locations_connect_clusters_connectors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3275,6 +3358,7 @@ pub fn resume_projects_locations_connect_clusters_connectors(req: ResumeProjects
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.ResumeProjectsLocationsConnectClustersConnectors", method: "managedkafka/ResumeProjectsLocationsConnectClustersConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}:resume")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_projects_locations_connect_clusters_connectors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3313,6 +3397,7 @@ pub fn stop_projects_locations_connect_clusters_connectors(req: StopProjectsLoca
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.StopProjectsLocationsConnectClustersConnectors", method: "managedkafka/StopProjectsLocationsConnectClustersConnectors", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}:stop")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_projects_locations_connect_clusters_connectors_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3354,6 +3439,7 @@ pub fn update_projects_locations_schema_registries_config(req: UpdateProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.UpdateProjectsLocationsSchemaRegistriesConfig", method: "managedkafka/UpdateProjectsLocationsSchemaRegistriesConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_schema_registries_config_match(f) }, { res, mode => distilled.json_body<SchemaConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3396,6 +3482,7 @@ pub fn update_projects_locations_schema_registries_contexts_config(req: UpdatePr
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.UpdateProjectsLocationsSchemaRegistriesContextsConfig", method: "managedkafka/UpdateProjectsLocationsSchemaRegistriesContextsConfig", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_schema_registries_contexts_config_match(f) }, { res, mode => distilled.json_body<SchemaConfig>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3436,6 +3523,7 @@ pub fn update_projects_locations_schema_registries_contexts_mode(req: UpdateProj
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.UpdateProjectsLocationsSchemaRegistriesContextsMode", method: "managedkafka/UpdateProjectsLocationsSchemaRegistriesContextsMode", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_schema_registries_contexts_mode_match(f) }, { res, mode => distilled.json_body<SchemaMode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3476,6 +3564,7 @@ pub fn update_projects_locations_schema_registries_mode(req: UpdateProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Managedkafka.UpdateProjectsLocationsSchemaRegistriesMode", method: "managedkafka/UpdateProjectsLocationsSchemaRegistriesMode", system: "gcp-api", attributes: [("gcp.client.service", .Str("managedkafka")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_schema_registries_mode_match(f) }, { res, mode => distilled.json_body<SchemaMode>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

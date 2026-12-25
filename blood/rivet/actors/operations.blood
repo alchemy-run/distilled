@@ -36,6 +36,7 @@ pub fn create_actor(req: CreateActorRequest) -> ActorsCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Rivet.CreateActor", method: "Actors/CreateActor", system: "rivet-api", attributes: [("url.template", .Str("/actors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_actor_match(f) }, { res, mode => distilled.json_body<ActorsCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -67,6 +68,7 @@ pub fn delete_actor(req: DeleteActorRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Rivet.DeleteActor", method: "Actors/DeleteActor", system: "rivet-api", attributes: [("url.template", .Str("/actors/{actor_id}")), ("rivet.actor_id", .Str(req.actor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor_id", distilled.to_value(req.actor_id)), ("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_actor_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -98,6 +100,7 @@ pub fn get_actor(req: GetActorRequest) -> ActorsGetResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Rivet.GetActor", method: "Actors/GetActor", system: "rivet-api", attributes: [("url.template", .Str("/actors/{actor_id}")), ("rivet.actor_id", .Str(req.actor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor_id", distilled.to_value(req.actor_id)), ("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_actor_match(f) }, { res, mode => distilled.json_body<ActorsGetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -138,6 +141,7 @@ pub fn get_or_create_actor(req: GetOrCreateActorRequest) -> ActorsGetOrCreateRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Rivet.GetOrCreateActor", method: "Actors/GetOrCreateActor", system: "rivet-api", attributes: [("url.template", .Str("/actors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_or_create_actor_match(f) }, { res, mode => distilled.json_body<ActorsGetOrCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -168,6 +172,7 @@ pub fn list_actor_names(req: ListActorNamesRequest) -> ActorsListNamesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Rivet.ListActorNames", method: "Actors/ListActorNames", system: "rivet-api", attributes: [("url.template", .Str("/actors/names"))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_actor_names_match(f) }, { res, mode => distilled.json_body<ActorsListNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +224,7 @@ pub fn list_actors(req: ListActorsRequest) -> ActorsListResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Rivet.ListActors", method: "Actors/ListActors", system: "rivet-api", attributes: [("url.template", .Str("/actors"))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.told(req.r#namespace)), ("name", distilled.told(req.name)), ("key", distilled.told(req.key)), ("actor_ids", distilled.told(req.actor_ids)), ("actor_id", distilled.told(req.actor_id)), ("include_destroyed", distilled.told(req.include_destroyed)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_actors_match(f) }, { res, mode => distilled.json_body<ActorsListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -287,6 +293,7 @@ pub fn reschedule_actor(req: RescheduleActorRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Rivet.RescheduleActor", method: "Actors/RescheduleActor", system: "rivet-api", attributes: [("url.template", .Str("/actors/{actor_id}/reschedule")), ("rivet.actor_id", .Str(req.actor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor_id", distilled.to_value(req.actor_id)), ("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reschedule_actor_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +326,7 @@ pub fn sleep_actor(req: SleepActorRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Rivet.SleepActor", method: "Actors/SleepActor", system: "rivet-api", attributes: [("url.template", .Str("/actors/{actor_id}/sleep")), ("rivet.actor_id", .Str(req.actor_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("actor_id", distilled.to_value(req.actor_id)), ("namespace", distilled.told(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => sleep_actor_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

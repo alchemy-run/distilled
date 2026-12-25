@@ -37,6 +37,7 @@ pub fn change_production_instance_domain(req: ChangeProductionInstanceDomainRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.ChangeProductionInstanceDomain", method: "Clerk/ChangeProductionInstanceDomain", system: "clerk-api", attributes: [("url.template", .Str("/instance/change_domain"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_production_instance_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn update_instance_auth_config(req: UpdateInstanceAuthConfigRequest) -> Upda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Clerk.UpdateInstanceAuthConfig", method: "Clerk/UpdateInstanceAuthConfig", system: "clerk-api", attributes: [("url.template", .Str("/beta_features/instance_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_instance_auth_config_match(f) }, { res, mode => distilled.json_body<UpdateInstanceAuthConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

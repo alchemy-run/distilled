@@ -35,6 +35,7 @@ pub fn devices_list_member_devices(req: DevicesListMemberDevicesRequest) -> Team
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.DevicesListMemberDevices", method: "Team/DevicesListMemberDevices", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/devices/list_member_devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => devices_list_member_devices_match(f) }, { res, mode => distilled.json_body<TeamListMemberDevicesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn devices_list_members_devices(req: DevicesListMembersDevicesRequest) -> Te
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.DevicesListMembersDevices", method: "Team/DevicesListMembersDevices", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/devices/list_members_devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => devices_list_members_devices_match(f) }, { res, mode => distilled.json_body<TeamListMembersDevicesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +107,7 @@ pub fn devices_revoke_device_session(req: DevicesRevokeDeviceSessionRequest) -> 
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.DevicesRevokeDeviceSession", method: "Team/DevicesRevokeDeviceSession", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/devices/revoke_device_session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => devices_revoke_device_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +144,7 @@ pub fn devices_revoke_device_session_batch(req: DevicesRevokeDeviceSessionBatchR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.DevicesRevokeDeviceSessionBatch", method: "Team/DevicesRevokeDeviceSessionBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/devices/revoke_device_session_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => devices_revoke_device_session_batch_match(f) }, { res, mode => distilled.json_body<TeamRevokeDeviceSessionBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +183,7 @@ pub fn features_get_values(req: FeaturesGetValuesRequest) -> TeamFeaturesGetValu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.FeaturesGetValues", method: "Team/FeaturesGetValues", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/features/get_values"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => features_get_values_match(f) }, { res, mode => distilled.json_body<TeamFeaturesGetValuesBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +214,7 @@ pub fn get_info(req: GetInfoRequest) -> TeamTeamGetInfoResult
     let target: str = "/2/team/get_info"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dropbox.GetInfo", method: "Team/GetInfo", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/get_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_info_match(f) }, { res, mode => distilled.json_body<TeamTeamGetInfoResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -248,6 +254,7 @@ pub fn groups_create(req: GroupsCreateRequest) -> GroupsCreateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsCreate", method: "Team/GroupsCreate", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_create_match(f) }, { res, mode => distilled.json_body<GroupsCreateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -286,6 +293,7 @@ pub fn groups_delete(req: GroupsDeleteRequest) -> AsyncCommonLaunchEmptyResult
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsDelete", method: "Team/GroupsDelete", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_delete_match(f) }, { res, mode => distilled.json_body<AsyncCommonLaunchEmptyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -322,6 +330,7 @@ pub fn groups_get_info(req: GroupsGetInfoRequest) -> Vec<TeamApiv2GroupsGetInfoI
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsGetInfo", method: "Team/GroupsGetInfo", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/get_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_get_info_match(f) }, { res, mode => distilled.json_body<Vec<TeamApiv2GroupsGetInfoItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +371,7 @@ pub fn groups_job_status_get(req: GroupsJobStatusGetRequest) -> AsyncCommonPollE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsJobStatusGet", method: "Team/GroupsJobStatusGet", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/job_status/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_job_status_get_match(f) }, { res, mode => distilled.json_body<AsyncCommonPollEmptyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -397,6 +407,7 @@ pub fn groups_list(req: GroupsListRequest) -> TeamApiv2GroupsListResult
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsList", method: "Team/GroupsList", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_list_match(f) }, { res, mode => distilled.json_body<TeamApiv2GroupsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -434,6 +445,7 @@ pub fn groups_list_continue(req: GroupsListContinueRequest) -> TeamApiv2GroupsLi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsListContinue", method: "Team/GroupsListContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/list/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_list_continue_match(f) }, { res, mode => distilled.json_body<TeamApiv2GroupsListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -509,6 +521,7 @@ pub fn groups_members_add(req: GroupsMembersAddRequest) -> TeamApiv2GroupMembers
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsMembersAdd", method: "Team/GroupsMembersAdd", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/members/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_members_add_match(f) }, { res, mode => distilled.json_body<TeamApiv2GroupMembersChangeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -546,6 +559,7 @@ pub fn groups_members_list(req: GroupsMembersListRequest) -> TeamApiv2GroupsMemb
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsMembersList", method: "Team/GroupsMembersList", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/members/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_members_list_match(f) }, { res, mode => distilled.json_body<TeamApiv2GroupsMembersListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -584,6 +598,7 @@ pub fn groups_members_list_continue(req: GroupsMembersListContinueRequest) -> Te
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsMembersListContinue", method: "Team/GroupsMembersListContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/members/list/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_members_list_continue_match(f) }, { res, mode => distilled.json_body<TeamApiv2GroupsMembersListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -660,6 +675,7 @@ pub fn groups_members_remove(req: GroupsMembersRemoveRequest) -> TeamApiv2GroupM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsMembersRemove", method: "Team/GroupsMembersRemove", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/members/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_members_remove_match(f) }, { res, mode => distilled.json_body<TeamApiv2GroupMembersChangeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -699,6 +715,7 @@ pub fn groups_members_set_access_type(req: GroupsMembersSetAccessTypeRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsMembersSetAccessType", method: "Team/GroupsMembersSetAccessType", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/members/set_access_type"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_members_set_access_type_match(f) }, { res, mode => distilled.json_body<Vec<TeamApiv2GroupsGetInfoItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -739,6 +756,7 @@ pub fn groups_update(req: GroupsUpdateRequest) -> GroupsUpdateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.GroupsUpdate", method: "Team/GroupsUpdate", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/groups/update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => groups_update_match(f) }, { res, mode => distilled.json_body<GroupsUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -780,6 +798,7 @@ pub fn legal_holds_create_policy(req: LegalHoldsCreatePolicyRequest) -> LegalHol
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LegalHoldsCreatePolicy", method: "Team/LegalHoldsCreatePolicy", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/legal_holds/create_policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => legal_holds_create_policy_match(f) }, { res, mode => distilled.json_body<LegalHoldsCreatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -817,6 +836,7 @@ pub fn legal_holds_get_policy(req: LegalHoldsGetPolicyRequest) -> LegalHoldsGetP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LegalHoldsGetPolicy", method: "Team/LegalHoldsGetPolicy", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/legal_holds/get_policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => legal_holds_get_policy_match(f) }, { res, mode => distilled.json_body<LegalHoldsGetPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -854,6 +874,7 @@ pub fn legal_holds_list_held_revisions(req: LegalHoldsListHeldRevisionsRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LegalHoldsListHeldRevisions", method: "Team/LegalHoldsListHeldRevisions", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/legal_holds/list_held_revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => legal_holds_list_held_revisions_match(f) }, { res, mode => distilled.json_body<TeamLegalHoldsListHeldRevisionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -892,6 +913,7 @@ pub fn legal_holds_list_held_revisions_continue(req: LegalHoldsListHeldRevisions
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LegalHoldsListHeldRevisionsContinue", method: "Team/LegalHoldsListHeldRevisionsContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/legal_holds/list_held_revisions_continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => legal_holds_list_held_revisions_continue_match(f) }, { res, mode => distilled.json_body<TeamLegalHoldsListHeldRevisionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -962,6 +984,7 @@ pub fn legal_holds_list_policies(req: LegalHoldsListPoliciesRequest) -> TeamLega
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LegalHoldsListPolicies", method: "Team/LegalHoldsListPolicies", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/legal_holds/list_policies"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => legal_holds_list_policies_match(f) }, { res, mode => distilled.json_body<TeamLegalHoldsListPoliciesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -999,6 +1022,7 @@ pub fn legal_holds_release_policy(req: LegalHoldsReleasePolicyRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LegalHoldsReleasePolicy", method: "Team/LegalHoldsReleasePolicy", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/legal_holds/release_policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => legal_holds_release_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1039,6 +1063,7 @@ pub fn legal_holds_update_policy(req: LegalHoldsUpdatePolicyRequest) -> LegalHol
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LegalHoldsUpdatePolicy", method: "Team/LegalHoldsUpdatePolicy", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/legal_holds/update_policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => legal_holds_update_policy_match(f) }, { res, mode => distilled.json_body<LegalHoldsUpdatePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1076,6 +1101,7 @@ pub fn linked_apps_list_member_linked_apps(req: LinkedAppsListMemberLinkedAppsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LinkedAppsListMemberLinkedApps", method: "Team/LinkedAppsListMemberLinkedApps", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/linked_apps/list_member_linked_apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => linked_apps_list_member_linked_apps_match(f) }, { res, mode => distilled.json_body<TeamApiv2ListMemberAppsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1138,7 @@ pub fn linked_apps_list_members_linked_apps(req: LinkedAppsListMembersLinkedApps
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LinkedAppsListMembersLinkedApps", method: "Team/LinkedAppsListMembersLinkedApps", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/linked_apps/list_members_linked_apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => linked_apps_list_members_linked_apps_match(f) }, { res, mode => distilled.json_body<TeamApiv2ListMembersAppsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1150,6 +1177,7 @@ pub fn linked_apps_revoke_linked_app(req: LinkedAppsRevokeLinkedAppRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LinkedAppsRevokeLinkedApp", method: "Team/LinkedAppsRevokeLinkedApp", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/linked_apps/revoke_linked_app"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => linked_apps_revoke_linked_app_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1186,6 +1214,7 @@ pub fn linked_apps_revoke_linked_app_batch(req: LinkedAppsRevokeLinkedAppBatchRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.LinkedAppsRevokeLinkedAppBatch", method: "Team/LinkedAppsRevokeLinkedAppBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/linked_apps/revoke_linked_app_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => linked_apps_revoke_linked_app_batch_match(f) }, { res, mode => distilled.json_body<TeamApiv2RevokeLinkedAppBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1230,6 +1259,7 @@ pub fn members_add(req: MembersAddRequest) -> TeamMembersAddLaunch
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersAdd", method: "Team/MembersAdd", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_add_match(f) }, { res, mode => distilled.json_body<TeamMembersAddLaunch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1268,6 +1298,7 @@ pub fn members_add_job_status_get(req: MembersAddJobStatusGetRequest) -> TeamMem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersAddJobStatusGet", method: "Team/MembersAddJobStatusGet", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/add/job_status/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_add_job_status_get_match(f) }, { res, mode => distilled.json_body<TeamMembersAddJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1306,6 +1337,7 @@ pub fn members_add_job_status_get_v2(req: MembersAddJobStatusGetV2Request) -> Te
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersAddJobStatusGetV2", method: "Team/MembersAddJobStatusGetV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/add/job_status/get_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_add_job_status_get_v2_match(f) }, { res, mode => distilled.json_body<TeamMembersAddJobStatusV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1348,6 +1380,7 @@ pub fn members_add_v2(req: MembersAddV2Request) -> TeamMembersAddLaunchV2Result
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersAddV2", method: "Team/MembersAddV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/add_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_add_v2_match(f) }, { res, mode => distilled.json_body<TeamMembersAddLaunchV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1387,6 +1420,7 @@ pub fn members_delete_former_member_files(req: MembersDeleteFormerMemberFilesReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersDeleteFormerMemberFiles", method: "Team/MembersDeleteFormerMemberFiles", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/delete_former_member_files"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_delete_former_member_files_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1457,7 @@ pub fn members_delete_profile_photo(req: MembersDeleteProfilePhotoRequest) -> Te
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersDeleteProfilePhoto", method: "Team/MembersDeleteProfilePhoto", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/delete_profile_photo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_delete_profile_photo_match(f) }, { res, mode => distilled.json_body<TeamTeamMemberInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1459,6 +1494,7 @@ pub fn members_delete_profile_photo_v2(req: MembersDeleteProfilePhotoV2Request) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersDeleteProfilePhotoV2", method: "Team/MembersDeleteProfilePhotoV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/delete_profile_photo_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_delete_profile_photo_v2_match(f) }, { res, mode => distilled.json_body<TeamTeamMemberInfoV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1491,6 +1527,7 @@ pub fn members_get_available_team_member_roles(req: MembersGetAvailableTeamMembe
     let target: str = "/2/team/members/get_available_team_member_roles"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dropbox.MembersGetAvailableTeamMemberRoles", method: "Team/MembersGetAvailableTeamMemberRoles", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/get_available_team_member_roles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_get_available_team_member_roles_match(f) }, { res, mode => distilled.json_body<TeamMembersGetAvailableTeamMemberRolesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1528,6 +1565,7 @@ pub fn members_get_info(req: MembersGetInfoRequest) -> Vec<TeamMembersGetInfoIte
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersGetInfo", method: "Team/MembersGetInfo", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/get_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_get_info_match(f) }, { res, mode => distilled.json_body<Vec<TeamMembersGetInfoItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1566,6 +1604,7 @@ pub fn members_get_info_v2(req: MembersGetInfoV2Request) -> TeamMembersGetInfoV2
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersGetInfoV2", method: "Team/MembersGetInfoV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/get_info_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_get_info_v2_match(f) }, { res, mode => distilled.json_body<TeamMembersGetInfoV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1601,6 +1640,7 @@ pub fn members_list(req: MembersListRequest) -> TeamMembersListResult
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersList", method: "Team/MembersList", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_list_match(f) }, { res, mode => distilled.json_body<TeamMembersListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1638,6 +1678,7 @@ pub fn members_list_continue(req: MembersListContinueRequest) -> TeamMembersList
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersListContinue", method: "Team/MembersListContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/list/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_list_continue_match(f) }, { res, mode => distilled.json_body<TeamMembersListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1710,6 +1751,7 @@ pub fn members_list_continue_v2(req: MembersListContinueV2Request) -> TeamMember
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersListContinueV2", method: "Team/MembersListContinueV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/list/continue_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_list_continue_v2_match(f) }, { res, mode => distilled.json_body<TeamMembersListV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1779,6 +1821,7 @@ pub fn members_list_v2(req: MembersListV2Request) -> TeamMembersListV2Result
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersListV2", method: "Team/MembersListV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/list_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_list_v2_match(f) }, { res, mode => distilled.json_body<TeamMembersListV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1863,7 @@ pub fn members_move_former_member_files(req: MembersMoveFormerMemberFilesRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersMoveFormerMemberFiles", method: "Team/MembersMoveFormerMemberFiles", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/move_former_member_files"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_move_former_member_files_match(f) }, { res, mode => distilled.json_body<AsyncCommonLaunchEmptyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1858,6 +1902,7 @@ pub fn members_move_former_member_files_job_status_check(req: MembersMoveFormerM
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersMoveFormerMemberFilesJobStatusCheck", method: "Team/MembersMoveFormerMemberFilesJobStatusCheck", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/move_former_member_files/job_status/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_move_former_member_files_job_status_check_match(f) }, { res, mode => distilled.json_body<AsyncCommonPollEmptyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1893,6 +1938,7 @@ pub fn member_space_limits_excluded_users_add(req: MemberSpaceLimitsExcludedUser
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MemberSpaceLimitsExcludedUsersAdd", method: "Team/MemberSpaceLimitsExcludedUsersAdd", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/member_space_limits/excluded_users/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => member_space_limits_excluded_users_add_match(f) }, { res, mode => distilled.json_body<TeamApiv2ExcludedUsersUpdateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1928,6 +1974,7 @@ pub fn member_space_limits_excluded_users_list(req: MemberSpaceLimitsExcludedUse
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MemberSpaceLimitsExcludedUsersList", method: "Team/MemberSpaceLimitsExcludedUsersList", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/member_space_limits/excluded_users/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => member_space_limits_excluded_users_list_match(f) }, { res, mode => distilled.json_body<TeamApiv2ExcludedUsersListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1964,6 +2011,7 @@ pub fn member_space_limits_excluded_users_list_continue(req: MemberSpaceLimitsEx
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MemberSpaceLimitsExcludedUsersListContinue", method: "Team/MemberSpaceLimitsExcludedUsersListContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/member_space_limits/excluded_users/list/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => member_space_limits_excluded_users_list_continue_match(f) }, { res, mode => distilled.json_body<TeamApiv2ExcludedUsersListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2033,6 +2081,7 @@ pub fn member_space_limits_excluded_users_remove(req: MemberSpaceLimitsExcludedU
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MemberSpaceLimitsExcludedUsersRemove", method: "Team/MemberSpaceLimitsExcludedUsersRemove", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/member_space_limits/excluded_users/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => member_space_limits_excluded_users_remove_match(f) }, { res, mode => distilled.json_body<TeamApiv2ExcludedUsersUpdateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2072,6 +2121,7 @@ pub fn member_space_limits_get_custom_quota(req: MemberSpaceLimitsGetCustomQuota
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MemberSpaceLimitsGetCustomQuota", method: "Team/MemberSpaceLimitsGetCustomQuota", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/member_space_limits/get_custom_quota"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => member_space_limits_get_custom_quota_match(f) }, { res, mode => distilled.json_body<Vec<TeamApiv2CustomQuotaResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2111,6 +2161,7 @@ pub fn member_space_limits_remove_custom_quota(req: MemberSpaceLimitsRemoveCusto
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MemberSpaceLimitsRemoveCustomQuota", method: "Team/MemberSpaceLimitsRemoveCustomQuota", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/member_space_limits/remove_custom_quota"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => member_space_limits_remove_custom_quota_match(f) }, { res, mode => distilled.json_body<Vec<TeamApiv2RemoveCustomQuotaResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2150,6 +2201,7 @@ pub fn member_space_limits_set_custom_quota(req: MemberSpaceLimitsSetCustomQuota
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MemberSpaceLimitsSetCustomQuota", method: "Team/MemberSpaceLimitsSetCustomQuota", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/member_space_limits/set_custom_quota"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => member_space_limits_set_custom_quota_match(f) }, { res, mode => distilled.json_body<Vec<TeamApiv2CustomQuotaResult>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2187,6 +2239,7 @@ pub fn members_recover(req: MembersRecoverRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersRecover", method: "Team/MembersRecover", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/recover"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_recover_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2240,6 +2293,7 @@ pub fn members_remove(req: MembersRemoveRequest) -> AsyncCommonLaunchEmptyResult
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersRemove", method: "Team/MembersRemove", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_remove_match(f) }, { res, mode => distilled.json_body<AsyncCommonLaunchEmptyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2278,6 +2332,7 @@ pub fn members_remove_job_status_get(req: MembersRemoveJobStatusGetRequest) -> A
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersRemoveJobStatusGet", method: "Team/MembersRemoveJobStatusGet", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/remove/job_status/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_remove_job_status_get_match(f) }, { res, mode => distilled.json_body<AsyncCommonPollEmptyResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2316,6 +2371,7 @@ pub fn members_secondary_emails_add(req: MembersSecondaryEmailsAddRequest) -> Te
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSecondaryEmailsAdd", method: "Team/MembersSecondaryEmailsAdd", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/secondary_emails/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_secondary_emails_add_match(f) }, { res, mode => distilled.json_body<TeamApiv2AddSecondaryEmailsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2354,6 +2410,7 @@ pub fn members_secondary_emails_delete(req: MembersSecondaryEmailsDeleteRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSecondaryEmailsDelete", method: "Team/MembersSecondaryEmailsDelete", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/secondary_emails/delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_secondary_emails_delete_match(f) }, { res, mode => distilled.json_body<TeamApiv2DeleteSecondaryEmailsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2390,6 +2447,7 @@ pub fn members_secondary_emails_resend_verification_emails(req: MembersSecondary
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSecondaryEmailsResendVerificationEmails", method: "Team/MembersSecondaryEmailsResendVerificationEmails", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/secondary_emails/resend_verification_emails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_secondary_emails_resend_verification_emails_match(f) }, { res, mode => distilled.json_body<TeamApiv2ResendVerificationEmailResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2427,6 +2485,7 @@ pub fn members_send_welcome_email(req: MembersSendWelcomeEmailRequest) -> ()
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSendWelcomeEmail", method: "Team/MembersSendWelcomeEmail", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/send_welcome_email"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_send_welcome_email_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2464,6 +2523,7 @@ pub fn members_set_admin_permissions(req: MembersSetAdminPermissionsRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSetAdminPermissions", method: "Team/MembersSetAdminPermissions", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/set_admin_permissions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_set_admin_permissions_match(f) }, { res, mode => distilled.json_body<TeamMembersSetPermissionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2501,6 +2561,7 @@ pub fn members_set_admin_permissions_v2(req: MembersSetAdminPermissionsV2Request
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSetAdminPermissionsV2", method: "Team/MembersSetAdminPermissionsV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/set_admin_permissions_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_set_admin_permissions_v2_match(f) }, { res, mode => distilled.json_body<TeamMembersSetPermissions2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2543,6 +2604,7 @@ pub fn members_set_profile(req: MembersSetProfileRequest) -> TeamTeamMemberInfo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSetProfile", method: "Team/MembersSetProfile", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/set_profile"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_set_profile_match(f) }, { res, mode => distilled.json_body<TeamTeamMemberInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2580,6 +2642,7 @@ pub fn members_set_profile_photo(req: MembersSetProfilePhotoRequest) -> TeamTeam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSetProfilePhoto", method: "Team/MembersSetProfilePhoto", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/set_profile_photo"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_set_profile_photo_match(f) }, { res, mode => distilled.json_body<TeamTeamMemberInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2617,6 +2680,7 @@ pub fn members_set_profile_photo_v2(req: MembersSetProfilePhotoV2Request) -> Tea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSetProfilePhotoV2", method: "Team/MembersSetProfilePhotoV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/set_profile_photo_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_set_profile_photo_v2_match(f) }, { res, mode => distilled.json_body<TeamTeamMemberInfoV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2659,6 +2723,7 @@ pub fn members_set_profile_v2(req: MembersSetProfileV2Request) -> TeamTeamMember
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSetProfileV2", method: "Team/MembersSetProfileV2", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/set_profile_v2"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_set_profile_v2_match(f) }, { res, mode => distilled.json_body<TeamTeamMemberInfoV2Result>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2697,6 +2762,7 @@ pub fn members_suspend(req: MembersSuspendRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSuspend", method: "Team/MembersSuspend", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/suspend"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_suspend_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2733,6 +2799,7 @@ pub fn members_suspend_batch(req: MembersSuspendBatchRequest) -> AsyncCommonLaun
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSuspendBatch", method: "Team/MembersSuspendBatch", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/suspend_batch"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_suspend_batch_match(f) }, { res, mode => distilled.json_body<AsyncCommonLaunchResultBaseAsyncJobId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2769,6 +2836,7 @@ pub fn members_suspend_batch_job_status_check(req: MembersSuspendBatchJobStatusC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersSuspendBatchJobStatusCheck", method: "Team/MembersSuspendBatchJobStatusCheck", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/suspend_batch/job_status/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_suspend_batch_job_status_check_match(f) }, { res, mode => distilled.json_body<MembersPageMembersSuspendBatchJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2806,6 +2874,7 @@ pub fn members_unsuspend(req: MembersUnsuspendRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.MembersUnsuspend", method: "Team/MembersUnsuspend", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/members/unsuspend"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => members_unsuspend_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2844,6 +2913,7 @@ pub fn namespaces_list(req: NamespacesListRequest) -> TeamNamespacesApiv2TeamNam
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.NamespacesList", method: "Team/NamespacesList", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/namespaces/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => namespaces_list_match(f) }, { res, mode => distilled.json_body<TeamNamespacesApiv2TeamNamespacesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2882,6 +2952,7 @@ pub fn namespaces_list_continue(req: NamespacesListContinueRequest) -> TeamNames
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.NamespacesListContinue", method: "Team/NamespacesListContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/namespaces/list/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => namespaces_list_continue_match(f) }, { res, mode => distilled.json_body<TeamNamespacesApiv2TeamNamespacesListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2954,6 +3025,7 @@ pub fn sharing_allowlist_add(req: SharingAllowlistAddRequest) -> std.json.Value
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SharingAllowlistAdd", method: "Team/SharingAllowlistAdd", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/sharing_allowlist/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => sharing_allowlist_add_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2992,6 +3064,7 @@ pub fn sharing_allowlist_list(req: SharingAllowlistListRequest) -> TeamApiv2Shar
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SharingAllowlistList", method: "Team/SharingAllowlistList", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/sharing_allowlist/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => sharing_allowlist_list_match(f) }, { res, mode => distilled.json_body<TeamApiv2SharingAllowlistListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3029,6 +3102,7 @@ pub fn sharing_allowlist_list_continue(req: SharingAllowlistListContinueRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SharingAllowlistListContinue", method: "Team/SharingAllowlistListContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/sharing_allowlist/list/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => sharing_allowlist_list_continue_match(f) }, { res, mode => distilled.json_body<TeamApiv2SharingAllowlistListResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3067,6 +3141,7 @@ pub fn sharing_allowlist_remove(req: SharingAllowlistRemoveRequest) -> std.json.
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.SharingAllowlistRemove", method: "Team/SharingAllowlistRemove", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/sharing_allowlist/remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => sharing_allowlist_remove_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3103,6 +3178,7 @@ pub fn team_folder_activate(req: TeamFolderActivateRequest) -> TeamTeamFolderMet
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderActivate", method: "Team/TeamFolderActivate", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/activate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_activate_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3143,6 +3219,7 @@ pub fn team_folder_archive(req: TeamFolderArchiveRequest) -> TeamTeamFolderArchi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderArchive", method: "Team/TeamFolderArchive", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/archive"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_archive_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderArchiveLaunch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3183,6 +3260,7 @@ pub fn team_folder_archive_check(req: TeamFolderArchiveCheckRequest) -> TeamTeam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderArchiveCheck", method: "Team/TeamFolderArchiveCheck", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/archive/check"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_archive_check_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderArchiveJobStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3221,6 +3299,7 @@ pub fn team_folder_create(req: TeamFolderCreateRequest) -> TeamTeamFolderMetadat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderCreate", method: "Team/TeamFolderCreate", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_create_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3257,6 +3336,7 @@ pub fn team_folder_get_info(req: TeamFolderGetInfoRequest) -> Vec<TeamTeamFolder
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderGetInfo", method: "Team/TeamFolderGetInfo", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/get_info"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_get_info_match(f) }, { res, mode => distilled.json_body<Vec<TeamTeamFolderGetInfoItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3292,6 +3372,7 @@ pub fn team_folder_list(req: TeamFolderListRequest) -> TeamTeamFolderListResult
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderList", method: "Team/TeamFolderList", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/list"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_list_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3330,6 +3411,7 @@ pub fn team_folder_list_continue(req: TeamFolderListContinueRequest) -> TeamTeam
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderListContinue", method: "Team/TeamFolderListContinue", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/list/continue"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_list_continue_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3401,6 +3483,7 @@ pub fn team_folder_permanently_delete(req: TeamFolderPermanentlyDeleteRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderPermanentlyDelete", method: "Team/TeamFolderPermanentlyDelete", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/permanently_delete"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_permanently_delete_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3438,6 +3521,7 @@ pub fn team_folder_rename(req: TeamFolderRenameRequest) -> TeamTeamFolderMetadat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderRename", method: "Team/TeamFolderRename", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/rename"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_rename_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3474,6 +3558,7 @@ pub fn team_folder_restore(req: TeamFolderRestoreRequest) -> TeamTeamFolderMetad
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderRestore", method: "Team/TeamFolderRestore", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_restore_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3511,6 +3596,7 @@ pub fn team_folder_space_limit_get(req: TeamFolderSpaceLimitGetRequest) -> TeamT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderSpaceLimitGet", method: "Team/TeamFolderSpaceLimitGet", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/space_limit/get"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_space_limit_get_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderGetSpaceLimitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3551,6 +3637,7 @@ pub fn team_folder_space_limit_set(req: TeamFolderSpaceLimitSetRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderSpaceLimitSet", method: "Team/TeamFolderSpaceLimitSet", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/space_limit/set"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_space_limit_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3590,6 +3677,7 @@ pub fn team_folder_update_sync_settings(req: TeamFolderUpdateSyncSettingsRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dropbox.TeamFolderUpdateSyncSettings", method: "Team/TeamFolderUpdateSyncSettings", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/team_folder/update_sync_settings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => team_folder_update_sync_settings_match(f) }, { res, mode => distilled.json_body<TeamTeamFolderMetadata>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3620,6 +3708,7 @@ pub fn token_get_authenticated_admin(req: TokenGetAuthenticatedAdminRequest) -> 
     let target: str = "/2/team/token/get_authenticated_admin"
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dropbox.TokenGetAuthenticatedAdmin", method: "Team/TokenGetAuthenticatedAdmin", system: "dropbox-api", attributes: [("url.template", .Str("/2/team/token/get_authenticated_admin"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => token_get_authenticated_admin_match(f) }, { res, mode => distilled.json_body<TeamTokenGetAuthenticatedAdminResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

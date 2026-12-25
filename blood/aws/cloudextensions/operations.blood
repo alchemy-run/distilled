@@ -44,6 +44,7 @@ pub fn create_profile(req: CreateProfileInput) -> CreateProfileOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.CreateProfile", method: "CloudExtensions/CreateProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["literal"], ["literal"], []) }
     match move distilled.execute(op, to, call, { f => create_profile_match(f) }, { res, mode => distilled.json_body<CreateProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -104,6 +105,7 @@ pub fn create_profile_entry(req: CreateProfileEntryInput) -> CreateProfileEntryO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.CreateProfileEntry", method: "CloudExtensions/CreateProfileEntry", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileIdentifier}/entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileIdentifier", distilled.to_value(req.profile_identifier))], ["literal", "settings"], ["effectiveSettings", "literal"], []) }
     match move distilled.execute(op, to, call, { f => create_profile_entry_match(f) }, { res, mode => distilled.json_body<CreateProfileEntryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -145,6 +147,7 @@ pub fn delete_profile(req: DeleteProfileInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.DeleteProfile", method: "CloudExtensions/DeleteProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +190,7 @@ pub fn delete_profile_entry(req: DeleteProfileEntryInput) -> ()
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.DeleteProfileEntry", method: "CloudExtensions/DeleteProfileEntry", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileIdentifier}/entries/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("profileIdentifier", distilled.to_value(req.profile_identifier))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_profile_entry_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -229,6 +233,7 @@ pub fn get_extension(req: GetExtensionInput) -> GetExtensionOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.GetExtension", method: "CloudExtensions/GetExtension", system: "aws-api", attributes: [("url.template", .Str("/extensions/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("version", distilled.told(req.extension_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_extension_match(f) }, { res, mode => distilled.json_body<GetExtensionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn get_profile(req: GetProfileInput) -> GetProfileOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.GetProfile", method: "CloudExtensions/GetProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], [], ["literal"], []) }
     match move distilled.execute(op, to, call, { f => get_profile_match(f) }, { res, mode => distilled.json_body<GetProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -305,6 +311,7 @@ pub fn get_profile_entry(req: GetProfileEntryInput) -> GetProfileEntryOutput
     distilled.push_label(mut target, "identifier", req.identifier)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.GetProfileEntry", method: "CloudExtensions/GetProfileEntry", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileIdentifier}/entries/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("profileIdentifier", distilled.to_value(req.profile_identifier))], [], ["effectiveSettings", "literal"], []) }
     match move distilled.execute(op, to, call, { f => get_profile_entry_match(f) }, { res, mode => distilled.json_body<GetProfileEntryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -345,6 +352,7 @@ pub fn list_extensions(req: ListExtensionsInput) -> ListExtensionsOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.ListExtensions", method: "CloudExtensions/ListExtensions", system: "aws-api", attributes: [("url.template", .Str("/extensions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_extensions_match(f) }, { res, mode => distilled.json_body<ListExtensionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +434,7 @@ pub fn list_extension_versions(req: ListExtensionVersionsInput) -> ListExtension
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.ListExtensionVersions", method: "CloudExtensions/ListExtensionVersions", system: "aws-api", attributes: [("url.template", .Str("/extensions/{identifier}/versions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("versionSelector", distilled.told(req.version_selector)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_extension_versions_match(f) }, { res, mode => distilled.json_body<ListExtensionVersionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +513,7 @@ pub fn list_profile_entries(req: ListProfileEntriesInput) -> ListProfileEntriesO
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.ListProfileEntries", method: "CloudExtensions/ListProfileEntries", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileIdentifier}/entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("profileIdentifier", distilled.to_value(req.profile_identifier)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profile_entries_match(f) }, { res, mode => distilled.json_body<ListProfileEntriesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +591,7 @@ pub fn list_profiles(req: ListProfilesInput) -> ListProfilesOutput
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.ListProfiles", method: "CloudExtensions/ListProfiles", system: "aws-api", attributes: [("url.template", .Str("/profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.told(req.name)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_profiles_match(f) }, { res, mode => distilled.json_body<ListProfilesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +662,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceInput) -> ListTagsForResou
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.ListTagsForResource", method: "CloudExtensions/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -695,6 +707,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.TagResource", method: "CloudExtensions/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -733,6 +746,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.UntagResource", method: "CloudExtensions/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -781,6 +795,7 @@ pub fn update_profile(req: UpdateProfileInput) -> UpdateProfileOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.UpdateProfile", method: "CloudExtensions/UpdateProfile", system: "aws-api", attributes: [("url.template", .Str("/profiles/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier))], ["literal"], ["literal"], []) }
     match move distilled.execute(op, to, call, { f => update_profile_match(f) }, { res, mode => distilled.json_body<UpdateProfileOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +851,7 @@ pub fn update_profile_entry(req: UpdateProfileEntryInput) -> UpdateProfileEntryO
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "CloudExtensions.UpdateProfileEntry", method: "CloudExtensions/UpdateProfileEntry", system: "aws-api", attributes: [("url.template", .Str("/profiles/{profileIdentifier}/entries/{identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("identifier", distilled.to_value(req.identifier)), ("profileIdentifier", distilled.to_value(req.profile_identifier))], ["literal", "settings"], ["effectiveSettings", "literal"], []) }
     match move distilled.execute(op, to, call, { f => update_profile_entry_match(f) }, { res, mode => distilled.json_body<UpdateProfileEntryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

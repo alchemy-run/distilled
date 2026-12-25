@@ -23,6 +23,7 @@ pub fn delete_project_package(req: DeleteProjectPackageRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/{package_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.package_id", .Int(req.package_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectPackage", method: "GitLabPackages/DeleteProjectPackage", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_id", distilled.to_value(req.package_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_project_package_package_file(req: DeleteProjectPackagePackageFileR
     distilled.set_fact(mut facts, "gitlab.package_id", .Int(req.package_id))
     distilled.set_fact(mut facts, "gitlab.package_file_id", .Int(req.package_file_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectPackagePackageFile", method: "GitLabPackages/DeleteProjectPackagePackageFile", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_id", distilled.to_value(req.package_id)), ("package_file_id", distilled.to_value(req.package_file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_api_v4_groups_id_dash_packages_maven_path_file_name(req: GetApiV4Grou
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4GroupsIdDashPackagesMavenPathFileName", method: "GitLabPackages/GetApiV4GroupsIdDashPackagesMavenPathFileName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/-/packages/maven/{path}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn get_api_v4_projects_id_packages_go_module_name_v_list(req: GetApiV4Projec
     target.push("/@v/list")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesGoModuleNameVList", method: "GitLabPackages/GetApiV4ProjectsIdPackagesGoModuleNameVList", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/go/{module_name}/@v/list")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.module_name", .Str(req.module_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("module_name", distilled.to_value(req.module_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -113,6 +117,7 @@ pub fn get_api_v4_projects_id_packages_go_module_name_v_module_version_info(req:
     target.push(".info")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesGoModuleNameVModuleVersionInfo", method: "GitLabPackages/GetApiV4ProjectsIdPackagesGoModuleNameVModuleVersionInfo", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/go/{module_name}/@v/{module_version}.info")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.module_name", .Str(req.module_name.clone())), ("gitlab.module_version", .Str(req.module_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("module_name", distilled.to_value(req.module_name)), ("module_version", distilled.to_value(req.module_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesGoModuleVersion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -137,6 +142,7 @@ pub fn get_api_v4_projects_id_packages_go_module_name_v_module_version_mod(req: 
     target.push(".mod")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesGoModuleNameVModuleVersionMod", method: "GitLabPackages/GetApiV4ProjectsIdPackagesGoModuleNameVModuleVersionMod", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/go/{module_name}/@v/{module_version}.mod")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.module_name", .Str(req.module_name.clone())), ("gitlab.module_version", .Str(req.module_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("module_name", distilled.to_value(req.module_name)), ("module_version", distilled.to_value(req.module_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -161,6 +167,7 @@ pub fn get_api_v4_projects_id_packages_go_module_name_v_module_version_zip(req: 
     target.push(".zip")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetApiV4ProjectsIdPackagesGoModuleNameVModuleVersionZip", method: "GitLabPackages/GetApiV4ProjectsIdPackagesGoModuleNameVModuleVersionZip", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/go/{module_name}/@v/{module_version}.zip")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.module_name", .Str(req.module_name.clone())), ("gitlab.module_version", .Str(req.module_version.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("module_name", distilled.to_value(req.module_name)), ("module_version", distilled.to_value(req.module_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -211,6 +218,7 @@ priv fn get_group_packages_linked(req: GetGroupPackagesRequest) -> (Vec<APIEntit
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupPackages", method: "GitLabPackages/GetGroupPackages", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/packages")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("exclude_subgroups", distilled.told(req.exclude_subgroups)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("package_type", distilled.told(req.package_type)), ("package_name", distilled.told(req.package_name)), ("package_version", distilled.told(req.package_version)), ("include_versionless", distilled.told(req.include_versionless)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_group_packages_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -279,6 +287,7 @@ pub fn get_packages_maven(req: GetPackagesMavenRequest) -> ()
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetPackagesMaven", method: "GitLabPackages/GetPackagesMaven", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/packages/maven/{path}/{file_name}")), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -304,6 +313,7 @@ pub fn get_project_package(req: GetProjectPackageRequest) -> APIEntitiesPackage
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/{package_id}")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.package_id", .Int(req.package_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackage", method: "GitLabPackages/GetProjectPackage", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_id", distilled.to_value(req.package_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesPackage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -331,6 +341,7 @@ pub fn get_project_package_package_file_download(req: GetProjectPackagePackageFi
     distilled.set_fact(mut facts, "gitlab.package_id", .Int(req.package_id))
     distilled.set_fact(mut facts, "gitlab.package_file_id", .Int(req.package_file_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagePackageFileDownload", method: "GitLabPackages/GetProjectPackagePackageFileDownload", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_id", distilled.to_value(req.package_id)), ("package_file_id", distilled.to_value(req.package_file_id)), ("download_mode", distilled.told(req.download_mode))], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => gitlab.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -367,6 +378,7 @@ priv fn get_project_package_package_files_linked(req: GetProjectPackagePackageFi
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/{package_id}/package_files")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.package_id", .Int(req.package_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagePackageFiles", method: "GitLabPackages/GetProjectPackagePackageFiles", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_id", distilled.to_value(req.package_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_package_package_files_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -441,6 +453,7 @@ priv fn get_project_package_pipelines_linked(req: GetProjectPackagePipelinesRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/packages/{package_id}/pipelines")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.package_id", .Int(req.package_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagePipelines", method: "GitLabPackages/GetProjectPackagePipelines", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_id", distilled.to_value(req.package_id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("cursor", distilled.told(req.cursor))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_package_pipelines_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -531,6 +544,7 @@ priv fn get_project_packages_linked(req: GetProjectPackagesRequest) -> (Vec<APIE
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackages", method: "GitLabPackages/GetProjectPackages", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page)), ("order_by", distilled.told(req.order_by)), ("sort", distilled.told(req.sort)), ("package_type", distilled.told(req.package_type)), ("package_name", distilled.told(req.package_name)), ("package_version", distilled.told(req.package_version)), ("include_versionless", distilled.told(req.include_versionless)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_packages_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -600,6 +614,7 @@ pub fn get_project_packages_generic_package_name_package_version(req: GetProject
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesGenericPackageNamePackageVersion", method: "GitLabPackages/GetProjectPackagesGenericPackageNamePackageVersion", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/generic/{package_name}/{package_version}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("file_name", distilled.to_value(req.file_name)), ("download_mode", distilled.told(req.download_mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -626,6 +641,7 @@ pub fn get_project_packages_generic_package_name_package_version_by_file_name(re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesGenericPackageNamePackageVersionByFileName", method: "GitLabPackages/GetProjectPackagesGenericPackageNamePackageVersionByFileName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/generic/{package_name}/{package_version}/{path}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name)), ("download_mode", distilled.told(req.download_mode))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -645,6 +661,7 @@ pub fn get_project_packages_maven(req: GetProjectPackagesMavenRequest) -> ()
     distilled.push_label(mut target, "file_name", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectPackagesMaven", method: "GitLabPackages/GetProjectPackagesMaven", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/maven/{path}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -680,6 +697,7 @@ pub fn put_project_packages_generic_package_name_package_version(req: PutProject
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesGenericPackageNamePackageVersion", method: "GitLabPackages/PutProjectPackagesGenericPackageNamePackageVersion", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/generic/{package_name}/{package_version}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -708,6 +726,7 @@ pub fn put_project_packages_generic_package_name_package_version_authorize(req: 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesGenericPackageNamePackageVersionAuthorize", method: "GitLabPackages/PutProjectPackagesGenericPackageNamePackageVersionAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/generic/{package_name}/{package_version}/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -738,6 +757,7 @@ pub fn put_project_packages_generic_package_name_package_version_authorize2(req:
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesGenericPackageNamePackageVersionAuthorize2", method: "GitLabPackages/PutProjectPackagesGenericPackageNamePackageVersionAuthorize2", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/generic/{package_name}/{package_version}/{path}/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -775,6 +795,7 @@ pub fn put_project_packages_generic_package_name_package_version_by_file_name(re
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesGenericPackageNamePackageVersionByFileName", method: "GitLabPackages/PutProjectPackagesGenericPackageNamePackageVersionByFileName", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/generic/{package_name}/{package_version}/{path}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.package_name", .Str(req.package_name.clone())), ("gitlab.package_version", .Str(req.package_version.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("package_name", distilled.to_value(req.package_name)), ("package_version", distilled.to_value(req.package_version)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -802,6 +823,7 @@ pub fn put_project_packages_maven(req: PutProjectPackagesMavenRequest) -> ()
     headers.push(("Content-Type", content_type))
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesMaven", method: "GitLabPackages/PutProjectPackagesMaven", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/maven/{path}/{file_name}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -822,6 +844,7 @@ pub fn put_project_packages_maven_authorize(req: PutProjectPackagesMavenAuthoriz
     target.push("/authorize")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectPackagesMavenAuthorize", method: "GitLabPackages/PutProjectPackagesMavenAuthorize", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/packages/maven/{path}/{file_name}/authorize")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.path", .Str(req.path.clone())), ("gitlab.file_name", .Str(req.file_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("path", distilled.to_value(req.path)), ("file_name", distilled.to_value(req.file_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -36,6 +36,7 @@ pub fn addons_create_or_update(req: AddonsCreateOrUpdateRequest) -> AddonsCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.AddonsCreateOrUpdate", method: "Vmware/AddonsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/addons/{addonName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.addon_name", .Str(req.addon_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("addonName", distilled.to_value(req.addon_name))], ["licenseKey"], ["licenseKey"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => addons_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -71,6 +72,7 @@ pub fn authorizations_create_or_update(req: AuthorizationsCreateOrUpdateRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.AuthorizationsCreateOrUpdate", method: "Vmware/AuthorizationsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/authorizations/{authorizationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.authorization_name", .Str(req.authorization_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("authorizationName", distilled.to_value(req.authorization_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => authorizations_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -90,6 +92,7 @@ pub fn check_location_quota_availability(req: CheckLocationQuotaAvailabilityRequ
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vmware.CheckLocationQuotaAvailability", method: "Vmware/CheckLocationQuotaAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AVS/locations/{location}/checkQuotaAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Quota>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -119,6 +122,7 @@ pub fn check_location_trial_availability(req: CheckLocationTrialAvailabilityRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.CheckLocationTrialAvailability", method: "Vmware/CheckLocationTrialAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AVS/locations/{location}/checkTrialAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Trial>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -147,6 +151,7 @@ pub fn check_service_component_availability(req: CheckServiceComponentAvailabili
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vmware.CheckServiceComponentAvailability", method: "Vmware/CheckServiceComponentAvailability", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AVS/locations/{location}/serviceComponents/{serviceComponentName}/checkAvailability")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone())), ("azure.service_component_name", .Str(req.service_component_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("serviceComponentName", distilled.to_value(req.service_component_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => check_service_component_availability_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -182,6 +187,7 @@ pub fn cloud_links_create_or_update(req: CloudLinksCreateOrUpdateRequest) -> Clo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.CloudLinksCreateOrUpdate", method: "Vmware/CloudLinksCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/cloudLinks/{cloudLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cloud_link_name", .Str(req.cloud_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("cloudLinkName", distilled.to_value(req.cloud_link_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => cloud_links_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -218,6 +224,7 @@ pub fn clusters_create_or_update(req: ClustersCreateOrUpdateRequest) -> Clusters
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.ClustersCreateOrUpdate", method: "Vmware/ClustersCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => clusters_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -253,6 +260,7 @@ pub fn create_workload_network_dhcp(req: CreateWorkloadNetworkDhcpRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.CreateWorkloadNetworkDhcp", method: "Vmware/CreateWorkloadNetworkDhcp", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dhcpConfigurations/{dhcpId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dhcp_id", .Str(req.dhcp_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dhcpId", distilled.to_value(req.dhcp_id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_workload_network_dhcp_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -288,6 +296,7 @@ pub fn create_workload_network_dns_service(req: CreateWorkloadNetworkDnsServiceR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.CreateWorkloadNetworkDnsService", method: "Vmware/CreateWorkloadNetworkDnsService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsServices/{dnsServiceId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dns_service_id", .Str(req.dns_service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dnsServiceId", distilled.to_value(req.dns_service_id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_workload_network_dns_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -323,6 +332,7 @@ pub fn create_workload_network_dns_zone(req: CreateWorkloadNetworkDnsZoneRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.CreateWorkloadNetworkDnsZone", method: "Vmware/CreateWorkloadNetworkDnsZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsZones/{dnsZoneId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_workload_network_dns_zone_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -358,6 +368,7 @@ pub fn create_workload_network_port_mirroring(req: CreateWorkloadNetworkPortMirr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.CreateWorkloadNetworkPortMirroring", method: "Vmware/CreateWorkloadNetworkPortMirroring", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/portMirroringProfiles/{portMirroringId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.port_mirroring_id", .Str(req.port_mirroring_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("portMirroringId", distilled.to_value(req.port_mirroring_id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_workload_network_port_mirroring_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -393,6 +404,7 @@ pub fn create_workload_network_public_ip(req: CreateWorkloadNetworkPublicIPReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.CreateWorkloadNetworkPublicIP", method: "Vmware/CreateWorkloadNetworkPublicIP", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/publicIPs/{publicIPId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.public_ip_id", .Str(req.public_ip_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("publicIPId", distilled.to_value(req.public_ip_id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_workload_network_public_ip_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -428,6 +440,7 @@ pub fn create_workload_network_segments(req: CreateWorkloadNetworkSegmentsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.CreateWorkloadNetworkSegments", method: "Vmware/CreateWorkloadNetworkSegments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/segments/{segmentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("segmentId", distilled.to_value(req.segment_id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_workload_network_segments_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -463,6 +476,7 @@ pub fn create_workload_network_vm_group(req: CreateWorkloadNetworkVMGroupRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.CreateWorkloadNetworkVMGroup", method: "Vmware/CreateWorkloadNetworkVMGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/vmGroups/{vmGroupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.vm_group_id", .Str(req.vm_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("vmGroupId", distilled.to_value(req.vm_group_id))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => create_workload_network_vm_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -500,6 +514,7 @@ pub fn datastores_create_or_update(req: DatastoresCreateOrUpdateRequest) -> Data
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.DatastoresCreateOrUpdate", method: "Vmware/DatastoresCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/datastores/{datastoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.datastore_name", .Str(req.datastore_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("datastoreName", distilled.to_value(req.datastore_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => datastores_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -529,6 +544,7 @@ pub fn delete_addon(req: DeleteAddonRequest) -> DeleteAddonResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteAddon", method: "Vmware/DeleteAddon", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/addons/{addonName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.addon_name", .Str(req.addon_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("addonName", distilled.to_value(req.addon_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_addon_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -558,6 +574,7 @@ pub fn delete_authorization(req: DeleteAuthorizationRequest) -> DeleteAuthorizat
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteAuthorization", method: "Vmware/DeleteAuthorization", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/authorizations/{authorizationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.authorization_name", .Str(req.authorization_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("authorizationName", distilled.to_value(req.authorization_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_authorization_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -587,6 +604,7 @@ pub fn delete_cloud_link(req: DeleteCloudLinkRequest) -> DeleteCloudLinkResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteCloudLink", method: "Vmware/DeleteCloudLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/cloudLinks/{cloudLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cloud_link_name", .Str(req.cloud_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("cloudLinkName", distilled.to_value(req.cloud_link_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cloud_link_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -616,6 +634,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteCluster", method: "Vmware/DeleteCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -647,6 +666,7 @@ pub fn delete_datastore(req: DeleteDatastoreRequest) -> DeleteDatastoreResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteDatastore", method: "Vmware/DeleteDatastore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/datastores/{datastoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.datastore_name", .Str(req.datastore_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("datastoreName", distilled.to_value(req.datastore_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_datastore_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -676,6 +696,7 @@ pub fn delete_global_reach_connection(req: DeleteGlobalReachConnectionRequest) -
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteGlobalReachConnection", method: "Vmware/DeleteGlobalReachConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/globalReachConnections/{globalReachConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.global_reach_connection_name", .Str(req.global_reach_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("globalReachConnectionName", distilled.to_value(req.global_reach_connection_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_global_reach_connection_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -698,6 +719,7 @@ pub fn delete_hcx_enterprise_site(req: DeleteHcxEnterpriseSiteRequest) -> ()
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteHcxEnterpriseSite", method: "Vmware/DeleteHcxEnterpriseSite", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/hcxEnterpriseSites/{hcxEnterpriseSiteName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.hcx_enterprise_site_name", .Str(req.hcx_enterprise_site_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("hcxEnterpriseSiteName", distilled.to_value(req.hcx_enterprise_site_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -726,6 +748,7 @@ pub fn delete_iscsi_path(req: DeleteIscsiPathRequest) -> DeleteIscsiPathResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteIscsiPath", method: "Vmware/DeleteIscsiPath", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/iscsiPaths/default")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_iscsi_path_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -757,6 +780,7 @@ pub fn delete_license(req: DeleteLicenseRequest) -> DeleteLicenseResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/licenses/{licenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))]
     distilled.set_fact(mut facts, "azure.license_name", .Str(req.license_name.to_str()))
     let op = described(distilled.Operation { name: "Vmware.DeleteLicense", method: "Vmware/DeleteLicense", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("licenseName", distilled.to_value(req.license_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_license_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -788,6 +812,7 @@ pub fn delete_placement_policy(req: DeletePlacementPolicyRequest) -> DeletePlace
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeletePlacementPolicy", method: "Vmware/DeletePlacementPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/placementPolicies/{placementPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.placement_policy_name", .Str(req.placement_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("placementPolicyName", distilled.to_value(req.placement_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_placement_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -815,6 +840,7 @@ pub fn delete_private_cloud(req: DeletePrivateCloudRequest) -> DeletePrivateClou
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeletePrivateCloud", method: "Vmware/DeletePrivateCloud", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_private_cloud_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -844,6 +870,7 @@ pub fn delete_pure_storage_policy(req: DeletePureStoragePolicyRequest) -> Delete
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeletePureStoragePolicy", method: "Vmware/DeletePureStoragePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/pureStoragePolicies/{storagePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.storage_policy_name", .Str(req.storage_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("storagePolicyName", distilled.to_value(req.storage_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_pure_storage_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -873,6 +900,7 @@ pub fn delete_script_execution(req: DeleteScriptExecutionRequest) -> DeleteScrip
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteScriptExecution", method: "Vmware/DeleteScriptExecution", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/scriptExecutions/{scriptExecutionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.script_execution_name", .Str(req.script_execution_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("scriptExecutionName", distilled.to_value(req.script_execution_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_script_execution_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -902,6 +930,7 @@ pub fn delete_workload_network_dhcp(req: DeleteWorkloadNetworkDhcpRequest) -> De
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteWorkloadNetworkDhcp", method: "Vmware/DeleteWorkloadNetworkDhcp", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dhcpConfigurations/{dhcpId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dhcp_id", .Str(req.dhcp_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dhcpId", distilled.to_value(req.dhcp_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_workload_network_dhcp_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -931,6 +960,7 @@ pub fn delete_workload_network_dns_service(req: DeleteWorkloadNetworkDnsServiceR
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteWorkloadNetworkDnsService", method: "Vmware/DeleteWorkloadNetworkDnsService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsServices/{dnsServiceId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dns_service_id", .Str(req.dns_service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dnsServiceId", distilled.to_value(req.dns_service_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_workload_network_dns_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -960,6 +990,7 @@ pub fn delete_workload_network_dns_zone(req: DeleteWorkloadNetworkDnsZoneRequest
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteWorkloadNetworkDnsZone", method: "Vmware/DeleteWorkloadNetworkDnsZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsZones/{dnsZoneId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_workload_network_dns_zone_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -989,6 +1020,7 @@ pub fn delete_workload_network_port_mirroring(req: DeleteWorkloadNetworkPortMirr
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteWorkloadNetworkPortMirroring", method: "Vmware/DeleteWorkloadNetworkPortMirroring", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/portMirroringProfiles/{portMirroringId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.port_mirroring_id", .Str(req.port_mirroring_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("portMirroringId", distilled.to_value(req.port_mirroring_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_workload_network_port_mirroring_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1018,6 +1050,7 @@ pub fn delete_workload_network_public_ip(req: DeleteWorkloadNetworkPublicIPReque
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteWorkloadNetworkPublicIP", method: "Vmware/DeleteWorkloadNetworkPublicIP", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/publicIPs/{publicIPId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.public_ip_id", .Str(req.public_ip_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("publicIPId", distilled.to_value(req.public_ip_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_workload_network_public_ip_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1047,6 +1080,7 @@ pub fn delete_workload_network_segment(req: DeleteWorkloadNetworkSegmentRequest)
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteWorkloadNetworkSegment", method: "Vmware/DeleteWorkloadNetworkSegment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/segments/{segmentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("segmentId", distilled.to_value(req.segment_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_workload_network_segment_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1076,6 +1110,7 @@ pub fn delete_workload_network_vm_group(req: DeleteWorkloadNetworkVMGroupRequest
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vmware.DeleteWorkloadNetworkVMGroup", method: "Vmware/DeleteWorkloadNetworkVMGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/vmGroups/{vmGroupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.vm_group_id", .Str(req.vm_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("vmGroupId", distilled.to_value(req.vm_group_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_workload_network_vm_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1098,6 +1133,7 @@ pub fn get_addon(req: GetAddonRequest) -> GetAddonResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetAddon", method: "Vmware/GetAddon", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/addons/{addonName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.addon_name", .Str(req.addon_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("addonName", distilled.to_value(req.addon_name))], [], ["licenseKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAddonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1120,6 +1156,7 @@ pub fn get_authorization(req: GetAuthorizationRequest) -> GetAuthorizationRespon
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetAuthorization", method: "Vmware/GetAuthorization", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/authorizations/{authorizationName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.authorization_name", .Str(req.authorization_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("authorizationName", distilled.to_value(req.authorization_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetAuthorizationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1142,6 +1179,7 @@ pub fn get_cloud_link(req: GetCloudLinkRequest) -> GetCloudLinkResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetCloudLink", method: "Vmware/GetCloudLink", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/cloudLinks/{cloudLinkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cloud_link_name", .Str(req.cloud_link_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("cloudLinkName", distilled.to_value(req.cloud_link_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetCloudLinkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1164,6 +1202,7 @@ pub fn get_cluster(req: GetClusterRequest) -> GetClusterResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetCluster", method: "Vmware/GetCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1188,6 +1227,7 @@ pub fn get_datastore(req: GetDatastoreRequest) -> GetDatastoreResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetDatastore", method: "Vmware/GetDatastore", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/datastores/{datastoreName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.datastore_name", .Str(req.datastore_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("datastoreName", distilled.to_value(req.datastore_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDatastoreResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1210,6 +1250,7 @@ pub fn get_global_reach_connection(req: GetGlobalReachConnectionRequest) -> GetG
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetGlobalReachConnection", method: "Vmware/GetGlobalReachConnection", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/globalReachConnections/{globalReachConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.global_reach_connection_name", .Str(req.global_reach_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("globalReachConnectionName", distilled.to_value(req.global_reach_connection_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetGlobalReachConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1232,6 +1273,7 @@ pub fn get_hcx_enterprise_site(req: GetHcxEnterpriseSiteRequest) -> GetHcxEnterp
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetHcxEnterpriseSite", method: "Vmware/GetHcxEnterpriseSite", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/hcxEnterpriseSites/{hcxEnterpriseSiteName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.hcx_enterprise_site_name", .Str(req.hcx_enterprise_site_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("hcxEnterpriseSiteName", distilled.to_value(req.hcx_enterprise_site_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHcxEnterpriseSiteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1256,6 +1298,7 @@ pub fn get_host(req: GetHostRequest) -> GetHostResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetHost", method: "Vmware/GetHost", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/hosts/{hostId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.host_id", .Str(req.host_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("hostId", distilled.to_value(req.host_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetHostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1277,6 +1320,7 @@ pub fn get_iscsi_path(req: GetIscsiPathRequest) -> GetIscsiPathResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetIscsiPath", method: "Vmware/GetIscsiPath", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/iscsiPaths/default")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIscsiPathResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1301,6 +1345,7 @@ pub fn get_license(req: GetLicenseRequest) -> GetLicenseResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/licenses/{licenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))]
     distilled.set_fact(mut facts, "azure.license_name", .Str(req.license_name.to_str()))
     let op = described(distilled.Operation { name: "Vmware.GetLicense", method: "Vmware/GetLicense", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("licenseName", distilled.to_value(req.license_name))], [], ["licenseKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetLicenseResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1326,6 +1371,7 @@ pub fn get_license_properties(req: GetLicensePropertiesRequest) -> VmwareFirewal
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/licenses/{licenseName}/getProperties")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))]
     distilled.set_fact(mut facts, "azure.license_name", .Str(req.license_name.to_str()))
     let op = described(distilled.Operation { name: "Vmware.GetLicenseProperties", method: "Vmware/GetLicenseProperties", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("licenseName", distilled.to_value(req.license_name))], [], ["licenseKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VmwareFirewallLicenseProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1348,6 +1394,7 @@ pub fn get_maintenance(req: GetMaintenanceRequest) -> GetMaintenanceResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetMaintenance", method: "Vmware/GetMaintenance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/maintenances/{maintenanceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.maintenance_name", .Str(req.maintenance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("maintenanceName", distilled.to_value(req.maintenance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetMaintenanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1372,6 +1419,7 @@ pub fn get_placement_policy(req: GetPlacementPolicyRequest) -> GetPlacementPolic
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetPlacementPolicy", method: "Vmware/GetPlacementPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/placementPolicies/{placementPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.placement_policy_name", .Str(req.placement_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("placementPolicyName", distilled.to_value(req.placement_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPlacementPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1392,6 +1440,7 @@ pub fn get_private_cloud(req: GetPrivateCloudRequest) -> GetPrivateCloudResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetPrivateCloud", method: "Vmware/GetPrivateCloud", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], ["licenseKey", "nsxtPassword", "password", "vcenterPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPrivateCloudResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1413,6 +1462,7 @@ pub fn get_private_cloud_vcf_license(req: GetPrivateCloudVcfLicenseRequest) -> V
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vmware.GetPrivateCloudVcfLicense", method: "Vmware/GetPrivateCloudVcfLicense", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/getVcfLicense")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], ["licenseKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<Vcf5License>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1435,6 +1485,7 @@ pub fn get_provisioned_network(req: GetProvisionedNetworkRequest) -> GetProvisio
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetProvisionedNetwork", method: "Vmware/GetProvisionedNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/provisionedNetworks/{provisionedNetworkName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.provisioned_network_name", .Str(req.provisioned_network_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("provisionedNetworkName", distilled.to_value(req.provisioned_network_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetProvisionedNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1457,6 +1508,7 @@ pub fn get_pure_storage_policy(req: GetPureStoragePolicyRequest) -> GetPureStora
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetPureStoragePolicy", method: "Vmware/GetPureStoragePolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/pureStoragePolicies/{storagePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.storage_policy_name", .Str(req.storage_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("storagePolicyName", distilled.to_value(req.storage_policy_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPureStoragePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1481,6 +1533,7 @@ pub fn get_script_cmdlet(req: GetScriptCmdletRequest) -> GetScriptCmdletResponse
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetScriptCmdlet", method: "Vmware/GetScriptCmdlet", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/scriptPackages/{scriptPackageName}/scriptCmdlets/{scriptCmdletName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.script_package_name", .Str(req.script_package_name.clone())), ("azure.script_cmdlet_name", .Str(req.script_cmdlet_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("scriptPackageName", distilled.to_value(req.script_package_name)), ("scriptCmdletName", distilled.to_value(req.script_cmdlet_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScriptCmdletResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1503,6 +1556,7 @@ pub fn get_script_execution(req: GetScriptExecutionRequest) -> GetScriptExecutio
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetScriptExecution", method: "Vmware/GetScriptExecution", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/scriptExecutions/{scriptExecutionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.script_execution_name", .Str(req.script_execution_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("scriptExecutionName", distilled.to_value(req.script_execution_name))], [], ["password", "secureValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScriptExecutionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1531,6 +1585,7 @@ pub fn get_script_execution_execution_logs(req: GetScriptExecutionExecutionLogsR
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.GetScriptExecutionExecutionLogs", method: "Vmware/GetScriptExecutionExecutionLogs", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/scriptExecutions/{scriptExecutionName}/getExecutionLogs")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.script_execution_name", .Str(req.script_execution_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("scriptExecutionName", distilled.to_value(req.script_execution_name))], [], ["password", "secureValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScriptExecutionExecutionLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1553,6 +1608,7 @@ pub fn get_script_package(req: GetScriptPackageRequest) -> GetScriptPackageRespo
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetScriptPackage", method: "Vmware/GetScriptPackage", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/scriptPackages/{scriptPackageName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.script_package_name", .Str(req.script_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("scriptPackageName", distilled.to_value(req.script_package_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetScriptPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1577,6 +1633,7 @@ pub fn get_virtual_machine(req: GetVirtualMachineRequest) -> GetVirtualMachineRe
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetVirtualMachine", method: "Vmware/GetVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/virtualMachines/{virtualMachineId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetVirtualMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1598,6 +1655,7 @@ pub fn get_workload_network(req: GetWorkloadNetworkRequest) -> GetWorkloadNetwor
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetwork", method: "Vmware/GetWorkloadNetwork", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1620,6 +1678,7 @@ pub fn get_workload_network_dhcp(req: GetWorkloadNetworkDhcpRequest) -> GetWorkl
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetworkDhcp", method: "Vmware/GetWorkloadNetworkDhcp", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dhcpConfigurations/{dhcpId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dhcp_id", .Str(req.dhcp_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dhcpId", distilled.to_value(req.dhcp_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkDhcpResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1642,6 +1701,7 @@ pub fn get_workload_network_dns_service(req: GetWorkloadNetworkDnsServiceRequest
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetworkDnsService", method: "Vmware/GetWorkloadNetworkDnsService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsServices/{dnsServiceId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dns_service_id", .Str(req.dns_service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dnsServiceId", distilled.to_value(req.dns_service_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkDnsServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1664,6 +1724,7 @@ pub fn get_workload_network_dns_zone(req: GetWorkloadNetworkDnsZoneRequest) -> G
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetworkDnsZone", method: "Vmware/GetWorkloadNetworkDnsZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsZones/{dnsZoneId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkDnsZoneResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1686,6 +1747,7 @@ pub fn get_workload_network_gateway(req: GetWorkloadNetworkGatewayRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetworkGateway", method: "Vmware/GetWorkloadNetworkGateway", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/gateways/{gatewayId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.gateway_id", .Str(req.gateway_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("gatewayId", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1708,6 +1770,7 @@ pub fn get_workload_network_port_mirroring(req: GetWorkloadNetworkPortMirroringR
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetworkPortMirroring", method: "Vmware/GetWorkloadNetworkPortMirroring", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/portMirroringProfiles/{portMirroringId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.port_mirroring_id", .Str(req.port_mirroring_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("portMirroringId", distilled.to_value(req.port_mirroring_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkPortMirroringResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1730,6 +1793,7 @@ pub fn get_workload_network_public_ip(req: GetWorkloadNetworkPublicIPRequest) ->
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetworkPublicIP", method: "Vmware/GetWorkloadNetworkPublicIP", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/publicIPs/{publicIPId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.public_ip_id", .Str(req.public_ip_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("publicIPId", distilled.to_value(req.public_ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkPublicIPResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1752,6 +1816,7 @@ pub fn get_workload_network_segment(req: GetWorkloadNetworkSegmentRequest) -> Ge
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetworkSegment", method: "Vmware/GetWorkloadNetworkSegment", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/segments/{segmentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("segmentId", distilled.to_value(req.segment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkSegmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1774,6 +1839,7 @@ pub fn get_workload_network_virtual_machine(req: GetWorkloadNetworkVirtualMachin
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetworkVirtualMachine", method: "Vmware/GetWorkloadNetworkVirtualMachine", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/virtualMachines/{virtualMachineId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkVirtualMachineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1796,6 +1862,7 @@ pub fn get_workload_network_vm_group(req: GetWorkloadNetworkVMGroupRequest) -> G
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vmware.GetWorkloadNetworkVMGroup", method: "Vmware/GetWorkloadNetworkVMGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/vmGroups/{vmGroupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.vm_group_id", .Str(req.vm_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("vmGroupId", distilled.to_value(req.vm_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetWorkloadNetworkVMGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1831,6 +1898,7 @@ pub fn global_reach_connections_create_or_update(req: GlobalReachConnectionsCrea
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.GlobalReachConnectionsCreateOrUpdate", method: "Vmware/GlobalReachConnectionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/globalReachConnections/{globalReachConnectionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.global_reach_connection_name", .Str(req.global_reach_connection_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("globalReachConnectionName", distilled.to_value(req.global_reach_connection_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => global_reach_connections_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1859,6 +1927,7 @@ pub fn hcx_enterprise_sites_create_or_update(req: HcxEnterpriseSitesCreateOrUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.HcxEnterpriseSitesCreateOrUpdate", method: "Vmware/HcxEnterpriseSitesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/hcxEnterpriseSites/{hcxEnterpriseSiteName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.hcx_enterprise_site_name", .Str(req.hcx_enterprise_site_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("hcxEnterpriseSiteName", distilled.to_value(req.hcx_enterprise_site_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HcxEnterpriseSitesCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1893,6 +1962,7 @@ pub fn iscsi_paths_create_or_update(req: IscsiPathsCreateOrUpdateRequest) -> Isc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.IscsiPathsCreateOrUpdate", method: "Vmware/IscsiPathsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/iscsiPaths/default")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => iscsi_paths_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1931,6 +2001,7 @@ pub fn licenses_create_or_update(req: LicensesCreateOrUpdateRequest) -> Licenses
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/licenses/{licenseName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))]
     distilled.set_fact(mut facts, "azure.license_name", .Str(req.license_name.to_str()))
     let op = described(distilled.Operation { name: "Vmware.LicensesCreateOrUpdate", method: "Vmware/LicensesCreateOrUpdate", system: "azure-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("licenseName", distilled.to_value(req.license_name))], ["licenseKey"], ["licenseKey"], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => licenses_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -1953,6 +2024,7 @@ pub fn list_addons(req: ListAddonsRequest) -> AddonList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListAddons", method: "Vmware/ListAddons", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/addons")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], ["licenseKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AddonList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2009,6 +2081,7 @@ pub fn list_authorizations(req: ListAuthorizationsRequest) -> ExpressRouteAuthor
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListAuthorizations", method: "Vmware/ListAuthorizations", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/authorizations")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ExpressRouteAuthorizationList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2065,6 +2138,7 @@ pub fn list_cloud_links(req: ListCloudLinksRequest) -> CloudLinkList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListCloudLinks", method: "Vmware/ListCloudLinks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/cloudLinks")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CloudLinkList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2121,6 +2195,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ClusterList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListClusters", method: "Vmware/ListClusters", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2178,6 +2253,7 @@ pub fn list_cluster_zones(req: ListClusterZonesRequest) -> ClusterZoneList
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vmware.ListClusterZones", method: "Vmware/ListClusterZones", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/listZones")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ClusterZoneList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2202,6 +2278,7 @@ pub fn list_datastores(req: ListDatastoresRequest) -> DatastoreList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListDatastores", method: "Vmware/ListDatastores", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/datastores")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DatastoreList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2258,6 +2335,7 @@ pub fn list_global_reach_connections(req: ListGlobalReachConnectionsRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListGlobalReachConnections", method: "Vmware/ListGlobalReachConnections", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/globalReachConnections")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GlobalReachConnectionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2314,6 +2392,7 @@ pub fn list_hcx_enterprise_sites(req: ListHcxEnterpriseSitesRequest) -> HcxEnter
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListHcxEnterpriseSites", method: "Vmware/ListHcxEnterpriseSites", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/hcxEnterpriseSites")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HcxEnterpriseSiteList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2372,6 +2451,7 @@ pub fn list_hosts(req: ListHostsRequest) -> HostListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListHosts", method: "Vmware/ListHosts", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/hosts")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<HostListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2428,6 +2508,7 @@ pub fn list_iscsi_path_by_private_cloud(req: ListIscsiPathByPrivateCloudRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListIscsiPathByPrivateCloud", method: "Vmware/ListIscsiPathByPrivateCloud", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/iscsiPaths")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IscsiPathListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2484,6 +2565,7 @@ pub fn list_licenses(req: ListLicensesRequest) -> LicenseListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListLicenses", method: "Vmware/ListLicenses", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/licenses")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], ["licenseKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<LicenseListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2552,6 +2634,7 @@ pub fn list_maintenances(req: ListMaintenancesRequest) -> MaintenanceListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListMaintenances", method: "Vmware/ListMaintenances", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/maintenances")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("stateName", distilled.told(req.state_name)), ("status", distilled.told(req.status)), ("from", distilled.told(req.r#from)), ("to", distilled.told(req.to)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MaintenanceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2602,6 +2685,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListOperations", method: "Vmware/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.AVS/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2660,6 +2744,7 @@ pub fn list_placement_policies(req: ListPlacementPoliciesRequest) -> PlacementPo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListPlacementPolicies", method: "Vmware/ListPlacementPolicies", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/placementPolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PlacementPoliciesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2715,6 +2800,7 @@ pub fn list_private_cloud_admin_credentials(req: ListPrivateCloudAdminCredential
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vmware.ListPrivateCloudAdminCredentials", method: "Vmware/ListPrivateCloudAdminCredentials", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/listAdminCredentials")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], ["nsxtPassword", "vcenterPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AdminCredentials>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2733,6 +2819,7 @@ pub fn list_private_cloud_in_subscription(req: ListPrivateCloudInSubscriptionReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListPrivateCloudInSubscription", method: "Vmware/ListPrivateCloudInSubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AVS/privateClouds")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], ["licenseKey", "nsxtPassword", "password", "vcenterPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateCloudList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2787,6 +2874,7 @@ pub fn list_private_clouds(req: ListPrivateCloudsRequest) -> PrivateCloudList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListPrivateClouds", method: "Vmware/ListPrivateClouds", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], ["licenseKey", "nsxtPassword", "password", "vcenterPassword"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PrivateCloudList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2843,6 +2931,7 @@ pub fn list_provisioned_networks(req: ListProvisionedNetworksRequest) -> Provisi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListProvisionedNetworks", method: "Vmware/ListProvisionedNetworks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/provisionedNetworks")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ProvisionedNetworkListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2899,6 +2988,7 @@ pub fn list_pure_storage_policies(req: ListPureStoragePoliciesRequest) -> PureSt
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListPureStoragePolicies", method: "Vmware/ListPureStoragePolicies", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/pureStoragePolicies")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PureStoragePolicyListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -2957,6 +3047,7 @@ pub fn list_script_cmdlets(req: ListScriptCmdletsRequest) -> ScriptCmdletsList
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListScriptCmdlets", method: "Vmware/ListScriptCmdlets", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/scriptPackages/{scriptPackageName}/scriptCmdlets")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.script_package_name", .Str(req.script_package_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("scriptPackageName", distilled.to_value(req.script_package_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScriptCmdletsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3013,6 +3104,7 @@ pub fn list_script_executions(req: ListScriptExecutionsRequest) -> ScriptExecuti
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListScriptExecutions", method: "Vmware/ListScriptExecutions", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/scriptExecutions")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], ["password", "secureValue"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScriptExecutionsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3069,6 +3161,7 @@ pub fn list_script_packages(req: ListScriptPackagesRequest) -> ScriptPackagesLis
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListScriptPackages", method: "Vmware/ListScriptPackages", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/scriptPackages")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ScriptPackagesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3121,6 +3214,7 @@ pub fn list_skus(req: ListSkusRequest) -> PagedResourceSku
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListSkus", method: "Vmware/ListSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.AVS/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedResourceSku>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3179,6 +3273,7 @@ pub fn list_virtual_machines(req: ListVirtualMachinesRequest) -> VirtualMachines
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListVirtualMachines", method: "Vmware/ListVirtualMachines", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/virtualMachines")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<VirtualMachinesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3235,6 +3330,7 @@ pub fn list_workload_network_dhcp(req: ListWorkloadNetworkDhcpRequest) -> Worklo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworkDhcp", method: "Vmware/ListWorkloadNetworkDhcp", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dhcpConfigurations")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkDhcpList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3291,6 +3387,7 @@ pub fn list_workload_network_dns_services(req: ListWorkloadNetworkDnsServicesReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworkDnsServices", method: "Vmware/ListWorkloadNetworkDnsServices", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsServices")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkDnsServicesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3347,6 +3444,7 @@ pub fn list_workload_network_dns_zones(req: ListWorkloadNetworkDnsZonesRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworkDnsZones", method: "Vmware/ListWorkloadNetworkDnsZones", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsZones")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkDnsZonesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3403,6 +3501,7 @@ pub fn list_workload_network_gateways(req: ListWorkloadNetworkGatewaysRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworkGateways", method: "Vmware/ListWorkloadNetworkGateways", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/gateways")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkGatewayList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3459,6 +3558,7 @@ pub fn list_workload_network_port_mirroring(req: ListWorkloadNetworkPortMirrorin
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworkPortMirroring", method: "Vmware/ListWorkloadNetworkPortMirroring", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/portMirroringProfiles")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkPortMirroringList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3515,6 +3615,7 @@ pub fn list_workload_network_public_i_ps(req: ListWorkloadNetworkPublicIPsReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworkPublicIPs", method: "Vmware/ListWorkloadNetworkPublicIPs", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/publicIPs")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkPublicIPsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3571,6 +3672,7 @@ pub fn list_workload_networks(req: ListWorkloadNetworksRequest) -> WorkloadNetwo
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworks", method: "Vmware/ListWorkloadNetworks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3627,6 +3729,7 @@ pub fn list_workload_network_segments(req: ListWorkloadNetworkSegmentsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworkSegments", method: "Vmware/ListWorkloadNetworkSegments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/segments")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkSegmentsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3683,6 +3786,7 @@ pub fn list_workload_network_virtual_machines(req: ListWorkloadNetworkVirtualMac
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworkVirtualMachines", method: "Vmware/ListWorkloadNetworkVirtualMachines", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/virtualMachines")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkVirtualMachinesList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3739,6 +3843,7 @@ pub fn list_workload_network_vm_groups(req: ListWorkloadNetworkVMGroupsRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "Vmware.ListWorkloadNetworkVMGroups", method: "Vmware/ListWorkloadNetworkVMGroups", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/vmGroups")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<WorkloadNetworkVMGroupsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3796,6 +3901,7 @@ pub fn maintenances_initiate_checks(req: MaintenancesInitiateChecksRequest) -> M
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vmware.MaintenancesInitiateChecks", method: "Vmware/MaintenancesInitiateChecks", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/maintenances/{maintenanceName}/initiateChecks")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.maintenance_name", .Str(req.maintenance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("maintenanceName", distilled.to_value(req.maintenance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MaintenancesInitiateChecksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3826,6 +3932,7 @@ pub fn maintenances_reschedule(req: MaintenancesRescheduleRequest) -> Maintenanc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.MaintenancesReschedule", method: "Vmware/MaintenancesReschedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/maintenances/{maintenanceName}/reschedule")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.maintenance_name", .Str(req.maintenance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("maintenanceName", distilled.to_value(req.maintenance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MaintenancesRescheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3856,6 +3963,7 @@ pub fn maintenances_schedule(req: MaintenancesScheduleRequest) -> MaintenancesSc
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.MaintenancesSchedule", method: "Vmware/MaintenancesSchedule", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/maintenances/{maintenanceName}/schedule")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.maintenance_name", .Str(req.maintenance_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("maintenanceName", distilled.to_value(req.maintenance_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<MaintenancesScheduleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3893,6 +4001,7 @@ pub fn placement_policies_create_or_update(req: PlacementPoliciesCreateOrUpdateR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.PlacementPoliciesCreateOrUpdate", method: "Vmware/PlacementPoliciesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/placementPolicies/{placementPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.placement_policy_name", .Str(req.placement_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("placementPolicyName", distilled.to_value(req.placement_policy_name))], [], [], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => placement_policies_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3931,6 +4040,7 @@ pub fn private_clouds_create_or_update(req: PrivateCloudsCreateOrUpdateRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.PrivateCloudsCreateOrUpdate", method: "Vmware/PrivateCloudsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], ["licenseKey", "nsxtPassword", "password", "vcenterPassword"], ["licenseKey", "nsxtPassword", "password", "vcenterPassword"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => private_clouds_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3967,6 +4077,7 @@ pub fn pure_storage_policies_create_or_update(req: PureStoragePoliciesCreateOrUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.PureStoragePoliciesCreateOrUpdate", method: "Vmware/PureStoragePoliciesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/pureStoragePolicies/{storagePolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.storage_policy_name", .Str(req.storage_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("storagePolicyName", distilled.to_value(req.storage_policy_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => pure_storage_policies_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -3995,6 +4106,7 @@ pub fn rotate_private_cloud_nsxt_password(req: RotatePrivateCloudNsxtPasswordReq
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vmware.RotatePrivateCloudNsxtPassword", method: "Vmware/RotatePrivateCloudNsxtPassword", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/rotateNsxtPassword")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => rotate_private_cloud_nsxt_password_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4023,6 +4135,7 @@ pub fn rotate_private_cloud_vcenter_password(req: RotatePrivateCloudVcenterPassw
     distilled.push_query(mut target, "api-version", "2025-09-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Vmware.RotatePrivateCloudVcenterPassword", method: "Vmware/RotatePrivateCloudVcenterPassword", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/rotateVcenterPassword")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => rotate_private_cloud_vcenter_password_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4058,6 +4171,7 @@ pub fn script_executions_create_or_update(req: ScriptExecutionsCreateOrUpdateReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.ScriptExecutionsCreateOrUpdate", method: "Vmware/ScriptExecutionsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/scriptExecutions/{scriptExecutionName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.script_execution_name", .Str(req.script_execution_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("scriptExecutionName", distilled.to_value(req.script_execution_name))], ["password", "secureValue"], ["password", "secureValue"], [("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => script_executions_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4095,6 +4209,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdateCluster", method: "Vmware/UpdateCluster", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_cluster_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4125,6 +4240,7 @@ pub fn update_host(req: UpdateHostRequest) -> UpdateHostResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdateHost", method: "Vmware/UpdateHost", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/hosts/{hostId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.host_id", .Str(req.host_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("hostId", distilled.to_value(req.host_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateHostResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4163,6 +4279,7 @@ pub fn update_placement_policy(req: UpdatePlacementPolicyRequest) -> UpdatePlace
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdatePlacementPolicy", method: "Vmware/UpdatePlacementPolicy", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/placementPolicies/{placementPolicyName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.placement_policy_name", .Str(req.placement_policy_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("placementPolicyName", distilled.to_value(req.placement_policy_name))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_placement_policy_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4200,6 +4317,7 @@ pub fn update_private_cloud(req: UpdatePrivateCloudRequest) -> UpdatePrivateClou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdatePrivateCloud", method: "Vmware/UpdatePrivateCloud", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name))], ["password"], ["licenseKey", "nsxtPassword", "password", "vcenterPassword"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_private_cloud_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4236,6 +4354,7 @@ pub fn update_workload_network_dhcp(req: UpdateWorkloadNetworkDhcpRequest) -> Up
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdateWorkloadNetworkDhcp", method: "Vmware/UpdateWorkloadNetworkDhcp", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dhcpConfigurations/{dhcpId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dhcp_id", .Str(req.dhcp_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dhcpId", distilled.to_value(req.dhcp_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_workload_network_dhcp_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4272,6 +4391,7 @@ pub fn update_workload_network_dns_service(req: UpdateWorkloadNetworkDnsServiceR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdateWorkloadNetworkDnsService", method: "Vmware/UpdateWorkloadNetworkDnsService", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsServices/{dnsServiceId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dns_service_id", .Str(req.dns_service_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dnsServiceId", distilled.to_value(req.dns_service_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_workload_network_dns_service_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4308,6 +4428,7 @@ pub fn update_workload_network_dns_zone(req: UpdateWorkloadNetworkDnsZoneRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdateWorkloadNetworkDnsZone", method: "Vmware/UpdateWorkloadNetworkDnsZone", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/dnsZones/{dnsZoneId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.dns_zone_id", .Str(req.dns_zone_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("dnsZoneId", distilled.to_value(req.dns_zone_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_workload_network_dns_zone_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4344,6 +4465,7 @@ pub fn update_workload_network_port_mirroring(req: UpdateWorkloadNetworkPortMirr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdateWorkloadNetworkPortMirroring", method: "Vmware/UpdateWorkloadNetworkPortMirroring", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/portMirroringProfiles/{portMirroringId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.port_mirroring_id", .Str(req.port_mirroring_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("portMirroringId", distilled.to_value(req.port_mirroring_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_workload_network_port_mirroring_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4380,6 +4502,7 @@ pub fn update_workload_network_segments(req: UpdateWorkloadNetworkSegmentsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdateWorkloadNetworkSegments", method: "Vmware/UpdateWorkloadNetworkSegments", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/segments/{segmentId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.segment_id", .Str(req.segment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("segmentId", distilled.to_value(req.segment_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_workload_network_segments_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4416,6 +4539,7 @@ pub fn update_workload_network_vm_group(req: UpdateWorkloadNetworkVMGroupRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.UpdateWorkloadNetworkVMGroup", method: "Vmware/UpdateWorkloadNetworkVMGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/workloadNetworks/default/vmGroups/{vmGroupId}")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.vm_group_id", .Str(req.vm_group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("vmGroupId", distilled.to_value(req.vm_group_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => update_workload_network_vm_group_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -4454,6 +4578,7 @@ pub fn virtual_machines_restrict_movement(req: VirtualMachinesRestrictMovementRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vmware.VirtualMachinesRestrictMovement", method: "Vmware/VirtualMachinesRestrictMovement", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.AVS/privateClouds/{privateCloudName}/clusters/{clusterName}/virtualMachines/{virtualMachineId}/restrictMovement")), ("azure.resource_provider.namespace", .Str("Microsoft.AVS")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.private_cloud_name", .Str(req.private_cloud_name.clone())), ("azure.cluster_name", .Str(req.cluster_name.clone())), ("azure.virtual_machine_id", .Str(req.virtual_machine_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("privateCloudName", distilled.to_value(req.private_cloud_name)), ("clusterName", distilled.to_value(req.cluster_name)), ("virtualMachineId", distilled.to_value(req.virtual_machine_id))], [], [], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => virtual_machines_restrict_movement_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

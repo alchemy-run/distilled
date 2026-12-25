@@ -22,6 +22,7 @@ pub fn accept_memory(req: AcceptMemoryRequest) -> MemoryItem
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.AcceptMemory", method: "Brain/AcceptMemory", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/memories/{fact_id}/accept")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.fact_id", .Str(req.fact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("fact_id", distilled.to_value(req.fact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MemoryItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn commit_reconcile_run(req: CommitReconcileRunRequest) -> CommitReconcileRu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CommitReconcileRun", method: "Brain/CommitReconcileRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/reconcile/runs/{run_id}/commit")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CommitReconcileRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn create_trail_merge_record(req: CreateTrailMergeRecordRequest) -> CreateTr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.CreateTrailMergeRecord", method: "Brain/CreateTrailMergeRecord", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/trails/{trailId}/merged")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.trail_id", .Str(req.trail_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("trailId", distilled.to_value(req.trail_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<CreateTrailMergeRecordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -109,6 +112,7 @@ pub fn edit_memory(req: EditMemoryRequest) -> MemoryItem
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Entire.EditMemory", method: "Brain/EditMemory", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/memories/{fact_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.fact_id", .Str(req.fact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("fact_id", distilled.to_value(req.fact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MemoryItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn get_brainstore_health(req: GetBrainstoreHealthRequest) -> GetBrainstoreHe
     let target: str = "/api/v1/brain/brain/v1/health"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetBrainstoreHealth", method: "Brain/GetBrainstoreHealth", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/brain/v1/health"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetBrainstoreHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -142,6 +147,7 @@ pub fn get_memory(req: GetMemoryRequest) -> MemoryItem
     distilled.push_label(mut target, "fact_id", req.fact_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetMemory", method: "Brain/GetMemory", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/memories/{fact_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.fact_id", .Str(req.fact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("fact_id", distilled.to_value(req.fact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MemoryItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -162,6 +168,7 @@ pub fn get_reconcile_run(req: GetReconcileRunRequest) -> GetReconcileRunResponse
     distilled.push_label(mut target, "run_id", req.run_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.GetReconcileRun", method: "Brain/GetReconcileRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/reconcile/runs/{run_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<GetReconcileRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -188,6 +195,7 @@ pub fn list_fact_changes(req: ListFactChangesRequest) -> ListFactChangesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListFactChanges", method: "Brain/ListFactChanges", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/facts")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListFactChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -264,6 +272,7 @@ pub fn list_memories(req: ListMemoriesRequest) -> ListMemoriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMemories", method: "Brain/ListMemories", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/memories")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("branch", distilled.told(req.branch)), ("q", distilled.told(req.q)), ("trail", distilled.told(req.trail)), ("kind", distilled.told(req.kind)), ("status", distilled.told(req.status)), ("author", distilled.told(req.author)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListMemoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -318,6 +327,7 @@ pub fn list_memory_facet_candidates(req: ListMemoryFacetCandidatesRequest) -> Li
     target.push("/memories/facet-candidates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Entire.ListMemoryFacetCandidates", method: "Brain/ListMemoryFacetCandidates", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/memories/facet-candidates")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<ListMemoryFacetCandidatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -347,6 +357,7 @@ pub fn open_reconcile_run(req: OpenReconcileRunRequest) -> OpenReconcileRunRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.OpenReconcileRun", method: "Brain/OpenReconcileRun", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/reconcile/runs")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<OpenReconcileRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -381,6 +392,7 @@ pub fn query_memories(req: QueryMemoriesRequest) -> QueryMemoriesResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.QueryMemories", method: "Brain/QueryMemories", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/memories/queries")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<QueryMemoriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -400,6 +412,7 @@ pub fn retract_memory(req: RetractMemoryRequest) -> MemoryItem
     distilled.push_label(mut target, "fact_id", req.fact_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Entire.RetractMemory", method: "Brain/RetractMemory", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/memories/{fact_id}")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.fact_id", .Str(req.fact_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("fact_id", distilled.to_value(req.fact_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<MemoryItem>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -427,6 +440,7 @@ pub fn submit_reconcile_proposals(req: SubmitReconcileProposalsRequest) -> Submi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Entire.SubmitReconcileProposals", method: "Brain/SubmitReconcileProposals", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/reconcile/runs/{run_id}/proposals")), ("entire.repo_id", .Str(req.repo_id.clone())), ("entire.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id)), ("run_id", distilled.to_value(req.run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<SubmitReconcileProposalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)
@@ -449,6 +463,7 @@ pub fn upsert_facts(req: UpsertFactsRequest) -> UpsertFactsResponse
     target.push("/facts")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Entire.UpsertFacts", method: "Brain/UpsertFacts", system: "entire-api", attributes: [("url.template", .Str("/api/v1/brain/repos/{repo_id}/facts")), ("entire.repo_id", .Str(req.repo_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("repo_id", distilled.to_value(req.repo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => entire.api_match(f) }, { res, mode => distilled.json_body<UpsertFactsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail entire.api_error(found.id, failure)

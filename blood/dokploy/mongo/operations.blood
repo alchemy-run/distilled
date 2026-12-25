@@ -27,6 +27,7 @@ pub fn change_mongo_password(req: ChangeMongoPasswordRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangeMongoPassword", method: "Mongo/ChangeMongoPassword", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.changePassword"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => change_mongo_password_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn change_mongo_status(req: ChangeMongoStatusRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ChangeMongoStatus", method: "Mongo/ChangeMongoStatus", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.changeStatus"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => change_mongo_status_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -94,6 +96,7 @@ pub fn create_mongo(req: CreateMongoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.CreateMongo", method: "Mongo/CreateMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.create"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +126,7 @@ pub fn delete_mongo(req: DeleteMongoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeleteMongo", method: "Mongo/DeleteMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.remove"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -152,6 +156,7 @@ pub fn deploy_mongo(req: DeployMongoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.DeployMongo", method: "Mongo/DeployMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.deploy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deploy_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +182,7 @@ pub fn get_mongo(req: GetMongoRequest) -> std.json.Value
     distilled.push_query(mut target, "mongoId", req.mongo_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.GetMongo", method: "Mongo/GetMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.one"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mongoId", distilled.to_value(req.mongo_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -208,6 +214,7 @@ pub fn move_mongo(req: MoveMongoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.MoveMongo", method: "Mongo/MoveMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.move"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -242,6 +249,7 @@ pub fn read_mongo_logs(req: ReadMongoLogsRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.ReadMongoLogs", method: "Mongo/ReadMongoLogs", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.readLogs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("mongoId", distilled.to_value(req.mongo_id)), ("tail", distilled.told(req.tail)), ("since", distilled.told(req.since)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_mongo_logs_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +280,7 @@ pub fn rebuild_mongo(req: RebuildMongoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.RebuildMongo", method: "Mongo/RebuildMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.rebuild"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => rebuild_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -302,6 +311,7 @@ pub fn reload_mongo(req: ReloadMongoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.ReloadMongo", method: "Mongo/ReloadMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.reload"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reload_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -332,6 +342,7 @@ pub fn save_mongo_environment(req: SaveMongoEnvironmentRequest) -> std.json.Valu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveMongoEnvironment", method: "Mongo/SaveMongoEnvironment", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.saveEnvironment"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_mongo_environment_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +373,7 @@ pub fn save_mongo_external_port(req: SaveMongoExternalPortRequest) -> std.json.V
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.SaveMongoExternalPort", method: "Mongo/SaveMongoExternalPort", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.saveExternalPort"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => save_mongo_external_port_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +422,7 @@ pub fn search_mongo(req: SearchMongoRequest) -> std.json.Value
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dokploy.SearchMongo", method: "Mongo/SearchMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.search"))] })
+    if distilled.Telemetry.verbose() { op.tell([("q", distilled.told(req.q)), ("name", distilled.told(req.name)), ("appName", distilled.told(req.app_name)), ("description", distilled.told(req.description)), ("projectId", distilled.told(req.project_id)), ("environmentId", distilled.told(req.environment_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -440,6 +453,7 @@ pub fn start_mongo(req: StartMongoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StartMongo", method: "Mongo/StartMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.start"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -469,6 +483,7 @@ pub fn stop_mongo(req: StopMongoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.StopMongo", method: "Mongo/StopMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -531,6 +546,7 @@ pub fn update_mongo(req: UpdateMongoRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dokploy.UpdateMongo", method: "Mongo/UpdateMongo", system: "dokploy-api", attributes: [("url.template", .Str("/mongo.update"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["databasePassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_mongo_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

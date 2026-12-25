@@ -42,6 +42,7 @@ pub fn create_configuration_manager(req: CreateConfigurationManagerInput) -> Cre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.CreateConfigurationManager", method: "SSMQuickSetup/CreateConfigurationManager", system: "aws-api", attributes: [("url.template", .Str("/configurationManager"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_manager_match(f) }, { res, mode => distilled.json_body<CreateConfigurationManagerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -81,6 +82,7 @@ pub fn delete_configuration_manager(req: DeleteConfigurationManagerInput) -> ()
     distilled.push_label(mut target, "ManagerArn", req.manager_arn)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.DeleteConfigurationManager", method: "SSMQuickSetup/DeleteConfigurationManager", system: "aws-api", attributes: [("url.template", .Str("/configurationManager/{ManagerArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagerArn", distilled.to_value(req.manager_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_manager_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -121,6 +123,7 @@ pub fn get_configuration(req: GetConfigurationInput) -> GetConfigurationOutput
     distilled.push_label(mut target, "ConfigurationId", req.configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.GetConfiguration", method: "SSMQuickSetup/GetConfiguration", system: "aws-api", attributes: [("url.template", .Str("/getConfiguration/{ConfigurationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationId", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_match(f) }, { res, mode => distilled.json_body<GetConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn get_configuration_manager(req: GetConfigurationManagerInput) -> GetConfig
     distilled.push_label(mut target, "ManagerArn", req.manager_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.GetConfigurationManager", method: "SSMQuickSetup/GetConfigurationManager", system: "aws-api", attributes: [("url.template", .Str("/configurationManager/{ManagerArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagerArn", distilled.to_value(req.manager_arn))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => get_configuration_manager_match(f) }, { res, mode => distilled.json_body<GetConfigurationManagerOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -197,6 +201,7 @@ pub fn get_service_settings(req: GetServiceSettingsRequest) -> GetServiceSetting
     let target: str = "/serviceSettings"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.GetServiceSettings", method: "SSMQuickSetup/GetServiceSettings", system: "aws-api", attributes: [("url.template", .Str("/serviceSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_settings_match(f) }, { res, mode => distilled.json_body<GetServiceSettingsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -240,6 +245,7 @@ pub fn list_configuration_managers(req: ListConfigurationManagersInput) -> ListC
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.ListConfigurationManagers", method: "SSMQuickSetup/ListConfigurationManagers", system: "aws-api", attributes: [("url.template", .Str("/listConfigurationManagers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configuration_managers_match(f) }, { res, mode => distilled.json_body<ListConfigurationManagersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -321,6 +327,7 @@ pub fn list_configurations(req: ListConfigurationsInput) -> ListConfigurationsOu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.ListConfigurations", method: "SSMQuickSetup/ListConfigurations", system: "aws-api", attributes: [("url.template", .Str("/listConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configurations_match(f) }, { res, mode => distilled.json_body<ListConfigurationsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -389,6 +396,7 @@ pub fn list_quick_setup_types(req: ListQuickSetupTypesRequest) -> ListQuickSetup
     let target: str = "/listQuickSetupTypes"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.ListQuickSetupTypes", method: "SSMQuickSetup/ListQuickSetupTypes", system: "aws-api", attributes: [("url.template", .Str("/listQuickSetupTypes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_quick_setup_types_match(f) }, { res, mode => distilled.json_body<ListQuickSetupTypesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -427,6 +435,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.ListTagsForResource", method: "SSMQuickSetup/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], ["Tags"], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -473,6 +482,7 @@ pub fn tag_resource(req: TagResourceInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.TagResource", method: "SSMQuickSetup/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], ["Tags"], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -514,6 +524,7 @@ pub fn untag_resource(req: UntagResourceInput) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.UntagResource", method: "SSMQuickSetup/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -565,6 +576,7 @@ pub fn update_configuration_definition(req: UpdateConfigurationDefinitionInput) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.UpdateConfigurationDefinition", method: "SSMQuickSetup/UpdateConfigurationDefinition", system: "aws-api", attributes: [("url.template", .Str("/configurationDefinition/{ManagerArn}/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagerArn", distilled.to_value(req.manager_arn)), ("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +624,7 @@ pub fn update_configuration_manager(req: UpdateConfigurationManagerInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.UpdateConfigurationManager", method: "SSMQuickSetup/UpdateConfigurationManager", system: "aws-api", attributes: [("url.template", .Str("/configurationManager/{ManagerArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ManagerArn", distilled.to_value(req.manager_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_manager_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +668,7 @@ pub fn update_service_settings(req: UpdateServiceSettingsInput) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSMQuickSetup.UpdateServiceSettings", method: "SSMQuickSetup/UpdateServiceSettings", system: "aws-api", attributes: [("url.template", .Str("/serviceSettings"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_settings_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -21,6 +21,7 @@ pub fn get_admin_batched_background_operation(req: GetAdminBatchedBackgroundOper
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/batched_background_operations/{id}"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.GetAdminBatchedBackgroundOperation", method: "GitLabBatchedBackgroundOperations/GetAdminBatchedBackgroundOperation", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("database", distilled.told(req.database))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBatchedBackgroundOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -41,6 +42,7 @@ pub fn get_admin_batched_background_operations(req: GetAdminBatchedBackgroundOpe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetAdminBatchedBackgroundOperations", method: "GitLabBatchedBackgroundOperations/GetAdminBatchedBackgroundOperations", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/admin/batched_background_operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("database", distilled.told(req.database)), ("job_class_name", distilled.told(req.job_class_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<Vec<APIEntitiesBatchedBackgroundOperation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -65,6 +67,7 @@ pub fn put_admin_batched_background_operation_restart(req: PutAdminBatchedBackgr
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/batched_background_operations/{id}/restart"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutAdminBatchedBackgroundOperationRestart", method: "GitLabBatchedBackgroundOperations/PutAdminBatchedBackgroundOperationRestart", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBatchedBackgroundOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -89,6 +92,7 @@ pub fn put_admin_batched_background_operation_stop(req: PutAdminBatchedBackgroun
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/admin/batched_background_operations/{id}/stop"))]
     distilled.set_fact(mut facts, "gitlab.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Gitlab.PutAdminBatchedBackgroundOperationStop", method: "GitLabBatchedBackgroundOperations/PutAdminBatchedBackgroundOperationStop", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesBatchedBackgroundOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

@@ -28,6 +28,7 @@ pub fn get_application_template(req: GetApplicationTemplateRequest) -> GetApplic
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetApplicationTemplate", method: "ApplicationTemplates/GetApplicationTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applicationTemplates/{applicationTemplateId}")), ("microsoft_graph.application_template_id", .Str(req.application_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationTemplateId", distilled.to_value(req.application_template_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetApplicationTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "ApplicationTemplates/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applicationTemplates/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -74,6 +76,7 @@ pub fn instantiate(req: InstantiateRequest) -> Option<ApplicationServicePrincipa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Instantiate", method: "ApplicationTemplates/Instantiate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applicationTemplates/{applicationTemplateId}/instantiate")), ("microsoft_graph.application_template_id", .Str(req.application_template_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("applicationTemplateId", distilled.to_value(req.application_template_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<ApplicationServicePrincipal>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -123,6 +126,7 @@ pub fn list_application_template(req: ListApplicationTemplateRequest) -> ListApp
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListApplicationTemplate", method: "ApplicationTemplates/ListApplicationTemplate", system: "microsoft-graph-api", attributes: [("url.template", .Str("/applicationTemplates"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListApplicationTemplateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

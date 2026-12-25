@@ -146,6 +146,7 @@ pub fn copy_files(req: CopyFilesRequest) -> File
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.CopyFiles", method: "drive/CopyFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/copy")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("visibility", distilled.told(req.visibility)), ("includeLabels", distilled.told(req.include_labels)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("timedTextTrackName", distilled.told(req.timed_text_track_name)), ("pinned", distilled.told(req.pinned)), ("convert", distilled.told(req.convert)), ("fileId", distilled.to_value(req.file_id)), ("ocr", distilled.told(req.ocr)), ("timedTextLanguage", distilled.told(req.timed_text_language)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("ocrLanguage", distilled.told(req.ocr_language))], ["authKey"], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => copy_files_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +184,7 @@ pub fn delete_children(req: DeleteChildrenRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeleteChildren", method: "drive/DeleteChildren", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{folderId}/children/{childId}")), ("gcp.child_id", .Str(req.child_id.clone())), ("gcp.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("childId", distilled.to_value(req.child_id)), ("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_children_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +219,7 @@ pub fn delete_comments(req: DeleteCommentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeleteComments", method: "drive/DeleteComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_comments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -256,6 +259,7 @@ pub fn delete_drives(req: DeleteDrivesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeleteDrives", method: "drive/DeleteDrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("drives/{driveId}")), ("gcp.drive_id", .Str(req.drive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("driveId", distilled.to_value(req.drive_id)), ("allowItemDeletion", distilled.told(req.allow_item_deletion)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_drives_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -299,6 +303,7 @@ pub fn delete_files(req: DeleteFilesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeleteFiles", method: "drive/DeleteFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("supportsAllDrives", distilled.told(req.supports_all_drives))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_files_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +341,7 @@ pub fn delete_parents(req: DeleteParentsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeleteParents", method: "drive/DeleteParents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/parents/{parentId}")), ("gcp.parent_id", .Str(req.parent_id.clone())), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parentId", distilled.to_value(req.parent_id)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_parents_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -384,6 +390,7 @@ pub fn delete_permissions(req: DeletePermissionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeletePermissions", method: "drive/DeletePermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/permissions/{permissionId}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.permission_id", .Str(req.permission_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("permissionId", distilled.to_value(req.permission_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("enforceExpansiveAccess", distilled.told(req.enforce_expansive_access)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_permissions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -421,6 +428,7 @@ pub fn delete_properties(req: DeletePropertiesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeleteProperties", method: "drive/DeleteProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/properties/{propertyKey}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("visibility", distilled.told(req.visibility)), ("fileId", distilled.to_value(req.file_id)), ("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_properties_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -457,6 +465,7 @@ pub fn delete_replies(req: DeleteRepliesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeleteReplies", method: "drive/DeleteReplies", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}/replies/{replyId}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone())), ("gcp.reply_id", .Str(req.reply_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("commentId", distilled.to_value(req.comment_id)), ("replyId", distilled.to_value(req.reply_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_replies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -493,6 +502,7 @@ pub fn delete_revisions(req: DeleteRevisionsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeleteRevisions", method: "drive/DeleteRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/revisions/{revisionId}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.revision_id", .Str(req.revision_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("revisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_revisions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +535,7 @@ pub fn delete_teamdrives(req: DeleteTeamdrivesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.DeleteTeamdrives", method: "drive/DeleteTeamdrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("teamdrives/{teamDriveId}")), ("gcp.team_drive_id", .Str(req.team_drive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("teamDriveId", distilled.to_value(req.team_drive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_teamdrives_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -562,6 +573,7 @@ pub fn empty_trash_files(req: EmptyTrashFilesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Drive.EmptyTrashFiles", method: "drive/EmptyTrashFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/trash"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("driveId", distilled.told(req.drive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => empty_trash_files_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -595,6 +607,7 @@ pub fn export_files(req: ExportFilesRequest) -> ()
     distilled.push_query(mut target, "mimeType", req.mime_type)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ExportFiles", method: "drive/ExportFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/export")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("mimeType", distilled.to_value(req.mime_type)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_files_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +641,7 @@ pub fn generate_cse_token_files(req: GenerateCseTokenFilesRequest) -> GenerateCs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GenerateCseTokenFiles", method: "drive/GenerateCseTokenFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/generateCseToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.told(req.file_id)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_cse_token_files_match(f) }, { res, mode => distilled.json_body<GenerateCseTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -664,6 +678,7 @@ pub fn generate_ids_files(req: GenerateIdsFilesRequest) -> GeneratedIds
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GenerateIdsFiles", method: "drive/GenerateIdsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/generateIds"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("type", distilled.told(req.r#type)), ("space", distilled.told(req.space))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_ids_files_match(f) }, { res, mode => distilled.json_body<GeneratedIds>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -700,6 +715,7 @@ pub fn get_about(req: GetAboutRequest) -> About
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetAbout", method: "drive/GetAbout", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("about"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxChangeIdCount", distilled.told(req.max_change_id_count)), ("startChangeId", distilled.told(req.start_change_id)), ("includeSubscribed", distilled.told(req.include_subscribed))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_about_match(f) }, { res, mode => distilled.json_body<About>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -728,6 +744,7 @@ pub fn get_apps(req: GetAppsRequest) -> App
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetApps", method: "drive/GetApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("apps/{appId}")), ("gcp.app_id", .Str(req.app_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("appId", distilled.to_value(req.app_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_apps_match(f) }, { res, mode => distilled.json_body<App>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -768,6 +785,7 @@ pub fn get_changes(req: GetChangesRequest) -> Change
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetChanges", method: "drive/GetChanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("changes/{changeId}")), ("gcp.change_id", .Str(req.change_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("teamDriveId", distilled.told(req.team_drive_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("driveId", distilled.told(req.drive_id)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("changeId", distilled.to_value(req.change_id))], [], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => get_changes_match(f) }, { res, mode => distilled.json_body<Change>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -798,6 +816,7 @@ pub fn get_children(req: GetChildrenRequest) -> ChildReference
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetChildren", method: "drive/GetChildren", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{folderId}/children/{childId}")), ("gcp.child_id", .Str(req.child_id.clone())), ("gcp.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("childId", distilled.to_value(req.child_id)), ("folderId", distilled.to_value(req.folder_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_children_match(f) }, { res, mode => distilled.json_body<ChildReference>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -831,6 +850,7 @@ pub fn get_comments(req: GetCommentsRequest) -> Comment
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetComments", method: "drive/GetComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}")), ("gcp.comment_id", .Str(req.comment_id.clone())), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("commentId", distilled.to_value(req.comment_id)), ("includeDeleted", distilled.told(req.include_deleted)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -862,6 +882,7 @@ pub fn get_drives(req: GetDrivesRequest) -> Drive
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetDrives", method: "drive/GetDrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("drives/{driveId}")), ("gcp.drive_id", .Str(req.drive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("driveId", distilled.to_value(req.drive_id)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_drives_match(f) }, { res, mode => distilled.json_body<Drive>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -919,6 +940,7 @@ pub fn get_files(req: GetFilesRequest) -> File
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetFiles", method: "drive/GetFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("projection", distilled.told(req.projection)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("includeLabels", distilled.told(req.include_labels)), ("acknowledgeAbuse", distilled.told(req.acknowledge_abuse)), ("updateViewedDate", distilled.told(req.update_viewed_date)), ("revisionId", distilled.told(req.revision_id)), ("fileId", distilled.to_value(req.file_id))], [], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => get_files_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -947,6 +969,7 @@ pub fn get_id_for_email_permissions(req: GetIdForEmailPermissionsRequest) -> Per
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetIdForEmailPermissions", method: "drive/GetIdForEmailPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("permissionIds/{email}")), ("gcp.email", .Str(req.email.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("email", distilled.to_value(req.email))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_id_for_email_permissions_match(f) }, { res, mode => distilled.json_body<PermissionId>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -977,6 +1000,7 @@ pub fn get_parents(req: GetParentsRequest) -> ParentReference
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetParents", method: "drive/GetParents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/parents/{parentId}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.parent_id", .Str(req.parent_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("parentId", distilled.to_value(req.parent_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_parents_match(f) }, { res, mode => distilled.json_body<ParentReference>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1016,6 +1040,7 @@ pub fn get_permissions(req: GetPermissionsRequest) -> Permission
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetPermissions", method: "drive/GetPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/permissions/{permissionId}")), ("gcp.permission_id", .Str(req.permission_id.clone())), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("permissionId", distilled.to_value(req.permission_id)), ("fileId", distilled.to_value(req.file_id)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access)), ("supportsTeamDrives", distilled.told(req.supports_team_drives))], [], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => get_permissions_match(f) }, { res, mode => distilled.json_body<Permission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1049,6 +1074,7 @@ pub fn get_properties(req: GetPropertiesRequest) -> Property
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetProperties", method: "drive/GetProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/properties/{propertyKey}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("propertyKey", distilled.to_value(req.property_key)), ("visibility", distilled.told(req.visibility))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_properties_match(f) }, { res, mode => distilled.json_body<Property>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1084,6 +1110,7 @@ pub fn get_replies(req: GetRepliesRequest) -> CommentReply
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetReplies", method: "drive/GetReplies", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}/replies/{replyId}")), ("gcp.reply_id", .Str(req.reply_id.clone())), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("replyId", distilled.to_value(req.reply_id)), ("fileId", distilled.to_value(req.file_id)), ("includeDeleted", distilled.told(req.include_deleted)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_replies_match(f) }, { res, mode => distilled.json_body<CommentReply>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1141,7 @@ pub fn get_revisions(req: GetRevisionsRequest) -> Revision
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetRevisions", method: "drive/GetRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/revisions/{revisionId}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.revision_id", .Str(req.revision_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("revisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_revisions_match(f) }, { res, mode => distilled.json_body<Revision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1153,6 +1181,7 @@ pub fn get_start_page_token_changes(req: GetStartPageTokenChangesRequest) -> Sta
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetStartPageTokenChanges", method: "drive/GetStartPageTokenChanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("changes/startPageToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("teamDriveId", distilled.told(req.team_drive_id)), ("driveId", distilled.told(req.drive_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("supportsAllDrives", distilled.told(req.supports_all_drives))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_start_page_token_changes_match(f) }, { res, mode => distilled.json_body<StartPageToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1184,6 +1213,7 @@ pub fn get_teamdrives(req: GetTeamdrivesRequest) -> TeamDrive
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.GetTeamdrives", method: "drive/GetTeamdrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("teamdrives/{teamDriveId}")), ("gcp.team_drive_id", .Str(req.team_drive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("teamDriveId", distilled.to_value(req.team_drive_id)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_teamdrives_match(f) }, { res, mode => distilled.json_body<TeamDrive>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1215,6 +1245,7 @@ pub fn hide_drives(req: HideDrivesRequest) -> Drive
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Drive.HideDrives", method: "drive/HideDrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("drives/{driveId}/hide")), ("gcp.drive_id", .Str(req.drive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("driveId", distilled.to_value(req.drive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hide_drives_match(f) }, { res, mode => distilled.json_body<Drive>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1297,7 @@ pub fn insert_children(req: InsertChildrenRequest) -> ChildReference
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.InsertChildren", method: "drive/InsertChildren", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{folderId}/children")), ("gcp.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("folderId", distilled.to_value(req.folder_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_children_match(f) }, { res, mode => distilled.json_body<ChildReference>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1318,6 +1350,7 @@ pub fn insert_comments(req: InsertCommentsRequest) -> Comment
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.InsertComments", method: "drive/InsertComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1367,6 +1400,7 @@ pub fn insert_drives(req: InsertDrivesRequest) -> Drive
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.InsertDrives", method: "drive/InsertDrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("drives"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_drives_match(f) }, { res, mode => distilled.json_body<Drive>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1536,6 +1570,7 @@ pub fn insert_files(req: InsertFilesRequest) -> File
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://www.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Drive.InsertFiles", method: "drive/InsertFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("timedTextTrackName", distilled.told(req.timed_text_track_name)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("pinned", distilled.told(req.pinned)), ("timedTextLanguage", distilled.told(req.timed_text_language)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("convert", distilled.told(req.convert)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("ocr", distilled.told(req.ocr)), ("ocrLanguage", distilled.told(req.ocr_language)), ("includeLabels", distilled.told(req.include_labels)), ("useContentAsIndexableText", distilled.told(req.use_content_as_indexable_text)), ("visibility", distilled.told(req.visibility))], ["authKey"], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => insert_files_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1683,6 +1718,7 @@ pub fn insert_files_open(req: InsertFilesRequest, file: distilled.SessionFile) -
     let media_target: str = "upload/drive/v2/files"
     call = distilled.open_session_call(mut to, call, media_target, "https://www.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Drive.InsertFiles", method: "drive/InsertFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("timedTextTrackName", distilled.told(req.timed_text_track_name)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("pinned", distilled.told(req.pinned)), ("timedTextLanguage", distilled.told(req.timed_text_language)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("convert", distilled.told(req.convert)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("ocr", distilled.told(req.ocr)), ("ocrLanguage", distilled.told(req.ocr_language)), ("includeLabels", distilled.told(req.include_labels)), ("useContentAsIndexableText", distilled.told(req.use_content_as_indexable_text)), ("visibility", distilled.told(req.visibility))], ["authKey"], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => insert_files_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1752,6 +1788,7 @@ pub fn insert_parents(req: InsertParentsRequest) -> ParentReference
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.InsertParents", method: "drive/InsertParents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/parents")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("supportsAllDrives", distilled.told(req.supports_all_drives))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_parents_match(f) }, { res, mode => distilled.json_body<ParentReference>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1874,7 @@ pub fn insert_permissions(req: InsertPermissionsRequest) -> Permission
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.InsertPermissions", method: "drive/InsertPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/permissions")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("enforceExpansiveAccess", distilled.told(req.enforce_expansive_access)), ("emailMessage", distilled.told(req.email_message)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("fileId", distilled.to_value(req.file_id)), ("sendNotificationEmails", distilled.told(req.send_notification_emails)), ("moveToNewOwnersRoot", distilled.told(req.move_to_new_owners_root)), ("supportsAllDrives", distilled.told(req.supports_all_drives))], ["authKey"], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => insert_permissions_match(f) }, { res, mode => distilled.json_body<Permission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1881,6 +1919,7 @@ pub fn insert_properties(req: InsertPropertiesRequest) -> Property
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.InsertProperties", method: "drive/InsertProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/properties")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_properties_match(f) }, { res, mode => distilled.json_body<Property>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1930,6 +1969,7 @@ pub fn insert_replies(req: InsertRepliesRequest) -> CommentReply
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.InsertReplies", method: "drive/InsertReplies", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}/replies")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_replies_match(f) }, { res, mode => distilled.json_body<CommentReply>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1978,6 +2018,7 @@ pub fn insert_teamdrives(req: InsertTeamdrivesRequest) -> TeamDrive
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.InsertTeamdrives", method: "drive/InsertTeamdrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("teamdrives"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.to_value(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => insert_teamdrives_match(f) }, { res, mode => distilled.json_body<TeamDrive>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2016,6 +2057,7 @@ pub fn list_apps(req: ListAppsRequest) -> AppList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListApps", method: "drive/ListApps", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("apps"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("languageCode", distilled.told(req.language_code)), ("appFilterMimeTypes", distilled.told(req.app_filter_mime_types)), ("appFilterExtensions", distilled.told(req.app_filter_extensions))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_apps_match(f) }, { res, mode => distilled.json_body<AppList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2088,6 +2130,7 @@ pub fn list_changes(req: ListChangesRequest) -> ChangeList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListChanges", method: "drive/ListChanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("changes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("maxResults", distilled.told(req.max_results)), ("startChangeId", distilled.told(req.start_change_id)), ("includeSubscribed", distilled.told(req.include_subscribed)), ("includeItemsFromAllDrives", distilled.told(req.include_items_from_all_drives)), ("includeTeamDriveItems", distilled.told(req.include_team_drive_items)), ("includeLabels", distilled.told(req.include_labels)), ("pageToken", distilled.told(req.page_token)), ("includeCorpusRemovals", distilled.told(req.include_corpus_removals)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("teamDriveId", distilled.told(req.team_drive_id)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("includeDeleted", distilled.told(req.include_deleted)), ("spaces", distilled.told(req.spaces)), ("driveId", distilled.told(req.drive_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives))], [], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => list_changes_match(f) }, { res, mode => distilled.json_body<ChangeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2163,6 +2206,7 @@ pub fn list_children(req: ListChildrenRequest) -> ChildList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListChildren", method: "drive/ListChildren", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{folderId}/children")), ("gcp.folder_id", .Str(req.folder_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("folderId", distilled.to_value(req.folder_id)), ("q", distilled.told(req.q)), ("maxResults", distilled.told(req.max_results)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_children_match(f) }, { res, mode => distilled.json_body<ChildList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2238,6 +2282,7 @@ pub fn list_comments(req: ListCommentsRequest) -> CommentList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListComments", method: "drive/ListComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("includeDeleted", distilled.told(req.include_deleted)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("updatedMin", distilled.told(req.updated_min))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_comments_match(f) }, { res, mode => distilled.json_body<CommentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2313,6 +2358,7 @@ pub fn list_drives(req: ListDrivesRequest) -> DriveList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListDrives", method: "drive/ListDrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("drives"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access)), ("maxResults", distilled.told(req.max_results)), ("q", distilled.told(req.q)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_drives_match(f) }, { res, mode => distilled.json_body<DriveList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2427,6 +2473,7 @@ pub fn list_files(req: ListFilesRequest) -> FileList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListFiles", method: "drive/ListFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("corpus", distilled.told(req.corpus)), ("teamDriveId", distilled.told(req.team_drive_id)), ("corpora", distilled.told(req.corpora)), ("orderBy", distilled.told(req.order_by)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("driveId", distilled.told(req.drive_id)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("projection", distilled.told(req.projection)), ("includeLabels", distilled.told(req.include_labels)), ("maxResults", distilled.told(req.max_results)), ("q", distilled.told(req.q)), ("spaces", distilled.told(req.spaces)), ("includeTeamDriveItems", distilled.told(req.include_team_drive_items)), ("pageToken", distilled.told(req.page_token)), ("includeItemsFromAllDrives", distilled.told(req.include_items_from_all_drives))], [], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => list_files_match(f) }, { res, mode => distilled.json_body<FileList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2496,6 +2543,7 @@ pub fn list_labels_files(req: ListLabelsFilesRequest) -> LabelList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListLabelsFiles", method: "drive/ListLabelsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/listLabels")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_labels_files_match(f) }, { res, mode => distilled.json_body<LabelList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2559,6 +2607,7 @@ pub fn list_parents(req: ListParentsRequest) -> ParentList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListParents", method: "drive/ListParents", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/parents")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_parents_match(f) }, { res, mode => distilled.json_body<ParentList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2606,6 +2655,7 @@ pub fn list_permissions(req: ListPermissionsRequest) -> PermissionList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListPermissions", method: "drive/ListPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/permissions")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("fileId", distilled.to_value(req.file_id)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("maxResults", distilled.told(req.max_results)), ("supportsTeamDrives", distilled.told(req.supports_team_drives))], [], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => list_permissions_match(f) }, { res, mode => distilled.json_body<PermissionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2669,6 +2719,7 @@ pub fn list_properties(req: ListPropertiesRequest) -> PropertyList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListProperties", method: "drive/ListProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/properties")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_properties_match(f) }, { res, mode => distilled.json_body<PropertyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2709,6 +2760,7 @@ pub fn list_replies(req: ListRepliesRequest) -> CommentReplyList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListReplies", method: "drive/ListReplies", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}/replies")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeDeleted", distilled.told(req.include_deleted)), ("maxResults", distilled.told(req.max_results)), ("fileId", distilled.to_value(req.file_id)), ("pageToken", distilled.told(req.page_token)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_replies_match(f) }, { res, mode => distilled.json_body<CommentReplyList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2782,6 +2834,7 @@ pub fn list_revisions(req: ListRevisionsRequest) -> RevisionList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListRevisions", method: "drive/ListRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/revisions")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_revisions_match(f) }, { res, mode => distilled.json_body<RevisionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2855,6 +2908,7 @@ pub fn list_teamdrives(req: ListTeamdrivesRequest) -> TeamDriveList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Drive.ListTeamdrives", method: "drive/ListTeamdrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("teamdrives"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access)), ("q", distilled.told(req.q))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_teamdrives_match(f) }, { res, mode => distilled.json_body<TeamDriveList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2928,6 +2982,7 @@ pub fn modify_labels_files(req: ModifyLabelsFilesRequest) -> ModifyLabelsRespons
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.ModifyLabelsFiles", method: "drive/ModifyLabelsFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/modifyLabels")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_labels_files_match(f) }, { res, mode => distilled.json_body<ModifyLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2980,6 +3035,7 @@ pub fn patch_comments(req: PatchCommentsRequest) -> Comment
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Drive.PatchComments", method: "drive/PatchComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3150,6 +3206,7 @@ pub fn patch_files(req: PatchFilesRequest) -> File
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Drive.PatchFiles", method: "drive/PatchFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ocrLanguage", distilled.told(req.ocr_language)), ("timedTextTrackName", distilled.told(req.timed_text_track_name)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("convert", distilled.told(req.convert)), ("includeLabels", distilled.told(req.include_labels)), ("updateViewedDate", distilled.told(req.update_viewed_date)), ("timedTextLanguage", distilled.told(req.timed_text_language)), ("addParents", distilled.told(req.add_parents)), ("setModifiedDate", distilled.told(req.set_modified_date)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("ocr", distilled.told(req.ocr)), ("modifiedDateBehavior", distilled.told(req.modified_date_behavior)), ("newRevision", distilled.told(req.new_revision)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("pinned", distilled.told(req.pinned)), ("fileId", distilled.to_value(req.file_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("removeParents", distilled.told(req.remove_parents)), ("useContentAsIndexableText", distilled.told(req.use_content_as_indexable_text))], ["authKey"], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => patch_files_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3230,6 +3287,7 @@ pub fn patch_permissions(req: PatchPermissionsRequest) -> Permission
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Drive.PatchPermissions", method: "drive/PatchPermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/permissions/{permissionId}")), ("gcp.permission_id", .Str(req.permission_id.clone())), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("permissionId", distilled.to_value(req.permission_id)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access)), ("transferOwnership", distilled.told(req.transfer_ownership)), ("enforceExpansiveAccess", distilled.told(req.enforce_expansive_access)), ("fileId", distilled.to_value(req.file_id)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("removeExpiration", distilled.told(req.remove_expiration))], ["authKey"], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => patch_permissions_match(f) }, { res, mode => distilled.json_body<Permission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3277,6 +3335,7 @@ pub fn patch_properties(req: PatchPropertiesRequest) -> Property
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Drive.PatchProperties", method: "drive/PatchProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/properties/{propertyKey}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.property_key", .Str(req.property_key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("visibility", distilled.told(req.visibility)), ("fileId", distilled.to_value(req.file_id)), ("propertyKey", distilled.to_value(req.property_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_properties_match(f) }, { res, mode => distilled.json_body<Property>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3326,6 +3385,7 @@ pub fn patch_replies(req: PatchRepliesRequest) -> CommentReply
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Drive.PatchReplies", method: "drive/PatchReplies", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}/replies/{replyId}")), ("gcp.reply_id", .Str(req.reply_id.clone())), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("replyId", distilled.to_value(req.reply_id)), ("fileId", distilled.to_value(req.file_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_replies_match(f) }, { res, mode => distilled.json_body<CommentReply>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3383,6 +3443,7 @@ pub fn patch_revisions(req: PatchRevisionsRequest) -> Revision
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Drive.PatchRevisions", method: "drive/PatchRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/revisions/{revisionId}")), ("gcp.revision_id", .Str(req.revision_id.clone())), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("revisionId", distilled.to_value(req.revision_id)), ("fileId", distilled.to_value(req.file_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_revisions_match(f) }, { res, mode => distilled.json_body<Revision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3429,6 +3490,7 @@ pub fn stop_channels(req: StopChannelsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.StopChannels", method: "drive/StopChannels", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("channels/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields))], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => stop_channels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3474,6 +3536,7 @@ pub fn touch_files(req: TouchFilesRequest) -> File
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Drive.TouchFiles", method: "drive/TouchFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/touch")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeLabels", distilled.told(req.include_labels)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("fileId", distilled.to_value(req.file_id))], [], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => touch_files_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3520,6 +3583,7 @@ pub fn trash_files(req: TrashFilesRequest) -> File
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Drive.TrashFiles", method: "drive/TrashFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/trash")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("fileId", distilled.to_value(req.file_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("includeLabels", distilled.told(req.include_labels))], [], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => trash_files_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3553,6 +3617,7 @@ pub fn unhide_drives(req: UnhideDrivesRequest) -> Drive
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Drive.UnhideDrives", method: "drive/UnhideDrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("drives/{driveId}/unhide")), ("gcp.drive_id", .Str(req.drive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("driveId", distilled.to_value(req.drive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => unhide_drives_match(f) }, { res, mode => distilled.json_body<Drive>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3599,6 +3664,7 @@ pub fn untrash_files(req: UntrashFilesRequest) -> File
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Drive.UntrashFiles", method: "drive/UntrashFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/untrash")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("includeLabels", distilled.told(req.include_labels)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("supportsAllDrives", distilled.told(req.supports_all_drives))], [], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => untrash_files_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3651,6 +3717,7 @@ pub fn update_comments(req: UpdateCommentsRequest) -> Comment
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Drive.UpdateComments", method: "drive/UpdateComments", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_comments_match(f) }, { res, mode => distilled.json_body<Comment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3703,6 +3770,7 @@ pub fn update_drives(req: UpdateDrivesRequest) -> Drive
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Drive.UpdateDrives", method: "drive/UpdateDrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("drives/{driveId}")), ("gcp.drive_id", .Str(req.drive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("driveId", distilled.to_value(req.drive_id)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_drives_match(f) }, { res, mode => distilled.json_body<Drive>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3885,6 +3953,7 @@ pub fn update_files(req: UpdateFilesRequest) -> File
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://www.googleapis.com/", resumable: true, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Drive.UpdateFiles", method: "drive/UpdateFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("setModifiedDate", distilled.told(req.set_modified_date)), ("updateViewedDate", distilled.told(req.update_viewed_date)), ("includeLabels", distilled.told(req.include_labels)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("addParents", distilled.told(req.add_parents)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("fileId", distilled.to_value(req.file_id)), ("timedTextLanguage", distilled.told(req.timed_text_language)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("pinned", distilled.told(req.pinned)), ("convert", distilled.told(req.convert)), ("ocrLanguage", distilled.told(req.ocr_language)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("modifiedDateBehavior", distilled.told(req.modified_date_behavior)), ("ocr", distilled.told(req.ocr)), ("timedTextTrackName", distilled.told(req.timed_text_track_name)), ("useContentAsIndexableText", distilled.told(req.use_content_as_indexable_text)), ("removeParents", distilled.told(req.remove_parents)), ("newRevision", distilled.told(req.new_revision))], ["authKey"], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => update_files_match(f) }, { res, mode => distilled.json_body<File>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4049,6 +4118,7 @@ pub fn update_files_open(req: UpdateFilesRequest, file: distilled.SessionFile) -
     distilled.push_label(mut media_target, "fileId", req.file_id)?
     call = distilled.open_session_call(mut to, call, media_target, "https://www.googleapis.com/", file)
     let op = described(distilled.Operation { name: "Drive.UpdateFiles", method: "drive/UpdateFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("setModifiedDate", distilled.told(req.set_modified_date)), ("updateViewedDate", distilled.told(req.update_viewed_date)), ("includeLabels", distilled.told(req.include_labels)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("addParents", distilled.told(req.add_parents)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("fileId", distilled.to_value(req.file_id)), ("timedTextLanguage", distilled.told(req.timed_text_language)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("pinned", distilled.told(req.pinned)), ("convert", distilled.told(req.convert)), ("ocrLanguage", distilled.told(req.ocr_language)), ("enforceSingleParent", distilled.told(req.enforce_single_parent)), ("modifiedDateBehavior", distilled.told(req.modified_date_behavior)), ("ocr", distilled.told(req.ocr)), ("timedTextTrackName", distilled.told(req.timed_text_track_name)), ("useContentAsIndexableText", distilled.told(req.use_content_as_indexable_text)), ("removeParents", distilled.told(req.remove_parents)), ("newRevision", distilled.told(req.new_revision))], ["authKey"], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => update_files_match(f) }, { res, _ => distilled.opened_session(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4146,6 +4216,7 @@ pub fn update_permissions(req: UpdatePermissionsRequest) -> Permission
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Drive.UpdatePermissions", method: "drive/UpdatePermissions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/permissions/{permissionId}")), ("gcp.permission_id", .Str(req.permission_id.clone())), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access)), ("transferOwnership", distilled.told(req.transfer_ownership)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("permissionId", distilled.to_value(req.permission_id)), ("enforceExpansiveAccess", distilled.told(req.enforce_expansive_access)), ("fileId", distilled.to_value(req.file_id)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("removeExpiration", distilled.told(req.remove_expiration))], ["authKey"], ["authKey"], []) }
     match move distilled.execute(op, to, call, { f => update_permissions_match(f) }, { res, mode => distilled.json_body<Permission>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4193,6 +4264,7 @@ pub fn update_properties(req: UpdatePropertiesRequest) -> Property
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Drive.UpdateProperties", method: "drive/UpdateProperties", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/properties/{propertyKey}")), ("gcp.property_key", .Str(req.property_key.clone())), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("propertyKey", distilled.to_value(req.property_key)), ("fileId", distilled.to_value(req.file_id)), ("visibility", distilled.told(req.visibility))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_properties_match(f) }, { res, mode => distilled.json_body<Property>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4242,6 +4314,7 @@ pub fn update_replies(req: UpdateRepliesRequest) -> CommentReply
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Drive.UpdateReplies", method: "drive/UpdateReplies", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/comments/{commentId}/replies/{replyId}")), ("gcp.comment_id", .Str(req.comment_id.clone())), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.reply_id", .Str(req.reply_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("commentId", distilled.to_value(req.comment_id)), ("fileId", distilled.to_value(req.file_id)), ("replyId", distilled.to_value(req.reply_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_replies_match(f) }, { res, mode => distilled.json_body<CommentReply>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4299,6 +4372,7 @@ pub fn update_revisions(req: UpdateRevisionsRequest) -> Revision
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Drive.UpdateRevisions", method: "drive/UpdateRevisions", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/revisions/{revisionId}")), ("gcp.file_id", .Str(req.file_id.clone())), ("gcp.revision_id", .Str(req.revision_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("fileId", distilled.to_value(req.file_id)), ("revisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_revisions_match(f) }, { res, mode => distilled.json_body<Revision>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4350,6 +4424,7 @@ pub fn update_teamdrives(req: UpdateTeamdrivesRequest) -> TeamDrive
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Drive.UpdateTeamdrives", method: "drive/UpdateTeamdrives", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("teamdrives/{teamDriveId}")), ("gcp.team_drive_id", .Str(req.team_drive_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("useDomainAdminAccess", distilled.told(req.use_domain_admin_access)), ("teamDriveId", distilled.to_value(req.team_drive_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_teamdrives_match(f) }, { res, mode => distilled.json_body<TeamDrive>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4441,6 +4516,7 @@ pub fn watch_changes(req: WatchChangesRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.WatchChanges", method: "drive/WatchChanges", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("changes/watch"))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("includeLabels", distilled.told(req.include_labels)), ("includeDeleted", distilled.told(req.include_deleted)), ("startChangeId", distilled.told(req.start_change_id)), ("pageToken", distilled.told(req.page_token)), ("maxResults", distilled.told(req.max_results)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("spaces", distilled.told(req.spaces)), ("driveId", distilled.told(req.drive_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("teamDriveId", distilled.told(req.team_drive_id)), ("includeTeamDriveItems", distilled.told(req.include_team_drive_items)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("includeCorpusRemovals", distilled.told(req.include_corpus_removals)), ("includeItemsFromAllDrives", distilled.told(req.include_items_from_all_drives)), ("includeSubscribed", distilled.told(req.include_subscribed))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => watch_changes_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4513,6 +4589,7 @@ pub fn watch_files(req: WatchFilesRequest) -> Channel
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Drive.WatchFiles", method: "drive/WatchFiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("www")), ("url.template", .Str("files/{fileId}/watch")), ("gcp.file_id", .Str(req.file_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("supportsAllDrives", distilled.told(req.supports_all_drives)), ("includePermissionsForView", distilled.told(req.include_permissions_for_view)), ("updateViewedDate", distilled.told(req.update_viewed_date)), ("acknowledgeAbuse", distilled.told(req.acknowledge_abuse)), ("fileId", distilled.to_value(req.file_id)), ("revisionId", distilled.told(req.revision_id)), ("supportsTeamDrives", distilled.told(req.supports_team_drives)), ("projection", distilled.told(req.projection)), ("includeLabels", distilled.told(req.include_labels))], ["token"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => watch_files_match(f) }, { res, mode => distilled.json_body<Channel>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

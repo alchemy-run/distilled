@@ -42,6 +42,7 @@ pub fn associate_aws_account_with_partner_account(req: AssociateAwsAccountWithPa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.AssociateAwsAccountWithPartnerAccount", method: "IoTWireless/AssociateAwsAccountWithPartnerAccount", system: "aws-api", attributes: [("url.template", .Str("/partner-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AppServerPrivateKey"], ["AppServerPrivateKey"], []) }
     match move distilled.execute(op, to, call, { f => associate_aws_account_with_partner_account_match(f) }, { res, mode => distilled.json_body<AssociateAwsAccountWithPartnerAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -89,6 +90,7 @@ pub fn associate_multicast_group_with_fuota_task(req: AssociateMulticastGroupWit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.AssociateMulticastGroupWithFuotaTask", method: "IoTWireless/AssociateMulticastGroupWithFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks/{Id}/multicast-group"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_multicast_group_with_fuota_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -136,6 +138,7 @@ pub fn associate_wireless_device_with_fuota_task(req: AssociateWirelessDeviceWit
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.AssociateWirelessDeviceWithFuotaTask", method: "IoTWireless/AssociateWirelessDeviceWithFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks/{Id}/wireless-device"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_wireless_device_with_fuota_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +186,7 @@ pub fn associate_wireless_device_with_multicast_group(req: AssociateWirelessDevi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.AssociateWirelessDeviceWithMulticastGroup", method: "IoTWireless/AssociateWirelessDeviceWithMulticastGroup", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}/wireless-device"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_wireless_device_with_multicast_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +234,7 @@ pub fn associate_wireless_device_with_thing(req: AssociateWirelessDeviceWithThin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.AssociateWirelessDeviceWithThing", method: "IoTWireless/AssociateWirelessDeviceWithThing", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Id}/thing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_wireless_device_with_thing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -277,6 +282,7 @@ pub fn associate_wireless_gateway_with_certificate(req: AssociateWirelessGateway
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.AssociateWirelessGatewayWithCertificate", method: "IoTWireless/AssociateWirelessGatewayWithCertificate", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}/certificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_wireless_gateway_with_certificate_match(f) }, { res, mode => distilled.json_body<AssociateWirelessGatewayWithCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -324,6 +330,7 @@ pub fn associate_wireless_gateway_with_thing(req: AssociateWirelessGatewayWithTh
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.AssociateWirelessGatewayWithThing", method: "IoTWireless/AssociateWirelessGatewayWithThing", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}/thing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_wireless_gateway_with_thing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +372,7 @@ pub fn cancel_multicast_group_session(req: CancelMulticastGroupSessionRequest) -
     target.push("/session")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CancelMulticastGroupSession", method: "IoTWireless/CancelMulticastGroupSession", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_multicast_group_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -417,6 +425,7 @@ pub fn create_destination(req: CreateDestinationRequest) -> CreateDestinationRes
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateDestination", method: "IoTWireless/CreateDestination", system: "aws-api", attributes: [("url.template", .Str("/destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_destination_match(f) }, { res, mode => distilled.json_body<CreateDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +474,7 @@ pub fn create_device_profile(req: CreateDeviceProfileRequest) -> CreateDevicePro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateDeviceProfile", method: "IoTWireless/CreateDeviceProfile", system: "aws-api", attributes: [("url.template", .Str("/device-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_device_profile_match(f) }, { res, mode => distilled.json_body<CreateDeviceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -520,6 +530,7 @@ pub fn create_fuota_task(req: CreateFuotaTaskRequest) -> CreateFuotaTaskResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateFuotaTask", method: "IoTWireless/CreateFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_fuota_task_match(f) }, { res, mode => distilled.json_body<CreateFuotaTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -570,6 +581,7 @@ pub fn create_multicast_group(req: CreateMulticastGroupRequest) -> CreateMultica
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateMulticastGroup", method: "IoTWireless/CreateMulticastGroup", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_multicast_group_match(f) }, { res, mode => distilled.json_body<CreateMulticastGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -623,6 +635,7 @@ pub fn create_network_analyzer_configuration(req: CreateNetworkAnalyzerConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateNetworkAnalyzerConfiguration", method: "IoTWireless/CreateNetworkAnalyzerConfiguration", system: "aws-api", attributes: [("url.template", .Str("/network-analyzer-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_network_analyzer_configuration_match(f) }, { res, mode => distilled.json_body<CreateNetworkAnalyzerConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -670,6 +683,7 @@ pub fn create_service_profile(req: CreateServiceProfileRequest) -> CreateService
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateServiceProfile", method: "IoTWireless/CreateServiceProfile", system: "aws-api", attributes: [("url.template", .Str("/service-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_profile_match(f) }, { res, mode => distilled.json_body<CreateServiceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -723,6 +737,7 @@ pub fn create_wireless_device(req: CreateWirelessDeviceRequest) -> CreateWireles
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateWirelessDevice", method: "IoTWireless/CreateWirelessDevice", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["AppKey", "AppSKey", "FNwkSIntKey", "GenAppKey", "NwkKey", "NwkSEncKey", "NwkSKey", "SNwkSIntKey"], [], []) }
     match move distilled.execute(op, to, call, { f => create_wireless_device_match(f) }, { res, mode => distilled.json_body<CreateWirelessDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -776,6 +791,7 @@ pub fn create_wireless_gateway(req: CreateWirelessGatewayRequest) -> CreateWirel
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateWirelessGateway", method: "IoTWireless/CreateWirelessGateway", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_wireless_gateway_match(f) }, { res, mode => distilled.json_body<CreateWirelessGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -822,6 +838,7 @@ pub fn create_wireless_gateway_task(req: CreateWirelessGatewayTaskRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateWirelessGatewayTask", method: "IoTWireless/CreateWirelessGatewayTask", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_wireless_gateway_task_match(f) }, { res, mode => distilled.json_body<CreateWirelessGatewayTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +889,7 @@ pub fn create_wireless_gateway_task_definition(req: CreateWirelessGatewayTaskDef
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.CreateWirelessGatewayTaskDefinition", method: "IoTWireless/CreateWirelessGatewayTaskDefinition", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateway-task-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_wireless_gateway_task_definition_match(f) }, { res, mode => distilled.json_body<CreateWirelessGatewayTaskDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +930,7 @@ pub fn delete_destination(req: DeleteDestinationRequest) -> ()
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteDestination", method: "IoTWireless/DeleteDestination", system: "aws-api", attributes: [("url.template", .Str("/destinations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -952,6 +971,7 @@ pub fn delete_device_profile(req: DeleteDeviceProfileRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteDeviceProfile", method: "IoTWireless/DeleteDeviceProfile", system: "aws-api", attributes: [("url.template", .Str("/device-profiles/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_device_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -990,6 +1010,7 @@ pub fn delete_fuota_task(req: DeleteFuotaTaskRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteFuotaTask", method: "IoTWireless/DeleteFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_fuota_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1050,7 @@ pub fn delete_multicast_group(req: DeleteMulticastGroupRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteMulticastGroup", method: "IoTWireless/DeleteMulticastGroup", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_multicast_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1069,6 +1091,7 @@ pub fn delete_network_analyzer_configuration(req: DeleteNetworkAnalyzerConfigura
     distilled.push_label(mut target, "ConfigurationName", req.configuration_name)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteNetworkAnalyzerConfiguration", method: "IoTWireless/DeleteNetworkAnalyzerConfiguration", system: "aws-api", attributes: [("url.template", .Str("/network-analyzer-configurations/{ConfigurationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationName", distilled.to_value(req.configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_network_analyzer_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1112,6 +1135,7 @@ pub fn delete_queued_messages(req: DeleteQueuedMessagesRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteQueuedMessages", method: "IoTWireless/DeleteQueuedMessages", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Id}/data"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("messageId", distilled.to_value(req.message_id)), ("WirelessDeviceType", distilled.told(req.wireless_device_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_queued_messages_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1151,6 +1175,7 @@ pub fn delete_service_profile(req: DeleteServiceProfileRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteServiceProfile", method: "IoTWireless/DeleteServiceProfile", system: "aws-api", attributes: [("url.template", .Str("/service-profiles/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_profile_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1189,6 +1214,7 @@ pub fn delete_wireless_device(req: DeleteWirelessDeviceRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteWirelessDevice", method: "IoTWireless/DeleteWirelessDevice", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_wireless_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1228,6 +1254,7 @@ pub fn delete_wireless_device_import_task(req: DeleteWirelessDeviceImportTaskReq
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteWirelessDeviceImportTask", method: "IoTWireless/DeleteWirelessDeviceImportTask", system: "aws-api", attributes: [("url.template", .Str("/wireless_device_import_task/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_wireless_device_import_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1271,6 +1298,7 @@ pub fn delete_wireless_gateway(req: DeleteWirelessGatewayRequest) -> ()
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteWirelessGateway", method: "IoTWireless/DeleteWirelessGateway", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_wireless_gateway_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1309,6 +1337,7 @@ pub fn delete_wireless_gateway_task(req: DeleteWirelessGatewayTaskRequest) -> ()
     target.push("/tasks")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteWirelessGatewayTask", method: "IoTWireless/DeleteWirelessGatewayTask", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_wireless_gateway_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1376,7 @@ pub fn delete_wireless_gateway_task_definition(req: DeleteWirelessGatewayTaskDef
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeleteWirelessGatewayTaskDefinition", method: "IoTWireless/DeleteWirelessGatewayTaskDefinition", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateway-task-definitions/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_wireless_gateway_task_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1416,7 @@ pub fn deregister_wireless_device(req: DeregisterWirelessDeviceRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Patch, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DeregisterWirelessDevice", method: "IoTWireless/DeregisterWirelessDevice", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Identifier}/deregister"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("WirelessDeviceType", distilled.told(req.wireless_device_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_wireless_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1423,6 +1454,7 @@ pub fn disassociate_aws_account_from_partner_account(req: DisassociateAwsAccount
     distilled.push_query(mut target, "partnerType", req.partner_type.to_str())
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DisassociateAwsAccountFromPartnerAccount", method: "IoTWireless/DisassociateAwsAccountFromPartnerAccount", system: "aws-api", attributes: [("url.template", .Str("/partner-accounts/{PartnerAccountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PartnerAccountId", distilled.to_value(req.partner_account_id)), ("partnerType", distilled.to_value(req.partner_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_aws_account_from_partner_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1493,7 @@ pub fn disassociate_multicast_group_from_fuota_task(req: DisassociateMulticastGr
     distilled.push_label(mut target, "MulticastGroupId", req.multicast_group_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DisassociateMulticastGroupFromFuotaTask", method: "IoTWireless/DisassociateMulticastGroupFromFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks/{Id}/multicast-groups/{MulticastGroupId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("MulticastGroupId", distilled.to_value(req.multicast_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_multicast_group_from_fuota_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1502,6 +1535,7 @@ pub fn disassociate_wireless_device_from_fuota_task(req: DisassociateWirelessDev
     distilled.push_label(mut target, "WirelessDeviceId", req.wireless_device_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DisassociateWirelessDeviceFromFuotaTask", method: "IoTWireless/DisassociateWirelessDeviceFromFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks/{Id}/wireless-devices/{WirelessDeviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("WirelessDeviceId", distilled.to_value(req.wireless_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_wireless_device_from_fuota_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1542,6 +1576,7 @@ pub fn disassociate_wireless_device_from_multicast_group(req: DisassociateWirele
     distilled.push_label(mut target, "WirelessDeviceId", req.wireless_device_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DisassociateWirelessDeviceFromMulticastGroup", method: "IoTWireless/DisassociateWirelessDeviceFromMulticastGroup", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}/wireless-devices/{WirelessDeviceId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("WirelessDeviceId", distilled.to_value(req.wireless_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_wireless_device_from_multicast_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1582,6 +1617,7 @@ pub fn disassociate_wireless_device_from_thing(req: DisassociateWirelessDeviceFr
     target.push("/thing")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DisassociateWirelessDeviceFromThing", method: "IoTWireless/DisassociateWirelessDeviceFromThing", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Id}/thing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_wireless_device_from_thing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1621,6 +1657,7 @@ pub fn disassociate_wireless_gateway_from_certificate(req: DisassociateWirelessG
     target.push("/certificate")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DisassociateWirelessGatewayFromCertificate", method: "IoTWireless/DisassociateWirelessGatewayFromCertificate", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}/certificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_wireless_gateway_from_certificate_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1661,6 +1698,7 @@ pub fn disassociate_wireless_gateway_from_thing(req: DisassociateWirelessGateway
     target.push("/thing")
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.DisassociateWirelessGatewayFromThing", method: "IoTWireless/DisassociateWirelessGatewayFromThing", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}/thing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_wireless_gateway_from_thing_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1699,6 +1737,7 @@ pub fn get_destination(req: GetDestinationRequest) -> GetDestinationResponse
     distilled.push_label(mut target, "Name", req.name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetDestination", method: "IoTWireless/GetDestination", system: "aws-api", attributes: [("url.template", .Str("/destinations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_destination_match(f) }, { res, mode => distilled.json_body<GetDestinationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1736,6 +1775,7 @@ pub fn get_device_profile(req: GetDeviceProfileRequest) -> GetDeviceProfileRespo
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetDeviceProfile", method: "IoTWireless/GetDeviceProfile", system: "aws-api", attributes: [("url.template", .Str("/device-profiles/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], ["ApplicationServerPublicKey"], []) }
     match move distilled.execute(op, to, call, { f => get_device_profile_match(f) }, { res, mode => distilled.json_body<GetDeviceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1768,6 +1808,7 @@ pub fn get_event_configuration_by_resource_types(req: GetEventConfigurationByRes
     let target: str = "/event-configurations-resource-types"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetEventConfigurationByResourceTypes", method: "IoTWireless/GetEventConfigurationByResourceTypes", system: "aws-api", attributes: [("url.template", .Str("/event-configurations-resource-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_configuration_by_resource_types_match(f) }, { res, mode => distilled.json_body<GetEventConfigurationByResourceTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1803,6 +1844,7 @@ pub fn get_fuota_task(req: GetFuotaTaskRequest) -> GetFuotaTaskResponse
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetFuotaTask", method: "IoTWireless/GetFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_fuota_task_match(f) }, { res, mode => distilled.json_body<GetFuotaTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1841,6 +1883,7 @@ pub fn get_log_levels_by_resource_types(req: GetLogLevelsByResourceTypesRequest)
     let target: str = "/log-levels"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetLogLevelsByResourceTypes", method: "IoTWireless/GetLogLevelsByResourceTypes", system: "aws-api", attributes: [("url.template", .Str("/log-levels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_log_levels_by_resource_types_match(f) }, { res, mode => distilled.json_body<GetLogLevelsByResourceTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1879,6 +1922,7 @@ pub fn get_metric_configuration(req: GetMetricConfigurationRequest) -> GetMetric
     let target: str = "/metric-configuration"
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetMetricConfiguration", method: "IoTWireless/GetMetricConfiguration", system: "aws-api", attributes: [("url.template", .Str("/metric-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metric_configuration_match(f) }, { res, mode => distilled.json_body<GetMetricConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1924,6 +1968,7 @@ pub fn get_metrics(req: GetMetricsRequest) -> GetMetricsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetMetrics", method: "IoTWireless/GetMetrics", system: "aws-api", attributes: [("url.template", .Str("/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metrics_match(f) }, { res, mode => distilled.json_body<GetMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1962,6 +2007,7 @@ pub fn get_multicast_group(req: GetMulticastGroupRequest) -> GetMulticastGroupRe
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetMulticastGroup", method: "IoTWireless/GetMulticastGroup", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_multicast_group_match(f) }, { res, mode => distilled.json_body<GetMulticastGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2000,6 +2046,7 @@ pub fn get_multicast_group_session(req: GetMulticastGroupSessionRequest) -> GetM
     target.push("/session")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetMulticastGroupSession", method: "IoTWireless/GetMulticastGroupSession", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_multicast_group_session_match(f) }, { res, mode => distilled.json_body<GetMulticastGroupSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2037,6 +2084,7 @@ pub fn get_network_analyzer_configuration(req: GetNetworkAnalyzerConfigurationRe
     distilled.push_label(mut target, "ConfigurationName", req.configuration_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetNetworkAnalyzerConfiguration", method: "IoTWireless/GetNetworkAnalyzerConfiguration", system: "aws-api", attributes: [("url.template", .Str("/network-analyzer-configurations/{ConfigurationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationName", distilled.to_value(req.configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_network_analyzer_configuration_match(f) }, { res, mode => distilled.json_body<GetNetworkAnalyzerConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2074,6 +2122,7 @@ pub fn get_partner_account(req: GetPartnerAccountRequest) -> GetPartnerAccountRe
     distilled.push_query(mut target, "partnerType", req.partner_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetPartnerAccount", method: "IoTWireless/GetPartnerAccount", system: "aws-api", attributes: [("url.template", .Str("/partner-accounts/{PartnerAccountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PartnerAccountId", distilled.to_value(req.partner_account_id)), ("partnerType", distilled.to_value(req.partner_type))], [], ["Fingerprint"], []) }
     match move distilled.execute(op, to, call, { f => get_partner_account_match(f) }, { res, mode => distilled.json_body<GetPartnerAccountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2114,6 +2163,7 @@ pub fn get_position(req: GetPositionRequest) -> GetPositionResponse
     distilled.push_query(mut target, "resourceType", req.resource_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetPosition", method: "IoTWireless/GetPosition", system: "aws-api", attributes: [("url.template", .Str("/positions/{ResourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceIdentifier", distilled.to_value(req.resource_identifier)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_position_match(f) }, { res, mode => distilled.json_body<GetPositionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2155,6 +2205,7 @@ pub fn get_position_configuration(req: GetPositionConfigurationRequest) -> GetPo
     distilled.push_query(mut target, "resourceType", req.resource_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetPositionConfiguration", method: "IoTWireless/GetPositionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/position-configurations/{ResourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceIdentifier", distilled.to_value(req.resource_identifier)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_position_configuration_match(f) }, { res, mode => distilled.json_body<GetPositionConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2205,6 +2256,7 @@ pub fn get_position_estimate(req: GetPositionEstimateRequest, f: ([u8]) -> () fa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetPositionEstimate", method: "IoTWireless/GetPositionEstimate", system: "aws-api", attributes: [("url.template", .Str("/position-estimate"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.download(op, to, call, { f => get_position_estimate_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2246,6 +2298,7 @@ pub fn get_resource_event_configuration(req: GetResourceEventConfigurationReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetResourceEventConfiguration", method: "IoTWireless/GetResourceEventConfiguration", system: "aws-api", attributes: [("url.template", .Str("/event-configurations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("identifierType", distilled.to_value(req.identifier_type)), ("partnerType", distilled.told(req.partner_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_event_configuration_match(f) }, { res, mode => distilled.json_body<GetResourceEventConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2284,6 +2337,7 @@ pub fn get_resource_log_level(req: GetResourceLogLevelRequest) -> GetResourceLog
     distilled.push_query(mut target, "resourceType", req.resource_type)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetResourceLogLevel", method: "IoTWireless/GetResourceLogLevel", system: "aws-api", attributes: [("url.template", .Str("/log-levels/{ResourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceIdentifier", distilled.to_value(req.resource_identifier)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_log_level_match(f) }, { res, mode => distilled.json_body<GetResourceLogLevelResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2325,6 +2379,7 @@ pub fn get_resource_position(req: GetResourcePositionRequest, f: ([u8]) -> () fa
     distilled.push_query(mut target, "resourceType", req.resource_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetResourcePosition", method: "IoTWireless/GetResourcePosition", system: "aws-api", attributes: [("url.template", .Str("/resource-positions/{ResourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceIdentifier", distilled.to_value(req.resource_identifier)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.download(op, to, call, { f => get_resource_position_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -2363,6 +2418,7 @@ pub fn get_service_endpoint(req: GetServiceEndpointRequest) -> GetServiceEndpoin
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetServiceEndpoint", method: "IoTWireless/GetServiceEndpoint", system: "aws-api", attributes: [("url.template", .Str("/service-endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("serviceType", distilled.told(req.service_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_endpoint_match(f) }, { res, mode => distilled.json_body<GetServiceEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2399,6 +2455,7 @@ pub fn get_service_profile(req: GetServiceProfileRequest) -> GetServiceProfileRe
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetServiceProfile", method: "IoTWireless/GetServiceProfile", system: "aws-api", attributes: [("url.template", .Str("/service-profiles/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_profile_match(f) }, { res, mode => distilled.json_body<GetServiceProfileResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2437,6 +2494,7 @@ pub fn get_wireless_device(req: GetWirelessDeviceRequest) -> GetWirelessDeviceRe
     distilled.push_query(mut target, "identifierType", req.identifier_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetWirelessDevice", method: "IoTWireless/GetWirelessDevice", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("identifierType", distilled.to_value(req.identifier_type))], [], ["AppKey", "AppSKey", "FNwkSIntKey", "GenAppKey", "NwkKey", "NwkSEncKey", "NwkSKey", "SNwkSIntKey"], []) }
     match move distilled.execute(op, to, call, { f => get_wireless_device_match(f) }, { res, mode => distilled.json_body<GetWirelessDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2477,6 +2535,7 @@ pub fn get_wireless_device_import_task(req: GetWirelessDeviceImportTaskRequest) 
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetWirelessDeviceImportTask", method: "IoTWireless/GetWirelessDeviceImportTask", system: "aws-api", attributes: [("url.template", .Str("/wireless_device_import_task/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wireless_device_import_task_match(f) }, { res, mode => distilled.json_body<GetWirelessDeviceImportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2516,6 +2575,7 @@ pub fn get_wireless_device_statistics(req: GetWirelessDeviceStatisticsRequest) -
     target.push("/statistics")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetWirelessDeviceStatistics", method: "IoTWireless/GetWirelessDeviceStatistics", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{WirelessDeviceId}/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WirelessDeviceId", distilled.to_value(req.wireless_device_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wireless_device_statistics_match(f) }, { res, mode => distilled.json_body<GetWirelessDeviceStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2554,6 +2614,7 @@ pub fn get_wireless_gateway(req: GetWirelessGatewayRequest) -> GetWirelessGatewa
     distilled.push_query(mut target, "identifierType", req.identifier_type.to_str())
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetWirelessGateway", method: "IoTWireless/GetWirelessGateway", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("identifierType", distilled.to_value(req.identifier_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wireless_gateway_match(f) }, { res, mode => distilled.json_body<GetWirelessGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2592,6 +2653,7 @@ pub fn get_wireless_gateway_certificate(req: GetWirelessGatewayCertificateReques
     target.push("/certificate")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetWirelessGatewayCertificate", method: "IoTWireless/GetWirelessGatewayCertificate", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}/certificate"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wireless_gateway_certificate_match(f) }, { res, mode => distilled.json_body<GetWirelessGatewayCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2630,6 +2692,7 @@ pub fn get_wireless_gateway_firmware_information(req: GetWirelessGatewayFirmware
     target.push("/firmware-information")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetWirelessGatewayFirmwareInformation", method: "IoTWireless/GetWirelessGatewayFirmwareInformation", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}/firmware-information"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wireless_gateway_firmware_information_match(f) }, { res, mode => distilled.json_body<GetWirelessGatewayFirmwareInformationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2668,6 +2731,7 @@ pub fn get_wireless_gateway_statistics(req: GetWirelessGatewayStatisticsRequest)
     target.push("/statistics")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetWirelessGatewayStatistics", method: "IoTWireless/GetWirelessGatewayStatistics", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{WirelessGatewayId}/statistics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("WirelessGatewayId", distilled.to_value(req.wireless_gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wireless_gateway_statistics_match(f) }, { res, mode => distilled.json_body<GetWirelessGatewayStatisticsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2706,6 +2770,7 @@ pub fn get_wireless_gateway_task(req: GetWirelessGatewayTaskRequest) -> GetWirel
     target.push("/tasks")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetWirelessGatewayTask", method: "IoTWireless/GetWirelessGatewayTask", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}/tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wireless_gateway_task_match(f) }, { res, mode => distilled.json_body<GetWirelessGatewayTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2743,6 +2808,7 @@ pub fn get_wireless_gateway_task_definition(req: GetWirelessGatewayTaskDefinitio
     distilled.push_label(mut target, "Id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.GetWirelessGatewayTaskDefinition", method: "IoTWireless/GetWirelessGatewayTaskDefinition", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateway-task-definitions/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_wireless_gateway_task_definition_match(f) }, { res, mode => distilled.json_body<GetWirelessGatewayTaskDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2783,6 +2849,7 @@ pub fn list_destinations(req: ListDestinationsRequest) -> ListDestinationsRespon
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListDestinations", method: "IoTWireless/ListDestinations", system: "aws-api", attributes: [("url.template", .Str("/destinations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_destinations_match(f) }, { res, mode => distilled.json_body<ListDestinationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2841,6 +2908,7 @@ pub fn list_device_profiles(req: ListDeviceProfilesRequest) -> ListDeviceProfile
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListDeviceProfiles", method: "IoTWireless/ListDeviceProfiles", system: "aws-api", attributes: [("url.template", .Str("/device-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("deviceProfileType", distilled.told(req.device_profile_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_device_profiles_match(f) }, { res, mode => distilled.json_body<ListDeviceProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2904,6 +2972,7 @@ pub fn list_devices_for_wireless_device_import_task(req: ListDevicesForWirelessD
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListDevicesForWirelessDeviceImportTask", method: "IoTWireless/ListDevicesForWirelessDeviceImportTask", system: "aws-api", attributes: [("url.template", .Str("/wireless_device_import_task"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("status", distilled.told(req.status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_devices_for_wireless_device_import_task_match(f) }, { res, mode => distilled.json_body<ListDevicesForWirelessDeviceImportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2946,6 +3015,7 @@ pub fn list_event_configurations(req: ListEventConfigurationsRequest) -> ListEve
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListEventConfigurations", method: "IoTWireless/ListEventConfigurations", system: "aws-api", attributes: [("url.template", .Str("/event-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.to_value(req.resource_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_configurations_match(f) }, { res, mode => distilled.json_body<ListEventConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2985,6 +3055,7 @@ pub fn list_fuota_tasks(req: ListFuotaTasksRequest) -> ListFuotaTasksResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListFuotaTasks", method: "IoTWireless/ListFuotaTasks", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_fuota_tasks_match(f) }, { res, mode => distilled.json_body<ListFuotaTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3040,6 +3111,7 @@ pub fn list_multicast_groups(req: ListMulticastGroupsRequest) -> ListMulticastGr
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListMulticastGroups", method: "IoTWireless/ListMulticastGroups", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_multicast_groups_match(f) }, { res, mode => distilled.json_body<ListMulticastGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3099,6 +3171,7 @@ pub fn list_multicast_groups_by_fuota_task(req: ListMulticastGroupsByFuotaTaskRe
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListMulticastGroupsByFuotaTask", method: "IoTWireless/ListMulticastGroupsByFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks/{Id}/multicast-groups"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_multicast_groups_by_fuota_task_match(f) }, { res, mode => distilled.json_body<ListMulticastGroupsByFuotaTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3155,6 +3228,7 @@ pub fn list_network_analyzer_configurations(req: ListNetworkAnalyzerConfiguratio
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListNetworkAnalyzerConfigurations", method: "IoTWireless/ListNetworkAnalyzerConfigurations", system: "aws-api", attributes: [("url.template", .Str("/network-analyzer-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_network_analyzer_configurations_match(f) }, { res, mode => distilled.json_body<ListNetworkAnalyzerConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3210,6 +3284,7 @@ pub fn list_partner_accounts(req: ListPartnerAccountsRequest) -> ListPartnerAcco
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListPartnerAccounts", method: "IoTWireless/ListPartnerAccounts", system: "aws-api", attributes: [("url.template", .Str("/partner-accounts"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], ["Fingerprint"], []) }
     match move distilled.execute(op, to, call, { f => list_partner_accounts_match(f) }, { res, mode => distilled.json_body<ListPartnerAccountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3256,6 +3331,7 @@ pub fn list_position_configurations(req: ListPositionConfigurationsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListPositionConfigurations", method: "IoTWireless/ListPositionConfigurations", system: "aws-api", attributes: [("url.template", .Str("/position-configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceType", distilled.told(req.resource_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_position_configurations_match(f) }, { res, mode => distilled.json_body<ListPositionConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3318,6 +3394,7 @@ pub fn list_queued_messages(req: ListQueuedMessagesRequest) -> ListQueuedMessage
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListQueuedMessages", method: "IoTWireless/ListQueuedMessages", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Id}/data"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id)), ("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results)), ("WirelessDeviceType", distilled.told(req.wireless_device_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_queued_messages_match(f) }, { res, mode => distilled.json_body<ListQueuedMessagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3374,6 +3451,7 @@ pub fn list_service_profiles(req: ListServiceProfilesRequest) -> ListServiceProf
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListServiceProfiles", method: "IoTWireless/ListServiceProfiles", system: "aws-api", attributes: [("url.template", .Str("/service-profiles"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_profiles_match(f) }, { res, mode => distilled.json_body<ListServiceProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3426,6 +3504,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_query(mut target, "resourceArn", req.resource_arn)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListTagsForResource", method: "IoTWireless/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3471,6 +3550,7 @@ pub fn list_wireless_device_import_tasks(req: ListWirelessDeviceImportTasksReque
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListWirelessDeviceImportTasks", method: "IoTWireless/ListWirelessDeviceImportTasks", system: "aws-api", attributes: [("url.template", .Str("/wireless_device_import_tasks"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_wireless_device_import_tasks_match(f) }, { res, mode => distilled.json_body<ListWirelessDeviceImportTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3530,6 +3610,7 @@ pub fn list_wireless_devices(req: ListWirelessDevicesRequest) -> ListWirelessDev
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListWirelessDevices", method: "IoTWireless/ListWirelessDevices", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("destinationName", distilled.told(req.destination_name)), ("deviceProfileId", distilled.told(req.device_profile_id)), ("serviceProfileId", distilled.told(req.service_profile_id)), ("wirelessDeviceType", distilled.told(req.wireless_device_type)), ("fuotaTaskId", distilled.told(req.fuota_task_id)), ("multicastGroupId", distilled.told(req.multicast_group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_wireless_devices_match(f) }, { res, mode => distilled.json_body<ListWirelessDevicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3585,6 +3666,7 @@ pub fn list_wireless_gateways(req: ListWirelessGatewaysRequest) -> ListWirelessG
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListWirelessGateways", method: "IoTWireless/ListWirelessGateways", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextToken", distilled.told(req.next_token)), ("maxResults", distilled.told(req.max_results))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_wireless_gateways_match(f) }, { res, mode => distilled.json_body<ListWirelessGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3643,6 +3725,7 @@ pub fn list_wireless_gateway_task_definitions(req: ListWirelessGatewayTaskDefini
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ListWirelessGatewayTaskDefinitions", method: "IoTWireless/ListWirelessGatewayTaskDefinitions", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateway-task-definitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("taskDefinitionType", distilled.told(req.task_definition_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_wireless_gateway_task_definitions_match(f) }, { res, mode => distilled.json_body<ListWirelessGatewayTaskDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3690,6 +3773,7 @@ pub fn put_position_configuration(req: PutPositionConfigurationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.PutPositionConfiguration", method: "IoTWireless/PutPositionConfiguration", system: "aws-api", attributes: [("url.template", .Str("/position-configurations/{ResourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceIdentifier", distilled.to_value(req.resource_identifier)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_position_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3735,6 +3819,7 @@ pub fn put_resource_log_level(req: PutResourceLogLevelRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.PutResourceLogLevel", method: "IoTWireless/PutResourceLogLevel", system: "aws-api", attributes: [("url.template", .Str("/log-levels/{ResourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceIdentifier", distilled.to_value(req.resource_identifier)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_log_level_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3772,6 +3857,7 @@ pub fn reset_all_resource_log_levels(req: ResetAllResourceLogLevelsRequest) -> (
     let target: str = "/log-levels"
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ResetAllResourceLogLevels", method: "IoTWireless/ResetAllResourceLogLevels", system: "aws-api", attributes: [("url.template", .Str("/log-levels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_all_resource_log_levels_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3811,6 +3897,7 @@ pub fn reset_resource_log_level(req: ResetResourceLogLevelRequest) -> ()
     distilled.push_query(mut target, "resourceType", req.resource_type)
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.ResetResourceLogLevel", method: "IoTWireless/ResetResourceLogLevel", system: "aws-api", attributes: [("url.template", .Str("/log-levels/{ResourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceIdentifier", distilled.to_value(req.resource_identifier)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_resource_log_level_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3858,6 +3945,7 @@ pub fn send_data_to_multicast_group(req: SendDataToMulticastGroupRequest) -> Sen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.SendDataToMulticastGroup", method: "IoTWireless/SendDataToMulticastGroup", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}/data"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_data_to_multicast_group_match(f) }, { res, mode => distilled.json_body<SendDataToMulticastGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3903,6 +3991,7 @@ pub fn send_data_to_wireless_device(req: SendDataToWirelessDeviceRequest) -> Sen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.SendDataToWirelessDevice", method: "IoTWireless/SendDataToWirelessDevice", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Id}/data"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_data_to_wireless_device_match(f) }, { res, mode => distilled.json_body<SendDataToWirelessDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3947,6 +4036,7 @@ pub fn start_bulk_associate_wireless_device_with_multicast_group(req: StartBulkA
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.StartBulkAssociateWirelessDeviceWithMulticastGroup", method: "IoTWireless/StartBulkAssociateWirelessDeviceWithMulticastGroup", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_bulk_associate_wireless_device_with_multicast_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3992,6 +4082,7 @@ pub fn start_bulk_disassociate_wireless_device_from_multicast_group(req: StartBu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.StartBulkDisassociateWirelessDeviceFromMulticastGroup", method: "IoTWireless/StartBulkDisassociateWirelessDeviceFromMulticastGroup", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}/bulk"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_bulk_disassociate_wireless_device_from_multicast_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4037,6 +4128,7 @@ pub fn start_fuota_task(req: StartFuotaTaskRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.StartFuotaTask", method: "IoTWireless/StartFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_fuota_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4084,6 +4176,7 @@ pub fn start_multicast_group_session(req: StartMulticastGroupSessionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.StartMulticastGroupSession", method: "IoTWireless/StartMulticastGroupSession", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}/session"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_multicast_group_session_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4135,6 +4228,7 @@ pub fn start_single_wireless_device_import_task(req: StartSingleWirelessDeviceIm
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.StartSingleWirelessDeviceImportTask", method: "IoTWireless/StartSingleWirelessDeviceImportTask", system: "aws-api", attributes: [("url.template", .Str("/wireless_single_device_import_task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_single_wireless_device_import_task_match(f) }, { res, mode => distilled.json_body<StartSingleWirelessDeviceImportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4185,6 +4279,7 @@ pub fn start_wireless_device_import_task(req: StartWirelessDeviceImportTaskReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.StartWirelessDeviceImportTask", method: "IoTWireless/StartWirelessDeviceImportTask", system: "aws-api", attributes: [("url.template", .Str("/wireless_device_import_task"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_wireless_device_import_task_match(f) }, { res, mode => distilled.json_body<StartWirelessDeviceImportTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4229,6 +4324,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.TagResource", method: "IoTWireless/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4266,6 +4362,7 @@ pub fn test_wireless_device(req: TestWirelessDeviceRequest) -> TestWirelessDevic
     target.push("/test")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.TestWirelessDevice", method: "IoTWireless/TestWirelessDevice", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Id}/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_wireless_device_match(f) }, { res, mode => distilled.json_body<TestWirelessDeviceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4303,6 +4400,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UntagResource", method: "IoTWireless/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4349,6 +4447,7 @@ pub fn update_destination(req: UpdateDestinationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateDestination", method: "IoTWireless/UpdateDestination", system: "aws-api", attributes: [("url.template", .Str("/destinations/{Name}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_destination_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4393,6 +4492,7 @@ pub fn update_event_configuration_by_resource_types(req: UpdateEventConfiguratio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateEventConfigurationByResourceTypes", method: "IoTWireless/UpdateEventConfigurationByResourceTypes", system: "aws-api", attributes: [("url.template", .Str("/event-configurations-resource-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_configuration_by_resource_types_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4445,6 +4545,7 @@ pub fn update_fuota_task(req: UpdateFuotaTaskRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateFuotaTask", method: "IoTWireless/UpdateFuotaTask", system: "aws-api", attributes: [("url.template", .Str("/fuota-tasks/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_fuota_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4495,6 +4596,7 @@ pub fn update_log_levels_by_resource_types(req: UpdateLogLevelsByResourceTypesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateLogLevelsByResourceTypes", method: "IoTWireless/UpdateLogLevelsByResourceTypes", system: "aws-api", attributes: [("url.template", .Str("/log-levels"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_log_levels_by_resource_types_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4540,6 +4642,7 @@ pub fn update_metric_configuration(req: UpdateMetricConfigurationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateMetricConfiguration", method: "IoTWireless/UpdateMetricConfiguration", system: "aws-api", attributes: [("url.template", .Str("/metric-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_metric_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4588,6 +4691,7 @@ pub fn update_multicast_group(req: UpdateMulticastGroupRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateMulticastGroup", method: "IoTWireless/UpdateMulticastGroup", system: "aws-api", attributes: [("url.template", .Str("/multicast-groups/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_multicast_group_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4639,6 +4743,7 @@ pub fn update_network_analyzer_configuration(req: UpdateNetworkAnalyzerConfigura
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateNetworkAnalyzerConfiguration", method: "IoTWireless/UpdateNetworkAnalyzerConfiguration", system: "aws-api", attributes: [("url.template", .Str("/network-analyzer-configurations/{ConfigurationName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationName", distilled.to_value(req.configuration_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_network_analyzer_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4681,6 +4786,7 @@ pub fn update_partner_account(req: UpdatePartnerAccountRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdatePartnerAccount", method: "IoTWireless/UpdatePartnerAccount", system: "aws-api", attributes: [("url.template", .Str("/partner-accounts/{PartnerAccountId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("PartnerAccountId", distilled.to_value(req.partner_account_id)), ("partnerType", distilled.to_value(req.partner_type))], ["AppServerPrivateKey"], [], []) }
     match move distilled.execute(op, to, call, { f => update_partner_account_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4727,6 +4833,7 @@ pub fn update_position(req: UpdatePositionRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdatePosition", method: "IoTWireless/UpdatePosition", system: "aws-api", attributes: [("url.template", .Str("/positions/{ResourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceIdentifier", distilled.to_value(req.resource_identifier)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_position_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4780,6 +4887,7 @@ pub fn update_resource_event_configuration(req: UpdateResourceEventConfiguration
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateResourceEventConfiguration", method: "IoTWireless/UpdateResourceEventConfiguration", system: "aws-api", attributes: [("url.template", .Str("/event-configurations/{Identifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Identifier", distilled.to_value(req.identifier)), ("identifierType", distilled.to_value(req.identifier_type)), ("partnerType", distilled.told(req.partner_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_event_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4827,6 +4935,7 @@ pub fn update_resource_position(req: UpdateResourcePositionRequest) -> ()
     let content = http.ClientBody.Bytes { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateResourcePosition", method: "IoTWireless/UpdateResourcePosition", system: "aws-api", attributes: [("url.template", .Str("/resource-positions/{ResourceIdentifier}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceIdentifier", distilled.to_value(req.resource_identifier)), ("resourceType", distilled.to_value(req.resource_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_position_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4875,6 +4984,7 @@ pub fn update_wireless_device(req: UpdateWirelessDeviceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateWirelessDevice", method: "IoTWireless/UpdateWirelessDevice", system: "aws-api", attributes: [("url.template", .Str("/wireless-devices/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_wireless_device_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4920,6 +5030,7 @@ pub fn update_wireless_device_import_task(req: UpdateWirelessDeviceImportTaskReq
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateWirelessDeviceImportTask", method: "IoTWireless/UpdateWirelessDeviceImportTask", system: "aws-api", attributes: [("url.template", .Str("/wireless_device_import_task/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_wireless_device_import_task_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4968,6 +5079,7 @@ pub fn update_wireless_gateway(req: UpdateWirelessGatewayRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IoTWireless.UpdateWirelessGateway", method: "IoTWireless/UpdateWirelessGateway", system: "aws-api", attributes: [("url.template", .Str("/wireless-gateways/{Id}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_wireless_gateway_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

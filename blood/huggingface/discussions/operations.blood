@@ -32,6 +32,7 @@ pub fn change_status(req: ChangeStatusRequest) -> ChangeStatusResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/status")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.ChangeStatus", method: "Discussions/ChangeStatus", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ChangeStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -62,6 +63,7 @@ pub fn change_title(req: ChangeTitleRequest) -> ChangeTitleResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/title")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.ChangeTitle", method: "Discussions/ChangeTitle", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ChangeTitleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn create_blog_comment(req: CreateBlogCommentRequest) -> CreateBlogCommentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateBlogComment", method: "Discussions/CreateBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{slug}/comment")), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateBlogCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -108,6 +111,7 @@ pub fn create_community_blog_comment(req: CreateCommunityBlogCommentRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateCommunityBlogComment", method: "Discussions/CreateCommunityBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{namespace}/{slug}/comment")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateCommunityBlogCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -138,6 +142,7 @@ pub fn create_discussion(req: CreateDiscussionRequest) -> CreateDiscussionRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.CreateDiscussion", method: "Discussions/CreateDiscussion", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateDiscussionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -168,6 +173,7 @@ pub fn create_discussion_comment(req: CreateDiscussionCommentRequest) -> CreateD
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/comment")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.CreateDiscussionComment", method: "Discussions/CreateDiscussionComment", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateDiscussionCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -190,6 +196,7 @@ pub fn create_paper_comment(req: CreatePaperCommentRequest) -> CreatePaperCommen
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreatePaperComment", method: "Discussions/CreatePaperComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/{paperId}/comment")), ("huggingface.paper_id", .Str(req.paper_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paperId", distilled.to_value(req.paper_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreatePaperCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -214,6 +221,7 @@ pub fn create_post_comment(req: CreatePostCommentRequest) -> CreatePostCommentRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreatePostComment", method: "Discussions/CreatePostComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/posts/{username}/{postSlug}/comment")), ("huggingface.username", .Str(req.username.clone())), ("huggingface.post_slug", .Str(req.post_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("postSlug", distilled.to_value(req.post_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreatePostCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -237,6 +245,7 @@ pub fn delete_discussion(req: DeleteDiscussionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.DeleteDiscussion", method: "Discussions/DeleteDiscussion", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -254,6 +263,7 @@ pub fn delete_post(req: DeletePostRequest) -> ()
     distilled.push_label(mut target, "postSlug", req.post_slug)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeletePost", method: "Discussions/DeletePost", system: "huggingface-api", attributes: [("url.template", .Str("/api/posts/{username}/{postSlug}")), ("huggingface.username", .Str(req.username.clone())), ("huggingface.post_slug", .Str(req.post_slug.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("postSlug", distilled.to_value(req.post_slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -280,6 +290,7 @@ pub fn delete_pr_ref(req: DeletePrRefRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/ref")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.DeletePrRef", method: "Discussions/DeletePrRef", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -303,6 +314,7 @@ pub fn get_discussion_details(req: GetDiscussionDetailsRequest) -> GetDiscussion
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.GetDiscussionDetails", method: "Discussions/GetDiscussionDetails", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetDiscussionDetailsResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -327,6 +339,7 @@ pub fn hide_blog_comment(req: HideBlogCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.HideBlogComment", method: "Discussions/HideBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{slug}/comment/{commentId}/hide")), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -353,6 +366,7 @@ pub fn hide_community_blog_comment(req: HideCommunityBlogCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.HideCommunityBlogComment", method: "Discussions/HideCommunityBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{namespace}/{slug}/comment/{commentId}/hide")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -385,6 +399,7 @@ pub fn hide_discussion_comment(req: HideDiscussionCommentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/comment/{commentId}/hide")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.HideDiscussionComment", method: "Discussions/HideDiscussionComment", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -409,6 +424,7 @@ pub fn hide_paper_comment(req: HidePaperCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.HidePaperComment", method: "Discussions/HidePaperComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/{paperId}/comment/{commentId}/hide")), ("huggingface.paper_id", .Str(req.paper_id.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paperId", distilled.to_value(req.paper_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -435,6 +451,7 @@ pub fn hide_post_comment(req: HidePostCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.HidePostComment", method: "Discussions/HidePostComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/posts/{username}/{postSlug}/comment/{commentId}/hide")), ("huggingface.username", .Str(req.username.clone())), ("huggingface.post_slug", .Str(req.post_slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("postSlug", distilled.to_value(req.post_slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -475,6 +492,7 @@ pub fn list_discussions(req: ListDiscussionsRequest) -> ListDiscussionsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.ListDiscussions", method: "Discussions/ListDiscussions", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("p", distilled.told(req.p)), ("type", distilled.told(req.r#type)), ("status", distilled.told(req.status)), ("author", distilled.told(req.author)), ("search", distilled.told(req.search)), ("sort", distilled.told(req.sort))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ListDiscussionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -505,6 +523,7 @@ pub fn merge_pull_request(req: MergePullRequestRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/merge")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.MergePullRequest", method: "Discussions/MergePullRequest", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -535,6 +554,7 @@ pub fn pin_discussion(req: PinDiscussionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/pin")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.PinDiscussion", method: "Discussions/PinDiscussion", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -560,6 +580,7 @@ pub fn pr_storage_estimate(req: PrStorageEstimateRequest) -> PrStorageEstimateRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/storage")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.PrStorageEstimate", method: "Discussions/PrStorageEstimate", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<PrStorageEstimateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -585,6 +606,7 @@ pub fn react_to_blog_comment(req: ReactToBlogCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReactToBlogComment", method: "Discussions/ReactToBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{slug}/comment/{commentId}/reaction")), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -612,6 +634,7 @@ pub fn react_to_community_blog_comment(req: ReactToCommunityBlogCommentRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReactToCommunityBlogComment", method: "Discussions/ReactToCommunityBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{namespace}/{slug}/comment/{commentId}/reaction")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -645,6 +668,7 @@ pub fn react_to_discussion_comment(req: ReactToDiscussionCommentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/comment/{commentId}/reaction")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.ReactToDiscussionComment", method: "Discussions/ReactToDiscussionComment", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -670,6 +694,7 @@ pub fn react_to_paper_comment(req: ReactToPaperCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReactToPaperComment", method: "Discussions/ReactToPaperComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/{paperId}/comment/{commentId}/reaction")), ("huggingface.paper_id", .Str(req.paper_id.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paperId", distilled.to_value(req.paper_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -697,6 +722,7 @@ pub fn react_to_post_comment(req: ReactToPostCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReactToPostComment", method: "Discussions/ReactToPostComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/posts/{username}/{postSlug}/comment/{commentId}/reaction")), ("huggingface.username", .Str(req.username.clone())), ("huggingface.post_slug", .Str(req.post_slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("postSlug", distilled.to_value(req.post_slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -721,6 +747,7 @@ pub fn reply_to_blog_comment(req: ReplyToBlogCommentRequest) -> ReplyToBlogComme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReplyToBlogComment", method: "Discussions/ReplyToBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{slug}/comment/{commentId}/reply")), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ReplyToBlogCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -747,6 +774,7 @@ pub fn reply_to_community_blog_comment(req: ReplyToCommunityBlogCommentRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReplyToCommunityBlogComment", method: "Discussions/ReplyToCommunityBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{namespace}/{slug}/comment/{commentId}/reply")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ReplyToCommunityBlogCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -771,6 +799,7 @@ pub fn reply_to_paper_comment(req: ReplyToPaperCommentRequest) -> ReplyToPaperCo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReplyToPaperComment", method: "Discussions/ReplyToPaperComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/{paperId}/comment/{commentId}/reply")), ("huggingface.paper_id", .Str(req.paper_id.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paperId", distilled.to_value(req.paper_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ReplyToPaperCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -797,6 +826,7 @@ pub fn reply_to_post_comment(req: ReplyToPostCommentRequest) -> ReplyToPostComme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReplyToPostComment", method: "Discussions/ReplyToPostComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/posts/{username}/{postSlug}/comment/{commentId}/reply")), ("huggingface.username", .Str(req.username.clone())), ("huggingface.post_slug", .Str(req.post_slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("postSlug", distilled.to_value(req.post_slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ReplyToPostCommentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -827,6 +857,7 @@ pub fn toggle_ignore_discussion(req: ToggleIgnoreDiscussionRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/ignore")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.ToggleIgnoreDiscussion", method: "Discussions/ToggleIgnoreDiscussion", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -851,6 +882,7 @@ pub fn update_blog_comment(req: UpdateBlogCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateBlogComment", method: "Discussions/UpdateBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{slug}/comment/{commentId}/edit")), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("slug", distilled.to_value(req.slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -877,6 +909,7 @@ pub fn update_community_blog_comment(req: UpdateCommunityBlogCommentRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateCommunityBlogComment", method: "Discussions/UpdateCommunityBlogComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/blog/{namespace}/{slug}/comment/{commentId}/edit")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.slug", .Str(req.slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("slug", distilled.to_value(req.slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -909,6 +942,7 @@ pub fn update_discussion_comment(req: UpdateDiscussionCommentRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/{repoType}/{namespace}/{repo}/discussions/{num}/comment/{commentId}/edit")), ("huggingface.namespace", .Str(req.r#namespace.clone())), ("huggingface.repo", .Str(req.repo.clone())), ("huggingface.num", .Str(req.num.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))]
     distilled.set_fact(mut facts, "huggingface.repo_type", .Str(req.repo_type.to_str()))
     let op = described(distilled.Operation { name: "HuggingFace.UpdateDiscussionComment", method: "Discussions/UpdateDiscussionComment", system: "huggingface-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("repoType", distilled.to_value(req.repo_type)), ("namespace", distilled.to_value(req.r#namespace)), ("repo", distilled.to_value(req.repo)), ("num", distilled.to_value(req.num)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -933,6 +967,7 @@ pub fn update_paper_comment(req: UpdatePaperCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdatePaperComment", method: "Discussions/UpdatePaperComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/papers/{paperId}/comment/{commentId}/edit")), ("huggingface.paper_id", .Str(req.paper_id.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("paperId", distilled.to_value(req.paper_id)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -959,6 +994,7 @@ pub fn update_post_comment(req: UpdatePostCommentRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdatePostComment", method: "Discussions/UpdatePostComment", system: "huggingface-api", attributes: [("url.template", .Str("/api/posts/{username}/{postSlug}/comment/{commentId}/edit")), ("huggingface.username", .Str(req.username.clone())), ("huggingface.post_slug", .Str(req.post_slug.clone())), ("huggingface.comment_id", .Str(req.comment_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("username", distilled.to_value(req.username)), ("postSlug", distilled.to_value(req.post_slug)), ("commentId", distilled.to_value(req.comment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)

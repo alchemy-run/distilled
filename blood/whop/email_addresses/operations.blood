@@ -36,6 +36,7 @@ pub fn create_email_address(req: CreateEmailAddressRequest) -> EmailAddress
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateEmailAddress", method: "EmailAddresses/CreateEmailAddress", system: "whop-api", attributes: [("url.template", .Str("/email_addresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_email_address_match(f) }, { res, mode => distilled.json_body<EmailAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -58,6 +59,7 @@ pub fn delete_email_address(req: DeleteEmailAddressRequest) -> EmailAddress
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Whop.DeleteEmailAddress", method: "EmailAddresses/DeleteEmailAddress", system: "whop-api", attributes: [("url.template", .Str("/email_addresses/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<EmailAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -81,6 +83,7 @@ pub fn download_email_address_mobileconfig(req: DownloadEmailAddressMobileconfig
     target.push("/mobileconfig")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.DownloadEmailAddressMobileconfig", method: "EmailAddresses/DownloadEmailAddressMobileconfig", system: "whop-api", attributes: [("url.template", .Str("/email_addresses/{id}/mobileconfig")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => download_email_address_mobileconfig_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -105,6 +108,7 @@ pub fn get_email_address(req: GetEmailAddressRequest) -> EmailAddress
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetEmailAddress", method: "EmailAddresses/GetEmailAddress", system: "whop-api", attributes: [("url.template", .Str("/email_addresses/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => get_email_address_match(f) }, { res, mode => distilled.json_body<EmailAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +148,7 @@ pub fn list_email_addresses(req: ListEmailAddressesRequest) -> ListEmailAddresse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListEmailAddresses", method: "EmailAddresses/ListEmailAddresses", system: "whop-api", attributes: [("url.template", .Str("/email_addresses"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => whop.api_match(f) }, { res, mode => distilled.json_body<ListEmailAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail whop.api_error(found.id, failure)
@@ -204,6 +209,7 @@ pub fn reset_email_address_password(req: ResetEmailAddressPasswordRequest) -> Em
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.ResetEmailAddressPassword", method: "EmailAddresses/ResetEmailAddressPassword", system: "whop-api", attributes: [("url.template", .Str("/email_addresses/{id}/reset_password")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => reset_email_address_password_match(f) }, { res, mode => distilled.json_body<EmailAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -236,6 +242,7 @@ pub fn update_email_address(req: UpdateEmailAddressRequest) -> EmailAddress
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateEmailAddress", method: "EmailAddresses/UpdateEmailAddress", system: "whop-api", attributes: [("url.template", .Str("/email_addresses/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => update_email_address_match(f) }, { res, mode => distilled.json_body<EmailAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

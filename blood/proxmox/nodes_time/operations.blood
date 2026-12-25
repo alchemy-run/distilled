@@ -17,6 +17,7 @@ pub fn get_nodes_by_node_time(req: GetNodesByNodeTimeRequest) -> GetNodesByNodeT
     target.push("/time")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeTime", method: "NodesTime/GetNodesByNodeTime", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/time")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeTimeResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -39,6 +40,7 @@ pub fn put_nodes_by_node_time(req: PutNodesByNodeTimeRequest) -> std.json.Value
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PutNodesByNodeTime", method: "NodesTime/PutNodesByNodeTime", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/time")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

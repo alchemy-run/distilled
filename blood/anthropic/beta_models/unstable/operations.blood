@@ -29,6 +29,7 @@ pub fn get_model(req: GetModelRequest) -> BetaModelInfo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.GetModel", method: "BetaModels/GetModel", system: "anthropic-api", attributes: [("url.template", .Str("/v1/models/{model_id}")), ("anthropic.model_id", .Str(req.model_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("model_id", distilled.to_value(req.model_id)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaModelInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)
@@ -68,6 +69,7 @@ pub fn list_models(req: ListModelsRequest) -> BetaListResponseModelInfo
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "Anthropic.ListModels", method: "BetaModels/ListModels", system: "anthropic-api", attributes: [("url.template", .Str("/v1/models"))] })
+    if distilled.Telemetry.verbose() { op.tell([("before_id", distilled.told(req.before_id)), ("after_id", distilled.told(req.after_id)), ("limit", distilled.told(req.limit)), ("lifecycle[]", distilled.told(req.lifecycle_)), ("anthropic-version", distilled.told(req.anthropic_version)), ("anthropic-beta", distilled.told(req.anthropic_beta)), ("anthropic-workspace-id", distilled.told(req.anthropic_workspace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => anthropic.api_match(f) }, { res, mode => distilled.json_body<BetaListResponseModelInfo>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail anthropic.api_error(found.id, failure)

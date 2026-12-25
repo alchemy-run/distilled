@@ -31,6 +31,7 @@ pub fn actions_destroy(req: ActionsDestroyRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/actions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.ActionsDestroy", method: "Actions/ActionsDestroy", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => actions_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -76,6 +77,7 @@ pub fn create_action(req: CreateActionRequest) -> ActionOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateAction", method: "Actions/CreateAction", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/actions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_action_match(f) }, { res, mode => distilled.json_body<ActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -113,6 +115,7 @@ pub fn get_action(req: GetActionRequest) -> ActionDetailOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/actions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.GetAction", method: "Actions/GetAction", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format)), ("include_reference_count", distilled.told(req.include_reference_count))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_action_match(f) }, { res, mode => distilled.json_body<ActionDetailOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -161,6 +164,7 @@ pub fn list_actions(req: ListActionsRequest) -> ActionListResponseOutput
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListActions", method: "Actions/ListActions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/actions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("created_by", distilled.told(req.created_by)), ("format", distilled.told(req.format)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("ordering", distilled.told(req.ordering)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_actions_match(f) }, { res, mode => distilled.json_body<ActionListResponseOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +199,7 @@ pub fn list_actions_references(req: ListActionsReferencesRequest) -> Vec<ActionR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/actions/{id}/references/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.ListActionsReferences", method: "Actions/ListActionsReferences", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_actions_references_match(f) }, { res, mode => distilled.json_body<Vec<ActionReference>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +249,7 @@ pub fn update_action(req: UpdateActionRequest) -> ActionOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/actions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateAction", method: "Actions/UpdateAction", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_action_match(f) }, { res, mode => distilled.json_body<ActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -293,6 +299,7 @@ pub fn update_actions_partial(req: UpdateActionsPartialRequest) -> ActionOutput
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/projects/{project_id}/actions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "posthog.id", .Int(req.id))
     let op = described(distilled.Operation { name: "PostHog.UpdateActionsPartial", method: "Actions/UpdateActionsPartial", system: "posthog-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("format", distilled.told(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_actions_partial_match(f) }, { res, mode => distilled.json_body<ActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

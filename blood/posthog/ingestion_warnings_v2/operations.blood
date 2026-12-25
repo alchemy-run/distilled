@@ -49,6 +49,7 @@ pub fn list_ingestion_warnings_v2(req: ListIngestionWarningsV2Request) -> Vec<In
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListIngestionWarningsV2", method: "IngestionWarningsV2/ListIngestionWarningsV2", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/ingestion_warnings_v2/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("category", distilled.told(req.category)), ("limit", distilled.told(req.limit)), ("order_by", distilled.told(req.order_by)), ("q", distilled.told(req.q)), ("samples", distilled.told(req.samples)), ("severity", distilled.told(req.severity)), ("since", distilled.told(req.since)), ("type", distilled.told(req.r#type)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<Vec<IngestionWarningsV2Summary>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

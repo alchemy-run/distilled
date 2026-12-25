@@ -34,6 +34,7 @@ pub fn accept_portfolio_share(req: AcceptPortfolioShareInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.AcceptPortfolioShare", method: "ServiceCatalog/AcceptPortfolioShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_portfolio_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -71,6 +72,7 @@ pub fn associate_budget_with_resource(req: AssociateBudgetWithResourceInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.AssociateBudgetWithResource", method: "ServiceCatalog/AssociateBudgetWithResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_budget_with_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -123,6 +125,7 @@ pub fn associate_principal_with_portfolio(req: AssociatePrincipalWithPortfolioIn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.AssociatePrincipalWithPortfolio", method: "ServiceCatalog/AssociatePrincipalWithPortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_principal_with_portfolio_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -162,6 +165,7 @@ pub fn associate_product_with_portfolio(req: AssociateProductWithPortfolioInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.AssociateProductWithPortfolio", method: "ServiceCatalog/AssociateProductWithPortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_product_with_portfolio_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +207,7 @@ pub fn associate_service_action_with_provisioning_artifact(req: AssociateService
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.AssociateServiceActionWithProvisioningArtifact", method: "ServiceCatalog/AssociateServiceActionWithProvisioningArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_service_action_with_provisioning_artifact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +248,7 @@ pub fn associate_tag_option_with_resource(req: AssociateTagOptionWithResourceInp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.AssociateTagOptionWithResource", method: "ServiceCatalog/AssociateTagOptionWithResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_tag_option_with_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +286,7 @@ pub fn batch_associate_service_action_with_provisioning_artifact(req: BatchAssoc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.BatchAssociateServiceActionWithProvisioningArtifact", method: "ServiceCatalog/BatchAssociateServiceActionWithProvisioningArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_associate_service_action_with_provisioning_artifact_match(f) }, { res, mode => distilled.json_body<BatchAssociateServiceActionWithProvisioningArtifactOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -312,6 +319,7 @@ pub fn batch_disassociate_service_action_from_provisioning_artifact(req: BatchDi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.BatchDisassociateServiceActionFromProvisioningArtifact", method: "ServiceCatalog/BatchDisassociateServiceActionFromProvisioningArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_disassociate_service_action_from_provisioning_artifact_match(f) }, { res, mode => distilled.json_body<BatchDisassociateServiceActionFromProvisioningArtifactOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +363,7 @@ pub fn copy_product(req: CopyProductInput) -> CopyProductOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.CopyProduct", method: "ServiceCatalog/CopyProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_product_match(f) }, { res, mode => distilled.json_body<CopyProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +405,7 @@ pub fn create_constraint(req: CreateConstraintInput) -> CreateConstraintOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.CreateConstraint", method: "ServiceCatalog/CreateConstraint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_constraint_match(f) }, { res, mode => distilled.json_body<CreateConstraintOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -437,6 +447,7 @@ pub fn create_portfolio(req: CreatePortfolioInput) -> CreatePortfolioOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.CreatePortfolio", method: "ServiceCatalog/CreatePortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_portfolio_match(f) }, { res, mode => distilled.json_body<CreatePortfolioOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -497,6 +508,7 @@ pub fn create_portfolio_share(req: CreatePortfolioShareInput) -> CreatePortfolio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.CreatePortfolioShare", method: "ServiceCatalog/CreatePortfolioShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_portfolio_share_match(f) }, { res, mode => distilled.json_body<CreatePortfolioShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -549,6 +561,7 @@ pub fn create_product(req: CreateProductInput) -> CreateProductOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.CreateProduct", method: "ServiceCatalog/CreateProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_product_match(f) }, { res, mode => distilled.json_body<CreateProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +612,7 @@ pub fn create_provisioned_product_plan(req: CreateProvisionedProductPlanInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.CreateProvisionedProductPlan", method: "ServiceCatalog/CreateProvisionedProductPlan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_provisioned_product_plan_match(f) }, { res, mode => distilled.json_body<CreateProvisionedProductPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -641,6 +655,7 @@ pub fn create_provisioning_artifact(req: CreateProvisioningArtifactInput) -> Cre
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.CreateProvisioningArtifact", method: "ServiceCatalog/CreateProvisioningArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_provisioning_artifact_match(f) }, { res, mode => distilled.json_body<CreateProvisioningArtifactOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +695,7 @@ pub fn create_service_action(req: CreateServiceActionInput) -> CreateServiceActi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.CreateServiceAction", method: "ServiceCatalog/CreateServiceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_action_match(f) }, { res, mode => distilled.json_body<CreateServiceActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -715,6 +731,7 @@ pub fn create_tag_option(req: CreateTagOptionInput) -> CreateTagOptionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.CreateTagOption", method: "ServiceCatalog/CreateTagOption", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tag_option_match(f) }, { res, mode => distilled.json_body<CreateTagOptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +768,7 @@ pub fn delete_constraint(req: DeleteConstraintInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DeleteConstraint", method: "ServiceCatalog/DeleteConstraint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_constraint_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +807,7 @@ pub fn delete_portfolio(req: DeletePortfolioInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DeletePortfolio", method: "ServiceCatalog/DeletePortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_portfolio_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +851,7 @@ pub fn delete_portfolio_share(req: DeletePortfolioShareInput) -> DeletePortfolio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DeletePortfolioShare", method: "ServiceCatalog/DeletePortfolioShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_portfolio_share_match(f) }, { res, mode => distilled.json_body<DeletePortfolioShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +892,7 @@ pub fn delete_product(req: DeleteProductInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DeleteProduct", method: "ServiceCatalog/DeleteProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_product_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +930,7 @@ pub fn delete_provisioned_product_plan(req: DeleteProvisionedProductPlanInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DeleteProvisionedProductPlan", method: "ServiceCatalog/DeleteProvisionedProductPlan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_provisioned_product_plan_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -948,6 +970,7 @@ pub fn delete_provisioning_artifact(req: DeleteProvisioningArtifactInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DeleteProvisioningArtifact", method: "ServiceCatalog/DeleteProvisioningArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_provisioning_artifact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -986,6 +1009,7 @@ pub fn delete_service_action(req: DeleteServiceActionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DeleteServiceAction", method: "ServiceCatalog/DeleteServiceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1022,6 +1046,7 @@ pub fn delete_tag_option(req: DeleteTagOptionInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DeleteTagOption", method: "ServiceCatalog/DeleteTagOption", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tag_option_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1056,6 +1081,7 @@ pub fn describe_constraint(req: DescribeConstraintInput) -> DescribeConstraintOu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeConstraint", method: "ServiceCatalog/DescribeConstraint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_constraint_match(f) }, { res, mode => distilled.json_body<DescribeConstraintOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1088,6 +1114,7 @@ pub fn describe_copy_product_status(req: DescribeCopyProductStatusInput) -> Desc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeCopyProductStatus", method: "ServiceCatalog/DescribeCopyProductStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_copy_product_status_match(f) }, { res, mode => distilled.json_body<DescribeCopyProductStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1121,6 +1148,7 @@ pub fn describe_portfolio(req: DescribePortfolioInput) -> DescribePortfolioOutpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribePortfolio", method: "ServiceCatalog/DescribePortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_portfolio_match(f) }, { res, mode => distilled.json_body<DescribePortfolioOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1160,6 +1188,7 @@ pub fn describe_portfolio_shares(req: DescribePortfolioSharesInput) -> DescribeP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribePortfolioShares", method: "ServiceCatalog/DescribePortfolioShares", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_portfolio_shares_match(f) }, { res, mode => distilled.json_body<DescribePortfolioSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1211,6 +1240,7 @@ pub fn describe_portfolio_share_status(req: DescribePortfolioShareStatusInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribePortfolioShareStatus", method: "ServiceCatalog/DescribePortfolioShareStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_portfolio_share_status_match(f) }, { res, mode => distilled.json_body<DescribePortfolioShareStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1249,6 +1279,7 @@ pub fn describe_product(req: DescribeProductInput) -> DescribeProductOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeProduct", method: "ServiceCatalog/DescribeProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_product_match(f) }, { res, mode => distilled.json_body<DescribeProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1286,6 +1317,7 @@ pub fn describe_product_as_admin(req: DescribeProductAsAdminInput) -> DescribePr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeProductAsAdmin", method: "ServiceCatalog/DescribeProductAsAdmin", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_product_as_admin_match(f) }, { res, mode => distilled.json_body<DescribeProductAsAdminOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1320,6 +1352,7 @@ pub fn describe_product_view(req: DescribeProductViewInput) -> DescribeProductVi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeProductView", method: "ServiceCatalog/DescribeProductView", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_product_view_match(f) }, { res, mode => distilled.json_body<DescribeProductViewOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1355,6 +1388,7 @@ pub fn describe_provisioned_product(req: DescribeProvisionedProductInput) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeProvisionedProduct", method: "ServiceCatalog/DescribeProvisionedProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_provisioned_product_match(f) }, { res, mode => distilled.json_body<DescribeProvisionedProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1391,6 +1425,7 @@ pub fn describe_provisioned_product_plan(req: DescribeProvisionedProductPlanInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeProvisionedProductPlan", method: "ServiceCatalog/DescribeProvisionedProductPlan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_provisioned_product_plan_match(f) }, { res, mode => distilled.json_body<DescribeProvisionedProductPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1431,6 +1466,7 @@ pub fn describe_provisioning_artifact(req: DescribeProvisioningArtifactInput) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeProvisioningArtifact", method: "ServiceCatalog/DescribeProvisioningArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_provisioning_artifact_match(f) }, { res, mode => distilled.json_body<DescribeProvisioningArtifactOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1476,6 +1512,7 @@ pub fn describe_provisioning_parameters(req: DescribeProvisioningParametersInput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeProvisioningParameters", method: "ServiceCatalog/DescribeProvisioningParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_provisioning_parameters_match(f) }, { res, mode => distilled.json_body<DescribeProvisioningParametersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1518,6 +1555,7 @@ pub fn describe_record(req: DescribeRecordInput) -> DescribeRecordOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeRecord", method: "ServiceCatalog/DescribeRecord", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_record_match(f) }, { res, mode => distilled.json_body<DescribeRecordOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1550,6 +1588,7 @@ pub fn describe_service_action(req: DescribeServiceActionInput) -> DescribeServi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeServiceAction", method: "ServiceCatalog/DescribeServiceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_service_action_match(f) }, { res, mode => distilled.json_body<DescribeServiceActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1585,6 +1624,7 @@ pub fn describe_service_action_execution_parameters(req: DescribeServiceActionEx
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeServiceActionExecutionParameters", method: "ServiceCatalog/DescribeServiceActionExecutionParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_service_action_execution_parameters_match(f) }, { res, mode => distilled.json_body<DescribeServiceActionExecutionParametersOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1618,6 +1658,7 @@ pub fn describe_tag_option(req: DescribeTagOptionInput) -> DescribeTagOptionOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DescribeTagOption", method: "ServiceCatalog/DescribeTagOption", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_tag_option_match(f) }, { res, mode => distilled.json_body<DescribeTagOptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1658,6 +1699,7 @@ pub fn disable_aws_organizations_access(req: DisableAWSOrganizationsAccessInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DisableAWSOrganizationsAccess", method: "ServiceCatalog/DisableAWSOrganizationsAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_aws_organizations_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1692,6 +1734,7 @@ pub fn disassociate_budget_from_resource(req: DisassociateBudgetFromResourceInpu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DisassociateBudgetFromResource", method: "ServiceCatalog/DisassociateBudgetFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_budget_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1743,6 +1786,7 @@ pub fn disassociate_principal_from_portfolio(req: DisassociatePrincipalFromPortf
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DisassociatePrincipalFromPortfolio", method: "ServiceCatalog/DisassociatePrincipalFromPortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_principal_from_portfolio_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1780,6 +1824,7 @@ pub fn disassociate_product_from_portfolio(req: DisassociateProductFromPortfolio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DisassociateProductFromPortfolio", method: "ServiceCatalog/DisassociateProductFromPortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_product_from_portfolio_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1820,6 +1865,7 @@ pub fn disassociate_service_action_from_provisioning_artifact(req: DisassociateS
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DisassociateServiceActionFromProvisioningArtifact", method: "ServiceCatalog/DisassociateServiceActionFromProvisioningArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_service_action_from_provisioning_artifact_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1854,6 +1900,7 @@ pub fn disassociate_tag_option_from_resource(req: DisassociateTagOptionFromResou
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.DisassociateTagOptionFromResource", method: "ServiceCatalog/DisassociateTagOptionFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_tag_option_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1896,6 +1943,7 @@ pub fn enable_aws_organizations_access(req: EnableAWSOrganizationsAccessInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.EnableAWSOrganizationsAccess", method: "ServiceCatalog/EnableAWSOrganizationsAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_aws_organizations_access_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1933,6 +1981,7 @@ pub fn execute_provisioned_product_plan(req: ExecuteProvisionedProductPlanInput)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ExecuteProvisionedProductPlan", method: "ServiceCatalog/ExecuteProvisionedProductPlan", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_provisioned_product_plan_match(f) }, { res, mode => distilled.json_body<ExecuteProvisionedProductPlanOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1973,6 +2022,7 @@ pub fn execute_provisioned_product_service_action(req: ExecuteProvisionedProduct
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ExecuteProvisionedProductServiceAction", method: "ServiceCatalog/ExecuteProvisionedProductServiceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_provisioned_product_service_action_match(f) }, { res, mode => distilled.json_body<ExecuteProvisionedProductServiceActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2004,6 +2054,7 @@ pub fn get_aws_organizations_access_status(req: GetAWSOrganizationsAccessStatusI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.GetAWSOrganizationsAccessStatus", method: "ServiceCatalog/GetAWSOrganizationsAccessStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_aws_organizations_access_status_match(f) }, { res, mode => distilled.json_body<GetAWSOrganizationsAccessStatusOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2044,6 +2095,7 @@ pub fn get_provisioned_product_outputs(req: GetProvisionedProductOutputsInput) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.GetProvisionedProductOutputs", method: "ServiceCatalog/GetProvisionedProductOutputs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_provisioned_product_outputs_match(f) }, { res, mode => distilled.json_body<GetProvisionedProductOutputsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2116,6 +2168,7 @@ pub fn import_as_provisioned_product(req: ImportAsProvisionedProductInput) -> Im
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ImportAsProvisionedProduct", method: "ServiceCatalog/ImportAsProvisionedProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => import_as_provisioned_product_match(f) }, { res, mode => distilled.json_body<ImportAsProvisionedProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2156,6 +2209,7 @@ pub fn list_accepted_portfolio_shares(req: ListAcceptedPortfolioSharesInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListAcceptedPortfolioShares", method: "ServiceCatalog/ListAcceptedPortfolioShares", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accepted_portfolio_shares_match(f) }, { res, mode => distilled.json_body<ListAcceptedPortfolioSharesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2208,6 +2262,7 @@ pub fn list_budgets_for_resource(req: ListBudgetsForResourceInput) -> ListBudget
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListBudgetsForResource", method: "ServiceCatalog/ListBudgetsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_budgets_for_resource_match(f) }, { res, mode => distilled.json_body<ListBudgetsForResourceOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2261,6 +2316,7 @@ pub fn list_constraints_for_portfolio(req: ListConstraintsForPortfolioInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListConstraintsForPortfolio", method: "ServiceCatalog/ListConstraintsForPortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_constraints_for_portfolio_match(f) }, { res, mode => distilled.json_body<ListConstraintsForPortfolioOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2319,6 +2375,7 @@ pub fn list_launch_paths(req: ListLaunchPathsInput) -> ListLaunchPathsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListLaunchPaths", method: "ServiceCatalog/ListLaunchPaths", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_launch_paths_match(f) }, { res, mode => distilled.json_body<ListLaunchPathsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2375,6 +2432,7 @@ pub fn list_organization_portfolio_access(req: ListOrganizationPortfolioAccessIn
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListOrganizationPortfolioAccess", method: "ServiceCatalog/ListOrganizationPortfolioAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_organization_portfolio_access_match(f) }, { res, mode => distilled.json_body<ListOrganizationPortfolioAccessOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2431,6 +2489,7 @@ pub fn list_portfolio_access(req: ListPortfolioAccessInput) -> ListPortfolioAcce
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListPortfolioAccess", method: "ServiceCatalog/ListPortfolioAccess", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_portfolio_access_match(f) }, { res, mode => distilled.json_body<ListPortfolioAccessOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2481,6 +2540,7 @@ pub fn list_portfolios(req: ListPortfoliosInput) -> ListPortfoliosOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListPortfolios", method: "ServiceCatalog/ListPortfolios", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_portfolios_match(f) }, { res, mode => distilled.json_body<ListPortfoliosOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2532,6 +2592,7 @@ pub fn list_portfolios_for_product(req: ListPortfoliosForProductInput) -> ListPo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListPortfoliosForProduct", method: "ServiceCatalog/ListPortfoliosForProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_portfolios_for_product_match(f) }, { res, mode => distilled.json_body<ListPortfoliosForProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2585,6 +2646,7 @@ pub fn list_principals_for_portfolio(req: ListPrincipalsForPortfolioInput) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListPrincipalsForPortfolio", method: "ServiceCatalog/ListPrincipalsForPortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_principals_for_portfolio_match(f) }, { res, mode => distilled.json_body<ListPrincipalsForPortfolioOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2639,6 +2701,7 @@ pub fn list_provisioned_product_plans(req: ListProvisionedProductPlansInput) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListProvisionedProductPlans", method: "ServiceCatalog/ListProvisionedProductPlans", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_provisioned_product_plans_match(f) }, { res, mode => distilled.json_body<ListProvisionedProductPlansOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2707,6 +2770,7 @@ pub fn list_provisioning_artifacts(req: ListProvisioningArtifactsInput) -> ListP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListProvisioningArtifacts", method: "ServiceCatalog/ListProvisioningArtifacts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_provisioning_artifacts_match(f) }, { res, mode => distilled.json_body<ListProvisioningArtifactsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2744,6 +2808,7 @@ pub fn list_provisioning_artifacts_for_service_action(req: ListProvisioningArtif
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListProvisioningArtifactsForServiceAction", method: "ServiceCatalog/ListProvisioningArtifactsForServiceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_provisioning_artifacts_for_service_action_match(f) }, { res, mode => distilled.json_body<ListProvisioningArtifactsForServiceActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2796,6 +2861,7 @@ pub fn list_record_history(req: ListRecordHistoryInput) -> ListRecordHistoryOutp
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListRecordHistory", method: "ServiceCatalog/ListRecordHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_record_history_match(f) }, { res, mode => distilled.json_body<ListRecordHistoryOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2866,6 +2932,7 @@ pub fn list_resources_for_tag_option(req: ListResourcesForTagOptionInput) -> Lis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListResourcesForTagOption", method: "ServiceCatalog/ListResourcesForTagOption", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resources_for_tag_option_match(f) }, { res, mode => distilled.json_body<ListResourcesForTagOptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2917,6 +2984,7 @@ pub fn list_service_actions(req: ListServiceActionsInput) -> ListServiceActionsO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListServiceActions", method: "ServiceCatalog/ListServiceActions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_actions_match(f) }, { res, mode => distilled.json_body<ListServiceActionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2970,6 +3038,7 @@ pub fn list_service_actions_for_provisioning_artifact(req: ListServiceActionsFor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListServiceActionsForProvisioningArtifact", method: "ServiceCatalog/ListServiceActionsForProvisioningArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_actions_for_provisioning_artifact_match(f) }, { res, mode => distilled.json_body<ListServiceActionsForProvisioningArtifactOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3024,6 +3093,7 @@ pub fn list_stack_instances_for_provisioned_product(req: ListStackInstancesForPr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListStackInstancesForProvisionedProduct", method: "ServiceCatalog/ListStackInstancesForProvisionedProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stack_instances_for_provisioned_product_match(f) }, { res, mode => distilled.json_body<ListStackInstancesForProvisionedProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3093,6 +3163,7 @@ pub fn list_tag_options(req: ListTagOptionsInput) -> ListTagOptionsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ListTagOptions", method: "ServiceCatalog/ListTagOptions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tag_options_match(f) }, { res, mode => distilled.json_body<ListTagOptionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3148,6 +3219,7 @@ pub fn notify_provision_product_engine_workflow_result(req: NotifyProvisionProdu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.NotifyProvisionProductEngineWorkflowResult", method: "ServiceCatalog/NotifyProvisionProductEngineWorkflowResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_provision_product_engine_workflow_result_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3185,6 +3257,7 @@ pub fn notify_terminate_provisioned_product_engine_workflow_result(req: NotifyTe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.NotifyTerminateProvisionedProductEngineWorkflowResult", method: "ServiceCatalog/NotifyTerminateProvisionedProductEngineWorkflowResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_terminate_provisioned_product_engine_workflow_result_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3223,6 +3296,7 @@ pub fn notify_update_provisioned_product_engine_workflow_result(req: NotifyUpdat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.NotifyUpdateProvisionedProductEngineWorkflowResult", method: "ServiceCatalog/NotifyUpdateProvisionedProductEngineWorkflowResult", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => notify_update_provisioned_product_engine_workflow_result_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3279,6 +3353,7 @@ pub fn provision_product(req: ProvisionProductInput) -> ProvisionProductOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ProvisionProduct", method: "ServiceCatalog/ProvisionProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => provision_product_match(f) }, { res, mode => distilled.json_body<ProvisionProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3314,6 +3389,7 @@ pub fn reject_portfolio_share(req: RejectPortfolioShareInput) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.RejectPortfolioShare", method: "ServiceCatalog/RejectPortfolioShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_portfolio_share_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3349,6 +3425,7 @@ pub fn scan_provisioned_products(req: ScanProvisionedProductsInput) -> ScanProvi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.ScanProvisionedProducts", method: "ServiceCatalog/ScanProvisionedProducts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scan_provisioned_products_match(f) }, { res, mode => distilled.json_body<ScanProvisionedProductsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3419,6 +3496,7 @@ pub fn search_products(req: SearchProductsInput) -> SearchProductsOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.SearchProducts", method: "ServiceCatalog/SearchProducts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_products_match(f) }, { res, mode => distilled.json_body<SearchProductsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3474,6 +3552,7 @@ pub fn search_products_as_admin(req: SearchProductsAsAdminInput) -> SearchProduc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.SearchProductsAsAdmin", method: "ServiceCatalog/SearchProductsAsAdmin", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_products_as_admin_match(f) }, { res, mode => distilled.json_body<SearchProductsAsAdminOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3528,6 +3607,7 @@ pub fn search_provisioned_products(req: SearchProvisionedProductsInput) -> Searc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.SearchProvisionedProducts", method: "ServiceCatalog/SearchProvisionedProducts", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_provisioned_products_match(f) }, { res, mode => distilled.json_body<SearchProvisionedProductsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3582,6 +3662,7 @@ pub fn terminate_provisioned_product(req: TerminateProvisionedProductInput) -> T
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.TerminateProvisionedProduct", method: "ServiceCatalog/TerminateProvisionedProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_provisioned_product_match(f) }, { res, mode => distilled.json_body<TerminateProvisionedProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3617,6 +3698,7 @@ pub fn update_constraint(req: UpdateConstraintInput) -> UpdateConstraintOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.UpdateConstraint", method: "ServiceCatalog/UpdateConstraint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_constraint_match(f) }, { res, mode => distilled.json_body<UpdateConstraintOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3659,6 +3741,7 @@ pub fn update_portfolio(req: UpdatePortfolioInput) -> UpdatePortfolioOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.UpdatePortfolio", method: "ServiceCatalog/UpdatePortfolio", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_portfolio_match(f) }, { res, mode => distilled.json_body<UpdatePortfolioOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3719,6 +3802,7 @@ pub fn update_portfolio_share(req: UpdatePortfolioShareInput) -> UpdatePortfolio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.UpdatePortfolioShare", method: "ServiceCatalog/UpdatePortfolioShare", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_portfolio_share_match(f) }, { res, mode => distilled.json_body<UpdatePortfolioShareOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3766,6 +3850,7 @@ pub fn update_product(req: UpdateProductInput) -> UpdateProductOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.UpdateProduct", method: "ServiceCatalog/UpdateProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_product_match(f) }, { res, mode => distilled.json_body<UpdateProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3816,6 +3901,7 @@ pub fn update_provisioned_product(req: UpdateProvisionedProductInput) -> UpdateP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.UpdateProvisionedProduct", method: "ServiceCatalog/UpdateProvisionedProduct", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_provisioned_product_match(f) }, { res, mode => distilled.json_body<UpdateProvisionedProductOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3853,6 +3939,7 @@ pub fn update_provisioned_product_properties(req: UpdateProvisionedProductProper
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.UpdateProvisionedProductProperties", method: "ServiceCatalog/UpdateProvisionedProductProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_provisioned_product_properties_match(f) }, { res, mode => distilled.json_body<UpdateProvisionedProductPropertiesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3895,6 +3982,7 @@ pub fn update_provisioning_artifact(req: UpdateProvisioningArtifactInput) -> Upd
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.UpdateProvisioningArtifact", method: "ServiceCatalog/UpdateProvisioningArtifact", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_provisioning_artifact_match(f) }, { res, mode => distilled.json_body<UpdateProvisioningArtifactOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3932,6 +4020,7 @@ pub fn update_service_action(req: UpdateServiceActionInput) -> UpdateServiceActi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.UpdateServiceAction", method: "ServiceCatalog/UpdateServiceAction", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_action_match(f) }, { res, mode => distilled.json_body<UpdateServiceActionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3969,6 +4058,7 @@ pub fn update_tag_option(req: UpdateTagOptionInput) -> UpdateTagOptionOutput
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ServiceCatalog.UpdateTagOption", method: "ServiceCatalog/UpdateTagOption", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_tag_option_match(f) }, { res, mode => distilled.json_body<UpdateTagOptionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

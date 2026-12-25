@@ -18,6 +18,7 @@ pub fn get_certificates_action(req: GetCertificatesActionRequest) -> GetCertific
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/certificates/actions/{id}"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.GetCertificatesAction", method: "CertificateActions/GetCertificatesAction", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<GetCertificatesActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -51,6 +52,7 @@ pub fn list_certificate_actions(req: ListCertificateActionsRequest) -> ListCerti
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/certificates/{id}/actions"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.ListCertificateActions", method: "CertificateActions/ListCertificateActions", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListCertificateActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -115,6 +117,7 @@ pub fn list_certificates_actions(req: ListCertificatesActionsRequest) -> ListCer
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Hetzner.ListCertificatesActions", method: "CertificateActions/ListCertificatesActions", system: "hetzner-api", attributes: [("url.template", .Str("/certificates/actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.told(req.id)), ("sort", distilled.told(req.sort)), ("status", distilled.told(req.status)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<ListCertificatesActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)
@@ -169,6 +172,7 @@ pub fn retry_certificate(req: RetryCertificateRequest) -> RetryCertificateRespon
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/certificates/{id}/actions/retry"))]
     distilled.set_fact(mut facts, "hetzner.id", .Int(req.id))
     let op = described(distilled.Operation { name: "Hetzner.RetryCertificate", method: "CertificateActions/RetryCertificate", system: "hetzner-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => hetzner.api_match(f) }, { res, mode => distilled.json_body<RetryCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail hetzner.api_error(found.id, failure)

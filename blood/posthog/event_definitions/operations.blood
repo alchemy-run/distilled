@@ -38,6 +38,7 @@ pub fn create_event_definition(req: CreateEventDefinitionRequest) -> EnterpriseE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateEventDefinition", method: "EventDefinitions/CreateEventDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_definition_match(f) }, { res, mode => distilled.json_body<EnterpriseEventDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -70,6 +71,7 @@ pub fn event_definitions_bulk_update_hidden_create(req: EventDefinitionsBulkUpda
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.EventDefinitionsBulkUpdateHiddenCreate", method: "EventDefinitions/EventDefinitionsBulkUpdateHiddenCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/bulk_update_hidden/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EventDefinitionBulkUpdateHiddenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -101,6 +103,7 @@ pub fn event_definitions_bulk_update_verified_create(req: EventDefinitionsBulkUp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.EventDefinitionsBulkUpdateVerifiedCreate", method: "EventDefinitions/EventDefinitionsBulkUpdateVerifiedCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/bulk_update_verified/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EventDefinitionBulkUpdateVerifiedResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -124,6 +127,7 @@ pub fn event_definitions_destroy(req: EventDefinitionsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.EventDefinitionsDestroy", method: "EventDefinitions/EventDefinitionsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => event_definitions_destroy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +154,7 @@ pub fn event_definitions_stop_ingesting_create(req: EventDefinitionsStopIngestin
     target.push("/stop_ingesting/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.EventDefinitionsStopIngestingCreate", method: "EventDefinitions/EventDefinitionsStopIngestingCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/{id}/stop_ingesting/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EventDefinitionRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -176,6 +181,7 @@ pub fn get_event_definition(req: GetEventDefinitionRequest) -> EnterpriseEventDe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventDefinition", method: "EventDefinitions/GetEventDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("include", distilled.told(req.include))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_definition_match(f) }, { res, mode => distilled.json_body<EnterpriseEventDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -204,6 +210,7 @@ pub fn get_event_definitions_by_name(req: GetEventDefinitionsByNameRequest) -> E
     distilled.push_query(mut target, "name", req.name)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventDefinitionsByName", method: "EventDefinitions/GetEventDefinitionsByName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/by_name/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_definitions_by_name_match(f) }, { res, mode => distilled.json_body<EventDefinitionRecord>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +240,7 @@ pub fn get_event_definitions_golang(req: GetEventDefinitionsGolangRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventDefinitionsGolang", method: "EventDefinitions/GetEventDefinitionsGolang", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/golang/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("sdk", distilled.told(req.sdk))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_definitions_golang_match(f) }, { res, mode => distilled.json_body<GeneratedGolangDefinitions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -258,6 +266,7 @@ pub fn get_event_definitions_primary_property(req: GetEventDefinitionsPrimaryPro
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventDefinitionsPrimaryProperty", method: "EventDefinitions/GetEventDefinitionsPrimaryProperty", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/primary_properties/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("names", distilled.told(req.names))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PrimaryPropertiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -279,6 +288,7 @@ pub fn get_event_definitions_python(req: GetEventDefinitionsPythonRequest) -> Ge
     target.push("/event_definitions/python/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventDefinitionsPython", method: "EventDefinitions/GetEventDefinitionsPython", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/python/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_definitions_python_match(f) }, { res, mode => distilled.json_body<GeneratedDefinitions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +318,7 @@ pub fn get_event_definitions_reference(req: GetEventDefinitionsReferenceRequest)
     target.push("/references/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventDefinitionsReference", method: "EventDefinitions/GetEventDefinitionsReference", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/{id}/references/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<EventDefinitionReferences>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -332,6 +343,7 @@ pub fn get_event_definitions_typescript(req: GetEventDefinitionsTypescriptReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetEventDefinitionsTypescript", method: "EventDefinitions/GetEventDefinitionsTypescript", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/typescript/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("sdk", distilled.told(req.sdk))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_definitions_typescript_match(f) }, { res, mode => distilled.json_body<GeneratedDefinitions>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -408,6 +420,7 @@ pub fn list_event_definitions(req: ListEventDefinitionsRequest) -> PaginatedEnte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListEventDefinitions", method: "EventDefinitions/ListEventDefinitions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("event_type", distilled.told(req.event_type)), ("exclude_hidden", distilled.told(req.exclude_hidden)), ("exclude_stale", distilled.told(req.exclude_stale)), ("excluded_properties", distilled.told(req.excluded_properties)), ("fuzzy_search", distilled.told(req.fuzzy_search)), ("include", distilled.told(req.include)), ("last_seen", distilled.told(req.last_seen)), ("limit", distilled.told(req.limit)), ("names", distilled.told(req.names)), ("offset", distilled.told(req.offset)), ("only_hidden", distilled.told(req.only_hidden)), ("ordering", distilled.told(req.ordering)), ("search", distilled.told(req.search)), ("tags", distilled.told(req.tags)), ("verified", distilled.told(req.verified))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_definitions_match(f) }, { res, mode => distilled.json_body<PaginatedEnterpriseEventDefinitionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +465,7 @@ pub fn update_event_definition(req: UpdateEventDefinitionRequest) -> EnterpriseE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEventDefinition", method: "EventDefinitions/UpdateEventDefinition", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_definition_match(f) }, { res, mode => distilled.json_body<EnterpriseEventDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -496,6 +510,7 @@ pub fn update_event_definitions_partial(req: UpdateEventDefinitionsPartialReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateEventDefinitionsPartial", method: "EventDefinitions/UpdateEventDefinitionsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/event_definitions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_definitions_partial_match(f) }, { res, mode => distilled.json_body<EnterpriseEventDefinition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

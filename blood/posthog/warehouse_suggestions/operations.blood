@@ -31,6 +31,7 @@ pub fn create_warehouse_suggestions_dismiss(req: CreateWarehouseSuggestionsDismi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSuggestionsDismiss", method: "WarehouseSuggestions/CreateWarehouseSuggestionsDismiss", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_suggestions/{id}/dismiss/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("bulk", distilled.told(req.bulk)), ("surface", distilled.told(req.surface))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn create_warehouse_suggestions_surface_more(req: CreateWarehouseSuggestions
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateWarehouseSuggestionsSurfaceMore", method: "WarehouseSuggestions/CreateWarehouseSuggestionsSurfaceMore", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_suggestions/surface_more/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseSuggestionSurfaceMoreResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -69,6 +71,7 @@ pub fn get_warehouse_suggestion(req: GetWarehouseSuggestionRequest) -> Warehouse
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseSuggestion", method: "WarehouseSuggestions/GetWarehouseSuggestion", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_suggestions/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -87,6 +90,7 @@ pub fn get_warehouse_suggestions_status(req: GetWarehouseSuggestionsStatusReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetWarehouseSuggestionsStatus", method: "WarehouseSuggestions/GetWarehouseSuggestionsStatus", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_suggestions/status/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("surface", distilled.told(req.surface))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseSuggestionStatus>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -123,6 +127,7 @@ pub fn list_warehouse_suggestions(req: ListWarehouseSuggestionsRequest) -> Pagin
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListWarehouseSuggestions", method: "WarehouseSuggestions/ListWarehouseSuggestions", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_suggestions/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("assignee_id", distilled.told(req.assignee_id)), ("kind", distilled.told(req.kind)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("status", distilled.told(req.status)), ("subject_id", distilled.told(req.subject_id)), ("surface", distilled.told(req.surface))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedWarehouseSuggestionList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -159,6 +164,7 @@ pub fn warehouse_suggestions_accept_create(req: WarehouseSuggestionsAcceptCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSuggestionsAcceptCreate", method: "WarehouseSuggestions/WarehouseSuggestionsAcceptCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_suggestions/{id}/accept/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id)), ("bulk", distilled.told(req.bulk)), ("surface", distilled.told(req.surface))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -182,6 +188,7 @@ pub fn warehouse_suggestions_assign_create(req: WarehouseSuggestionsAssignCreate
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSuggestionsAssignCreate", method: "WarehouseSuggestions/WarehouseSuggestionsAssignCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_suggestions/{id}/assign/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -199,6 +206,7 @@ pub fn warehouse_suggestions_resume_create(req: WarehouseSuggestionsResumeCreate
     target.push("/resume/")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "PostHog.WarehouseSuggestionsResumeCreate", method: "WarehouseSuggestions/WarehouseSuggestionsResumeCreate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/warehouse_suggestions/{id}/resume/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<WarehouseSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

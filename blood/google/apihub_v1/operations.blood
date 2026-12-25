@@ -40,6 +40,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CancelProjectsLocationsOperations", method: "apihub/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn collect_api_data_projects_locations(req: CollectApiDataProjectsLocationsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CollectApiDataProjectsLocations", method: "apihub/CollectApiDataProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+location}:collectApiData")), ("gcp.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => collect_api_data_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn configure_and_deploy_server_projects_locations_servers(req: ConfigureAndD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.ConfigureAndDeployServerProjectsLocationsServers", method: "apihub/ConfigureAndDeployServerProjectsLocationsServers", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/servers:configureAndDeployServer")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => configure_and_deploy_server_projects_locations_servers_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -179,6 +182,7 @@ pub fn create_projects_locations_api_hub_instances(req: CreateProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsApiHubInstances", method: "apihub/CreateProjectsLocationsApiHubInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/apiHubInstances")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("apiHubInstanceId", distilled.told(req.api_hub_instance_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_api_hub_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +248,7 @@ pub fn create_projects_locations_apis(req: CreateProjectsLocationsApisRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsApis", method: "apihub/CreateProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/apis")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("apiId", distilled.told(req.api_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Api>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +308,7 @@ pub fn create_projects_locations_apis_versions(req: CreateProjectsLocationsApisV
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsApisVersions", method: "apihub/CreateProjectsLocationsApisVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("versionId", distilled.told(req.version_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_apis_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -355,6 +361,7 @@ pub fn create_projects_locations_apis_versions_operations(req: CreateProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsApisVersionsOperations", method: "apihub/CreateProjectsLocationsApisVersionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/operations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("apiOperationId", distilled.told(req.api_operation_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_apis_versions_operations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ApiOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -423,6 +430,7 @@ pub fn create_projects_locations_apis_versions_specs(req: CreateProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsApisVersionsSpecs", method: "apihub/CreateProjectsLocationsApisVersionsSpecs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/specs")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("specId", distilled.told(req.spec_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_apis_versions_specs_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Spec>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +487,7 @@ pub fn create_projects_locations_attributes(req: CreateProjectsLocationsAttribut
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsAttributes", method: "apihub/CreateProjectsLocationsAttributes", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/attributes")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("attributeId", distilled.told(req.attribute_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_attributes_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Attribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -533,6 +542,7 @@ pub fn create_projects_locations_curations(req: CreateProjectsLocationsCurations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsCurations", method: "apihub/CreateProjectsLocationsCurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/curations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("curationId", distilled.told(req.curation_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_curations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Curation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +596,7 @@ pub fn create_projects_locations_dependencies(req: CreateProjectsLocationsDepend
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsDependencies", method: "apihub/CreateProjectsLocationsDependencies", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/dependencies")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("dependencyId", distilled.told(req.dependency_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_dependencies_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Dependency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +662,7 @@ pub fn create_projects_locations_deployments(req: CreateProjectsLocationsDeploym
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsDeployments", method: "apihub/CreateProjectsLocationsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/deployments")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("deploymentId", distilled.told(req.deployment_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_deployments_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +715,7 @@ pub fn create_projects_locations_external_apis(req: CreateProjectsLocationsExter
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsExternalApis", method: "apihub/CreateProjectsLocationsExternalApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/externalApis")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("externalApiId", distilled.told(req.external_api_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_external_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ExternalApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -752,6 +765,7 @@ pub fn create_projects_locations_host_project_registrations(req: CreateProjectsL
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsHostProjectRegistrations", method: "apihub/CreateProjectsLocationsHostProjectRegistrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/hostProjectRegistrations")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("hostProjectRegistrationId", distilled.told(req.host_project_registration_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_host_project_registrations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1HostProjectRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -810,6 +824,7 @@ pub fn create_projects_locations_plugins(req: CreateProjectsLocationsPluginsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsPlugins", method: "apihub/CreateProjectsLocationsPlugins", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/plugins")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pluginId", distilled.told(req.plugin_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_plugins_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -864,6 +879,7 @@ pub fn create_projects_locations_plugins_instances(req: CreateProjectsLocationsP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsPluginsInstances", method: "apihub/CreateProjectsLocationsPluginsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pluginInstanceId", distilled.told(req.plugin_instance_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_plugins_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -910,6 +926,7 @@ pub fn create_projects_locations_runtime_project_attachments(req: CreateProjects
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.CreateProjectsLocationsRuntimeProjectAttachments", method: "apihub/CreateProjectsLocationsRuntimeProjectAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/runtimeProjectAttachments")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("runtimeProjectAttachmentId", distilled.told(req.runtime_project_attachment_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_runtime_project_attachments_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1RuntimeProjectAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +962,7 @@ pub fn delete_projects_locations_api_hub_instances(req: DeleteProjectsLocationsA
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsApiHubInstances", method: "apihub/DeleteProjectsLocationsApiHubInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_api_hub_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -983,6 +1001,7 @@ pub fn delete_projects_locations_apis(req: DeleteProjectsLocationsApisRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsApis", method: "apihub/DeleteProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_apis_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1021,6 +1040,7 @@ pub fn delete_projects_locations_apis_versions(req: DeleteProjectsLocationsApisV
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsApisVersions", method: "apihub/DeleteProjectsLocationsApisVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("force", distilled.told(req.force)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_apis_versions_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1058,6 +1078,7 @@ pub fn delete_projects_locations_apis_versions_operations(req: DeleteProjectsLoc
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsApisVersionsOperations", method: "apihub/DeleteProjectsLocationsApisVersionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_apis_versions_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1093,6 +1114,7 @@ pub fn delete_projects_locations_apis_versions_specs(req: DeleteProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsApisVersionsSpecs", method: "apihub/DeleteProjectsLocationsApisVersionsSpecs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_apis_versions_specs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1128,6 +1150,7 @@ pub fn delete_projects_locations_attributes(req: DeleteProjectsLocationsAttribut
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsAttributes", method: "apihub/DeleteProjectsLocationsAttributes", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_attributes_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1163,6 +1186,7 @@ pub fn delete_projects_locations_curations(req: DeleteProjectsLocationsCurations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsCurations", method: "apihub/DeleteProjectsLocationsCurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_curations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1197,6 +1221,7 @@ pub fn delete_projects_locations_dependencies(req: DeleteProjectsLocationsDepend
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsDependencies", method: "apihub/DeleteProjectsLocationsDependencies", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_dependencies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1232,6 +1257,7 @@ pub fn delete_projects_locations_deployments(req: DeleteProjectsLocationsDeploym
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsDeployments", method: "apihub/DeleteProjectsLocationsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_deployments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1266,6 +1292,7 @@ pub fn delete_projects_locations_external_apis(req: DeleteProjectsLocationsExter
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsExternalApis", method: "apihub/DeleteProjectsLocationsExternalApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_external_apis_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1300,6 +1327,7 @@ pub fn delete_projects_locations_host_project_registrations(req: DeleteProjectsL
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsHostProjectRegistrations", method: "apihub/DeleteProjectsLocationsHostProjectRegistrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_host_project_registrations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1335,6 +1363,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsOperations", method: "apihub/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1369,6 +1398,7 @@ pub fn delete_projects_locations_plugins(req: DeleteProjectsLocationsPluginsRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsPlugins", method: "apihub/DeleteProjectsLocationsPlugins", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_plugins_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1403,6 +1433,7 @@ pub fn delete_projects_locations_plugins_instances(req: DeleteProjectsLocationsP
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsPluginsInstances", method: "apihub/DeleteProjectsLocationsPluginsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_plugins_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1438,6 +1469,7 @@ pub fn delete_projects_locations_runtime_project_attachments(req: DeleteProjects
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Apihub.DeleteProjectsLocationsRuntimeProjectAttachments", method: "apihub/DeleteProjectsLocationsRuntimeProjectAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_runtime_project_attachments_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1511,7 @@ pub fn disable_action_projects_locations_plugins_instances(req: DisableActionPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.DisableActionProjectsLocationsPluginsInstances", method: "apihub/DisableActionProjectsLocationsPluginsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:disableAction")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_action_projects_locations_plugins_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1552,7 @@ pub fn disable_projects_locations_plugins(req: DisableProjectsLocationsPluginsRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.DisableProjectsLocationsPlugins", method: "apihub/DisableProjectsLocationsPlugins", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:disable")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => disable_projects_locations_plugins_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1560,6 +1594,7 @@ pub fn enable_action_projects_locations_plugins_instances(req: EnableActionProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.EnableActionProjectsLocationsPluginsInstances", method: "apihub/EnableActionProjectsLocationsPluginsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:enableAction")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_action_projects_locations_plugins_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1600,6 +1635,7 @@ pub fn enable_projects_locations_plugins(req: EnableProjectsLocationsPluginsRequ
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.EnableProjectsLocationsPlugins", method: "apihub/EnableProjectsLocationsPlugins", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:enable")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => enable_projects_locations_plugins_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1641,6 +1677,7 @@ pub fn execute_action_projects_locations_plugins_instances(req: ExecuteActionPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.ExecuteActionProjectsLocationsPluginsInstances", method: "apihub/ExecuteActionProjectsLocationsPluginsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:executeAction")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => execute_action_projects_locations_plugins_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1677,6 +1714,7 @@ pub fn fetch_additional_spec_content_projects_locations_apis_versions_specs(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.FetchAdditionalSpecContentProjectsLocationsApisVersionsSpecs", method: "apihub/FetchAdditionalSpecContentProjectsLocationsApisVersionsSpecs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:fetchAdditionalSpecContent")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("specContentType", distilled.told(req.spec_content_type)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_additional_spec_content_projects_locations_apis_versions_specs_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1FetchAdditionalSpecContentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1717,6 +1755,7 @@ pub fn generate_spec_projects_locations_generated_spec_apis(req: GenerateSpecPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.GenerateSpecProjectsLocationsGeneratedSpecApis", method: "apihub/GenerateSpecProjectsLocationsGeneratedSpecApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:generateSpec")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => generate_spec_projects_locations_generated_spec_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1GenerateSpecResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1760,6 +1799,7 @@ pub fn get_api_views_projects_locations(req: GetApiViewsProjectsLocationsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetApiViewsProjectsLocations", method: "apihub/GetApiViewsProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}:retrieveApiViews")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("view", distilled.told(req.r#view)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_api_views_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1RetrieveApiViewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1806,6 +1846,7 @@ pub fn get_contents_projects_locations_apis_versions_specs(req: GetContentsProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetContentsProjectsLocationsApisVersionsSpecs", method: "apihub/GetContentsProjectsLocationsApisVersionsSpecs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:contents")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contents_projects_locations_apis_versions_specs_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1SpecContents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1878,7 @@ pub fn get_contents_projects_locations_plugins_style_guide(req: GetContentsProje
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetContentsProjectsLocationsPluginsStyleGuide", method: "apihub/GetContentsProjectsLocationsPluginsStyleGuide", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:contents")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_contents_projects_locations_plugins_style_guide_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1StyleGuideContents>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1867,6 +1909,7 @@ pub fn get_projects_locations(req: GetProjectsLocationsRequest) -> GoogleCloudLo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocations", method: "apihub/GetProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationLocation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1897,6 +1940,7 @@ pub fn get_projects_locations_addons(req: GetProjectsLocationsAddonsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsAddons", method: "apihub/GetProjectsLocationsAddons", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_addons_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Addon>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1927,6 +1971,7 @@ pub fn get_projects_locations_api_hub_instances(req: GetProjectsLocationsApiHubI
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsApiHubInstances", method: "apihub/GetProjectsLocationsApiHubInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_api_hub_instances_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ApiHubInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1957,6 +2002,7 @@ pub fn get_projects_locations_apis(req: GetProjectsLocationsApisRequest) -> Goog
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsApis", method: "apihub/GetProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Api>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1988,6 +2034,7 @@ pub fn get_projects_locations_apis_versions(req: GetProjectsLocationsApisVersion
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsApisVersions", method: "apihub/GetProjectsLocationsApisVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_apis_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2018,6 +2065,7 @@ pub fn get_projects_locations_apis_versions_definitions(req: GetProjectsLocation
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsApisVersionsDefinitions", method: "apihub/GetProjectsLocationsApisVersionsDefinitions", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_apis_versions_definitions_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Definition>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2048,6 +2096,7 @@ pub fn get_projects_locations_apis_versions_operations(req: GetProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsApisVersionsOperations", method: "apihub/GetProjectsLocationsApisVersionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_apis_versions_operations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ApiOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2079,6 +2128,7 @@ pub fn get_projects_locations_apis_versions_specs(req: GetProjectsLocationsApisV
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsApisVersionsSpecs", method: "apihub/GetProjectsLocationsApisVersionsSpecs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_apis_versions_specs_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Spec>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2109,6 +2159,7 @@ pub fn get_projects_locations_attributes(req: GetProjectsLocationsAttributesRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsAttributes", method: "apihub/GetProjectsLocationsAttributes", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_attributes_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Attribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2139,6 +2190,7 @@ pub fn get_projects_locations_curations(req: GetProjectsLocationsCurationsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsCurations", method: "apihub/GetProjectsLocationsCurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_curations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Curation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2169,6 +2221,7 @@ pub fn get_projects_locations_dependencies(req: GetProjectsLocationsDependencies
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsDependencies", method: "apihub/GetProjectsLocationsDependencies", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_dependencies_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Dependency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2199,6 +2252,7 @@ pub fn get_projects_locations_deployments(req: GetProjectsLocationsDeploymentsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsDeployments", method: "apihub/GetProjectsLocationsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_deployments_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2229,6 +2283,7 @@ pub fn get_projects_locations_discovered_api_observations(req: GetProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsDiscoveredApiObservations", method: "apihub/GetProjectsLocationsDiscoveredApiObservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_discovered_api_observations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1DiscoveredApiObservation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2259,6 +2314,7 @@ pub fn get_projects_locations_discovered_api_observations_discovered_api_operati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsDiscoveredApiObservationsDiscoveredApiOperations", method: "apihub/GetProjectsLocationsDiscoveredApiObservationsDiscoveredApiOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_discovered_api_observations_discovered_api_operations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1DiscoveredApiOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2289,6 +2345,7 @@ pub fn get_projects_locations_external_apis(req: GetProjectsLocationsExternalApi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsExternalApis", method: "apihub/GetProjectsLocationsExternalApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_external_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ExternalApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2320,6 +2377,7 @@ pub fn get_projects_locations_generated_spec_apis(req: GetProjectsLocationsGener
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsGeneratedSpecApis", method: "apihub/GetProjectsLocationsGeneratedSpecApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_generated_spec_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1GeneratedSpecApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2349,6 +2407,7 @@ pub fn get_projects_locations_host_project_registrations(req: GetProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsHostProjectRegistrations", method: "apihub/GetProjectsLocationsHostProjectRegistrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_host_project_registrations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1HostProjectRegistration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2380,6 +2439,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsOperations", method: "apihub/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2410,6 +2470,7 @@ pub fn get_projects_locations_plugins(req: GetProjectsLocationsPluginsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsPlugins", method: "apihub/GetProjectsLocationsPlugins", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_plugins_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Plugin>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2440,6 +2501,7 @@ pub fn get_projects_locations_plugins_instances(req: GetProjectsLocationsPlugins
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsPluginsInstances", method: "apihub/GetProjectsLocationsPluginsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_plugins_instances_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1PluginInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2470,6 +2532,7 @@ pub fn get_projects_locations_runtime_project_attachments(req: GetProjectsLocati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetProjectsLocationsRuntimeProjectAttachments", method: "apihub/GetProjectsLocationsRuntimeProjectAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_runtime_project_attachments_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1RuntimeProjectAttachment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2500,6 +2563,7 @@ pub fn get_style_guide_projects_locations_plugins(req: GetStyleGuideProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.GetStyleGuideProjectsLocationsPlugins", method: "apihub/GetStyleGuideProjectsLocationsPlugins", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_style_guide_projects_locations_plugins_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1StyleGuide>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2539,6 +2603,7 @@ pub fn lint_projects_locations_apis_versions_specs(req: LintProjectsLocationsApi
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.LintProjectsLocationsApisVersionsSpecs", method: "apihub/LintProjectsLocationsApisVersionsSpecs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:lint")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lint_projects_locations_apis_versions_specs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2592,6 +2657,7 @@ pub fn list_projects_locations(req: ListProjectsLocationsRequest) -> GoogleCloud
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocations", method: "apihub/ListProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}/locations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("extraLocationTypes", distilled.told(req.extra_location_types))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudLocationListLocationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2648,6 +2714,7 @@ pub fn list_projects_locations_addons(req: ListProjectsLocationsAddonsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsAddons", method: "apihub/ListProjectsLocationsAddons", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/addons")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_addons_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListAddonsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2704,6 +2771,7 @@ pub fn list_projects_locations_apis(req: ListProjectsLocationsApisRequest) -> Go
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsApis", method: "apihub/ListProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/apis")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2760,6 +2828,7 @@ pub fn list_projects_locations_apis_versions(req: ListProjectsLocationsApisVersi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsApisVersions", method: "apihub/ListProjectsLocationsApisVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/versions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_apis_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2816,6 +2885,7 @@ pub fn list_projects_locations_apis_versions_operations(req: ListProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsApisVersionsOperations", method: "apihub/ListProjectsLocationsApisVersionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/operations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_apis_versions_operations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListApiOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2872,6 +2942,7 @@ pub fn list_projects_locations_apis_versions_specs(req: ListProjectsLocationsApi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsApisVersionsSpecs", method: "apihub/ListProjectsLocationsApisVersionsSpecs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/specs")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_apis_versions_specs_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListSpecsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2928,6 +2999,7 @@ pub fn list_projects_locations_attributes(req: ListProjectsLocationsAttributesRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsAttributes", method: "apihub/ListProjectsLocationsAttributes", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/attributes")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_attributes_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2984,6 +3056,7 @@ pub fn list_projects_locations_curations(req: ListProjectsLocationsCurationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsCurations", method: "apihub/ListProjectsLocationsCurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/curations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_curations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListCurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3040,6 +3113,7 @@ pub fn list_projects_locations_dependencies(req: ListProjectsLocationsDependenci
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsDependencies", method: "apihub/ListProjectsLocationsDependencies", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/dependencies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_dependencies_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListDependenciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3096,6 +3170,7 @@ pub fn list_projects_locations_deployments(req: ListProjectsLocationsDeployments
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsDeployments", method: "apihub/ListProjectsLocationsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/deployments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_deployments_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3149,6 +3224,7 @@ pub fn list_projects_locations_discovered_api_observations(req: ListProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsDiscoveredApiObservations", method: "apihub/ListProjectsLocationsDiscoveredApiObservations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/discoveredApiObservations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_discovered_api_observations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListDiscoveredApiObservationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3202,6 +3278,7 @@ pub fn list_projects_locations_discovered_api_observations_discovered_api_operat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsDiscoveredApiObservationsDiscoveredApiOperations", method: "apihub/ListProjectsLocationsDiscoveredApiObservationsDiscoveredApiOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/discoveredApiOperations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_discovered_api_observations_discovered_api_operations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListDiscoveredApiOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3255,6 +3332,7 @@ pub fn list_projects_locations_external_apis(req: ListProjectsLocationsExternalA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsExternalApis", method: "apihub/ListProjectsLocationsExternalApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/externalApis")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_external_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListExternalApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3312,6 +3390,7 @@ pub fn list_projects_locations_generated_spec_apis(req: ListProjectsLocationsGen
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsGeneratedSpecApis", method: "apihub/ListProjectsLocationsGeneratedSpecApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/generatedSpecApis")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_generated_spec_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListGeneratedSpecApisResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3370,6 +3449,7 @@ pub fn list_projects_locations_host_project_registrations(req: ListProjectsLocat
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsHostProjectRegistrations", method: "apihub/ListProjectsLocationsHostProjectRegistrations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/hostProjectRegistrations")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_host_project_registrations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListHostProjectRegistrationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3430,6 +3510,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsOperations", method: "apihub/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}/operations")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3486,6 +3567,7 @@ pub fn list_projects_locations_plugins(req: ListProjectsLocationsPluginsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsPlugins", method: "apihub/ListProjectsLocationsPlugins", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/plugins")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_plugins_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListPluginsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3543,6 +3625,7 @@ pub fn list_projects_locations_plugins_instances(req: ListProjectsLocationsPlugi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsPluginsInstances", method: "apihub/ListProjectsLocationsPluginsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/instances")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_plugins_instances_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListPluginInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3602,6 +3685,7 @@ pub fn list_projects_locations_runtime_project_attachments(req: ListProjectsLoca
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.ListProjectsLocationsRuntimeProjectAttachments", method: "apihub/ListProjectsLocationsRuntimeProjectAttachments", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/runtimeProjectAttachments")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("orderBy", distilled.told(req.order_by)), ("parent", distilled.to_value(req.parent)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_runtime_project_attachments_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ListRuntimeProjectAttachmentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3650,6 +3734,7 @@ pub fn lookup_projects_locations_api_hub_instances(req: LookupProjectsLocationsA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.LookupProjectsLocationsApiHubInstances", method: "apihub/LookupProjectsLocationsApiHubInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+parent}/apiHubInstances:lookup")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_projects_locations_api_hub_instances_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1LookupApiHubInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3681,6 +3766,7 @@ pub fn lookup_runtime_project_attachment_projects_locations(req: LookupRuntimePr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Apihub.LookupRuntimeProjectAttachmentProjectsLocations", method: "apihub/LookupRuntimeProjectAttachmentProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:lookupRuntimeProjectAttachment")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => lookup_runtime_project_attachment_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1LookupRuntimeProjectAttachmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3721,6 +3807,7 @@ pub fn manage_config_projects_locations_addons(req: ManageConfigProjectsLocation
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.ManageConfigProjectsLocationsAddons", method: "apihub/ManageConfigProjectsLocationsAddons", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:manageConfig")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => manage_config_projects_locations_addons_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3765,6 +3852,7 @@ pub fn manage_source_data_projects_locations_plugins_instances(req: ManageSource
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.ManageSourceDataProjectsLocationsPluginsInstances", method: "apihub/ManageSourceDataProjectsLocationsPluginsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}:manageSourceData")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => manage_source_data_projects_locations_plugins_instances_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3816,6 +3904,7 @@ pub fn patch_projects_locations_api_hub_instances(req: PatchProjectsLocationsApi
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsApiHubInstances", method: "apihub/PatchProjectsLocationsApiHubInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_api_hub_instances_match(f) }, { res, mode => distilled.json_body<GoogleLongrunningOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3882,6 +3971,7 @@ pub fn patch_projects_locations_apis(req: PatchProjectsLocationsApisRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsApis", method: "apihub/PatchProjectsLocationsApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Api>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3941,6 +4031,7 @@ pub fn patch_projects_locations_apis_versions(req: PatchProjectsLocationsApisVer
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsApisVersions", method: "apihub/PatchProjectsLocationsApisVersions", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_apis_versions_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Version>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4000,6 +4091,7 @@ pub fn patch_projects_locations_apis_versions_operations(req: PatchProjectsLocat
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsApisVersionsOperations", method: "apihub/PatchProjectsLocationsApisVersionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_apis_versions_operations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ApiOperation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4062,6 +4154,7 @@ pub fn patch_projects_locations_apis_versions_specs(req: PatchProjectsLocationsA
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsApisVersionsSpecs", method: "apihub/PatchProjectsLocationsApisVersionsSpecs", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_apis_versions_specs_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Spec>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4124,6 +4217,7 @@ pub fn patch_projects_locations_attributes(req: PatchProjectsLocationsAttributes
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsAttributes", method: "apihub/PatchProjectsLocationsAttributes", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_attributes_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Attribute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4176,6 +4270,7 @@ pub fn patch_projects_locations_curations(req: PatchProjectsLocationsCurationsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsCurations", method: "apihub/PatchProjectsLocationsCurations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_curations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Curation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4228,6 +4323,7 @@ pub fn patch_projects_locations_dependencies(req: PatchProjectsLocationsDependen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsDependencies", method: "apihub/PatchProjectsLocationsDependencies", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_dependencies_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Dependency>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4293,6 +4389,7 @@ pub fn patch_projects_locations_deployments(req: PatchProjectsLocationsDeploymen
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsDeployments", method: "apihub/PatchProjectsLocationsDeployments", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_deployments_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1Deployment>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4345,6 +4442,7 @@ pub fn patch_projects_locations_external_apis(req: PatchProjectsLocationsExterna
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsExternalApis", method: "apihub/PatchProjectsLocationsExternalApis", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_external_apis_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1ExternalApi>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4400,6 +4498,7 @@ pub fn patch_projects_locations_plugins_instances(req: PatchProjectsLocationsPlu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.PatchProjectsLocationsPluginsInstances", method: "apihub/PatchProjectsLocationsPluginsInstances", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_plugins_instances_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1PluginInstance>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4444,6 +4543,7 @@ pub fn search_resources_projects_locations(req: SearchResourcesProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.SearchResourcesProjectsLocations", method: "apihub/SearchResourcesProjectsLocations", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+location}:searchResources")), ("gcp.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("location", distilled.to_value(req.location))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_resources_projects_locations_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1SearchResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4488,6 +4588,7 @@ pub fn update_style_guide_projects_locations_plugins(req: UpdateStyleGuideProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Apihub.UpdateStyleGuideProjectsLocationsPlugins", method: "apihub/UpdateStyleGuideProjectsLocationsPlugins", system: "gcp-api", attributes: [("gcp.client.service", .Str("apihub")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("updateMask", distilled.told(req.update_mask)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_style_guide_projects_locations_plugins_match(f) }, { res, mode => distilled.json_body<GoogleCloudApihubV1StyleGuide>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

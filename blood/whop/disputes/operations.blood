@@ -29,6 +29,7 @@ pub fn accept_dispute(req: AcceptDisputeRequest) -> Dispute
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.AcceptDispute", method: "Disputes/AcceptDispute", system: "whop-api", attributes: [("url.template", .Str("/disputes/{id}/accept")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => accept_dispute_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -55,6 +56,7 @@ pub fn get_dispute(req: GetDisputeRequest) -> Dispute
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetDispute", method: "Disputes/GetDispute", system: "whop-api", attributes: [("url.template", .Str("/disputes/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => get_dispute_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -102,6 +104,7 @@ pub fn get_dispute_summary(req: GetDisputeSummaryRequest) -> GetDisputeSummaryRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetDisputeSummary", method: "Disputes/GetDisputeSummary", system: "whop-api", attributes: [("url.template", .Str("/disputes/summary"))] })
+    if distilled.Telemetry.verbose() { op.tell([("groups", distilled.told(req.groups)), ("account_id", distilled.told(req.account_id)), ("status", distilled.told(req.status)), ("currency", distilled.told(req.currency)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("query", distilled.told(req.query)), ("include_subaccounts", distilled.told(req.include_subaccounts))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_dispute_summary_match(f) }, { res, mode => distilled.json_body<GetDisputeSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -164,6 +167,7 @@ pub fn list_disputes(req: ListDisputesRequest) -> ListDisputesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListDisputes", method: "Disputes/ListDisputes", system: "whop-api", attributes: [("url.template", .Str("/disputes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.told(req.account_id)), ("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction)), ("status", distilled.told(req.status)), ("currency", distilled.told(req.currency)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("query", distilled.told(req.query)), ("include_subaccounts", distilled.told(req.include_subaccounts))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => list_disputes_match(f) }, { res, mode => distilled.json_body<ListDisputesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +237,7 @@ pub fn submit_dispute(req: SubmitDisputeRequest) -> Dispute
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.SubmitDispute", method: "Disputes/SubmitDispute", system: "whop-api", attributes: [("url.template", .Str("/disputes/{id}/submit")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => submit_dispute_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -266,6 +271,7 @@ pub fn update_dispute(req: UpdateDisputeRequest) -> Dispute
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Whop.UpdateDispute", method: "Disputes/UpdateDispute", system: "whop-api", attributes: [("url.template", .Str("/disputes/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => update_dispute_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -303,6 +309,7 @@ pub fn upload_dispute_evidence(req: UploadDisputeEvidenceRequest) -> Dispute
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.UploadDisputeEvidence", method: "Disputes/UploadDisputeEvidence", system: "whop-api", attributes: [("url.template", .Str("/disputes/{id}/upload_evidence")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => upload_dispute_evidence_match(f) }, { res, mode => distilled.json_body<Dispute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

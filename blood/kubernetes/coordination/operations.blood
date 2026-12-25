@@ -44,6 +44,7 @@ pub fn create_coordination_v1_namespaced_lease(req: CreateCoordinationV1Namespac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.CreateCoordinationV1NamespacedLease", method: "Coordination/CreateCoordinationV1NamespacedLease", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/namespaces/{namespace}/leases")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_coordination_v1_namespaced_lease_match(f) }, { res, mode => distilled.json_body<IoK8sApiCoordinationV1Lease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -117,6 +118,7 @@ pub fn delete_coordination_v1_collection_namespaced_lease(req: DeleteCoordinatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteCoordinationV1CollectionNamespacedLease", method: "Coordination/DeleteCoordinationV1CollectionNamespacedLease", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/namespaces/{namespace}/leases")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -166,6 +168,7 @@ pub fn delete_coordination_v1_namespaced_lease(req: DeleteCoordinationV1Namespac
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.DeleteCoordinationV1NamespacedLease", method: "Coordination/DeleteCoordinationV1NamespacedLease", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/namespaces/{namespace}/leases/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_coordination_v1_namespaced_lease_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -184,6 +187,7 @@ pub fn get_coordination_api_group(req: GetCoordinationAPIGroupRequest) -> IoK8sA
     let target: str = "/apis/coordination.k8s.io/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetCoordinationAPIGroup", method: "Coordination/GetCoordinationAPIGroup", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -198,6 +202,7 @@ pub fn get_coordination_v1_api_resources(req: GetCoordinationV1APIResourcesReque
     let target: str = "/apis/coordination.k8s.io/v1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.GetCoordinationV1APIResources", method: "Coordination/GetCoordinationV1APIResources", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -248,6 +253,7 @@ pub fn list_coordination_v1_lease_for_all_namespaces(req: ListCoordinationV1Leas
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListCoordinationV1LeaseForAllNamespaces", method: "Coordination/ListCoordinationV1LeaseForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/leases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiCoordinationV1LeaseList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -300,6 +306,7 @@ pub fn list_coordination_v1_namespaced_lease(req: ListCoordinationV1NamespacedLe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ListCoordinationV1NamespacedLease", method: "Coordination/ListCoordinationV1NamespacedLease", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/namespaces/{namespace}/leases")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApiCoordinationV1LeaseList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -353,6 +360,7 @@ pub fn patch_coordination_v1_namespaced_lease(req: PatchCoordinationV1Namespaced
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.PatchCoordinationV1NamespacedLease", method: "Coordination/PatchCoordinationV1NamespacedLease", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/namespaces/{namespace}/leases/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_coordination_v1_namespaced_lease_match(f) }, { res, mode => distilled.json_body<IoK8sApiCoordinationV1Lease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -383,6 +391,7 @@ pub fn read_coordination_v1_namespaced_lease(req: ReadCoordinationV1NamespacedLe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.ReadCoordinationV1NamespacedLease", method: "Coordination/ReadCoordinationV1NamespacedLease", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/namespaces/{namespace}/leases/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => read_coordination_v1_namespaced_lease_match(f) }, { res, mode => distilled.json_body<IoK8sApiCoordinationV1Lease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +440,7 @@ pub fn replace_coordination_v1_namespaced_lease(req: ReplaceCoordinationV1Namesp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Kubernetes.ReplaceCoordinationV1NamespacedLease", method: "Coordination/ReplaceCoordinationV1NamespacedLease", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/namespaces/{namespace}/leases/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_coordination_v1_namespaced_lease_match(f) }, { res, mode => distilled.json_body<IoK8sApiCoordinationV1Lease>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -487,6 +497,7 @@ pub fn watch_coordination_v1_lease_list_for_all_namespaces(req: WatchCoordinatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchCoordinationV1LeaseListForAllNamespaces", method: "Coordination/WatchCoordinationV1LeaseListForAllNamespaces", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/watch/leases"))] })
+    if distilled.Telemetry.verbose() { op.tell([("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -541,6 +552,7 @@ pub fn watch_coordination_v1_namespaced_lease(req: WatchCoordinationV1Namespaced
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchCoordinationV1NamespacedLease", method: "Coordination/WatchCoordinationV1NamespacedLease", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/watch/namespaces/{namespace}/leases/{name}")), ("kubernetes.namespace", .Str(req.r#namespace.clone())), ("kubernetes.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)
@@ -594,6 +606,7 @@ pub fn watch_coordination_v1_namespaced_lease_list(req: WatchCoordinationV1Names
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Kubernetes.WatchCoordinationV1NamespacedLeaseList", method: "Coordination/WatchCoordinationV1NamespacedLeaseList", system: "kubernetes-api", attributes: [("url.template", .Str("/apis/coordination.k8s.io/v1/watch/namespaces/{namespace}/leases")), ("kubernetes.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("allowWatchBookmarks", distilled.told(req.allow_watch_bookmarks)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("pretty", distilled.told(req.pretty)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => kubernetes.api_match(f) }, { res, mode => distilled.json_body<IoK8sApimachineryPkgApisMetaV1WatchEvent>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail kubernetes.api_error(found.id, failure)

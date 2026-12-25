@@ -19,6 +19,7 @@ pub fn authentication_methods_users_registered_by_feature(req: AuthenticationMet
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AuthenticationMethodsUsersRegisteredByFeature", method: "Reports/AuthenticationMethodsUsersRegisteredByFeature", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/usersRegisteredByFeature(includedUserTypes='{includedUserTypes}',includedUserRoles='{includedUserRoles}')")), ("microsoft_graph.included_user_types", .Str(req.included_user_types.clone())), ("microsoft_graph.included_user_roles", .Str(req.included_user_roles.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("includedUserTypes", distilled.to_value(req.included_user_types)), ("includedUserRoles", distilled.to_value(req.included_user_roles))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UserRegistrationFeatureSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn authentication_methods_users_registered_by_method(req: AuthenticationMeth
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.AuthenticationMethodsUsersRegisteredByMethod", method: "Reports/AuthenticationMethodsUsersRegisteredByMethod", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/usersRegisteredByMethod(includedUserTypes='{includedUserTypes}',includedUserRoles='{includedUserRoles}')")), ("microsoft_graph.included_user_types", .Str(req.included_user_types.clone())), ("microsoft_graph.included_user_roles", .Str(req.included_user_roles.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("includedUserTypes", distilled.to_value(req.included_user_types)), ("includedUserRoles", distilled.to_value(req.included_user_roles))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UserRegistrationMethodSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn create_daily_print_usage_by_printer(req: CreateDailyPrintUsageByPrinterRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDailyPrintUsageByPrinter", method: "Reports/CreateDailyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByPrinter"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDailyPrintUsageByPrinterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn create_daily_print_usage_by_user(req: CreateDailyPrintUsageByUserRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateDailyPrintUsageByUser", method: "Reports/CreateDailyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateDailyPrintUsageByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -135,6 +139,7 @@ pub fn create_manifests(req: CreateManifestsRequest) -> CreateManifestsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateManifests", method: "Reports/CreateManifests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/manifests"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["sasToken"], ["sasToken"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateManifestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -169,6 +174,7 @@ pub fn create_monthly_print_usage_by_printer(req: CreateMonthlyPrintUsageByPrint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateMonthlyPrintUsageByPrinter", method: "Reports/CreateMonthlyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByPrinter"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateMonthlyPrintUsageByPrinterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -202,6 +208,7 @@ pub fn create_monthly_print_usage_by_user(req: CreateMonthlyPrintUsageByUserRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateMonthlyPrintUsageByUser", method: "Reports/CreateMonthlyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateMonthlyPrintUsageByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -226,6 +233,7 @@ pub fn create_operations(req: CreateOperationsRequest) -> CreateOperationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateOperations", method: "Reports/CreateOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -262,6 +270,7 @@ pub fn create_user_registration_details(req: CreateUserRegistrationDetailsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.CreateUserRegistrationDetails", method: "Reports/CreateUserRegistrationDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/userRegistrationDetails"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<CreateUserRegistrationDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -280,6 +289,7 @@ pub fn delete_aggregated_usage(req: DeleteAggregatedUsageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAggregatedUsage", method: "Reports/DeleteAggregatedUsage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/aggregatedUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -298,6 +308,7 @@ pub fn delete_aggregated_usage_billed(req: DeleteAggregatedUsageBilledRequest) -
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAggregatedUsageBilled", method: "Reports/DeleteAggregatedUsageBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/aggregatedUsage/billed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -316,6 +327,7 @@ pub fn delete_authentication_methods(req: DeleteAuthenticationMethodsRequest) ->
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteAuthenticationMethods", method: "Reports/DeleteAuthenticationMethods", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -334,6 +346,7 @@ pub fn delete_billed(req: DeleteBilledRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBilled", method: "Reports/DeleteBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage/billed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -352,6 +365,7 @@ pub fn delete_billing(req: DeleteBillingRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteBilling", method: "Reports/DeleteBilling", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -371,6 +385,7 @@ pub fn delete_daily_print_usage_by_printer(req: DeleteDailyPrintUsageByPrinterRe
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDailyPrintUsageByPrinter", method: "Reports/DeleteDailyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByPrinter/{printUsageByPrinterId}")), ("microsoft_graph.print_usage_by_printer_id", .Str(req.print_usage_by_printer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByPrinterId", distilled.to_value(req.print_usage_by_printer_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -390,6 +405,7 @@ pub fn delete_daily_print_usage_by_user(req: DeleteDailyPrintUsageByUserRequest)
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteDailyPrintUsageByUser", method: "Reports/DeleteDailyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByUser/{printUsageByUserId}")), ("microsoft_graph.print_usage_by_user_id", .Str(req.print_usage_by_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByUserId", distilled.to_value(req.print_usage_by_user_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -409,6 +425,7 @@ pub fn delete_manifests(req: DeleteManifestsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteManifests", method: "Reports/DeleteManifests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/manifests/{manifestId}")), ("microsoft_graph.manifest_id", .Str(req.manifest_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("manifestId", distilled.to_value(req.manifest_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -428,6 +445,7 @@ pub fn delete_monthly_print_usage_by_printer(req: DeleteMonthlyPrintUsageByPrint
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteMonthlyPrintUsageByPrinter", method: "Reports/DeleteMonthlyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByPrinter/{printUsageByPrinterId}")), ("microsoft_graph.print_usage_by_printer_id", .Str(req.print_usage_by_printer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByPrinterId", distilled.to_value(req.print_usage_by_printer_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -447,6 +465,7 @@ pub fn delete_monthly_print_usage_by_user(req: DeleteMonthlyPrintUsageByUserRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteMonthlyPrintUsageByUser", method: "Reports/DeleteMonthlyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByUser/{printUsageByUserId}")), ("microsoft_graph.print_usage_by_user_id", .Str(req.print_usage_by_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByUserId", distilled.to_value(req.print_usage_by_user_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -466,6 +485,7 @@ pub fn delete_operations(req: DeleteOperationsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteOperations", method: "Reports/DeleteOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/operations/{operationId}")), ("microsoft_graph.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("operationId", distilled.to_value(req.operation_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -484,6 +504,7 @@ pub fn delete_partners(req: DeletePartnersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeletePartners", method: "Reports/DeletePartners", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -502,6 +523,7 @@ pub fn delete_reconciliation(req: DeleteReconciliationRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteReconciliation", method: "Reports/DeleteReconciliation", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -520,6 +542,7 @@ pub fn delete_reconciliation_billed(req: DeleteReconciliationBilledRequest) -> (
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteReconciliationBilled", method: "Reports/DeleteReconciliationBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation/billed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -538,6 +561,7 @@ pub fn delete_reconciliation_unbilled(req: DeleteReconciliationUnbilledRequest) 
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteReconciliationUnbilled", method: "Reports/DeleteReconciliationUnbilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation/unbilled"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -556,6 +580,7 @@ pub fn delete_security(req: DeleteSecurityRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteSecurity", method: "Reports/DeleteSecurity", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/security"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -574,6 +599,7 @@ pub fn delete_unbilled(req: DeleteUnbilledRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteUnbilled", method: "Reports/DeleteUnbilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage/unbilled"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -592,6 +618,7 @@ pub fn delete_usage(req: DeleteUsageRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteUsage", method: "Reports/DeleteUsage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -611,6 +638,7 @@ pub fn delete_user_registration_details(req: DeleteUserRegistrationDetailsReques
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeleteUserRegistrationDetails", method: "Reports/DeleteUserRegistrationDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/userRegistrationDetails/{userRegistrationDetailsId}")), ("microsoft_graph.user_registration_details_id", .Str(req.user_registration_details_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userRegistrationDetailsId", distilled.to_value(req.user_registration_details_id)), ("If-Match", distilled.told(req.if_match))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -626,6 +654,7 @@ pub fn device_configuration_device_activity(req: DeviceConfigurationDeviceActivi
     let target: str = "/reports/deviceConfigurationDeviceActivity()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeviceConfigurationDeviceActivity", method: "Reports/DeviceConfigurationDeviceActivity", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/deviceConfigurationDeviceActivity()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Report>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -641,6 +670,7 @@ pub fn device_configuration_user_activity(req: DeviceConfigurationUserActivityRe
     let target: str = "/reports/deviceConfigurationUserActivity()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.DeviceConfigurationUserActivity", method: "Reports/DeviceConfigurationUserActivity", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/deviceConfigurationUserActivity()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Report>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -662,6 +692,7 @@ pub fn export(req: ExportRequest) -> Option<PartnersBillingOperation>
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.Export", method: "Reports/Export", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage/billed/microsoft.graph.partners.billing.export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<PartnersBillingOperation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -683,6 +714,7 @@ pub fn export_aggregated_usage_billed(req: ExportAggregatedUsageBilledRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ExportAggregatedUsageBilled", method: "Reports/ExportAggregatedUsageBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/aggregatedUsage/billed/microsoft.graph.partners.billing.export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<PartnersBillingOperation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -704,6 +736,7 @@ pub fn export_billed(req: ExportBilledRequest) -> Option<PartnersBillingOperatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ExportBilled", method: "Reports/ExportBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation/billed/microsoft.graph.partners.billing.export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<PartnersBillingOperation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -727,6 +760,7 @@ pub fn export_reconciliation_unbilled(req: ExportReconciliationUnbilledRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ExportReconciliationUnbilled", method: "Reports/ExportReconciliationUnbilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation/unbilled/microsoft.graph.partners.billing.export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<PartnersBillingOperation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -750,6 +784,7 @@ pub fn export_unbilled(req: ExportUnbilledRequest) -> Option<PartnersBillingOper
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ExportUnbilled", method: "Reports/ExportUnbilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage/unbilled/microsoft.graph.partners.billing.export"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<PartnersBillingOperation>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -774,6 +809,7 @@ pub fn get_aggregated_usage(req: GetAggregatedUsageRequest) -> GetAggregatedUsag
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAggregatedUsage", method: "Reports/GetAggregatedUsage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/aggregatedUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAggregatedUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -798,6 +834,7 @@ pub fn get_aggregated_usage_billed(req: GetAggregatedUsageBilledRequest) -> GetA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAggregatedUsageBilled", method: "Reports/GetAggregatedUsageBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/aggregatedUsage/billed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAggregatedUsageBilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -830,6 +867,7 @@ pub fn get_attack_simulation_repeat_offenders(req: GetAttackSimulationRepeatOffe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAttackSimulationRepeatOffenders", method: "Reports/GetAttackSimulationRepeatOffenders", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/security/getAttackSimulationRepeatOffenders()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAttackSimulationRepeatOffendersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -896,6 +934,7 @@ pub fn get_attack_simulation_simulation_user_coverage(req: GetAttackSimulationSi
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAttackSimulationSimulationUserCoverage", method: "Reports/GetAttackSimulationSimulationUserCoverage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/security/getAttackSimulationSimulationUserCoverage()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAttackSimulationSimulationUserCoverageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -962,6 +1001,7 @@ pub fn get_attack_simulation_training_user_coverage(req: GetAttackSimulationTrai
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAttackSimulationTrainingUserCoverage", method: "Reports/GetAttackSimulationTrainingUserCoverage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/security/getAttackSimulationTrainingUserCoverage()"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAttackSimulationTrainingUserCoverageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1021,6 +1061,7 @@ pub fn get_authentication_methods(req: GetAuthenticationMethodsRequest) -> GetAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetAuthenticationMethods", method: "Reports/GetAuthenticationMethods", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetAuthenticationMethodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1045,6 +1086,7 @@ pub fn get_billed(req: GetBilledRequest) -> GetBilledResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBilled", method: "Reports/GetBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage/billed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1069,6 +1111,7 @@ pub fn get_billing(req: GetBillingRequest) -> GetBillingResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetBilling", method: "Reports/GetBilling", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetBillingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1089,6 +1132,7 @@ pub fn get_count(req: GetCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetCount", method: "Reports/GetCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByUser/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1115,6 +1159,7 @@ pub fn get_daily_print_usage_by_printer(req: GetDailyPrintUsageByPrinterRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDailyPrintUsageByPrinter", method: "Reports/GetDailyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByPrinter/{printUsageByPrinterId}")), ("microsoft_graph.print_usage_by_printer_id", .Str(req.print_usage_by_printer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByPrinterId", distilled.to_value(req.print_usage_by_printer_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDailyPrintUsageByPrinterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1135,6 +1180,7 @@ pub fn get_daily_print_usage_by_printer_count(req: GetDailyPrintUsageByPrinterCo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDailyPrintUsageByPrinterCount", method: "Reports/GetDailyPrintUsageByPrinterCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByPrinter/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1161,6 +1207,7 @@ pub fn get_daily_print_usage_by_user(req: GetDailyPrintUsageByUserRequest) -> Ge
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetDailyPrintUsageByUser", method: "Reports/GetDailyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByUser/{printUsageByUserId}")), ("microsoft_graph.print_usage_by_user_id", .Str(req.print_usage_by_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByUserId", distilled.to_value(req.print_usage_by_user_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetDailyPrintUsageByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1178,6 +1225,7 @@ pub fn get_email_activity_counts(req: GetEmailActivityCountsRequest) -> ()
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmailActivityCounts", method: "Reports/GetEmailActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getEmailActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1195,6 +1243,7 @@ pub fn get_email_activity_user_counts(req: GetEmailActivityUserCountsRequest) ->
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmailActivityUserCounts", method: "Reports/GetEmailActivityUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getEmailActivityUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1212,6 +1261,7 @@ pub fn get_email_activity_user_detail4d91(req: GetEmailActivityUserDetail4d91Req
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmailActivityUserDetail4d91", method: "Reports/GetEmailActivityUserDetail4d91", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getEmailActivityUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1229,6 +1279,7 @@ pub fn get_email_activity_user_detail6549(req: GetEmailActivityUserDetail6549Req
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmailActivityUserDetail6549", method: "Reports/GetEmailActivityUserDetail6549", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getEmailActivityUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1245,6 +1296,7 @@ pub fn get_email_app_usage_apps_user_counts(req: GetEmailAppUsageAppsUserCountsR
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmailAppUsageAppsUserCounts", method: "Reports/GetEmailAppUsageAppsUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getEmailAppUsageAppsUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1262,6 +1314,7 @@ pub fn get_email_app_usage_user_counts(req: GetEmailAppUsageUserCountsRequest) -
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmailAppUsageUserCounts", method: "Reports/GetEmailAppUsageUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getEmailAppUsageUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1279,6 +1332,7 @@ pub fn get_email_app_usage_user_detail6aff(req: GetEmailAppUsageUserDetail6affRe
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmailAppUsageUserDetail6aff", method: "Reports/GetEmailAppUsageUserDetail6aff", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getEmailAppUsageUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1296,6 +1350,7 @@ pub fn get_email_app_usage_user_detaild5d6(req: GetEmailAppUsageUserDetaild5d6Re
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmailAppUsageUserDetaild5d6", method: "Reports/GetEmailAppUsageUserDetaild5d6", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getEmailAppUsageUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1313,6 +1368,7 @@ pub fn get_email_app_usage_versions_user_counts(req: GetEmailAppUsageVersionsUse
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetEmailAppUsageVersionsUserCounts", method: "Reports/GetEmailAppUsageVersionsUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getEmailAppUsageVersionsUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1350,6 +1406,7 @@ pub fn get_group_archived_print_jobs(req: GetGroupArchivedPrintJobsRequest) -> G
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetGroupArchivedPrintJobs", method: "Reports/GetGroupArchivedPrintJobs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getGroupArchivedPrintJobs(groupId='{groupId}',startDateTime={startDateTime},endDateTime={endDateTime})")), ("microsoft_graph.group_id", .Str(req.group_id.clone())), ("microsoft_graph.start_date_time", .Str(req.start_date_time.clone())), ("microsoft_graph.end_date_time", .Str(req.end_date_time.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("groupId", distilled.to_value(req.group_id)), ("startDateTime", distilled.to_value(req.start_date_time)), ("endDateTime", distilled.to_value(req.end_date_time)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetGroupArchivedPrintJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1401,6 +1458,7 @@ pub fn get_m365_app_platform_user_counts(req: GetM365AppPlatformUserCountsReques
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetM365AppPlatformUserCounts", method: "Reports/GetM365AppPlatformUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getM365AppPlatformUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1419,6 +1477,7 @@ pub fn get_m365_app_user_counts(req: GetM365AppUserCountsRequest) -> ()
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetM365AppUserCounts", method: "Reports/GetM365AppUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getM365AppUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1436,6 +1495,7 @@ pub fn get_m365_app_user_detail0f08(req: GetM365AppUserDetail0f08Request) -> ()
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetM365AppUserDetail0f08", method: "Reports/GetM365AppUserDetail0f08", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getM365AppUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1453,6 +1513,7 @@ pub fn get_m365_app_user_detail8c91(req: GetM365AppUserDetail8c91Request) -> ()
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetM365AppUserDetail8c91", method: "Reports/GetM365AppUserDetail8c91", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getM365AppUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1469,6 +1530,7 @@ pub fn get_mailbox_usage_detail(req: GetMailboxUsageDetailRequest) -> ()
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMailboxUsageDetail", method: "Reports/GetMailboxUsageDetail", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getMailboxUsageDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1487,6 +1549,7 @@ pub fn get_mailbox_usage_mailbox_counts(req: GetMailboxUsageMailboxCountsRequest
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMailboxUsageMailboxCounts", method: "Reports/GetMailboxUsageMailboxCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getMailboxUsageMailboxCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1504,6 +1567,7 @@ pub fn get_mailbox_usage_quota_status_mailbox_counts(req: GetMailboxUsageQuotaSt
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMailboxUsageQuotaStatusMailboxCounts", method: "Reports/GetMailboxUsageQuotaStatusMailboxCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getMailboxUsageQuotaStatusMailboxCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1520,6 +1584,7 @@ pub fn get_mailbox_usage_storage(req: GetMailboxUsageStorageRequest) -> ()
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMailboxUsageStorage", method: "Reports/GetMailboxUsageStorage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getMailboxUsageStorage(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1545,6 +1610,7 @@ pub fn get_manifests(req: GetManifestsRequest) -> GetManifestsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetManifests", method: "Reports/GetManifests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/manifests/{manifestId}")), ("microsoft_graph.manifest_id", .Str(req.manifest_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("manifestId", distilled.to_value(req.manifest_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], ["sasToken"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetManifestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1565,6 +1631,7 @@ pub fn get_manifests_count(req: GetManifestsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetManifestsCount", method: "Reports/GetManifestsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/manifests/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1591,6 +1658,7 @@ pub fn get_monthly_print_usage_by_printer(req: GetMonthlyPrintUsageByPrinterRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMonthlyPrintUsageByPrinter", method: "Reports/GetMonthlyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByPrinter/{printUsageByPrinterId}")), ("microsoft_graph.print_usage_by_printer_id", .Str(req.print_usage_by_printer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByPrinterId", distilled.to_value(req.print_usage_by_printer_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMonthlyPrintUsageByPrinterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1611,6 +1679,7 @@ pub fn get_monthly_print_usage_by_printer_count(req: GetMonthlyPrintUsageByPrint
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMonthlyPrintUsageByPrinterCount", method: "Reports/GetMonthlyPrintUsageByPrinterCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByPrinter/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1637,6 +1706,7 @@ pub fn get_monthly_print_usage_by_user(req: GetMonthlyPrintUsageByUserRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMonthlyPrintUsageByUser", method: "Reports/GetMonthlyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByUser/{printUsageByUserId}")), ("microsoft_graph.print_usage_by_user_id", .Str(req.print_usage_by_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByUserId", distilled.to_value(req.print_usage_by_user_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetMonthlyPrintUsageByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1657,6 +1727,7 @@ pub fn get_monthly_print_usage_by_user_count(req: GetMonthlyPrintUsageByUserCoun
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetMonthlyPrintUsageByUserCount", method: "Reports/GetMonthlyPrintUsageByUserCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByUser/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1672,6 +1743,7 @@ pub fn get_office365_activation_counts(req: GetOffice365ActivationCountsRequest)
     let target: str = "/reports/getOffice365ActivationCounts()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365ActivationCounts", method: "Reports/GetOffice365ActivationCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365ActivationCounts()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1687,6 +1759,7 @@ pub fn get_office365_activations_user_counts(req: GetOffice365ActivationsUserCou
     let target: str = "/reports/getOffice365ActivationsUserCounts()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365ActivationsUserCounts", method: "Reports/GetOffice365ActivationsUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365ActivationsUserCounts()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1702,6 +1775,7 @@ pub fn get_office365_activations_user_detail(req: GetOffice365ActivationsUserDet
     let target: str = "/reports/getOffice365ActivationsUserDetail()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365ActivationsUserDetail", method: "Reports/GetOffice365ActivationsUserDetail", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365ActivationsUserDetail()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1719,6 +1793,7 @@ pub fn get_office365_active_user_counts(req: GetOffice365ActiveUserCountsRequest
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365ActiveUserCounts", method: "Reports/GetOffice365ActiveUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365ActiveUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1735,6 +1810,7 @@ pub fn get_office365_active_user_detail3cc0(req: GetOffice365ActiveUserDetail3cc
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365ActiveUserDetail3cc0", method: "Reports/GetOffice365ActiveUserDetail3cc0", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365ActiveUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1751,6 +1827,7 @@ pub fn get_office365_active_user_detailb911(req: GetOffice365ActiveUserDetailb91
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365ActiveUserDetailb911", method: "Reports/GetOffice365ActiveUserDetailb911", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365ActiveUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1768,6 +1845,7 @@ pub fn get_office365_groups_activity_counts(req: GetOffice365GroupsActivityCount
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365GroupsActivityCounts", method: "Reports/GetOffice365GroupsActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365GroupsActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1785,6 +1863,7 @@ pub fn get_office365_groups_activity_detail87d6(req: GetOffice365GroupsActivityD
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365GroupsActivityDetail87d6", method: "Reports/GetOffice365GroupsActivityDetail87d6", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365GroupsActivityDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1801,6 +1880,7 @@ pub fn get_office365_groups_activity_detailfe77(req: GetOffice365GroupsActivityD
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365GroupsActivityDetailfe77", method: "Reports/GetOffice365GroupsActivityDetailfe77", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365GroupsActivityDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1818,6 +1898,7 @@ pub fn get_office365_groups_activity_file_counts(req: GetOffice365GroupsActivity
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365GroupsActivityFileCounts", method: "Reports/GetOffice365GroupsActivityFileCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365GroupsActivityFileCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1836,6 +1917,7 @@ pub fn get_office365_groups_activity_group_counts(req: GetOffice365GroupsActivit
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365GroupsActivityGroupCounts", method: "Reports/GetOffice365GroupsActivityGroupCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365GroupsActivityGroupCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1853,6 +1935,7 @@ pub fn get_office365_groups_activity_storage(req: GetOffice365GroupsActivityStor
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365GroupsActivityStorage", method: "Reports/GetOffice365GroupsActivityStorage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365GroupsActivityStorage(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1870,6 +1953,7 @@ pub fn get_office365_services_user_counts(req: GetOffice365ServicesUserCountsReq
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOffice365ServicesUserCounts", method: "Reports/GetOffice365ServicesUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOffice365ServicesUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1887,6 +1971,7 @@ pub fn get_one_drive_activity_file_counts(req: GetOneDriveActivityFileCountsRequ
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOneDriveActivityFileCounts", method: "Reports/GetOneDriveActivityFileCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOneDriveActivityFileCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1904,6 +1989,7 @@ pub fn get_one_drive_activity_user_counts(req: GetOneDriveActivityUserCountsRequ
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOneDriveActivityUserCounts", method: "Reports/GetOneDriveActivityUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOneDriveActivityUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1920,6 +2006,7 @@ pub fn get_one_drive_activity_user_detail657c(req: GetOneDriveActivityUserDetail
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOneDriveActivityUserDetail657c", method: "Reports/GetOneDriveActivityUserDetail657c", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOneDriveActivityUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1936,6 +2023,7 @@ pub fn get_one_drive_activity_user_detail77b1(req: GetOneDriveActivityUserDetail
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOneDriveActivityUserDetail77b1", method: "Reports/GetOneDriveActivityUserDetail77b1", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOneDriveActivityUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1954,6 +2042,7 @@ pub fn get_one_drive_usage_account_counts(req: GetOneDriveUsageAccountCountsRequ
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOneDriveUsageAccountCounts", method: "Reports/GetOneDriveUsageAccountCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOneDriveUsageAccountCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1970,6 +2059,7 @@ pub fn get_one_drive_usage_account_detail20b2(req: GetOneDriveUsageAccountDetail
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOneDriveUsageAccountDetail20b2", method: "Reports/GetOneDriveUsageAccountDetail20b2", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOneDriveUsageAccountDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -1986,6 +2076,7 @@ pub fn get_one_drive_usage_account_detail3b63(req: GetOneDriveUsageAccountDetail
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOneDriveUsageAccountDetail3b63", method: "Reports/GetOneDriveUsageAccountDetail3b63", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOneDriveUsageAccountDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2004,6 +2095,7 @@ pub fn get_one_drive_usage_file_counts(req: GetOneDriveUsageFileCountsRequest) -
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOneDriveUsageFileCounts", method: "Reports/GetOneDriveUsageFileCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOneDriveUsageFileCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2021,6 +2113,7 @@ pub fn get_one_drive_usage_storage(req: GetOneDriveUsageStorageRequest) -> ()
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOneDriveUsageStorage", method: "Reports/GetOneDriveUsageStorage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getOneDriveUsageStorage(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2046,6 +2139,7 @@ pub fn get_operations(req: GetOperationsRequest) -> GetOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOperations", method: "Reports/GetOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/operations/{operationId}")), ("microsoft_graph.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("operationId", distilled.to_value(req.operation_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2066,6 +2160,7 @@ pub fn get_operations_count(req: GetOperationsCountRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetOperationsCount", method: "Reports/GetOperationsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/operations/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2090,6 +2185,7 @@ pub fn get_partners(req: GetPartnersRequest) -> GetPartnersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPartners", method: "Reports/GetPartners", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPartnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2127,6 +2223,7 @@ pub fn get_printer_archived_print_jobs(req: GetPrinterArchivedPrintJobsRequest) 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetPrinterArchivedPrintJobs", method: "Reports/GetPrinterArchivedPrintJobs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getPrinterArchivedPrintJobs(printerId='{printerId}',startDateTime={startDateTime},endDateTime={endDateTime})")), ("microsoft_graph.printer_id", .Str(req.printer_id.clone())), ("microsoft_graph.start_date_time", .Str(req.start_date_time.clone())), ("microsoft_graph.end_date_time", .Str(req.end_date_time.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printerId", distilled.to_value(req.printer_id)), ("startDateTime", distilled.to_value(req.start_date_time)), ("endDateTime", distilled.to_value(req.end_date_time)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetPrinterArchivedPrintJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2186,6 +2283,7 @@ pub fn get_reconciliation(req: GetReconciliationRequest) -> GetReconciliationRes
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetReconciliation", method: "Reports/GetReconciliation", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetReconciliationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2210,6 +2308,7 @@ pub fn get_reconciliation_billed(req: GetReconciliationBilledRequest) -> GetReco
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetReconciliationBilled", method: "Reports/GetReconciliationBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation/billed"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetReconciliationBilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2234,6 +2333,7 @@ pub fn get_reconciliation_unbilled(req: GetReconciliationUnbilledRequest) -> Get
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetReconciliationUnbilled", method: "Reports/GetReconciliationUnbilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation/unbilled"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetReconciliationUnbilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2282,6 +2382,7 @@ pub fn get_relying_party_detailed_summary(req: GetRelyingPartyDetailedSummaryReq
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetRelyingPartyDetailedSummary", method: "Reports/GetRelyingPartyDetailedSummary", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getRelyingPartyDetailedSummary(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$select", distilled.told(req.select)), ("$$orderby", distilled.told(req.orderby)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetRelyingPartyDetailedSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2340,6 +2441,7 @@ pub fn get_report_root(req: GetReportRootRequest) -> ReportRoot
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetReportRoot", method: "Reports/GetReportRoot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ReportRoot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2365,6 +2467,7 @@ pub fn get_security(req: GetSecurityRequest) -> GetSecurityResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSecurity", method: "Reports/GetSecurity", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/security"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetSecurityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2382,6 +2485,7 @@ pub fn get_share_point_activity_file_counts(req: GetSharePointActivityFileCounts
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointActivityFileCounts", method: "Reports/GetSharePointActivityFileCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointActivityFileCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2398,6 +2502,7 @@ pub fn get_share_point_activity_pages(req: GetSharePointActivityPagesRequest) ->
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointActivityPages", method: "Reports/GetSharePointActivityPages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointActivityPages(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2416,6 +2521,7 @@ pub fn get_share_point_activity_user_counts(req: GetSharePointActivityUserCounts
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointActivityUserCounts", method: "Reports/GetSharePointActivityUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointActivityUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2432,6 +2538,7 @@ pub fn get_share_point_activity_user_detail48b2(req: GetSharePointActivityUserDe
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointActivityUserDetail48b2", method: "Reports/GetSharePointActivityUserDetail48b2", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointActivityUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2448,6 +2555,7 @@ pub fn get_share_point_activity_user_detail9e51(req: GetSharePointActivityUserDe
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointActivityUserDetail9e51", method: "Reports/GetSharePointActivityUserDetail9e51", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointActivityUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2464,6 +2572,7 @@ pub fn get_share_point_site_usage_detail4fd6(req: GetSharePointSiteUsageDetail4f
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointSiteUsageDetail4fd6", method: "Reports/GetSharePointSiteUsageDetail4fd6", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointSiteUsageDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2480,6 +2589,7 @@ pub fn get_share_point_site_usage_detaila4c0(req: GetSharePointSiteUsageDetaila4
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointSiteUsageDetaila4c0", method: "Reports/GetSharePointSiteUsageDetaila4c0", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointSiteUsageDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2498,6 +2608,7 @@ pub fn get_share_point_site_usage_file_counts(req: GetSharePointSiteUsageFileCou
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointSiteUsageFileCounts", method: "Reports/GetSharePointSiteUsageFileCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointSiteUsageFileCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2514,6 +2625,7 @@ pub fn get_share_point_site_usage_pages(req: GetSharePointSiteUsagePagesRequest)
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointSiteUsagePages", method: "Reports/GetSharePointSiteUsagePages", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointSiteUsagePages(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2531,6 +2643,7 @@ pub fn get_share_point_site_usage_site_counts(req: GetSharePointSiteUsageSiteCou
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointSiteUsageSiteCounts", method: "Reports/GetSharePointSiteUsageSiteCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointSiteUsageSiteCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2548,6 +2661,7 @@ pub fn get_share_point_site_usage_storage(req: GetSharePointSiteUsageStorageRequ
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSharePointSiteUsageStorage", method: "Reports/GetSharePointSiteUsageStorage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSharePointSiteUsageStorage(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2566,6 +2680,7 @@ pub fn get_skype_for_business_activity_counts(req: GetSkypeForBusinessActivityCo
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessActivityCounts", method: "Reports/GetSkypeForBusinessActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2584,6 +2699,7 @@ pub fn get_skype_for_business_activity_user_counts(req: GetSkypeForBusinessActiv
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessActivityUserCounts", method: "Reports/GetSkypeForBusinessActivityUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessActivityUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2600,6 +2716,7 @@ pub fn get_skype_for_business_activity_user_detail74d9(req: GetSkypeForBusinessA
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessActivityUserDetail74d9", method: "Reports/GetSkypeForBusinessActivityUserDetail74d9", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessActivityUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2617,6 +2734,7 @@ pub fn get_skype_for_business_activity_user_detail83d0(req: GetSkypeForBusinessA
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessActivityUserDetail83d0", method: "Reports/GetSkypeForBusinessActivityUserDetail83d0", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessActivityUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2635,6 +2753,7 @@ pub fn get_skype_for_business_device_usage_distribution_user_counts(req: GetSkyp
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessDeviceUsageDistributionUserCounts", method: "Reports/GetSkypeForBusinessDeviceUsageDistributionUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessDeviceUsageDistributionUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2654,6 +2773,7 @@ pub fn get_skype_for_business_device_usage_user_counts(req: GetSkypeForBusinessD
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessDeviceUsageUserCounts", method: "Reports/GetSkypeForBusinessDeviceUsageUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessDeviceUsageUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2670,6 +2790,7 @@ pub fn get_skype_for_business_device_usage_user_detailee84(req: GetSkypeForBusin
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessDeviceUsageUserDetailee84", method: "Reports/GetSkypeForBusinessDeviceUsageUserDetailee84", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessDeviceUsageUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2687,6 +2808,7 @@ pub fn get_skype_for_business_device_usage_user_detailfe29(req: GetSkypeForBusin
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessDeviceUsageUserDetailfe29", method: "Reports/GetSkypeForBusinessDeviceUsageUserDetailfe29", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessDeviceUsageUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2706,6 +2828,7 @@ pub fn get_skype_for_business_organizer_activity_counts(req: GetSkypeForBusiness
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessOrganizerActivityCounts", method: "Reports/GetSkypeForBusinessOrganizerActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessOrganizerActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2724,6 +2847,7 @@ pub fn get_skype_for_business_organizer_activity_minute_counts(req: GetSkypeForB
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessOrganizerActivityMinuteCounts", method: "Reports/GetSkypeForBusinessOrganizerActivityMinuteCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessOrganizerActivityMinuteCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2743,6 +2867,7 @@ pub fn get_skype_for_business_organizer_activity_user_counts(req: GetSkypeForBus
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessOrganizerActivityUserCounts", method: "Reports/GetSkypeForBusinessOrganizerActivityUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessOrganizerActivityUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2762,6 +2887,7 @@ pub fn get_skype_for_business_participant_activity_counts(req: GetSkypeForBusine
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessParticipantActivityCounts", method: "Reports/GetSkypeForBusinessParticipantActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessParticipantActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2780,6 +2906,7 @@ pub fn get_skype_for_business_participant_activity_minute_counts(req: GetSkypeFo
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessParticipantActivityMinuteCounts", method: "Reports/GetSkypeForBusinessParticipantActivityMinuteCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessParticipantActivityMinuteCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2799,6 +2926,7 @@ pub fn get_skype_for_business_participant_activity_user_counts(req: GetSkypeForB
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessParticipantActivityUserCounts", method: "Reports/GetSkypeForBusinessParticipantActivityUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessParticipantActivityUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2817,6 +2945,7 @@ pub fn get_skype_for_business_peer_to_peer_activity_counts(req: GetSkypeForBusin
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessPeerToPeerActivityCounts", method: "Reports/GetSkypeForBusinessPeerToPeerActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessPeerToPeerActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2835,6 +2964,7 @@ pub fn get_skype_for_business_peer_to_peer_activity_minute_counts(req: GetSkypeF
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessPeerToPeerActivityMinuteCounts", method: "Reports/GetSkypeForBusinessPeerToPeerActivityMinuteCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessPeerToPeerActivityMinuteCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2853,6 +2983,7 @@ pub fn get_skype_for_business_peer_to_peer_activity_user_counts(req: GetSkypeFor
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetSkypeForBusinessPeerToPeerActivityUserCounts", method: "Reports/GetSkypeForBusinessPeerToPeerActivityUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getSkypeForBusinessPeerToPeerActivityUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2870,6 +3001,7 @@ pub fn get_teams_device_usage_distribution_user_counts(req: GetTeamsDeviceUsageD
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsDeviceUsageDistributionUserCounts", method: "Reports/GetTeamsDeviceUsageDistributionUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsDeviceUsageDistributionUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2887,6 +3019,7 @@ pub fn get_teams_device_usage_user_counts(req: GetTeamsDeviceUsageUserCountsRequ
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsDeviceUsageUserCounts", method: "Reports/GetTeamsDeviceUsageUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsDeviceUsageUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2904,6 +3037,7 @@ pub fn get_teams_device_usage_user_detail62d3(req: GetTeamsDeviceUsageUserDetail
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsDeviceUsageUserDetail62d3", method: "Reports/GetTeamsDeviceUsageUserDetail62d3", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsDeviceUsageUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2921,6 +3055,7 @@ pub fn get_teams_device_usage_user_detail8630(req: GetTeamsDeviceUsageUserDetail
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsDeviceUsageUserDetail8630", method: "Reports/GetTeamsDeviceUsageUserDetail8630", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsDeviceUsageUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2938,6 +3073,7 @@ pub fn get_teams_team_activity_counts(req: GetTeamsTeamActivityCountsRequest) ->
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsTeamActivityCounts", method: "Reports/GetTeamsTeamActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsTeamActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2955,6 +3091,7 @@ pub fn get_teams_team_activity_detail391d(req: GetTeamsTeamActivityDetail391dReq
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsTeamActivityDetail391d", method: "Reports/GetTeamsTeamActivityDetail391d", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsTeamActivityDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2972,6 +3109,7 @@ pub fn get_teams_team_activity_detailee18(req: GetTeamsTeamActivityDetailee18Req
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsTeamActivityDetailee18", method: "Reports/GetTeamsTeamActivityDetailee18", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsTeamActivityDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -2989,6 +3127,7 @@ pub fn get_teams_team_activity_distribution_counts(req: GetTeamsTeamActivityDist
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsTeamActivityDistributionCounts", method: "Reports/GetTeamsTeamActivityDistributionCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsTeamActivityDistributionCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3006,6 +3145,7 @@ pub fn get_teams_team_counts(req: GetTeamsTeamCountsRequest) -> ()
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsTeamCounts", method: "Reports/GetTeamsTeamCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsTeamCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3023,6 +3163,7 @@ pub fn get_teams_user_activity_counts(req: GetTeamsUserActivityCountsRequest) ->
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsUserActivityCounts", method: "Reports/GetTeamsUserActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsUserActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3041,6 +3182,7 @@ pub fn get_teams_user_activity_user_counts(req: GetTeamsUserActivityUserCountsRe
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsUserActivityUserCounts", method: "Reports/GetTeamsUserActivityUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsUserActivityUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3058,6 +3200,7 @@ pub fn get_teams_user_activity_user_detail7554(req: GetTeamsUserActivityUserDeta
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsUserActivityUserDetail7554", method: "Reports/GetTeamsUserActivityUserDetail7554", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsUserActivityUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3075,6 +3218,7 @@ pub fn get_teams_user_activity_user_detailfba7(req: GetTeamsUserActivityUserDeta
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetTeamsUserActivityUserDetailfba7", method: "Reports/GetTeamsUserActivityUserDetailfba7", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getTeamsUserActivityUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3099,6 +3243,7 @@ pub fn get_unbilled(req: GetUnbilledRequest) -> GetUnbilledResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUnbilled", method: "Reports/GetUnbilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage/unbilled"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetUnbilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3123,6 +3268,7 @@ pub fn get_usage(req: GetUsageRequest) -> GetUsageResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUsage", method: "Reports/GetUsage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3160,6 +3306,7 @@ pub fn get_user_archived_print_jobs(req: GetUserArchivedPrintJobsRequest) -> Get
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUserArchivedPrintJobs", method: "Reports/GetUserArchivedPrintJobs", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getUserArchivedPrintJobs(userId='{userId}',startDateTime={startDateTime},endDateTime={endDateTime})")), ("microsoft_graph.user_id", .Str(req.user_id.clone())), ("microsoft_graph.start_date_time", .Str(req.start_date_time.clone())), ("microsoft_graph.end_date_time", .Str(req.end_date_time.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userId", distilled.to_value(req.user_id)), ("startDateTime", distilled.to_value(req.start_date_time)), ("endDateTime", distilled.to_value(req.end_date_time)), ("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetUserArchivedPrintJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3220,6 +3367,7 @@ pub fn get_user_registration_details(req: GetUserRegistrationDetailsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUserRegistrationDetails", method: "Reports/GetUserRegistrationDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/userRegistrationDetails/{userRegistrationDetailsId}")), ("microsoft_graph.user_registration_details_id", .Str(req.user_registration_details_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userRegistrationDetailsId", distilled.to_value(req.user_registration_details_id)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<GetUserRegistrationDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3240,6 +3388,7 @@ pub fn get_user_registration_details_count(req: GetUserRegistrationDetailsCountR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetUserRegistrationDetailsCount", method: "Reports/GetUserRegistrationDetailsCount", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/userRegistrationDetails/$$count"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3257,6 +3406,7 @@ pub fn get_yammer_activity_counts(req: GetYammerActivityCountsRequest) -> ()
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerActivityCounts", method: "Reports/GetYammerActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3274,6 +3424,7 @@ pub fn get_yammer_activity_user_counts(req: GetYammerActivityUserCountsRequest) 
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerActivityUserCounts", method: "Reports/GetYammerActivityUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerActivityUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3290,6 +3441,7 @@ pub fn get_yammer_activity_user_detail41fe(req: GetYammerActivityUserDetail41feR
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerActivityUserDetail41fe", method: "Reports/GetYammerActivityUserDetail41fe", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerActivityUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3306,6 +3458,7 @@ pub fn get_yammer_activity_user_detail9506(req: GetYammerActivityUserDetail9506R
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerActivityUserDetail9506", method: "Reports/GetYammerActivityUserDetail9506", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerActivityUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3323,6 +3476,7 @@ pub fn get_yammer_device_usage_distribution_user_counts(req: GetYammerDeviceUsag
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerDeviceUsageDistributionUserCounts", method: "Reports/GetYammerDeviceUsageDistributionUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerDeviceUsageDistributionUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3339,6 +3493,7 @@ pub fn get_yammer_device_usage_user_counts(req: GetYammerDeviceUsageUserCountsRe
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerDeviceUsageUserCounts", method: "Reports/GetYammerDeviceUsageUserCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerDeviceUsageUserCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3355,6 +3510,7 @@ pub fn get_yammer_device_usage_user_detail07bb(req: GetYammerDeviceUsageUserDeta
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerDeviceUsageUserDetail07bb", method: "Reports/GetYammerDeviceUsageUserDetail07bb", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerDeviceUsageUserDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3371,6 +3527,7 @@ pub fn get_yammer_device_usage_user_detaile734(req: GetYammerDeviceUsageUserDeta
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerDeviceUsageUserDetaile734", method: "Reports/GetYammerDeviceUsageUserDetaile734", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerDeviceUsageUserDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3388,6 +3545,7 @@ pub fn get_yammer_groups_activity_counts(req: GetYammerGroupsActivityCountsReque
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerGroupsActivityCounts", method: "Reports/GetYammerGroupsActivityCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerGroupsActivityCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3404,6 +3562,7 @@ pub fn get_yammer_groups_activity_detail99d3(req: GetYammerGroupsActivityDetail9
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerGroupsActivityDetail99d3", method: "Reports/GetYammerGroupsActivityDetail99d3", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerGroupsActivityDetail(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3420,6 +3579,7 @@ pub fn get_yammer_groups_activity_detail9ea3(req: GetYammerGroupsActivityDetail9
     target.push(")")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerGroupsActivityDetail9ea3", method: "Reports/GetYammerGroupsActivityDetail9ea3", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerGroupsActivityDetail(date={date})")), ("microsoft_graph.date", .Str(req.date.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("date", distilled.to_value(req.date))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3437,6 +3597,7 @@ pub fn get_yammer_groups_activity_group_counts(req: GetYammerGroupsActivityGroup
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.GetYammerGroupsActivityGroupCounts", method: "Reports/GetYammerGroupsActivityGroupCounts", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/getYammerGroupsActivityGroupCounts(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3483,6 +3644,7 @@ pub fn list_daily_print_usage_by_printer(req: ListDailyPrintUsageByPrinterReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDailyPrintUsageByPrinter", method: "Reports/ListDailyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByPrinter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDailyPrintUsageByPrinterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3562,6 +3724,7 @@ pub fn list_daily_print_usage_by_user(req: ListDailyPrintUsageByUserRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListDailyPrintUsageByUser", method: "Reports/ListDailyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListDailyPrintUsageByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3641,6 +3804,7 @@ pub fn list_manifests(req: ListManifestsRequest) -> ListManifestsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListManifests", method: "Reports/ListManifests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/manifests"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], ["sasToken"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListManifestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3721,6 +3885,7 @@ pub fn list_monthly_print_usage_by_printer(req: ListMonthlyPrintUsageByPrinterRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListMonthlyPrintUsageByPrinter", method: "Reports/ListMonthlyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByPrinter"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListMonthlyPrintUsageByPrinterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3800,6 +3965,7 @@ pub fn list_monthly_print_usage_by_user(req: ListMonthlyPrintUsageByUserRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListMonthlyPrintUsageByUser", method: "Reports/ListMonthlyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListMonthlyPrintUsageByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3879,6 +4045,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListOperations", method: "Reports/ListOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/operations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -3959,6 +4126,7 @@ pub fn list_user_registration_details(req: ListUserRegistrationDetailsRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "")? }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ListUserRegistrationDetails", method: "Reports/ListUserRegistrationDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/userRegistrationDetails"))] })
+    if distilled.Telemetry.verbose() { op.tell([("$$top", distilled.told(req.top)), ("$$skip", distilled.told(req.skip)), ("$$search", distilled.told(req.search)), ("$$filter", distilled.told(req.filter)), ("$$count", distilled.told(req.count)), ("$$orderby", distilled.told(req.orderby)), ("$$select", distilled.told(req.select)), ("$$expand", distilled.told(req.expand)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ListUserRegistrationDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4007,6 +4175,7 @@ pub fn managed_device_enrollment_failure_details8191(req: ManagedDeviceEnrollmen
     let target: str = "/reports/managedDeviceEnrollmentFailureDetails()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ManagedDeviceEnrollmentFailureDetails8191", method: "Reports/ManagedDeviceEnrollmentFailureDetails8191", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/managedDeviceEnrollmentFailureDetails()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Report>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4032,6 +4201,7 @@ pub fn managed_device_enrollment_failure_detailsaa46(req: ManagedDeviceEnrollmen
     distilled.push_fact(mut facts, "microsoft_graph.skip", distilled.to_value(req.skip), "", .Plain)
     distilled.push_fact(mut facts, "microsoft_graph.top", distilled.to_value(req.top), "", .Plain)
     let op = described(distilled.Operation { name: "MicrosoftGraph.ManagedDeviceEnrollmentFailureDetailsaa46", method: "Reports/ManagedDeviceEnrollmentFailureDetailsaa46", system: "microsoft-graph-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("skip", distilled.to_value(req.skip)), ("top", distilled.to_value(req.top)), ("filter", distilled.to_value(req.filter)), ("skipToken", distilled.to_value(req.skip_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Report>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4048,6 +4218,7 @@ pub fn managed_device_enrollment_top_failures2157(req: ManagedDeviceEnrollmentTo
     target.push("')")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ManagedDeviceEnrollmentTopFailures2157", method: "Reports/ManagedDeviceEnrollmentTopFailures2157", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/managedDeviceEnrollmentTopFailures(period='{period}')")), ("microsoft_graph.period", .Str(req.period.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("period", distilled.to_value(req.period))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Report>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4062,6 +4233,7 @@ pub fn managed_device_enrollment_top_failures9ce7(req: ManagedDeviceEnrollmentTo
     let target: str = "/reports/managedDeviceEnrollmentTopFailures()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.ManagedDeviceEnrollmentTopFailures9ce7", method: "Reports/ManagedDeviceEnrollmentTopFailures9ce7", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/managedDeviceEnrollmentTopFailures()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<Option<Report>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4084,6 +4256,7 @@ pub fn update_aggregated_usage(req: UpdateAggregatedUsageRequest) -> UpdateAggre
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAggregatedUsage", method: "Reports/UpdateAggregatedUsage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/aggregatedUsage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAggregatedUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4105,6 +4278,7 @@ pub fn update_aggregated_usage_billed(req: UpdateAggregatedUsageBilledRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAggregatedUsageBilled", method: "Reports/UpdateAggregatedUsageBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/aggregatedUsage/billed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAggregatedUsageBilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4126,6 +4300,7 @@ pub fn update_authentication_methods(req: UpdateAuthenticationMethodsRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateAuthenticationMethods", method: "Reports/UpdateAuthenticationMethods", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateAuthenticationMethodsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4147,6 +4322,7 @@ pub fn update_billed(req: UpdateBilledRequest) -> UpdateBilledResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBilled", method: "Reports/UpdateBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage/billed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4171,6 +4347,7 @@ pub fn update_billing(req: UpdateBillingRequest) -> UpdateBillingResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateBilling", method: "Reports/UpdateBilling", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateBillingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4206,6 +4383,7 @@ pub fn update_daily_print_usage_by_printer(req: UpdateDailyPrintUsageByPrinterRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDailyPrintUsageByPrinter", method: "Reports/UpdateDailyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByPrinter/{printUsageByPrinterId}")), ("microsoft_graph.print_usage_by_printer_id", .Str(req.print_usage_by_printer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByPrinterId", distilled.to_value(req.print_usage_by_printer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDailyPrintUsageByPrinterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4240,6 +4418,7 @@ pub fn update_daily_print_usage_by_user(req: UpdateDailyPrintUsageByUserRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateDailyPrintUsageByUser", method: "Reports/UpdateDailyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/dailyPrintUsageByUser/{printUsageByUserId}")), ("microsoft_graph.print_usage_by_user_id", .Str(req.print_usage_by_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByUserId", distilled.to_value(req.print_usage_by_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateDailyPrintUsageByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4272,6 +4451,7 @@ pub fn update_manifests(req: UpdateManifestsRequest) -> UpdateManifestsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateManifests", method: "Reports/UpdateManifests", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/manifests/{manifestId}")), ("microsoft_graph.manifest_id", .Str(req.manifest_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("manifestId", distilled.to_value(req.manifest_id))], ["sasToken"], ["sasToken"], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateManifestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4307,6 +4487,7 @@ pub fn update_monthly_print_usage_by_printer(req: UpdateMonthlyPrintUsageByPrint
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMonthlyPrintUsageByPrinter", method: "Reports/UpdateMonthlyPrintUsageByPrinter", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByPrinter/{printUsageByPrinterId}")), ("microsoft_graph.print_usage_by_printer_id", .Str(req.print_usage_by_printer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByPrinterId", distilled.to_value(req.print_usage_by_printer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateMonthlyPrintUsageByPrinterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4341,6 +4522,7 @@ pub fn update_monthly_print_usage_by_user(req: UpdateMonthlyPrintUsageByUserRequ
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateMonthlyPrintUsageByUser", method: "Reports/UpdateMonthlyPrintUsageByUser", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/monthlyPrintUsageByUser/{printUsageByUserId}")), ("microsoft_graph.print_usage_by_user_id", .Str(req.print_usage_by_user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("printUsageByUserId", distilled.to_value(req.print_usage_by_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateMonthlyPrintUsageByUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4366,6 +4548,7 @@ pub fn update_operations(req: UpdateOperationsRequest) -> UpdateOperationsRespon
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateOperations", method: "Reports/UpdateOperations", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/operations/{operationId}")), ("microsoft_graph.operation_id", .Str(req.operation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("operationId", distilled.to_value(req.operation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4387,6 +4570,7 @@ pub fn update_partners(req: UpdatePartnersRequest) -> UpdatePartnersResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdatePartners", method: "Reports/UpdatePartners", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdatePartnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4410,6 +4594,7 @@ pub fn update_reconciliation(req: UpdateReconciliationRequest) -> UpdateReconcil
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateReconciliation", method: "Reports/UpdateReconciliation", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateReconciliationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4431,6 +4616,7 @@ pub fn update_reconciliation_billed(req: UpdateReconciliationBilledRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateReconciliationBilled", method: "Reports/UpdateReconciliationBilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation/billed"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateReconciliationBilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4452,6 +4638,7 @@ pub fn update_reconciliation_unbilled(req: UpdateReconciliationUnbilledRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateReconciliationUnbilled", method: "Reports/UpdateReconciliationUnbilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/reconciliation/unbilled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateReconciliationUnbilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4472,6 +4659,7 @@ pub fn update_report_root(req: UpdateReportRootRequest) -> ReportRoot
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateReportRoot", method: "Reports/UpdateReportRoot", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<ReportRoot>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4493,6 +4681,7 @@ pub fn update_security(req: UpdateSecurityRequest) -> UpdateSecurityResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateSecurity", method: "Reports/UpdateSecurity", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/security"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateSecurityResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4514,6 +4703,7 @@ pub fn update_unbilled(req: UpdateUnbilledRequest) -> UpdateUnbilledResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateUnbilled", method: "Reports/UpdateUnbilled", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage/unbilled"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateUnbilledResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4537,6 +4727,7 @@ pub fn update_usage(req: UpdateUsageRequest) -> UpdateUsageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateUsage", method: "Reports/UpdateUsage", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/partners/billing/usage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateUsageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4574,6 +4765,7 @@ pub fn update_user_registration_details(req: UpdateUserRegistrationDetailsReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UpdateUserRegistrationDetails", method: "Reports/UpdateUserRegistrationDetails", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/userRegistrationDetails/{userRegistrationDetailsId}")), ("microsoft_graph.user_registration_details_id", .Str(req.user_registration_details_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userRegistrationDetailsId", distilled.to_value(req.user_registration_details_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UpdateUserRegistrationDetailsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4589,6 +4781,7 @@ pub fn users_registered_by_feature(req: UsersRegisteredByFeatureRequest) -> User
     let target: str = "/reports/authenticationMethods/usersRegisteredByFeature()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UsersRegisteredByFeature", method: "Reports/UsersRegisteredByFeature", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/usersRegisteredByFeature()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UserRegistrationFeatureSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)
@@ -4604,6 +4797,7 @@ pub fn users_registered_by_method(req: UsersRegisteredByMethodRequest) -> UserRe
     let target: str = "/reports/authenticationMethods/usersRegisteredByMethod()"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "MicrosoftGraph.UsersRegisteredByMethod", method: "Reports/UsersRegisteredByMethod", system: "microsoft-graph-api", attributes: [("url.template", .Str("/reports/authenticationMethods/usersRegisteredByMethod()"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => microsoft.api_match(f) }, { res, mode => distilled.json_body<UserRegistrationMethodSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail microsoft.api_error(found.id, failure)

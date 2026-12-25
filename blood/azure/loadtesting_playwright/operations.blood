@@ -37,6 +37,7 @@ pub fn access_tokens_create_or_replace(req: AccessTokensCreateOrReplaceRequest) 
     }
     let call = distilled.Call { method: http.Method.Put, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingPlaywright.AccessTokensCreateOrReplace", method: "LoadtestingPlaywright/AccessTokensCreateOrReplace", system: "azure-api", attributes: [("url.template", .Str("/playwrightworkspaces/{workspaceId}/access-tokens/{accessTokenId}")), ("azure.workspace_id", .Str(req.workspace_id.clone())), ("azure.access_token_id", .Str(req.access_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id)), ("accessTokenId", distilled.to_value(req.access_token_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-useragent", distilled.told(req.x_ms_useragent))], [], ["jwtToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -65,6 +66,7 @@ pub fn delete_access_token(req: DeleteAccessTokenRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target, headers }
     let op = described(distilled.Operation { name: "LoadtestingPlaywright.DeleteAccessToken", method: "LoadtestingPlaywright/DeleteAccessToken", system: "azure-api", attributes: [("url.template", .Str("/playwrightworkspaces/{workspaceId}/access-tokens/{accessTokenId}")), ("azure.workspace_id", .Str(req.workspace_id.clone())), ("azure.access_token_id", .Str(req.access_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id)), ("accessTokenId", distilled.to_value(req.access_token_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-useragent", distilled.told(req.x_ms_useragent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -93,6 +95,7 @@ pub fn get_access_token(req: GetAccessTokenRequest) -> AccessToken
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "LoadtestingPlaywright.GetAccessToken", method: "LoadtestingPlaywright/GetAccessToken", system: "azure-api", attributes: [("url.template", .Str("/playwrightworkspaces/{workspaceId}/access-tokens/{accessTokenId}")), ("azure.workspace_id", .Str(req.workspace_id.clone())), ("azure.access_token_id", .Str(req.access_token_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id)), ("accessTokenId", distilled.to_value(req.access_token_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-useragent", distilled.told(req.x_ms_useragent))], [], ["jwtToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -124,6 +127,7 @@ pub fn get_workspace_browsers(req: GetWorkspaceBrowsersRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "LoadtestingPlaywright.GetWorkspaceBrowsers", method: "LoadtestingPlaywright/GetWorkspaceBrowsers", system: "azure-api", attributes: [("url.template", .Str("/playwrightworkspaces/{workspaceId}/browsers")), ("azure.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id)), ("os", distilled.to_value(req.os)), ("runId", distilled.told(req.run_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-useragent", distilled.told(req.x_ms_useragent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -153,6 +157,7 @@ pub fn list_access_tokens(req: ListAccessTokensRequest) -> PagedAccessToken
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "LoadtestingPlaywright.ListAccessTokens", method: "LoadtestingPlaywright/ListAccessTokens", system: "azure-api", attributes: [("url.template", .Str("/playwrightworkspaces/{workspaceId}/access-tokens")), ("azure.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-useragent", distilled.told(req.x_ms_useragent)), ("nextLink", distilled.told(req.next_link))], [], ["jwtToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -216,6 +221,7 @@ pub fn list_test_runs(req: ListTestRunsRequest) -> PagedTestRun
     let call = distilled.Call { method: http.Method.Get, target, headers }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2025-09-01")? }
     let op = described(distilled.Operation { name: "LoadtestingPlaywright.ListTestRuns", method: "LoadtestingPlaywright/ListTestRuns", system: "azure-api", attributes: [("url.template", .Str("/playwrightworkspaces/{workspaceId}/test-runs")), ("azure.workspace_id", .Str(req.workspace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-useragent", distilled.told(req.x_ms_useragent)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PagedTestRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -287,6 +293,7 @@ pub fn test_runs_create_or_update(req: TestRunsCreateOrUpdateRequest) -> TestRun
     headers.push(("Content-Type", "application/merge-patch+json"))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "LoadtestingPlaywright.TestRunsCreateOrUpdate", method: "LoadtestingPlaywright/TestRunsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/playwrightworkspaces/{workspaceId}/test-runs/{runId}")), ("azure.workspace_id", .Str(req.workspace_id.clone())), ("azure.run_id", .Str(req.run_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("workspaceId", distilled.to_value(req.workspace_id)), ("runId", distilled.to_value(req.run_id)), ("x-ms-client-request-id", distilled.told(req.x_ms_client_request_id)), ("x-ms-useragent", distilled.told(req.x_ms_useragent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<TestRun>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

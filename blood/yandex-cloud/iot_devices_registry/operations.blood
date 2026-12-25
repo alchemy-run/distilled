@@ -23,6 +23,7 @@ pub fn add_certificate(req: AddCertificateRequest) -> AddCertificateResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddCertificate", method: "RegistryService/AddCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}/certificates")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -45,6 +46,7 @@ pub fn add_password(req: AddPasswordRequest) -> AddPasswordResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.AddPassword", method: "RegistryService/AddPassword", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}/passwords")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<AddPasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -71,6 +73,7 @@ pub fn create_registry(req: CreateRegistryRequest) -> CreateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.CreateRegistry", method: "RegistryService/CreateRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<CreateRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -88,6 +91,7 @@ pub fn delete_certificate(req: DeleteCertificateRequest) -> DeleteCertificateRes
     distilled.push_label(mut target, "fingerprint", req.fingerprint)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteCertificate", method: "RegistryService/DeleteCertificate", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}/certificates/{fingerprint}")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone())), ("yandex_cloud.fingerprint", .Str(req.fingerprint.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("fingerprint", distilled.to_value(req.fingerprint))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteCertificateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -105,6 +109,7 @@ pub fn delete_password(req: DeletePasswordRequest) -> DeletePasswordResponse
     distilled.push_label(mut target, "passwordId", "${req.password_id.expose()}")?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeletePassword", method: "RegistryService/DeletePassword", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}/passwords/{passwordId}")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("passwordId", distilled.told_secret(true))], ["passwordId"], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeletePasswordResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -120,6 +125,7 @@ pub fn delete_registry(req: DeleteRegistryRequest) -> DeleteRegistryResponse
     distilled.push_label(mut target, "registryId", req.registry_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "YandexCloud.DeleteRegistry", method: "RegistryService/DeleteRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DeleteRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -136,6 +142,7 @@ pub fn disable_registry(req: DisableRegistryRequest) -> DisableRegistryResponse
     target.push(":disable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.DisableRegistry", method: "RegistryService/DisableRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}:disable")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<DisableRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -152,6 +159,7 @@ pub fn enable_registry(req: EnableRegistryRequest) -> EnableRegistryResponse
     target.push(":enable")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "YandexCloud.EnableRegistry", method: "RegistryService/EnableRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}:enable")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<EnableRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -171,6 +179,7 @@ pub fn get_by_name(req: GetByNameRequest) -> GetByNameResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetByName", method: "RegistryService/GetByName", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries:getByName"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("registryName", distilled.told(req.registry_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetByNameResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -186,6 +195,7 @@ pub fn get_registry(req: GetRegistryRequest) -> GetRegistryResponse
     distilled.push_label(mut target, "registryId", req.registry_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.GetRegistry", method: "RegistryService/GetRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<GetRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -202,6 +212,7 @@ pub fn list_certificates(req: ListCertificatesRequest) -> ListCertificatesRespon
     target.push("/certificates")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListCertificates", method: "RegistryService/ListCertificates", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}/certificates")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListCertificatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -224,6 +235,7 @@ pub fn list_device_topic_aliases(req: ListDeviceTopicAliasesRequest) -> ListDevi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListDeviceTopicAliases", method: "RegistryService/ListDeviceTopicAliases", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}:listDeviceTopicAliases")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListDeviceTopicAliasesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -283,6 +295,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListOperations", method: "RegistryService/ListOperations", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}/operations")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -333,6 +346,7 @@ pub fn list_passwords(req: ListPasswordsRequest) -> ListPasswordsResponse
     target.push("/passwords")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListPasswords", method: "RegistryService/ListPasswords", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}/passwords")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], ["passwords"], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListPasswordsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -356,6 +370,7 @@ pub fn list_registries(req: ListRegistriesRequest) -> ListRegistriesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "YandexCloud.ListRegistries", method: "RegistryService/ListRegistries", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("folderId", distilled.told(req.folder_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<ListRegistriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)
@@ -415,6 +430,7 @@ pub fn update_registry(req: UpdateRegistryRequest) -> UpdateRegistryResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "YandexCloud.UpdateRegistry", method: "RegistryService/UpdateRegistry", system: "yandex-cloud-api", attributes: [("url.template", .Str("/iot-devices/v1/registries/{registryId}")), ("yandex_cloud.registry_id", .Str(req.registry_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("registryId", distilled.to_value(req.registry_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => yandex_cloud.api_match(f) }, { res, mode => distilled.json_body<UpdateRegistryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail yandex_cloud.api_error(found.id, failure)

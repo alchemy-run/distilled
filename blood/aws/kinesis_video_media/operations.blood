@@ -63,6 +63,7 @@ pub fn get_media(req: GetMediaInput, f: ([u8]) -> () fails E) -> http.ClientHead
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "KinesisVideoMedia.GetMedia", method: "KinesisVideoMedia/GetMedia", system: "aws-api", attributes: [("url.template", .Str("/getMedia"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("Content-Type", "content-type")]) }
     match move distilled.download(op, to, call, { f => get_media_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {

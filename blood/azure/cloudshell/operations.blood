@@ -17,6 +17,7 @@ pub fn delete_console(req: DeleteConsoleRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudshell.DeleteConsole", method: "Cloudshell/DeleteConsole", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/consoles/{consoleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.console_name", .Str(req.console_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("consoleName", distilled.to_value(req.console_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -35,6 +36,7 @@ pub fn delete_console_with_location(req: DeleteConsoleWithLocationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudshell.DeleteConsoleWithLocation", method: "Cloudshell/DeleteConsoleWithLocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/locations/{location}/consoles/{consoleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.location", .Str(req.location.clone())), ("azure.console_name", .Str(req.console_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("consoleName", distilled.to_value(req.console_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -51,6 +53,7 @@ pub fn delete_user_settings(req: DeleteUserSettingsRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudshell.DeleteUserSettings", method: "Cloudshell/DeleteUserSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/userSettings/{userSettingsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.user_settings_name", .Str(req.user_settings_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userSettingsName", distilled.to_value(req.user_settings_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -69,6 +72,7 @@ pub fn delete_user_settings_with_location(req: DeleteUserSettingsWithLocationReq
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudshell.DeleteUserSettingsWithLocation", method: "Cloudshell/DeleteUserSettingsWithLocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/locations/{location}/userSettings/{userSettingsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.location", .Str(req.location.clone())), ("azure.user_settings_name", .Str(req.user_settings_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("userSettingsName", distilled.to_value(req.user_settings_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -85,6 +89,7 @@ pub fn get_console(req: GetConsoleRequest) -> GetConsoleResponse
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudshell.GetConsole", method: "Cloudshell/GetConsole", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/consoles/{consoleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.console_name", .Str(req.console_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("consoleName", distilled.to_value(req.console_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConsoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -103,6 +108,7 @@ pub fn get_console_with_location(req: GetConsoleWithLocationRequest) -> GetConso
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudshell.GetConsoleWithLocation", method: "Cloudshell/GetConsoleWithLocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/locations/{location}/consoles/{consoleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.location", .Str(req.location.clone())), ("azure.console_name", .Str(req.console_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("consoleName", distilled.to_value(req.console_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetConsoleWithLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +127,7 @@ pub fn get_user_settings(req: GetUserSettingsRequest) -> GetUserSettingsResponse
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudshell.GetUserSettings", method: "Cloudshell/GetUserSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/userSettings/{userSettingsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.user_settings_name", .Str(req.user_settings_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userSettingsName", distilled.to_value(req.user_settings_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetUserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +148,7 @@ pub fn get_user_settings_with_location(req: GetUserSettingsWithLocationRequest) 
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudshell.GetUserSettingsWithLocation", method: "Cloudshell/GetUserSettingsWithLocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/locations/{location}/userSettings/{userSettingsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.location", .Str(req.location.clone())), ("azure.user_settings_name", .Str(req.user_settings_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("userSettingsName", distilled.to_value(req.user_settings_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetUserSettingsWithLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -158,6 +166,7 @@ pub fn keep_alive(req: KeepAliveRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudshell.KeepAlive", method: "Cloudshell/KeepAlive", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/consoles/{consoleName}/keepAlive")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.console_name", .Str(req.console_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("consoleName", distilled.to_value(req.console_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -177,6 +186,7 @@ pub fn keep_alive_with_location(req: KeepAliveWithLocationRequest) -> ()
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Cloudshell.KeepAliveWithLocation", method: "Cloudshell/KeepAliveWithLocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/locations/{location}/consoles/{consoleName}/keepAlive")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.location", .Str(req.location.clone())), ("azure.console_name", .Str(req.console_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("consoleName", distilled.to_value(req.console_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -199,6 +209,7 @@ pub fn patch_user_settings(req: PatchUserSettingsRequest) -> PatchUserSettingsRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.PatchUserSettings", method: "Cloudshell/PatchUserSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/userSettings/{userSettingsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.user_settings_name", .Str(req.user_settings_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userSettingsName", distilled.to_value(req.user_settings_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PatchUserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -223,6 +234,7 @@ pub fn patch_user_settings_with_location(req: PatchUserSettingsWithLocationReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.PatchUserSettingsWithLocation", method: "Cloudshell/PatchUserSettingsWithLocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/locations/{location}/userSettings/{userSettingsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.location", .Str(req.location.clone())), ("azure.user_settings_name", .Str(req.user_settings_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("userSettingsName", distilled.to_value(req.user_settings_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PatchUserSettingsWithLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -245,6 +257,7 @@ pub fn put_console(req: PutConsoleRequest) -> PutConsoleResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.PutConsole", method: "Cloudshell/PutConsole", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/consoles/{consoleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.console_name", .Str(req.console_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("consoleName", distilled.to_value(req.console_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutConsoleResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -263,6 +276,7 @@ pub fn put_console_with_location(req: PutConsoleWithLocationRequest) -> PutConso
     distilled.push_query(mut target, "api-version", "2018-10-01")
     let call = distilled.Call { method: http.Method.Put, target }
     let op = described(distilled.Operation { name: "Cloudshell.PutConsoleWithLocation", method: "Cloudshell/PutConsoleWithLocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/locations/{location}/consoles/{consoleName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.location", .Str(req.location.clone())), ("azure.console_name", .Str(req.console_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("consoleName", distilled.to_value(req.console_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutConsoleWithLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -285,6 +299,7 @@ pub fn put_user_settings(req: PutUserSettingsRequest) -> PutUserSettingsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.PutUserSettings", method: "Cloudshell/PutUserSettings", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/userSettings/{userSettingsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.user_settings_name", .Str(req.user_settings_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("userSettingsName", distilled.to_value(req.user_settings_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutUserSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -309,6 +324,7 @@ pub fn put_user_settings_with_location(req: PutUserSettingsWithLocationRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Cloudshell.PutUserSettingsWithLocation", method: "Cloudshell/PutUserSettingsWithLocation", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.Portal/locations/{location}/userSettings/{userSettingsName}")), ("azure.resource_provider.namespace", .Str("Microsoft.Portal")), ("azure.location", .Str(req.location.clone())), ("azure.user_settings_name", .Str(req.user_settings_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("location", distilled.to_value(req.location)), ("userSettingsName", distilled.to_value(req.user_settings_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PutUserSettingsWithLocationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

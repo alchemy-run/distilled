@@ -25,6 +25,7 @@ pub fn delete_observability_metric_metadata(req: DeleteObservabilityMetricMetada
     distilled.push_query(mut target, "metric", req.metric)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Vercel.DeleteObservabilityMetricMetadata", method: "Observability/DeleteObservabilityMetricMetadata", system: "vercel-api", attributes: [("url.template", .Str("/v1/observability/metrics/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("metric", distilled.to_value(req.metric))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_observability_metric_metadata_match(f) }, { res, mode => distilled.json_body<DeleteObservabilityMetricMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn get_observability_configuration_projects(req: GetObservabilityConfigurati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetObservabilityConfigurationProjects", method: "Observability/GetObservabilityConfigurationProjects", system: "vercel-api", attributes: [("url.template", .Str("/v1/observability/manage/configuration/projects"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_observability_configuration_projects_match(f) }, { res, mode => distilled.json_body<GetObservabilityConfigurationProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -86,6 +88,7 @@ pub fn get_observability_metric_metadata(req: GetObservabilityMetricMetadataRequ
     distilled.push_query(mut target, "metric", req.metric)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.GetObservabilityMetricMetadata", method: "Observability/GetObservabilityMetricMetadata", system: "vercel-api", attributes: [("url.template", .Str("/v1/observability/metrics/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("metric", distilled.to_value(req.metric))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_observability_metric_metadata_match(f) }, { res, mode => distilled.json_body<GetObservabilityMetricMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -132,6 +135,7 @@ pub fn list_observability_metric_attributes(req: ListObservabilityMetricAttribut
     distilled.push_query(mut target, "metric", req.metric)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListObservabilityMetricAttributes", method: "Observability/ListObservabilityMetricAttributes", system: "vercel-api", attributes: [("url.template", .Str("/v1/observability/metrics/attributes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("projectId", distilled.told(req.project_id)), ("search", distilled.told(req.search)), ("activeSince", distilled.told(req.active_since)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("metric", distilled.to_value(req.metric))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_observability_metric_attributes_match(f) }, { res, mode => distilled.json_body<ListObservabilityMetricAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -183,6 +187,7 @@ pub fn list_observability_metrics(req: ListObservabilityMetricsRequest) -> ListO
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Vercel.ListObservabilityMetrics", method: "Observability/ListObservabilityMetrics", system: "vercel-api", attributes: [("url.template", .Str("/v1/observability/metrics/schema"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("projectId", distilled.told(req.project_id)), ("search", distilled.told(req.search)), ("activeSince", distilled.told(req.active_since)), ("limit", distilled.told(req.limit)), ("cursor", distilled.told(req.cursor)), ("kind", distilled.told(req.kind))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_observability_metrics_match(f) }, { res, mode => distilled.json_body<ListObservabilityMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -239,6 +244,7 @@ pub fn query_observability_metrics(req: QueryObservabilityMetricsRequest) -> Que
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.QueryObservabilityMetrics", method: "Observability/QueryObservabilityMetrics", system: "vercel-api", attributes: [("url.template", .Str("/v1/observability/metrics"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_observability_metrics_match(f) }, { res, mode => distilled.json_body<QueryObservabilityMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +286,7 @@ pub fn update_observability_configuration_project(req: UpdateObservabilityConfig
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateObservabilityConfigurationProject", method: "Observability/UpdateObservabilityConfigurationProject", system: "vercel-api", attributes: [("url.template", .Str("/v1/observability/manage/configuration/projects/{projectIdOrName}")), ("vercel.project_id_or_name", .Str(req.project_id_or_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("projectIdOrName", distilled.to_value(req.project_id_or_name)), ("teamId", distilled.told(req.team_id)), ("slug", distilled.told(req.slug))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_observability_configuration_project_match(f) }, { res, mode => distilled.json_body<UpdateObservabilityConfigurationProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +323,7 @@ pub fn update_observability_metric_metadata(req: UpdateObservabilityMetricMetada
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Vercel.UpdateObservabilityMetricMetadata", method: "Observability/UpdateObservabilityMetricMetadata", system: "vercel-api", attributes: [("url.template", .Str("/v1/observability/metrics/metadata"))] })
+    if distilled.Telemetry.verbose() { op.tell([("teamId", distilled.to_value(req.team_id)), ("metric", distilled.to_value(req.metric))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_observability_metric_metadata_match(f) }, { res, mode => distilled.json_body<UpdateObservabilityMetricMetadataResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -17,6 +17,7 @@ pub fn get_nodes_by_node_hosts(req: GetNodesByNodeHostsRequest) -> GetNodesByNod
     target.push("/hosts")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeHosts", method: "NodesHosts/GetNodesByNodeHosts", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/hosts")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<GetNodesByNodeHostsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)
@@ -40,6 +41,7 @@ pub fn post_nodes_by_node_hosts(req: PostNodesByNodeHostsRequest) -> std.json.Va
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Proxmox.PostNodesByNodeHosts", method: "NodesHosts/PostNodesByNodeHosts", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/hosts")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("node", distilled.to_value(req.node))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

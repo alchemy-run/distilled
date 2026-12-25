@@ -34,6 +34,7 @@ pub fn cancel_submission_publishers_items(req: CancelSubmissionPublishersItemsRe
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromewebstore.CancelSubmissionPublishersItems", method: "chromewebstore/CancelSubmissionPublishersItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("v2/{+name}:cancelSubmission")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_submission_publishers_items_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn fetch_reviews_publishers_items(req: FetchReviewsPublishersItemsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromewebstore.FetchReviewsPublishersItems", method: "chromewebstore/FetchReviewsPublishersItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("v2/{+name}:fetchReviews")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_reviews_publishers_items_match(f) }, { res, mode => distilled.json_body<FetchItemReviewsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -122,6 +124,7 @@ pub fn fetch_status_publishers_items(req: FetchStatusPublishersItemsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromewebstore.FetchStatusPublishersItems", method: "chromewebstore/FetchStatusPublishersItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("v2/{+name}:fetchStatus")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => fetch_status_publishers_items_match(f) }, { res, mode => distilled.json_body<FetchItemStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -150,6 +153,7 @@ pub fn get_rating_summary_publishers_items(req: GetRatingSummaryPublishersItemsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromewebstore.GetRatingSummaryPublishersItems", method: "chromewebstore/GetRatingSummaryPublishersItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("v2/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_rating_summary_publishers_items_match(f) }, { res, mode => distilled.json_body<RatingSummary>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -192,6 +196,7 @@ pub fn publish_publishers_items(req: PublishPublishersItemsRequest) -> PublishIt
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromewebstore.PublishPublishersItems", method: "chromewebstore/PublishPublishersItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("v2/{+name}:publish")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => publish_publishers_items_match(f) }, { res, mode => distilled.json_body<PublishItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -253,6 +258,7 @@ pub fn query_metrics_publishers_items(req: QueryMetricsPublishersItemsRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Chromewebstore.QueryMetricsPublishersItems", method: "chromewebstore/QueryMetricsPublishersItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("v2/{+name}:queryMetrics")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("timeSpec.lastDate.month", distilled.told(req.time_spec_last_date_month)), ("pageSize", distilled.told(req.page_size)), ("timeSpec.firstDate.year", distilled.told(req.time_spec_first_date_year)), ("pageToken", distilled.told(req.page_token)), ("timeSpec.lastDate.year", distilled.told(req.time_spec_last_date_year)), ("timeSpec.lastDate.day", distilled.told(req.time_spec_last_date_day)), ("metrics", distilled.told(req.metrics)), ("timeSpec.firstDate.day", distilled.told(req.time_spec_first_date_day)), ("timeSpec.firstDate.month", distilled.told(req.time_spec_first_date_month)), ("name", distilled.to_value(req.name)), ("dimensions", distilled.told(req.dimensions))], [], [], []) }
     match move distilled.execute(op, to, call, { f => query_metrics_publishers_items_match(f) }, { res, mode => distilled.json_body<QueryItemMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +316,7 @@ pub fn rollback_publishers_items(req: RollbackPublishersItemsRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromewebstore.RollbackPublishersItems", method: "chromewebstore/RollbackPublishersItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("v2/{+name}:rollback")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => rollback_publishers_items_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +358,7 @@ pub fn set_published_deploy_percentage_publishers_items(req: SetPublishedDeployP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Chromewebstore.SetPublishedDeployPercentagePublishersItems", method: "chromewebstore/SetPublishedDeployPercentagePublishersItems", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("v2/{+name}:setPublishedDeployPercentage")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_published_deploy_percentage_publishers_items_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -395,6 +403,7 @@ pub fn upload_media(req: UploadMediaRequest) -> UploadItemPackageResponse
         call = distilled.media_call(mut to, call, media_target, distilled.Media { root: "https://chromewebstore.googleapis.com/", resumable: false, data: v.clone(), content_type: req.media_content_type.clone() })?
     }
     let op = described(distilled.Operation { name: "Chromewebstore.UploadMedia", method: "chromewebstore/UploadMedia", system: "gcp-api", attributes: [("gcp.client.service", .Str("chromewebstore")), ("url.template", .Str("v2/{+name}:upload")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => upload_media_match(f) }, { res, mode => distilled.json_body<UploadItemPackageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -35,6 +35,7 @@ pub fn create_project_merge_request_approval_rule(req: CreateProjectMergeRequest
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/approval_rules")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestApprovalRule", method: "GitLabMergeRequestApprovals/CreateProjectMergeRequestApprovalRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovalRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -74,6 +75,7 @@ pub fn create_project_merge_request_approve(req: CreateProjectMergeRequestApprov
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/approve")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestApprove", method: "GitLabMergeRequestApprovals/CreateProjectMergeRequestApprove", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], ["approval_password"], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovals>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -96,6 +98,7 @@ pub fn create_project_merge_request_unapprove(req: CreateProjectMergeRequestUnap
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/unapprove")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.CreateProjectMergeRequestUnapprove", method: "GitLabMergeRequestApprovals/CreateProjectMergeRequestUnapprove", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovals>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -120,6 +123,7 @@ pub fn delete_project_merge_request_approval_rule(req: DeleteProjectMergeRequest
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     distilled.set_fact(mut facts, "gitlab.approval_rule_id", .Int(req.approval_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.DeleteProjectMergeRequestApprovalRule", method: "GitLabMergeRequestApprovals/DeleteProjectMergeRequestApprovalRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("approval_rule_id", distilled.to_value(req.approval_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -137,6 +141,7 @@ pub fn get_group_merge_request_approval_setting(req: GetGroupMergeRequestApprova
     target.push("/merge_request_approval_setting")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetGroupMergeRequestApprovalSetting", method: "GitLabMergeRequestApprovals/GetGroupMergeRequestApprovalSetting", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/merge_request_approval_setting")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovalSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -160,6 +165,7 @@ pub fn get_project_merge_request_approval_rule(req: GetProjectMergeRequestApprov
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     distilled.set_fact(mut facts, "gitlab.approval_rule_id", .Int(req.approval_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestApprovalRule", method: "GitLabMergeRequestApprovals/GetProjectMergeRequestApprovalRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("approval_rule_id", distilled.to_value(req.approval_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovalRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -190,6 +196,7 @@ priv fn get_project_merge_request_approval_rules_linked(req: GetProjectMergeRequ
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/approval_rules")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestApprovalRules", method: "GitLabMergeRequestApprovals/GetProjectMergeRequestApprovalRules", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_merge_request_approval_rules_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -259,6 +266,7 @@ pub fn get_project_merge_request_approvals(req: GetProjectMergeRequestApprovalsR
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/approvals")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestApprovals", method: "GitLabMergeRequestApprovals/GetProjectMergeRequestApprovals", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovals>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -276,6 +284,7 @@ pub fn get_project_merge_request_approval_setting(req: GetProjectMergeRequestApp
     target.push("/merge_request_approval_setting")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestApprovalSetting", method: "GitLabMergeRequestApprovals/GetProjectMergeRequestApprovalSetting", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_request_approval_setting")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovalSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -301,6 +310,7 @@ pub fn get_project_merge_request_approval_state(req: GetProjectMergeRequestAppro
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/approval_state")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.GetProjectMergeRequestApprovalState", method: "GitLabMergeRequestApprovals/GetProjectMergeRequestApprovalState", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovalState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -330,6 +340,7 @@ pub fn put_group_merge_request_approval_setting(req: PutGroupMergeRequestApprova
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutGroupMergeRequestApprovalSetting", method: "GitLabMergeRequestApprovals/PutGroupMergeRequestApprovalSetting", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/groups/{id}/merge_request_approval_setting")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovalSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -366,6 +377,7 @@ pub fn put_project_merge_request_approval_rule(req: PutProjectMergeRequestApprov
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     distilled.set_fact(mut facts, "gitlab.approval_rule_id", .Int(req.approval_rule_id))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectMergeRequestApprovalRule", method: "GitLabMergeRequestApprovals/PutProjectMergeRequestApprovalRule", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid)), ("approval_rule_id", distilled.to_value(req.approval_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovalRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -395,6 +407,7 @@ pub fn put_project_merge_request_approval_setting(req: PutProjectMergeRequestApp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectMergeRequestApprovalSetting", method: "GitLabMergeRequestApprovals/PutProjectMergeRequestApprovalSetting", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/merge_request_approval_setting")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesMergeRequestApprovalSetting>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -417,6 +430,7 @@ pub fn put_project_merge_request_reset_approvals(req: PutProjectMergeRequestRese
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/api/v4/projects/{id}/merge_requests/{merge_request_iid}/reset_approvals")), ("gitlab.id", .Str(req.id.clone()))]
     distilled.set_fact(mut facts, "gitlab.merge_request_iid", .Int(req.merge_request_iid))
     let op = described(distilled.Operation { name: "Gitlab.PutProjectMergeRequestResetApprovals", method: "GitLabMergeRequestApprovals/PutProjectMergeRequestResetApprovals", system: "gitlab-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("merge_request_iid", distilled.to_value(req.merge_request_iid))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

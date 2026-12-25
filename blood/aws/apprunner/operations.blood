@@ -44,6 +44,7 @@ pub fn associate_custom_domain(req: AssociateCustomDomainRequest) -> AssociateCu
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.AssociateCustomDomain", method: "AppRunner/AssociateCustomDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_custom_domain_match(f) }, { res, mode => distilled.json_body<AssociateCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -97,6 +98,7 @@ pub fn create_auto_scaling_configuration(req: CreateAutoScalingConfigurationRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.CreateAutoScalingConfiguration", method: "AppRunner/CreateAutoScalingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_auto_scaling_configuration_match(f) }, { res, mode => distilled.json_body<CreateAutoScalingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -141,6 +143,7 @@ pub fn create_connection(req: CreateConnectionRequest) -> CreateConnectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.CreateConnection", method: "AppRunner/CreateConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_connection_match(f) }, { res, mode => distilled.json_body<CreateConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -193,6 +196,7 @@ pub fn create_observability_configuration(req: CreateObservabilityConfigurationR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.CreateObservabilityConfiguration", method: "AppRunner/CreateObservabilityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_observability_configuration_match(f) }, { res, mode => distilled.json_body<CreateObservabilityConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -243,6 +247,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.CreateService", method: "AppRunner/CreateService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["BuildCommand", "RuntimeEnvironmentSecrets", "RuntimeEnvironmentVariables", "StartCommand"], ["BuildCommand", "RuntimeEnvironmentSecrets", "RuntimeEnvironmentVariables", "StartCommand"], []) }
     match move distilled.execute(op, to, call, { f => create_service_match(f) }, { res, mode => distilled.json_body<CreateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -285,6 +290,7 @@ pub fn create_vpc_connector(req: CreateVpcConnectorRequest) -> CreateVpcConnecto
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.CreateVpcConnector", method: "AppRunner/CreateVpcConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_connector_match(f) }, { res, mode => distilled.json_body<CreateVpcConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +335,7 @@ pub fn create_vpc_ingress_connection(req: CreateVpcIngressConnectionRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.CreateVpcIngressConnection", method: "AppRunner/CreateVpcIngressConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_vpc_ingress_connection_match(f) }, { res, mode => distilled.json_body<CreateVpcIngressConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -372,6 +379,7 @@ pub fn delete_auto_scaling_configuration(req: DeleteAutoScalingConfigurationRequ
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DeleteAutoScalingConfiguration", method: "AppRunner/DeleteAutoScalingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_auto_scaling_configuration_match(f) }, { res, mode => distilled.json_body<DeleteAutoScalingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -412,6 +420,7 @@ pub fn delete_connection(req: DeleteConnectionRequest) -> DeleteConnectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DeleteConnection", method: "AppRunner/DeleteConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_connection_match(f) }, { res, mode => distilled.json_body<DeleteConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +461,7 @@ pub fn delete_observability_configuration(req: DeleteObservabilityConfigurationR
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DeleteObservabilityConfiguration", method: "AppRunner/DeleteObservabilityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_observability_configuration_match(f) }, { res, mode => distilled.json_body<DeleteObservabilityConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -495,6 +505,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> DeleteServiceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DeleteService", method: "AppRunner/DeleteService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["BuildCommand", "RuntimeEnvironmentSecrets", "RuntimeEnvironmentVariables", "StartCommand"], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { res, mode => distilled.json_body<DeleteServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -535,6 +546,7 @@ pub fn delete_vpc_connector(req: DeleteVpcConnectorRequest) -> DeleteVpcConnecto
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DeleteVpcConnector", method: "AppRunner/DeleteVpcConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_connector_match(f) }, { res, mode => distilled.json_body<DeleteVpcConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -579,6 +591,7 @@ pub fn delete_vpc_ingress_connection(req: DeleteVpcIngressConnectionRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DeleteVpcIngressConnection", method: "AppRunner/DeleteVpcIngressConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_vpc_ingress_connection_match(f) }, { res, mode => distilled.json_body<DeleteVpcIngressConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -618,6 +631,7 @@ pub fn describe_auto_scaling_configuration(req: DescribeAutoScalingConfiguration
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DescribeAutoScalingConfiguration", method: "AppRunner/DescribeAutoScalingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_auto_scaling_configuration_match(f) }, { res, mode => distilled.json_body<DescribeAutoScalingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -659,6 +673,7 @@ pub fn describe_custom_domains(req: DescribeCustomDomainsRequest) -> DescribeCus
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DescribeCustomDomains", method: "AppRunner/DescribeCustomDomains", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_custom_domains_match(f) }, { res, mode => distilled.json_body<DescribeCustomDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -713,6 +728,7 @@ pub fn describe_observability_configuration(req: DescribeObservabilityConfigurat
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DescribeObservabilityConfiguration", method: "AppRunner/DescribeObservabilityConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_observability_configuration_match(f) }, { res, mode => distilled.json_body<DescribeObservabilityConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +767,7 @@ pub fn describe_service(req: DescribeServiceRequest) -> DescribeServiceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DescribeService", method: "AppRunner/DescribeService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["BuildCommand", "RuntimeEnvironmentSecrets", "RuntimeEnvironmentVariables", "StartCommand"], []) }
     match move distilled.execute(op, to, call, { f => describe_service_match(f) }, { res, mode => distilled.json_body<DescribeServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -789,6 +806,7 @@ pub fn describe_vpc_connector(req: DescribeVpcConnectorRequest) -> DescribeVpcCo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DescribeVpcConnector", method: "AppRunner/DescribeVpcConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vpc_connector_match(f) }, { res, mode => distilled.json_body<DescribeVpcConnectorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -827,6 +845,7 @@ pub fn describe_vpc_ingress_connection(req: DescribeVpcIngressConnectionRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DescribeVpcIngressConnection", method: "AppRunner/DescribeVpcIngressConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_vpc_ingress_connection_match(f) }, { res, mode => distilled.json_body<DescribeVpcIngressConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -872,6 +891,7 @@ pub fn disassociate_custom_domain(req: DisassociateCustomDomainRequest) -> Disas
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.DisassociateCustomDomain", method: "AppRunner/DisassociateCustomDomain", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_custom_domain_match(f) }, { res, mode => distilled.json_body<DisassociateCustomDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -917,6 +937,7 @@ pub fn list_auto_scaling_configurations(req: ListAutoScalingConfigurationsReques
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ListAutoScalingConfigurations", method: "AppRunner/ListAutoScalingConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_auto_scaling_configurations_match(f) }, { res, mode => distilled.json_body<ListAutoScalingConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -971,6 +992,7 @@ pub fn list_connections(req: ListConnectionsRequest) -> ListConnectionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ListConnections", method: "AppRunner/ListConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_connections_match(f) }, { res, mode => distilled.json_body<ListConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1029,6 +1051,7 @@ pub fn list_observability_configurations(req: ListObservabilityConfigurationsReq
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ListObservabilityConfigurations", method: "AppRunner/ListObservabilityConfigurations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_observability_configurations_match(f) }, { res, mode => distilled.json_body<ListObservabilityConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1086,6 +1109,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ListOperations", method: "AppRunner/ListOperations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1139,6 +1163,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ListServices", method: "AppRunner/ListServices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1194,6 +1219,7 @@ pub fn list_services_for_auto_scaling_configuration(req: ListServicesForAutoScal
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ListServicesForAutoScalingConfiguration", method: "AppRunner/ListServicesForAutoScalingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_for_auto_scaling_configuration_match(f) }, { res, mode => distilled.json_body<ListServicesForAutoScalingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1251,6 +1277,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ListTagsForResource", method: "AppRunner/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1289,6 +1316,7 @@ pub fn list_vpc_connectors(req: ListVpcConnectorsRequest) -> ListVpcConnectorsRe
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ListVpcConnectors", method: "AppRunner/ListVpcConnectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_connectors_match(f) }, { res, mode => distilled.json_body<ListVpcConnectorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1342,6 +1370,7 @@ pub fn list_vpc_ingress_connections(req: ListVpcIngressConnectionsRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ListVpcIngressConnections", method: "AppRunner/ListVpcIngressConnections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_vpc_ingress_connections_match(f) }, { res, mode => distilled.json_body<ListVpcIngressConnectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1400,6 +1429,7 @@ pub fn pause_service(req: PauseServiceRequest) -> PauseServiceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.PauseService", method: "AppRunner/PauseService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["BuildCommand", "RuntimeEnvironmentSecrets", "RuntimeEnvironmentVariables", "StartCommand"], []) }
     match move distilled.execute(op, to, call, { f => pause_service_match(f) }, { res, mode => distilled.json_body<PauseServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1444,6 +1474,7 @@ pub fn resume_service(req: ResumeServiceRequest) -> ResumeServiceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.ResumeService", method: "AppRunner/ResumeService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["BuildCommand", "RuntimeEnvironmentSecrets", "RuntimeEnvironmentVariables", "StartCommand"], []) }
     match move distilled.execute(op, to, call, { f => resume_service_match(f) }, { res, mode => distilled.json_body<ResumeServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1489,6 +1520,7 @@ pub fn start_deployment(req: StartDeploymentRequest) -> StartDeploymentResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.StartDeployment", method: "AppRunner/StartDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_deployment_match(f) }, { res, mode => distilled.json_body<StartDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1531,6 +1563,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.TagResource", method: "AppRunner/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1573,6 +1606,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.UntagResource", method: "AppRunner/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1613,6 +1647,7 @@ pub fn update_default_auto_scaling_configuration(req: UpdateDefaultAutoScalingCo
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.UpdateDefaultAutoScalingConfiguration", method: "AppRunner/UpdateDefaultAutoScalingConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_default_auto_scaling_configuration_match(f) }, { res, mode => distilled.json_body<UpdateDefaultAutoScalingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1666,6 +1701,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.UpdateService", method: "AppRunner/UpdateService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["BuildCommand", "RuntimeEnvironmentSecrets", "RuntimeEnvironmentVariables", "StartCommand"], ["BuildCommand", "RuntimeEnvironmentSecrets", "RuntimeEnvironmentVariables", "StartCommand"], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<UpdateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1710,6 +1746,7 @@ pub fn update_vpc_ingress_connection(req: UpdateVpcIngressConnectionRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.0"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "AppRunner.UpdateVpcIngressConnection", method: "AppRunner/UpdateVpcIngressConnection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_vpc_ingress_connection_match(f) }, { res, mode => distilled.json_body<UpdateVpcIngressConnectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -30,6 +30,7 @@ pub fn delete_preview(req: DeletePreviewRequest) -> DeletePreviewResponse
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Cloudflare.DeletePreview", method: "Previews/DeletePreview", system: "cloudflare-api", attributes: [("url.template", .Str("/accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}")), ("cloudflare.account_id", .Str(req.account_id.clone())), ("cloudflare.worker_id", .Str(req.worker_id.clone())), ("cloudflare.preview_id", .Str(req.preview_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("account_id", distilled.to_value(req.account_id)), ("worker_id", distilled.to_value(req.worker_id)), ("preview_id", distilled.to_value(req.preview_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_preview_match(f) }, { res, mode => distilled.json_body<DeletePreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

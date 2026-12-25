@@ -26,6 +26,7 @@ pub fn image_classifier_classify_image(req: ImageClassifierClassifyImageRequest)
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionPrediction.ImageClassifierClassifyImage", method: "CognitiveservicesCustomVisionPrediction/ImageClassifierClassifyImage", system: "azure-api", attributes: [("url.template", .Str("/{projectId}/classify/iterations/{publishedName}/image")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.published_name", .Str(req.published_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("publishedName", distilled.to_value(req.published_name)), ("application", distilled.told(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -56,6 +57,7 @@ pub fn image_classifier_classify_image_url(req: ImageClassifierClassifyImageUrlR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionPrediction.ImageClassifierClassifyImageUrl", method: "CognitiveservicesCustomVisionPrediction/ImageClassifierClassifyImageUrl", system: "azure-api", attributes: [("url.template", .Str("/{projectId}/classify/iterations/{publishedName}/url")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.published_name", .Str(req.published_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("publishedName", distilled.to_value(req.published_name)), ("application", distilled.told(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -86,6 +88,7 @@ pub fn image_classifier_classify_image_url_without_saving(req: ImageClassifierCl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionPrediction.ImageClassifierClassifyImageUrlWithoutSaving", method: "CognitiveservicesCustomVisionPrediction/ImageClassifierClassifyImageUrlWithoutSaving", system: "azure-api", attributes: [("url.template", .Str("/{projectId}/classify/iterations/{publishedName}/url/nostore")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.published_name", .Str(req.published_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("publishedName", distilled.to_value(req.published_name)), ("application", distilled.told(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -111,6 +114,7 @@ pub fn image_classifier_classify_image_without_saving(req: ImageClassifierClassi
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionPrediction.ImageClassifierClassifyImageWithoutSaving", method: "CognitiveservicesCustomVisionPrediction/ImageClassifierClassifyImageWithoutSaving", system: "azure-api", attributes: [("url.template", .Str("/{projectId}/classify/iterations/{publishedName}/image/nostore")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.published_name", .Str(req.published_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("publishedName", distilled.to_value(req.published_name)), ("application", distilled.told(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -136,6 +140,7 @@ pub fn object_detector_analyze_image(req: ObjectDetectorAnalyzeImageRequest) -> 
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionPrediction.ObjectDetectorAnalyzeImage", method: "CognitiveservicesCustomVisionPrediction/ObjectDetectorAnalyzeImage", system: "azure-api", attributes: [("url.template", .Str("/{projectId}/detect/iterations/{publishedName}/image")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.published_name", .Str(req.published_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("publishedName", distilled.to_value(req.published_name)), ("application", distilled.told(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -166,6 +171,7 @@ pub fn object_detector_analyze_image_url(req: ObjectDetectorAnalyzeImageUrlReque
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionPrediction.ObjectDetectorAnalyzeImageUrl", method: "CognitiveservicesCustomVisionPrediction/ObjectDetectorAnalyzeImageUrl", system: "azure-api", attributes: [("url.template", .Str("/{projectId}/detect/iterations/{publishedName}/url")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.published_name", .Str(req.published_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("publishedName", distilled.to_value(req.published_name)), ("application", distilled.told(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -196,6 +202,7 @@ pub fn object_detector_analyze_image_url_without_saving(req: ObjectDetectorAnaly
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionPrediction.ObjectDetectorAnalyzeImageUrlWithoutSaving", method: "CognitiveservicesCustomVisionPrediction/ObjectDetectorAnalyzeImageUrlWithoutSaving", system: "azure-api", attributes: [("url.template", .Str("/{projectId}/detect/iterations/{publishedName}/url/nostore")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.published_name", .Str(req.published_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("publishedName", distilled.to_value(req.published_name)), ("application", distilled.told(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -221,6 +228,7 @@ pub fn object_detector_analyze_image_without_saving(req: ObjectDetectorAnalyzeIm
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesCustomVisionPrediction.ObjectDetectorAnalyzeImageWithoutSaving", method: "CognitiveservicesCustomVisionPrediction/ObjectDetectorAnalyzeImageWithoutSaving", system: "azure-api", attributes: [("url.template", .Str("/{projectId}/detect/iterations/{publishedName}/image/nostore")), ("azure.project_id", .Str(req.project_id.clone())), ("azure.published_name", .Str(req.published_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("projectId", distilled.to_value(req.project_id)), ("publishedName", distilled.to_value(req.published_name)), ("application", distilled.told(req.application))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ImagePrediction>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

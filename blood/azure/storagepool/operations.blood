@@ -22,6 +22,7 @@ pub fn delete_disk_pool(req: DeleteDiskPoolRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagepool.DeleteDiskPool", method: "Storagepool/DeleteDiskPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -44,6 +45,7 @@ pub fn delete_iscsi_target(req: DeleteIscsiTargetRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Storagepool.DeleteIscsiTarget", method: "Storagepool/DeleteIscsiTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}/iscsiTargets/{iscsiTargetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone())), ("azure.iscsi_target_name", .Str(req.iscsi_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name)), ("iscsiTargetName", distilled.to_value(req.iscsi_target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -76,6 +78,7 @@ pub fn disk_pools_create_or_update(req: DiskPoolsCreateOrUpdateRequest) -> DiskP
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagepool.DiskPoolsCreateOrUpdate", method: "Storagepool/DiskPoolsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiskPoolsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -99,6 +102,7 @@ pub fn disk_pools_deallocate(req: DiskPoolsDeallocateRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagepool.DiskPoolsDeallocate", method: "Storagepool/DiskPoolsDeallocate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}/deallocate")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -121,6 +125,7 @@ pub fn disk_pools_upgrade(req: DiskPoolsUpgradeRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagepool.DiskPoolsUpgrade", method: "Storagepool/DiskPoolsUpgrade", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}/upgrade")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -141,6 +146,7 @@ pub fn get_disk_pool(req: GetDiskPoolRequest) -> GetDiskPoolResponse
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagepool.GetDiskPool", method: "Storagepool/GetDiskPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetDiskPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -163,6 +169,7 @@ pub fn get_iscsi_target(req: GetIscsiTargetRequest) -> GetIscsiTargetResponse
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagepool.GetIscsiTarget", method: "Storagepool/GetIscsiTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}/iscsiTargets/{iscsiTargetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone())), ("azure.iscsi_target_name", .Str(req.iscsi_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name)), ("iscsiTargetName", distilled.to_value(req.iscsi_target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetIscsiTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -193,6 +200,7 @@ pub fn iscsi_targets_create_or_update(req: IscsiTargetsCreateOrUpdateRequest) ->
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Storagepool.IscsiTargetsCreateOrUpdate", method: "Storagepool/IscsiTargetsCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}/iscsiTargets/{iscsiTargetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone())), ("azure.iscsi_target_name", .Str(req.iscsi_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name)), ("iscsiTargetName", distilled.to_value(req.iscsi_target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IscsiTargetsCreateOrUpdateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -213,6 +221,7 @@ pub fn list_disk_pool_by_resource_group(req: ListDiskPoolByResourceGroupRequest)
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Storagepool.ListDiskPoolByResourceGroup", method: "Storagepool/ListDiskPoolByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiskPoolListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -265,6 +274,7 @@ pub fn list_disk_pool_by_subscription(req: ListDiskPoolBySubscriptionRequest) ->
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Storagepool.ListDiskPoolBySubscription", method: "Storagepool/ListDiskPoolBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StoragePool/diskPools")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiskPoolListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -321,6 +331,7 @@ pub fn list_disk_pool_outbound_network_dependencies_endpoints(req: ListDiskPoolO
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Storagepool.ListDiskPoolOutboundNetworkDependenciesEndpoints", method: "Storagepool/ListDiskPoolOutboundNetworkDependenciesEndpoints", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}/outboundNetworkDependenciesEndpoints")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OutboundEnvironmentEndpointList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -375,6 +386,7 @@ pub fn list_disk_pool_zones(req: ListDiskPoolZonesRequest) -> DiskPoolZoneListRe
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Storagepool.ListDiskPoolZones", method: "Storagepool/ListDiskPoolZones", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StoragePool/locations/{location}/diskPoolZones")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiskPoolZoneListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -431,6 +443,7 @@ pub fn list_iscsi_target_by_disk_pool(req: ListIscsiTargetByDiskPoolRequest) -> 
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Storagepool.ListIscsiTargetByDiskPool", method: "Storagepool/ListIscsiTargetByDiskPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}/iscsiTargets")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<IscsiTargetList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -480,6 +493,7 @@ pub fn list_operations(req: ListOperationsRequest) -> StoragePoolOperationListRe
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Storagepool.ListOperations", method: "Storagepool/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.StoragePool/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<StoragePoolOperationListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -500,6 +514,7 @@ pub fn list_resource_skus(req: ListResourceSkusRequest) -> ResourceSkuListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2021-08-01")? }
     let op = described(distilled.Operation { name: "Storagepool.ListResourceSkus", method: "Storagepool/ListResourceSkus", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.StoragePool/locations/{location}/skus")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.location", .Str(req.location.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("location", distilled.to_value(req.location)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ResourceSkuListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -556,6 +571,7 @@ pub fn start_disk_pool(req: StartDiskPoolRequest) -> ()
     distilled.push_query(mut target, "api-version", "2021-08-01")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Storagepool.StartDiskPool", method: "Storagepool/StartDiskPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}/start")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -586,6 +602,7 @@ pub fn update_disk_pool(req: UpdateDiskPoolRequest) -> UpdateDiskPoolResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagepool.UpdateDiskPool", method: "Storagepool/UpdateDiskPool", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateDiskPoolResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -616,6 +633,7 @@ pub fn update_iscsi_target(req: UpdateIscsiTargetRequest) -> UpdateIscsiTargetRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Storagepool.UpdateIscsiTarget", method: "Storagepool/UpdateIscsiTarget", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.StoragePool/diskPools/{diskPoolName}/iscsiTargets/{iscsiTargetName}")), ("azure.resource_provider.namespace", .Str("Microsoft.StoragePool")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.disk_pool_name", .Str(req.disk_pool_name.clone())), ("azure.iscsi_target_name", .Str(req.iscsi_target_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("diskPoolName", distilled.to_value(req.disk_pool_name)), ("iscsiTargetName", distilled.to_value(req.iscsi_target_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateIscsiTargetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

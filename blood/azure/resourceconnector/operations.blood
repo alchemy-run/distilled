@@ -39,6 +39,7 @@ pub fn appliances_create_or_update(req: AppliancesCreateOrUpdateRequest) -> Appl
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Resourceconnector.AppliancesCreateOrUpdate", method: "Resourceconnector/AppliancesCreateOrUpdate", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceConnector/appliances/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => appliances_create_or_update_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn delete_appliance(req: DeleteApplianceRequest) -> DeleteApplianceResponse
     distilled.push_query(mut target, "api-version", "2022-10-27")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Resourceconnector.DeleteAppliance", method: "Resourceconnector/DeleteAppliance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceConnector/appliances/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], [("Azure-AsyncOperation", "azure-asyncoperation"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => delete_appliance_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -87,6 +89,7 @@ pub fn get_appliance(req: GetApplianceRequest) -> GetApplianceResponse
     distilled.push_query(mut target, "api-version", "2022-10-27")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourceconnector.GetAppliance", method: "Resourceconnector/GetAppliance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceConnector/appliances/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetApplianceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -104,6 +107,7 @@ pub fn get_appliance_telemetry_config(req: GetApplianceTelemetryConfigRequest) -
     distilled.push_query(mut target, "api-version", "2022-10-27")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourceconnector.GetApplianceTelemetryConfig", method: "Resourceconnector/GetApplianceTelemetryConfig", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceConnector/telemetryconfig")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplianceGetTelemetryConfigResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -127,6 +131,7 @@ pub fn get_appliance_upgrade_graph(req: GetApplianceUpgradeGraphRequest) -> Upgr
     distilled.push_query(mut target, "api-version", "2022-10-27")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Resourceconnector.GetApplianceUpgradeGraph", method: "Resourceconnector/GetApplianceUpgradeGraph", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceConnector/appliances/{resourceName}/upgradeGraphs/{upgradeGraph}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone())), ("azure.upgrade_graph", .Str(req.upgrade_graph.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("upgradeGraph", distilled.to_value(req.upgrade_graph))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpgradeGraph>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -149,6 +154,7 @@ pub fn list_appliance_by_resource_group(req: ListApplianceByResourceGroupRequest
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-10-27")? }
     let op = described(distilled.Operation { name: "Resourceconnector.ListApplianceByResourceGroup", method: "Resourceconnector/ListApplianceByResourceGroup", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceConnector/appliances")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplianceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -202,6 +208,7 @@ pub fn list_appliance_by_subscription(req: ListApplianceBySubscriptionRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-10-27")? }
     let op = described(distilled.Operation { name: "Resourceconnector.ListApplianceBySubscription", method: "Resourceconnector/ListApplianceBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.ResourceConnector/appliances")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplianceListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -258,6 +265,7 @@ pub fn list_appliance_cluster_user_credential(req: ListApplianceClusterUserCrede
     distilled.push_query(mut target, "api-version", "2022-10-27")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resourceconnector.ListApplianceClusterUserCredential", method: "Resourceconnector/ListApplianceClusterUserCredential", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceConnector/appliances/{resourceName}/listClusterUserCredential")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], ["token"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplianceListCredentialResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -283,6 +291,7 @@ pub fn list_appliance_keys(req: ListApplianceKeysRequest) -> ApplianceListKeysRe
     distilled.push_query(mut target, "api-version", "2022-10-27")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Resourceconnector.ListApplianceKeys", method: "Resourceconnector/ListApplianceKeys", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceConnector/appliances/{resourceName}/listkeys")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name)), ("artifactType", distilled.told(req.artifact_type))], [], ["privateKey"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplianceListKeysResults>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -299,6 +308,7 @@ pub fn list_appliance_operations(req: ListApplianceOperationsRequest) -> Applian
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2022-10-27")? }
     let op = described(distilled.Operation { name: "Resourceconnector.ListApplianceOperations", method: "Resourceconnector/ListApplianceOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.ResourceConnector/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ApplianceOperationsList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -360,6 +370,7 @@ pub fn update_appliance(req: UpdateApplianceRequest) -> UpdateApplianceResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Resourceconnector.UpdateAppliance", method: "Resourceconnector/UpdateAppliance", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ResourceConnector/appliances/{resourceName}")), ("azure.resource_provider.namespace", .Str("Microsoft.ResourceConnector")), ("azure.subscription_id", .Str(req.subscription_id.clone())), ("azure.resource_group.name", .Str(req.resource_group_name.clone())), ("azure.resource_name", .Str(req.resource_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("resourceGroupName", distilled.to_value(req.resource_group_name)), ("resourceName", distilled.to_value(req.resource_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<UpdateApplianceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

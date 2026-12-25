@@ -41,6 +41,7 @@ pub fn accept_accounts_proposals(req: AcceptAccountsProposalsRequest) -> Proposa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.AcceptAccountsProposals", method: "adexchangebuyer2/AcceptAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals/{proposalId}:accept")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.proposal_id", .Str(req.proposal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("proposalId", distilled.to_value(req.proposal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_accounts_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -84,6 +85,7 @@ pub fn add_accounts_creatives_deal_associations(req: AddAccountsCreativesDealAss
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.AddAccountsCreativesDealAssociations", method: "adexchangebuyer2/AddAccountsCreativesDealAssociations", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/creatives/{creativeId}/dealAssociations:add")), ("gcp.creative_id", .Str(req.creative_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("creativeId", distilled.to_value(req.creative_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_accounts_creatives_deal_associations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +130,7 @@ pub fn add_note_accounts_proposals(req: AddNoteAccountsProposalsRequest) -> Note
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.AddNoteAccountsProposals", method: "adexchangebuyer2/AddNoteAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals/{proposalId}:addNote")), ("gcp.proposal_id", .Str(req.proposal_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("proposalId", distilled.to_value(req.proposal_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_note_accounts_proposals_match(f) }, { res, mode => distilled.json_body<Note>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -171,6 +174,7 @@ pub fn cancel_negotiation_accounts_proposals(req: CancelNegotiationAccountsPropo
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.CancelNegotiationAccountsProposals", method: "adexchangebuyer2/CancelNegotiationAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals/{proposalId}:cancelNegotiation")), ("gcp.proposal_id", .Str(req.proposal_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("proposalId", distilled.to_value(req.proposal_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_negotiation_accounts_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +224,7 @@ pub fn complete_setup_accounts_proposals(req: CompleteSetupAccountsProposalsRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.CompleteSetupAccountsProposals", method: "adexchangebuyer2/CompleteSetupAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals/{proposalId}:completeSetup")), ("gcp.proposal_id", .Str(req.proposal_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("proposalId", distilled.to_value(req.proposal_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => complete_setup_accounts_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -269,6 +274,7 @@ pub fn create_accounts_clients(req: CreateAccountsClientsRequest) -> Client
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.CreateAccountsClients", method: "adexchangebuyer2/CreateAccountsClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_clients_match(f) }, { res, mode => distilled.json_body<Client>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +319,7 @@ pub fn create_accounts_clients_invitations(req: CreateAccountsClientsInvitations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.CreateAccountsClientsInvitations", method: "adexchangebuyer2/CreateAccountsClientsInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients/{clientAccountId}/invitations")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.client_account_id", .Str(req.client_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("clientAccountId", distilled.to_value(req.client_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_clients_invitations_match(f) }, { res, mode => distilled.json_body<ClientUserInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -381,6 +388,7 @@ pub fn create_accounts_creatives(req: CreateAccountsCreativesRequest) -> Creativ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.CreateAccountsCreatives", method: "adexchangebuyer2/CreateAccountsCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/creatives")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("duplicateIdMode", distilled.told(req.duplicate_id_mode)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -441,6 +449,7 @@ pub fn create_accounts_proposals(req: CreateAccountsProposalsRequest) -> Proposa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.CreateAccountsProposals", method: "adexchangebuyer2/CreateAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_accounts_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -498,6 +507,7 @@ pub fn create_bidders_accounts_filter_sets(req: CreateBiddersAccountsFilterSetsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.CreateBiddersAccountsFilterSets", method: "adexchangebuyer2/CreateBiddersAccountsFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+ownerName}/filterSets")), ("gcp.owner_name", .Str(req.owner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ownerName", distilled.to_value(req.owner_name)), ("isTransient", distilled.told(req.is_transient))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bidders_accounts_filter_sets_match(f) }, { res, mode => distilled.json_body<FilterSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -555,6 +565,7 @@ pub fn create_bidders_filter_sets(req: CreateBiddersFilterSetsRequest) -> Filter
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.CreateBiddersFilterSets", method: "adexchangebuyer2/CreateBiddersFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+ownerName}/filterSets")), ("gcp.owner_name", .Str(req.owner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("isTransient", distilled.told(req.is_transient)), ("ownerName", distilled.to_value(req.owner_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_bidders_filter_sets_match(f) }, { res, mode => distilled.json_body<FilterSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +623,7 @@ pub fn create_buyers_filter_sets(req: CreateBuyersFilterSetsRequest) -> FilterSe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.CreateBuyersFilterSets", method: "adexchangebuyer2/CreateBuyersFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+ownerName}/filterSets")), ("gcp.owner_name", .Str(req.owner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("isTransient", distilled.told(req.is_transient)), ("ownerName", distilled.to_value(req.owner_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_buyers_filter_sets_match(f) }, { res, mode => distilled.json_body<FilterSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -646,6 +658,7 @@ pub fn delete_bidders_accounts_filter_sets(req: DeleteBiddersAccountsFilterSetsR
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.DeleteBiddersAccountsFilterSets", method: "adexchangebuyer2/DeleteBiddersAccountsFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bidders_accounts_filter_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -680,6 +693,7 @@ pub fn delete_bidders_filter_sets(req: DeleteBiddersFilterSetsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.DeleteBiddersFilterSets", method: "adexchangebuyer2/DeleteBiddersFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_bidders_filter_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +728,7 @@ pub fn delete_buyers_filter_sets(req: DeleteBuyersFilterSetsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.DeleteBuyersFilterSets", method: "adexchangebuyer2/DeleteBuyersFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_buyers_filter_sets_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -748,6 +763,7 @@ pub fn get_accounts_clients(req: GetAccountsClientsRequest) -> Client
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetAccountsClients", method: "adexchangebuyer2/GetAccountsClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients/{clientAccountId}")), ("gcp.client_account_id", .Str(req.client_account_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientAccountId", distilled.to_value(req.client_account_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_clients_match(f) }, { res, mode => distilled.json_body<Client>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +798,7 @@ pub fn get_accounts_clients_invitations(req: GetAccountsClientsInvitationsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetAccountsClientsInvitations", method: "adexchangebuyer2/GetAccountsClientsInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients/{clientAccountId}/invitations/{invitationId}")), ("gcp.client_account_id", .Str(req.client_account_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.invitation_id", .Str(req.invitation_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clientAccountId", distilled.to_value(req.client_account_id)), ("accountId", distilled.to_value(req.account_id)), ("invitationId", distilled.to_value(req.invitation_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_clients_invitations_match(f) }, { res, mode => distilled.json_body<ClientUserInvitation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +833,7 @@ pub fn get_accounts_clients_users(req: GetAccountsClientsUsersRequest) -> Client
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetAccountsClientsUsers", method: "adexchangebuyer2/GetAccountsClientsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients/{clientAccountId}/users/{userId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.client_account_id", .Str(req.client_account_id.clone())), ("gcp.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("clientAccountId", distilled.to_value(req.client_account_id)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_clients_users_match(f) }, { res, mode => distilled.json_body<ClientUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +866,7 @@ pub fn get_accounts_creatives(req: GetAccountsCreativesRequest) -> Creative
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetAccountsCreatives", method: "adexchangebuyer2/GetAccountsCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/creatives/{creativeId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("creativeId", distilled.to_value(req.creative_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -880,6 +899,7 @@ pub fn get_accounts_products(req: GetAccountsProductsRequest) -> Product
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetAccountsProducts", method: "adexchangebuyer2/GetAccountsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/products/{productId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.product_id", .Str(req.product_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("productId", distilled.to_value(req.product_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_products_match(f) }, { res, mode => distilled.json_body<Product>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -912,6 +932,7 @@ pub fn get_accounts_proposals(req: GetAccountsProposalsRequest) -> Proposal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetAccountsProposals", method: "adexchangebuyer2/GetAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals/{proposalId}")), ("gcp.proposal_id", .Str(req.proposal_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("proposalId", distilled.to_value(req.proposal_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -944,6 +965,7 @@ pub fn get_accounts_publisher_profiles(req: GetAccountsPublisherProfilesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetAccountsPublisherProfiles", method: "adexchangebuyer2/GetAccountsPublisherProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/publisherProfiles/{publisherProfileId}")), ("gcp.publisher_profile_id", .Str(req.publisher_profile_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("publisherProfileId", distilled.to_value(req.publisher_profile_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_accounts_publisher_profiles_match(f) }, { res, mode => distilled.json_body<PublisherProfile>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -974,6 +996,7 @@ pub fn get_bidders_accounts_filter_sets(req: GetBiddersAccountsFilterSetsRequest
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetBiddersAccountsFilterSets", method: "adexchangebuyer2/GetBiddersAccountsFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bidders_accounts_filter_sets_match(f) }, { res, mode => distilled.json_body<FilterSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1004,6 +1027,7 @@ pub fn get_bidders_filter_sets(req: GetBiddersFilterSetsRequest) -> FilterSet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetBiddersFilterSets", method: "adexchangebuyer2/GetBiddersFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_bidders_filter_sets_match(f) }, { res, mode => distilled.json_body<FilterSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1034,6 +1058,7 @@ pub fn get_buyers_filter_sets(req: GetBuyersFilterSetsRequest) -> FilterSet
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.GetBuyersFilterSets", method: "adexchangebuyer2/GetBuyersFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_buyers_filter_sets_match(f) }, { res, mode => distilled.json_body<FilterSet>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1074,6 +1099,7 @@ pub fn list_accounts_clients(req: ListAccountsClientsRequest) -> ListClientsResp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListAccountsClients", method: "adexchangebuyer2/ListAccountsClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("pageToken", distilled.told(req.page_token)), ("partnerClientId", distilled.told(req.partner_client_id)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_clients_match(f) }, { res, mode => distilled.json_body<ListClientsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1129,6 +1155,7 @@ pub fn list_accounts_clients_invitations(req: ListAccountsClientsInvitationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListAccountsClientsInvitations", method: "adexchangebuyer2/ListAccountsClientsInvitations", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients/{clientAccountId}/invitations")), ("gcp.client_account_id", .Str(req.client_account_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("clientAccountId", distilled.to_value(req.client_account_id)), ("accountId", distilled.to_value(req.account_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_clients_invitations_match(f) }, { res, mode => distilled.json_body<ListClientUserInvitationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1184,6 +1211,7 @@ pub fn list_accounts_clients_users(req: ListAccountsClientsUsersRequest) -> List
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListAccountsClientsUsers", method: "adexchangebuyer2/ListAccountsClientsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients/{clientAccountId}/users")), ("gcp.client_account_id", .Str(req.client_account_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("clientAccountId", distilled.to_value(req.client_account_id)), ("accountId", distilled.to_value(req.account_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_clients_users_match(f) }, { res, mode => distilled.json_body<ListClientUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1240,6 +1268,7 @@ pub fn list_accounts_creatives(req: ListAccountsCreativesRequest) -> ListCreativ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListAccountsCreatives", method: "adexchangebuyer2/ListAccountsCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/creatives")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("query", distilled.told(req.query))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_creatives_match(f) }, { res, mode => distilled.json_body<ListCreativesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1298,6 +1327,7 @@ pub fn list_accounts_creatives_deal_associations(req: ListAccountsCreativesDealA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListAccountsCreativesDealAssociations", method: "adexchangebuyer2/ListAccountsCreativesDealAssociations", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/creatives/{creativeId}/dealAssociations")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("query", distilled.told(req.query)), ("accountId", distilled.to_value(req.account_id)), ("pageSize", distilled.told(req.page_size)), ("creativeId", distilled.to_value(req.creative_id)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_creatives_deal_associations_match(f) }, { res, mode => distilled.json_body<ListDealAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1358,6 +1388,7 @@ pub fn list_accounts_finalized_proposals(req: ListAccountsFinalizedProposalsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListAccountsFinalizedProposals", method: "adexchangebuyer2/ListAccountsFinalizedProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/finalizedProposals")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filterSyntax", distilled.told(req.filter_syntax)), ("pageToken", distilled.told(req.page_token)), ("accountId", distilled.to_value(req.account_id)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_finalized_proposals_match(f) }, { res, mode => distilled.json_body<ListProposalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1414,6 +1445,7 @@ pub fn list_accounts_products(req: ListAccountsProductsRequest) -> ListProductsR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListAccountsProducts", method: "adexchangebuyer2/ListAccountsProducts", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/products")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("accountId", distilled.to_value(req.account_id)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_products_match(f) }, { res, mode => distilled.json_body<ListProductsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1477,6 +1509,7 @@ pub fn list_accounts_proposals(req: ListAccountsProposalsRequest) -> ListProposa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListAccountsProposals", method: "adexchangebuyer2/ListAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSyntax", distilled.told(req.filter_syntax)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_proposals_match(f) }, { res, mode => distilled.json_body<ListProposalsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1530,6 +1563,7 @@ pub fn list_accounts_publisher_profiles(req: ListAccountsPublisherProfilesReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListAccountsPublisherProfiles", method: "adexchangebuyer2/ListAccountsPublisherProfiles", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/publisherProfiles")), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_accounts_publisher_profiles_match(f) }, { res, mode => distilled.json_body<ListPublisherProfilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1583,6 +1617,7 @@ pub fn list_bidders_accounts_filter_sets(req: ListBiddersAccountsFilterSetsReque
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSets", method: "adexchangebuyer2/ListBiddersAccountsFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+ownerName}/filterSets")), ("gcp.owner_name", .Str(req.owner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("ownerName", distilled.to_value(req.owner_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_match(f) }, { res, mode => distilled.json_body<ListFilterSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1636,6 +1671,7 @@ pub fn list_bidders_accounts_filter_sets_bid_metrics(req: ListBiddersAccountsFil
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsBidMetrics", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsBidMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/bidMetrics")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_bid_metrics_match(f) }, { res, mode => distilled.json_body<ListBidMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1690,6 +1726,7 @@ pub fn list_bidders_accounts_filter_sets_bid_response_errors(req: ListBiddersAcc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsBidResponseErrors", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsBidResponseErrors", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/bidResponseErrors")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_bid_response_errors_match(f) }, { res, mode => distilled.json_body<ListBidResponseErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1744,6 +1781,7 @@ pub fn list_bidders_accounts_filter_sets_bid_responses_without_bids(req: ListBid
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsBidResponsesWithoutBids", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsBidResponsesWithoutBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/bidResponsesWithoutBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_bid_responses_without_bids_match(f) }, { res, mode => distilled.json_body<ListBidResponsesWithoutBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1798,6 +1836,7 @@ pub fn list_bidders_accounts_filter_sets_filtered_bid_requests(req: ListBiddersA
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsFilteredBidRequests", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsFilteredBidRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBidRequests")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_filtered_bid_requests_match(f) }, { res, mode => distilled.json_body<ListFilteredBidRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1851,6 +1890,7 @@ pub fn list_bidders_accounts_filter_sets_filtered_bids(req: ListBiddersAccountsF
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsFilteredBids", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsFilteredBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_filtered_bids_match(f) }, { res, mode => distilled.json_body<ListFilteredBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1909,6 +1949,7 @@ pub fn list_bidders_accounts_filter_sets_filtered_bids_creatives(req: ListBidder
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBids/{creativeStatusId}/creatives")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))]
     distilled.set_fact(mut facts, "gcp.creative_status_id", .Int(req.creative_status_id))
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsFilteredBidsCreatives", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsFilteredBidsCreatives", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("creativeStatusId", distilled.to_value(req.creative_status_id)), ("pageSize", distilled.told(req.page_size)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_filtered_bids_creatives_match(f) }, { res, mode => distilled.json_body<ListCreativeStatusBreakdownByCreativeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1967,6 +2008,7 @@ pub fn list_bidders_accounts_filter_sets_filtered_bids_details(req: ListBiddersA
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBids/{creativeStatusId}/details")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))]
     distilled.set_fact(mut facts, "gcp.creative_status_id", .Int(req.creative_status_id))
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsFilteredBidsDetails", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsFilteredBidsDetails", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("creativeStatusId", distilled.to_value(req.creative_status_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_filtered_bids_details_match(f) }, { res, mode => distilled.json_body<ListCreativeStatusBreakdownByDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2020,6 +2062,7 @@ pub fn list_bidders_accounts_filter_sets_impression_metrics(req: ListBiddersAcco
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsImpressionMetrics", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsImpressionMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/impressionMetrics")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_impression_metrics_match(f) }, { res, mode => distilled.json_body<ListImpressionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2074,6 +2117,7 @@ pub fn list_bidders_accounts_filter_sets_losing_bids(req: ListBiddersAccountsFil
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsLosingBids", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsLosingBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/losingBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_losing_bids_match(f) }, { res, mode => distilled.json_body<ListLosingBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2128,6 +2172,7 @@ pub fn list_bidders_accounts_filter_sets_non_billable_winning_bids(req: ListBidd
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersAccountsFilterSetsNonBillableWinningBids", method: "adexchangebuyer2/ListBiddersAccountsFilterSetsNonBillableWinningBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/nonBillableWinningBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_accounts_filter_sets_non_billable_winning_bids_match(f) }, { res, mode => distilled.json_body<ListNonBillableWinningBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2181,6 +2226,7 @@ pub fn list_bidders_filter_sets(req: ListBiddersFilterSetsRequest) -> ListFilter
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSets", method: "adexchangebuyer2/ListBiddersFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+ownerName}/filterSets")), ("gcp.owner_name", .Str(req.owner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("ownerName", distilled.to_value(req.owner_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_match(f) }, { res, mode => distilled.json_body<ListFilterSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2280,7 @@ pub fn list_bidders_filter_sets_bid_metrics(req: ListBiddersFilterSetsBidMetrics
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsBidMetrics", method: "adexchangebuyer2/ListBiddersFilterSetsBidMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/bidMetrics")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_bid_metrics_match(f) }, { res, mode => distilled.json_body<ListBidMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2288,6 +2335,7 @@ pub fn list_bidders_filter_sets_bid_response_errors(req: ListBiddersFilterSetsBi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsBidResponseErrors", method: "adexchangebuyer2/ListBiddersFilterSetsBidResponseErrors", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/bidResponseErrors")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_bid_response_errors_match(f) }, { res, mode => distilled.json_body<ListBidResponseErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2342,6 +2390,7 @@ pub fn list_bidders_filter_sets_bid_responses_without_bids(req: ListBiddersFilte
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsBidResponsesWithoutBids", method: "adexchangebuyer2/ListBiddersFilterSetsBidResponsesWithoutBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/bidResponsesWithoutBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_bid_responses_without_bids_match(f) }, { res, mode => distilled.json_body<ListBidResponsesWithoutBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2396,6 +2445,7 @@ pub fn list_bidders_filter_sets_filtered_bid_requests(req: ListBiddersFilterSets
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsFilteredBidRequests", method: "adexchangebuyer2/ListBiddersFilterSetsFilteredBidRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBidRequests")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_filtered_bid_requests_match(f) }, { res, mode => distilled.json_body<ListFilteredBidRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2449,6 +2499,7 @@ pub fn list_bidders_filter_sets_filtered_bids(req: ListBiddersFilterSetsFiltered
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsFilteredBids", method: "adexchangebuyer2/ListBiddersFilterSetsFilteredBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_filtered_bids_match(f) }, { res, mode => distilled.json_body<ListFilteredBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2507,6 +2558,7 @@ pub fn list_bidders_filter_sets_filtered_bids_creatives(req: ListBiddersFilterSe
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBids/{creativeStatusId}/creatives")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))]
     distilled.set_fact(mut facts, "gcp.creative_status_id", .Int(req.creative_status_id))
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsFilteredBidsCreatives", method: "adexchangebuyer2/ListBiddersFilterSetsFilteredBidsCreatives", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("creativeStatusId", distilled.to_value(req.creative_status_id)), ("pageSize", distilled.told(req.page_size)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_filtered_bids_creatives_match(f) }, { res, mode => distilled.json_body<ListCreativeStatusBreakdownByCreativeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2565,6 +2617,7 @@ pub fn list_bidders_filter_sets_filtered_bids_details(req: ListBiddersFilterSets
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBids/{creativeStatusId}/details")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))]
     distilled.set_fact(mut facts, "gcp.creative_status_id", .Int(req.creative_status_id))
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsFilteredBidsDetails", method: "adexchangebuyer2/ListBiddersFilterSetsFilteredBidsDetails", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("creativeStatusId", distilled.to_value(req.creative_status_id)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_filtered_bids_details_match(f) }, { res, mode => distilled.json_body<ListCreativeStatusBreakdownByDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2618,6 +2671,7 @@ pub fn list_bidders_filter_sets_impression_metrics(req: ListBiddersFilterSetsImp
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsImpressionMetrics", method: "adexchangebuyer2/ListBiddersFilterSetsImpressionMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/impressionMetrics")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_impression_metrics_match(f) }, { res, mode => distilled.json_body<ListImpressionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2672,6 +2726,7 @@ pub fn list_bidders_filter_sets_losing_bids(req: ListBiddersFilterSetsLosingBids
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsLosingBids", method: "adexchangebuyer2/ListBiddersFilterSetsLosingBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/losingBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_losing_bids_match(f) }, { res, mode => distilled.json_body<ListLosingBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2726,6 +2781,7 @@ pub fn list_bidders_filter_sets_non_billable_winning_bids(req: ListBiddersFilter
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBiddersFilterSetsNonBillableWinningBids", method: "adexchangebuyer2/ListBiddersFilterSetsNonBillableWinningBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/nonBillableWinningBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_bidders_filter_sets_non_billable_winning_bids_match(f) }, { res, mode => distilled.json_body<ListNonBillableWinningBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2779,6 +2835,7 @@ pub fn list_buyers_filter_sets(req: ListBuyersFilterSetsRequest) -> ListFilterSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSets", method: "adexchangebuyer2/ListBuyersFilterSets", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+ownerName}/filterSets")), ("gcp.owner_name", .Str(req.owner_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("ownerName", distilled.to_value(req.owner_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_match(f) }, { res, mode => distilled.json_body<ListFilterSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2832,6 +2889,7 @@ pub fn list_buyers_filter_sets_bid_metrics(req: ListBuyersFilterSetsBidMetricsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsBidMetrics", method: "adexchangebuyer2/ListBuyersFilterSetsBidMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/bidMetrics")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_bid_metrics_match(f) }, { res, mode => distilled.json_body<ListBidMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2886,6 +2944,7 @@ pub fn list_buyers_filter_sets_bid_response_errors(req: ListBuyersFilterSetsBidR
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsBidResponseErrors", method: "adexchangebuyer2/ListBuyersFilterSetsBidResponseErrors", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/bidResponseErrors")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_bid_response_errors_match(f) }, { res, mode => distilled.json_body<ListBidResponseErrorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2940,6 +2999,7 @@ pub fn list_buyers_filter_sets_bid_responses_without_bids(req: ListBuyersFilterS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsBidResponsesWithoutBids", method: "adexchangebuyer2/ListBuyersFilterSetsBidResponsesWithoutBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/bidResponsesWithoutBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_bid_responses_without_bids_match(f) }, { res, mode => distilled.json_body<ListBidResponsesWithoutBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2994,6 +3054,7 @@ pub fn list_buyers_filter_sets_filtered_bid_requests(req: ListBuyersFilterSetsFi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsFilteredBidRequests", method: "adexchangebuyer2/ListBuyersFilterSetsFilteredBidRequests", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBidRequests")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_filtered_bid_requests_match(f) }, { res, mode => distilled.json_body<ListFilteredBidRequestsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3047,6 +3108,7 @@ pub fn list_buyers_filter_sets_filtered_bids(req: ListBuyersFilterSetsFilteredBi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsFilteredBids", method: "adexchangebuyer2/ListBuyersFilterSetsFilteredBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_filtered_bids_match(f) }, { res, mode => distilled.json_body<ListFilteredBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3105,6 +3167,7 @@ pub fn list_buyers_filter_sets_filtered_bids_creatives(req: ListBuyersFilterSets
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBids/{creativeStatusId}/creatives")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))]
     distilled.set_fact(mut facts, "gcp.creative_status_id", .Int(req.creative_status_id))
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsFilteredBidsCreatives", method: "adexchangebuyer2/ListBuyersFilterSetsFilteredBidsCreatives", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("creativeStatusId", distilled.to_value(req.creative_status_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_filtered_bids_creatives_match(f) }, { res, mode => distilled.json_body<ListCreativeStatusBreakdownByCreativeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3163,6 +3226,7 @@ pub fn list_buyers_filter_sets_filtered_bids_details(req: ListBuyersFilterSetsFi
     let facts: Vec<(str, distilled.Attr)> = [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/filteredBids/{creativeStatusId}/details")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))]
     distilled.set_fact(mut facts, "gcp.creative_status_id", .Int(req.creative_status_id))
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsFilteredBidsDetails", method: "adexchangebuyer2/ListBuyersFilterSetsFilteredBidsDetails", system: "gcp-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("creativeStatusId", distilled.to_value(req.creative_status_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_filtered_bids_details_match(f) }, { res, mode => distilled.json_body<ListCreativeStatusBreakdownByDetailResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3216,6 +3280,7 @@ pub fn list_buyers_filter_sets_impression_metrics(req: ListBuyersFilterSetsImpre
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsImpressionMetrics", method: "adexchangebuyer2/ListBuyersFilterSetsImpressionMetrics", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/impressionMetrics")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_impression_metrics_match(f) }, { res, mode => distilled.json_body<ListImpressionMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3270,6 +3335,7 @@ pub fn list_buyers_filter_sets_losing_bids(req: ListBuyersFilterSetsLosingBidsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsLosingBids", method: "adexchangebuyer2/ListBuyersFilterSetsLosingBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/losingBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("filterSetName", distilled.to_value(req.filter_set_name)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_losing_bids_match(f) }, { res, mode => distilled.json_body<ListLosingBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3324,6 +3390,7 @@ pub fn list_buyers_filter_sets_non_billable_winning_bids(req: ListBuyersFilterSe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ListBuyersFilterSetsNonBillableWinningBids", method: "adexchangebuyer2/ListBuyersFilterSetsNonBillableWinningBids", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/{+filterSetName}/nonBillableWinningBids")), ("gcp.filter_set_name", .Str(req.filter_set_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("filterSetName", distilled.to_value(req.filter_set_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_buyers_filter_sets_non_billable_winning_bids_match(f) }, { res, mode => distilled.json_body<ListNonBillableWinningBidsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3387,6 +3454,7 @@ pub fn pause_accounts_finalized_proposals(req: PauseAccountsFinalizedProposalsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.PauseAccountsFinalizedProposals", method: "adexchangebuyer2/PauseAccountsFinalizedProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/finalizedProposals/{proposalId}:pause")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.proposal_id", .Str(req.proposal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("proposalId", distilled.to_value(req.proposal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_accounts_finalized_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3433,6 +3501,7 @@ pub fn pause_accounts_proposals(req: PauseAccountsProposalsRequest) -> Proposal
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.PauseAccountsProposals", method: "adexchangebuyer2/PauseAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals/{proposalId}:pause")), ("gcp.proposal_id", .Str(req.proposal_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("proposalId", distilled.to_value(req.proposal_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_accounts_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3476,6 +3545,7 @@ pub fn remove_accounts_creatives_deal_associations(req: RemoveAccountsCreativesD
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.RemoveAccountsCreativesDealAssociations", method: "adexchangebuyer2/RemoveAccountsCreativesDealAssociations", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/creatives/{creativeId}/dealAssociations:remove")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("creativeId", distilled.to_value(req.creative_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_accounts_creatives_deal_associations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3524,6 +3594,7 @@ pub fn resume_accounts_finalized_proposals(req: ResumeAccountsFinalizedProposals
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ResumeAccountsFinalizedProposals", method: "adexchangebuyer2/ResumeAccountsFinalizedProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/finalizedProposals/{proposalId}:resume")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.proposal_id", .Str(req.proposal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("proposalId", distilled.to_value(req.proposal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_accounts_finalized_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3570,6 +3641,7 @@ pub fn resume_accounts_proposals(req: ResumeAccountsProposalsRequest) -> Proposa
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.ResumeAccountsProposals", method: "adexchangebuyer2/ResumeAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals/{proposalId}:resume")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.proposal_id", .Str(req.proposal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("proposalId", distilled.to_value(req.proposal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_accounts_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3613,6 +3685,7 @@ pub fn stop_watching_accounts_creatives(req: StopWatchingAccountsCreativesReques
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.StopWatchingAccountsCreatives", method: "adexchangebuyer2/StopWatchingAccountsCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/creatives/{creativeId}:stopWatching")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.creative_id", .Str(req.creative_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("creativeId", distilled.to_value(req.creative_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_watching_accounts_creatives_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3662,6 +3735,7 @@ pub fn update_accounts_clients(req: UpdateAccountsClientsRequest) -> Client
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.UpdateAccountsClients", method: "adexchangebuyer2/UpdateAccountsClients", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients/{clientAccountId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.client_account_id", .Str(req.client_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("clientAccountId", distilled.to_value(req.client_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_clients_match(f) }, { res, mode => distilled.json_body<Client>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3707,6 +3781,7 @@ pub fn update_accounts_clients_users(req: UpdateAccountsClientsUsersRequest) -> 
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.UpdateAccountsClientsUsers", method: "adexchangebuyer2/UpdateAccountsClientsUsers", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/clients/{clientAccountId}/users/{userId}")), ("gcp.user_id", .Str(req.user_id.clone())), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.client_account_id", .Str(req.client_account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("userId", distilled.to_value(req.user_id)), ("accountId", distilled.to_value(req.account_id)), ("clientAccountId", distilled.to_value(req.client_account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_clients_users_match(f) }, { res, mode => distilled.json_body<ClientUser>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3772,6 +3847,7 @@ pub fn update_accounts_creatives(req: UpdateAccountsCreativesRequest) -> Creativ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.UpdateAccountsCreatives", method: "adexchangebuyer2/UpdateAccountsCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/creatives/{creativeId}")), ("gcp.creative_id", .Str(req.creative_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("creativeId", distilled.to_value(req.creative_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_creatives_match(f) }, { res, mode => distilled.json_body<Creative>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3838,6 +3914,7 @@ pub fn update_accounts_proposals(req: UpdateAccountsProposalsRequest) -> Proposa
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.UpdateAccountsProposals", method: "adexchangebuyer2/UpdateAccountsProposals", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/proposals/{proposalId}")), ("gcp.account_id", .Str(req.account_id.clone())), ("gcp.proposal_id", .Str(req.proposal_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("accountId", distilled.to_value(req.account_id)), ("proposalId", distilled.to_value(req.proposal_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_accounts_proposals_match(f) }, { res, mode => distilled.json_body<Proposal>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3882,6 +3959,7 @@ pub fn watch_accounts_creatives(req: WatchAccountsCreativesRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Adexchangebuyer2.WatchAccountsCreatives", method: "adexchangebuyer2/WatchAccountsCreatives", system: "gcp-api", attributes: [("gcp.client.service", .Str("adexchangebuyer")), ("url.template", .Str("v2beta1/accounts/{accountId}/creatives/{creativeId}:watch")), ("gcp.creative_id", .Str(req.creative_id.clone())), ("gcp.account_id", .Str(req.account_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("creativeId", distilled.to_value(req.creative_id)), ("accountId", distilled.to_value(req.account_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => watch_accounts_creatives_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -43,6 +43,7 @@ pub fn batch_revoke_sessions(req: BatchRevokeSessionsInput) -> BatchRevokeSessio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.BatchRevokeSessions", method: "Signin/BatchRevokeSessions", system: "aws-api", attributes: [("url.template", .Str("/batch-revoke-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => batch_revoke_sessions_match(f) }, { res, mode => distilled.json_body<BatchRevokeSessionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn create_bearer_token(req: CreateBearerTokenRequest) -> CreateBearerTokenRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.CreateBearerToken", method: "Signin/CreateBearerToken", system: "aws-api", attributes: [("url.template", .Str("/v1/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => create_bearer_token_match(f) }, { res, mode => distilled.json_body<CreateBearerTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +128,7 @@ pub fn create_o_auth2_token(req: CreateOAuth2TokenRequest) -> CreateOAuth2TokenR
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.CreateOAuth2Token", method: "Signin/CreateOAuth2Token", system: "aws-api", attributes: [("url.template", .Str("/v1/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["refreshToken"], ["accessToken", "refreshToken"], []) }
     match move distilled.execute(op, to, call, { f => create_o_auth2_token_match(f) }, { res, mode => distilled.json_body<CreateOAuth2TokenResponseBody>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -169,6 +172,7 @@ pub fn create_o_auth2_token_with_iam(req: CreateOAuth2TokenWithIAMRequest) -> Cr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.CreateOAuth2TokenWithIAM", method: "Signin/CreateOAuth2TokenWithIAM", system: "aws-api", attributes: [("url.template", .Str("/v1/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => create_o_auth2_token_with_iam_match(f) }, { res, mode => distilled.json_body<CreateOAuth2TokenWithIAMResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -219,6 +223,7 @@ pub fn create_o_auth2_token_with_token_exchange(req: CreateOAuth2TokenWithTokenE
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.CreateOAuth2TokenWithTokenExchange", method: "Signin/CreateOAuth2TokenWithTokenExchange", system: "aws-api", attributes: [("url.template", .Str("/v1/token"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["assertion", "subject_token"], ["access_token"], []) }
     match move distilled.execute(op, to, call, { f => create_o_auth2_token_with_token_exchange_match(f) }, { res, mode => distilled.json_body<CreateOAuth2TokenWithTokenExchangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +268,7 @@ pub fn delete_console_authorization_configuration(req: DeleteConsoleAuthorizatio
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.DeleteConsoleAuthorizationConfiguration", method: "Signin/DeleteConsoleAuthorizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/delete-console-authorization-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_console_authorization_configuration_match(f) }, { res, mode => distilled.json_body<DeleteConsoleAuthorizationConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -308,6 +314,7 @@ pub fn delete_resource_permission_statement(req: DeleteResourcePermissionStateme
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.DeleteResourcePermissionStatement", method: "Signin/DeleteResourcePermissionStatement", system: "aws-api", attributes: [("url.template", .Str("/delete-resource-permission-statement"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_permission_statement_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +358,7 @@ pub fn get_console_authorization_configuration(req: GetConsoleAuthorizationConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.GetConsoleAuthorizationConfiguration", method: "Signin/GetConsoleAuthorizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/get-console-authorization-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_console_authorization_configuration_match(f) }, { res, mode => distilled.json_body<GetConsoleAuthorizationConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +394,7 @@ pub fn get_resource_policy(req: GetResourcePolicyInput) -> GetResourcePolicyOutp
     let target: str = "/get-resource-policy"
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "Signin.GetResourcePolicy", method: "Signin/GetResourcePolicy", system: "aws-api", attributes: [("url.template", .Str("/get-resource-policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policy_match(f) }, { res, mode => distilled.json_body<GetResourcePolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -431,6 +440,7 @@ pub fn get_session(req: GetSessionInput) -> GetSessionOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.GetSession", method: "Signin/GetSession", system: "aws-api", attributes: [("url.template", .Str("/get-session"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_session_match(f) }, { res, mode => distilled.json_body<GetSessionOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -476,6 +486,7 @@ pub fn introspect_o_auth2_token_with_iam(req: IntrospectOAuth2TokenWithIAMReques
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.IntrospectOAuth2TokenWithIAM", method: "Signin/IntrospectOAuth2TokenWithIAM", system: "aws-api", attributes: [("url.template", .Str("/v1/introspect"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => introspect_o_auth2_token_with_iam_match(f) }, { res, mode => distilled.json_body<IntrospectOAuth2TokenWithIAMResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -519,6 +530,7 @@ pub fn list_resource_permission_statements(req: ListResourcePermissionStatements
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.ListResourcePermissionStatements", method: "Signin/ListResourcePermissionStatements", system: "aws-api", attributes: [("url.template", .Str("/list-resource-permission-statements"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_permission_statements_match(f) }, { res, mode => distilled.json_body<ListResourcePermissionStatementsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -603,6 +615,7 @@ pub fn list_sessions(req: ListSessionsInput) -> ListSessionsOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.ListSessions", method: "Signin/ListSessions", system: "aws-api", attributes: [("url.template", .Str("/list-sessions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +694,7 @@ pub fn put_console_authorization_configuration(req: PutConsoleAuthorizationConfi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.PutConsoleAuthorizationConfiguration", method: "Signin/PutConsoleAuthorizationConfiguration", system: "aws-api", attributes: [("url.template", .Str("/put-console-authorization-configuration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_console_authorization_configuration_match(f) }, { res, mode => distilled.json_body<PutConsoleAuthorizationConfigurationOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -735,6 +749,7 @@ pub fn put_resource_permission_statement(req: PutResourcePermissionStatementInpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.PutResourcePermissionStatement", method: "Signin/PutResourcePermissionStatement", system: "aws-api", attributes: [("url.template", .Str("/put-resource-permission-statement"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_permission_statement_match(f) }, { res, mode => distilled.json_body<PutResourcePermissionStatementOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -778,6 +793,7 @@ pub fn revoke_o_auth2_token_with_iam(req: RevokeOAuth2TokenWithIAMRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Signin.RevokeOAuth2TokenWithIAM", method: "Signin/RevokeOAuth2TokenWithIAM", system: "aws-api", attributes: [("url.template", .Str("/v1/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["token"], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_o_auth2_token_with_iam_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

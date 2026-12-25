@@ -29,6 +29,7 @@ pub fn create_network_configuration_for_org(req: CreateNetworkConfigurationForOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.CreateNetworkConfigurationForOrg", method: "HostedCompute/CreateNetworkConfigurationForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/network-configurations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<NetworkConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -48,6 +49,7 @@ pub fn delete_network_configuration_from_org(req: DeleteNetworkConfigurationFrom
     distilled.push_label(mut target, "network_configuration_id", req.network_configuration_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "GitHub.DeleteNetworkConfigurationFromOrg", method: "HostedCompute/DeleteNetworkConfigurationFromOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/network-configurations/{network_configuration_id}")), ("github.org", .Str(req.org.clone())), ("github.network_configuration_id", .Str(req.network_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("network_configuration_id", distilled.to_value(req.network_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -67,6 +69,7 @@ pub fn get_network_configuration_for_org(req: GetNetworkConfigurationForOrgReque
     distilled.push_label(mut target, "network_configuration_id", req.network_configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetNetworkConfigurationForOrg", method: "HostedCompute/GetNetworkConfigurationForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/network-configurations/{network_configuration_id}")), ("github.org", .Str(req.org.clone())), ("github.network_configuration_id", .Str(req.network_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("network_configuration_id", distilled.to_value(req.network_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<NetworkConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -86,6 +89,7 @@ pub fn get_network_settings_for_org(req: GetNetworkSettingsForOrgRequest) -> Net
     distilled.push_label(mut target, "network_settings_id", req.network_settings_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.GetNetworkSettingsForOrg", method: "HostedCompute/GetNetworkSettingsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/network-settings/{network_settings_id}")), ("github.org", .Str(req.org.clone())), ("github.network_settings_id", .Str(req.network_settings_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("network_settings_id", distilled.to_value(req.network_settings_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<NetworkSettings>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -112,6 +116,7 @@ priv fn list_network_configurations_for_org_linked(req: ListNetworkConfiguration
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "GitHub.ListNetworkConfigurationsForOrg", method: "HostedCompute/ListNetworkConfigurationsForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/network-configurations")), ("github.org", .Str(req.org.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("per_page", distilled.told(req.per_page)), ("page", distilled.told(req.page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => list_network_configurations_for_org_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)
@@ -184,6 +189,7 @@ pub fn update_network_configuration_for_org(req: UpdateNetworkConfigurationForOr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "GitHub.UpdateNetworkConfigurationForOrg", method: "HostedCompute/UpdateNetworkConfigurationForOrg", system: "github-api", attributes: [("url.template", .Str("/orgs/{org}/settings/network-configurations/{network_configuration_id}")), ("github.org", .Str(req.org.clone())), ("github.network_configuration_id", .Str(req.network_configuration_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("org", distilled.to_value(req.org)), ("network_configuration_id", distilled.to_value(req.network_configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => github.api_match(f) }, { res, mode => distilled.json_body<NetworkConfiguration>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail github.api_error(found.id, failure)

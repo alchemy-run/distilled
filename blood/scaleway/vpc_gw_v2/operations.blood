@@ -31,6 +31,7 @@ pub fn add_bastion_allowed_i_ps(req: AddBastionAllowedIPsRequest) -> AddBastionA
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.AddBastionAllowedIPs", method: "VpcGwV2/AddBastionAllowedIPs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<AddBastionAllowedIPsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -67,6 +68,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> Gateway
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateGateway", method: "VpcGwV2/CreateGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Gateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -100,6 +102,7 @@ pub fn create_gateway_network(req: CreateGatewayNetworkRequest) -> GatewayNetwor
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateGatewayNetwork", method: "VpcGwV2/CreateGatewayNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GatewayNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -129,6 +132,7 @@ pub fn create_ip(req: CreateIPRequest) -> IP
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreateIP", method: "VpcGwV2/CreateIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -161,6 +165,7 @@ pub fn create_pat_rule(req: CreatePatRuleRequest) -> PatRule
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.CreatePatRule", method: "VpcGwV2/CreatePatRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<PatRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -186,6 +191,7 @@ pub fn delete_bastion_allowed_i_ps(req: DeleteBastionAllowedIPsRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteBastionAllowedIPs", method: "VpcGwV2/DeleteBastionAllowedIPs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_id", distilled.to_value(req.gateway_id)), ("ip_range", distilled.to_value(req.ip_range))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -210,6 +216,7 @@ pub fn delete_gateway(req: DeleteGatewayRequest) -> Gateway
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteGateway", method: "VpcGwV2/DeleteGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_id", distilled.to_value(req.gateway_id)), ("delete_ip", distilled.to_value(req.delete_ip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Gateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -233,6 +240,7 @@ pub fn delete_gateway_network(req: DeleteGatewayNetworkRequest) -> GatewayNetwor
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteGatewayNetwork", method: "VpcGwV2/DeleteGatewayNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_network_id", distilled.to_value(req.gateway_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GatewayNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -255,6 +263,7 @@ pub fn delete_ip(req: DeleteIPRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeleteIP", method: "VpcGwV2/DeleteIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("ip_id", distilled.to_value(req.ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -277,6 +286,7 @@ pub fn delete_pat_rule(req: DeletePatRuleRequest) -> ()
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.DeletePatRule", method: "VpcGwV2/DeletePatRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("pat_rule_id", distilled.to_value(req.pat_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -301,6 +311,7 @@ pub fn get_gateway(req: GetGatewayRequest) -> Gateway
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetGateway", method: "VpcGwV2/GetGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Gateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -327,6 +338,7 @@ pub fn get_gateway_network(req: GetGatewayNetworkRequest) -> GatewayNetwork
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetGatewayNetwork", method: "VpcGwV2/GetGatewayNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_network_id", distilled.to_value(req.gateway_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GatewayNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -351,6 +363,7 @@ pub fn get_ip(req: GetIPRequest) -> IP
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetIP", method: "VpcGwV2/GetIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("ip_id", distilled.to_value(req.ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -375,6 +388,7 @@ pub fn get_pat_rule(req: GetPatRuleRequest) -> PatRule
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.GetPatRule", method: "VpcGwV2/GetPatRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("pat_rule_id", distilled.to_value(req.pat_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<PatRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -423,6 +437,7 @@ pub fn list_gateway_networks(req: ListGatewayNetworksRequest) -> ListGatewayNetw
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListGatewayNetworks", method: "VpcGwV2/ListGatewayNetworks", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("status", distilled.told(req.status)), ("gateway_ids", distilled.told(req.gateway_ids)), ("private_network_ids", distilled.told(req.private_network_ids)), ("masquerade_enabled", distilled.told(req.masquerade_enabled))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListGatewayNetworksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -512,6 +527,7 @@ pub fn list_gateways(req: ListGatewaysRequest) -> ListGatewaysResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListGateways", method: "VpcGwV2/ListGateways", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("name", distilled.told(req.name)), ("tags", distilled.told(req.tags)), ("types", distilled.told(req.types)), ("status", distilled.told(req.status)), ("private_network_ids", distilled.told(req.private_network_ids)), ("include_legacy", distilled.told(req.include_legacy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -569,6 +585,7 @@ pub fn list_gateway_types(req: ListGatewayTypesRequest) -> ListGatewayTypesRespo
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListGatewayTypes", method: "VpcGwV2/ListGatewayTypes", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListGatewayTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -615,6 +632,7 @@ pub fn list_i_ps(req: ListIPsRequest) -> ListIPsResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListIPs", method: "VpcGwV2/ListIPs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("organization_id", distilled.told(req.organization_id)), ("project_id", distilled.told(req.project_id)), ("tags", distilled.told(req.tags)), ("reverse", distilled.told(req.reverse)), ("is_free", distilled.told(req.is_free))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListIPsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -690,6 +708,7 @@ pub fn list_pat_rules(req: ListPatRulesRequest) -> ListPatRulesResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.ListPatRules", method: "VpcGwV2/ListPatRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("order_by", distilled.told(req.order_by)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("gateway_ids", distilled.told(req.gateway_ids)), ("private_ips", distilled.told(req.private_ips)), ("protocol", distilled.told(req.protocol))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListPatRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -749,6 +768,7 @@ pub fn refresh_ssh_keys(req: RefreshSSHKeysRequest) -> Gateway
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.RefreshSSHKeys", method: "VpcGwV2/RefreshSSHKeys", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Gateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -779,6 +799,7 @@ pub fn set_bastion_allowed_i_ps(req: SetBastionAllowedIPsRequest) -> SetBastionA
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetBastionAllowedIPs", method: "VpcGwV2/SetBastionAllowedIPs", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetBastionAllowedIPsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -809,6 +830,7 @@ pub fn set_pat_rules(req: SetPatRulesRequest) -> SetPatRulesResponse
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.SetPatRules", method: "VpcGwV2/SetPatRules", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<SetPatRulesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -842,6 +864,7 @@ pub fn update_gateway(req: UpdateGatewayRequest) -> Gateway
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateGateway", method: "VpcGwV2/UpdateGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Gateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -875,6 +898,7 @@ pub fn update_gateway_network(req: UpdateGatewayNetworkRequest) -> GatewayNetwor
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateGatewayNetwork", method: "VpcGwV2/UpdateGatewayNetwork", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_network_id", distilled.to_value(req.gateway_network_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<GatewayNetwork>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -906,6 +930,7 @@ pub fn update_ip(req: UpdateIPRequest) -> IP
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdateIP", method: "VpcGwV2/UpdateIP", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("ip_id", distilled.to_value(req.ip_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<IP>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -938,6 +963,7 @@ pub fn update_pat_rule(req: UpdatePatRuleRequest) -> PatRule
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpdatePatRule", method: "VpcGwV2/UpdatePatRule", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("pat_rule_id", distilled.to_value(req.pat_rule_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<PatRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -970,6 +996,7 @@ pub fn upgrade_gateway(req: UpgradeGatewayRequest) -> Gateway
         distilled.set_fact(mut facts, "scaleway.zone", .Str(v.to_str()))
     }
     let op = described(distilled.Operation { name: "Scaleway.UpgradeGateway", method: "VpcGwV2/UpgradeGateway", system: "scaleway-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("zone", distilled.told(req.zone)), ("gateway_id", distilled.to_value(req.gateway_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<Gateway>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

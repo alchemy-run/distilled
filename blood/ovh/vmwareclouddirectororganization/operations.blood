@@ -17,6 +17,7 @@ pub fn create_vmware_cloud_director_organization_password(req: CreateVmwareCloud
     target.push("/password")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "OVH.CreateVmwareCloudDirectorOrganizationPassword", method: "Vmwareclouddirectororganization/CreateVmwareCloudDirectorOrganizationPassword", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/password")), ("ovh.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -32,6 +33,7 @@ pub fn get_vmware_cloud_director_backup(req: GetVmwareCloudDirectorBackupRequest
     distilled.push_label(mut target, "backupId", req.backup_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVmwareCloudDirectorBackup", method: "Vmwareclouddirectororganization/GetVmwareCloudDirectorBackup", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/backup/{backupId}")), ("ovh.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VmwareCloudDirectorBackupBackupDetailsWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -49,6 +51,7 @@ pub fn get_vmware_cloud_director_backup_task(req: GetVmwareCloudDirectorBackupTa
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVmwareCloudDirectorBackupTask", method: "Vmwareclouddirectororganization/GetVmwareCloudDirectorBackupTask", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/backup/{backupId}/task/{taskId}")), ("ovh.backup_id", .Str(req.backup_id.clone())), ("ovh.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backupId", distilled.to_value(req.backup_id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CommonTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -64,6 +67,7 @@ pub fn get_vmware_cloud_director_organization(req: GetVmwareCloudDirectorOrganiz
     distilled.push_label(mut target, "organizationId", req.organization_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVmwareCloudDirectorOrganization", method: "Vmwareclouddirectororganization/GetVmwareCloudDirectorOrganization", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}")), ("ovh.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VmwareCloudDirectorOrganizationWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -81,6 +85,7 @@ pub fn get_vmware_cloud_director_organization_task(req: GetVmwareCloudDirectorOr
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVmwareCloudDirectorOrganizationTask", method: "Vmwareclouddirectororganization/GetVmwareCloudDirectorOrganizationTask", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/task/{taskId}")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CommonTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -98,6 +103,7 @@ pub fn get_vmware_cloud_director_organization_virtual_data_center(req: GetVmware
     distilled.push_label(mut target, "virtualDataCenterId", req.virtual_data_center_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVmwareCloudDirectorOrganizationVirtualDataCenter", method: "Vmwareclouddirectororganization/GetVmwareCloudDirectorOrganizationVirtualDataCenter", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.virtual_data_center_id", .Str(req.virtual_data_center_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("virtualDataCenterId", distilled.to_value(req.virtual_data_center_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VmwareCloudDirectorVirtualDataCenterWithIAM>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -117,6 +123,7 @@ pub fn get_vmware_cloud_director_organization_virtual_data_center_compute(req: G
     distilled.push_label(mut target, "computeId", req.compute_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVmwareCloudDirectorOrganizationVirtualDataCenterCompute", method: "Vmwareclouddirectororganization/GetVmwareCloudDirectorOrganizationVirtualDataCenterCompute", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/compute/{computeId}")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.virtual_data_center_id", .Str(req.virtual_data_center_id.clone())), ("ovh.compute_id", .Str(req.compute_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("virtualDataCenterId", distilled.to_value(req.virtual_data_center_id)), ("computeId", distilled.to_value(req.compute_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VmwareCloudDirectorCompute>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -136,6 +143,7 @@ pub fn get_vmware_cloud_director_organization_virtual_data_center_storage(req: G
     distilled.push_label(mut target, "storageId", req.storage_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVmwareCloudDirectorOrganizationVirtualDataCenterStorage", method: "Vmwareclouddirectororganization/GetVmwareCloudDirectorOrganizationVirtualDataCenterStorage", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/storage/{storageId}")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.virtual_data_center_id", .Str(req.virtual_data_center_id.clone())), ("ovh.storage_id", .Str(req.storage_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("virtualDataCenterId", distilled.to_value(req.virtual_data_center_id)), ("storageId", distilled.to_value(req.storage_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VmwareCloudDirectorStorage>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -155,6 +163,7 @@ pub fn get_vmware_cloud_director_organization_virtual_data_center_task(req: GetV
     distilled.push_label(mut target, "taskId", req.task_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.GetVmwareCloudDirectorOrganizationVirtualDataCenterTask", method: "Vmwareclouddirectororganization/GetVmwareCloudDirectorOrganizationVirtualDataCenterTask", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/task/{taskId}")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.virtual_data_center_id", .Str(req.virtual_data_center_id.clone())), ("ovh.task_id", .Str(req.task_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("virtualDataCenterId", distilled.to_value(req.virtual_data_center_id)), ("taskId", distilled.to_value(req.task_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<CommonTask>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -179,6 +188,7 @@ pub fn list_vmware_cloud_director_backup(req: ListVmwareCloudDirectorBackupReque
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorBackup", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorBackup", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/backup"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VmwareCloudDirectorBackupBackupDetailsWithIAM>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -202,6 +212,7 @@ pub fn list_vmware_cloud_director_backup_event(req: ListVmwareCloudDirectorBacku
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorBackupEvent", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorBackupEvent", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/backup/{backupId}/event")), ("ovh.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backupId", distilled.to_value(req.backup_id)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CommonEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -225,6 +236,7 @@ pub fn list_vmware_cloud_director_backup_task(req: ListVmwareCloudDirectorBackup
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorBackupTask", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorBackupTask", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/backup/{backupId}/task")), ("ovh.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backupId", distilled.to_value(req.backup_id)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CommonTask>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -249,6 +261,7 @@ pub fn list_vmware_cloud_director_organization(req: ListVmwareCloudDirectorOrgan
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorOrganization", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorOrganization", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization"))] })
+    if distilled.Telemetry.verbose() { op.tell([("iamTags", distilled.told(req.iam_tags)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VmwareCloudDirectorOrganizationWithIAM>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -272,6 +285,7 @@ pub fn list_vmware_cloud_director_organization_event(req: ListVmwareCloudDirecto
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorOrganizationEvent", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorOrganizationEvent", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/event")), ("ovh.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CommonEvent>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -295,6 +309,7 @@ pub fn list_vmware_cloud_director_organization_task(req: ListVmwareCloudDirector
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorOrganizationTask", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorOrganizationTask", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/task")), ("ovh.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CommonTask>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -321,6 +336,7 @@ pub fn list_vmware_cloud_director_organization_virtual_data_center(req: ListVmwa
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorOrganizationVirtualDataCenter", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorOrganizationVirtualDataCenter", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter")), ("ovh.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("iamTags", distilled.told(req.iam_tags)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VmwareCloudDirectorVirtualDataCenterWithIAM>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -346,6 +362,7 @@ pub fn list_vmware_cloud_director_organization_virtual_data_center_compute(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorOrganizationVirtualDataCenterCompute", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorOrganizationVirtualDataCenterCompute", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/compute")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.virtual_data_center_id", .Str(req.virtual_data_center_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("virtualDataCenterId", distilled.to_value(req.virtual_data_center_id)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VmwareCloudDirectorCompute>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -364,6 +381,7 @@ pub fn list_vmware_cloud_director_organization_virtual_data_center_orderable_res
     target.push("/orderableResource")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorOrganizationVirtualDataCenterOrderableResource", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorOrganizationVirtualDataCenterOrderableResource", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/orderableResource")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.virtual_data_center_id", .Str(req.virtual_data_center_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("virtualDataCenterId", distilled.to_value(req.virtual_data_center_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VmwareCloudDirectorOrderableResource>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -389,6 +407,7 @@ pub fn list_vmware_cloud_director_organization_virtual_data_center_storage(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorOrganizationVirtualDataCenterStorage", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorOrganizationVirtualDataCenterStorage", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/storage")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.virtual_data_center_id", .Str(req.virtual_data_center_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("virtualDataCenterId", distilled.to_value(req.virtual_data_center_id)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VmwareCloudDirectorStorage>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -414,6 +433,7 @@ pub fn list_vmware_cloud_director_organization_virtual_data_center_task(req: Lis
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorOrganizationVirtualDataCenterTask", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorOrganizationVirtualDataCenterTask", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/task")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.virtual_data_center_id", .Str(req.virtual_data_center_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("virtualDataCenterId", distilled.to_value(req.virtual_data_center_id)), ("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<CommonTask>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -435,6 +455,7 @@ pub fn list_vmware_cloud_director_reference_region(req: ListVmwareCloudDirectorR
     }
     let call = distilled.Call { method: http.Method.Get, target, headers }
     let op = described(distilled.Operation { name: "OVH.ListVmwareCloudDirectorReferenceRegion", method: "Vmwareclouddirectororganization/ListVmwareCloudDirectorReferenceRegion", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/reference/region"))] })
+    if distilled.Telemetry.verbose() { op.tell([("X-Pagination-Cursor", distilled.told(req.x_pagination_cursor)), ("X-Pagination-Size", distilled.told(req.x_pagination_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<Vec<VmwareCloudDirectorRegion>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -456,6 +477,7 @@ pub fn put_vmware_cloud_director_backup(req: PutVmwareCloudDirectorBackupRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVmwareCloudDirectorBackup", method: "Vmwareclouddirectororganization/PutVmwareCloudDirectorBackup", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/backup/{backupId}")), ("ovh.backup_id", .Str(req.backup_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("backupId", distilled.to_value(req.backup_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VmwareCloudDirectorBackupBackupDetails>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -477,6 +499,7 @@ pub fn put_vmware_cloud_director_organization(req: PutVmwareCloudDirectorOrganiz
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVmwareCloudDirectorOrganization", method: "Vmwareclouddirectororganization/PutVmwareCloudDirectorOrganization", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}")), ("ovh.organization_id", .Str(req.organization_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VmwareCloudDirectorOrganization>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)
@@ -500,6 +523,7 @@ pub fn put_vmware_cloud_director_organization_virtual_data_center(req: PutVmware
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "OVH.PutVmwareCloudDirectorOrganizationVirtualDataCenter", method: "Vmwareclouddirectororganization/PutVmwareCloudDirectorOrganizationVirtualDataCenter", system: "ovh-api", attributes: [("url.template", .Str("/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}")), ("ovh.organization_id", .Str(req.organization_id.clone())), ("ovh.virtual_data_center_id", .Str(req.virtual_data_center_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("organizationId", distilled.to_value(req.organization_id)), ("virtualDataCenterId", distilled.to_value(req.virtual_data_center_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => ovh.api_match(f) }, { res, mode => distilled.json_body<VmwareCloudDirectorVirtualDataCenter>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail ovh.api_error(found.id, failure)

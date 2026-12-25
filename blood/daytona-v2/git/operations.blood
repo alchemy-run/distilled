@@ -27,6 +27,7 @@ pub fn add_git(req: AddGitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.AddGit", method: "Git/AddGit", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/add"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_git_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -57,6 +58,7 @@ pub fn add_remote(req: AddRemoteRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.AddRemote", method: "Git/AddRemote", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/remotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_remote_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -87,6 +89,7 @@ pub fn checkout_git(req: CheckoutGitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CheckoutGit", method: "Git/CheckoutGit", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/checkout"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => checkout_git_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -128,6 +131,7 @@ pub fn clone_git(req: CloneGitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CloneGit", method: "Git/CloneGit", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/clone"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => clone_git_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -165,6 +169,7 @@ pub fn commit_git(req: CommitGitRequest) -> CommitResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CommitGit", method: "Git/CommitGit", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/commit"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => commit_git_match(f) }, { res, mode => distilled.json_body<CommitResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +201,7 @@ pub fn create_branch(req: CreateBranchRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.CreateBranch", method: "Git/CreateBranch", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_branch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +236,7 @@ pub fn delete_branch(req: DeleteBranchRequest) -> ()
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Delete, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.DeleteBranch", method: "Git/DeleteBranch", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_branch_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -263,6 +270,7 @@ pub fn get_git_config(req: GetGitConfigRequest) -> GitConfigResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetGitConfig", method: "Git/GetGitConfig", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([("key", distilled.told(req.key)), ("path", distilled.told(req.path)), ("scope", distilled.told(req.r#scope))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_git_config_match(f) }, { res, mode => distilled.json_body<GitConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -289,6 +297,7 @@ pub fn get_git_history(req: GetGitHistoryRequest) -> Vec<CommitInfo>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetGitHistory", method: "Git/GetGitHistory", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/history"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_git_history_match(f) }, { res, mode => distilled.json_body<Vec<CommitInfo>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -315,6 +324,7 @@ pub fn get_git_status(req: GetGitStatusRequest) -> StatusResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.GetGitStatus", method: "Git/GetGitStatus", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/status"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_git_status_match(f) }, { res, mode => distilled.json_body<StatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -340,6 +350,7 @@ pub fn init_git(req: InitGitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.InitGit", method: "Git/InitGit", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/init"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => daytona_v2.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail daytona_v2.api_error(found.id, failure)
@@ -362,6 +373,7 @@ pub fn list_branches(req: ListBranchesRequest) -> BranchList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListBranches", method: "Git/ListBranches", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/branches"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_branches_match(f) }, { res, mode => distilled.json_body<BranchList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -388,6 +400,7 @@ pub fn list_remotes(req: ListRemotesRequest) -> ListRemotesResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "DaytonaV2.ListRemotes", method: "Git/ListRemotes", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/remotes"))] })
+    if distilled.Telemetry.verbose() { op.tell([("path", distilled.told(req.path))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_remotes_match(f) }, { res, mode => distilled.json_body<ListRemotesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -424,6 +437,7 @@ pub fn pull_git(req: PullGitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.PullGit", method: "Git/PullGit", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/pull"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => pull_git_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -460,6 +474,7 @@ pub fn push_git(req: PushGitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.PushGit", method: "Git/PushGit", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/push"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => push_git_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -492,6 +507,7 @@ pub fn reset_git(req: ResetGitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.ResetGit", method: "Git/ResetGit", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/reset"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_git_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -525,6 +541,7 @@ pub fn restore_git(req: RestoreGitRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.RestoreGit", method: "Git/RestoreGit", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/restore"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => restore_git_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -557,6 +574,7 @@ pub fn set_git_config(req: SetGitConfigRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "DaytonaV2.SetGitConfig", method: "Git/SetGitConfig", system: "daytona-v2-api", attributes: [("url.template", .Str("/git/config"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_git_config_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

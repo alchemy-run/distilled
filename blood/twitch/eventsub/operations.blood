@@ -41,6 +41,7 @@ pub fn create_eventsub_subscription(req: CreateEventsubSubscriptionRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Twitch.CreateEventsubSubscription", method: "Eventsub/CreateEventsubSubscription", system: "twitch-api", attributes: [("url.template", .Str("/eventsub/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["secret"], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<CreateEventsubSubscriptionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -66,6 +67,7 @@ pub fn delete_eventsub_subscription(req: DeleteEventsubSubscriptionRequest) -> (
     distilled.push_query(mut target, "id", req.id)
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Twitch.DeleteEventsubSubscription", method: "Eventsub/DeleteEventsubSubscription", system: "twitch-api", attributes: [("url.template", .Str("/eventsub/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)
@@ -108,6 +110,7 @@ pub fn get_eventsub_subscriptions(req: GetEventsubSubscriptionsRequest) -> GetEv
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Twitch.GetEventsubSubscriptions", method: "Eventsub/GetEventsubSubscriptions", system: "twitch-api", attributes: [("url.template", .Str("/eventsub/subscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("status", distilled.told(req.status)), ("type", distilled.told(req.r#type)), ("user_id", distilled.told(req.user_id)), ("subscription_id", distilled.told(req.subscription_id)), ("conduit_id", distilled.told(req.conduit_id)), ("after", distilled.told(req.after))], [], [], []) }
     match move distilled.execute(op, to, call, { f => twitch.api_match(f) }, { res, mode => distilled.json_body<GetEventsubSubscriptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail twitch.api_error(found.id, failure)

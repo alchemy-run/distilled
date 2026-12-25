@@ -27,6 +27,7 @@ pub fn create_tracing_retention_rule(req: CreateTracingRetentionRuleRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingRetentionRule", method: "Tracing/CreateTracingRetentionRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/retention_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracesRetentionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -55,6 +56,7 @@ pub fn create_tracing_retention_rules_reorder(req: CreateTracingRetentionRulesRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingRetentionRulesReorder", method: "Tracing/CreateTracingRetentionRulesReorder", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/retention_rules/reorder/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedTracesRetentionRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -80,6 +82,7 @@ pub fn create_tracing_retention_rules_suggest_name(req: CreateTracingRetentionRu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingRetentionRulesSuggestName", method: "Tracing/CreateTracingRetentionRulesSuggestName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/retention_rules/suggest_name/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<LogsRetentionRuleNameSuggestion>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -101,6 +104,7 @@ pub fn create_tracing_spans_aggregate(req: CreateTracingSpansAggregateRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansAggregate", method: "Tracing/CreateTracingSpansAggregate", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/aggregate/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingAggregationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -122,6 +126,7 @@ pub fn create_tracing_spans_attribute_breakdown(req: CreateTracingSpansAttribute
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansAttributeBreakdown", method: "Tracing/CreateTracingSpansAttributeBreakdown", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/attribute-breakdown/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingAttributeBreakdownResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -143,6 +148,7 @@ pub fn create_tracing_spans_count(req: CreateTracingSpansCountRequest) -> Tracin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansCount", method: "Tracing/CreateTracingSpansCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/count/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingCountResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -164,6 +170,7 @@ pub fn create_tracing_spans_duration_histogram(req: CreateTracingSpansDurationHi
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansDurationHistogram", method: "Tracing/CreateTracingSpansDurationHistogram", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/duration-histogram/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingDurationHistogramResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -192,6 +199,7 @@ pub fn create_tracing_spans_error_count(req: CreateTracingSpansErrorCountRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansErrorCount", method: "Tracing/CreateTracingSpansErrorCount", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/error-counts/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingErrorCountsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -213,6 +221,7 @@ pub fn create_tracing_spans_impact(req: CreateTracingSpansImpactRequest) -> Trac
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansImpact", method: "Tracing/CreateTracingSpansImpact", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/impact/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingImpactResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -234,6 +243,7 @@ pub fn create_tracing_spans_latency_heatmap(req: CreateTracingSpansLatencyHeatma
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansLatencyHeatmap", method: "Tracing/CreateTracingSpansLatencyHeatmap", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/latency-heatmap/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingLatencyHeatmapResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -255,6 +265,7 @@ pub fn create_tracing_spans_latency_percentile(req: CreateTracingSpansLatencyPer
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansLatencyPercentile", method: "Tracing/CreateTracingSpansLatencyPercentile", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/latency_percentiles/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingLatencyPercentilesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -276,6 +287,7 @@ pub fn create_tracing_spans_query(req: CreateTracingSpansQueryRequest) -> Tracin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansQuery", method: "Tracing/CreateTracingSpansQuery", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/query/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -298,6 +310,7 @@ pub fn create_tracing_spans_service_health(req: CreateTracingSpansServiceHealthR
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansServiceHealth", method: "Tracing/CreateTracingSpansServiceHealth", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/service_health/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<ServiceHealthResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -319,6 +332,7 @@ pub fn create_tracing_spans_sparkline(req: CreateTracingSpansSparklineRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansSparkline", method: "Tracing/CreateTracingSpansSparkline", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/sparkline/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingSparklineResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -340,6 +354,7 @@ pub fn create_tracing_spans_symbol_stat(req: CreateTracingSpansSymbolStatRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansSymbolStat", method: "Tracing/CreateTracingSpansSymbolStat", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/symbol-stats/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<SymbolStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -367,6 +382,7 @@ pub fn create_tracing_spans_trace(req: CreateTracingSpansTraceRequest) -> Tracin
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansTrace", method: "Tracing/CreateTracingSpansTrace", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/trace/{trace_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.trace_id", .Str(req.trace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("trace_id", distilled.to_value(req.trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingTraceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -388,6 +404,7 @@ pub fn create_tracing_spans_tree(req: CreateTracingSpansTreeRequest) -> TracingT
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingSpansTree", method: "Tracing/CreateTracingSpansTree", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/tree/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingTreeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -411,6 +428,7 @@ pub fn create_tracing_view(req: CreateTracingViewRequest) -> TracingView
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.CreateTracingView", method: "Tracing/CreateTracingView", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/views/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -430,6 +448,7 @@ pub fn get_tracing_retention_rule(req: GetTracingRetentionRuleRequest) -> Traces
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTracingRetentionRule", method: "Tracing/GetTracingRetentionRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/retention_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracesRetentionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -469,6 +488,7 @@ pub fn get_tracing_spans_attribute(req: GetTracingSpansAttributeRequest) -> Trac
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTracingSpansAttribute", method: "Tracing/GetTracingSpansAttribute", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/attributes/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("attribute_type", distilled.told(req.attribute_type)), ("dateRange", distilled.told(req.date_range)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("search", distilled.told(req.search)), ("search_values", distilled.told(req.search_values))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -484,6 +504,7 @@ pub fn get_tracing_spans_has_span(req: GetTracingSpansHasSpanRequest) -> HasSpan
     target.push("/tracing/spans/has_spans/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTracingSpansHasSpan", method: "Tracing/GetTracingSpansHasSpan", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/has_spans/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<HasSpansResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -511,6 +532,7 @@ pub fn get_tracing_spans_service_name(req: GetTracingSpansServiceNameRequest) ->
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTracingSpansServiceName", method: "Tracing/GetTracingSpansServiceName", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/service-names/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("dateRange", distilled.told(req.date_range)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("search", distilled.told(req.search))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingServiceNamesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -529,6 +551,7 @@ pub fn get_tracing_spans_stored_trace(req: GetTracingSpansStoredTraceRequest) ->
     distilled.push_query(mut target, "trace_id", req.trace_id)
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTracingSpansStoredTrace", method: "Tracing/GetTracingSpansStoredTrace", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/stored_trace/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("trace_id", distilled.to_value(req.trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<StoredTraceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -550,6 +573,7 @@ pub fn get_tracing_spans_trace_ai_event(req: GetTracingSpansTraceAiEventRequest)
     target.push("/ai_events/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTracingSpansTraceAiEvent", method: "Tracing/GetTracingSpansTraceAiEvent", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/trace/{trace_id}/ai_events/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.trace_id", .Str(req.trace_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("trace_id", distilled.to_value(req.trace_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingTraceAiEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -587,6 +611,7 @@ pub fn get_tracing_spans_value(req: GetTracingSpansValueRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTracingSpansValue", method: "Tracing/GetTracingSpansValue", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/spans/values/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("attribute_type", distilled.told(req.attribute_type)), ("dateRange", distilled.told(req.date_range)), ("date_from", distilled.told(req.date_from)), ("date_to", distilled.told(req.date_to)), ("key", distilled.to_value(req.key)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset)), ("value", distilled.told(req.value))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -604,6 +629,7 @@ pub fn get_tracing_view(req: GetTracingViewRequest) -> TracingView
     target.push("/")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.GetTracingView", method: "Tracing/GetTracingView", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/views/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -627,6 +653,7 @@ pub fn list_tracing_retention_rules(req: ListTracingRetentionRulesRequest) -> Pa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListTracingRetentionRules", method: "Tracing/ListTracingRetentionRules", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/retention_rules/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedTracesRetentionRuleList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -648,6 +675,7 @@ pub fn list_tracing_views(req: ListTracingViewsRequest) -> PaginatedTracingViewL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "PostHog.ListTracingViews", method: "Tracing/ListTracingViews", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/views/")), ("posthog.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("limit", distilled.told(req.limit)), ("offset", distilled.told(req.offset))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<PaginatedTracingViewList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -667,6 +695,7 @@ pub fn tracing_retention_rules_destroy(req: TracingRetentionRulesDestroyRequest)
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.TracingRetentionRulesDestroy", method: "Tracing/TracingRetentionRulesDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/retention_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -684,6 +713,7 @@ pub fn tracing_views_destroy(req: TracingViewsDestroyRequest) -> ()
     target.push("/")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "PostHog.TracingViewsDestroy", method: "Tracing/TracingViewsDestroy", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/views/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -712,6 +742,7 @@ pub fn update_tracing_retention_rule(req: UpdateTracingRetentionRuleRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTracingRetentionRule", method: "Tracing/UpdateTracingRetentionRule", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/retention_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracesRetentionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -740,6 +771,7 @@ pub fn update_tracing_retention_rules_partial(req: UpdateTracingRetentionRulesPa
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTracingRetentionRulesPartial", method: "Tracing/UpdateTracingRetentionRulesPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/retention_rules/{id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracesRetentionRule>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -765,6 +797,7 @@ pub fn update_tracing_view(req: UpdateTracingViewRequest) -> TracingView
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTracingView", method: "Tracing/UpdateTracingView", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/views/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)
@@ -790,6 +823,7 @@ pub fn update_tracing_views_partial(req: UpdateTracingViewsPartialRequest) -> Tr
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "PostHog.UpdateTracingViewsPartial", method: "Tracing/UpdateTracingViewsPartial", system: "posthog-api", attributes: [("url.template", .Str("/api/projects/{project_id}/tracing/views/{short_id}/")), ("posthog.project_id", .Str(req.project_id.clone())), ("posthog.short_id", .Str(req.short_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("project_id", distilled.to_value(req.project_id)), ("short_id", distilled.to_value(req.short_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => posthog.api_match(f) }, { res, mode => distilled.json_body<TracingView>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail posthog.api_error(found.id, failure)

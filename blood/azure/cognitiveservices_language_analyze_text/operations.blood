@@ -25,6 +25,7 @@ pub fn analyze_text(req: AnalyzeTextRequest) -> AnalyzeTextTaskResult
     let content = if data.len() == 0 { http.ClientBody.Json { data: "{}" } } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageAnalyzeText.AnalyzeText", method: "CognitiveservicesLanguageAnalyzeText/AnalyzeText", system: "azure-api", attributes: [("url.template", .Str("/:analyze-text"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("showStats", distilled.told(req.show_stats))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnalyzeTextTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -52,6 +53,7 @@ pub fn analyze_text_cancel_job(req: AnalyzeTextCancelJobRequest) -> AnalyzeTextC
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageAnalyzeText.AnalyzeTextCancelJob", method: "CognitiveservicesLanguageAnalyzeText/AnalyzeTextCancelJob", system: "azure-api", attributes: [("url.template", .Str("/analyze-text/jobs/{jobId}:cancel")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => analyze_text_cancel_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -82,6 +84,7 @@ pub fn analyze_text_job_status(req: AnalyzeTextJobStatusRequest) -> AnalyzeTextJ
     distilled.push_query(mut target, "api-version", "2026-05-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageAnalyzeText.AnalyzeTextJobStatus", method: "CognitiveservicesLanguageAnalyzeText/AnalyzeTextJobStatus", system: "azure-api", attributes: [("url.template", .Str("/analyze-text/jobs/{jobId}")), ("azure.job_id", .Str(req.job_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("jobId", distilled.to_value(req.job_id)), ("showStats", distilled.told(req.show_stats)), ("top", distilled.told(req.top)), ("skip", distilled.told(req.skip))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<AnalyzeTextJobState>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -116,6 +119,7 @@ pub fn analyze_text_submit_job(req: AnalyzeTextSubmitJobRequest) -> AnalyzeTextS
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CognitiveservicesLanguageAnalyzeText.AnalyzeTextSubmitJob", method: "CognitiveservicesLanguageAnalyzeText/AnalyzeTextSubmitJob", system: "azure-api", attributes: [("url.template", .Str("/analyze-text/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint))], [], [], [("Operation-Location", "operation-location")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => analyze_text_submit_job_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

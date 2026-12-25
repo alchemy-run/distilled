@@ -42,6 +42,7 @@ pub fn get_request_authorization_details(req: GetRequestAuthorizationDetailsInpu
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IAMToolbox.GetRequestAuthorizationDetails", method: "IAMToolbox/GetRequestAuthorizationDetails", system: "aws-api", attributes: [("url.template", .Str("/authorization-details/{authorizationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("authorizationId", distilled.to_value(req.authorization_id)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_request_authorization_details_match(f) }, { res, mode => distilled.json_body<GetRequestAuthorizationDetailsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -134,6 +135,7 @@ pub fn get_request_authorization_policy(req: GetRequestAuthorizationPolicyInput)
     distilled.push_query(mut target, "policyUri", req.policy_uri)
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IAMToolbox.GetRequestAuthorizationPolicy", method: "IAMToolbox/GetRequestAuthorizationPolicy", system: "aws-api", attributes: [("url.template", .Str("/authorization-details/{authorizationId}/policy"))] })
+    if distilled.Telemetry.verbose() { op.tell([("authorizationId", distilled.to_value(req.authorization_id)), ("policyUri", distilled.to_value(req.policy_uri))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_request_authorization_policy_match(f) }, { res, mode => distilled.json_body<GetRequestAuthorizationPolicyOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -190,6 +192,7 @@ pub fn test_request_authorization_policies(req: TestRequestAuthorizationPolicies
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IAMToolbox.TestRequestAuthorizationPolicies", method: "IAMToolbox/TestRequestAuthorizationPolicies", system: "aws-api", attributes: [("url.template", .Str("/authorization-details/{authorizationId}/test"))] })
+    if distilled.Telemetry.verbose() { op.tell([("authorizationId", distilled.to_value(req.authorization_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_request_authorization_policies_match(f) }, { res, mode => distilled.json_body<TestRequestAuthorizationPoliciesOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

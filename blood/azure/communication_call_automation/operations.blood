@@ -44,6 +44,7 @@ pub fn add_call_connection_participant(req: AddCallConnectionParticipantRequest)
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.AddCallConnectionParticipant", method: "CommunicationCallAutomation/AddCallConnectionParticipant", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}/participants:add")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_call_connection_participant_match(f) }, { res, mode => distilled.json_body<AddParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -88,6 +89,7 @@ pub fn answer_call(req: AnswerCallRequest) -> CallConnectionProperties
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.AnswerCall", method: "CommunicationCallAutomation/AnswerCall", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections:answer"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => answer_call_match(f) }, { res, mode => distilled.json_body<CallConnectionProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -130,6 +132,7 @@ pub fn call_connection_cancel_add_participant(req: CallConnectionCancelAddPartic
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.CallConnectionCancelAddParticipant", method: "CommunicationCallAutomation/CallConnectionCancelAddParticipant", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}/participants:cancelAddParticipant")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => call_connection_cancel_add_participant_match(f) }, { res, mode => distilled.json_body<CancelAddParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +162,7 @@ pub fn call_connection_hangup_call(req: CallConnectionHangupCallRequest) -> ()
     distilled.push_query(mut target, "api-version", "2026-03-12")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.CallConnectionHangupCall", method: "CommunicationCallAutomation/CallConnectionHangupCall", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => call_connection_hangup_call_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -196,6 +200,7 @@ pub fn call_media_hold(req: CallMediaHoldRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.CallMediaHold", method: "CommunicationCallAutomation/CallMediaHold", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:hold")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => call_media_hold_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -234,6 +239,7 @@ pub fn call_media_play(req: CallMediaPlayRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.CallMediaPlay", method: "CommunicationCallAutomation/CallMediaPlay", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:play")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => call_media_play_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +279,7 @@ pub fn call_media_recognize(req: CallMediaRecognizeRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.CallMediaRecognize", method: "CommunicationCallAutomation/CallMediaRecognize", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:recognize")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => call_media_recognize_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -309,6 +316,7 @@ pub fn call_media_unhold(req: CallMediaUnholdRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.CallMediaUnhold", method: "CommunicationCallAutomation/CallMediaUnhold", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:unhold")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => call_media_unhold_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -337,6 +345,7 @@ pub fn cancel_call_media_all_media_operations(req: CancelCallMediaAllMediaOperat
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.CancelCallMediaAllMediaOperations", method: "CommunicationCallAutomation/CancelCallMediaAllMediaOperations", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:cancelAllMediaOperations")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_call_media_all_media_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -375,6 +384,7 @@ pub fn connect(req: ConnectRequest) -> CallConnectionProperties
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.Connect", method: "CommunicationCallAutomation/Connect", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections:connect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CallConnectionProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -414,6 +424,7 @@ pub fn create_call(req: CreateCallRequest) -> CallConnectionProperties
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.CreateCall", method: "CommunicationCallAutomation/CreateCall", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<CallConnectionProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -437,6 +448,7 @@ pub fn get_call_connection_call(req: GetCallConnectionCallRequest) -> CallConnec
     distilled.push_query(mut target, "api-version", "2026-03-12")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.GetCallConnectionCall", method: "CommunicationCallAutomation/GetCallConnectionCall", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_connection_call_match(f) }, { res, mode => distilled.json_body<CallConnectionProperties>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -465,6 +477,7 @@ pub fn get_call_connection_participant(req: GetCallConnectionParticipantRequest)
     distilled.push_query(mut target, "api-version", "2026-03-12")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.GetCallConnectionParticipant", method: "CommunicationCallAutomation/GetCallConnectionParticipant", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}/participants/{participantRawId}")), ("azure.call_connection_id", .Str(req.call_connection_id.clone())), ("azure.participant_raw_id", .Str(req.participant_raw_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("participantRawId", distilled.to_value(req.participant_raw_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_connection_participant_match(f) }, { res, mode => distilled.json_body<CallParticipant>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +507,7 @@ pub fn get_call_connection_participants(req: GetCallConnectionParticipantsReques
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2026-03-12")? }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.GetCallConnectionParticipants", method: "CommunicationCallAutomation/GetCallConnectionParticipants", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}/participants")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_connection_participants_match(f) }, { res, mode => distilled.json_body<GetParticipantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -554,6 +568,7 @@ pub fn get_call_recording_recording_properties(req: GetCallRecordingRecordingPro
     distilled.push_query(mut target, "api-version", "2026-03-12")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.GetCallRecordingRecordingProperties", method: "CommunicationCallAutomation/GetCallRecordingRecordingProperties", system: "azure-api", attributes: [("url.template", .Str("/calling/recordings/{recordingId}")), ("azure.recording_id", .Str(req.recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("recordingId", distilled.to_value(req.recording_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_call_recording_recording_properties_match(f) }, { res, mode => distilled.json_body<RecordingStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -597,6 +612,7 @@ pub fn move_call_connection_participants(req: MoveCallConnectionParticipantsRequ
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.MoveCallConnectionParticipants", method: "CommunicationCallAutomation/MoveCallConnectionParticipants", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}/participants:moveHere")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => move_call_connection_participants_match(f) }, { res, mode => distilled.json_body<MoveParticipantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +655,7 @@ pub fn mute_call_connection(req: MuteCallConnectionRequest) -> MuteParticipantsR
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.MuteCallConnection", method: "CommunicationCallAutomation/MuteCallConnection", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}/participants:mute")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => mute_call_connection_match(f) }, { res, mode => distilled.json_body<MuteParticipantsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -667,6 +684,7 @@ pub fn pause_call_recording_recording(req: PauseCallRecordingRecordingRequest) -
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.PauseCallRecordingRecording", method: "CommunicationCallAutomation/PauseCallRecordingRecording", system: "azure-api", attributes: [("url.template", .Str("/calling/recordings/{recordingId}:pause")), ("azure.recording_id", .Str(req.recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("recordingId", distilled.to_value(req.recording_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => pause_call_recording_recording_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -706,6 +724,7 @@ pub fn redirect_call(req: RedirectCallRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.RedirectCall", method: "CommunicationCallAutomation/RedirectCall", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections:redirect"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => redirect_call_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +764,7 @@ pub fn reject_call(req: RejectCallRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.RejectCall", method: "CommunicationCallAutomation/RejectCall", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections:reject"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reject_call_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -788,6 +808,7 @@ pub fn remove_call_connection_participant(req: RemoveCallConnectionParticipantRe
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.RemoveCallConnectionParticipant", method: "CommunicationCallAutomation/RemoveCallConnectionParticipant", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}/participants:remove")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_call_connection_participant_match(f) }, { res, mode => distilled.json_body<RemoveParticipantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -816,6 +837,7 @@ pub fn resume_call_recording_recording(req: ResumeCallRecordingRecordingRequest)
     let content = http.ClientBody.Json { data: "{}" }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.ResumeCallRecordingRecording", method: "CommunicationCallAutomation/ResumeCallRecordingRecording", system: "azure-api", attributes: [("url.template", .Str("/calling/recordings/{recordingId}:resume")), ("azure.recording_id", .Str(req.recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("recordingId", distilled.to_value(req.recording_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_call_recording_recording_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -859,6 +881,7 @@ pub fn send_call_media_dtmf_tones(req: SendCallMediaDtmfTonesRequest) -> SendDtm
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.SendCallMediaDtmfTones", method: "CommunicationCallAutomation/SendCallMediaDtmfTones", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:sendDtmfTones")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_call_media_dtmf_tones_match(f) }, { res, mode => distilled.json_body<SendDtmfTonesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -894,6 +917,7 @@ pub fn start_call_media_continuous_dtmf_recognition(req: StartCallMediaContinuou
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.StartCallMediaContinuousDtmfRecognition", method: "CommunicationCallAutomation/StartCallMediaContinuousDtmfRecognition", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:startContinuousDtmfRecognition")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_call_media_continuous_dtmf_recognition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -928,6 +952,7 @@ pub fn start_call_media_media_streaming(req: StartCallMediaMediaStreamingRequest
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.StartCallMediaMediaStreaming", method: "CommunicationCallAutomation/StartCallMediaMediaStreaming", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:startMediaStreaming")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_call_media_media_streaming_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -964,6 +989,7 @@ pub fn start_call_media_transcription(req: StartCallMediaTranscriptionRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.StartCallMediaTranscription", method: "CommunicationCallAutomation/StartCallMediaTranscription", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:startTranscription")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_call_media_transcription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1011,6 +1037,7 @@ pub fn start_call_recording_recording(req: StartCallRecordingRecordingRequest) -
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.StartCallRecordingRecording", method: "CommunicationCallAutomation/StartCallRecordingRecording", system: "azure-api", attributes: [("url.template", .Str("/calling/recordings"))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_call_recording_recording_match(f) }, { res, mode => distilled.json_body<RecordingStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1073,7 @@ pub fn stop_call_media_continuous_dtmf_recognition(req: StopCallMediaContinuousD
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.StopCallMediaContinuousDtmfRecognition", method: "CommunicationCallAutomation/StopCallMediaContinuousDtmfRecognition", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:stopContinuousDtmfRecognition")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_call_media_continuous_dtmf_recognition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1080,6 +1108,7 @@ pub fn stop_call_media_media_streaming(req: StopCallMediaMediaStreamingRequest) 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.StopCallMediaMediaStreaming", method: "CommunicationCallAutomation/StopCallMediaMediaStreaming", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:stopMediaStreaming")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_call_media_media_streaming_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1114,6 +1143,7 @@ pub fn stop_call_media_transcription(req: StopCallMediaTranscriptionRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.StopCallMediaTranscription", method: "CommunicationCallAutomation/StopCallMediaTranscription", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:stopTranscription")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_call_media_transcription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1140,6 +1170,7 @@ pub fn stop_call_recording_recording(req: StopCallRecordingRecordingRequest) -> 
     distilled.push_query(mut target, "api-version", "2026-03-12")
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.StopCallRecordingRecording", method: "CommunicationCallAutomation/StopCallRecordingRecording", system: "azure-api", attributes: [("url.template", .Str("/calling/recordings/{recordingId}")), ("azure.recording_id", .Str(req.recording_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("recordingId", distilled.to_value(req.recording_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_call_recording_recording_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1175,6 +1206,7 @@ pub fn terminate_call_connection_call(req: TerminateCallConnectionCallRequest) -
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.TerminateCallConnectionCall", method: "CommunicationCallAutomation/TerminateCallConnectionCall", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:terminate")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_call_connection_call_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1220,6 +1252,7 @@ pub fn transfer_call_connection_to_participant(req: TransferCallConnectionToPart
     }
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.TransferCallConnectionToParticipant", method: "CommunicationCallAutomation/TransferCallConnectionToParticipant", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:transferToParticipant")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id)), ("Repeatability-Request-ID", distilled.told(req.repeatability_request_id)), ("Repeatability-First-Sent", distilled.told(req.repeatability_first_sent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => transfer_call_connection_to_participant_match(f) }, { res, mode => distilled.json_body<TransferCallResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1289,7 @@ pub fn update_call_media_transcription(req: UpdateCallMediaTranscriptionRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "CommunicationCallAutomation.UpdateCallMediaTranscription", method: "CommunicationCallAutomation/UpdateCallMediaTranscription", system: "azure-api", attributes: [("url.template", .Str("/calling/callConnections/{callConnectionId}:updateTranscription")), ("azure.call_connection_id", .Str(req.call_connection_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("endpoint", distilled.to_value(req.endpoint)), ("callConnectionId", distilled.to_value(req.call_connection_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_call_media_transcription_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

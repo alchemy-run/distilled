@@ -35,6 +35,7 @@ pub fn accept_data_grant(req: AcceptDataGrantRequest) -> AcceptDataGrantResponse
     target.push("/accept")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.AcceptDataGrant", method: "DataExchange/AcceptDataGrant", system: "aws-api", attributes: [("url.template", .Str("/v1/data-grants/{DataGrantArn}/accept"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataGrantArn", distilled.to_value(req.data_grant_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => accept_data_grant_match(f) }, { res, mode => distilled.json_body<AcceptDataGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -74,6 +75,7 @@ pub fn cancel_job(req: CancelJobRequest) -> ()
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.CancelJob", method: "DataExchange/CancelJob", system: "aws-api", attributes: [("url.template", .Str("/v1/jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -124,6 +126,7 @@ pub fn create_data_grant(req: CreateDataGrantRequest) -> CreateDataGrantResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.CreateDataGrant", method: "DataExchange/CreateDataGrant", system: "aws-api", attributes: [("url.template", .Str("/v1/data-grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_grant_match(f) }, { res, mode => distilled.json_body<CreateDataGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -170,6 +173,7 @@ pub fn create_data_set(req: CreateDataSetRequest) -> CreateDataSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.CreateDataSet", method: "DataExchange/CreateDataSet", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_data_set_match(f) }, { res, mode => distilled.json_body<CreateDataSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -214,6 +218,7 @@ pub fn create_event_action(req: CreateEventActionRequest) -> CreateEventActionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.CreateEventAction", method: "DataExchange/CreateEventAction", system: "aws-api", attributes: [("url.template", .Str("/v1/event-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_event_action_match(f) }, { res, mode => distilled.json_body<CreateEventActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -260,6 +265,7 @@ pub fn create_job(req: CreateJobRequest) -> CreateJobResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.CreateJob", method: "DataExchange/CreateJob", system: "aws-api", attributes: [("url.template", .Str("/v1/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["ApiKey"], ["ApiKey"], []) }
     match move distilled.execute(op, to, call, { f => create_job_match(f) }, { res, mode => distilled.json_body<CreateJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -306,6 +312,7 @@ pub fn create_revision(req: CreateRevisionRequest) -> CreateRevisionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.CreateRevision", method: "DataExchange/CreateRevision", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_revision_match(f) }, { res, mode => distilled.json_body<CreateRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -349,6 +356,7 @@ pub fn delete_asset(req: DeleteAssetRequest) -> ()
     distilled.push_label(mut target, "AssetId", req.asset_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.DeleteAsset", method: "DataExchange/DeleteAsset", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AssetId", distilled.to_value(req.asset_id)), ("DataSetId", distilled.to_value(req.data_set_id)), ("RevisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_asset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -387,6 +395,7 @@ pub fn delete_data_grant(req: DeleteDataGrantRequest) -> ()
     distilled.push_label(mut target, "DataGrantId", req.data_grant_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.DeleteDataGrant", method: "DataExchange/DeleteDataGrant", system: "aws-api", attributes: [("url.template", .Str("/v1/data-grants/{DataGrantId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataGrantId", distilled.to_value(req.data_grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_grant_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +435,7 @@ pub fn delete_data_set(req: DeleteDataSetRequest) -> ()
     distilled.push_label(mut target, "DataSetId", req.data_set_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.DeleteDataSet", method: "DataExchange/DeleteDataSet", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_data_set_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -462,6 +472,7 @@ pub fn delete_event_action(req: DeleteEventActionRequest) -> ()
     distilled.push_label(mut target, "EventActionId", req.event_action_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.DeleteEventAction", method: "DataExchange/DeleteEventAction", system: "aws-api", attributes: [("url.template", .Str("/v1/event-actions/{EventActionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EventActionId", distilled.to_value(req.event_action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_event_action_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -502,6 +513,7 @@ pub fn delete_revision(req: DeleteRevisionRequest) -> ()
     distilled.push_label(mut target, "RevisionId", req.revision_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.DeleteRevision", method: "DataExchange/DeleteRevision", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions/{RevisionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id)), ("RevisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_revision_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -542,6 +554,7 @@ pub fn get_asset(req: GetAssetRequest) -> GetAssetResponse
     distilled.push_label(mut target, "AssetId", req.asset_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.GetAsset", method: "DataExchange/GetAsset", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AssetId", distilled.to_value(req.asset_id)), ("DataSetId", distilled.to_value(req.data_set_id)), ("RevisionId", distilled.to_value(req.revision_id))], [], ["ApiKey"], []) }
     match move distilled.execute(op, to, call, { f => get_asset_match(f) }, { res, mode => distilled.json_body<GetAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -578,6 +591,7 @@ pub fn get_data_grant(req: GetDataGrantRequest) -> GetDataGrantResponse
     distilled.push_label(mut target, "DataGrantId", req.data_grant_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.GetDataGrant", method: "DataExchange/GetDataGrant", system: "aws-api", attributes: [("url.template", .Str("/v1/data-grants/{DataGrantId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataGrantId", distilled.to_value(req.data_grant_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_grant_match(f) }, { res, mode => distilled.json_body<GetDataGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -613,6 +627,7 @@ pub fn get_data_set(req: GetDataSetRequest) -> GetDataSetResponse
     distilled.push_label(mut target, "DataSetId", req.data_set_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.GetDataSet", method: "DataExchange/GetDataSet", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_data_set_match(f) }, { res, mode => distilled.json_body<GetDataSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -647,6 +662,7 @@ pub fn get_event_action(req: GetEventActionRequest) -> GetEventActionResponse
     distilled.push_label(mut target, "EventActionId", req.event_action_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.GetEventAction", method: "DataExchange/GetEventAction", system: "aws-api", attributes: [("url.template", .Str("/v1/event-actions/{EventActionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EventActionId", distilled.to_value(req.event_action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_event_action_match(f) }, { res, mode => distilled.json_body<GetEventActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +697,7 @@ pub fn get_job(req: GetJobRequest) -> GetJobResponse
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.GetJob", method: "DataExchange/GetJob", system: "aws-api", attributes: [("url.template", .Str("/v1/jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("JobId", distilled.to_value(req.job_id))], [], ["ApiKey"], []) }
     match move distilled.execute(op, to, call, { f => get_job_match(f) }, { res, mode => distilled.json_body<GetJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -717,6 +734,7 @@ pub fn get_received_data_grant(req: GetReceivedDataGrantRequest) -> GetReceivedD
     distilled.push_label(mut target, "DataGrantArn", req.data_grant_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.GetReceivedDataGrant", method: "DataExchange/GetReceivedDataGrant", system: "aws-api", attributes: [("url.template", .Str("/v1/received-data-grants/{DataGrantArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataGrantArn", distilled.to_value(req.data_grant_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_received_data_grant_match(f) }, { res, mode => distilled.json_body<GetReceivedDataGrantResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +772,7 @@ pub fn get_revision(req: GetRevisionRequest) -> GetRevisionResponse
     distilled.push_label(mut target, "RevisionId", req.revision_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.GetRevision", method: "DataExchange/GetRevision", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions/{RevisionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id)), ("RevisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_revision_match(f) }, { res, mode => distilled.json_body<GetRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -795,6 +814,7 @@ pub fn list_data_grants(req: ListDataGrantsRequest) -> ListDataGrantsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.ListDataGrants", method: "DataExchange/ListDataGrants", system: "aws-api", attributes: [("url.template", .Str("/v1/data-grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_grants_match(f) }, { res, mode => distilled.json_body<ListDataGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -871,6 +891,7 @@ pub fn list_data_set_revisions(req: ListDataSetRevisionsRequest) -> ListDataSetR
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.ListDataSetRevisions", method: "DataExchange/ListDataSetRevisions", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_set_revisions_match(f) }, { res, mode => distilled.json_body<ListDataSetRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -948,6 +969,7 @@ pub fn list_data_sets(req: ListDataSetsRequest) -> ListDataSetsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.ListDataSets", method: "DataExchange/ListDataSets", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("origin", distilled.told(req.origin))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_data_sets_match(f) }, { res, mode => distilled.json_body<ListDataSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1024,6 +1046,7 @@ pub fn list_event_actions(req: ListEventActionsRequest) -> ListEventActionsRespo
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.ListEventActions", method: "DataExchange/ListEventActions", system: "aws-api", attributes: [("url.template", .Str("/v1/event-actions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("eventSourceId", distilled.told(req.event_source_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_event_actions_match(f) }, { res, mode => distilled.json_body<ListEventActionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1103,6 +1126,7 @@ pub fn list_jobs(req: ListJobsRequest) -> ListJobsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.ListJobs", method: "DataExchange/ListJobs", system: "aws-api", attributes: [("url.template", .Str("/v1/jobs"))] })
+    if distilled.Telemetry.verbose() { op.tell([("dataSetId", distilled.told(req.data_set_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("revisionId", distilled.told(req.revision_id))], [], ["ApiKey"], []) }
     match move distilled.execute(op, to, call, { f => list_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1181,6 +1205,7 @@ pub fn list_received_data_grants(req: ListReceivedDataGrantsRequest) -> ListRece
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.ListReceivedDataGrants", method: "DataExchange/ListReceivedDataGrants", system: "aws-api", attributes: [("url.template", .Str("/v1/received-data-grants"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("acceptanceState", distilled.told(req.acceptance_state))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_received_data_grants_match(f) }, { res, mode => distilled.json_body<ListReceivedDataGrantsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1259,6 +1284,7 @@ pub fn list_revision_assets(req: ListRevisionAssetsRequest) -> ListRevisionAsset
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.ListRevisionAssets", method: "DataExchange/ListRevisionAssets", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("RevisionId", distilled.to_value(req.revision_id))], [], ["ApiKey"], []) }
     match move distilled.execute(op, to, call, { f => list_revision_assets_match(f) }, { res, mode => distilled.json_body<ListRevisionAssetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1314,6 +1340,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.ListTagsForResource", method: "DataExchange/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1355,6 +1382,7 @@ pub fn revoke_revision(req: RevokeRevisionRequest) -> RevokeRevisionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.RevokeRevision", method: "DataExchange/RevokeRevision", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions/{RevisionId}/revoke"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id)), ("RevisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => revoke_revision_match(f) }, { res, mode => distilled.json_body<RevokeRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1428,6 +1456,7 @@ pub fn send_api_asset(req: SendApiAssetRequest) -> SendApiAssetResponse
     headers.push(("Content-Type", "text/plain"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.SendApiAsset", method: "DataExchange/SendApiAsset", system: "aws-api", attributes: [("url.template", .Str("/v1"))] })
+    if distilled.Telemetry.verbose() { op.tell([("QueryStringParameters", distilled.told(req.query_string_parameters)), ("x-amzn-dataexchange-asset-id", distilled.to_value(req.asset_id)), ("x-amzn-dataexchange-data-set-id", distilled.to_value(req.data_set_id)), ("RequestHeaders", distilled.told(req.request_headers)), ("x-amzn-dataexchange-http-method", distilled.told(req.method)), ("x-amzn-dataexchange-path", distilled.told(req.path)), ("x-amzn-dataexchange-revision-id", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_api_asset_match(f) }, { res, mode => send_api_asset_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1479,6 +1508,7 @@ pub fn send_data_set_notification(req: SendDataSetNotificationRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.SendDataSetNotification", method: "DataExchange/SendDataSetNotification", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/notification"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_data_set_notification_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1519,6 +1549,7 @@ pub fn start_job(req: StartJobRequest) -> ()
     distilled.push_label(mut target, "JobId", req.job_id)?
     let call = distilled.Call { method: http.Method.Patch, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.StartJob", method: "DataExchange/StartJob", system: "aws-api", attributes: [("url.template", .Str("/v1/jobs/{JobId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("JobId", distilled.to_value(req.job_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_job_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1548,6 +1579,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.TagResource", method: "DataExchange/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1564,6 +1596,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.UntagResource", method: "DataExchange/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => aws.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -1606,6 +1639,7 @@ pub fn update_asset(req: UpdateAssetRequest) -> UpdateAssetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.UpdateAsset", method: "DataExchange/UpdateAsset", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions/{RevisionId}/assets/{AssetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("AssetId", distilled.to_value(req.asset_id)), ("DataSetId", distilled.to_value(req.data_set_id)), ("RevisionId", distilled.to_value(req.revision_id))], [], ["ApiKey"], []) }
     match move distilled.execute(op, to, call, { f => update_asset_match(f) }, { res, mode => distilled.json_body<UpdateAssetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1651,6 +1685,7 @@ pub fn update_data_set(req: UpdateDataSetRequest) -> UpdateDataSetResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.UpdateDataSet", method: "DataExchange/UpdateDataSet", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_data_set_match(f) }, { res, mode => distilled.json_body<UpdateDataSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1694,6 +1729,7 @@ pub fn update_event_action(req: UpdateEventActionRequest) -> UpdateEventActionRe
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.UpdateEventAction", method: "DataExchange/UpdateEventAction", system: "aws-api", attributes: [("url.template", .Str("/v1/event-actions/{EventActionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("EventActionId", distilled.to_value(req.event_action_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_event_action_match(f) }, { res, mode => distilled.json_body<UpdateEventActionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1742,6 +1778,7 @@ pub fn update_revision(req: UpdateRevisionRequest) -> UpdateRevisionResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "DataExchange.UpdateRevision", method: "DataExchange/UpdateRevision", system: "aws-api", attributes: [("url.template", .Str("/v1/data-sets/{DataSetId}/revisions/{RevisionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("DataSetId", distilled.to_value(req.data_set_id)), ("RevisionId", distilled.to_value(req.revision_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_revision_match(f) }, { res, mode => distilled.json_body<UpdateRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

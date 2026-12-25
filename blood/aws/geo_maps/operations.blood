@@ -22,6 +22,7 @@ pub fn get_glyphs(req: GetGlyphsRequest, f: ([u8]) -> () fails E) -> http.Client
     distilled.push_label(mut target, "FontUnicodeRange", req.font_unicode_range)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GeoMaps.GetGlyphs", method: "GeoMaps/GetGlyphs", system: "aws-api", attributes: [("url.template", .Str("/v2/glyphs/{FontStack}/{FontUnicodeRange}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FontStack", distilled.to_value(req.font_stack)), ("FontUnicodeRange", distilled.to_value(req.font_unicode_range))], [], [], [("Content-Type", "content-type"), ("Cache-Control", "cache-control"), ("ETag", "etag")]) }
     match move distilled.download(op, to, call, { f => aws.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -46,6 +47,7 @@ pub fn get_sprites(req: GetSpritesRequest, f: ([u8]) -> () fails E) -> http.Clie
     distilled.push_label(mut target, "FileName", req.file_name)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GeoMaps.GetSprites", method: "GeoMaps/GetSprites", system: "aws-api", attributes: [("url.template", .Str("/v2/styles/{Style}/{ColorScheme}/{Variant}/sprites/{FileName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("FileName", distilled.to_value(req.file_name)), ("Style", distilled.to_value(req.style)), ("ColorScheme", distilled.to_value(req.color_scheme)), ("Variant", distilled.to_value(req.variant))], [], [], [("Content-Type", "content-type"), ("Cache-Control", "cache-control"), ("ETag", "etag")]) }
     match move distilled.download(op, to, call, { f => aws.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -140,6 +142,7 @@ pub fn get_static_map(req: GetStaticMapRequest, f: ([u8]) -> () fails E) -> http
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GeoMaps.GetStaticMap", method: "GeoMaps/GetStaticMap", system: "aws-api", attributes: [("url.template", .Str("/v2/static/{FileName}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("bounding-box", distilled.told_secret(req.bounding_box is .Some(_))), ("bounded-positions", distilled.told_secret(req.bounded_positions is .Some(_))), ("center", distilled.told_secret(req.center is .Some(_))), ("color-scheme", distilled.told(req.color_scheme)), ("compact-overlay", distilled.told_secret(req.compact_overlay is .Some(_))), ("crop-labels", distilled.told(req.crop_labels)), ("geojson-overlay", distilled.told_secret(req.geo_json_overlay is .Some(_))), ("height", distilled.told_secret(true)), ("key", distilled.told_secret(req.key is .Some(_))), ("label-size", distilled.told(req.label_size)), ("lang", distilled.told(req.language)), ("padding", distilled.told_secret(req.padding is .Some(_))), ("political-view", distilled.told_secret(req.political_view is .Some(_))), ("pois", distilled.told(req.points_of_interests)), ("radius", distilled.told_secret(req.radius is .Some(_))), ("FileName", distilled.to_value(req.file_name)), ("scale-unit", distilled.told(req.scale_bar_unit)), ("style", distilled.told(req.style)), ("width", distilled.told_secret(true)), ("zoom", distilled.told_secret(req.zoom is .Some(_)))], ["bounded-positions", "bounding-box", "center", "compact-overlay", "geojson-overlay", "height", "key", "padding", "political-view", "radius", "width", "zoom"], [], [("Content-Type", "content-type"), ("Cache-Control", "cache-control"), ("ETag", "etag"), ("x-amz-geo-pricing-bucket", "x-amz-geo-pricing-bucket")]) }
     match move distilled.download(op, to, call, { f => get_static_map_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {
@@ -196,6 +199,7 @@ pub fn get_style_descriptor(req: GetStyleDescriptorRequest, f: ([u8]) -> () fail
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GeoMaps.GetStyleDescriptor", method: "GeoMaps/GetStyleDescriptor", system: "aws-api", attributes: [("url.template", .Str("/v2/styles/{Style}/descriptor"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Style", distilled.to_value(req.style)), ("color-scheme", distilled.told(req.color_scheme)), ("political-view", distilled.told_secret(req.political_view is .Some(_))), ("terrain", distilled.told(req.terrain)), ("contour-density", distilled.told(req.contour_density)), ("traffic", distilled.told(req.traffic)), ("travel-modes", distilled.told(req.travel_modes)), ("buildings", distilled.told(req.buildings)), ("poi-density", distilled.told(req.poi_density)), ("poi-categories", distilled.told(req.poi_categories)), ("key", distilled.told_secret(req.key is .Some(_)))], ["key", "political-view"], [], [("Content-Type", "content-type"), ("Cache-Control", "cache-control"), ("ETag", "etag")]) }
     match move distilled.download(op, to, call, { f => aws.api_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => fail aws.api_error(found.id, failure)
@@ -243,6 +247,7 @@ pub fn get_tile(req: GetTileRequest, f: ([u8]) -> () fails E) -> http.ClientHead
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "GeoMaps.GetTile", method: "GeoMaps/GetTile", system: "aws-api", attributes: [("url.template", .Str("/v2/tiles/{Tileset}/{Z}/{X}/{Y}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("additional-features", distilled.told(req.additional_features)), ("Tileset", distilled.to_value(req.tileset)), ("Z", distilled.told_secret(true)), ("X", distilled.told_secret(true)), ("Y", distilled.told_secret(true)), ("key", distilled.told_secret(req.key is .Some(_)))], ["X", "Y", "Z", "key"], [], [("Content-Type", "content-type"), ("Cache-Control", "cache-control"), ("ETag", "etag"), ("x-amz-geo-pricing-bucket", "x-amz-geo-pricing-bucket")]) }
     match move distilled.download(op, to, call, { f => get_tile_match(f) }, { chunk => f(chunk)? })? {
         .Done(headers) => headers
         .Failed { failure, found } => match found.id {

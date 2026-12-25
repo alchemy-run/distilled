@@ -62,6 +62,7 @@ pub fn check_deletecollection(req: CheckDeletecollectionRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.CheckDeletecollection", method: "GrafanaAdvisorV0alpha1/CheckDeletecollection", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -100,6 +101,7 @@ pub fn create_check(req: CreateCheckRequest) -> Check
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateCheck", method: "GrafanaAdvisorV0alpha1/CreateCheck", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Check>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -138,6 +140,7 @@ pub fn create_check_type(req: CreateCheckTypeRequest) -> CheckType
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.CreateCheckType", method: "GrafanaAdvisorV0alpha1/CreateCheckType", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CheckType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -153,6 +156,7 @@ pub fn create_register(req: CreateRegisterRequest) -> CreateRegisterResponse
     target.push("/register")
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Grafana.CreateRegister", method: "GrafanaAdvisorV0alpha1/CreateRegister", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/register")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CreateRegisterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -188,6 +192,7 @@ pub fn delete_check(req: DeleteCheckRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteCheck", method: "GrafanaAdvisorV0alpha1/DeleteCheck", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -223,6 +228,7 @@ pub fn delete_check_type(req: DeleteCheckTypeRequest) -> Status
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeleteCheckType", method: "GrafanaAdvisorV0alpha1/DeleteCheckType", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -284,6 +290,7 @@ pub fn deletecollection_check_type(req: DeletecollectionCheckTypeRequest) -> Sta
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Grafana.DeletecollectionCheckType", method: "GrafanaAdvisorV0alpha1/DeletecollectionCheckType", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("dryRun", distilled.told(req.dry_run)), ("fieldSelector", distilled.told(req.field_selector)), ("gracePeriodSeconds", distilled.told(req.grace_period_seconds)), ("ignoreStoreReadErrorWithClusterBreakingPotential", distilled.told(req.ignore_store_read_error_with_cluster_breaking_potential)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("orphanDependents", distilled.told(req.orphan_dependents)), ("propagationPolicy", distilled.told(req.propagation_policy)), ("resourceVersion", distilled.told(req.resource_version)), ("resourceVersionMatch", distilled.told(req.resource_version_match)), ("sendInitialEvents", distilled.told(req.send_initial_events)), ("shardSelector", distilled.told(req.shard_selector)), ("timeoutSeconds", distilled.told(req.timeout_seconds))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Status>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -298,6 +305,7 @@ pub fn get_api_resources(req: GetAPIResourcesRequest) -> APIResourceList
     let target: str = "/apis/advisor.grafana.app/v0alpha1/"
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetAPIResources", method: "GrafanaAdvisorV0alpha1/GetAPIResources", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<APIResourceList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -318,6 +326,7 @@ pub fn get_check(req: GetCheckRequest) -> Check
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetCheck", method: "GrafanaAdvisorV0alpha1/GetCheck", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Check>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -339,6 +348,7 @@ pub fn get_check_status(req: GetCheckStatusRequest) -> Check
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetCheckStatus", method: "GrafanaAdvisorV0alpha1/GetCheckStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Check>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -359,6 +369,7 @@ pub fn get_check_type(req: GetCheckTypeRequest) -> CheckType
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetCheckType", method: "GrafanaAdvisorV0alpha1/GetCheckType", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CheckType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -380,6 +391,7 @@ pub fn get_check_type_status(req: GetCheckTypeStatusRequest) -> CheckType
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetCheckTypeStatus", method: "GrafanaAdvisorV0alpha1/GetCheckTypeStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CheckType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -398,6 +410,7 @@ pub fn get_translations(req: GetTranslationsRequest) -> GetTranslationsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.GetTranslations", method: "GrafanaAdvisorV0alpha1/GetTranslations", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/translations")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("lang", distilled.told(req.lang))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<GetTranslationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -438,6 +451,7 @@ pub fn list_check(req: ListCheckRequest) -> CheckList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListCheck", method: "GrafanaAdvisorV0alpha1/ListCheck", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CheckList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -478,6 +492,7 @@ pub fn list_check_type(req: ListCheckTypeRequest) -> CheckTypeList
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Grafana.ListCheckType", method: "GrafanaAdvisorV0alpha1/ListCheckType", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes")), ("grafana.namespace", .Str(req.r#namespace.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("pretty", distilled.told(req.pretty)), ("continue", distilled.told(req.r#continue)), ("fieldSelector", distilled.told(req.field_selector)), ("labelSelector", distilled.told(req.label_selector)), ("limit", distilled.told(req.limit)), ("resourceVersion", distilled.told(req.resource_version)), ("timeoutSeconds", distilled.told(req.timeout_seconds)), ("watch", distilled.told(req.watch))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CheckTypeList>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -517,6 +532,7 @@ pub fn replace_check(req: ReplaceCheckRequest) -> Check
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceCheck", method: "GrafanaAdvisorV0alpha1/ReplaceCheck", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Check>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -557,6 +573,7 @@ pub fn replace_check_status(req: ReplaceCheckStatusRequest) -> Check
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceCheckStatus", method: "GrafanaAdvisorV0alpha1/ReplaceCheckStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Check>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -596,6 +613,7 @@ pub fn replace_check_type(req: ReplaceCheckTypeRequest) -> CheckType
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceCheckType", method: "GrafanaAdvisorV0alpha1/ReplaceCheckType", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CheckType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -636,6 +654,7 @@ pub fn replace_check_type_status(req: ReplaceCheckTypeStatusRequest) -> CheckTyp
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Grafana.ReplaceCheckTypeStatus", method: "GrafanaAdvisorV0alpha1/ReplaceCheckTypeStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CheckType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -683,6 +702,7 @@ pub fn update_check(req: UpdateCheckRequest) -> Check
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateCheck", method: "GrafanaAdvisorV0alpha1/UpdateCheck", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Check>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -716,6 +736,7 @@ pub fn update_check_status(req: UpdateCheckStatusRequest) -> Check
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Grafana.UpdateCheckStatus", method: "GrafanaAdvisorV0alpha1/UpdateCheckStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checks/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<Check>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -763,6 +784,7 @@ pub fn update_check_type(req: UpdateCheckTypeRequest) -> CheckType
     headers.push(("Content-Type", req.content_type.to_str()))
     let call = distilled.Call { method: http.Method.Patch, target, headers, body: content }
     let op = described(distilled.Operation { name: "Grafana.UpdateCheckType", method: "GrafanaAdvisorV0alpha1/UpdateCheckType", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes/{name}")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force)), ("Content-Type", distilled.to_value(req.content_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CheckType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)
@@ -796,6 +818,7 @@ pub fn update_check_type_status(req: UpdateCheckTypeStatusRequest) -> CheckType
     }
     let call = distilled.Call { method: http.Method.Patch, target }
     let op = described(distilled.Operation { name: "Grafana.UpdateCheckTypeStatus", method: "GrafanaAdvisorV0alpha1/UpdateCheckTypeStatus", system: "grafana-api", attributes: [("url.template", .Str("/apis/advisor.grafana.app/v0alpha1/namespaces/{namespace}/checktypes/{name}/status")), ("grafana.namespace", .Str(req.r#namespace.clone())), ("grafana.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("namespace", distilled.to_value(req.r#namespace)), ("name", distilled.to_value(req.name)), ("pretty", distilled.told(req.pretty)), ("dryRun", distilled.told(req.dry_run)), ("fieldManager", distilled.told(req.field_manager)), ("fieldValidation", distilled.told(req.field_validation)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => grafana.api_match(f) }, { res, mode => distilled.json_body<CheckType>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail grafana.api_error(found.id, failure)

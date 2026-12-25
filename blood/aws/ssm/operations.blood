@@ -54,6 +54,7 @@ pub fn add_tags_to_resource(req: AddTagsToResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.AddTagsToResource", method: "SSM/AddTagsToResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => add_tags_to_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -99,6 +100,7 @@ pub fn associate_ops_item_related_item(req: AssociateOpsItemRelatedItemRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.AssociateOpsItemRelatedItem", method: "SSM/AssociateOpsItemRelatedItem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_ops_item_related_item_match(f) }, { res, mode => distilled.json_body<AssociateOpsItemRelatedItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +142,7 @@ pub fn cancel_command(req: CancelCommandRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CancelCommand", method: "SSM/CancelCommand", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_command_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -177,6 +180,7 @@ pub fn cancel_maintenance_window_execution(req: CancelMaintenanceWindowExecution
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CancelMaintenanceWindowExecution", method: "SSM/CancelMaintenanceWindowExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_maintenance_window_execution_match(f) }, { res, mode => distilled.json_body<CancelMaintenanceWindowExecutionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -226,6 +230,7 @@ pub fn create_activation(req: CreateActivationRequest) -> CreateActivationResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreateActivation", method: "SSM/CreateActivation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_activation_match(f) }, { res, mode => distilled.json_body<CreateActivationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -301,6 +306,7 @@ pub fn create_association(req: CreateAssociationRequest) -> CreateAssociationRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreateAssociation", method: "SSM/CreateAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Parameters"], ["Parameters"], []) }
     match move distilled.execute(op, to, call, { f => create_association_match(f) }, { res, mode => distilled.json_body<CreateAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -361,6 +367,7 @@ pub fn create_association_batch(req: CreateAssociationBatchRequest) -> CreateAss
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreateAssociationBatch", method: "SSM/CreateAssociationBatch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Parameters"], ["Parameters"], []) }
     match move distilled.execute(op, to, call, { f => create_association_batch_match(f) }, { res, mode => distilled.json_body<CreateAssociationBatchResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +418,7 @@ pub fn create_cloud_connector(req: CreateCloudConnectorRequest) -> CreateCloudCo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreateCloudConnector", method: "SSM/CreateCloudConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cloud_connector_match(f) }, { res, mode => distilled.json_body<CreateCloudConnectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -467,6 +475,7 @@ pub fn create_document(req: CreateDocumentRequest) -> CreateDocumentResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreateDocument", method: "SSM/CreateDocument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_document_match(f) }, { res, mode => distilled.json_body<CreateDocumentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +533,7 @@ pub fn create_maintenance_window(req: CreateMaintenanceWindowRequest) -> CreateM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreateMaintenanceWindow", method: "SSM/CreateMaintenanceWindow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description"], [], []) }
     match move distilled.execute(op, to, call, { f => create_maintenance_window_match(f) }, { res, mode => distilled.json_body<CreateMaintenanceWindowResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -585,6 +595,7 @@ pub fn create_ops_item(req: CreateOpsItemRequest) -> CreateOpsItemResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreateOpsItem", method: "SSM/CreateOpsItem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ops_item_match(f) }, { res, mode => distilled.json_body<CreateOpsItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -628,6 +639,7 @@ pub fn create_ops_metadata(req: CreateOpsMetadataRequest) -> CreateOpsMetadataRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreateOpsMetadata", method: "SSM/CreateOpsMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_ops_metadata_match(f) }, { res, mode => distilled.json_body<CreateOpsMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -681,6 +693,7 @@ pub fn create_patch_baseline(req: CreatePatchBaselineRequest) -> CreatePatchBase
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreatePatchBaseline", method: "SSM/CreatePatchBaseline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Configuration"], [], []) }
     match move distilled.execute(op, to, call, { f => create_patch_baseline_match(f) }, { res, mode => distilled.json_body<CreatePatchBaselineResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -745,6 +758,7 @@ pub fn create_resource_data_sync(req: CreateResourceDataSyncRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.CreateResourceDataSync", method: "SSM/CreateResourceDataSync", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_resource_data_sync_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -784,6 +798,7 @@ pub fn delete_activation(req: DeleteActivationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteActivation", method: "SSM/DeleteActivation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_activation_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -829,6 +844,7 @@ pub fn delete_association(req: DeleteAssociationRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteAssociation", method: "SSM/DeleteAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_association_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -866,6 +882,7 @@ pub fn delete_cloud_connector(req: DeleteCloudConnectorRequest) -> DeleteCloudCo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteCloudConnector", method: "SSM/DeleteCloudConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cloud_connector_match(f) }, { res, mode => distilled.json_body<DeleteCloudConnectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -909,6 +926,7 @@ pub fn delete_document(req: DeleteDocumentRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteDocument", method: "SSM/DeleteDocument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_document_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -957,6 +975,7 @@ pub fn delete_inventory(req: DeleteInventoryRequest) -> DeleteInventoryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteInventory", method: "SSM/DeleteInventory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_inventory_match(f) }, { res, mode => distilled.json_body<DeleteInventoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -992,6 +1011,7 @@ pub fn delete_maintenance_window(req: DeleteMaintenanceWindowRequest) -> DeleteM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteMaintenanceWindow", method: "SSM/DeleteMaintenanceWindow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_maintenance_window_match(f) }, { res, mode => distilled.json_body<DeleteMaintenanceWindowResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1038,6 +1058,7 @@ pub fn delete_ops_item(req: DeleteOpsItemRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteOpsItem", method: "SSM/DeleteOpsItem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ops_item_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1072,6 +1093,7 @@ pub fn delete_ops_metadata(req: DeleteOpsMetadataRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteOpsMetadata", method: "SSM/DeleteOpsMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_ops_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1113,6 +1135,7 @@ pub fn delete_parameter(req: DeleteParameterRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteParameter", method: "SSM/DeleteParameter", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_parameter_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1152,6 +1175,7 @@ pub fn delete_parameters(req: DeleteParametersRequest) -> DeleteParametersResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteParameters", method: "SSM/DeleteParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_parameters_match(f) }, { res, mode => distilled.json_body<DeleteParametersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1184,6 +1208,7 @@ pub fn delete_patch_baseline(req: DeletePatchBaselineRequest) -> DeletePatchBase
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeletePatchBaseline", method: "SSM/DeletePatchBaseline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_patch_baseline_match(f) }, { res, mode => distilled.json_body<DeletePatchBaselineResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1223,6 +1248,7 @@ pub fn delete_resource_data_sync(req: DeleteResourceDataSyncRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteResourceDataSync", method: "SSM/DeleteResourceDataSync", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_data_sync_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1278,6 +1304,7 @@ pub fn delete_resource_policy(req: DeleteResourcePolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeleteResourcePolicy", method: "SSM/DeleteResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_resource_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1317,6 +1344,7 @@ pub fn deregister_default_host_management_configuration(req: DeregisterDefaultHo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeregisterDefaultHostManagementConfiguration", method: "SSM/DeregisterDefaultHostManagementConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_default_host_management_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1356,6 +1384,7 @@ pub fn deregister_managed_instance(req: DeregisterManagedInstanceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeregisterManagedInstance", method: "SSM/DeregisterManagedInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_managed_instance_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1390,6 +1419,7 @@ pub fn deregister_patch_baseline_for_patch_group(req: DeregisterPatchBaselineFor
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeregisterPatchBaselineForPatchGroup", method: "SSM/DeregisterPatchBaselineForPatchGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_patch_baseline_for_patch_group_match(f) }, { res, mode => distilled.json_body<DeregisterPatchBaselineForPatchGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1426,6 +1456,7 @@ pub fn deregister_target_from_maintenance_window(req: DeregisterTargetFromMainte
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeregisterTargetFromMaintenanceWindow", method: "SSM/DeregisterTargetFromMaintenanceWindow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_target_from_maintenance_window_match(f) }, { res, mode => distilled.json_body<DeregisterTargetFromMaintenanceWindowResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1461,6 +1492,7 @@ pub fn deregister_task_from_maintenance_window(req: DeregisterTaskFromMaintenanc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DeregisterTaskFromMaintenanceWindow", method: "SSM/DeregisterTaskFromMaintenanceWindow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_task_from_maintenance_window_match(f) }, { res, mode => distilled.json_body<DeregisterTaskFromMaintenanceWindowResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1499,6 +1531,7 @@ pub fn describe_activations(req: DescribeActivationsRequest) -> DescribeActivati
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeActivations", method: "SSM/DescribeActivations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_activations_match(f) }, { res, mode => distilled.json_body<DescribeActivationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1575,6 +1608,7 @@ pub fn describe_association(req: DescribeAssociationRequest) -> DescribeAssociat
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeAssociation", method: "SSM/DescribeAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Parameters"], []) }
     match move distilled.execute(op, to, call, { f => describe_association_match(f) }, { res, mode => distilled.json_body<DescribeAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1615,6 +1649,7 @@ pub fn describe_association_executions(req: DescribeAssociationExecutionsRequest
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeAssociationExecutions", method: "SSM/DescribeAssociationExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_association_executions_match(f) }, { res, mode => distilled.json_body<DescribeAssociationExecutionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1689,6 +1724,7 @@ pub fn describe_association_execution_targets(req: DescribeAssociationExecutionT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeAssociationExecutionTargets", method: "SSM/DescribeAssociationExecutionTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_association_execution_targets_match(f) }, { res, mode => distilled.json_body<DescribeAssociationExecutionTargetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1762,6 +1798,7 @@ pub fn describe_automation_executions(req: DescribeAutomationExecutionsRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeAutomationExecutions", method: "SSM/DescribeAutomationExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_automation_executions_match(f) }, { res, mode => distilled.json_body<DescribeAutomationExecutionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1839,6 +1876,7 @@ pub fn describe_automation_step_executions(req: DescribeAutomationStepExecutions
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeAutomationStepExecutions", method: "SSM/DescribeAutomationStepExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_automation_step_executions_match(f) }, { res, mode => distilled.json_body<DescribeAutomationStepExecutionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1912,6 +1950,7 @@ pub fn describe_available_patches(req: DescribeAvailablePatchesRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeAvailablePatches", method: "SSM/DescribeAvailablePatches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_available_patches_match(f) }, { res, mode => distilled.json_body<DescribeAvailablePatchesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1981,6 +2020,7 @@ pub fn describe_document(req: DescribeDocumentRequest) -> DescribeDocumentResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeDocument", method: "SSM/DescribeDocument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_document_match(f) }, { res, mode => distilled.json_body<DescribeDocumentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2023,6 +2063,7 @@ pub fn describe_document_permission(req: DescribeDocumentPermissionRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeDocumentPermission", method: "SSM/DescribeDocumentPermission", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_document_permission_match(f) }, { res, mode => distilled.json_body<DescribeDocumentPermissionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2062,6 +2103,7 @@ pub fn describe_effective_instance_associations(req: DescribeEffectiveInstanceAs
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeEffectiveInstanceAssociations", method: "SSM/DescribeEffectiveInstanceAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_effective_instance_associations_match(f) }, { res, mode => distilled.json_body<DescribeEffectiveInstanceAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2135,6 +2177,7 @@ pub fn describe_effective_patches_for_patch_baseline(req: DescribeEffectivePatch
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeEffectivePatchesForPatchBaseline", method: "SSM/DescribeEffectivePatchesForPatchBaseline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_effective_patches_for_patch_baseline_match(f) }, { res, mode => distilled.json_body<DescribeEffectivePatchesForPatchBaselineResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2207,6 +2250,7 @@ pub fn describe_instance_associations_status(req: DescribeInstanceAssociationsSt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeInstanceAssociationsStatus", method: "SSM/DescribeInstanceAssociationsStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_associations_status_match(f) }, { res, mode => distilled.json_body<DescribeInstanceAssociationsStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2289,6 +2333,7 @@ pub fn describe_instance_information(req: DescribeInstanceInformationRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeInstanceInformation", method: "SSM/DescribeInstanceInformation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["IPAddress"], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_information_match(f) }, { res, mode => distilled.json_body<DescribeInstanceInformationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2365,6 +2410,7 @@ pub fn describe_instance_patches(req: DescribeInstancePatchesRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeInstancePatches", method: "SSM/DescribeInstancePatches", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_patches_match(f) }, { res, mode => distilled.json_body<DescribeInstancePatchesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2436,6 +2482,7 @@ pub fn describe_instance_patch_states(req: DescribeInstancePatchStatesRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeInstancePatchStates", method: "SSM/DescribeInstancePatchStates", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["OwnerInformation"], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_patch_states_match(f) }, { res, mode => distilled.json_body<DescribeInstancePatchStatesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2507,6 +2554,7 @@ pub fn describe_instance_patch_states_for_patch_group(req: DescribeInstancePatch
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeInstancePatchStatesForPatchGroup", method: "SSM/DescribeInstancePatchStatesForPatchGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["OwnerInformation"], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_patch_states_for_patch_group_match(f) }, { res, mode => distilled.json_body<DescribeInstancePatchStatesForPatchGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2584,6 +2632,7 @@ pub fn describe_instance_properties(req: DescribeInstancePropertiesRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeInstanceProperties", method: "SSM/DescribeInstanceProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["IPAddress"], []) }
     match move distilled.execute(op, to, call, { f => describe_instance_properties_match(f) }, { res, mode => distilled.json_body<DescribeInstancePropertiesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2660,6 +2709,7 @@ pub fn describe_inventory_deletions(req: DescribeInventoryDeletionsRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeInventoryDeletions", method: "SSM/DescribeInventoryDeletions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_inventory_deletions_match(f) }, { res, mode => distilled.json_body<DescribeInventoryDeletionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2732,6 +2782,7 @@ pub fn describe_maintenance_window_executions(req: DescribeMaintenanceWindowExec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeMaintenanceWindowExecutions", method: "SSM/DescribeMaintenanceWindowExecutions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_maintenance_window_executions_match(f) }, { res, mode => distilled.json_body<DescribeMaintenanceWindowExecutionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2803,6 +2854,7 @@ pub fn describe_maintenance_window_execution_task_invocations(req: DescribeMaint
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeMaintenanceWindowExecutionTaskInvocations", method: "SSM/DescribeMaintenanceWindowExecutionTaskInvocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["OwnerInformation", "Parameters"], []) }
     match move distilled.execute(op, to, call, { f => describe_maintenance_window_execution_task_invocations_match(f) }, { res, mode => distilled.json_body<DescribeMaintenanceWindowExecutionTaskInvocationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2873,6 +2925,7 @@ pub fn describe_maintenance_window_execution_tasks(req: DescribeMaintenanceWindo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeMaintenanceWindowExecutionTasks", method: "SSM/DescribeMaintenanceWindowExecutionTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_maintenance_window_execution_tasks_match(f) }, { res, mode => distilled.json_body<DescribeMaintenanceWindowExecutionTasksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2941,6 +2994,7 @@ pub fn describe_maintenance_windows(req: DescribeMaintenanceWindowsRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeMaintenanceWindows", method: "SSM/DescribeMaintenanceWindows", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => describe_maintenance_windows_match(f) }, { res, mode => distilled.json_body<DescribeMaintenanceWindowsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3012,6 +3066,7 @@ pub fn describe_maintenance_window_schedule(req: DescribeMaintenanceWindowSchedu
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeMaintenanceWindowSchedule", method: "SSM/DescribeMaintenanceWindowSchedule", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_maintenance_window_schedule_match(f) }, { res, mode => distilled.json_body<DescribeMaintenanceWindowScheduleResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3082,6 +3137,7 @@ pub fn describe_maintenance_windows_for_target(req: DescribeMaintenanceWindowsFo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeMaintenanceWindowsForTarget", method: "SSM/DescribeMaintenanceWindowsForTarget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_maintenance_windows_for_target_match(f) }, { res, mode => distilled.json_body<DescribeMaintenanceWindowsForTargetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3151,6 +3207,7 @@ pub fn describe_maintenance_window_targets(req: DescribeMaintenanceWindowTargets
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeMaintenanceWindowTargets", method: "SSM/DescribeMaintenanceWindowTargets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "OwnerInformation"], []) }
     match move distilled.execute(op, to, call, { f => describe_maintenance_window_targets_match(f) }, { res, mode => distilled.json_body<DescribeMaintenanceWindowTargetsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3225,6 +3282,7 @@ pub fn describe_maintenance_window_tasks(req: DescribeMaintenanceWindowTasksRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeMaintenanceWindowTasks", method: "SSM/DescribeMaintenanceWindowTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "TaskParameters"], []) }
     match move distilled.execute(op, to, call, { f => describe_maintenance_window_tasks_match(f) }, { res, mode => distilled.json_body<DescribeMaintenanceWindowTasksResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3302,6 +3360,7 @@ pub fn describe_ops_items(req: DescribeOpsItemsRequest) -> DescribeOpsItemsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeOpsItems", method: "SSM/DescribeOpsItems", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_ops_items_match(f) }, { res, mode => distilled.json_body<DescribeOpsItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3390,6 +3449,7 @@ pub fn describe_parameters(req: DescribeParametersRequest) -> DescribeParameters
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeParameters", method: "SSM/DescribeParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_parameters_match(f) }, { res, mode => distilled.json_body<DescribeParametersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3443,6 +3503,7 @@ pub fn describe_patch_baselines(req: DescribePatchBaselinesRequest) -> DescribeP
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribePatchBaselines", method: "SSM/DescribePatchBaselines", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_patch_baselines_match(f) }, { res, mode => distilled.json_body<DescribePatchBaselinesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3510,6 +3571,7 @@ pub fn describe_patch_groups(req: DescribePatchGroupsRequest) -> DescribePatchGr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribePatchGroups", method: "SSM/DescribePatchGroups", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_patch_groups_match(f) }, { res, mode => distilled.json_body<DescribePatchGroupsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3576,6 +3638,7 @@ pub fn describe_patch_group_state(req: DescribePatchGroupStateRequest) -> Descri
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribePatchGroupState", method: "SSM/DescribePatchGroupState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_patch_group_state_match(f) }, { res, mode => distilled.json_body<DescribePatchGroupStateResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3633,6 +3696,7 @@ pub fn describe_patch_properties(req: DescribePatchPropertiesRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribePatchProperties", method: "SSM/DescribePatchProperties", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_patch_properties_match(f) }, { res, mode => distilled.json_body<DescribePatchPropertiesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3704,6 +3768,7 @@ pub fn describe_sessions(req: DescribeSessionsRequest) -> DescribeSessionsRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DescribeSessions", method: "SSM/DescribeSessions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_sessions_match(f) }, { res, mode => distilled.json_body<DescribeSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3778,6 +3843,7 @@ pub fn disassociate_ops_item_related_item(req: DisassociateOpsItemRelatedItemReq
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.DisassociateOpsItemRelatedItem", method: "SSM/DisassociateOpsItemRelatedItem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_ops_item_related_item_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3817,6 +3883,7 @@ pub fn get_access_token(req: GetAccessTokenRequest) -> GetAccessTokenResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetAccessToken", method: "SSM/GetAccessToken", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["SecretAccessKey", "SessionToken"], []) }
     match move distilled.execute(op, to, call, { f => get_access_token_match(f) }, { res, mode => distilled.json_body<GetAccessTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3854,6 +3921,7 @@ pub fn get_automation_execution(req: GetAutomationExecutionRequest) -> GetAutoma
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetAutomationExecution", method: "SSM/GetAutomationExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_automation_execution_match(f) }, { res, mode => distilled.json_body<GetAutomationExecutionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3901,6 +3969,7 @@ pub fn get_calendar_state(req: GetCalendarStateRequest) -> GetCalendarStateRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetCalendarState", method: "SSM/GetCalendarState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_calendar_state_match(f) }, { res, mode => distilled.json_body<GetCalendarStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3936,6 +4005,7 @@ pub fn get_cloud_connector(req: GetCloudConnectorRequest) -> GetCloudConnectorRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetCloudConnector", method: "SSM/GetCloudConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_cloud_connector_match(f) }, { res, mode => distilled.json_body<GetCloudConnectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3982,6 +4052,7 @@ pub fn get_command_invocation(req: GetCommandInvocationRequest) -> GetCommandInv
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetCommandInvocation", method: "SSM/GetCommandInvocation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_command_invocation_match(f) }, { res, mode => distilled.json_body<GetCommandInvocationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4018,6 +4089,7 @@ pub fn get_connection_status(req: GetConnectionStatusRequest) -> GetConnectionSt
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetConnectionStatus", method: "SSM/GetConnectionStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_connection_status_match(f) }, { res, mode => distilled.json_body<GetConnectionStatusResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4052,6 +4124,7 @@ pub fn get_default_patch_baseline(req: GetDefaultPatchBaselineRequest) -> GetDef
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetDefaultPatchBaseline", method: "SSM/GetDefaultPatchBaseline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_default_patch_baseline_match(f) }, { res, mode => distilled.json_body<GetDefaultPatchBaselineResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4096,6 +4169,7 @@ pub fn get_deployable_patch_snapshot_for_instance(req: GetDeployablePatchSnapsho
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetDeployablePatchSnapshotForInstance", method: "SSM/GetDeployablePatchSnapshotForInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Configuration"], [], []) }
     match move distilled.execute(op, to, call, { f => get_deployable_patch_snapshot_for_instance_match(f) }, { res, mode => distilled.json_body<GetDeployablePatchSnapshotForInstanceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4135,6 +4209,7 @@ pub fn get_document(req: GetDocumentRequest) -> GetDocumentResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetDocument", method: "SSM/GetDocument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_document_match(f) }, { res, mode => distilled.json_body<GetDocumentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4170,6 +4245,7 @@ pub fn get_execution_preview(req: GetExecutionPreviewRequest) -> GetExecutionPre
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetExecutionPreview", method: "SSM/GetExecutionPreview", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_execution_preview_match(f) }, { res, mode => distilled.json_body<GetExecutionPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4217,6 +4293,7 @@ pub fn get_inventory(req: GetInventoryRequest) -> GetInventoryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetInventory", method: "SSM/GetInventory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inventory_match(f) }, { res, mode => distilled.json_body<GetInventoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4296,6 +4373,7 @@ pub fn get_inventory_schema(req: GetInventorySchemaRequest) -> GetInventorySchem
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetInventorySchema", method: "SSM/GetInventorySchema", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_inventory_schema_match(f) }, { res, mode => distilled.json_body<GetInventorySchemaResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4364,6 +4442,7 @@ pub fn get_maintenance_window(req: GetMaintenanceWindowRequest) -> GetMaintenanc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetMaintenanceWindow", method: "SSM/GetMaintenanceWindow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => get_maintenance_window_match(f) }, { res, mode => distilled.json_body<GetMaintenanceWindowResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4397,6 +4476,7 @@ pub fn get_maintenance_window_execution(req: GetMaintenanceWindowExecutionReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetMaintenanceWindowExecution", method: "SSM/GetMaintenanceWindowExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_maintenance_window_execution_match(f) }, { res, mode => distilled.json_body<GetMaintenanceWindowExecutionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4432,6 +4512,7 @@ pub fn get_maintenance_window_execution_task(req: GetMaintenanceWindowExecutionT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetMaintenanceWindowExecutionTask", method: "SSM/GetMaintenanceWindowExecutionTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["TaskParameters"], []) }
     match move distilled.execute(op, to, call, { f => get_maintenance_window_execution_task_match(f) }, { res, mode => distilled.json_body<GetMaintenanceWindowExecutionTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4467,6 +4548,7 @@ pub fn get_maintenance_window_execution_task_invocation(req: GetMaintenanceWindo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetMaintenanceWindowExecutionTaskInvocation", method: "SSM/GetMaintenanceWindowExecutionTaskInvocation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["OwnerInformation", "Parameters"], []) }
     match move distilled.execute(op, to, call, { f => get_maintenance_window_execution_task_invocation_match(f) }, { res, mode => distilled.json_body<GetMaintenanceWindowExecutionTaskInvocationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4506,6 +4588,7 @@ pub fn get_maintenance_window_task(req: GetMaintenanceWindowTaskRequest) -> GetM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetMaintenanceWindowTask", method: "SSM/GetMaintenanceWindowTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Description", "Input", "Parameters", "Payload", "TaskParameters"], []) }
     match move distilled.execute(op, to, call, { f => get_maintenance_window_task_match(f) }, { res, mode => distilled.json_body<GetMaintenanceWindowTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4550,6 +4633,7 @@ pub fn get_ops_item(req: GetOpsItemRequest) -> GetOpsItemResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetOpsItem", method: "SSM/GetOpsItem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ops_item_match(f) }, { res, mode => distilled.json_body<GetOpsItemResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4587,6 +4671,7 @@ pub fn get_ops_metadata(req: GetOpsMetadataRequest) -> GetOpsMetadataResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetOpsMetadata", method: "SSM/GetOpsMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ops_metadata_match(f) }, { res, mode => distilled.json_body<GetOpsMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4636,6 +4721,7 @@ pub fn get_ops_summary(req: GetOpsSummaryRequest) -> GetOpsSummaryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetOpsSummary", method: "SSM/GetOpsSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_ops_summary_match(f) }, { res, mode => distilled.json_body<GetOpsSummaryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4733,6 +4819,7 @@ pub fn get_parameter(req: GetParameterRequest) -> GetParameterResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetParameter", method: "SSM/GetParameter", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => get_parameter_match(f) }, { res, mode => distilled.json_body<GetParameterResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4788,6 +4875,7 @@ pub fn get_parameter_history(req: GetParameterHistoryRequest) -> GetParameterHis
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetParameterHistory", method: "SSM/GetParameterHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => get_parameter_history_match(f) }, { res, mode => distilled.json_body<GetParameterHistoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4864,6 +4952,7 @@ pub fn get_parameters(req: GetParametersRequest) -> GetParametersResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetParameters", method: "SSM/GetParameters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => get_parameters_match(f) }, { res, mode => distilled.json_body<GetParametersResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4927,6 +5016,7 @@ pub fn get_parameters_by_path(req: GetParametersByPathRequest) -> GetParametersB
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetParametersByPath", method: "SSM/GetParametersByPath", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Value"], []) }
     match move distilled.execute(op, to, call, { f => get_parameters_by_path_match(f) }, { res, mode => distilled.json_body<GetParametersByPathResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4981,6 +5071,7 @@ pub fn get_patch_baseline(req: GetPatchBaselineRequest) -> GetPatchBaselineResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetPatchBaseline", method: "SSM/GetPatchBaseline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Configuration"], []) }
     match move distilled.execute(op, to, call, { f => get_patch_baseline_match(f) }, { res, mode => distilled.json_body<GetPatchBaselineResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5015,6 +5106,7 @@ pub fn get_patch_baseline_for_patch_group(req: GetPatchBaselineForPatchGroupRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetPatchBaselineForPatchGroup", method: "SSM/GetPatchBaselineForPatchGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_patch_baseline_for_patch_group_match(f) }, { res, mode => distilled.json_body<GetPatchBaselineForPatchGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5050,6 +5142,7 @@ pub fn get_resource_policies(req: GetResourcePoliciesRequest) -> GetResourcePoli
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetResourcePolicies", method: "SSM/GetResourcePolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_resource_policies_match(f) }, { res, mode => distilled.json_body<GetResourcePoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5130,6 +5223,7 @@ pub fn get_service_setting(req: GetServiceSettingRequest) -> GetServiceSettingRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.GetServiceSetting", method: "SSM/GetServiceSetting", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_service_setting_match(f) }, { res, mode => distilled.json_body<GetServiceSettingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5187,6 +5281,7 @@ pub fn label_parameter_version(req: LabelParameterVersionRequest) -> LabelParame
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.LabelParameterVersion", method: "SSM/LabelParameterVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => label_parameter_version_match(f) }, { res, mode => distilled.json_body<LabelParameterVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5228,6 +5323,7 @@ pub fn list_associations(req: ListAssociationsRequest) -> ListAssociationsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListAssociations", method: "SSM/ListAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_associations_match(f) }, { res, mode => distilled.json_body<ListAssociationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5298,6 +5394,7 @@ pub fn list_association_versions(req: ListAssociationVersionsRequest) -> ListAss
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListAssociationVersions", method: "SSM/ListAssociationVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Parameters"], []) }
     match move distilled.execute(op, to, call, { f => list_association_versions_match(f) }, { res, mode => distilled.json_body<ListAssociationVersionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5368,6 +5465,7 @@ pub fn list_cloud_connectors(req: ListCloudConnectorsRequest) -> ListCloudConnec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListCloudConnectors", method: "SSM/ListCloudConnectors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_cloud_connectors_match(f) }, { res, mode => distilled.json_body<ListCloudConnectorsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5446,6 +5544,7 @@ pub fn list_command_invocations(req: ListCommandInvocationsRequest) -> ListComma
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListCommandInvocations", method: "SSM/ListCommandInvocations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_command_invocations_match(f) }, { res, mode => distilled.json_body<ListCommandInvocationsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5523,6 +5622,7 @@ pub fn list_commands(req: ListCommandsRequest) -> ListCommandsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListCommands", method: "SSM/ListCommands", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Parameters"], []) }
     match move distilled.execute(op, to, call, { f => list_commands_match(f) }, { res, mode => distilled.json_body<ListCommandsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5602,6 +5702,7 @@ pub fn list_compliance_items(req: ListComplianceItemsRequest) -> ListComplianceI
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListComplianceItems", method: "SSM/ListComplianceItems", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_compliance_items_match(f) }, { res, mode => distilled.json_body<ListComplianceItemsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5677,6 +5778,7 @@ pub fn list_compliance_summaries(req: ListComplianceSummariesRequest) -> ListCom
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListComplianceSummaries", method: "SSM/ListComplianceSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_compliance_summaries_match(f) }, { res, mode => distilled.json_body<ListComplianceSummariesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5756,6 +5858,7 @@ pub fn list_document_metadata_history(req: ListDocumentMetadataHistoryRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListDocumentMetadataHistory", method: "SSM/ListDocumentMetadataHistory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_document_metadata_history_match(f) }, { res, mode => distilled.json_body<ListDocumentMetadataHistoryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5796,6 +5899,7 @@ pub fn list_documents(req: ListDocumentsRequest) -> ListDocumentsResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListDocuments", method: "SSM/ListDocuments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_documents_match(f) }, { res, mode => distilled.json_body<ListDocumentsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5867,6 +5971,7 @@ pub fn list_document_versions(req: ListDocumentVersionsRequest) -> ListDocumentV
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListDocumentVersions", method: "SSM/ListDocumentVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_document_versions_match(f) }, { res, mode => distilled.json_body<ListDocumentVersionsResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5943,6 +6048,7 @@ pub fn list_inventory_entries(req: ListInventoryEntriesRequest) -> ListInventory
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListInventoryEntries", method: "SSM/ListInventoryEntries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_inventory_entries_match(f) }, { res, mode => distilled.json_body<ListInventoryEntriesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5987,6 +6093,7 @@ pub fn list_nodes(req: ListNodesRequest) -> ListNodesResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListNodes", method: "SSM/ListNodes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["IpAddress"], []) }
     match move distilled.execute(op, to, call, { f => list_nodes_match(f) }, { res, mode => distilled.json_body<ListNodesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6069,6 +6176,7 @@ pub fn list_nodes_summary(req: ListNodesSummaryRequest) -> ListNodesSummaryResul
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListNodesSummary", method: "SSM/ListNodesSummary", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_nodes_summary_match(f) }, { res, mode => distilled.json_body<ListNodesSummaryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6146,6 +6254,7 @@ pub fn list_ops_item_events(req: ListOpsItemEventsRequest) -> ListOpsItemEventsR
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListOpsItemEvents", method: "SSM/ListOpsItemEvents", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ops_item_events_match(f) }, { res, mode => distilled.json_body<ListOpsItemEventsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6219,6 +6328,7 @@ pub fn list_ops_item_related_items(req: ListOpsItemRelatedItemsRequest) -> ListO
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListOpsItemRelatedItems", method: "SSM/ListOpsItemRelatedItems", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ops_item_related_items_match(f) }, { res, mode => distilled.json_body<ListOpsItemRelatedItemsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6289,6 +6399,7 @@ pub fn list_ops_metadata(req: ListOpsMetadataRequest) -> ListOpsMetadataResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListOpsMetadata", method: "SSM/ListOpsMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_ops_metadata_match(f) }, { res, mode => distilled.json_body<ListOpsMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6361,6 +6472,7 @@ pub fn list_resource_compliance_summaries(req: ListResourceComplianceSummariesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListResourceComplianceSummaries", method: "SSM/ListResourceComplianceSummaries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_compliance_summaries_match(f) }, { res, mode => distilled.json_body<ListResourceComplianceSummariesResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6440,6 +6552,7 @@ pub fn list_resource_data_sync(req: ListResourceDataSyncRequest) -> ListResource
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListResourceDataSync", method: "SSM/ListResourceDataSync", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_resource_data_sync_match(f) }, { res, mode => distilled.json_body<ListResourceDataSyncResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6511,6 +6624,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ListTagsForResource", method: "SSM/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6555,6 +6669,7 @@ pub fn modify_document_permission(req: ModifyDocumentPermissionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ModifyDocumentPermission", method: "SSM/ModifyDocumentPermission", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => modify_document_permission_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6630,6 +6745,7 @@ pub fn put_compliance_items(req: PutComplianceItemsRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.PutComplianceItems", method: "SSM/PutComplianceItems", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_compliance_items_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6690,6 +6806,7 @@ pub fn put_inventory(req: PutInventoryRequest) -> PutInventoryResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.PutInventory", method: "SSM/PutInventory", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_inventory_match(f) }, { res, mode => distilled.json_body<PutInventoryResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6769,6 +6886,7 @@ pub fn put_parameter(req: PutParameterRequest) -> PutParameterResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.PutParameter", method: "SSM/PutParameter", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Value"], [], []) }
     match move distilled.execute(op, to, call, { f => put_parameter_match(f) }, { res, mode => distilled.json_body<PutParameterResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6866,6 +6984,7 @@ pub fn put_resource_policy(req: PutResourcePolicyRequest) -> PutResourcePolicyRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.PutResourcePolicy", method: "SSM/PutResourcePolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_resource_policy_match(f) }, { res, mode => distilled.json_body<PutResourcePolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6916,6 +7035,7 @@ pub fn register_default_host_management_configuration(req: RegisterDefaultHostMa
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.RegisterDefaultHostManagementConfiguration", method: "SSM/RegisterDefaultHostManagementConfiguration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_default_host_management_configuration_match(f) }, { res, mode => distilled.json_body<RegisterDefaultHostManagementConfigurationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6953,6 +7073,7 @@ pub fn register_default_patch_baseline(req: RegisterDefaultPatchBaselineRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.RegisterDefaultPatchBaseline", method: "SSM/RegisterDefaultPatchBaseline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_default_patch_baseline_match(f) }, { res, mode => distilled.json_body<RegisterDefaultPatchBaselineResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -6991,6 +7112,7 @@ pub fn register_patch_baseline_for_patch_group(req: RegisterPatchBaselineForPatc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.RegisterPatchBaselineForPatchGroup", method: "SSM/RegisterPatchBaselineForPatchGroup", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_patch_baseline_for_patch_group_match(f) }, { res, mode => distilled.json_body<RegisterPatchBaselineForPatchGroupResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7036,6 +7158,7 @@ pub fn register_target_with_maintenance_window(req: RegisterTargetWithMaintenanc
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.RegisterTargetWithMaintenanceWindow", method: "SSM/RegisterTargetWithMaintenanceWindow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "OwnerInformation"], [], []) }
     match move distilled.execute(op, to, call, { f => register_target_with_maintenance_window_match(f) }, { res, mode => distilled.json_body<RegisterTargetWithMaintenanceWindowResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7090,6 +7213,7 @@ pub fn register_task_with_maintenance_window(req: RegisterTaskWithMaintenanceWin
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.RegisterTaskWithMaintenanceWindow", method: "SSM/RegisterTaskWithMaintenanceWindow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Input", "Parameters", "Payload", "TaskParameters"], [], []) }
     match move distilled.execute(op, to, call, { f => register_task_with_maintenance_window_match(f) }, { res, mode => distilled.json_body<RegisterTaskWithMaintenanceWindowResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7130,6 +7254,7 @@ pub fn remove_tags_from_resource(req: RemoveTagsFromResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.RemoveTagsFromResource", method: "SSM/RemoveTagsFromResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => remove_tags_from_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7178,6 +7303,7 @@ pub fn reset_service_setting(req: ResetServiceSettingRequest) -> ResetServiceSet
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ResetServiceSetting", method: "SSM/ResetServiceSetting", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => reset_service_setting_match(f) }, { res, mode => distilled.json_body<ResetServiceSettingResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7215,6 +7341,7 @@ pub fn resume_session(req: ResumeSessionRequest) -> ResumeSessionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ResumeSession", method: "SSM/ResumeSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => resume_session_match(f) }, { res, mode => distilled.json_body<ResumeSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7254,6 +7381,7 @@ pub fn send_automation_signal(req: SendAutomationSignalRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.SendAutomationSignal", method: "SSM/SendAutomationSignal", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_automation_signal_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7315,6 +7443,7 @@ pub fn send_command(req: SendCommandRequest) -> SendCommandResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.SendCommand", method: "SSM/SendCommand", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Parameters"], ["Parameters"], []) }
     match move distilled.execute(op, to, call, { f => send_command_match(f) }, { res, mode => distilled.json_body<SendCommandResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7363,6 +7492,7 @@ pub fn start_access_request(req: StartAccessRequestRequest) -> StartAccessReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.StartAccessRequest", method: "SSM/StartAccessRequest", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_access_request_match(f) }, { res, mode => distilled.json_body<StartAccessRequestResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7401,6 +7531,7 @@ pub fn start_associations_once(req: StartAssociationsOnceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.StartAssociationsOnce", method: "SSM/StartAssociationsOnce", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_associations_once_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7456,6 +7587,7 @@ pub fn start_automation_execution(req: StartAutomationExecutionRequest) -> Start
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.StartAutomationExecution", method: "SSM/StartAutomationExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_automation_execution_match(f) }, { res, mode => distilled.json_body<StartAutomationExecutionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7522,6 +7654,7 @@ pub fn start_change_request_execution(req: StartChangeRequestExecutionRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.StartChangeRequestExecution", method: "SSM/StartChangeRequestExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_change_request_execution_match(f) }, { res, mode => distilled.json_body<StartChangeRequestExecutionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7564,6 +7697,7 @@ pub fn start_execution_preview(req: StartExecutionPreviewRequest) -> StartExecut
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.StartExecutionPreview", method: "SSM/StartExecutionPreview", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_execution_preview_match(f) }, { res, mode => distilled.json_body<StartExecutionPreviewResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7610,6 +7744,7 @@ pub fn start_session(req: StartSessionRequest) -> StartSessionResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.StartSession", method: "SSM/StartSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_session_match(f) }, { res, mode => distilled.json_body<StartSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7647,6 +7782,7 @@ pub fn stop_automation_execution(req: StopAutomationExecutionRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.StopAutomationExecution", method: "SSM/StopAutomationExecution", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_automation_execution_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7681,6 +7817,7 @@ pub fn terminate_session(req: TerminateSessionRequest) -> TerminateSessionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.TerminateSession", method: "SSM/TerminateSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_session_match(f) }, { res, mode => distilled.json_body<TerminateSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7720,6 +7857,7 @@ pub fn unlabel_parameter_version(req: UnlabelParameterVersionRequest) -> Unlabel
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UnlabelParameterVersion", method: "SSM/UnlabelParameterVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => unlabel_parameter_version_match(f) }, { res, mode => distilled.json_body<UnlabelParameterVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7802,6 +7940,7 @@ pub fn update_association(req: UpdateAssociationRequest) -> UpdateAssociationRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateAssociation", method: "SSM/UpdateAssociation", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Parameters"], ["Parameters"], []) }
     match move distilled.execute(op, to, call, { f => update_association_match(f) }, { res, mode => distilled.json_body<UpdateAssociationResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7856,6 +7995,7 @@ pub fn update_association_status(req: UpdateAssociationStatusRequest) -> UpdateA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateAssociationStatus", method: "SSM/UpdateAssociationStatus", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Parameters"], []) }
     match move distilled.execute(op, to, call, { f => update_association_status_match(f) }, { res, mode => distilled.json_body<UpdateAssociationStatusResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7898,6 +8038,7 @@ pub fn update_cloud_connector(req: UpdateCloudConnectorRequest) -> UpdateCloudCo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateCloudConnector", method: "SSM/UpdateCloudConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cloud_connector_match(f) }, { res, mode => distilled.json_body<UpdateCloudConnectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7949,6 +8090,7 @@ pub fn update_document(req: UpdateDocumentRequest) -> UpdateDocumentResult
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateDocument", method: "SSM/UpdateDocument", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_document_match(f) }, { res, mode => distilled.json_body<UpdateDocumentResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -7995,6 +8137,7 @@ pub fn update_document_default_version(req: UpdateDocumentDefaultVersionRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateDocumentDefaultVersion", method: "SSM/UpdateDocumentDefaultVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_document_default_version_match(f) }, { res, mode => distilled.json_body<UpdateDocumentDefaultVersionResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8041,6 +8184,7 @@ pub fn update_document_metadata(req: UpdateDocumentMetadataRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateDocumentMetadata", method: "SSM/UpdateDocumentMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_document_metadata_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8095,6 +8239,7 @@ pub fn update_maintenance_window(req: UpdateMaintenanceWindowRequest) -> UpdateM
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateMaintenanceWindow", method: "SSM/UpdateMaintenanceWindow", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description"], ["Description"], []) }
     match move distilled.execute(op, to, call, { f => update_maintenance_window_match(f) }, { res, mode => distilled.json_body<UpdateMaintenanceWindowResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8139,6 +8284,7 @@ pub fn update_maintenance_window_target(req: UpdateMaintenanceWindowTargetReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateMaintenanceWindowTarget", method: "SSM/UpdateMaintenanceWindowTarget", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "OwnerInformation"], ["Description", "OwnerInformation"], []) }
     match move distilled.execute(op, to, call, { f => update_maintenance_window_target_match(f) }, { res, mode => distilled.json_body<UpdateMaintenanceWindowTargetResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8211,6 +8357,7 @@ pub fn update_maintenance_window_task(req: UpdateMaintenanceWindowTaskRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateMaintenanceWindowTask", method: "SSM/UpdateMaintenanceWindowTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Description", "Input", "Parameters", "Payload", "TaskParameters"], ["Description", "Input", "Parameters", "Payload", "TaskParameters"], []) }
     match move distilled.execute(op, to, call, { f => update_maintenance_window_task_match(f) }, { res, mode => distilled.json_body<UpdateMaintenanceWindowTaskResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8247,6 +8394,7 @@ pub fn update_managed_instance_role(req: UpdateManagedInstanceRoleRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateManagedInstanceRole", method: "SSM/UpdateManagedInstanceRole", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_managed_instance_role_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8309,6 +8457,7 @@ pub fn update_ops_item(req: UpdateOpsItemRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateOpsItem", method: "SSM/UpdateOpsItem", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ops_item_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8353,6 +8502,7 @@ pub fn update_ops_metadata(req: UpdateOpsMetadataRequest) -> UpdateOpsMetadataRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateOpsMetadata", method: "SSM/UpdateOpsMetadata", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_ops_metadata_match(f) }, { res, mode => distilled.json_body<UpdateOpsMetadataResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8404,6 +8554,7 @@ pub fn update_patch_baseline(req: UpdatePatchBaselineRequest) -> UpdatePatchBase
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdatePatchBaseline", method: "SSM/UpdatePatchBaseline", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["Configuration"], ["Configuration"], []) }
     match move distilled.execute(op, to, call, { f => update_patch_baseline_match(f) }, { res, mode => distilled.json_body<UpdatePatchBaselineResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8449,6 +8600,7 @@ pub fn update_resource_data_sync(req: UpdateResourceDataSyncRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateResourceDataSync", method: "SSM/UpdateResourceDataSync", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_resource_data_sync_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8497,6 +8649,7 @@ pub fn update_service_setting(req: UpdateServiceSettingRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.UpdateServiceSetting", method: "SSM/UpdateServiceSetting", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_setting_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -8533,6 +8686,7 @@ pub fn validate_cloud_connector(req: ValidateCloudConnectorRequest) -> ValidateC
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "SSM.ValidateCloudConnector", method: "SSM/ValidateCloudConnector", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_cloud_connector_match(f) }, { res, mode => distilled.json_body<ValidateCloudConnectorResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

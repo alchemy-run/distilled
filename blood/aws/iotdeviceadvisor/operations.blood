@@ -36,6 +36,7 @@ pub fn create_suite_definition(req: CreateSuiteDefinitionRequest) -> CreateSuite
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.CreateSuiteDefinition", method: "IotDeviceAdvisor/CreateSuiteDefinition", system: "aws-api", attributes: [("url.template", .Str("/suiteDefinitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_suite_definition_match(f) }, { res, mode => distilled.json_body<CreateSuiteDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -66,6 +67,7 @@ pub fn delete_suite_definition(req: DeleteSuiteDefinitionRequest) -> ()
     distilled.push_label(mut target, "suiteDefinitionId", req.suite_definition_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.DeleteSuiteDefinition", method: "IotDeviceAdvisor/DeleteSuiteDefinition", system: "aws-api", attributes: [("url.template", .Str("/suiteDefinitions/{suiteDefinitionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("suiteDefinitionId", distilled.to_value(req.suite_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_suite_definition_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +109,7 @@ pub fn get_endpoint(req: GetEndpointRequest) -> GetEndpointResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.GetEndpoint", method: "IotDeviceAdvisor/GetEndpoint", system: "aws-api", attributes: [("url.template", .Str("/endpoint"))] })
+    if distilled.Telemetry.verbose() { op.tell([("thingArn", distilled.told(req.thing_arn)), ("certificateArn", distilled.told(req.certificate_arn)), ("deviceRoleArn", distilled.told(req.device_role_arn)), ("authenticationMethod", distilled.told(req.authentication_method))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_endpoint_match(f) }, { res, mode => distilled.json_body<GetEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +147,7 @@ pub fn get_suite_definition(req: GetSuiteDefinitionRequest) -> GetSuiteDefinitio
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.GetSuiteDefinition", method: "IotDeviceAdvisor/GetSuiteDefinition", system: "aws-api", attributes: [("url.template", .Str("/suiteDefinitions/{suiteDefinitionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("suiteDefinitionId", distilled.to_value(req.suite_definition_id)), ("suiteDefinitionVersion", distilled.told(req.suite_definition_version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_suite_definition_match(f) }, { res, mode => distilled.json_body<GetSuiteDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -180,6 +184,7 @@ pub fn get_suite_run(req: GetSuiteRunRequest) -> GetSuiteRunResponse
     distilled.push_label(mut target, "suiteRunId", req.suite_run_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.GetSuiteRun", method: "IotDeviceAdvisor/GetSuiteRun", system: "aws-api", attributes: [("url.template", .Str("/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("suiteDefinitionId", distilled.to_value(req.suite_definition_id)), ("suiteRunId", distilled.to_value(req.suite_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_suite_run_match(f) }, { res, mode => distilled.json_body<GetSuiteRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -217,6 +222,7 @@ pub fn get_suite_run_report(req: GetSuiteRunReportRequest) -> GetSuiteRunReportR
     target.push("/report")
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.GetSuiteRunReport", method: "IotDeviceAdvisor/GetSuiteRunReport", system: "aws-api", attributes: [("url.template", .Str("/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}/report"))] })
+    if distilled.Telemetry.verbose() { op.tell([("suiteDefinitionId", distilled.to_value(req.suite_definition_id)), ("suiteRunId", distilled.to_value(req.suite_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_suite_run_report_match(f) }, { res, mode => distilled.json_body<GetSuiteRunReportResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -254,6 +260,7 @@ pub fn list_suite_definitions(req: ListSuiteDefinitionsRequest) -> ListSuiteDefi
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.ListSuiteDefinitions", method: "IotDeviceAdvisor/ListSuiteDefinitions", system: "aws-api", attributes: [("url.template", .Str("/suiteDefinitions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_suite_definitions_match(f) }, { res, mode => distilled.json_body<ListSuiteDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -313,6 +320,7 @@ pub fn list_suite_runs(req: ListSuiteRunsRequest) -> ListSuiteRunsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.ListSuiteRuns", method: "IotDeviceAdvisor/ListSuiteRuns", system: "aws-api", attributes: [("url.template", .Str("/suiteRuns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("suiteDefinitionId", distilled.told(req.suite_definition_id)), ("suiteDefinitionVersion", distilled.told(req.suite_definition_version)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_suite_runs_match(f) }, { res, mode => distilled.json_body<ListSuiteRunsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -362,6 +370,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.ListTagsForResource", method: "IotDeviceAdvisor/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -402,6 +411,7 @@ pub fn start_suite_run(req: StartSuiteRunRequest) -> StartSuiteRunResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.StartSuiteRun", method: "IotDeviceAdvisor/StartSuiteRun", system: "aws-api", attributes: [("url.template", .Str("/suiteDefinitions/{suiteDefinitionId}/suiteRuns"))] })
+    if distilled.Telemetry.verbose() { op.tell([("suiteDefinitionId", distilled.to_value(req.suite_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_suite_run_match(f) }, { res, mode => distilled.json_body<StartSuiteRunResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -439,6 +449,7 @@ pub fn stop_suite_run(req: StopSuiteRunRequest) -> ()
     target.push("/stop")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.StopSuiteRun", method: "IotDeviceAdvisor/StopSuiteRun", system: "aws-api", attributes: [("url.template", .Str("/suiteDefinitions/{suiteDefinitionId}/suiteRuns/{suiteRunId}/stop"))] })
+    if distilled.Telemetry.verbose() { op.tell([("suiteDefinitionId", distilled.to_value(req.suite_definition_id)), ("suiteRunId", distilled.to_value(req.suite_run_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_suite_run_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -479,6 +490,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.TagResource", method: "IotDeviceAdvisor/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -513,6 +525,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.UntagResource", method: "IotDeviceAdvisor/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +563,7 @@ pub fn update_suite_definition(req: UpdateSuiteDefinitionRequest) -> UpdateSuite
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "IotDeviceAdvisor.UpdateSuiteDefinition", method: "IotDeviceAdvisor/UpdateSuiteDefinition", system: "aws-api", attributes: [("url.template", .Str("/suiteDefinitions/{suiteDefinitionId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("suiteDefinitionId", distilled.to_value(req.suite_definition_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_suite_definition_match(f) }, { res, mode => distilled.json_body<UpdateSuiteDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

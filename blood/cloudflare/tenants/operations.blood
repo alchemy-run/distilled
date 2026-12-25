@@ -45,6 +45,7 @@ pub fn list_accounts(req: ListAccountsRequest) -> Option<Vec<LegacyAccount>>
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Cloudflare.ListAccounts", method: "Tenants/ListAccounts", system: "cloudflare-api", attributes: [("url.template", .Str("/tenants/{tenant_id}/accounts")), ("cloudflare.tenant_id", .Str(req.tenant_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("tenant_id", distilled.to_value(req.tenant_id)), ("status", distilled.told(req.status)), ("order_by", distilled.told(req.order_by)), ("direction", distilled.told(req.direction)), ("include_total", distilled.told(req.include_total)), ("page_token", distilled.told(req.page_token)), ("page_size", distilled.told(req.page_size)), ("account_pubname", distilled.told(req.account_pubname)), ("name", distilled.told(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cloudflare.api_match(f) }, { res, mode => distilled.json_body<Option<Vec<LegacyAccount>>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail cloudflare.api_error(found.id, failure)

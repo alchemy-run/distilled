@@ -40,6 +40,7 @@ pub fn associate_gateway_with_cluster(req: AssociateGatewayWithClusterRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.AssociateGatewayWithCluster", method: "ECS/AssociateGatewayWithCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_gateway_with_cluster_match(f) }, { res, mode => distilled.json_body<AssociateGatewayWithClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -93,6 +94,7 @@ pub fn continue_service_deployment(req: ContinueServiceDeploymentRequest) -> Con
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ContinueServiceDeployment", method: "ECS/ContinueServiceDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => continue_service_deployment_match(f) }, { res, mode => distilled.json_body<ContinueServiceDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -144,6 +146,7 @@ pub fn create_capacity_provider(req: CreateCapacityProviderRequest) -> CreateCap
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.CreateCapacityProvider", method: "ECS/CreateCapacityProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_capacity_provider_match(f) }, { res, mode => distilled.json_body<CreateCapacityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +206,7 @@ pub fn create_cluster(req: CreateClusterRequest) -> CreateClusterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.CreateCluster", method: "ECS/CreateCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_cluster_match(f) }, { res, mode => distilled.json_body<CreateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -262,6 +266,7 @@ pub fn create_daemon(req: CreateDaemonRequest) -> CreateDaemonResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.CreateDaemon", method: "ECS/CreateDaemon", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_daemon_match(f) }, { res, mode => distilled.json_body<CreateDaemonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -326,6 +331,7 @@ pub fn create_express_gateway_service(req: CreateExpressGatewayServiceRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.CreateExpressGatewayService", method: "ECS/CreateExpressGatewayService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["environment"], ["environment"], []) }
     match move distilled.execute(op, to, call, { f => create_express_gateway_service_match(f) }, { res, mode => distilled.json_body<CreateExpressGatewayServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -382,6 +388,7 @@ pub fn create_gateway(req: CreateGatewayRequest) -> CreateGatewayResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.CreateGateway", method: "ECS/CreateGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_gateway_match(f) }, { res, mode => distilled.json_body<CreateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -567,6 +574,7 @@ pub fn create_service(req: CreateServiceRequest) -> CreateServiceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.CreateService", method: "ECS/CreateService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_service_match(f) }, { res, mode => distilled.json_body<CreateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -639,6 +647,7 @@ pub fn create_task_set(req: CreateTaskSetRequest) -> CreateTaskSetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.CreateTaskSet", method: "ECS/CreateTaskSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_task_set_match(f) }, { res, mode => distilled.json_body<CreateTaskSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -685,6 +694,7 @@ pub fn delete_account_setting(req: DeleteAccountSettingRequest) -> DeleteAccount
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteAccountSetting", method: "ECS/DeleteAccountSetting", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_account_setting_match(f) }, { res, mode => distilled.json_body<DeleteAccountSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -725,6 +735,7 @@ pub fn delete_attributes(req: DeleteAttributesRequest) -> DeleteAttributesRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteAttributes", method: "ECS/DeleteAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_attributes_match(f) }, { res, mode => distilled.json_body<DeleteAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -782,6 +793,7 @@ pub fn delete_capacity_provider(req: DeleteCapacityProviderRequest) -> DeleteCap
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteCapacityProvider", method: "ECS/DeleteCapacityProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_capacity_provider_match(f) }, { res, mode => distilled.json_body<DeleteCapacityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -836,6 +848,7 @@ pub fn delete_cluster(req: DeleteClusterRequest) -> DeleteClusterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteCluster", method: "ECS/DeleteCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_cluster_match(f) }, { res, mode => distilled.json_body<DeleteClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -888,6 +901,7 @@ pub fn delete_daemon(req: DeleteDaemonRequest) -> DeleteDaemonResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteDaemon", method: "ECS/DeleteDaemon", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_daemon_match(f) }, { res, mode => distilled.json_body<DeleteDaemonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -932,6 +946,7 @@ pub fn delete_daemon_task_definition(req: DeleteDaemonTaskDefinitionRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteDaemonTaskDefinition", method: "ECS/DeleteDaemonTaskDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_daemon_task_definition_match(f) }, { res, mode => distilled.json_body<DeleteDaemonTaskDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -979,6 +994,7 @@ pub fn delete_express_gateway_service(req: DeleteExpressGatewayServiceRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteExpressGatewayService", method: "ECS/DeleteExpressGatewayService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["environment"], []) }
     match move distilled.execute(op, to, call, { f => delete_express_gateway_service_match(f) }, { res, mode => distilled.json_body<DeleteExpressGatewayServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1026,6 +1042,7 @@ pub fn delete_gateway(req: DeleteGatewayRequest) -> DeleteGatewayResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteGateway", method: "ECS/DeleteGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_gateway_match(f) }, { res, mode => distilled.json_body<DeleteGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1089,6 +1106,7 @@ pub fn delete_service(req: DeleteServiceRequest) -> DeleteServiceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteService", method: "ECS/DeleteService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_service_match(f) }, { res, mode => distilled.json_body<DeleteServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1145,6 +1163,7 @@ pub fn delete_task_definitions(req: DeleteTaskDefinitionsRequest) -> DeleteTaskD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteTaskDefinitions", method: "ECS/DeleteTaskDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["environment", "repositoryCredentials"], []) }
     match move distilled.execute(op, to, call, { f => delete_task_definitions_match(f) }, { res, mode => distilled.json_body<DeleteTaskDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1194,6 +1213,7 @@ pub fn delete_task_set(req: DeleteTaskSetRequest) -> DeleteTaskSetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeleteTaskSet", method: "ECS/DeleteTaskSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_task_set_match(f) }, { res, mode => distilled.json_body<DeleteTaskSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1249,6 +1269,7 @@ pub fn deregister_container_instance(req: DeregisterContainerInstanceRequest) ->
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeregisterContainerInstance", method: "ECS/DeregisterContainerInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => deregister_container_instance_match(f) }, { res, mode => distilled.json_body<DeregisterContainerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1301,6 +1322,7 @@ pub fn deregister_task_definition(req: DeregisterTaskDefinitionRequest) -> Dereg
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DeregisterTaskDefinition", method: "ECS/DeregisterTaskDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["environment", "repositoryCredentials"], []) }
     match move distilled.execute(op, to, call, { f => deregister_task_definition_match(f) }, { res, mode => distilled.json_body<DeregisterTaskDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1344,6 +1366,7 @@ pub fn describe_capacity_providers(req: DescribeCapacityProvidersRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeCapacityProviders", method: "ECS/DescribeCapacityProviders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_capacity_providers_match(f) }, { res, mode => distilled.json_body<DescribeCapacityProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1386,6 +1409,7 @@ pub fn describe_clusters(req: DescribeClustersRequest) -> DescribeClustersRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeClusters", method: "ECS/DescribeClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_clusters_match(f) }, { res, mode => distilled.json_body<DescribeClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1427,6 +1451,7 @@ pub fn describe_container_instances(req: DescribeContainerInstancesRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeContainerInstances", method: "ECS/DescribeContainerInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_container_instances_match(f) }, { res, mode => distilled.json_body<DescribeContainerInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1468,6 +1493,7 @@ pub fn describe_daemon(req: DescribeDaemonRequest) -> DescribeDaemonResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeDaemon", method: "ECS/DescribeDaemon", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_daemon_match(f) }, { res, mode => distilled.json_body<DescribeDaemonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1513,6 +1539,7 @@ pub fn describe_daemon_deployments(req: DescribeDaemonDeploymentsRequest) -> Des
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeDaemonDeployments", method: "ECS/DescribeDaemonDeployments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_daemon_deployments_match(f) }, { res, mode => distilled.json_body<DescribeDaemonDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1557,6 +1584,7 @@ pub fn describe_daemon_revisions(req: DescribeDaemonRevisionsRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeDaemonRevisions", method: "ECS/DescribeDaemonRevisions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_daemon_revisions_match(f) }, { res, mode => distilled.json_body<DescribeDaemonRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1598,6 +1626,7 @@ pub fn describe_daemon_task_definition(req: DescribeDaemonTaskDefinitionRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeDaemonTaskDefinition", method: "ECS/DescribeDaemonTaskDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["environment", "repositoryCredentials"], []) }
     match move distilled.execute(op, to, call, { f => describe_daemon_task_definition_match(f) }, { res, mode => distilled.json_body<DescribeDaemonTaskDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1643,6 +1672,7 @@ pub fn describe_express_gateway_service(req: DescribeExpressGatewayServiceReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeExpressGatewayService", method: "ECS/DescribeExpressGatewayService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["environment"], []) }
     match move distilled.execute(op, to, call, { f => describe_express_gateway_service_match(f) }, { res, mode => distilled.json_body<DescribeExpressGatewayServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1686,6 +1716,7 @@ pub fn describe_gateway(req: DescribeGatewayRequest) -> DescribeGatewayResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeGateway", method: "ECS/DescribeGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_gateway_match(f) }, { res, mode => distilled.json_body<DescribeGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1734,6 +1765,7 @@ pub fn describe_gateway_resources(req: DescribeGatewayResourcesRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeGatewayResources", method: "ECS/DescribeGatewayResources", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_gateway_resources_match(f) }, { res, mode => distilled.json_body<DescribeGatewayResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1777,6 +1809,7 @@ pub fn describe_gateway_route(req: DescribeGatewayRouteRequest) -> DescribeGatew
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeGatewayRoute", method: "ECS/DescribeGatewayRoute", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_gateway_route_match(f) }, { res, mode => distilled.json_body<DescribeGatewayRouteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1822,6 +1855,7 @@ pub fn describe_service_deployments(req: DescribeServiceDeploymentsRequest) -> D
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeServiceDeployments", method: "ECS/DescribeServiceDeployments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_service_deployments_match(f) }, { res, mode => distilled.json_body<DescribeServiceDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1871,6 +1905,7 @@ pub fn describe_service_revisions(req: DescribeServiceRevisionsRequest) -> Descr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeServiceRevisions", method: "ECS/DescribeServiceRevisions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_service_revisions_match(f) }, { res, mode => distilled.json_body<DescribeServiceRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1914,6 +1949,7 @@ pub fn describe_services(req: DescribeServicesRequest) -> DescribeServicesRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeServices", method: "ECS/DescribeServices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_services_match(f) }, { res, mode => distilled.json_body<DescribeServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1957,6 +1993,7 @@ pub fn describe_task_definition(req: DescribeTaskDefinitionRequest) -> DescribeT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeTaskDefinition", method: "ECS/DescribeTaskDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["environment", "repositoryCredentials"], []) }
     match move distilled.execute(op, to, call, { f => describe_task_definition_match(f) }, { res, mode => distilled.json_body<DescribeTaskDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2000,6 +2037,7 @@ pub fn describe_tasks(req: DescribeTasksRequest) -> DescribeTasksResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeTasks", method: "ECS/DescribeTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["environment"], []) }
     match move distilled.execute(op, to, call, { f => describe_tasks_match(f) }, { res, mode => distilled.json_body<DescribeTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2048,6 +2086,7 @@ pub fn describe_task_sets(req: DescribeTaskSetsRequest) -> DescribeTaskSetsRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DescribeTaskSets", method: "ECS/DescribeTaskSets", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_task_sets_match(f) }, { res, mode => distilled.json_body<DescribeTaskSetsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2098,6 +2137,7 @@ pub fn disassociate_gateway_from_cluster(req: DisassociateGatewayFromClusterRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DisassociateGatewayFromCluster", method: "ECS/DisassociateGatewayFromCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_gateway_from_cluster_match(f) }, { res, mode => distilled.json_body<DisassociateGatewayFromClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2142,6 +2182,7 @@ pub fn discover_poll_endpoint(req: DiscoverPollEndpointRequest) -> DiscoverPollE
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.DiscoverPollEndpoint", method: "ECS/DiscoverPollEndpoint", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => discover_poll_endpoint_match(f) }, { res, mode => distilled.json_body<DiscoverPollEndpointResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2191,6 +2232,7 @@ pub fn execute_command(req: ExecuteCommandRequest) -> ExecuteCommandResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ExecuteCommand", method: "ECS/ExecuteCommand", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["tokenValue"], []) }
     match move distilled.execute(op, to, call, { f => execute_command_match(f) }, { res, mode => distilled.json_body<ExecuteCommandResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2234,6 +2276,7 @@ pub fn get_task_protection(req: GetTaskProtectionRequest) -> GetTaskProtectionRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.GetTaskProtection", method: "ECS/GetTaskProtection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_task_protection_match(f) }, { res, mode => distilled.json_body<GetTaskProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2279,6 +2322,7 @@ pub fn list_account_settings(req: ListAccountSettingsRequest) -> ListAccountSett
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListAccountSettings", method: "ECS/ListAccountSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_account_settings_match(f) }, { res, mode => distilled.json_body<ListAccountSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2361,6 +2405,7 @@ pub fn list_attributes(req: ListAttributesRequest) -> ListAttributesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListAttributes", method: "ECS/ListAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_attributes_match(f) }, { res, mode => distilled.json_body<ListAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2434,6 +2479,7 @@ pub fn list_clusters(req: ListClustersRequest) -> ListClustersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListClusters", method: "ECS/ListClusters", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2514,6 +2560,7 @@ pub fn list_container_instances(req: ListContainerInstancesRequest) -> ListConta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListContainerInstances", method: "ECS/ListContainerInstances", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_container_instances_match(f) }, { res, mode => distilled.json_body<ListContainerInstancesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2593,6 +2640,7 @@ pub fn list_daemon_deployments(req: ListDaemonDeploymentsRequest) -> ListDaemonD
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListDaemonDeployments", method: "ECS/ListDaemonDeployments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_daemon_deployments_match(f) }, { res, mode => distilled.json_body<ListDaemonDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2637,6 +2685,7 @@ pub fn list_daemons(req: ListDaemonsRequest) -> ListDaemonsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListDaemons", method: "ECS/ListDaemons", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_daemons_match(f) }, { res, mode => distilled.json_body<ListDaemonsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2684,6 +2733,7 @@ pub fn list_daemon_task_definitions(req: ListDaemonTaskDefinitionsRequest) -> Li
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListDaemonTaskDefinitions", method: "ECS/ListDaemonTaskDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_daemon_task_definitions_match(f) }, { res, mode => distilled.json_body<ListDaemonTaskDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2728,6 +2778,7 @@ pub fn list_gateway_cluster_associations(req: ListGatewayClusterAssociationsRequ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListGatewayClusterAssociations", method: "ECS/ListGatewayClusterAssociations", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateway_cluster_associations_match(f) }, { res, mode => distilled.json_body<ListGatewayClusterAssociationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2812,6 +2863,7 @@ pub fn list_gateway_routes(req: ListGatewayRoutesRequest) -> ListGatewayRoutesRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListGatewayRoutes", method: "ECS/ListGatewayRoutes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateway_routes_match(f) }, { res, mode => distilled.json_body<ListGatewayRoutesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2891,6 +2943,7 @@ pub fn list_gateways(req: ListGatewaysRequest) -> ListGatewaysResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListGateways", method: "ECS/ListGateways", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_gateways_match(f) }, { res, mode => distilled.json_body<ListGatewaysResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2975,6 +3028,7 @@ pub fn list_service_deployments(req: ListServiceDeploymentsRequest) -> ListServi
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListServiceDeployments", method: "ECS/ListServiceDeployments", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_service_deployments_match(f) }, { res, mode => distilled.json_body<ListServiceDeploymentsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3022,6 +3076,7 @@ pub fn list_services(req: ListServicesRequest) -> ListServicesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListServices", method: "ECS/ListServices", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_match(f) }, { res, mode => distilled.json_body<ListServicesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3103,6 +3158,7 @@ pub fn list_services_by_namespace(req: ListServicesByNamespaceRequest) -> ListSe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListServicesByNamespace", method: "ECS/ListServicesByNamespace", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_services_by_namespace_match(f) }, { res, mode => distilled.json_body<ListServicesByNamespaceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3176,6 +3232,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListTagsForResource", method: "ECS/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3222,6 +3279,7 @@ pub fn list_task_definition_families(req: ListTaskDefinitionFamiliesRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListTaskDefinitionFamilies", method: "ECS/ListTaskDefinitionFamilies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_task_definition_families_match(f) }, { res, mode => distilled.json_body<ListTaskDefinitionFamiliesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3299,6 +3357,7 @@ pub fn list_task_definitions(req: ListTaskDefinitionsRequest) -> ListTaskDefinit
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListTaskDefinitions", method: "ECS/ListTaskDefinitions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_task_definitions_match(f) }, { res, mode => distilled.json_body<ListTaskDefinitionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3383,6 +3442,7 @@ pub fn list_tasks(req: ListTasksRequest) -> ListTasksResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.ListTasks", method: "ECS/ListTasks", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tasks_match(f) }, { res, mode => distilled.json_body<ListTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3462,6 +3522,7 @@ pub fn put_account_setting(req: PutAccountSettingRequest) -> PutAccountSettingRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.PutAccountSetting", method: "ECS/PutAccountSetting", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_setting_match(f) }, { res, mode => distilled.json_body<PutAccountSettingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3501,6 +3562,7 @@ pub fn put_account_setting_default(req: PutAccountSettingDefaultRequest) -> PutA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.PutAccountSettingDefault", method: "ECS/PutAccountSettingDefault", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_account_setting_default_match(f) }, { res, mode => distilled.json_body<PutAccountSettingDefaultResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3548,6 +3610,7 @@ pub fn put_attributes(req: PutAttributesRequest) -> PutAttributesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.PutAttributes", method: "ECS/PutAttributes", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_attributes_match(f) }, { res, mode => distilled.json_body<PutAttributesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3608,6 +3671,7 @@ pub fn put_cluster_capacity_providers(req: PutClusterCapacityProvidersRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.PutClusterCapacityProviders", method: "ECS/PutClusterCapacityProviders", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_cluster_capacity_providers_match(f) }, { res, mode => distilled.json_body<PutClusterCapacityProvidersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3660,6 +3724,7 @@ pub fn register_container_instance(req: RegisterContainerInstanceRequest) -> Reg
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.RegisterContainerInstance", method: "ECS/RegisterContainerInstance", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => register_container_instance_match(f) }, { res, mode => distilled.json_body<RegisterContainerInstanceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3717,6 +3782,7 @@ pub fn register_daemon_task_definition(req: RegisterDaemonTaskDefinitionRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.RegisterDaemonTaskDefinition", method: "ECS/RegisterDaemonTaskDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["environment", "repositoryCredentials"], [], []) }
     match move distilled.execute(op, to, call, { f => register_daemon_task_definition_match(f) }, { res, mode => distilled.json_body<RegisterDaemonTaskDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3792,6 +3858,7 @@ pub fn register_task_definition(req: RegisterTaskDefinitionRequest) -> RegisterT
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.RegisterTaskDefinition", method: "ECS/RegisterTaskDefinition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["environment", "repositoryCredentials"], ["environment", "repositoryCredentials"], []) }
     match move distilled.execute(op, to, call, { f => register_task_definition_match(f) }, { res, mode => distilled.json_body<RegisterTaskDefinitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3893,6 +3960,7 @@ pub fn run_task(req: RunTaskRequest) -> RunTaskResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.RunTask", method: "ECS/RunTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["environment"], ["environment"], []) }
     match move distilled.execute(op, to, call, { f => run_task_match(f) }, { res, mode => distilled.json_body<RunTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3962,6 +4030,7 @@ pub fn start_task(req: StartTaskRequest) -> StartTaskResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.StartTask", method: "ECS/StartTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["environment"], ["environment"], []) }
     match move distilled.execute(op, to, call, { f => start_task_match(f) }, { res, mode => distilled.json_body<StartTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4012,6 +4081,7 @@ pub fn stop_service_deployment(req: StopServiceDeploymentRequest) -> StopService
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.StopServiceDeployment", method: "ECS/StopServiceDeployment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_service_deployment_match(f) }, { res, mode => distilled.json_body<StopServiceDeploymentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4070,6 +4140,7 @@ pub fn stop_task(req: StopTaskRequest) -> StopTaskResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.StopTask", method: "ECS/StopTask", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["environment"], []) }
     match move distilled.execute(op, to, call, { f => stop_task_match(f) }, { res, mode => distilled.json_body<StopTaskResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4111,6 +4182,7 @@ pub fn submit_attachment_state_changes(req: SubmitAttachmentStateChangesRequest)
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.SubmitAttachmentStateChanges", method: "ECS/SubmitAttachmentStateChanges", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_attachment_state_changes_match(f) }, { res, mode => distilled.json_body<SubmitAttachmentStateChangesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4158,6 +4230,7 @@ pub fn submit_container_state_change(req: SubmitContainerStateChangeRequest) -> 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.SubmitContainerStateChange", method: "ECS/SubmitContainerStateChange", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_container_state_change_match(f) }, { res, mode => distilled.json_body<SubmitContainerStateChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4207,6 +4280,7 @@ pub fn submit_task_state_change(req: SubmitTaskStateChangeRequest) -> SubmitTask
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.SubmitTaskStateChange", method: "ECS/SubmitTaskStateChange", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_task_state_change_match(f) }, { res, mode => distilled.json_body<SubmitTaskStateChangeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4252,6 +4326,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.TagResource", method: "ECS/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4295,6 +4370,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UntagResource", method: "ECS/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4341,6 +4417,7 @@ pub fn update_capacity_provider(req: UpdateCapacityProviderRequest) -> UpdateCap
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateCapacityProvider", method: "ECS/UpdateCapacityProvider", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_capacity_provider_match(f) }, { res, mode => distilled.json_body<UpdateCapacityProviderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4386,6 +4463,7 @@ pub fn update_cluster(req: UpdateClusterRequest) -> UpdateClusterResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateCluster", method: "ECS/UpdateCluster", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_match(f) }, { res, mode => distilled.json_body<UpdateClusterResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4428,6 +4506,7 @@ pub fn update_cluster_settings(req: UpdateClusterSettingsRequest) -> UpdateClust
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateClusterSettings", method: "ECS/UpdateClusterSettings", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_cluster_settings_match(f) }, { res, mode => distilled.json_body<UpdateClusterSettingsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4489,6 +4568,7 @@ pub fn update_container_agent(req: UpdateContainerAgentRequest) -> UpdateContain
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateContainerAgent", method: "ECS/UpdateContainerAgent", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_agent_match(f) }, { res, mode => distilled.json_body<UpdateContainerAgentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4570,6 +4650,7 @@ pub fn update_container_instances_state(req: UpdateContainerInstancesStateReques
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateContainerInstancesState", method: "ECS/UpdateContainerInstancesState", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_container_instances_state_match(f) }, { res, mode => distilled.json_body<UpdateContainerInstancesStateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4630,6 +4711,7 @@ pub fn update_daemon(req: UpdateDaemonRequest) -> UpdateDaemonResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateDaemon", method: "ECS/UpdateDaemon", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_daemon_match(f) }, { res, mode => distilled.json_body<UpdateDaemonResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4691,6 +4773,7 @@ pub fn update_express_gateway_service(req: UpdateExpressGatewayServiceRequest) -
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateExpressGatewayService", method: "ECS/UpdateExpressGatewayService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], ["environment"], ["environment"], []) }
     match move distilled.execute(op, to, call, { f => update_express_gateway_service_match(f) }, { res, mode => distilled.json_body<UpdateExpressGatewayServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4748,6 +4831,7 @@ pub fn update_gateway(req: UpdateGatewayRequest) -> UpdateGatewayResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateGateway", method: "ECS/UpdateGateway", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_gateway_match(f) }, { res, mode => distilled.json_body<UpdateGatewayResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4901,6 +4985,7 @@ pub fn update_service(req: UpdateServiceRequest) -> UpdateServiceResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateService", method: "ECS/UpdateService", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_match(f) }, { res, mode => distilled.json_body<UpdateServiceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4957,6 +5042,7 @@ pub fn update_service_primary_task_set(req: UpdateServicePrimaryTaskSetRequest) 
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateServicePrimaryTaskSet", method: "ECS/UpdateServicePrimaryTaskSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_service_primary_task_set_match(f) }, { res, mode => distilled.json_body<UpdateServicePrimaryTaskSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5028,6 +5114,7 @@ pub fn update_task_protection(req: UpdateTaskProtectionRequest) -> UpdateTaskPro
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateTaskProtection", method: "ECS/UpdateTaskProtection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_task_protection_match(f) }, { res, mode => distilled.json_body<UpdateTaskProtectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5080,6 +5167,7 @@ pub fn update_task_set(req: UpdateTaskSetRequest) -> UpdateTaskSetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ECS.UpdateTaskSet", method: "ECS/UpdateTaskSet", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_task_set_match(f) }, { res, mode => distilled.json_body<UpdateTaskSetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

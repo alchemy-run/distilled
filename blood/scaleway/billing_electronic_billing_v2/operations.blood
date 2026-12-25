@@ -26,6 +26,7 @@ pub fn create_electronic_address(req: CreateElectronicAddressRequest) -> Electro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.CreateElectronicAddress", method: "BillingElectronicBillingV2/CreateElectronicAddress", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/electronic-address"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ElectronicAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -43,6 +44,7 @@ pub fn delete_electronic_address(req: DeleteElectronicAddressRequest) -> ()
     distilled.push_label(mut target, "electronic_address_id", req.electronic_address_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Scaleway.DeleteElectronicAddress", method: "BillingElectronicBillingV2/DeleteElectronicAddress", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/electronic-address/{electronic_address_id}")), ("scaleway.electronic_address_id", .Str(req.electronic_address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("electronic_address_id", distilled.to_value(req.electronic_address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -60,6 +62,7 @@ pub fn get_electronic_address(req: GetElectronicAddressRequest) -> ElectronicAdd
     distilled.push_label(mut target, "electronic_address_id", req.electronic_address_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.GetElectronicAddress", method: "BillingElectronicBillingV2/GetElectronicAddress", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/electronic-address/{electronic_address_id}")), ("scaleway.electronic_address_id", .Str(req.electronic_address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("electronic_address_id", distilled.to_value(req.electronic_address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ElectronicAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -94,6 +97,7 @@ pub fn list_electronic_addresses(req: ListElectronicAddressesRequest) -> ListEle
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Scaleway.ListElectronicAddresses", method: "BillingElectronicBillingV2/ListElectronicAddresses", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/electronic-address"))] })
+    if distilled.Telemetry.verbose() { op.tell([("order_by", distilled.told(req.order_by)), ("organization_id", distilled.told(req.organization_id)), ("page", distilled.told(req.page)), ("page_size", distilled.told(req.page_size)), ("starts_after", distilled.told(req.starts_after)), ("stops_before", distilled.told(req.stops_before))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ListElectronicAddressesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)
@@ -152,6 +156,7 @@ pub fn update_electronic_address(req: UpdateElectronicAddressRequest) -> Electro
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Scaleway.UpdateElectronicAddress", method: "BillingElectronicBillingV2/UpdateElectronicAddress", system: "scaleway-api", attributes: [("url.template", .Str("/billing/v2/electronic-address/{electronic_address_id}")), ("scaleway.electronic_address_id", .Str(req.electronic_address_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("electronic_address_id", distilled.to_value(req.electronic_address_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => scaleway.api_match(f) }, { res, mode => distilled.json_body<ElectronicAddress>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail scaleway.api_error(found.id, failure)

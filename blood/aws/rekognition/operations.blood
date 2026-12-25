@@ -65,6 +65,7 @@ pub fn associate_faces(req: AssociateFacesRequest) -> AssociateFacesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.AssociateFaces", method: "Rekognition/AssociateFaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => associate_faces_match(f) }, { res, mode => distilled.json_body<AssociateFacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -149,6 +150,7 @@ pub fn compare_faces(req: CompareFacesRequest) -> CompareFacesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.CompareFaces", method: "Rekognition/CompareFaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => compare_faces_match(f) }, { res, mode => distilled.json_body<CompareFacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -218,6 +220,7 @@ pub fn copy_project_version(req: CopyProjectVersionRequest) -> CopyProjectVersio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.CopyProjectVersion", method: "Rekognition/CopyProjectVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => copy_project_version_match(f) }, { res, mode => distilled.json_body<CopyProjectVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -272,6 +275,7 @@ pub fn create_collection(req: CreateCollectionRequest) -> CreateCollectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.CreateCollection", method: "Rekognition/CreateCollection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_collection_match(f) }, { res, mode => distilled.json_body<CreateCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -336,6 +340,7 @@ pub fn create_dataset(req: CreateDatasetRequest) -> CreateDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.CreateDataset", method: "Rekognition/CreateDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_dataset_match(f) }, { res, mode => distilled.json_body<CreateDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +401,7 @@ pub fn create_face_liveness_session(req: CreateFaceLivenessSessionRequest) -> Cr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.CreateFaceLivenessSession", method: "Rekognition/CreateFaceLivenessSession", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_face_liveness_session_match(f) }, { res, mode => distilled.json_body<CreateFaceLivenessSessionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -445,6 +451,7 @@ pub fn create_project(req: CreateProjectRequest) -> CreateProjectResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.CreateProject", method: "Rekognition/CreateProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_match(f) }, { res, mode => distilled.json_body<CreateProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -516,6 +523,7 @@ pub fn create_project_version(req: CreateProjectVersionRequest) -> CreateProject
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.CreateProjectVersion", method: "Rekognition/CreateProjectVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_project_version_match(f) }, { res, mode => distilled.json_body<CreateProjectVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -599,6 +607,7 @@ pub fn create_stream_processor(req: CreateStreamProcessorRequest) -> CreateStrea
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.CreateStreamProcessor", method: "Rekognition/CreateStreamProcessor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_stream_processor_match(f) }, { res, mode => distilled.json_body<CreateStreamProcessorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -655,6 +664,7 @@ pub fn create_user(req: CreateUserRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.CreateUser", method: "Rekognition/CreateUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -703,6 +713,7 @@ pub fn delete_collection(req: DeleteCollectionRequest) -> DeleteCollectionRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DeleteCollection", method: "Rekognition/DeleteCollection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_collection_match(f) }, { res, mode => distilled.json_body<DeleteCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -754,6 +765,7 @@ pub fn delete_dataset(req: DeleteDatasetRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DeleteDataset", method: "Rekognition/DeleteDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_dataset_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -800,6 +812,7 @@ pub fn delete_faces(req: DeleteFacesRequest) -> DeleteFacesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DeleteFaces", method: "Rekognition/DeleteFaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_faces_match(f) }, { res, mode => distilled.json_body<DeleteFacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -848,6 +861,7 @@ pub fn delete_project(req: DeleteProjectRequest) -> DeleteProjectResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DeleteProject", method: "Rekognition/DeleteProject", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_match(f) }, { res, mode => distilled.json_body<DeleteProjectResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -897,6 +911,7 @@ pub fn delete_project_policy(req: DeleteProjectPolicyRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DeleteProjectPolicy", method: "Rekognition/DeleteProjectPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_policy_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +960,7 @@ pub fn delete_project_version(req: DeleteProjectVersionRequest) -> DeleteProject
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DeleteProjectVersion", method: "Rekognition/DeleteProjectVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_project_version_match(f) }, { res, mode => distilled.json_body<DeleteProjectVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -995,6 +1011,7 @@ pub fn delete_stream_processor(req: DeleteStreamProcessorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DeleteStreamProcessor", method: "Rekognition/DeleteStreamProcessor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_stream_processor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1063,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DeleteUser", method: "Rekognition/DeleteUser", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1092,6 +1110,7 @@ pub fn describe_collection(req: DescribeCollectionRequest) -> DescribeCollection
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DescribeCollection", method: "Rekognition/DescribeCollection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_collection_match(f) }, { res, mode => distilled.json_body<DescribeCollectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1137,6 +1156,7 @@ pub fn describe_dataset(req: DescribeDatasetRequest) -> DescribeDatasetResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DescribeDataset", method: "Rekognition/DescribeDataset", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_dataset_match(f) }, { res, mode => distilled.json_body<DescribeDatasetResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1182,6 +1202,7 @@ pub fn describe_projects(req: DescribeProjectsRequest) -> DescribeProjectsRespon
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DescribeProjects", method: "Rekognition/DescribeProjects", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_projects_match(f) }, { res, mode => distilled.json_body<DescribeProjectsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1264,6 +1285,7 @@ pub fn describe_project_versions(req: DescribeProjectVersionsRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DescribeProjectVersions", method: "Rekognition/DescribeProjectVersions", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_project_versions_match(f) }, { res, mode => distilled.json_body<DescribeProjectVersionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1347,6 +1369,7 @@ pub fn describe_stream_processor(req: DescribeStreamProcessorRequest) -> Describ
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DescribeStreamProcessor", method: "Rekognition/DescribeStreamProcessor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_stream_processor_match(f) }, { res, mode => distilled.json_body<DescribeStreamProcessorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1422,6 +1445,7 @@ pub fn detect_custom_labels(req: DetectCustomLabelsRequest) -> DetectCustomLabel
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DetectCustomLabels", method: "Rekognition/DetectCustomLabels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_custom_labels_match(f) }, { res, mode => distilled.json_body<DetectCustomLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1483,6 +1507,7 @@ pub fn detect_faces(req: DetectFacesRequest) -> DetectFacesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DetectFaces", method: "Rekognition/DetectFaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_faces_match(f) }, { res, mode => distilled.json_body<DetectFacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1588,6 +1613,7 @@ pub fn detect_labels(req: DetectLabelsRequest) -> DetectLabelsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DetectLabels", method: "Rekognition/DetectLabels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_labels_match(f) }, { res, mode => distilled.json_body<DetectLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1650,6 +1676,7 @@ pub fn detect_moderation_labels(req: DetectModerationLabelsRequest) -> DetectMod
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DetectModerationLabels", method: "Rekognition/DetectModerationLabels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_moderation_labels_match(f) }, { res, mode => distilled.json_body<DetectModerationLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1716,6 +1743,7 @@ pub fn detect_protective_equipment(req: DetectProtectiveEquipmentRequest) -> Det
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DetectProtectiveEquipment", method: "Rekognition/DetectProtectiveEquipment", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_protective_equipment_match(f) }, { res, mode => distilled.json_body<DetectProtectiveEquipmentResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1781,6 +1809,7 @@ pub fn detect_text(req: DetectTextRequest) -> DetectTextResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DetectText", method: "Rekognition/DetectText", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => detect_text_match(f) }, { res, mode => distilled.json_body<DetectTextResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1837,6 +1866,7 @@ pub fn disassociate_faces(req: DisassociateFacesRequest) -> DisassociateFacesRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DisassociateFaces", method: "Rekognition/DisassociateFaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => disassociate_faces_match(f) }, { res, mode => distilled.json_body<DisassociateFacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1893,6 +1923,7 @@ pub fn distribute_dataset_entries(req: DistributeDatasetEntriesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.DistributeDatasetEntries", method: "Rekognition/DistributeDatasetEntries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => distribute_dataset_entries_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1939,6 +1970,7 @@ pub fn get_celebrity_info(req: GetCelebrityInfoRequest) -> GetCelebrityInfoRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetCelebrityInfo", method: "Rekognition/GetCelebrityInfo", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_celebrity_info_match(f) }, { res, mode => distilled.json_body<GetCelebrityInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2018,6 +2050,7 @@ pub fn get_celebrity_recognition(req: GetCelebrityRecognitionRequest) -> GetCele
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetCelebrityRecognition", method: "Rekognition/GetCelebrityRecognition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_celebrity_recognition_match(f) }, { res, mode => distilled.json_body<GetCelebrityRecognitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2108,6 +2141,7 @@ pub fn get_content_moderation(req: GetContentModerationRequest) -> GetContentMod
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetContentModeration", method: "Rekognition/GetContentModeration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_content_moderation_match(f) }, { res, mode => distilled.json_body<GetContentModerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2186,6 +2220,7 @@ pub fn get_face_detection(req: GetFaceDetectionRequest) -> GetFaceDetectionRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetFaceDetection", method: "Rekognition/GetFaceDetection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_face_detection_match(f) }, { res, mode => distilled.json_body<GetFaceDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2254,6 +2289,7 @@ pub fn get_face_liveness_session_results(req: GetFaceLivenessSessionResultsReque
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetFaceLivenessSessionResults", method: "Rekognition/GetFaceLivenessSessionResults", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], ["Bytes"], []) }
     match move distilled.execute(op, to, call, { f => get_face_liveness_session_results_match(f) }, { res, mode => distilled.json_body<GetFaceLivenessSessionResultsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2320,6 +2356,7 @@ pub fn get_face_search(req: GetFaceSearchRequest) -> GetFaceSearchResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetFaceSearch", method: "Rekognition/GetFaceSearch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_face_search_match(f) }, { res, mode => distilled.json_body<GetFaceSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2428,6 +2465,7 @@ pub fn get_label_detection(req: GetLabelDetectionRequest) -> GetLabelDetectionRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetLabelDetection", method: "Rekognition/GetLabelDetection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_label_detection_match(f) }, { res, mode => distilled.json_body<GetLabelDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2491,6 +2529,7 @@ pub fn get_media_analysis_job(req: GetMediaAnalysisJobRequest) -> GetMediaAnalys
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetMediaAnalysisJob", method: "Rekognition/GetMediaAnalysisJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_media_analysis_job_match(f) }, { res, mode => distilled.json_body<GetMediaAnalysisJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2563,6 +2602,7 @@ pub fn get_person_tracking(req: GetPersonTrackingRequest) -> GetPersonTrackingRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetPersonTracking", method: "Rekognition/GetPersonTracking", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_person_tracking_match(f) }, { res, mode => distilled.json_body<GetPersonTrackingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2647,6 +2687,7 @@ pub fn get_segment_detection(req: GetSegmentDetectionRequest) -> GetSegmentDetec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetSegmentDetection", method: "Rekognition/GetSegmentDetection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_segment_detection_match(f) }, { res, mode => distilled.json_body<GetSegmentDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2726,6 +2767,7 @@ pub fn get_text_detection(req: GetTextDetectionRequest) -> GetTextDetectionRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.GetTextDetection", method: "Rekognition/GetTextDetection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_text_detection_match(f) }, { res, mode => distilled.json_body<GetTextDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2847,6 +2889,7 @@ pub fn index_faces(req: IndexFacesRequest) -> IndexFacesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.IndexFaces", method: "Rekognition/IndexFaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => index_faces_match(f) }, { res, mode => distilled.json_body<IndexFacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2898,6 +2941,7 @@ pub fn list_collections(req: ListCollectionsRequest) -> ListCollectionsResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.ListCollections", method: "Rekognition/ListCollections", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_collections_match(f) }, { res, mode => distilled.json_body<ListCollectionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2994,6 +3038,7 @@ pub fn list_dataset_entries(req: ListDatasetEntriesRequest) -> ListDatasetEntrie
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.ListDatasetEntries", method: "Rekognition/ListDatasetEntries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_entries_match(f) }, { res, mode => distilled.json_body<ListDatasetEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3083,6 +3128,7 @@ pub fn list_dataset_labels(req: ListDatasetLabelsRequest) -> ListDatasetLabelsRe
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.ListDatasetLabels", method: "Rekognition/ListDatasetLabels", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_dataset_labels_match(f) }, { res, mode => distilled.json_body<ListDatasetLabelsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3170,6 +3216,7 @@ pub fn list_faces(req: ListFacesRequest) -> ListFacesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.ListFaces", method: "Rekognition/ListFaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_faces_match(f) }, { res, mode => distilled.json_body<ListFacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3252,6 +3299,7 @@ pub fn list_media_analysis_jobs(req: ListMediaAnalysisJobsRequest) -> ListMediaA
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.ListMediaAnalysisJobs", method: "Rekognition/ListMediaAnalysisJobs", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_media_analysis_jobs_match(f) }, { res, mode => distilled.json_body<ListMediaAnalysisJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3316,6 +3364,7 @@ pub fn list_project_policies(req: ListProjectPoliciesRequest) -> ListProjectPoli
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.ListProjectPolicies", method: "Rekognition/ListProjectPolicies", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_project_policies_match(f) }, { res, mode => distilled.json_body<ListProjectPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3398,6 +3447,7 @@ pub fn list_stream_processors(req: ListStreamProcessorsRequest) -> ListStreamPro
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.ListStreamProcessors", method: "Rekognition/ListStreamProcessors", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_stream_processors_match(f) }, { res, mode => distilled.json_body<ListStreamProcessorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3457,6 +3507,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.ListTagsForResource", method: "Rekognition/ListTagsForResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3505,6 +3556,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.ListUsers", method: "Rekognition/ListUsers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3602,6 +3654,7 @@ pub fn put_project_policy(req: PutProjectPolicyRequest) -> PutProjectPolicyRespo
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.PutProjectPolicy", method: "Rekognition/PutProjectPolicy", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => put_project_policy_match(f) }, { res, mode => distilled.json_body<PutProjectPolicyResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3669,6 +3722,7 @@ pub fn recognize_celebrities(req: RecognizeCelebritiesRequest) -> RecognizeCeleb
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.RecognizeCelebrities", method: "Rekognition/RecognizeCelebrities", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => recognize_celebrities_match(f) }, { res, mode => distilled.json_body<RecognizeCelebritiesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3726,6 +3780,7 @@ pub fn search_faces(req: SearchFacesRequest) -> SearchFacesResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.SearchFaces", method: "Rekognition/SearchFaces", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_faces_match(f) }, { res, mode => distilled.json_body<SearchFacesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3800,6 +3855,7 @@ pub fn search_faces_by_image(req: SearchFacesByImageRequest) -> SearchFacesByIma
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.SearchFacesByImage", method: "Rekognition/SearchFacesByImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_faces_by_image_match(f) }, { res, mode => distilled.json_body<SearchFacesByImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3852,6 +3908,7 @@ pub fn search_users(req: SearchUsersRequest) -> SearchUsersResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.SearchUsers", method: "Rekognition/SearchUsers", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_users_match(f) }, { res, mode => distilled.json_body<SearchUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3907,6 +3964,7 @@ pub fn search_users_by_image(req: SearchUsersByImageRequest) -> SearchUsersByIma
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.SearchUsersByImage", method: "Rekognition/SearchUsersByImage", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_users_by_image_match(f) }, { res, mode => distilled.json_body<SearchUsersByImageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3967,6 +4025,7 @@ pub fn start_celebrity_recognition(req: StartCelebrityRecognitionRequest) -> Sta
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartCelebrityRecognition", method: "Rekognition/StartCelebrityRecognition", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_celebrity_recognition_match(f) }, { res, mode => distilled.json_body<StartCelebrityRecognitionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4031,6 +4090,7 @@ pub fn start_content_moderation(req: StartContentModerationRequest) -> StartCont
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartContentModeration", method: "Rekognition/StartContentModeration", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_content_moderation_match(f) }, { res, mode => distilled.json_body<StartContentModerationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4092,6 +4152,7 @@ pub fn start_face_detection(req: StartFaceDetectionRequest) -> StartFaceDetectio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartFaceDetection", method: "Rekognition/StartFaceDetection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_face_detection_match(f) }, { res, mode => distilled.json_body<StartFaceDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4156,6 +4217,7 @@ pub fn start_face_search(req: StartFaceSearchRequest) -> StartFaceSearchResponse
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartFaceSearch", method: "Rekognition/StartFaceSearch", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_face_search_match(f) }, { res, mode => distilled.json_body<StartFaceSearchResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4230,6 +4292,7 @@ pub fn start_label_detection(req: StartLabelDetectionRequest) -> StartLabelDetec
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartLabelDetection", method: "Rekognition/StartLabelDetection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_label_detection_match(f) }, { res, mode => distilled.json_body<StartLabelDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4291,6 +4354,7 @@ pub fn start_media_analysis_job(req: StartMediaAnalysisJobRequest) -> StartMedia
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartMediaAnalysisJob", method: "Rekognition/StartMediaAnalysisJob", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_media_analysis_job_match(f) }, { res, mode => distilled.json_body<StartMediaAnalysisJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4356,6 +4420,7 @@ pub fn start_person_tracking(req: StartPersonTrackingRequest) -> StartPersonTrac
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartPersonTracking", method: "Rekognition/StartPersonTracking", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_person_tracking_match(f) }, { res, mode => distilled.json_body<StartPersonTrackingResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4410,6 +4475,7 @@ pub fn start_project_version(req: StartProjectVersionRequest) -> StartProjectVer
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartProjectVersion", method: "Rekognition/StartProjectVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_project_version_match(f) }, { res, mode => distilled.json_body<StartProjectVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4476,6 +4542,7 @@ pub fn start_segment_detection(req: StartSegmentDetectionRequest) -> StartSegmen
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartSegmentDetection", method: "Rekognition/StartSegmentDetection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_segment_detection_match(f) }, { res, mode => distilled.json_body<StartSegmentDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4533,6 +4600,7 @@ pub fn start_stream_processor(req: StartStreamProcessorRequest) -> StartStreamPr
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartStreamProcessor", method: "Rekognition/StartStreamProcessor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_stream_processor_match(f) }, { res, mode => distilled.json_body<StartStreamProcessorResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4590,6 +4658,7 @@ pub fn start_text_detection(req: StartTextDetectionRequest) -> StartTextDetectio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StartTextDetection", method: "Rekognition/StartTextDetection", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_text_detection_match(f) }, { res, mode => distilled.json_body<StartTextDetectionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4638,6 +4707,7 @@ pub fn stop_project_version(req: StopProjectVersionRequest) -> StopProjectVersio
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StopProjectVersion", method: "Rekognition/StopProjectVersion", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_project_version_match(f) }, { res, mode => distilled.json_body<StopProjectVersionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4686,6 +4756,7 @@ pub fn stop_stream_processor(req: StopStreamProcessorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.StopStreamProcessor", method: "Rekognition/StopStreamProcessor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_stream_processor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4734,6 +4805,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.TagResource", method: "Rekognition/TagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4779,6 +4851,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.UntagResource", method: "Rekognition/UntagResource", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4841,6 +4914,7 @@ pub fn update_dataset_entries(req: UpdateDatasetEntriesRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.UpdateDatasetEntries", method: "Rekognition/UpdateDatasetEntries", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_dataset_entries_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4895,6 +4969,7 @@ pub fn update_stream_processor(req: UpdateStreamProcessorRequest) -> ()
     headers.push(("Content-Type", "application/x-amz-json-1.1"))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "Rekognition.UpdateStreamProcessor", method: "Rekognition/UpdateStreamProcessor", system: "aws-api", attributes: [] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_stream_processor_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

@@ -29,6 +29,7 @@ pub fn access_environment_info_projects_locations_batches_spark_applications(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessEnvironmentInfoProjectsLocationsBatchesSparkApplications", method: "dataproc/AccessEnvironmentInfoProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessEnvironmentInfo")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_environment_info_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSparkApplicationEnvironmentInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn access_environment_info_projects_locations_sessions_spark_applications(re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessEnvironmentInfoProjectsLocationsSessionsSparkApplications", method: "dataproc/AccessEnvironmentInfoProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessEnvironmentInfo")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_environment_info_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSessionSparkApplicationEnvironmentInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -96,6 +98,7 @@ pub fn access_job_projects_locations_batches_spark_applications(req: AccessJobPr
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessJobProjectsLocationsBatchesSparkApplications", method: "dataproc/AccessJobProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessJob")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("jobId", distilled.told(req.job_id)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_job_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSparkApplicationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -131,6 +134,7 @@ pub fn access_job_projects_locations_sessions_spark_applications(req: AccessJobP
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessJobProjectsLocationsSessionsSparkApplications", method: "dataproc/AccessJobProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessJob")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("jobId", distilled.told(req.job_id)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_job_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSessionSparkApplicationJobResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -163,6 +167,7 @@ pub fn access_native_build_info_projects_locations_batches_spark_applications(re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessNativeBuildInfoProjectsLocationsBatchesSparkApplications", method: "dataproc/AccessNativeBuildInfoProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessNativeBuildInfo")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_native_build_info_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSparkApplicationNativeBuildInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -195,6 +200,7 @@ pub fn access_native_build_info_projects_locations_sessions_spark_applications(r
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessNativeBuildInfoProjectsLocationsSessionsSparkApplications", method: "dataproc/AccessNativeBuildInfoProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessNativeBuildInfo")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_native_build_info_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSessionSparkApplicationNativeBuildInfoResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -230,6 +236,7 @@ pub fn access_native_sql_query_projects_locations_batches_spark_applications(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessNativeSqlQueryProjectsLocationsBatchesSparkApplications", method: "dataproc/AccessNativeSqlQueryProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessNativeSqlQuery")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.told(req.execution_id)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_native_sql_query_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSparkApplicationNativeSqlQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -265,6 +272,7 @@ pub fn access_native_sql_query_projects_locations_sessions_spark_applications(re
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessNativeSqlQueryProjectsLocationsSessionsSparkApplications", method: "dataproc/AccessNativeSqlQueryProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessNativeSqlQuery")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.told(req.execution_id)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_native_sql_query_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSessionSparkApplicationNativeSqlQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -297,6 +305,7 @@ pub fn access_projects_locations_batches_spark_applications(req: AccessProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessProjectsLocationsBatchesSparkApplications", method: "dataproc/AccessProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:access")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSparkApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -329,6 +338,7 @@ pub fn access_projects_locations_sessions_spark_applications(req: AccessProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessProjectsLocationsSessionsSparkApplications", method: "dataproc/AccessProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:access")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSessionSparkApplicationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -365,6 +375,7 @@ pub fn access_sql_plan_projects_locations_batches_spark_applications(req: Access
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessSqlPlanProjectsLocationsBatchesSparkApplications", method: "dataproc/AccessSqlPlanProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessSqlPlan")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.told(req.execution_id)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_sql_plan_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSparkApplicationSqlSparkPlanGraphResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -401,6 +412,7 @@ pub fn access_sql_plan_projects_locations_sessions_spark_applications(req: Acces
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessSqlPlanProjectsLocationsSessionsSparkApplications", method: "dataproc/AccessSqlPlanProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessSqlPlan")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executionId", distilled.told(req.execution_id)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_sql_plan_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSessionSparkApplicationSqlSparkPlanGraphResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -442,6 +454,7 @@ pub fn access_sql_query_projects_locations_batches_spark_applications(req: Acces
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessSqlQueryProjectsLocationsBatchesSparkApplications", method: "dataproc/AccessSqlQueryProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessSqlQuery")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name)), ("planDescription", distilled.told(req.plan_description)), ("executionId", distilled.told(req.execution_id)), ("details", distilled.told(req.details))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_sql_query_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSparkApplicationSqlQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -483,6 +496,7 @@ pub fn access_sql_query_projects_locations_sessions_spark_applications(req: Acce
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessSqlQueryProjectsLocationsSessionsSparkApplications", method: "dataproc/AccessSqlQueryProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessSqlQuery")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("details", distilled.told(req.details)), ("planDescription", distilled.told(req.plan_description)), ("name", distilled.to_value(req.name)), ("executionId", distilled.told(req.execution_id)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_sql_query_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSessionSparkApplicationSqlQueryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -524,6 +538,7 @@ pub fn access_stage_attempt_projects_locations_batches_spark_applications(req: A
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessStageAttemptProjectsLocationsBatchesSparkApplications", method: "dataproc/AccessStageAttemptProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessStageAttempt")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("summaryMetricsMask", distilled.told(req.summary_metrics_mask)), ("stageAttemptId", distilled.told(req.stage_attempt_id)), ("stageId", distilled.told(req.stage_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_stage_attempt_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSparkApplicationStageAttemptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -565,6 +580,7 @@ pub fn access_stage_attempt_projects_locations_sessions_spark_applications(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessStageAttemptProjectsLocationsSessionsSparkApplications", method: "dataproc/AccessStageAttemptProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessStageAttempt")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("stageAttemptId", distilled.told(req.stage_attempt_id)), ("summaryMetricsMask", distilled.told(req.summary_metrics_mask)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name)), ("stageId", distilled.told(req.stage_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_stage_attempt_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSessionSparkApplicationStageAttemptResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -601,6 +617,7 @@ pub fn access_stage_rdd_graph_projects_locations_batches_spark_applications(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessStageRddGraphProjectsLocationsBatchesSparkApplications", method: "dataproc/AccessStageRddGraphProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessStageRddGraph")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("stageId", distilled.told(req.stage_id)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_stage_rdd_graph_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSparkApplicationStageRddOperationGraphResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -637,6 +654,7 @@ pub fn access_stage_rdd_graph_projects_locations_sessions_spark_applications(req
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.AccessStageRddGraphProjectsLocationsSessionsSparkApplications", method: "dataproc/AccessStageRddGraphProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:accessStageRddGraph")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("stageId", distilled.told(req.stage_id)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => access_stage_rdd_graph_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<AccessSessionSparkApplicationStageRddOperationGraphResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -675,6 +693,7 @@ pub fn analyze_projects_locations_batches(req: AnalyzeProjectsLocationsBatchesRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.AnalyzeProjectsLocationsBatches", method: "dataproc/AnalyzeProjectsLocationsBatches", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:analyze")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => analyze_projects_locations_batches_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -714,6 +733,7 @@ pub fn cancel_projects_locations_operations(req: CancelProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dataproc.CancelProjectsLocationsOperations", method: "dataproc/CancelProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -760,6 +780,7 @@ pub fn cancel_projects_regions_jobs(req: CancelProjectsRegionsJobsRequest) -> Jo
     let content = if data.len() == 0 { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CancelProjectsRegionsJobs", method: "dataproc/CancelProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/jobs/{jobId}:cancel")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.job_id", .Str(req.job_id.clone())), ("gcp.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("jobId", distilled.to_value(req.job_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_regions_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +820,7 @@ pub fn cancel_projects_regions_operations(req: CancelProjectsRegionsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Post, target }
     let op = described(distilled.Operation { name: "Dataproc.CancelProjectsRegionsOperations", method: "dataproc/CancelProjectsRegionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:cancel")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_projects_regions_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -840,6 +862,7 @@ pub fn compute_tuning_config_projects_locations_batches_spark_applications(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ComputeTuningConfigProjectsLocationsBatchesSparkApplications", method: "dataproc/ComputeTuningConfigProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:computeTuningConfig")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("semanticQueryId", distilled.told(req.semantic_query_id)), ("name", distilled.to_value(req.name)), ("executionId", distilled.told(req.execution_id)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => compute_tuning_config_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<ComputeTuningConfigResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -883,6 +906,7 @@ pub fn create_projects_locations_autoscaling_policies(req: CreateProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CreateProjectsLocationsAutoscalingPolicies", method: "dataproc/CreateProjectsLocationsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/autoscalingPolicies")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<AutoscalingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -945,6 +969,7 @@ pub fn create_projects_locations_batches(req: CreateProjectsLocationsBatchesRequ
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CreateProjectsLocationsBatches", method: "dataproc/CreateProjectsLocationsBatches", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/batches")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("batchId", distilled.told(req.batch_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_batches_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1005,6 +1030,7 @@ pub fn create_projects_locations_sessions(req: CreateProjectsLocationsSessionsRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CreateProjectsLocationsSessions", method: "dataproc/CreateProjectsLocationsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/sessions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("sessionId", distilled.told(req.session_id)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_sessions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1055,6 +1081,7 @@ pub fn create_projects_locations_session_templates(req: CreateProjectsLocationsS
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CreateProjectsLocationsSessionTemplates", method: "dataproc/CreateProjectsLocationsSessionTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/sessionTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_session_templates_match(f) }, { res, mode => distilled.json_body<SessionTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1104,6 +1131,7 @@ pub fn create_projects_locations_workflow_templates(req: CreateProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CreateProjectsLocationsWorkflowTemplates", method: "dataproc/CreateProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/workflowTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_locations_workflow_templates_match(f) }, { res, mode => distilled.json_body<WorkflowTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1149,6 +1177,7 @@ pub fn create_projects_regions_autoscaling_policies(req: CreateProjectsRegionsAu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CreateProjectsRegionsAutoscalingPolicies", method: "dataproc/CreateProjectsRegionsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/autoscalingPolicies")), ("gcp.parent", .Str(req.parent.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_regions_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<AutoscalingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1204,6 +1233,7 @@ pub fn create_projects_regions_clusters(req: CreateProjectsRegionsClustersReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CreateProjectsRegionsClusters", method: "dataproc/CreateProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/clusters")), ("gcp.region", .Str(req.r#region.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("region", distilled.to_value(req.r#region)), ("projectId", distilled.to_value(req.project_id)), ("actionOnFailedPrimaryWorkers", distilled.told(req.action_on_failed_primary_workers))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1256,6 +1286,7 @@ pub fn create_projects_regions_clusters_node_groups(req: CreateProjectsRegionsCl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CreateProjectsRegionsClustersNodeGroups", method: "dataproc/CreateProjectsRegionsClustersNodeGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/nodeGroups")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parentOperationId", distilled.told(req.parent_operation_id)), ("nodeGroupId", distilled.told(req.node_group_id)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_regions_clusters_node_groups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1305,6 +1336,7 @@ pub fn create_projects_regions_workflow_templates(req: CreateProjectsRegionsWork
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.CreateProjectsRegionsWorkflowTemplates", method: "dataproc/CreateProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/workflowTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_projects_regions_workflow_templates_match(f) }, { res, mode => distilled.json_body<WorkflowTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1338,6 +1370,7 @@ pub fn delete_projects_locations_autoscaling_policies(req: DeleteProjectsLocatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsLocationsAutoscalingPolicies", method: "dataproc/DeleteProjectsLocationsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_autoscaling_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1371,6 +1404,7 @@ pub fn delete_projects_locations_batches(req: DeleteProjectsLocationsBatchesRequ
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsLocationsBatches", method: "dataproc/DeleteProjectsLocationsBatches", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_batches_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1405,6 +1439,7 @@ pub fn delete_projects_locations_operations(req: DeleteProjectsLocationsOperatio
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsLocationsOperations", method: "dataproc/DeleteProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1441,6 +1476,7 @@ pub fn delete_projects_locations_sessions(req: DeleteProjectsLocationsSessionsRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsLocationsSessions", method: "dataproc/DeleteProjectsLocationsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_sessions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1473,6 +1509,7 @@ pub fn delete_projects_locations_session_templates(req: DeleteProjectsLocationsS
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsLocationsSessionTemplates", method: "dataproc/DeleteProjectsLocationsSessionTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_session_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1508,6 +1545,7 @@ pub fn delete_projects_locations_workflow_templates(req: DeleteProjectsLocations
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsLocationsWorkflowTemplates", method: "dataproc/DeleteProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("version", distilled.told(req.version)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_locations_workflow_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1541,6 +1579,7 @@ pub fn delete_projects_regions_autoscaling_policies(req: DeleteProjectsRegionsAu
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsRegionsAutoscalingPolicies", method: "dataproc/DeleteProjectsRegionsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))], retry: distilled.RetryOverride { max_attempts: .Some(1) } })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_regions_autoscaling_policies_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1587,6 +1626,7 @@ pub fn delete_projects_regions_clusters(req: DeleteProjectsRegionsClustersReques
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsRegionsClusters", method: "dataproc/DeleteProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/clusters/{clusterName}")), ("gcp.region", .Str(req.r#region.clone())), ("gcp.cluster_name", .Str(req.cluster_name.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("gracefulTerminationTimeout", distilled.told(req.graceful_termination_timeout)), ("region", distilled.to_value(req.r#region)), ("clusterUuid", distilled.told(req.cluster_uuid)), ("clusterName", distilled.to_value(req.cluster_name)), ("projectId", distilled.to_value(req.project_id)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1624,6 +1664,7 @@ pub fn delete_projects_regions_jobs(req: DeleteProjectsRegionsJobsRequest) -> ()
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsRegionsJobs", method: "dataproc/DeleteProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/jobs/{jobId}")), ("gcp.job_id", .Str(req.job_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("jobId", distilled.to_value(req.job_id)), ("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_regions_jobs_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1658,6 +1699,7 @@ pub fn delete_projects_regions_operations(req: DeleteProjectsRegionsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsRegionsOperations", method: "dataproc/DeleteProjectsRegionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_regions_operations_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1693,6 +1735,7 @@ pub fn delete_projects_regions_workflow_templates(req: DeleteProjectsRegionsWork
     }
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "Dataproc.DeleteProjectsRegionsWorkflowTemplates", method: "dataproc/DeleteProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("version", distilled.told(req.version)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_projects_regions_workflow_templates_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1746,6 +1789,7 @@ pub fn diagnose_projects_regions_clusters(req: DiagnoseProjectsRegionsClustersRe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.DiagnoseProjectsRegionsClusters", method: "dataproc/DiagnoseProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/clusters/{clusterName}:diagnose")), ("gcp.region", .Str(req.r#region.clone())), ("gcp.cluster_name", .Str(req.cluster_name.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("region", distilled.to_value(req.r#region)), ("clusterName", distilled.to_value(req.cluster_name)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => diagnose_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1786,6 +1830,7 @@ pub fn get_iam_policy_projects_locations_autoscaling_policies(req: GetIamPolicyP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.GetIamPolicyProjectsLocationsAutoscalingPolicies", method: "dataproc/GetIamPolicyProjectsLocationsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1826,6 +1871,7 @@ pub fn get_iam_policy_projects_locations_workflow_templates(req: GetIamPolicyPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.GetIamPolicyProjectsLocationsWorkflowTemplates", method: "dataproc/GetIamPolicyProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_locations_workflow_templates_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1866,6 +1912,7 @@ pub fn get_iam_policy_projects_regions_autoscaling_policies(req: GetIamPolicyPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.GetIamPolicyProjectsRegionsAutoscalingPolicies", method: "dataproc/GetIamPolicyProjectsRegionsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_regions_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1906,6 +1953,7 @@ pub fn get_iam_policy_projects_regions_clusters(req: GetIamPolicyProjectsRegions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.GetIamPolicyProjectsRegionsClusters", method: "dataproc/GetIamPolicyProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1946,6 +1994,7 @@ pub fn get_iam_policy_projects_regions_jobs(req: GetIamPolicyProjectsRegionsJobs
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.GetIamPolicyProjectsRegionsJobs", method: "dataproc/GetIamPolicyProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_regions_jobs_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1986,6 +2035,7 @@ pub fn get_iam_policy_projects_regions_operations(req: GetIamPolicyProjectsRegio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.GetIamPolicyProjectsRegionsOperations", method: "dataproc/GetIamPolicyProjectsRegionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_regions_operations_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2026,6 +2076,7 @@ pub fn get_iam_policy_projects_regions_workflow_templates(req: GetIamPolicyProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.GetIamPolicyProjectsRegionsWorkflowTemplates", method: "dataproc/GetIamPolicyProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:getIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_iam_policy_projects_regions_workflow_templates_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2056,6 +2107,7 @@ pub fn get_projects_locations_autoscaling_policies(req: GetProjectsLocationsAuto
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsLocationsAutoscalingPolicies", method: "dataproc/GetProjectsLocationsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<AutoscalingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2084,6 +2136,7 @@ pub fn get_projects_locations_batches(req: GetProjectsLocationsBatchesRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsLocationsBatches", method: "dataproc/GetProjectsLocationsBatches", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_batches_match(f) }, { res, mode => distilled.json_body<Batch>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2113,6 +2166,7 @@ pub fn get_projects_locations_operations(req: GetProjectsLocationsOperationsRequ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsLocationsOperations", method: "dataproc/GetProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2141,6 +2195,7 @@ pub fn get_projects_locations_sessions(req: GetProjectsLocationsSessionsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsLocationsSessions", method: "dataproc/GetProjectsLocationsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_sessions_match(f) }, { res, mode => distilled.json_body<Session>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2169,6 +2224,7 @@ pub fn get_projects_locations_session_templates(req: GetProjectsLocationsSession
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsLocationsSessionTemplates", method: "dataproc/GetProjectsLocationsSessionTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_session_templates_match(f) }, { res, mode => distilled.json_body<SessionTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2201,6 +2257,7 @@ pub fn get_projects_locations_workflow_templates(req: GetProjectsLocationsWorkfl
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsLocationsWorkflowTemplates", method: "dataproc/GetProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_locations_workflow_templates_match(f) }, { res, mode => distilled.json_body<WorkflowTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2229,6 +2286,7 @@ pub fn get_projects_regions_autoscaling_policies(req: GetProjectsRegionsAutoscal
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsRegionsAutoscalingPolicies", method: "dataproc/GetProjectsRegionsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_regions_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<AutoscalingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2261,6 +2319,7 @@ pub fn get_projects_regions_clusters(req: GetProjectsRegionsClustersRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsRegionsClusters", method: "dataproc/GetProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/clusters/{clusterName}")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.region", .Str(req.r#region.clone())), ("gcp.cluster_name", .Str(req.cluster_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region)), ("clusterName", distilled.to_value(req.cluster_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Cluster>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2289,6 +2348,7 @@ pub fn get_projects_regions_clusters_node_groups(req: GetProjectsRegionsClusters
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsRegionsClustersNodeGroups", method: "dataproc/GetProjectsRegionsClustersNodeGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_regions_clusters_node_groups_match(f) }, { res, mode => distilled.json_body<NodeGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2321,6 +2381,7 @@ pub fn get_projects_regions_jobs(req: GetProjectsRegionsJobsRequest) -> Job
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsRegionsJobs", method: "dataproc/GetProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/jobs/{jobId}")), ("gcp.job_id", .Str(req.job_id.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("jobId", distilled.to_value(req.job_id)), ("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_regions_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2350,6 +2411,7 @@ pub fn get_projects_regions_operations(req: GetProjectsRegionsOperationsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsRegionsOperations", method: "dataproc/GetProjectsRegionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_regions_operations_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2382,6 +2444,7 @@ pub fn get_projects_regions_workflow_templates(req: GetProjectsRegionsWorkflowTe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.GetProjectsRegionsWorkflowTemplates", method: "dataproc/GetProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("version", distilled.told(req.version))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_projects_regions_workflow_templates_match(f) }, { res, mode => distilled.json_body<WorkflowTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2425,6 +2488,7 @@ pub fn inject_credentials_projects_regions_clusters(req: InjectCredentialsProjec
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.InjectCredentialsProjectsRegionsClusters", method: "dataproc/InjectCredentialsProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+project}/{+region}/{+cluster}:injectCredentials")), ("gcp.cluster", .Str(req.cluster.clone())), ("gcp.project", .Str(req.project.clone())), ("gcp.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("cluster", distilled.to_value(req.cluster)), ("project", distilled.to_value(req.project)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => inject_credentials_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2486,6 +2550,7 @@ pub fn instantiate_inline_projects_locations_workflow_templates(req: Instantiate
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.InstantiateInlineProjectsLocationsWorkflowTemplates", method: "dataproc/InstantiateInlineProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/workflowTemplates:instantiateInline")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("requestId", distilled.told(req.request_id)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => instantiate_inline_projects_locations_workflow_templates_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2547,6 +2612,7 @@ pub fn instantiate_inline_projects_regions_workflow_templates(req: InstantiateIn
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.InstantiateInlineProjectsRegionsWorkflowTemplates", method: "dataproc/InstantiateInlineProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/workflowTemplates:instantiateInline")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("requestId", distilled.told(req.request_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => instantiate_inline_projects_regions_workflow_templates_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2596,6 +2662,7 @@ pub fn instantiate_projects_locations_workflow_templates(req: InstantiateProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.InstantiateProjectsLocationsWorkflowTemplates", method: "dataproc/InstantiateProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:instantiate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => instantiate_projects_locations_workflow_templates_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2645,6 +2712,7 @@ pub fn instantiate_projects_regions_workflow_templates(req: InstantiateProjectsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.InstantiateProjectsRegionsWorkflowTemplates", method: "dataproc/InstantiateProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:instantiate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => instantiate_projects_regions_workflow_templates_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2682,6 +2750,7 @@ pub fn list_projects_locations_autoscaling_policies(req: ListProjectsLocationsAu
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsLocationsAutoscalingPolicies", method: "dataproc/ListProjectsLocationsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/autoscalingPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<ListAutoscalingPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2739,6 +2808,7 @@ pub fn list_projects_locations_batches(req: ListProjectsLocationsBatchesRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsLocationsBatches", method: "dataproc/ListProjectsLocationsBatches", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/batches")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("orderBy", distilled.told(req.order_by)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_batches_match(f) }, { res, mode => distilled.json_body<ListBatchesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2796,6 +2866,7 @@ pub fn list_projects_locations_operations(req: ListProjectsLocationsOperationsRe
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsLocationsOperations", method: "dataproc/ListProjectsLocationsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2850,6 +2921,7 @@ pub fn list_projects_locations_sessions(req: ListProjectsLocationsSessionsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsLocationsSessions", method: "dataproc/ListProjectsLocationsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/sessions")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("filter", distilled.told(req.filter)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_sessions_match(f) }, { res, mode => distilled.json_body<ListSessionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2904,6 +2976,7 @@ pub fn list_projects_locations_session_templates(req: ListProjectsLocationsSessi
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsLocationsSessionTemplates", method: "dataproc/ListProjectsLocationsSessionTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/sessionTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_session_templates_match(f) }, { res, mode => distilled.json_body<ListSessionTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -2955,6 +3028,7 @@ pub fn list_projects_locations_workflow_templates(req: ListProjectsLocationsWork
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsLocationsWorkflowTemplates", method: "dataproc/ListProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/workflowTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_locations_workflow_templates_match(f) }, { res, mode => distilled.json_body<ListWorkflowTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3006,6 +3080,7 @@ pub fn list_projects_regions_autoscaling_policies(req: ListProjectsRegionsAutosc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsRegionsAutoscalingPolicies", method: "dataproc/ListProjectsRegionsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/autoscalingPolicies")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_regions_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<ListAutoscalingPoliciesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3062,6 +3137,7 @@ pub fn list_projects_regions_clusters(req: ListProjectsRegionsClustersRequest) -
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsRegionsClusters", method: "dataproc/ListProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/clusters")), ("gcp.region", .Str(req.r#region.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("region", distilled.to_value(req.r#region)), ("filter", distilled.told(req.filter)), ("projectId", distilled.to_value(req.project_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<ListClustersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3124,6 +3200,7 @@ pub fn list_projects_regions_jobs(req: ListProjectsRegionsJobsRequest) -> ListJo
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsRegionsJobs", method: "dataproc/ListProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/jobs")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("clusterName", distilled.told(req.cluster_name)), ("jobStateMatcher", distilled.told(req.job_state_matcher)), ("filter", distilled.told(req.filter)), ("pageToken", distilled.told(req.page_token)), ("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_regions_jobs_match(f) }, { res, mode => distilled.json_body<ListJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3181,6 +3258,7 @@ pub fn list_projects_regions_operations(req: ListProjectsRegionsOperationsReques
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsRegionsOperations", method: "dataproc/ListProjectsRegionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("filter", distilled.told(req.filter)), ("returnPartialSuccess", distilled.told(req.return_partial_success)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_regions_operations_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3232,6 +3310,7 @@ pub fn list_projects_regions_workflow_templates(req: ListProjectsRegionsWorkflow
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.ListProjectsRegionsWorkflowTemplates", method: "dataproc/ListProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/workflowTemplates")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_projects_regions_workflow_templates_match(f) }, { res, mode => distilled.json_body<ListWorkflowTemplatesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3294,6 +3373,7 @@ pub fn patch_projects_locations_session_templates(req: PatchProjectsLocationsSes
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.PatchProjectsLocationsSessionTemplates", method: "dataproc/PatchProjectsLocationsSessionTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_locations_session_templates_match(f) }, { res, mode => distilled.json_body<SessionTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3353,6 +3433,7 @@ pub fn patch_projects_regions_clusters(req: PatchProjectsRegionsClustersRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.PatchProjectsRegionsClusters", method: "dataproc/PatchProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/clusters/{clusterName}")), ("gcp.cluster_name", .Str(req.cluster_name.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clusterName", distilled.to_value(req.cluster_name)), ("updateMask", distilled.told(req.update_mask)), ("gracefulDecommissionTimeout", distilled.told(req.graceful_decommission_timeout)), ("projectId", distilled.to_value(req.project_id)), ("requestId", distilled.told(req.request_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3419,6 +3500,7 @@ pub fn patch_projects_regions_jobs(req: PatchProjectsRegionsJobsRequest) -> Job
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.PatchProjectsRegionsJobs", method: "dataproc/PatchProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/jobs/{jobId}")), ("gcp.job_id", .Str(req.job_id.clone())), ("gcp.region", .Str(req.r#region.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("jobId", distilled.to_value(req.job_id)), ("region", distilled.to_value(req.r#region)), ("projectId", distilled.to_value(req.project_id)), ("updateMask", distilled.told(req.update_mask))], [], [], []) }
     match move distilled.execute(op, to, call, { f => patch_projects_regions_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3468,6 +3550,7 @@ pub fn repair_projects_regions_clusters(req: RepairProjectsRegionsClustersReques
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.RepairProjectsRegionsClusters", method: "dataproc/RepairProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/clusters/{clusterName}:repair")), ("gcp.cluster_name", .Str(req.cluster_name.clone())), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("clusterName", distilled.to_value(req.cluster_name)), ("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => repair_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3509,6 +3592,7 @@ pub fn repair_projects_regions_clusters_node_groups(req: RepairProjectsRegionsCl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.RepairProjectsRegionsClustersNodeGroups", method: "dataproc/RepairProjectsRegionsClustersNodeGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:repair")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => repair_projects_regions_clusters_node_groups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3552,6 +3636,7 @@ pub fn resize_projects_regions_clusters_node_groups(req: ResizeProjectsRegionsCl
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.ResizeProjectsRegionsClustersNodeGroups", method: "dataproc/ResizeProjectsRegionsClustersNodeGroups", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:resize")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => resize_projects_regions_clusters_node_groups_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3595,6 +3680,7 @@ pub fn search_executors_projects_locations_batches_spark_applications(req: Searc
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchExecutorsProjectsLocationsBatchesSparkApplications", method: "dataproc/SearchExecutorsProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchExecutors")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("executorStatus", distilled.told(req.executor_status)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_executors_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSparkApplicationExecutorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3652,6 +3738,7 @@ pub fn search_executors_projects_locations_sessions_spark_applications(req: Sear
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchExecutorsProjectsLocationsSessionsSparkApplications", method: "dataproc/SearchExecutorsProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchExecutors")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("executorStatus", distilled.told(req.executor_status)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_executors_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSessionSparkApplicationExecutorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3712,6 +3799,7 @@ pub fn search_executor_stage_summary_projects_locations_batches_spark_applicatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchExecutorStageSummaryProjectsLocationsBatchesSparkApplications", method: "dataproc/SearchExecutorStageSummaryProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchExecutorStageSummary")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("stageAttemptId", distilled.told(req.stage_attempt_id)), ("stageId", distilled.told(req.stage_id)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_executor_stage_summary_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSparkApplicationExecutorStageSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3772,6 +3860,7 @@ pub fn search_executor_stage_summary_projects_locations_sessions_spark_applicati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchExecutorStageSummaryProjectsLocationsSessionsSparkApplications", method: "dataproc/SearchExecutorStageSummaryProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchExecutorStageSummary")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("stageId", distilled.told(req.stage_id)), ("parent", distilled.told(req.parent)), ("stageAttemptId", distilled.told(req.stage_attempt_id)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_executor_stage_summary_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSessionSparkApplicationExecutorStageSummaryResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3829,6 +3918,7 @@ pub fn search_jobs_projects_locations_batches_spark_applications(req: SearchJobs
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchJobsProjectsLocationsBatchesSparkApplications", method: "dataproc/SearchJobsProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchJobs")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("jobStatus", distilled.told(req.job_status)), ("parent", distilled.told(req.parent)), ("pageToken", distilled.told(req.page_token)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_jobs_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSparkApplicationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3889,6 +3979,7 @@ pub fn search_jobs_projects_locations_sessions_spark_applications(req: SearchJob
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchJobsProjectsLocationsSessionsSparkApplications", method: "dataproc/SearchJobsProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchJobs")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent)), ("jobStatus", distilled.told(req.job_status)), ("pageSize", distilled.told(req.page_size)), ("jobIds", distilled.told(req.job_ids)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_jobs_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSessionSparkApplicationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3943,6 +4034,7 @@ pub fn search_native_sql_queries_projects_locations_batches_spark_applications(r
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchNativeSqlQueriesProjectsLocationsBatchesSparkApplications", method: "dataproc/SearchNativeSqlQueriesProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchNativeSqlQueries")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.told(req.parent)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_native_sql_queries_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSparkApplicationNativeSqlQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -3997,6 +4089,7 @@ pub fn search_native_sql_queries_projects_locations_sessions_spark_applications(
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchNativeSqlQueriesProjectsLocationsSessionsSparkApplications", method: "dataproc/SearchNativeSqlQueriesProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchNativeSqlQueries")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_native_sql_queries_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSessionSparkApplicationNativeSqlQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4063,6 +4156,7 @@ pub fn search_projects_locations_batches_spark_applications(req: SearchProjectsL
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchProjectsLocationsBatchesSparkApplications", method: "dataproc/SearchProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/sparkApplications:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.to_value(req.parent)), ("minEndTime", distilled.told(req.min_end_time)), ("maxEndTime", distilled.told(req.max_end_time)), ("applicationStatus", distilled.told(req.application_status)), ("pageToken", distilled.told(req.page_token)), ("minTime", distilled.told(req.min_time)), ("maxTime", distilled.told(req.max_time)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSparkApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4129,6 +4223,7 @@ pub fn search_projects_locations_sessions_spark_applications(req: SearchProjects
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchProjectsLocationsSessionsSparkApplications", method: "dataproc/SearchProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+parent}/sparkApplications:search")), ("gcp.parent", .Str(req.parent.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("minTime", distilled.told(req.min_time)), ("maxTime", distilled.told(req.max_time)), ("applicationStatus", distilled.told(req.application_status)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.to_value(req.parent)), ("minEndTime", distilled.told(req.min_end_time)), ("maxEndTime", distilled.told(req.max_end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSessionSparkApplicationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4189,6 +4284,7 @@ pub fn search_sql_queries_projects_locations_batches_spark_applications(req: Sea
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchSqlQueriesProjectsLocationsBatchesSparkApplications", method: "dataproc/SearchSqlQueriesProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchSqlQueries")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("planDescription", distilled.told(req.plan_description)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("details", distilled.told(req.details)), ("pageToken", distilled.told(req.page_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_sql_queries_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSparkApplicationSqlQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4252,6 +4348,7 @@ pub fn search_sql_queries_projects_locations_sessions_spark_applications(req: Se
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchSqlQueriesProjectsLocationsSessionsSparkApplications", method: "dataproc/SearchSqlQueriesProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchSqlQueries")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("planDescription", distilled.told(req.plan_description)), ("pageToken", distilled.told(req.page_token)), ("details", distilled.told(req.details)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent)), ("pageSize", distilled.told(req.page_size)), ("operationIds", distilled.told(req.operation_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_sql_queries_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSessionSparkApplicationSqlQueriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4312,6 +4409,7 @@ pub fn search_stage_attempts_projects_locations_batches_spark_applications(req: 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchStageAttemptsProjectsLocationsBatchesSparkApplications", method: "dataproc/SearchStageAttemptsProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchStageAttempts")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("summaryMetricsMask", distilled.told(req.summary_metrics_mask)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.told(req.parent)), ("pageToken", distilled.told(req.page_token)), ("stageId", distilled.told(req.stage_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_stage_attempts_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSparkApplicationStageAttemptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4372,6 +4470,7 @@ pub fn search_stage_attempts_projects_locations_sessions_spark_applications(req:
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchStageAttemptsProjectsLocationsSessionsSparkApplications", method: "dataproc/SearchStageAttemptsProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchStageAttempts")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("stageId", distilled.told(req.stage_id)), ("summaryMetricsMask", distilled.told(req.summary_metrics_mask)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_stage_attempts_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSessionSparkApplicationStageAttemptsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4438,6 +4537,7 @@ pub fn search_stage_attempt_tasks_projects_locations_batches_spark_applications(
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchStageAttemptTasksProjectsLocationsBatchesSparkApplications", method: "dataproc/SearchStageAttemptTasksProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchStageAttemptTasks")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageSize", distilled.told(req.page_size)), ("stageAttemptId", distilled.told(req.stage_attempt_id)), ("stageId", distilled.told(req.stage_id)), ("parent", distilled.told(req.parent)), ("sortRuntime", distilled.told(req.sort_runtime)), ("name", distilled.to_value(req.name)), ("pageToken", distilled.told(req.page_token)), ("taskStatus", distilled.told(req.task_status))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_stage_attempt_tasks_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSparkApplicationStageAttemptTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4504,6 +4604,7 @@ pub fn search_stage_attempt_tasks_projects_locations_sessions_spark_applications
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchStageAttemptTasksProjectsLocationsSessionsSparkApplications", method: "dataproc/SearchStageAttemptTasksProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchStageAttemptTasks")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("pageSize", distilled.told(req.page_size)), ("taskStatus", distilled.told(req.task_status)), ("sortRuntime", distilled.told(req.sort_runtime)), ("pageToken", distilled.told(req.page_token)), ("stageAttemptId", distilled.told(req.stage_attempt_id)), ("stageId", distilled.told(req.stage_id)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_stage_attempt_tasks_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSessionSparkApplicationStageAttemptTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4564,6 +4665,7 @@ pub fn search_stages_projects_locations_batches_spark_applications(req: SearchSt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchStagesProjectsLocationsBatchesSparkApplications", method: "dataproc/SearchStagesProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchStages")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("pageToken", distilled.told(req.page_token)), ("stageStatus", distilled.told(req.stage_status)), ("pageSize", distilled.told(req.page_size)), ("name", distilled.to_value(req.name)), ("summaryMetricsMask", distilled.told(req.summary_metrics_mask)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_stages_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSparkApplicationStagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4627,6 +4729,7 @@ pub fn search_stages_projects_locations_sessions_spark_applications(req: SearchS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SearchStagesProjectsLocationsSessionsSparkApplications", method: "dataproc/SearchStagesProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:searchStages")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("stageStatus", distilled.told(req.stage_status)), ("pageSize", distilled.told(req.page_size)), ("pageToken", distilled.told(req.page_token)), ("parent", distilled.told(req.parent)), ("summaryMetricsMask", distilled.told(req.summary_metrics_mask)), ("stageIds", distilled.told(req.stage_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => search_stages_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SearchSessionSparkApplicationStagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4681,6 +4784,7 @@ pub fn set_iam_policy_projects_locations_autoscaling_policies(req: SetIamPolicyP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.SetIamPolicyProjectsLocationsAutoscalingPolicies", method: "dataproc/SetIamPolicyProjectsLocationsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4721,6 +4825,7 @@ pub fn set_iam_policy_projects_locations_workflow_templates(req: SetIamPolicyPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.SetIamPolicyProjectsLocationsWorkflowTemplates", method: "dataproc/SetIamPolicyProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_locations_workflow_templates_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4761,6 +4866,7 @@ pub fn set_iam_policy_projects_regions_autoscaling_policies(req: SetIamPolicyPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.SetIamPolicyProjectsRegionsAutoscalingPolicies", method: "dataproc/SetIamPolicyProjectsRegionsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_regions_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4801,6 +4907,7 @@ pub fn set_iam_policy_projects_regions_clusters(req: SetIamPolicyProjectsRegions
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.SetIamPolicyProjectsRegionsClusters", method: "dataproc/SetIamPolicyProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4841,6 +4948,7 @@ pub fn set_iam_policy_projects_regions_jobs(req: SetIamPolicyProjectsRegionsJobs
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.SetIamPolicyProjectsRegionsJobs", method: "dataproc/SetIamPolicyProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_regions_jobs_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4881,6 +4989,7 @@ pub fn set_iam_policy_projects_regions_operations(req: SetIamPolicyProjectsRegio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.SetIamPolicyProjectsRegionsOperations", method: "dataproc/SetIamPolicyProjectsRegionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_regions_operations_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4921,6 +5030,7 @@ pub fn set_iam_policy_projects_regions_workflow_templates(req: SetIamPolicyProje
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.SetIamPolicyProjectsRegionsWorkflowTemplates", method: "dataproc/SetIamPolicyProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:setIamPolicy")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => set_iam_policy_projects_regions_workflow_templates_match(f) }, { res, mode => distilled.json_body<Policy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -4965,6 +5075,7 @@ pub fn start_projects_regions_clusters(req: StartProjectsRegionsClustersRequest)
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.StartProjectsRegionsClusters", method: "dataproc/StartProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/clusters/{clusterName}:start")), ("gcp.region", .Str(req.r#region.clone())), ("gcp.cluster_name", .Str(req.cluster_name.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("region", distilled.to_value(req.r#region)), ("clusterName", distilled.to_value(req.cluster_name)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => start_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5009,6 +5120,7 @@ pub fn stop_projects_regions_clusters(req: StopProjectsRegionsClustersRequest) -
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.StopProjectsRegionsClusters", method: "dataproc/StopProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/clusters/{clusterName}:stop")), ("gcp.region", .Str(req.r#region.clone())), ("gcp.cluster_name", .Str(req.cluster_name.clone())), ("gcp.project_id", .Str(req.project_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("region", distilled.to_value(req.r#region)), ("clusterName", distilled.to_value(req.cluster_name)), ("projectId", distilled.to_value(req.project_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stop_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5051,6 +5163,7 @@ pub fn submit_as_operation_projects_regions_jobs(req: SubmitAsOperationProjectsR
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.SubmitAsOperationProjectsRegionsJobs", method: "dataproc/SubmitAsOperationProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/jobs:submitAsOperation")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_as_operation_projects_regions_jobs_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5093,6 +5206,7 @@ pub fn submit_projects_regions_jobs(req: SubmitProjectsRegionsJobsRequest) -> Jo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.SubmitProjectsRegionsJobs", method: "dataproc/SubmitProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/projects/{projectId}/regions/{region}/jobs:submit")), ("gcp.project_id", .Str(req.project_id.clone())), ("gcp.region", .Str(req.r#region.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("projectId", distilled.to_value(req.project_id)), ("region", distilled.to_value(req.r#region))], [], [], []) }
     match move distilled.execute(op, to, call, { f => submit_projects_regions_jobs_match(f) }, { res, mode => distilled.json_body<Job>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5127,6 +5241,7 @@ pub fn summarize_executors_projects_locations_batches_spark_applications(req: Su
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SummarizeExecutorsProjectsLocationsBatchesSparkApplications", method: "dataproc/SummarizeExecutorsProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:summarizeExecutors")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => summarize_executors_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SummarizeSparkApplicationExecutorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5159,6 +5274,7 @@ pub fn summarize_executors_projects_locations_sessions_spark_applications(req: S
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SummarizeExecutorsProjectsLocationsSessionsSparkApplications", method: "dataproc/SummarizeExecutorsProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:summarizeExecutors")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => summarize_executors_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SummarizeSessionSparkApplicationExecutorsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5191,6 +5307,7 @@ pub fn summarize_jobs_projects_locations_batches_spark_applications(req: Summari
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SummarizeJobsProjectsLocationsBatchesSparkApplications", method: "dataproc/SummarizeJobsProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:summarizeJobs")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => summarize_jobs_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SummarizeSparkApplicationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5226,6 +5343,7 @@ pub fn summarize_jobs_projects_locations_sessions_spark_applications(req: Summar
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SummarizeJobsProjectsLocationsSessionsSparkApplications", method: "dataproc/SummarizeJobsProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:summarizeJobs")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("jobIds", distilled.told(req.job_ids)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => summarize_jobs_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SummarizeSessionSparkApplicationJobsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5264,6 +5382,7 @@ pub fn summarize_stage_attempt_tasks_projects_locations_batches_spark_applicatio
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SummarizeStageAttemptTasksProjectsLocationsBatchesSparkApplications", method: "dataproc/SummarizeStageAttemptTasksProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:summarizeStageAttemptTasks")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("parent", distilled.told(req.parent)), ("stageId", distilled.told(req.stage_id)), ("name", distilled.to_value(req.name)), ("stageAttemptId", distilled.told(req.stage_attempt_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => summarize_stage_attempt_tasks_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SummarizeSparkApplicationStageAttemptTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5302,6 +5421,7 @@ pub fn summarize_stage_attempt_tasks_projects_locations_sessions_spark_applicati
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SummarizeStageAttemptTasksProjectsLocationsSessionsSparkApplications", method: "dataproc/SummarizeStageAttemptTasksProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:summarizeStageAttemptTasks")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("stageId", distilled.told(req.stage_id)), ("parent", distilled.told(req.parent)), ("name", distilled.to_value(req.name)), ("stageAttemptId", distilled.told(req.stage_attempt_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => summarize_stage_attempt_tasks_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SummarizeSessionSparkApplicationStageAttemptTasksResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5334,6 +5454,7 @@ pub fn summarize_stages_projects_locations_batches_spark_applications(req: Summa
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SummarizeStagesProjectsLocationsBatchesSparkApplications", method: "dataproc/SummarizeStagesProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:summarizeStages")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent))], [], [], []) }
     match move distilled.execute(op, to, call, { f => summarize_stages_projects_locations_batches_spark_applications_match(f) }, { res, mode => distilled.json_body<SummarizeSparkApplicationStagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5369,6 +5490,7 @@ pub fn summarize_stages_projects_locations_sessions_spark_applications(req: Summ
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Dataproc.SummarizeStagesProjectsLocationsSessionsSparkApplications", method: "dataproc/SummarizeStagesProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:summarizeStages")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name)), ("parent", distilled.told(req.parent)), ("stageIds", distilled.told(req.stage_ids))], [], [], []) }
     match move distilled.execute(op, to, call, { f => summarize_stages_projects_locations_sessions_spark_applications_match(f) }, { res, mode => distilled.json_body<SummarizeSessionSparkApplicationStagesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5406,6 +5528,7 @@ pub fn terminate_projects_locations_sessions(req: TerminateProjectsLocationsSess
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.TerminateProjectsLocationsSessions", method: "dataproc/TerminateProjectsLocationsSessions", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:terminate")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => terminate_projects_locations_sessions_match(f) }, { res, mode => distilled.json_body<Operation>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5448,6 +5571,7 @@ pub fn test_iam_permissions_projects_locations_autoscaling_policies(req: TestIam
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.TestIamPermissionsProjectsLocationsAutoscalingPolicies", method: "dataproc/TestIamPermissionsProjectsLocationsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5490,6 +5614,7 @@ pub fn test_iam_permissions_projects_locations_workflow_templates(req: TestIamPe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.TestIamPermissionsProjectsLocationsWorkflowTemplates", method: "dataproc/TestIamPermissionsProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_locations_workflow_templates_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5532,6 +5657,7 @@ pub fn test_iam_permissions_projects_regions_autoscaling_policies(req: TestIamPe
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.TestIamPermissionsProjectsRegionsAutoscalingPolicies", method: "dataproc/TestIamPermissionsProjectsRegionsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_regions_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5574,6 +5700,7 @@ pub fn test_iam_permissions_projects_regions_clusters(req: TestIamPermissionsPro
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.TestIamPermissionsProjectsRegionsClusters", method: "dataproc/TestIamPermissionsProjectsRegionsClusters", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_regions_clusters_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5616,6 +5743,7 @@ pub fn test_iam_permissions_projects_regions_jobs(req: TestIamPermissionsProject
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.TestIamPermissionsProjectsRegionsJobs", method: "dataproc/TestIamPermissionsProjectsRegionsJobs", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_regions_jobs_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5658,6 +5786,7 @@ pub fn test_iam_permissions_projects_regions_operations(req: TestIamPermissionsP
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.TestIamPermissionsProjectsRegionsOperations", method: "dataproc/TestIamPermissionsProjectsRegionsOperations", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_regions_operations_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5700,6 +5829,7 @@ pub fn test_iam_permissions_projects_regions_workflow_templates(req: TestIamPerm
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.TestIamPermissionsProjectsRegionsWorkflowTemplates", method: "dataproc/TestIamPermissionsProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+resource}:testIamPermissions")), ("gcp.resource", .Str(req.resource.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("resource", distilled.to_value(req.resource))], [], [], []) }
     match move distilled.execute(op, to, call, { f => test_iam_permissions_projects_regions_workflow_templates_match(f) }, { res, mode => distilled.json_body<TestIamPermissionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5744,6 +5874,7 @@ pub fn update_projects_locations_autoscaling_policies(req: UpdateProjectsLocatio
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.UpdateProjectsLocationsAutoscalingPolicies", method: "dataproc/UpdateProjectsLocationsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<AutoscalingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5792,6 +5923,7 @@ pub fn update_projects_locations_workflow_templates(req: UpdateProjectsLocations
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.UpdateProjectsLocationsWorkflowTemplates", method: "dataproc/UpdateProjectsLocationsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_locations_workflow_templates_match(f) }, { res, mode => distilled.json_body<WorkflowTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5836,6 +5968,7 @@ pub fn update_projects_regions_autoscaling_policies(req: UpdateProjectsRegionsAu
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.UpdateProjectsRegionsAutoscalingPolicies", method: "dataproc/UpdateProjectsRegionsAutoscalingPolicies", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_regions_autoscaling_policies_match(f) }, { res, mode => distilled.json_body<AutoscalingPolicy>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5884,6 +6017,7 @@ pub fn update_projects_regions_workflow_templates(req: UpdateProjectsRegionsWork
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.UpdateProjectsRegionsWorkflowTemplates", method: "dataproc/UpdateProjectsRegionsWorkflowTemplates", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_projects_regions_workflow_templates_match(f) }, { res, mode => distilled.json_body<WorkflowTemplate>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5924,6 +6058,7 @@ pub fn write_projects_locations_batches_spark_applications(req: WriteProjectsLoc
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.WriteProjectsLocationsBatchesSparkApplications", method: "dataproc/WriteProjectsLocationsBatchesSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:write")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_projects_locations_batches_spark_applications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -5964,6 +6099,7 @@ pub fn write_projects_locations_sessions_spark_applications(req: WriteProjectsLo
     let content = if data == "{}" { http.ClientBody.Empty } else { http.ClientBody.Json { data } }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Dataproc.WriteProjectsLocationsSessionsSparkApplications", method: "dataproc/WriteProjectsLocationsSessionsSparkApplications", system: "gcp-api", attributes: [("gcp.client.service", .Str("dataproc")), ("url.template", .Str("v1/{+name}:write")), ("gcp.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("fields", distilled.told(req.fields)), ("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => write_projects_locations_sessions_spark_applications_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

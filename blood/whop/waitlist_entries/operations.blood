@@ -36,6 +36,7 @@ pub fn approve_all_waitlist_entries(req: ApproveAllWaitlistEntriesRequest) -> Ap
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.ApproveAllWaitlistEntries", method: "WaitlistEntries/ApproveAllWaitlistEntries", system: "whop-api", attributes: [("url.template", .Str("/waitlist_entries/approve_all"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_all_waitlist_entries_match(f) }, { res, mode => distilled.json_body<ApproveAllWaitlistEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -69,6 +70,7 @@ pub fn approve_waitlist_entry(req: ApproveWaitlistEntryRequest) -> WaitlistEntry
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.ApproveWaitlistEntry", method: "WaitlistEntries/ApproveWaitlistEntry", system: "whop-api", attributes: [("url.template", .Str("/waitlist_entries/{id}/approve")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => approve_waitlist_entry_match(f) }, { res, mode => distilled.json_body<WaitlistEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -101,6 +103,7 @@ pub fn cancel_waitlist_entry(req: CancelWaitlistEntryRequest) -> WaitlistEntry
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.CancelWaitlistEntry", method: "WaitlistEntries/CancelWaitlistEntry", system: "whop-api", attributes: [("url.template", .Str("/waitlist_entries/{id}/cancel")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => cancel_waitlist_entry_match(f) }, { res, mode => distilled.json_body<WaitlistEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -143,6 +146,7 @@ pub fn create_waitlist_entry(req: CreateWaitlistEntryRequest) -> WaitlistEntry
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content }
     let op = described(distilled.Operation { name: "Whop.CreateWaitlistEntry", method: "WaitlistEntries/CreateWaitlistEntry", system: "whop-api", attributes: [("url.template", .Str("/waitlist_entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_waitlist_entry_match(f) }, { res, mode => distilled.json_body<WaitlistEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +179,7 @@ pub fn deny_waitlist_entry(req: DenyWaitlistEntryRequest) -> WaitlistEntry
     headers.push(("Idempotency-Key", distilled.idempotency_key(req.idempotency_key)?))
     let call = distilled.Call { method: http.Method.Post, target, headers }
     let op = described(distilled.Operation { name: "Whop.DenyWaitlistEntry", method: "WaitlistEntries/DenyWaitlistEntry", system: "whop-api", attributes: [("url.template", .Str("/waitlist_entries/{id}/deny")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("Idempotency-Key", distilled.told(req.idempotency_key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => deny_waitlist_entry_match(f) }, { res, mode => distilled.json_body<WaitlistEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -203,6 +208,7 @@ pub fn get_waitlist_entry(req: GetWaitlistEntryRequest) -> WaitlistEntry
     distilled.push_label(mut target, "id", req.id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.GetWaitlistEntry", method: "WaitlistEntries/GetWaitlistEntry", system: "whop-api", attributes: [("url.template", .Str("/waitlist_entries/{id}")), ("whop.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_waitlist_entry_match(f) }, { res, mode => distilled.json_body<WaitlistEntry>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -281,6 +287,7 @@ pub fn list_waitlist_entries(req: ListWaitlistEntriesRequest) -> ListWaitlistEnt
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Whop.ListWaitlistEntries", method: "WaitlistEntries/ListWaitlistEntries", system: "whop-api", attributes: [("url.template", .Str("/waitlist_entries"))] })
+    if distilled.Telemetry.verbose() { op.tell([("first", distilled.told(req.first)), ("after", distilled.told(req.after)), ("last", distilled.told(req.last)), ("before", distilled.told(req.before)), ("include_total_count", distilled.told(req.include_total_count)), ("variant_id", distilled.told(req.variant_id)), ("account_id", distilled.told(req.account_id)), ("product_id", distilled.told(req.product_id)), ("product_ids", distilled.told(req.product_ids)), ("buyer_account_id", distilled.told(req.buyer_account_id)), ("status", distilled.told(req.status)), ("query", distilled.told(req.query)), ("created_before", distilled.told(req.created_before)), ("created_after", distilled.told(req.created_after)), ("order", distilled.told(req.order)), ("direction", distilled.told(req.direction))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_waitlist_entries_match(f) }, { res, mode => distilled.json_body<ListWaitlistEntriesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

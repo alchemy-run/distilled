@@ -18,6 +18,7 @@ pub fn get_project_resource_group(req: GetProjectResourceGroupRequest) -> APIEnt
     distilled.push_label(mut target, "key", req.key)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectResourceGroup", method: "GitLabCiResourceGroups/GetProjectResourceGroup", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/resource_groups/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiResourceGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -37,6 +38,7 @@ pub fn get_project_resource_group_current_job(req: GetProjectResourceGroupCurren
     target.push("/current_job")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectResourceGroupCurrentJob", method: "GitLabCiResourceGroups/GetProjectResourceGroupCurrentJob", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/resource_groups/{key}/current_job")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiJobBasic>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -63,6 +65,7 @@ priv fn get_project_resource_groups_linked(req: GetProjectResourceGroupsRequest)
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectResourceGroups", method: "GitLabCiResourceGroups/GetProjectResourceGroups", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/resource_groups")), ("gitlab.id", .Str(req.id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_resource_groups_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -132,6 +135,7 @@ priv fn get_project_resource_group_upcoming_jobs_linked(req: GetProjectResourceG
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Gitlab.GetProjectResourceGroupUpcomingJobs", method: "GitLabCiResourceGroups/GetProjectResourceGroupUpcomingJobs", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/resource_groups/{key}/upcoming_jobs")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key)), ("page", distilled.told(req.page)), ("per_page", distilled.told(req.per_page))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => get_project_resource_group_upcoming_jobs_link(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)
@@ -199,6 +203,7 @@ pub fn put_project_resource_group(req: PutProjectResourceGroupRequest) -> APIEnt
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "Gitlab.PutProjectResourceGroup", method: "GitLabCiResourceGroups/PutProjectResourceGroup", system: "gitlab-api", attributes: [("url.template", .Str("/api/v4/projects/{id}/resource_groups/{key}")), ("gitlab.id", .Str(req.id.clone())), ("gitlab.key", .Str(req.key.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("id", distilled.to_value(req.id)), ("key", distilled.to_value(req.key))], [], [], []) }
     match move distilled.execute(op, to, call, { f => gitlab.api_match(f) }, { res, mode => distilled.json_body<APIEntitiesCiResourceGroup>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail gitlab.api_error(found.id, failure)

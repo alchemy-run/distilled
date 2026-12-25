@@ -36,6 +36,7 @@ pub fn create_authorized_sender(req: CreateAuthorizedSenderRequest) -> CreateAut
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateAuthorizedSender", method: "Mailout/CreateAuthorizedSender", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id))], [], ["password"], []) }
     match move distilled.execute(op, to, call, { f => create_authorized_sender_match(f) }, { res, mode => distilled.json_body<CreateAuthorizedSenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -73,6 +74,7 @@ pub fn create_sending_domain(req: CreateSendingDomainRequest) -> CreateSendingDo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateSendingDomain", method: "Mailout/CreateSendingDomain", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_sending_domain_match(f) }, { res, mode => distilled.json_body<CreateSendingDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -107,6 +109,7 @@ pub fn delete_authorized_sender(req: DeleteAuthorizedSenderRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders/{authorizedSenderId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone())), ("stackit.authorized_sender_id", .Str(req.authorized_sender_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteAuthorizedSender", method: "Mailout/DeleteAuthorizedSender", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id)), ("authorizedSenderId", distilled.to_value(req.authorized_sender_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_authorized_sender_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -140,6 +143,7 @@ pub fn delete_sending_domain(req: DeleteSendingDomainRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteSendingDomain", method: "Mailout/DeleteSendingDomain", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_sending_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -175,6 +179,7 @@ pub fn export_sending_domain_dns_records(req: ExportSendingDomainDNSRecordsReque
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/dns-records")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ExportSendingDomainDNSRecords", method: "Mailout/ExportSendingDomainDNSRecords", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id)), ("format", distilled.to_value(req.format))], [], [], []) }
     match move distilled.execute(op, to, call, { f => export_sending_domain_dns_records_match(f) }, { res, mode => distilled.text_body(res) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +214,7 @@ pub fn get_authorized_sender(req: GetAuthorizedSenderRequest) -> GetAuthorizedSe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders/{authorizedSenderId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone())), ("stackit.authorized_sender_id", .Str(req.authorized_sender_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetAuthorizedSender", method: "Mailout/GetAuthorizedSender", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id)), ("authorizedSenderId", distilled.to_value(req.authorized_sender_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_authorized_sender_match(f) }, { res, mode => distilled.json_body<GetAuthorizedSenderResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -247,6 +253,7 @@ pub fn get_message(req: GetMessageRequest) -> Message
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/messages/{messageSpoolId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone())), ("stackit.message_spool_id", .Str(req.message_spool_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetMessage", method: "Mailout/GetMessage", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id)), ("messageSpoolId", distilled.to_value(req.message_spool_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_message_match(f) }, { res, mode => distilled.json_body<Message>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -288,6 +295,7 @@ pub fn get_metrics(req: GetMetricsRequest) -> GetMetricsResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/metrics")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetMetrics", method: "Mailout/GetMetrics", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id)), ("timespan", distilled.told(req.timespan)), ("startTime", distilled.told(req.start_time)), ("endTime", distilled.told(req.end_time))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_metrics_match(f) }, { res, mode => distilled.json_body<GetMetricsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -319,6 +327,7 @@ pub fn get_sending_domain(req: GetSendingDomainRequest) -> GetSendingDomainRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetSendingDomain", method: "Mailout/GetSendingDomain", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_sending_domain_match(f) }, { res, mode => distilled.json_body<GetSendingDomainResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -351,6 +360,7 @@ pub fn list_authorized_senders(req: ListAuthorizedSendersRequest) -> ListAuthori
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/authorized-senders")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListAuthorizedSenders", method: "Mailout/ListAuthorizedSenders", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_authorized_senders_match(f) }, { res, mode => distilled.json_body<ListAuthorizedSendersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -380,6 +390,7 @@ pub fn list_sending_domains(req: ListSendingDomainsRequest) -> ListSendingDomain
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListSendingDomains", method: "Mailout/ListSendingDomains", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_sending_domains_match(f) }, { res, mode => distilled.json_body<ListSendingDomainsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -411,6 +422,7 @@ pub fn validate_sending_domain(req: ValidateSendingDomainRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta1/projects/{projectId}/regions/{regionId}/sending-domains/{sendingDomainId}/validate")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.sending_domain_id", .Str(req.sending_domain_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ValidateSendingDomain", method: "Mailout/ValidateSendingDomain", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("sendingDomainId", distilled.to_value(req.sending_domain_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => validate_sending_domain_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

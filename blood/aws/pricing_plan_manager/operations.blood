@@ -53,6 +53,7 @@ pub fn approve_paid_subscription(req: ApprovePaidSubscriptionInput) -> ApprovePa
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PricingPlanManager.ApprovePaidSubscription", method: "PricingPlanManager/ApprovePaidSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/ApprovePaidSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => approve_paid_subscription_match(f) }, { res, mode => approve_paid_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -114,6 +115,7 @@ pub fn associate_resources_to_subscription(req: AssociateResourcesToSubscription
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PricingPlanManager.AssociateResourcesToSubscription", method: "PricingPlanManager/AssociateResourcesToSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/AssociateResourcesToSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => associate_resources_to_subscription_match(f) }, { res, mode => associate_resources_to_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -174,6 +176,7 @@ pub fn cancel_subscription(req: CancelSubscriptionInput) -> CancelSubscriptionOu
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PricingPlanManager.CancelSubscription", method: "PricingPlanManager/CancelSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/CancelSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => cancel_subscription_match(f) }, { res, mode => cancel_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +236,7 @@ pub fn cancel_subscription_change(req: CancelSubscriptionChangeInput) -> CancelS
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PricingPlanManager.CancelSubscriptionChange", method: "PricingPlanManager/CancelSubscriptionChange", system: "aws-api", attributes: [("url.template", .Str("/v1/CancelSubscriptionChange"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => cancel_subscription_change_match(f) }, { res, mode => cancel_subscription_change_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -298,6 +302,7 @@ pub fn create_subscription(req: CreateSubscriptionInput) -> CreateSubscriptionOu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PricingPlanManager.CreateSubscription", method: "PricingPlanManager/CreateSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/CreateSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => create_subscription_match(f) }, { res, mode => create_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -359,6 +364,7 @@ pub fn disassociate_resources_from_subscription(req: DisassociateResourcesFromSu
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PricingPlanManager.DisassociateResourcesFromSubscription", method: "PricingPlanManager/DisassociateResourcesFromSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/DisassociateResourcesFromSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => disassociate_resources_from_subscription_match(f) }, { res, mode => disassociate_resources_from_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -410,6 +416,7 @@ pub fn get_subscription(req: GetSubscriptionInput) -> GetSubscriptionOutput
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PricingPlanManager.GetSubscription", method: "PricingPlanManager/GetSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/GetSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => get_subscription_match(f) }, { res, mode => get_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -452,6 +459,7 @@ pub fn list_subscriptions(req: ListSubscriptionsInput) -> ListSubscriptionsOutpu
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PricingPlanManager.ListSubscriptions", method: "PricingPlanManager/ListSubscriptions", system: "aws-api", attributes: [("url.template", .Str("/v1/ListSubscriptions"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_subscriptions_match(f) }, { res, mode => distilled.json_body<ListSubscriptionsOutput>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -550,6 +558,7 @@ pub fn update_subscription(req: UpdateSubscriptionInput) -> UpdateSubscriptionOu
     headers.push(("If-Match", req.if_match.clone()))
     let call = distilled.Call { method: http.Method.Post, target, headers, body: content, accept: "" }
     let op = described(distilled.Operation { name: "PricingPlanManager.UpdateSubscription", method: "PricingPlanManager/UpdateSubscription", system: "aws-api", attributes: [("url.template", .Str("/v1/UpdateSubscription"))] })
+    if distilled.Telemetry.verbose() { op.tell([("If-Match", distilled.to_value(req.if_match))], [], [], [("ETag", "etag")]) }
     match move distilled.execute(op, to, call, { f => update_subscription_match(f) }, { res, mode => update_subscription_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

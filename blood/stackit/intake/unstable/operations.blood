@@ -37,6 +37,7 @@ pub fn create_intake(req: CreateIntakeRequest) -> IntakeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateIntake", method: "Intake/CreateIntake", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], ["personalAccessToken"], ["personalAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => create_intake_match(f) }, { res, mode => distilled.json_body<IntakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -77,6 +78,7 @@ pub fn create_intake_runner(req: CreateIntakeRunnerRequest) -> IntakeRunnerRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intake-runners")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateIntakeRunner", method: "Intake/CreateIntakeRunner", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_intake_runner_match(f) }, { res, mode => distilled.json_body<IntakeRunnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +121,7 @@ pub fn create_intake_user(req: CreateIntakeUserRequest) -> IntakeUserResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes/{intakeId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_id", .Str(req.intake_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.CreateIntakeUser", method: "Intake/CreateIntakeUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeId", distilled.to_value(req.intake_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_intake_user_match(f) }, { res, mode => distilled.json_body<IntakeUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -153,6 +156,7 @@ pub fn delete_intake(req: DeleteIntakeRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes/{intakeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_id", .Str(req.intake_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteIntake", method: "Intake/DeleteIntake", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeId", distilled.to_value(req.intake_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_intake_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -187,6 +191,7 @@ pub fn delete_intake_runner(req: DeleteIntakeRunnerRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intake-runners/{intakeRunnerId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_runner_id", .Str(req.intake_runner_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteIntakeRunner", method: "Intake/DeleteIntakeRunner", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeRunnerId", distilled.to_value(req.intake_runner_id)), ("force", distilled.told(req.force))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_intake_runner_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -220,6 +225,7 @@ pub fn delete_intake_user(req: DeleteIntakeUserRequest) -> ()
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes/{intakeId}/users/{intakeUserId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_id", .Str(req.intake_id.clone())), ("stackit.intake_user_id", .Str(req.intake_user_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.DeleteIntakeUser", method: "Intake/DeleteIntakeUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeId", distilled.to_value(req.intake_id)), ("intakeUserId", distilled.to_value(req.intake_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_intake_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -250,6 +256,7 @@ pub fn get_intake(req: GetIntakeRequest) -> IntakeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes/{intakeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_id", .Str(req.intake_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetIntake", method: "Intake/GetIntake", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeId", distilled.to_value(req.intake_id))], [], ["personalAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => get_intake_match(f) }, { res, mode => distilled.json_body<IntakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -279,6 +286,7 @@ pub fn get_intake_runner(req: GetIntakeRunnerRequest) -> IntakeRunnerResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intake-runners/{intakeRunnerId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_runner_id", .Str(req.intake_runner_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetIntakeRunner", method: "Intake/GetIntakeRunner", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeRunnerId", distilled.to_value(req.intake_runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_intake_runner_match(f) }, { res, mode => distilled.json_body<IntakeRunnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -310,6 +318,7 @@ pub fn get_intake_user(req: GetIntakeUserRequest) -> IntakeUserResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes/{intakeId}/users/{intakeUserId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_id", .Str(req.intake_id.clone())), ("stackit.intake_user_id", .Str(req.intake_user_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.GetIntakeUser", method: "Intake/GetIntakeUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeId", distilled.to_value(req.intake_id)), ("intakeUserId", distilled.to_value(req.intake_user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_intake_user_match(f) }, { res, mode => distilled.json_body<IntakeUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -339,6 +348,7 @@ pub fn list_intake_runners(req: ListIntakeRunnersRequest) -> ListIntakeRunnersRe
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intake-runners")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListIntakeRunners", method: "Intake/ListIntakeRunners", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<ListIntakeRunnersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -365,6 +375,7 @@ pub fn list_intakes(req: ListIntakesRequest) -> ListIntakesResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes")), ("stackit.project_id", .Str(req.project_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListIntakes", method: "Intake/ListIntakes", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], ["personalAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<ListIntakesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -393,6 +404,7 @@ pub fn list_intake_users(req: ListIntakeUsersRequest) -> ListIntakeUsersResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes/{intakeId}/users")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_id", .Str(req.intake_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.ListIntakeUsers", method: "Intake/ListIntakeUsers", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeId", distilled.to_value(req.intake_id)), ("pageToken", distilled.told(req.page_token)), ("pageSize", distilled.told(req.page_size))], [], [], []) }
     match move distilled.execute(op, to, call, { f => stackit.api_match(f) }, { res, mode => distilled.json_body<ListIntakeUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail stackit.api_error(found.id, failure)
@@ -430,6 +442,7 @@ pub fn update_intake(req: UpdateIntakeRequest) -> IntakeResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes/{intakeId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_id", .Str(req.intake_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateIntake", method: "Intake/UpdateIntake", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeId", distilled.to_value(req.intake_id))], ["personalAccessToken"], ["personalAccessToken"], []) }
     match move distilled.execute(op, to, call, { f => update_intake_match(f) }, { res, mode => distilled.json_body<IntakeResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +484,7 @@ pub fn update_intake_runner(req: UpdateIntakeRunnerRequest) -> IntakeRunnerRespo
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intake-runners/{intakeRunnerId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_runner_id", .Str(req.intake_runner_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateIntakeRunner", method: "Intake/UpdateIntakeRunner", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeRunnerId", distilled.to_value(req.intake_runner_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_intake_runner_match(f) }, { res, mode => distilled.json_body<IntakeRunnerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -514,6 +528,7 @@ pub fn update_intake_user(req: UpdateIntakeUserRequest) -> IntakeUserResponse
     let facts: Vec<(str, distilled.Attr)> = [("url.template", .Str("/v1beta/projects/{projectId}/regions/{regionId}/intakes/{intakeId}/users/{intakeUserId}")), ("stackit.project_id", .Str(req.project_id.clone())), ("stackit.intake_id", .Str(req.intake_id.clone())), ("stackit.intake_user_id", .Str(req.intake_user_id.clone()))]
     distilled.set_fact(mut facts, "stackit.region_id", .Str(req.region_id.to_str()))
     let op = described(distilled.Operation { name: "STACKIT.UpdateIntakeUser", method: "Intake/UpdateIntakeUser", system: "stackit-api", attributes: facts })
+    if distilled.Telemetry.verbose() { op.tell([("projectId", distilled.to_value(req.project_id)), ("regionId", distilled.to_value(req.region_id)), ("intakeId", distilled.to_value(req.intake_id)), ("intakeUserId", distilled.to_value(req.intake_user_id))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_intake_user_match(f) }, { res, mode => distilled.json_body<IntakeUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

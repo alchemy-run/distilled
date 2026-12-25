@@ -16,6 +16,7 @@ pub fn get_validation_logs(req: GetValidationLogsRequest) -> GetLogsResponse
     target.push("/events/validate/logs")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetValidationLogs", method: "SnapchatConversions/GetValidationLogs", system: "snapchat-api", attributes: [("url.template", .Str("/v3/{asset_id}/events/validate/logs")), ("snapchat.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("asset_id", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetLogsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -31,6 +32,7 @@ pub fn get_validation_stats(req: GetValidationStatsRequest) -> GetStatsResponse
     target.push("/events/validate/stats")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Snapchat.GetValidationStats", method: "SnapchatConversions/GetValidationStats", system: "snapchat-api", attributes: [("url.template", .Str("/v3/{asset_id}/events/validate/stats")), ("snapchat.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("asset_id", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<GetStatsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -53,6 +55,7 @@ pub fn send_event(req: SendEventRequest) -> EventResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.SendEvent", method: "SnapchatConversions/SendEvent", system: "snapchat-api", attributes: [("url.template", .Str("/v3/{asset_id}/events")), ("snapchat.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("asset_id", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<EventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)
@@ -74,6 +77,7 @@ pub fn send_validation_event(req: SendValidationEventRequest) -> ValidateRespons
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Snapchat.SendValidationEvent", method: "SnapchatConversions/SendValidationEvent", system: "snapchat-api", attributes: [("url.template", .Str("/v3/{asset_id}/events/validate")), ("snapchat.asset_id", .Str(req.asset_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("asset_id", distilled.to_value(req.asset_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => snapchat.api_match(f) }, { res, mode => distilled.json_body<ValidateResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail snapchat.api_error(found.id, failure)

@@ -31,6 +31,7 @@ pub fn create_scim_group(req: CreateScimGroupRequest) -> CreateScimGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateScimGroup", method: "Scim/CreateScimGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Groups")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scim_group_match(f) }, { res, mode => distilled.json_body<CreateScimGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -61,6 +62,7 @@ pub fn create_scim_invitation(req: CreateScimInvitationRequest) -> CreateScimInv
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateScimInvitation", method: "Scim/CreateScimInvitation", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Users")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<CreateScimInvitationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -91,6 +93,7 @@ pub fn create_scim_provisioning_group(req: CreateScimProvisioningGroupRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateScimProvisioningGroup", method: "Scim/CreateScimProvisioningGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Groups")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scim_provisioning_group_match(f) }, { res, mode => distilled.json_body<CreateScimProvisioningGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -126,6 +129,7 @@ pub fn create_scim_user(req: CreateScimUserRequest) -> CreateScimUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.CreateScimUser", method: "Scim/CreateScimUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Users")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_scim_user_match(f) }, { res, mode => distilled.json_body<CreateScimUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -146,6 +150,7 @@ pub fn delete_scim_group(req: DeleteScimGroupRequest) -> std.json.Value
     distilled.push_label(mut target, "groupId", req.group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteScimGroup", method: "Scim/DeleteScimGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Groups/{groupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -163,6 +168,7 @@ pub fn delete_scim_provisioning_group(req: DeleteScimProvisioningGroupRequest) -
     distilled.push_label(mut target, "groupId", req.group_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteScimProvisioningGroup", method: "Scim/DeleteScimProvisioningGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Groups/{groupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -186,6 +192,7 @@ pub fn delete_scim_provisioning_user(req: DeleteScimProvisioningUserRequest) -> 
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteScimProvisioningUser", method: "Scim/DeleteScimProvisioningUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Users/{userId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_scim_provisioning_user_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -206,6 +213,7 @@ pub fn delete_scim_user(req: DeleteScimUserRequest) -> std.json.Value
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Delete, target }
     let op = described(distilled.Operation { name: "HuggingFace.DeleteScimUser", method: "Scim/DeleteScimUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Users/{userId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<std.json.Value>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -223,6 +231,7 @@ pub fn get_scim_configuration(req: GetScimConfigurationRequest) -> GetScimConfig
     target.push("/scim/v2/ServiceProviderConfig")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetScimConfiguration", method: "Scim/GetScimConfiguration", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/ServiceProviderConfig")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetScimConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -244,6 +253,7 @@ pub fn get_scim_group(req: GetScimGroupRequest) -> GetScimGroupResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetScimGroup", method: "Scim/GetScimGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Groups/{groupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id)), ("excludedAttributes", distilled.told(req.excluded_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetScimGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -265,6 +275,7 @@ pub fn get_scim_provisioning_group(req: GetScimProvisioningGroupRequest) -> GetS
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetScimProvisioningGroup", method: "Scim/GetScimProvisioningGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Groups/{groupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id)), ("excludedAttributes", distilled.told(req.excluded_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetScimProvisioningGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -282,6 +293,7 @@ pub fn get_scim_provisioning_user(req: GetScimProvisioningUserRequest) -> GetSci
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetScimProvisioningUser", method: "Scim/GetScimProvisioningUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Users/{userId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetScimProvisioningUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -299,6 +311,7 @@ pub fn get_scim_resource_types(req: GetScimResourceTypesRequest) -> Vec<GetScimR
     target.push("/scim/v2/ResourceTypes")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetScimResourceTypes", method: "Scim/GetScimResourceTypes", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/ResourceTypes")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<GetScimResourceTypesResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -316,6 +329,7 @@ pub fn get_scim_schema(req: GetScimSchemaRequest) -> GetScimSchemaResponse
     distilled.push_label(mut target, "schemaId", req.schema_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetScimSchema", method: "Scim/GetScimSchema", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Schemas/{schemaId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.schema_id", .Str(req.schema_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("schemaId", distilled.to_value(req.schema_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetScimSchemaResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -332,6 +346,7 @@ pub fn get_scim_schemas(req: GetScimSchemasRequest) -> Vec<GetScimSchemasRespons
     target.push("/scim/v2/Schemas")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetScimSchemas", method: "Scim/GetScimSchemas", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Schemas")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<Vec<GetScimSchemasResponseBodyItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -349,6 +364,7 @@ pub fn get_scim_user(req: GetScimUserRequest) -> GetScimUserResponse
     distilled.push_label(mut target, "userId", req.user_id)?
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.GetScimUser", method: "Scim/GetScimUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Users/{userId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<GetScimUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -378,6 +394,7 @@ pub fn list_scim_groups(req: ListScimGroupsRequest) -> ListScimGroupsResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListScimGroups", method: "Scim/ListScimGroups", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Groups")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("startIndex", distilled.told(req.start_index)), ("count", distilled.told(req.count)), ("filter", distilled.told(req.filter)), ("excludedAttributes", distilled.told(req.excluded_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ListScimGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -404,6 +421,7 @@ pub fn list_scim_managed_users(req: ListScimManagedUsersRequest) -> ListScimMana
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListScimManagedUsers", method: "Scim/ListScimManagedUsers", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Users")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("startIndex", distilled.told(req.start_index)), ("count", distilled.told(req.count)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ListScimManagedUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -433,6 +451,7 @@ pub fn list_scim_provisioning_groups(req: ListScimProvisioningGroupsRequest) -> 
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListScimProvisioningGroups", method: "Scim/ListScimProvisioningGroups", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Groups")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("startIndex", distilled.told(req.start_index)), ("count", distilled.told(req.count)), ("filter", distilled.told(req.filter)), ("excludedAttributes", distilled.told(req.excluded_attributes))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ListScimProvisioningGroupsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -460,6 +479,7 @@ pub fn list_scim_users(req: ListScimUsersRequest) -> ListScimUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "HuggingFace.ListScimUsers", method: "Scim/ListScimUsers", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Users")), ("huggingface.name", .Str(req.name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("startIndex", distilled.told(req.start_index)), ("count", distilled.told(req.count)), ("filter", distilled.told(req.filter))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ListScimUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -487,6 +507,7 @@ pub fn replace_scim_group(req: ReplaceScimGroupRequest) -> ReplaceScimGroupRespo
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReplaceScimGroup", method: "Scim/ReplaceScimGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Groups/{groupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ReplaceScimGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -514,6 +535,7 @@ pub fn replace_scim_provisioning_group(req: ReplaceScimProvisioningGroupRequest)
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReplaceScimProvisioningGroup", method: "Scim/ReplaceScimProvisioningGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Groups/{groupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<ReplaceScimProvisioningGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -545,6 +567,7 @@ pub fn replace_scim_provisioning_user(req: ReplaceScimProvisioningUserRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReplaceScimProvisioningUser", method: "Scim/ReplaceScimProvisioningUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Users/{userId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_scim_provisioning_user_match(f) }, { res, mode => distilled.json_body<ReplaceScimProvisioningUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -583,6 +606,7 @@ pub fn replace_scim_user(req: ReplaceScimUserRequest) -> ReplaceScimUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.ReplaceScimUser", method: "Scim/ReplaceScimUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Users/{userId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => replace_scim_user_match(f) }, { res, mode => distilled.json_body<ReplaceScimUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -612,6 +636,7 @@ pub fn update_scim_group(req: UpdateScimGroupRequest) -> UpdateScimGroupResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateScimGroup", method: "Scim/UpdateScimGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Groups/{groupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateScimGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -638,6 +663,7 @@ pub fn update_scim_provisioning_group(req: UpdateScimProvisioningGroupRequest) -
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateScimProvisioningGroup", method: "Scim/UpdateScimProvisioningGroup", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Groups/{groupId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.group_id", .Str(req.group_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("groupId", distilled.to_value(req.group_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateScimProvisioningGroupResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -663,6 +689,7 @@ pub fn update_scim_provisioning_user(req: UpdateScimProvisioningUserRequest) -> 
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateScimProvisioningUser", method: "Scim/UpdateScimProvisioningUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim-provisioning/v2/Users/{userId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => huggingface.api_match(f) }, { res, mode => distilled.json_body<UpdateScimProvisioningUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail huggingface.api_error(found.id, failure)
@@ -696,6 +723,7 @@ pub fn update_scim_user(req: UpdateScimUserRequest) -> UpdateScimUserResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Patch, target, body: content }
     let op = described(distilled.Operation { name: "HuggingFace.UpdateScimUser", method: "Scim/UpdateScimUser", system: "huggingface-api", attributes: [("url.template", .Str("/api/organizations/{name}/scim/v2/Users/{userId}")), ("huggingface.name", .Str(req.name.clone())), ("huggingface.user_id", .Str(req.user_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("name", distilled.to_value(req.name)), ("userId", distilled.to_value(req.user_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_scim_user_match(f) }, { res, mode => distilled.json_body<UpdateScimUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

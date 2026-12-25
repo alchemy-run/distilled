@@ -41,6 +41,7 @@ pub fn generate_offer_access_token(req: GenerateOfferAccessTokenRequest) -> Gene
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Edgemarketplace.GenerateOfferAccessToken", method: "Edgemarketplace/GenerateOfferAccessToken", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.EdgeMarketplace/offers/{offerId}/generateAccessToken")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeMarketplace")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("offerId", distilled.to_value(req.offer_id))], [], ["accessToken"], [("Location", "location"), ("Retry-After", "retry-after")]) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => generate_offer_access_token_read(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -59,6 +60,7 @@ pub fn get_offer(req: GetOfferRequest) -> GetOfferResponse
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Edgemarketplace.GetOffer", method: "Edgemarketplace/GetOffer", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.EdgeMarketplace/offers/{offerId}")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeMarketplace")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("offerId", distilled.to_value(req.offer_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetOfferResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -84,6 +86,7 @@ pub fn get_offer_access_token(req: GetOfferAccessTokenRequest) -> DiskAccessToke
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content }
     let op = described(distilled.Operation { name: "Edgemarketplace.GetOfferAccessToken", method: "Edgemarketplace/GetOfferAccessToken", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.EdgeMarketplace/offers/{offerId}/getAccessToken")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeMarketplace")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.offer_id", .Str(req.offer_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("offerId", distilled.to_value(req.offer_id))], [], ["accessToken"], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<DiskAccessToken>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -102,6 +105,7 @@ pub fn get_publisher(req: GetPublisherRequest) -> GetPublisherResponse
     distilled.push_query(mut target, "api-version", "2024-10-01")
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Edgemarketplace.GetPublisher", method: "Edgemarketplace/GetPublisher", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.EdgeMarketplace/publishers/{publisherName}")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeMarketplace")), ("azure.resource_uri", .Str(req.resource_uri.clone())), ("azure.publisher_name", .Str(req.publisher_name.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("publisherName", distilled.to_value(req.publisher_name))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<GetPublisherResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -120,6 +124,7 @@ pub fn list_offer_by_subscription(req: ListOfferBySubscriptionRequest) -> OfferL
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Edgemarketplace.ListOfferBySubscription", method: "Edgemarketplace/ListOfferBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EdgeMarketplace/offers")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeMarketplace")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OfferListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -187,6 +192,7 @@ pub fn list_offers(req: ListOffersRequest) -> OfferListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Edgemarketplace.ListOffers", method: "Edgemarketplace/ListOffers", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.EdgeMarketplace/offers")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeMarketplace")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("$$top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<OfferListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -237,6 +243,7 @@ pub fn list_operations(req: ListOperationsRequest) -> ListOperationsResponse
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Edgemarketplace.ListOperations", method: "Edgemarketplace/ListOperations", system: "azure-api", attributes: [("url.template", .Str("/providers/Microsoft.EdgeMarketplace/operations")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeMarketplace"))] })
+    if distilled.Telemetry.verbose() { op.tell([("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<ListOperationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -289,6 +296,7 @@ pub fn list_publisher_by_subscription(req: ListPublisherBySubscriptionRequest) -
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Edgemarketplace.ListPublisherBySubscription", method: "Edgemarketplace/ListPublisherBySubscription", system: "azure-api", attributes: [("url.template", .Str("/subscriptions/{subscriptionId}/providers/Microsoft.EdgeMarketplace/publishers")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeMarketplace")), ("azure.subscription_id", .Str(req.subscription_id.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("subscriptionId", distilled.to_value(req.subscription_id)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PublisherListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)
@@ -356,6 +364,7 @@ pub fn list_publishers(req: ListPublishersRequest) -> PublisherListResult
     let call = distilled.Call { method: http.Method.Get, target }
     if req.next_link is .Some(url) { call = distilled.follow_link(mut to, call, url, "api-version=2024-10-01")? }
     let op = described(distilled.Operation { name: "Edgemarketplace.ListPublishers", method: "Edgemarketplace/ListPublishers", system: "azure-api", attributes: [("url.template", .Str("/{resourceUri}/providers/Microsoft.EdgeMarketplace/publishers")), ("azure.resource_provider.namespace", .Str("Microsoft.EdgeMarketplace")), ("azure.resource_uri", .Str(req.resource_uri.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceUri", distilled.to_value(req.resource_uri)), ("$$top", distilled.told(req.top)), ("skip", distilled.told(req.skip)), ("maxpagesize", distilled.told(req.maxpagesize)), ("$$filter", distilled.told(req.filter)), ("$$skipToken", distilled.told(req.skip_token)), ("nextLink", distilled.told(req.next_link))], [], [], []) }
     match move distilled.execute(op, to, call, { f => azure.api_match(f) }, { res, mode => distilled.json_body<PublisherListResult>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail azure.api_error(found.id, failure)

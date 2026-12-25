@@ -46,6 +46,7 @@ pub fn create_chat_token(req: CreateChatTokenRequest) -> CreateChatTokenResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.CreateChatToken", method: "ivschat/CreateChatToken", system: "aws-api", attributes: [("url.template", .Str("/CreateChatToken"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["attributes", "userId"], ["token"], []) }
     match move distilled.execute(op, to, call, { f => create_chat_token_match(f) }, { res, mode => distilled.json_body<CreateChatTokenResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -91,6 +92,7 @@ pub fn create_logging_configuration(req: CreateLoggingConfigurationRequest) -> C
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.CreateLoggingConfiguration", method: "ivschat/CreateLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/CreateLoggingConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_logging_configuration_match(f) }, { res, mode => distilled.json_body<CreateLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -142,6 +144,7 @@ pub fn create_room(req: CreateRoomRequest) -> CreateRoomResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.CreateRoom", method: "ivschat/CreateRoom", system: "aws-api", attributes: [("url.template", .Str("/CreateRoom"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_room_match(f) }, { res, mode => distilled.json_body<CreateRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -186,6 +189,7 @@ pub fn delete_logging_configuration(req: DeleteLoggingConfigurationRequest) -> (
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.DeleteLoggingConfiguration", method: "ivschat/DeleteLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/DeleteLoggingConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_logging_configuration_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -233,6 +237,7 @@ pub fn delete_message(req: DeleteMessageRequest) -> DeleteMessageResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.DeleteMessage", method: "ivschat/DeleteMessage", system: "aws-api", attributes: [("url.template", .Str("/DeleteMessage"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_message_match(f) }, { res, mode => distilled.json_body<DeleteMessageResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -273,6 +278,7 @@ pub fn delete_room(req: DeleteRoomRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.DeleteRoom", method: "ivschat/DeleteRoom", system: "aws-api", attributes: [("url.template", .Str("/DeleteRoom"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_room_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -317,6 +323,7 @@ pub fn disconnect_user(req: DisconnectUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.DisconnectUser", method: "ivschat/DisconnectUser", system: "aws-api", attributes: [("url.template", .Str("/DisconnectUser"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["userId"], [], []) }
     match move distilled.execute(op, to, call, { f => disconnect_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -357,6 +364,7 @@ pub fn get_logging_configuration(req: GetLoggingConfigurationRequest) -> GetLogg
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.GetLoggingConfiguration", method: "ivschat/GetLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/GetLoggingConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_logging_configuration_match(f) }, { res, mode => distilled.json_body<GetLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -396,6 +404,7 @@ pub fn get_room(req: GetRoomRequest) -> GetRoomResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.GetRoom", method: "ivschat/GetRoom", system: "aws-api", attributes: [("url.template", .Str("/GetRoom"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => get_room_match(f) }, { res, mode => distilled.json_body<GetRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -435,6 +444,7 @@ pub fn list_logging_configurations(req: ListLoggingConfigurationsRequest) -> Lis
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.ListLoggingConfigurations", method: "ivschat/ListLoggingConfigurations", system: "aws-api", attributes: [("url.template", .Str("/ListLoggingConfigurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_logging_configurations_match(f) }, { res, mode => distilled.json_body<ListLoggingConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -494,6 +504,7 @@ pub fn list_rooms(req: ListRoomsRequest) -> ListRoomsResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.ListRooms", method: "ivschat/ListRooms", system: "aws-api", attributes: [("url.template", .Str("/ListRooms"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_rooms_match(f) }, { res, mode => distilled.json_body<ListRoomsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -544,6 +555,7 @@ pub fn list_tags_for_resource(req: ListTagsForResourceRequest) -> ListTagsForRes
     distilled.push_label(mut target, "resourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.ListTagsForResource", method: "ivschat/ListTagsForResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_for_resource_match(f) }, { res, mode => distilled.json_body<ListTagsForResourceResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -586,6 +598,7 @@ pub fn send_event(req: SendEventRequest) -> SendEventResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.SendEvent", method: "ivschat/SendEvent", system: "aws-api", attributes: [("url.template", .Str("/SendEvent"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => send_event_match(f) }, { res, mode => distilled.json_body<SendEventResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -627,6 +640,7 @@ pub fn tag_resource(req: TagResourceRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.TagResource", method: "ivschat/TagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => tag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -662,6 +676,7 @@ pub fn untag_resource(req: UntagResourceRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.UntagResource", method: "ivschat/UntagResource", system: "aws-api", attributes: [("url.template", .Str("/tags/{resourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("resourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => untag_resource_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -705,6 +720,7 @@ pub fn update_logging_configuration(req: UpdateLoggingConfigurationRequest) -> U
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.UpdateLoggingConfiguration", method: "ivschat/UpdateLoggingConfiguration", system: "aws-api", attributes: [("url.template", .Str("/UpdateLoggingConfiguration"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_logging_configuration_match(f) }, { res, mode => distilled.json_body<UpdateLoggingConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -751,6 +767,7 @@ pub fn update_room(req: UpdateRoomRequest) -> UpdateRoomResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "ivschat.UpdateRoom", method: "ivschat/UpdateRoom", system: "aws-api", attributes: [("url.template", .Str("/UpdateRoom"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_room_match(f) }, { res, mode => distilled.json_body<UpdateRoomResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {

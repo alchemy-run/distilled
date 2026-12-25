@@ -32,6 +32,7 @@ pub fn get_nodes_by_node_syslog(req: GetNodesByNodeSyslogRequest) -> Vec<GetNode
     }
     let call = distilled.Call { method: http.Method.Get, target }
     let op = described(distilled.Operation { name: "Proxmox.GetNodesByNodeSyslog", method: "NodesSyslog/GetNodesByNodeSyslog", system: "proxmox-api", attributes: [("url.template", .Str("/nodes/{node}/syslog")), ("proxmox.node", .Str(req.node.clone()))] })
+    if distilled.Telemetry.verbose() { op.tell([("limit", distilled.told(req.limit)), ("node", distilled.to_value(req.node)), ("service", distilled.told(req.r#service)), ("since", distilled.told(req.since)), ("start", distilled.told(req.start)), ("until", distilled.told(req.until))], [], [], []) }
     match move distilled.execute(op, to, call, { f => proxmox.api_match(f) }, { res, mode => distilled.json_body<Vec<GetNodesByNodeSyslogResultItem>>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => fail proxmox.api_error(found.id, failure)

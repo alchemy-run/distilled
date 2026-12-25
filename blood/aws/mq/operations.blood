@@ -74,6 +74,7 @@ pub fn create_broker(req: CreateBrokerRequest) -> CreateBrokerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mq.CreateBroker", method: "mq/CreateBroker", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers"))] })
+    if distilled.Telemetry.verbose() { op.tell([], ["password", "serviceAccountPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => create_broker_match(f) }, { res, mode => distilled.json_body<CreateBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -119,6 +120,7 @@ pub fn create_configuration(req: CreateConfigurationRequest) -> CreateConfigurat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mq.CreateConfiguration", method: "mq/CreateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_configuration_match(f) }, { res, mode => distilled.json_body<CreateConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -159,6 +161,7 @@ pub fn create_tags(req: CreateTagsRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mq.CreateTags", method: "mq/CreateTags", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => create_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -209,6 +212,7 @@ pub fn create_user(req: CreateUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mq.CreateUser", method: "mq/CreateUser", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}/users/{Username}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id)), ("Username", distilled.to_value(req.username))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => create_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -244,6 +248,7 @@ pub fn delete_broker(req: DeleteBrokerRequest) -> DeleteBrokerResponse
     distilled.push_label(mut target, "BrokerId", req.broker_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DeleteBroker", method: "mq/DeleteBroker", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_broker_match(f) }, { res, mode => distilled.json_body<DeleteBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -280,6 +285,7 @@ pub fn delete_configuration(req: DeleteConfigurationRequest) -> DeleteConfigurat
     distilled.push_label(mut target, "ConfigurationId", req.configuration_id)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DeleteConfiguration", method: "mq/DeleteConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{ConfigurationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationId", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_configuration_match(f) }, { res, mode => distilled.json_body<DeleteConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -316,6 +322,7 @@ pub fn delete_tags(req: DeleteTagsRequest) -> ()
     for item in req.tag_keys { distilled.push_query(mut target, "tagKeys", item) }
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DeleteTags", method: "mq/DeleteTags", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn)), ("tagKeys", distilled.to_value(req.tag_keys))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_tags_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -352,6 +359,7 @@ pub fn delete_user(req: DeleteUserRequest) -> ()
     distilled.push_label(mut target, "Username", req.username)?
     let call = distilled.Call { method: http.Method.Delete, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DeleteUser", method: "mq/DeleteUser", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}/users/{Username}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id)), ("Username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => delete_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -386,6 +394,7 @@ pub fn describe_broker(req: DescribeBrokerRequest) -> DescribeBrokerResponse
     distilled.push_label(mut target, "BrokerId", req.broker_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DescribeBroker", method: "mq/DescribeBroker", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_broker_match(f) }, { res, mode => distilled.json_body<DescribeBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -426,6 +435,7 @@ pub fn describe_broker_engine_types(req: DescribeBrokerEngineTypesRequest) -> De
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DescribeBrokerEngineTypes", method: "mq/DescribeBrokerEngineTypes", system: "aws-api", attributes: [("url.template", .Str("/v1/broker-engine-types"))] })
+    if distilled.Telemetry.verbose() { op.tell([("engineType", distilled.told(req.engine_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_broker_engine_types_match(f) }, { res, mode => distilled.json_body<DescribeBrokerEngineTypesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -471,6 +481,7 @@ pub fn describe_broker_instance_options(req: DescribeBrokerInstanceOptionsReques
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DescribeBrokerInstanceOptions", method: "mq/DescribeBrokerInstanceOptions", system: "aws-api", attributes: [("url.template", .Str("/v1/broker-instance-options"))] })
+    if distilled.Telemetry.verbose() { op.tell([("engineType", distilled.told(req.engine_type)), ("hostInstanceType", distilled.told(req.host_instance_type)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token)), ("storageType", distilled.told(req.storage_type))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_broker_instance_options_match(f) }, { res, mode => distilled.json_body<DescribeBrokerInstanceOptionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -504,6 +515,7 @@ pub fn describe_configuration(req: DescribeConfigurationRequest) -> DescribeConf
     distilled.push_label(mut target, "ConfigurationId", req.configuration_id)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DescribeConfiguration", method: "mq/DescribeConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{ConfigurationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationId", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -540,6 +552,7 @@ pub fn describe_configuration_revision(req: DescribeConfigurationRevisionRequest
     distilled.push_label(mut target, "ConfigurationRevision", req.configuration_revision)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DescribeConfigurationRevision", method: "mq/DescribeConfigurationRevision", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{ConfigurationId}/revisions/{ConfigurationRevision}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationId", distilled.to_value(req.configuration_id)), ("ConfigurationRevision", distilled.to_value(req.configuration_revision))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_configuration_revision_match(f) }, { res, mode => distilled.json_body<DescribeConfigurationRevisionResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -581,6 +594,7 @@ pub fn describe_shared_resources(req: DescribeSharedResourcesRequest) -> Describ
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DescribeSharedResources", method: "mq/DescribeSharedResources", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}/shared-resources"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_shared_resources_match(f) }, { res, mode => distilled.json_body<DescribeSharedResourcesResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -651,6 +665,7 @@ pub fn describe_user(req: DescribeUserRequest) -> DescribeUserResponse
     distilled.push_label(mut target, "Username", req.username)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.DescribeUser", method: "mq/DescribeUser", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}/users/{Username}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id)), ("Username", distilled.to_value(req.username))], [], [], []) }
     match move distilled.execute(op, to, call, { f => describe_user_match(f) }, { res, mode => distilled.json_body<DescribeUserResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -688,6 +703,7 @@ pub fn list_brokers(req: ListBrokersRequest) -> ListBrokersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.ListBrokers", method: "mq/ListBrokers", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_brokers_match(f) }, { res, mode => distilled.json_body<ListBrokersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -762,6 +778,7 @@ pub fn list_configuration_revisions(req: ListConfigurationRevisionsRequest) -> L
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.ListConfigurationRevisions", method: "mq/ListConfigurationRevisions", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{ConfigurationId}/revisions"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationId", distilled.to_value(req.configuration_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configuration_revisions_match(f) }, { res, mode => distilled.json_body<ListConfigurationRevisionsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -799,6 +816,7 @@ pub fn list_configurations(req: ListConfigurationsRequest) -> ListConfigurations
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.ListConfigurations", method: "mq/ListConfigurations", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations"))] })
+    if distilled.Telemetry.verbose() { op.tell([("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_configurations_match(f) }, { res, mode => distilled.json_body<ListConfigurationsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -832,6 +850,7 @@ pub fn list_tags(req: ListTagsRequest) -> ListTagsResponse
     distilled.push_label(mut target, "ResourceArn", req.resource_arn)?
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.ListTags", method: "mq/ListTags", system: "aws-api", attributes: [("url.template", .Str("/v1/tags/{ResourceArn}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ResourceArn", distilled.to_value(req.resource_arn))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_tags_match(f) }, { res, mode => distilled.json_body<ListTagsResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -873,6 +892,7 @@ pub fn list_users(req: ListUsersRequest) -> ListUsersResponse
     }
     let call = distilled.Call { method: http.Method.Get, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.ListUsers", method: "mq/ListUsers", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}/users"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id)), ("maxResults", distilled.told(req.max_results)), ("nextToken", distilled.told(req.next_token))], [], [], []) }
     match move distilled.execute(op, to, call, { f => list_users_match(f) }, { res, mode => distilled.json_body<ListUsersResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -914,6 +934,7 @@ pub fn promote(req: PromoteRequest) -> PromoteResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Post, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mq.Promote", method: "mq/Promote", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}/promote"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => promote_match(f) }, { res, mode => distilled.json_body<PromoteResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -949,6 +970,7 @@ pub fn reboot_broker(req: RebootBrokerRequest) -> ()
     target.push("/reboot")
     let call = distilled.Call { method: http.Method.Post, target, accept: "" }
     let op = described(distilled.Operation { name: "mq.RebootBroker", method: "mq/RebootBroker", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}/reboot"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => reboot_broker_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1002,6 +1024,7 @@ pub fn update_broker(req: UpdateBrokerRequest) -> UpdateBrokerResponse
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mq.UpdateBroker", method: "mq/UpdateBroker", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id))], ["serviceAccountPassword"], [], []) }
     match move distilled.execute(op, to, call, { f => update_broker_match(f) }, { res, mode => distilled.json_body<UpdateBrokerResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1046,6 +1069,7 @@ pub fn update_configuration(req: UpdateConfigurationRequest) -> UpdateConfigurat
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mq.UpdateConfiguration", method: "mq/UpdateConfiguration", system: "aws-api", attributes: [("url.template", .Str("/v1/configurations/{ConfigurationId}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("ConfigurationId", distilled.to_value(req.configuration_id))], [], [], []) }
     match move distilled.execute(op, to, call, { f => update_configuration_match(f) }, { res, mode => distilled.json_body<UpdateConfigurationResponse>(res, mode) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
@@ -1094,6 +1118,7 @@ pub fn update_user(req: UpdateUserRequest) -> ()
     let content = http.ClientBody.Json { data }
     let call = distilled.Call { method: http.Method.Put, target, body: content, accept: "" }
     let op = described(distilled.Operation { name: "mq.UpdateUser", method: "mq/UpdateUser", system: "aws-api", attributes: [("url.template", .Str("/v1/brokers/{BrokerId}/users/{Username}"))] })
+    if distilled.Telemetry.verbose() { op.tell([("BrokerId", distilled.to_value(req.broker_id)), ("Username", distilled.to_value(req.username))], ["password"], [], []) }
     match move distilled.execute(op, to, call, { f => update_user_match(f) }, { _, _ => .Ok(()) })? {
         .Done(value) => value
         .Failed { failure, found } => match found.id {
